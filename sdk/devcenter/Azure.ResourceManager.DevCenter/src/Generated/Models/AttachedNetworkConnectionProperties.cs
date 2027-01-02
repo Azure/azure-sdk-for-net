@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an attached NetworkConnection. </summary>
-    internal partial class AttachedNetworkConnectionProperties
+    public partial class AttachedNetworkConnectionProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -29,7 +28,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="healthCheckStatus"> Health check status values. </param>
         /// <param name="domainJoinType"> AAD Join type of the network. This is populated based on the referenced Network Connection. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AttachedNetworkConnectionProperties(DevCenterProvisioningState? provisioningState, ResourceIdentifier networkConnectionId, AzureLocation? networkConnectionLocation, DevCenterHealthCheckStatus? healthCheckStatus, DomainJoinType? domainJoinType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AttachedNetworkConnectionProperties(ProvisioningState? provisioningState, string networkConnectionId, string networkConnectionLocation, HealthCheckStatus? healthCheckStatus, DomainJoinType? domainJoinType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             NetworkConnectionId = networkConnectionId;
@@ -40,16 +39,16 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resource ID of the NetworkConnection you want to attach. </summary>
-        public ResourceIdentifier NetworkConnectionId { get; set; }
+        public string NetworkConnectionId { get; set; }
 
         /// <summary> The geo-location where the NetworkConnection resource specified in 'networkConnectionResourceId' property lives. </summary>
-        public AzureLocation? NetworkConnectionLocation { get; }
+        public string NetworkConnectionLocation { get; }
 
         /// <summary> Health check status values. </summary>
-        public DevCenterHealthCheckStatus? HealthCheckStatus { get; }
+        public HealthCheckStatus? HealthCheckStatus { get; }
 
         /// <summary> AAD Join type of the network. This is populated based on the referenced Network Connection. </summary>
         public DomainJoinType? DomainJoinType { get; }

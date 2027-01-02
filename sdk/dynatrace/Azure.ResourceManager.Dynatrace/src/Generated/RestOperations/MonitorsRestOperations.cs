@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.Dynatrace
             return message;
         }
 
-        internal HttpMessage CreateGetVmHostPayloadRequest(Guid subscriptionId, string resourceGroupName, string monitorName, RequestContext context)
+        internal HttpMessage CreateGetVMHostPayloadRequest(Guid subscriptionId, string resourceGroupName, string monitorName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.Dynatrace
             return message;
         }
 
-        internal HttpMessage CreateGetSsoDetailsRequest(Guid subscriptionId, string resourceGroupName, string monitorName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetSSODetailsRequest(Guid subscriptionId, string resourceGroupName, string monitorName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -505,7 +505,29 @@ namespace Azure.ResourceManager.Dynatrace
             return message;
         }
 
-        internal HttpMessage CreateGetMarketplaceSaaSResourceDetailsResultRequest(Guid subscriptionId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetAllConnectedResourcesCountRequest(Guid subscriptionId, RequestContent content, RequestContext context)
+        {
+            RawRequestUriBuilder uri = new RawRequestUriBuilder();
+            uri.Reset(_endpoint);
+            uri.AppendPath("/subscriptions/", false);
+            uri.AppendPath(subscriptionId.ToString(), true);
+            uri.AppendPath("/providers/Dynatrace.Observability/getAllConnectedResourcesCount", false);
+            if (_apiVersion != null)
+            {
+                uri.AppendQuery("api-version", _apiVersion, true);
+            }
+            HttpMessage message = Pipeline.CreateMessage();
+            Request request = message.Request;
+            request.Uri = uri;
+            request.Method = RequestMethod.Post;
+            _userAgent.Apply(message);
+            request.Headers.SetValue("Content-Type", "application/json");
+            request.Headers.SetValue("Accept", "application/json");
+            request.Content = content;
+            return message;
+        }
+
+        internal HttpMessage CreateGetMarketplaceSaaSResourceDetailsRequest(Guid subscriptionId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

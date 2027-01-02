@@ -88,75 +88,75 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("errorCount"u8);
                 writer.WriteNumberValue(ErrorCount.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(ErrorPercentage))
+            if (options.Format != "W" && Optional.IsDefined(ErrorPct))
             {
                 writer.WritePropertyName("errorPct"u8);
-                writer.WriteNumberValue(ErrorPercentage.Value);
+                writer.WriteNumberValue(ErrorPct.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(MeanResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(MeanResTime))
             {
                 writer.WritePropertyName("meanResTime"u8);
-                writer.WriteNumberValue(MeanResponseTime.Value);
+                writer.WriteNumberValue(MeanResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(MedianResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(MedianResTime))
             {
                 writer.WritePropertyName("medianResTime"u8);
-                writer.WriteNumberValue(MedianResponseTime.Value);
+                writer.WriteNumberValue(MedianResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(MaxResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(MaxResTime))
             {
                 writer.WritePropertyName("maxResTime"u8);
-                writer.WriteNumberValue(MaxResponseTime.Value);
+                writer.WriteNumberValue(MaxResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(MinResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(MinResTime))
             {
                 writer.WritePropertyName("minResTime"u8);
-                writer.WriteNumberValue(MinResponseTime.Value);
+                writer.WriteNumberValue(MinResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile90ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct1ResTime))
             {
                 writer.WritePropertyName("pct1ResTime"u8);
-                writer.WriteNumberValue(Percentile90ResponseTime.Value);
+                writer.WriteNumberValue(Pct1ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile95ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct2ResTime))
             {
                 writer.WritePropertyName("pct2ResTime"u8);
-                writer.WriteNumberValue(Percentile95ResponseTime.Value);
+                writer.WriteNumberValue(Pct2ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile99ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct3ResTime))
             {
                 writer.WritePropertyName("pct3ResTime"u8);
-                writer.WriteNumberValue(Percentile99ResponseTime.Value);
+                writer.WriteNumberValue(Pct3ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile75ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct75ResTime))
             {
                 writer.WritePropertyName("pct75ResTime"u8);
-                writer.WriteNumberValue(Percentile75ResponseTime.Value);
+                writer.WriteNumberValue(Pct75ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile96ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct96ResTime))
             {
                 writer.WritePropertyName("pct96ResTime"u8);
-                writer.WriteNumberValue(Percentile96ResponseTime.Value);
+                writer.WriteNumberValue(Pct96ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile97ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct97ResTime))
             {
                 writer.WritePropertyName("pct97ResTime"u8);
-                writer.WriteNumberValue(Percentile97ResponseTime.Value);
+                writer.WriteNumberValue(Pct97ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile98ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct98ResTime))
             {
                 writer.WritePropertyName("pct98ResTime"u8);
-                writer.WriteNumberValue(Percentile98ResponseTime.Value);
+                writer.WriteNumberValue(Pct98ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile999ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct999ResTime))
             {
                 writer.WritePropertyName("pct999ResTime"u8);
-                writer.WriteNumberValue(Percentile999ResponseTime.Value);
+                writer.WriteNumberValue(Pct999ResTime.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(Percentile9999ResponseTime))
+            if (options.Format != "W" && Optional.IsDefined(Pct9999ResTime))
             {
                 writer.WritePropertyName("pct9999ResTime"u8);
-                writer.WriteNumberValue(Percentile9999ResponseTime.Value);
+                writer.WriteNumberValue(Pct9999ResTime.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(Throughput))
             {
@@ -218,20 +218,20 @@ namespace Azure.Developer.LoadTesting
             string transaction = default;
             double? sampleCount = default;
             double? errorCount = default;
-            double? errorPercentage = default;
-            double? meanResponseTime = default;
-            double? medianResponseTime = default;
-            double? maxResponseTime = default;
-            double? minResponseTime = default;
-            double? percentile90ResponseTime = default;
-            double? percentile95ResponseTime = default;
-            double? percentile99ResponseTime = default;
-            double? percentile75ResponseTime = default;
-            double? percentile96ResponseTime = default;
-            double? percentile97ResponseTime = default;
-            double? percentile98ResponseTime = default;
-            double? percentile999ResponseTime = default;
-            double? percentile9999ResponseTime = default;
+            double? errorPct = default;
+            double? meanResTime = default;
+            double? medianResTime = default;
+            double? maxResTime = default;
+            double? minResTime = default;
+            double? pct1ResTime = default;
+            double? pct2ResTime = default;
+            double? pct3ResTime = default;
+            double? pct75ResTime = default;
+            double? pct96ResTime = default;
+            double? pct97ResTime = default;
+            double? pct98ResTime = default;
+            double? pct999ResTime = default;
+            double? pct9999ResTime = default;
             double? throughput = default;
             double? receivedKBytesPerSec = default;
             double? sentKBytesPerSec = default;
@@ -267,7 +267,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    errorPercentage = prop.Value.GetDouble();
+                    errorPct = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("meanResTime"u8))
@@ -276,7 +276,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    meanResponseTime = prop.Value.GetDouble();
+                    meanResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("medianResTime"u8))
@@ -285,7 +285,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    medianResponseTime = prop.Value.GetDouble();
+                    medianResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("maxResTime"u8))
@@ -294,7 +294,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    maxResponseTime = prop.Value.GetDouble();
+                    maxResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("minResTime"u8))
@@ -303,7 +303,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    minResponseTime = prop.Value.GetDouble();
+                    minResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct1ResTime"u8))
@@ -312,7 +312,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile90ResponseTime = prop.Value.GetDouble();
+                    pct1ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct2ResTime"u8))
@@ -321,7 +321,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile95ResponseTime = prop.Value.GetDouble();
+                    pct2ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct3ResTime"u8))
@@ -330,7 +330,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile99ResponseTime = prop.Value.GetDouble();
+                    pct3ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct75ResTime"u8))
@@ -339,7 +339,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile75ResponseTime = prop.Value.GetDouble();
+                    pct75ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct96ResTime"u8))
@@ -348,7 +348,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile96ResponseTime = prop.Value.GetDouble();
+                    pct96ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct97ResTime"u8))
@@ -357,7 +357,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile97ResponseTime = prop.Value.GetDouble();
+                    pct97ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct98ResTime"u8))
@@ -366,7 +366,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile98ResponseTime = prop.Value.GetDouble();
+                    pct98ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct999ResTime"u8))
@@ -375,7 +375,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile999ResponseTime = prop.Value.GetDouble();
+                    pct999ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("pct9999ResTime"u8))
@@ -384,7 +384,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    percentile9999ResponseTime = prop.Value.GetDouble();
+                    pct9999ResTime = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("throughput"u8))
@@ -423,20 +423,20 @@ namespace Azure.Developer.LoadTesting
                 transaction,
                 sampleCount,
                 errorCount,
-                errorPercentage,
-                meanResponseTime,
-                medianResponseTime,
-                maxResponseTime,
-                minResponseTime,
-                percentile90ResponseTime,
-                percentile95ResponseTime,
-                percentile99ResponseTime,
-                percentile75ResponseTime,
-                percentile96ResponseTime,
-                percentile97ResponseTime,
-                percentile98ResponseTime,
-                percentile999ResponseTime,
-                percentile9999ResponseTime,
+                errorPct,
+                meanResTime,
+                medianResTime,
+                maxResTime,
+                minResTime,
+                pct1ResTime,
+                pct2ResTime,
+                pct3ResTime,
+                pct75ResTime,
+                pct96ResTime,
+                pct97ResTime,
+                pct98ResTime,
+                pct999ResTime,
+                pct9999ResTime,
                 throughput,
                 receivedKBytesPerSec,
                 sentKBytesPerSec,

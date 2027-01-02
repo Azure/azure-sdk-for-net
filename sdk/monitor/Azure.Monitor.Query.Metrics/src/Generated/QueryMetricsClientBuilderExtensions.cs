@@ -15,27 +15,27 @@ namespace Microsoft.Extensions.Azure
     /// <summary> Extension methods to add clients to <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
     public static partial class QueryMetricsClientBuilderExtensions
     {
-        /// <summary> Registers a <see cref="MetricsClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="MonitorQueryMetricsClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
-        public static IAzureClientBuilder<MetricsClient, MetricsClientOptions> AddMetricsClient<TBuilder>(this TBuilder builder, Uri endpoint)
+        public static IAzureClientBuilder<MonitorQueryMetricsClient, MonitorQueryMetricsClientOptions> AddMonitorQueryMetricsClient<TBuilder>(this TBuilder builder, Uri endpoint)
             where TBuilder : IAzureClientFactoryBuilderWithCredential
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
-            return builder.RegisterClientFactory<MetricsClient, MetricsClientOptions>((options, credential) => new MetricsClient(endpoint, credential, options));
+            return builder.RegisterClientFactory<MonitorQueryMetricsClient, MonitorQueryMetricsClientOptions>((options, credential) => new MonitorQueryMetricsClient(endpoint, credential, options));
         }
 
-        /// <summary> Registers a <see cref="MetricsClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="MonitorQueryMetricsClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
         /// <param name="configuration"> The configuration to use for the client. </param>
         [RequiresUnreferencedCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
         [RequiresDynamicCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
-        public static IAzureClientBuilder<MetricsClient, MetricsClientOptions> AddMetricsClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
+        public static IAzureClientBuilder<MonitorQueryMetricsClient, MonitorQueryMetricsClientOptions> AddMonitorQueryMetricsClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
             where TBuilder : IAzureClientFactoryBuilderWithConfiguration<TConfiguration>
         {
-            return builder.RegisterClientFactory<MetricsClient, MetricsClientOptions>(configuration);
+            return builder.RegisterClientFactory<MonitorQueryMetricsClient, MonitorQueryMetricsClientOptions>(configuration);
         }
     }
 }

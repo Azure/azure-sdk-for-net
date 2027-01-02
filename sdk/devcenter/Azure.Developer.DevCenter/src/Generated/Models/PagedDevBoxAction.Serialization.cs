@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Paged collection of DevBoxAction items. </summary>
     internal partial class PagedDevBoxAction : IJsonModel<PagedDevBoxAction>
@@ -46,7 +46,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(PagedDevBoxAction)} does not support writing '{options.Format}' format.");
             }

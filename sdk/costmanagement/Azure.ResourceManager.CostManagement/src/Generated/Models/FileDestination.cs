@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> Initializes a new instance of <see cref="FileDestination"/>. </summary>
         public FileDestination()
         {
-            FileFormats = new ChangeTrackingList<ScheduledActionFileFormat>();
+            FileFormats = new ChangeTrackingList<FileFormat>();
         }
 
         /// <summary> Initializes a new instance of <see cref="FileDestination"/>. </summary>
         /// <param name="fileFormats"> Destination of the view data. Currently only CSV format is supported. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FileDestination(IList<ScheduledActionFileFormat> fileFormats, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FileDestination(IList<FileFormat> fileFormats, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FileFormats = fileFormats;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Destination of the view data. Currently only CSV format is supported. </summary>
-        public IList<ScheduledActionFileFormat> FileFormats { get; } = new ChangeTrackingList<ScheduledActionFileFormat>();
+        public IList<FileFormat> FileFormats { get; } = new ChangeTrackingList<FileFormat>();
     }
 }

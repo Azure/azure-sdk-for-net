@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="name"> Quota name. </param>
         /// <param name="unit"> Quota usage unit. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PurviewUsage(int? currentValue, string id, int? limit, PurviewUsageName name, string unit, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PurviewUsage(int? currentValue, string id, int? limit, UsageName name, string unit, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CurrentValue = currentValue;
             Id = id;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Purview.Models
         public int? Limit { get; }
 
         /// <summary> Quota name. </summary>
-        public PurviewUsageName Name { get; }
+        public UsageName Name { get; }
 
         /// <summary> Quota usage unit. </summary>
         public string Unit { get; }

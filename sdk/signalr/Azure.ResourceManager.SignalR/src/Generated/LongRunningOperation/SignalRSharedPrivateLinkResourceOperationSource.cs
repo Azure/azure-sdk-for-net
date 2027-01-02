@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.SignalR
         SignalRSharedPrivateLinkResource IOperationSource<SignalRSharedPrivateLinkResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            SignalRSharedPrivateLinkResourceData data = SignalRSharedPrivateLinkResourceData.DeserializeSignalRSharedPrivateLinkResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            SharedPrivateLinkResourceData data = SharedPrivateLinkResourceData.DeserializeSharedPrivateLinkResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new SignalRSharedPrivateLinkResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.SignalR
         async ValueTask<SignalRSharedPrivateLinkResource> IOperationSource<SignalRSharedPrivateLinkResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            SignalRSharedPrivateLinkResourceData data = SignalRSharedPrivateLinkResourceData.DeserializeSignalRSharedPrivateLinkResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            SharedPrivateLinkResourceData data = SharedPrivateLinkResourceData.DeserializeSharedPrivateLinkResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new SignalRSharedPrivateLinkResource(_client, data);
         }
     }

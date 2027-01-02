@@ -21,7 +21,8 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="ArmTemplateProperties"/>. </summary>
         internal ArmTemplateProperties()
         {
-            ParametersValueFilesInfo = new ChangeTrackingList<DevTestLabParametersValueFileInfo>();
+            Contents = new ChangeTrackingDictionary<string, BinaryData>();
+            ParametersValueFilesInfo = new ChangeTrackingList<ParametersValueFileInfo>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ArmTemplateProperties"/>. </summary>
@@ -32,9 +33,9 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="contents"> The contents of the ARM template. </param>
         /// <param name="createdOn"> The creation date of the armTemplate. </param>
         /// <param name="parametersValueFilesInfo"> File name and parameter values information from all azuredeploy.*.parameters.json for the ARM template. </param>
-        /// <param name="isEnabled"> Whether or not ARM template is enabled for use by lab user. </param>
+        /// <param name="enabled"> Whether or not ARM template is enabled for use by lab user. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArmTemplateProperties(string displayName, string description, string publisher, string icon, BinaryData contents, DateTimeOffset? createdOn, IReadOnlyList<DevTestLabParametersValueFileInfo> parametersValueFilesInfo, bool? isEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArmTemplateProperties(string displayName, string description, string publisher, string icon, IReadOnlyDictionary<string, BinaryData> contents, DateTimeOffset? createdOn, IReadOnlyList<ParametersValueFileInfo> parametersValueFilesInfo, bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             Description = description;
@@ -43,7 +44,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             Contents = contents;
             CreatedOn = createdOn;
             ParametersValueFilesInfo = parametersValueFilesInfo;
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -61,7 +62,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary>
         /// The contents of the ARM template.
-        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an object to the value of this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
         /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
         /// <para>
         /// Examples:
@@ -85,15 +86,15 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// </list>
         /// </para>
         /// </summary>
-        public BinaryData Contents { get; }
+        public IReadOnlyDictionary<string, BinaryData> Contents { get; } = new ChangeTrackingDictionary<string, BinaryData>();
 
         /// <summary> The creation date of the armTemplate. </summary>
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> File name and parameter values information from all azuredeploy.*.parameters.json for the ARM template. </summary>
-        public IReadOnlyList<DevTestLabParametersValueFileInfo> ParametersValueFilesInfo { get; } = new ChangeTrackingList<DevTestLabParametersValueFileInfo>();
+        public IReadOnlyList<ParametersValueFileInfo> ParametersValueFilesInfo { get; } = new ChangeTrackingList<ParametersValueFileInfo>();
 
         /// <summary> Whether or not ARM template is enabled for use by lab user. </summary>
-        public bool? IsEnabled { get; }
+        public bool? Enabled { get; }
     }
 }

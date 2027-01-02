@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Quantum.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (QuantumProviderOffer item in Value)
+            foreach (ProviderDescription item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Quantum.Models
             {
                 return null;
             }
-            IList<QuantumProviderOffer> value = default;
+            IList<ProviderDescription> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<QuantumProviderOffer> array = new List<QuantumProviderOffer>();
+                    List<ProviderDescription> array = new List<ProviderDescription>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(QuantumProviderOffer.DeserializeQuantumProviderOffer(item, options));
+                        array.Add(ProviderDescription.DeserializeProviderDescription(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Quantum.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OfferingsListResult(value ?? new ChangeTrackingList<QuantumProviderOffer>(), nextLink, additionalBinaryDataProperties);
+            return new OfferingsListResult(value ?? new ChangeTrackingList<ProviderDescription>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

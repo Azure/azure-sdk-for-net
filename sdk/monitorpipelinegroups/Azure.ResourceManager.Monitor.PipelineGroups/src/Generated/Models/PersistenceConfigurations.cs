@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Persistence options to all pipelines in the instance. </summary>
     internal partial class PersistenceConfigurations

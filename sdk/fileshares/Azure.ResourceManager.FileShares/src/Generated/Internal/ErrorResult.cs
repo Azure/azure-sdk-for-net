@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     internal partial class ErrorResult<T> : Response<T>
     {

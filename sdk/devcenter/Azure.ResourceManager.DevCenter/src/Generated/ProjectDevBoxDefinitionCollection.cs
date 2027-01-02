@@ -20,13 +20,13 @@ namespace Azure.ResourceManager.DevCenter
 {
     /// <summary>
     /// A class representing a collection of <see cref="ProjectDevBoxDefinitionResource"/> and their operations.
-    /// Each <see cref="ProjectDevBoxDefinitionResource"/> in the collection will belong to the same instance of <see cref="DevCenterProjectResource"/>.
-    /// To get a <see cref="ProjectDevBoxDefinitionCollection"/> instance call the GetProjectDevBoxDefinitions method from an instance of <see cref="DevCenterProjectResource"/>.
+    /// Each <see cref="ProjectDevBoxDefinitionResource"/> in the collection will belong to the same instance of <see cref="ProjectResource"/>.
+    /// To get a <see cref="ProjectDevBoxDefinitionCollection"/> instance call the GetProjectDevBoxDefinitions method from an instance of <see cref="ProjectResource"/>.
     /// </summary>
     public partial class ProjectDevBoxDefinitionCollection : ArmCollection, IEnumerable<ProjectDevBoxDefinitionResource>, IAsyncEnumerable<ProjectDevBoxDefinitionResource>
     {
-        private readonly ClientDiagnostics _devBoxDefinitionOperationGroupClientDiagnostics;
-        private readonly DevBoxDefinitionOperationGroup _devBoxDefinitionOperationGroupRestClient;
+        private readonly ClientDiagnostics _devBoxDefinitionsClientDiagnostics;
+        private readonly DevBoxDefinitions _devBoxDefinitionsRestClient;
 
         /// <summary> Initializes a new instance of ProjectDevBoxDefinitionCollection for mocking. </summary>
         protected ProjectDevBoxDefinitionCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.DevCenter
         internal ProjectDevBoxDefinitionCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ProjectDevBoxDefinitionResource.ResourceType, out string projectDevBoxDefinitionApiVersion);
-            _devBoxDefinitionOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ProjectDevBoxDefinitionResource.ResourceType.Namespace, Diagnostics);
-            _devBoxDefinitionOperationGroupRestClient = new DevBoxDefinitionOperationGroup(_devBoxDefinitionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectDevBoxDefinitionApiVersion ?? "2026-01-01-preview");
+            _devBoxDefinitionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ProjectDevBoxDefinitionResource.ResourceType.Namespace, Diagnostics);
+            _devBoxDefinitionsRestClient = new DevBoxDefinitions(_devBoxDefinitionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectDevBoxDefinitionApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DevCenter
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != DevCenterProjectResource.ResourceType)
+            if (id.ResourceType != ProjectResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, DevCenterProjectResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ProjectResource.ResourceType), nameof(id));
             }
         }
 
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(devBoxDefinitionName, nameof(devBoxDefinitionName));
 
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Get");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Get");
             scope.Start();
             try
             {
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DevBoxDefinitionData> response = Response.FromValue(DevBoxDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(devBoxDefinitionName, nameof(devBoxDefinitionName));
 
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Get");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Get");
             scope.Start();
             try
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DevBoxDefinitionData> response = Response.FromValue(DevBoxDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -178,8 +178,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevBoxDefinitionData, ProjectDevBoxDefinitionResource>(new DevBoxDefinitionOperationGroup.ListByProjectAsyncCollectionResultOfT(
-                _devBoxDefinitionOperationGroupRestClient,
+            return new AsyncPageableWrapper<DevBoxDefinitionData, ProjectDevBoxDefinitionResource>(new DevBoxDefinitions.ListByProjectAsyncCollectionResultOfT(
+                _devBoxDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
@@ -214,8 +214,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevBoxDefinitionData, ProjectDevBoxDefinitionResource>(new DevBoxDefinitionOperationGroup.ListByProjectCollectionResultOfT(
-                _devBoxDefinitionOperationGroupRestClient,
+            return new PageableWrapper<DevBoxDefinitionData, ProjectDevBoxDefinitionResource>(new DevBoxDefinitions.ListByProjectCollectionResultOfT(
+                _devBoxDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(devBoxDefinitionName, nameof(devBoxDefinitionName));
 
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Exists");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Exists");
             scope.Start();
             try
             {
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<DevBoxDefinitionData> response = default;
@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(devBoxDefinitionName, nameof(devBoxDefinitionName));
 
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Exists");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.Exists");
             scope.Start();
             try
             {
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<DevBoxDefinitionData> response = default;
@@ -363,7 +363,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(devBoxDefinitionName, nameof(devBoxDefinitionName));
 
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.GetIfExists");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<DevBoxDefinitionData> response = default;
@@ -424,7 +424,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(devBoxDefinitionName, nameof(devBoxDefinitionName));
 
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.GetIfExists");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -432,7 +432,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, devBoxDefinitionName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<DevBoxDefinitionData> response = default;

@@ -56,13 +56,7 @@ namespace Azure.ResourceManager.Attestation
         {
             TryGetApiVersion(ResourceType, out string attestationProviderApiVersion);
             _attestationProvidersClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Attestation", ResourceType.Namespace, Diagnostics);
-            _attestationProvidersRestClient = new AttestationProviders(
-                _attestationProvidersClientDiagnostics,
-                Pipeline,
-                Diagnostics.ApplicationId,
-                Endpoint,
-                attestationProviderApiVersion ?? "2021-06-01",
-                resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+            _attestationProvidersRestClient = new AttestationProviders(_attestationProvidersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, attestationProviderApiVersion ?? "2021-06-01");
             _privateLinkResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Attestation", ResourceType.Namespace, Diagnostics);
             _privateLinkResourcesRestClient = new PrivateLinkResources(_privateLinkResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, attestationProviderApiVersion ?? "2021-06-01");
             ValidateResourceId(id);
@@ -428,20 +422,30 @@ namespace Azure.ResourceManager.Attestation
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationPrivateLinkResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AttestationPrivateLinkResource> GetPrivateLinkResourcesAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AttestationPrivateLinkResourceListResult>> GetByProviderAsync(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = _privateLinkResourcesClientDiagnostics.CreateScope("AttestationProviderResource.GetByProvider");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new PrivateLinkResources.GetPrivateLinkResourcesAsyncCollectionResultOfT(
-                _privateLinkResourcesRestClient,
-                Id.SubscriptionId,
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "AttestationProviderResource.GetPrivateLinkResources");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _privateLinkResourcesRestClient.CreateGetByProviderRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<AttestationPrivateLinkResourceListResult> response = Response.FromValue(AttestationPrivateLinkResourceListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -466,20 +470,30 @@ namespace Azure.ResourceManager.Attestation
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationPrivateLinkResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AttestationPrivateLinkResource> GetPrivateLinkResources(CancellationToken cancellationToken = default)
+        public virtual Response<AttestationPrivateLinkResourceListResult> GetByProvider(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = _privateLinkResourcesClientDiagnostics.CreateScope("AttestationProviderResource.GetByProvider");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new PrivateLinkResources.GetPrivateLinkResourcesCollectionResultOfT(
-                _privateLinkResourcesRestClient,
-                Id.SubscriptionId,
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "AttestationProviderResource.GetPrivateLinkResources");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _privateLinkResourcesRestClient.CreateGetByProviderRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<AttestationPrivateLinkResourceListResult> response = Response.FromValue(AttestationPrivateLinkResourceListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary> Add a tag to the current resource. </summary>
@@ -754,11 +768,11 @@ namespace Azure.ResourceManager.Attestation
             }
         }
 
-        /// <summary> Gets a collection of AttestationPrivateEndpointConnections in the <see cref="AttestationProviderResource"/>. </summary>
-        /// <returns> An object representing collection of AttestationPrivateEndpointConnections and their operations over a AttestationPrivateEndpointConnectionResource. </returns>
-        public virtual AttestationPrivateEndpointConnectionCollection GetAttestationPrivateEndpointConnections()
+        /// <summary> Gets a collection of PrivateEndpointConnections in the <see cref="AttestationProviderResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateEndpointConnections and their operations over a PrivateEndpointConnectionResource. </returns>
+        public virtual PrivateEndpointConnectionCollection GetPrivateEndpointConnections()
         {
-            return GetCachedClient(client => new AttestationPrivateEndpointConnectionCollection(client, Id));
+            return GetCachedClient(client => new PrivateEndpointConnectionCollection(client, Id));
         }
 
         /// <summary> Gets the specified private endpoint connection associated with the attestation provider. </summary>
@@ -767,11 +781,11 @@ namespace Azure.ResourceManager.Attestation
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AttestationPrivateEndpointConnectionResource>> GetAttestationPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetAttestationPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the specified private endpoint connection associated with the attestation provider. </summary>
@@ -780,11 +794,11 @@ namespace Azure.ResourceManager.Attestation
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AttestationPrivateEndpointConnectionResource> GetAttestationPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetAttestationPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
+            return GetPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
     }
 }

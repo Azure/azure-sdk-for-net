@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Communication.Models
             string dataLocation = default;
             string username = default;
             string displayName = default;
-            CommunicationServiceProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    provisioningState = new CommunicationServiceProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

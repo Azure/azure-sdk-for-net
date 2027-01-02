@@ -79,7 +79,7 @@ namespace Azure.AI.DocumentIntelligence
                 throw new FormatException($"The model {nameof(DocumentFieldSchema)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(FieldType.ToString());
+            writer.WriteStringValue(Type.ToString());
             if (Optional.IsDefined(Description))
             {
                 writer.WritePropertyName("description"u8);
@@ -148,7 +148,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 return null;
             }
-            DocumentFieldType fieldType = default;
+            DocumentFieldType @type = default;
             string description = default;
             string example = default;
             DocumentFieldSchema items = default;
@@ -158,7 +158,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    fieldType = new DocumentFieldType(prop.Value.GetString());
+                    @type = new DocumentFieldType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -200,7 +200,7 @@ namespace Azure.AI.DocumentIntelligence
                 }
             }
             return new DocumentFieldSchema(
-                fieldType,
+                @type,
                 description,
                 example,
                 items,

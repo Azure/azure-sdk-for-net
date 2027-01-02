@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             if (Optional.IsDefined(StorageUri))
             {
                 writer.WritePropertyName("storageUri"u8);
-                writer.WriteStringValue(StorageUri.AbsoluteUri);
+                writer.WriteStringValue(StorageUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 return null;
             }
             bool? enabled = default;
-            Uri storageUri = default;
+            string storageUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,11 +142,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("storageUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    storageUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    storageUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> Request structure for file share provisioning parameters recommendation API. </summary>
     public partial class FileShareProvisioningRecommendationContent
@@ -17,31 +17,31 @@ namespace Azure.ResourceManager.FileShares.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="FileShareProvisioningRecommendationContent"/>. </summary>
-        /// <param name="fileShareProvisioningRecommendationInputProvisionedStorageInGiB"> The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning parameters. </param>
-        public FileShareProvisioningRecommendationContent(int fileShareProvisioningRecommendationInputProvisionedStorageInGiB)
+        /// <param name="fileShareProvisioningRecommendationInputProvisionedStorageGiB"> The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning parameters. </param>
+        public FileShareProvisioningRecommendationContent(int fileShareProvisioningRecommendationInputProvisionedStorageGiB)
         {
 
-            Properties = new FileShareProvisioningRecommendationInputProperties(fileShareProvisioningRecommendationInputProvisionedStorageInGiB);
+            Properties = new FileShareProvisioningRecommendationInput(fileShareProvisioningRecommendationInputProvisionedStorageGiB);
         }
 
         /// <summary> Initializes a new instance of <see cref="FileShareProvisioningRecommendationContent"/>. </summary>
         /// <param name="properties"> The properties of the file share provisioning recommendation input. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FileShareProvisioningRecommendationContent(FileShareProvisioningRecommendationInputProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FileShareProvisioningRecommendationContent(FileShareProvisioningRecommendationInput properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The properties of the file share provisioning recommendation input. </summary>
-        internal FileShareProvisioningRecommendationInputProperties Properties { get; }
+        internal FileShareProvisioningRecommendationInput Properties { get; }
 
         /// <summary> The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning parameters. </summary>
-        public int FileShareProvisioningRecommendationInputProvisionedStorageInGiB
+        public int FileShareProvisioningRecommendationInputProvisionedStorageGiB
         {
             get
             {
-                return Properties.ProvisionedStorageInGiB;
+                return Properties.ProvisionedStorageGiB;
             }
         }
     }

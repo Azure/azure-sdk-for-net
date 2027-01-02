@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <summary> Initializes a new instance of <see cref="RwxStorageClassTypeProperties"/>. </summary>
         /// <param name="backingStorageClassName"> The backing storageclass used to create new storageclass. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="backingStorageClassName"/> is null. </exception>
-        public RwxStorageClassTypeProperties(string backingStorageClassName) : base(StorageClassType.Rwx)
+        public RwxStorageClassTypeProperties(string backingStorageClassName) : base(SCType.RWX)
         {
             Argument.AssertNotNull(backingStorageClassName, nameof(backingStorageClassName));
 
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="type"> Type of the storage class. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="backingStorageClassName"> The backing storageclass used to create new storageclass. </param>
-        internal RwxStorageClassTypeProperties(StorageClassType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string backingStorageClassName) : base(@type, additionalBinaryDataProperties)
+        internal RwxStorageClassTypeProperties(SCType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string backingStorageClassName) : base(@type, additionalBinaryDataProperties)
         {
             BackingStorageClassName = backingStorageClassName;
         }

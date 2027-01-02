@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -14,7 +13,7 @@ namespace Azure.Provisioning.ServiceNetworking
     /// <summary> Association Subnet. </summary>
     internal partial class AssociationSubnet : ProvisionableConstruct
     {
-        private BicepValue<ResourceIdentifier> _id;
+        private BicepValue<string> _id;
 
         /// <summary> Creates a new AssociationSubnet. </summary>
         public AssociationSubnet()
@@ -22,7 +21,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> Id
+        public BicepValue<string> Id
         {
             get
             {
@@ -40,7 +39,7 @@ namespace Azure.Provisioning.ServiceNetworking
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isRequired: true);
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isRequired: true);
             DefineAdditionalProperties();
         }
 

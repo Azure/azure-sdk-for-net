@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             BenefitType benefitType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            BillingBenefitsConditionalCreditProperties properties = default;
+            ConditionalCreditProperties properties = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("benefitType"u8))
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    properties = BillingBenefitsConditionalCreditProperties.DeserializeBillingBenefitsConditionalCreditProperties(prop.Value, options);
+                    properties = ConditionalCreditProperties.DeserializeConditionalCreditProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

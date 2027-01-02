@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             {
                 writer.WritePropertyName("loadBalancerConfigurations"u8);
                 writer.WriteStartArray();
-                foreach (AvailabilityGroupListenerLoadBalancerConfiguration item in LoadBalancerConfigurations)
+                foreach (LoadBalancerConfiguration item in LoadBalancerConfigurations)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -163,11 +163,11 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             }
             string provisioningState = default;
             string availabilityGroupName = default;
-            IList<AvailabilityGroupListenerLoadBalancerConfiguration> loadBalancerConfigurations = default;
+            IList<LoadBalancerConfiguration> loadBalancerConfigurations = default;
             IList<MultiSubnetIPConfiguration> multiSubnetIPConfigurations = default;
             bool? createDefaultAvailabilityGroupIfNotExist = default;
             int? port = default;
-            AvailabilityGroupConfiguration availabilityGroupConfiguration = default;
+            AgConfiguration availabilityGroupConfiguration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -187,10 +187,10 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    List<AvailabilityGroupListenerLoadBalancerConfiguration> array = new List<AvailabilityGroupListenerLoadBalancerConfiguration>();
+                    List<LoadBalancerConfiguration> array = new List<LoadBalancerConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AvailabilityGroupListenerLoadBalancerConfiguration.DeserializeAvailabilityGroupListenerLoadBalancerConfiguration(item, options));
+                        array.Add(LoadBalancerConfiguration.DeserializeLoadBalancerConfiguration(item, options));
                     }
                     loadBalancerConfigurations = array;
                     continue;
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
                     {
                         continue;
                     }
-                    availabilityGroupConfiguration = AvailabilityGroupConfiguration.DeserializeAvailabilityGroupConfiguration(prop.Value, options);
+                    availabilityGroupConfiguration = AgConfiguration.DeserializeAgConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             return new AvailabilityGroupListenerProperties(
                 provisioningState,
                 availabilityGroupName,
-                loadBalancerConfigurations ?? new ChangeTrackingList<AvailabilityGroupListenerLoadBalancerConfiguration>(),
+                loadBalancerConfigurations ?? new ChangeTrackingList<LoadBalancerConfiguration>(),
                 multiSubnetIPConfigurations ?? new ChangeTrackingList<MultiSubnetIPConfiguration>(),
                 createDefaultAvailabilityGroupIfNotExist,
                 port,

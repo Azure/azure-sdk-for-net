@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             string armSkuName = default;
             string benefitId = default;
             string benefitOrderId = default;
-            BillingAccountBenefitKind? benefitType = default;
+            BenefitKind? benefitType = default;
             DateTimeOffset? usageOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    benefitType = new BillingAccountBenefitKind(prop.Value.GetString());
+                    benefitType = new BenefitKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("usageDate"u8))

@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.Grafana.Models
         /// <summary> Initializes a new instance of <see cref="GrafanaIntegrations"/>. </summary>
         public GrafanaIntegrations()
         {
-            MonitorWorkspaceIntegrations = new ChangeTrackingList<MonitorWorkspaceIntegration>();
+            AzureMonitorWorkspaceIntegrations = new ChangeTrackingList<AzureMonitorWorkspaceIntegration>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GrafanaIntegrations"/>. </summary>
-        /// <param name="monitorWorkspaceIntegrations"></param>
+        /// <param name="azureMonitorWorkspaceIntegrations"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GrafanaIntegrations(IList<MonitorWorkspaceIntegration> monitorWorkspaceIntegrations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GrafanaIntegrations(IList<AzureMonitorWorkspaceIntegration> azureMonitorWorkspaceIntegrations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            MonitorWorkspaceIntegrations = monitorWorkspaceIntegrations;
+            AzureMonitorWorkspaceIntegrations = azureMonitorWorkspaceIntegrations;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Gets the MonitorWorkspaceIntegrations. </summary>
-        public IList<MonitorWorkspaceIntegration> MonitorWorkspaceIntegrations { get; } = new ChangeTrackingList<MonitorWorkspaceIntegration>();
+        /// <summary> Gets the AzureMonitorWorkspaceIntegrations. </summary>
+        public IList<AzureMonitorWorkspaceIntegration> AzureMonitorWorkspaceIntegrations { get; } = new ChangeTrackingList<AzureMonitorWorkspaceIntegration>();
     }
 }

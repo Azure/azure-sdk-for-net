@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
 
         /// <summary> Initializes a new instance of <see cref="SavingsPlanModelList"/>. </summary>
         /// <param name="value"> The SavingsPlanModel items on this page. </param>
-        internal SavingsPlanModelList(IEnumerable<BillingBenefitsSavingsPlanData> value)
+        internal SavingsPlanModelList(IEnumerable<SavingsPlanModelData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="value"> The SavingsPlanModel items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsPlanModelList(IList<BillingBenefitsSavingsPlanData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsPlanModelList(IList<SavingsPlanModelData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> The SavingsPlanModel items on this page. </summary>
-        public IList<BillingBenefitsSavingsPlanData> Value { get; }
+        public IList<SavingsPlanModelData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

@@ -14,24 +14,24 @@ namespace Azure.Provisioning.ContainerInstance
     internal partial class ContainerGroupPropertiesProperties : ProvisionableConstruct
     {
         private BicepValue<string> _provisioningState;
-        private BicepList<ContainerGroupSecretReference> _secretReferences;
-        private BicepList<ContainerInstanceContainer> _containers;
-        private BicepList<ContainerGroupImageRegistryCredential> _imageRegistryCredentials;
+        private BicepList<SecretReference> _secretReferences;
+        private BicepList<Container> _containers;
+        private BicepList<ImageRegistryCredential> _imageRegistryCredentials;
         private BicepValue<ContainerGroupRestartPolicy> _restartPolicy;
-        private ContainerGroupIPAddress _ipAddress;
-        private BicepValue<ContainerInstanceOperatingSystemType> _containerGroupOSType;
-        private BicepList<ContainerVolume> _volumes;
-        private ContainerGroupInstanceView _instanceView;
+        private IPAddress _ipAddress;
+        private BicepValue<OperatingSystemTypes> _osType;
+        private BicepList<Volume> _volumes;
+        private ContainerGroupPropertiesPropertiesInstanceView _instanceView;
         private ContainerGroupDiagnostics _diagnostics;
         private BicepList<ContainerGroupSubnetId> _subnetIds;
-        private ContainerGroupDnsConfiguration _dnsConfig;
+        private DnsConfiguration _dnsConfig;
         private BicepValue<ContainerGroupSku> _sku;
-        private ContainerGroupEncryptionProperties _encryptionProperties;
-        private BicepList<InitContainerDefinitionContent> _initContainers;
+        private EncryptionProperties _encryptionProperties;
+        private BicepList<InitContainerDefinition> _initContainers;
         private BicepList<DeploymentExtensionSpec> _extensions;
         private ConfidentialComputeProperties _confidentialComputeProperties;
         private BicepValue<ContainerGroupPriority> _priority;
-        private ContainerGroupIdentityAccessControlLevels _identityAcls;
+        private IdentityAcls _identityAcls;
         private ContainerGroupProfileReferenceDefinition _containerGroupProfile;
         private StandbyPoolProfileDefinition _standbyPoolProfile;
         private BicepValue<bool> _isCreatedFromStandbyPool;
@@ -52,7 +52,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the SecretReferences. </summary>
-        public BicepList<ContainerGroupSecretReference> SecretReferences
+        public BicepList<SecretReference> SecretReferences
         {
             get
             {
@@ -67,7 +67,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Containers. </summary>
-        public BicepList<ContainerInstanceContainer> Containers
+        public BicepList<Container> Containers
         {
             get
             {
@@ -82,7 +82,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the ImageRegistryCredentials. </summary>
-        public BicepList<ContainerGroupImageRegistryCredential> ImageRegistryCredentials
+        public BicepList<ImageRegistryCredential> ImageRegistryCredentials
         {
             get
             {
@@ -112,7 +112,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the IPAddress. </summary>
-        public ContainerGroupIPAddress IPAddress
+        public IPAddress IPAddress
         {
             get
             {
@@ -126,23 +126,23 @@ namespace Azure.Provisioning.ContainerInstance
             }
         }
 
-        /// <summary> Gets or sets the ContainerGroupOSType. </summary>
-        public BicepValue<ContainerInstanceOperatingSystemType> ContainerGroupOSType
+        /// <summary> Gets or sets the OSType. </summary>
+        public BicepValue<OperatingSystemTypes> OSType
         {
             get
             {
                 Initialize();
-                return _containerGroupOSType;
+                return _osType;
             }
             set
             {
                 Initialize();
-                _containerGroupOSType.Assign(value);
+                _osType.Assign(value);
             }
         }
 
         /// <summary> Gets or sets the Volumes. </summary>
-        public BicepList<ContainerVolume> Volumes
+        public BicepList<Volume> Volumes
         {
             get
             {
@@ -157,7 +157,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets the InstanceView. </summary>
-        public ContainerGroupInstanceView InstanceView
+        public ContainerGroupPropertiesPropertiesInstanceView InstanceView
         {
             get
             {
@@ -197,7 +197,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the DnsConfig. </summary>
-        public ContainerGroupDnsConfiguration DnsConfig
+        public DnsConfiguration DnsConfig
         {
             get
             {
@@ -227,7 +227,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the EncryptionProperties. </summary>
-        public ContainerGroupEncryptionProperties EncryptionProperties
+        public EncryptionProperties EncryptionProperties
         {
             get
             {
@@ -242,7 +242,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the InitContainers. </summary>
-        public BicepList<InitContainerDefinitionContent> InitContainers
+        public BicepList<InitContainerDefinition> InitContainers
         {
             get
             {
@@ -302,7 +302,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the IdentityAcls. </summary>
-        public ContainerGroupIdentityAccessControlLevels IdentityAcls
+        public IdentityAcls IdentityAcls
         {
             get
             {
@@ -357,7 +357,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the LogAnalytics. </summary>
-        public ContainerGroupLogAnalytics DiagnosticsLogAnalytics
+        public LogAnalytics DiagnosticsLogAnalytics
         {
             get
             {
@@ -395,24 +395,24 @@ namespace Azure.Provisioning.ContainerInstance
         {
             base.DefineProvisionableProperties();
             _provisioningState = DefineProperty<string>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
-            _secretReferences = DefineListProperty<ContainerGroupSecretReference>(nameof(SecretReferences), new string[] { "secretReferences" });
-            _containers = DefineListProperty<ContainerInstanceContainer>(nameof(Containers), new string[] { "containers" }, isRequired: true);
-            _imageRegistryCredentials = DefineListProperty<ContainerGroupImageRegistryCredential>(nameof(ImageRegistryCredentials), new string[] { "imageRegistryCredentials" });
+            _secretReferences = DefineListProperty<SecretReference>(nameof(SecretReferences), new string[] { "secretReferences" });
+            _containers = DefineListProperty<Container>(nameof(Containers), new string[] { "containers" }, isRequired: true);
+            _imageRegistryCredentials = DefineListProperty<ImageRegistryCredential>(nameof(ImageRegistryCredentials), new string[] { "imageRegistryCredentials" });
             _restartPolicy = DefineProperty<ContainerGroupRestartPolicy>(nameof(RestartPolicy), new string[] { "restartPolicy" });
-            _ipAddress = DefineModelProperty<ContainerGroupIPAddress>(nameof(IPAddress), new string[] { "ipAddress" });
-            _containerGroupOSType = DefineProperty<ContainerInstanceOperatingSystemType>(nameof(ContainerGroupOSType), new string[] { "osType" });
-            _volumes = DefineListProperty<ContainerVolume>(nameof(Volumes), new string[] { "volumes" });
-            _instanceView = DefineModelProperty<ContainerGroupInstanceView>(nameof(InstanceView), new string[] { "instanceView" }, isOutput: true);
+            _ipAddress = DefineModelProperty<IPAddress>(nameof(IPAddress), new string[] { "ipAddress" });
+            _osType = DefineProperty<OperatingSystemTypes>(nameof(OSType), new string[] { "osType" });
+            _volumes = DefineListProperty<Volume>(nameof(Volumes), new string[] { "volumes" });
+            _instanceView = DefineModelProperty<ContainerGroupPropertiesPropertiesInstanceView>(nameof(InstanceView), new string[] { "instanceView" }, isOutput: true);
             _diagnostics = DefineModelProperty<ContainerGroupDiagnostics>(nameof(Diagnostics), new string[] { "diagnostics" });
             _subnetIds = DefineListProperty<ContainerGroupSubnetId>(nameof(SubnetIds), new string[] { "subnetIds" });
-            _dnsConfig = DefineModelProperty<ContainerGroupDnsConfiguration>(nameof(DnsConfig), new string[] { "dnsConfig" });
+            _dnsConfig = DefineModelProperty<DnsConfiguration>(nameof(DnsConfig), new string[] { "dnsConfig" });
             _sku = DefineProperty<ContainerGroupSku>(nameof(Sku), new string[] { "sku" });
-            _encryptionProperties = DefineModelProperty<ContainerGroupEncryptionProperties>(nameof(EncryptionProperties), new string[] { "encryptionProperties" });
-            _initContainers = DefineListProperty<InitContainerDefinitionContent>(nameof(InitContainers), new string[] { "initContainers" });
+            _encryptionProperties = DefineModelProperty<EncryptionProperties>(nameof(EncryptionProperties), new string[] { "encryptionProperties" });
+            _initContainers = DefineListProperty<InitContainerDefinition>(nameof(InitContainers), new string[] { "initContainers" });
             _extensions = DefineListProperty<DeploymentExtensionSpec>(nameof(Extensions), new string[] { "extensions" });
             _confidentialComputeProperties = DefineModelProperty<ConfidentialComputeProperties>(nameof(ConfidentialComputeProperties), new string[] { "confidentialComputeProperties" });
             _priority = DefineProperty<ContainerGroupPriority>(nameof(Priority), new string[] { "priority" });
-            _identityAcls = DefineModelProperty<ContainerGroupIdentityAccessControlLevels>(nameof(IdentityAcls), new string[] { "identityAcls" });
+            _identityAcls = DefineModelProperty<IdentityAcls>(nameof(IdentityAcls), new string[] { "identityAcls" });
             _containerGroupProfile = DefineModelProperty<ContainerGroupProfileReferenceDefinition>(nameof(ContainerGroupProfile), new string[] { "containerGroupProfile" });
             _standbyPoolProfile = DefineModelProperty<StandbyPoolProfileDefinition>(nameof(StandbyPoolProfile), new string[] { "standbyPoolProfile" });
             _isCreatedFromStandbyPool = DefineProperty<bool>(nameof(IsCreatedFromStandbyPool), new string[] { "isCreatedFromStandbyPool" }, isOutput: true);

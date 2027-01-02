@@ -27,12 +27,12 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="ArizeAIObservabilityEval.ArizeAIObservabilityEvalOrganizationData"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalOrganizationData ArizeAIObservabilityEvalOrganizationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ArizeAIObservabilityEvalOrganizationProperties properties = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="ArizeAIObservabilityEval.OrganizationResourceData"/> instance for mocking. </returns>
+        public static OrganizationResourceData OrganizationResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OrganizationProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ArizeAIObservabilityEvalOrganizationData(
+            return new OrganizationResourceData(
                 id,
                 name,
                 resourceType,
@@ -49,14 +49,14 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="partnerDescription"> Description of the Organization's purpose. </param>
         /// <param name="singleSignOnProperties"> Single sign-on properties. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalOrganizationProperties"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalOrganizationProperties ArizeAIObservabilityEvalOrganizationProperties(ArizeAIObservabilityEvalMarketplaceDetails marketplace = default, ArizeAIObservabilityEvalUserDetails user = default, ArizeAIObservabilityEvalOfferProvisioningState? provisioningState = default, string partnerDescription = default, ArizeAIObservabilityEvalSingleSignOnPropertiesV2 singleSignOnProperties = default)
+        /// <returns> A new <see cref="Models.OrganizationProperties"/> instance for mocking. </returns>
+        public static OrganizationProperties OrganizationProperties(MarketplaceDetails marketplace = default, UserDetails user = default, ResourceProvisioningState? provisioningState = default, string partnerDescription = default, SingleSignOnPropertiesV2 singleSignOnProperties = default)
         {
-            return new ArizeAIObservabilityEvalOrganizationProperties(
+            return new OrganizationProperties(
                 marketplace,
                 user,
                 provisioningState,
-                partnerDescription is null ? default : new ArizeAIObservabilityEvalOfferPartnerProperties(partnerDescription, default),
+                partnerDescription is null ? default : new PartnerProperties(partnerDescription, default),
                 singleSignOnProperties,
                 default);
         }
@@ -65,10 +65,10 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
         /// <param name="subscriptionId"> Azure subscription id for the the marketplace offer is purchased from. </param>
         /// <param name="subscriptionStatus"> Marketplace subscription status. </param>
         /// <param name="offerDetails"> Offer details for the marketplace that is selected by the user. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalMarketplaceDetails"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalMarketplaceDetails ArizeAIObservabilityEvalMarketplaceDetails(string subscriptionId = default, ArizeAIObservabilityEvalMarketplaceSubscriptionStatus? subscriptionStatus = default, ArizeAIObservabilityEvalOfferDetails offerDetails = default)
+        /// <returns> A new <see cref="Models.MarketplaceDetails"/> instance for mocking. </returns>
+        public static MarketplaceDetails MarketplaceDetails(string subscriptionId = default, MarketplaceSubscriptionStatus? subscriptionStatus = default, OfferDetails offerDetails = default)
         {
-            return new ArizeAIObservabilityEvalMarketplaceDetails(subscriptionId, subscriptionStatus, offerDetails, default);
+            return new MarketplaceDetails(subscriptionId, subscriptionStatus, offerDetails, default);
         }
 
         /// <summary> Offer details for the marketplace that is selected by the user. </summary>
@@ -78,10 +78,10 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
         /// <param name="planName"> Plan Name for the marketplace offer. </param>
         /// <param name="termUnit"> Plan Display Name for the marketplace offer. </param>
         /// <param name="termId"> Plan Display Name for the marketplace offer. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalOfferDetails"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalOfferDetails ArizeAIObservabilityEvalOfferDetails(string publisherId = default, string offerId = default, string planId = default, string planName = default, string termUnit = default, string termId = default)
+        /// <returns> A new <see cref="Models.OfferDetails"/> instance for mocking. </returns>
+        public static OfferDetails OfferDetails(string publisherId = default, string offerId = default, string planId = default, string planName = default, string termUnit = default, string termId = default)
         {
-            return new ArizeAIObservabilityEvalOfferDetails(
+            return new OfferDetails(
                 publisherId,
                 offerId,
                 planId,
@@ -97,10 +97,10 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
         /// <param name="emailAddress"> Email address of the user. </param>
         /// <param name="upn"> User's principal name. </param>
         /// <param name="phoneNumber"> User's phone number. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalUserDetails"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalUserDetails ArizeAIObservabilityEvalUserDetails(string firstName = default, string lastName = default, string emailAddress = default, string upn = default, string phoneNumber = default)
+        /// <returns> A new <see cref="Models.UserDetails"/> instance for mocking. </returns>
+        public static UserDetails UserDetails(string firstName = default, string lastName = default, string emailAddress = default, string upn = default, string phoneNumber = default)
         {
-            return new ArizeAIObservabilityEvalUserDetails(
+            return new UserDetails(
                 firstName,
                 lastName,
                 emailAddress,
@@ -109,26 +109,18 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
                 default);
         }
 
-        /// <summary> Partner's specific Properties. </summary>
-        /// <param name="description"> Description of the Organization's purpose. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalOfferPartnerProperties"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalOfferPartnerProperties ArizeAIObservabilityEvalOfferPartnerProperties(string description = default)
-        {
-            return new ArizeAIObservabilityEvalOfferPartnerProperties(description, default);
-        }
-
         /// <summary> Properties specific to Single Sign On Resource. </summary>
         /// <param name="type"> Type of Single Sign-On mechanism being used. </param>
         /// <param name="state"> State of the Single Sign On for the resource. </param>
         /// <param name="enterpriseAppId"> AAD enterprise application Id used to setup SSO. </param>
         /// <param name="uri"> URL for SSO to be used by the partner to redirect the user to their system. </param>
         /// <param name="aadDomains"> List of AAD domains fetched from Microsoft Graph for user. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalSingleSignOnPropertiesV2"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalSingleSignOnPropertiesV2 ArizeAIObservabilityEvalSingleSignOnPropertiesV2(ArizeAIObservabilityEvalSingleSignOnType @type = default, ArizeAIObservabilityEvalSingleSignOnState? state = default, string enterpriseAppId = default, string uri = default, IEnumerable<string> aadDomains = default)
+        /// <returns> A new <see cref="Models.SingleSignOnPropertiesV2"/> instance for mocking. </returns>
+        public static SingleSignOnPropertiesV2 SingleSignOnPropertiesV2(SingleSignOnType @type = default, SingleSignOnStates? state = default, string enterpriseAppId = default, string uri = default, IEnumerable<string> aadDomains = default)
         {
             aadDomains ??= new ChangeTrackingList<string>();
 
-            return new ArizeAIObservabilityEvalSingleSignOnPropertiesV2(
+            return new SingleSignOnPropertiesV2(
                 @type,
                 state,
                 enterpriseAppId,
@@ -140,12 +132,12 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Models
         /// <summary> The type used for update operations of the Organization Resource. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.ArizeAIObservabilityEvalOrganizationPatch"/> instance for mocking. </returns>
-        public static ArizeAIObservabilityEvalOrganizationPatch ArizeAIObservabilityEvalOrganizationPatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="Models.OrganizationResourcePatch"/> instance for mocking. </returns>
+        public static OrganizationResourcePatch OrganizationResourcePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ArizeAIObservabilityEvalOrganizationPatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
+            return new OrganizationResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
     }
 }

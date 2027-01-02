@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
 {
     internal partial class Organizations
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<InformaticaOrganizationData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<InformaticaOrganizationResourceData>
         {
             private readonly Organizations _client;
             private readonly string _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<InformaticaOrganizationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<InformaticaOrganizationResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     {
                         yield break;
                     }
-                    InformaticaOrganizationListResult result = InformaticaOrganizationListResult.FromResponse(response);
+                    InformaticaOrganizationResourceListResult result = InformaticaOrganizationResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<InformaticaOrganizationData>.FromValues((IReadOnlyList<InformaticaOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<InformaticaOrganizationResourceData>.FromValues((IReadOnlyList<InformaticaOrganizationResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<InformaticaOrganizationData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<InformaticaOrganizationResourceData>
         {
             private readonly Organizations _client;
             private readonly string _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<InformaticaOrganizationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<InformaticaOrganizationResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<InformaticaOrganizationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<InformaticaOrganizationResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     {
                         yield break;
                     }
-                    InformaticaOrganizationListResult result = InformaticaOrganizationListResult.FromResponse(response);
+                    InformaticaOrganizationResourceListResult result = InformaticaOrganizationResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<InformaticaOrganizationData>.FromValues((IReadOnlyList<InformaticaOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<InformaticaOrganizationResourceData>.FromValues((IReadOnlyList<InformaticaOrganizationResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<InformaticaOrganizationData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<InformaticaOrganizationResourceData>
         {
             private readonly Organizations _client;
             private readonly string _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<InformaticaOrganizationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<InformaticaOrganizationResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -204,9 +204,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     {
                         yield break;
                     }
-                    InformaticaOrganizationListResult result = InformaticaOrganizationListResult.FromResponse(response);
+                    InformaticaOrganizationResourceListResult result = InformaticaOrganizationResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<InformaticaOrganizationData>.FromValues((IReadOnlyList<InformaticaOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<InformaticaOrganizationResourceData>.FromValues((IReadOnlyList<InformaticaOrganizationResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<InformaticaOrganizationData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<InformaticaOrganizationResourceData>
         {
             private readonly Organizations _client;
             private readonly string _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<InformaticaOrganizationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<InformaticaOrganizationResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<InformaticaOrganizationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<InformaticaOrganizationResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     {
                         yield break;
                     }
-                    InformaticaOrganizationListResult result = InformaticaOrganizationListResult.FromResponse(response);
+                    InformaticaOrganizationResourceListResult result = InformaticaOrganizationResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<InformaticaOrganizationData>.FromValues((IReadOnlyList<InformaticaOrganizationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<InformaticaOrganizationResourceData>.FromValues((IReadOnlyList<InformaticaOrganizationResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
@@ -65,6 +66,210 @@ namespace Azure.Data.AppConfiguration
         internal ClientDiagnostics ClientDiagnostics { get; }
 
         /// <summary>
+        /// [Protocol Method] Gets a list of key-values.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="key">
+        /// A filter used to match keys. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="label">
+        /// A filter used to match labels. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="after">
+        /// Instructs the server to return elements that appear after the element referred
+        /// to by the specified token.
+        /// </param>
+        /// <param name="acceptDatetime">
+        /// Requests the server to respond with the state of the resource at the specified
+        /// time.
+        /// </param>
+        /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
+        /// <param name="snapshot">
+        /// A filter used get key-values for a snapshot. The value should be the name of
+        /// the snapshot. Not valid when used with 'key' and 'label' filters.
+        /// </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="tags">
+        /// A filter used to query by tags. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Pageable<BinaryData> GetKeyValues(string key, string label, string syncToken, string after, string acceptDatetime, IEnumerable<SettingFields> @select, string snapshot, MatchConditions matchConditions, IEnumerable<string> tags, RequestContext context)
+        {
+            return new GetKeyValuesCollectionResult(
+                this,
+                key,
+                label,
+                syncToken,
+                after,
+                acceptDatetime,
+                @select,
+                snapshot,
+                matchConditions,
+                tags,
+                context,
+                "ConfigurationClient.GetKeyValues");
+        }
+
+        /// <summary>
+        /// [Protocol Method] Gets a list of key-values.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="key">
+        /// A filter used to match keys. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="label">
+        /// A filter used to match labels. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="after">
+        /// Instructs the server to return elements that appear after the element referred
+        /// to by the specified token.
+        /// </param>
+        /// <param name="acceptDatetime">
+        /// Requests the server to respond with the state of the resource at the specified
+        /// time.
+        /// </param>
+        /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
+        /// <param name="snapshot">
+        /// A filter used get key-values for a snapshot. The value should be the name of
+        /// the snapshot. Not valid when used with 'key' and 'label' filters.
+        /// </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="tags">
+        /// A filter used to query by tags. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual AsyncPageable<BinaryData> GetKeyValuesAsync(string key, string label, string syncToken, string after, string acceptDatetime, IEnumerable<SettingFields> @select, string snapshot, MatchConditions matchConditions, IEnumerable<string> tags, RequestContext context)
+        {
+            return new GetKeyValuesAsyncCollectionResult(
+                this,
+                key,
+                label,
+                syncToken,
+                after,
+                acceptDatetime,
+                @select,
+                snapshot,
+                matchConditions,
+                tags,
+                context,
+                "ConfigurationClient.GetKeyValues");
+        }
+
+        /// <summary> Gets a list of key-values. </summary>
+        /// <param name="key">
+        /// A filter used to match keys. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="label">
+        /// A filter used to match labels. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="after">
+        /// Instructs the server to return elements that appear after the element referred
+        /// to by the specified token.
+        /// </param>
+        /// <param name="acceptDatetime">
+        /// Requests the server to respond with the state of the resource at the specified
+        /// time.
+        /// </param>
+        /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
+        /// <param name="snapshot">
+        /// A filter used get key-values for a snapshot. The value should be the name of
+        /// the snapshot. Not valid when used with 'key' and 'label' filters.
+        /// </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="tags">
+        /// A filter used to query by tags. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Pageable<ConfigurationSetting> GetKeyValues(string key = default, string label = default, string syncToken = default, string after = default, string acceptDatetime = default, IEnumerable<SettingFields> @select = default, string snapshot = default, MatchConditions matchConditions = default, IEnumerable<string> tags = default, CancellationToken cancellationToken = default)
+        {
+            return new GetKeyValuesCollectionResultOfT(
+                this,
+                key,
+                label,
+                syncToken,
+                after,
+                acceptDatetime,
+                @select,
+                snapshot,
+                matchConditions: null,
+                tags: tags,
+                context: cancellationToken.ToRequestContext(),
+                "ConfigurationClient.GetKeyValues");
+        }
+
+        /// <summary> Gets a list of key-values. </summary>
+        /// <param name="key">
+        /// A filter used to match keys. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="label">
+        /// A filter used to match labels. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="after">
+        /// Instructs the server to return elements that appear after the element referred
+        /// to by the specified token.
+        /// </param>
+        /// <param name="acceptDatetime">
+        /// Requests the server to respond with the state of the resource at the specified
+        /// time.
+        /// </param>
+        /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
+        /// <param name="snapshot">
+        /// A filter used get key-values for a snapshot. The value should be the name of
+        /// the snapshot. Not valid when used with 'key' and 'label' filters.
+        /// </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="tags">
+        /// A filter used to query by tags. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual AsyncPageable<ConfigurationSetting> GetKeyValuesAsync(string key = default, string label = default, string syncToken = default, string after = default, string acceptDatetime = default, IEnumerable<SettingFields> @select = default, string snapshot = default, MatchConditions matchConditions = default, IEnumerable<string> tags = default, CancellationToken cancellationToken = default)
+        {
+            return new GetKeyValuesAsyncCollectionResultOfT(
+                this,
+                key,
+                label,
+                syncToken,
+                after,
+                acceptDatetime,
+                @select,
+                snapshot,
+                matchConditions: null,
+                tags: tags,
+                context: cancellationToken.ToRequestContext(),
+                "ConfigurationClient.GetKeyValues");
+        }
+
+        /// <summary>
         /// [Protocol Method] Gets a single key-value.
         /// <list type="bullet">
         /// <item>
@@ -76,7 +281,7 @@ namespace Azure.Data.AppConfiguration
         /// <param name="label"> The label of the key-value to retrieve. </param>
         /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
-        /// <param name="acceptDateTime">
+        /// <param name="acceptDatetime">
         /// Requests the server to respond with the state of the resource at the specified
         /// time.
         /// </param>
@@ -86,15 +291,19 @@ namespace Azure.Data.AppConfiguration
         /// https://aka.ms/azconfig/docs/keyvaluefiltering
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response GetConfigurationSetting(string key, string label, IEnumerable<SettingFields> @select, string syncToken, string acceptDateTime, MatchConditions matchConditions, IEnumerable<string> tags, RequestContext context)
+        public virtual Response GetKeyValue(string key, string label, IEnumerable<SettingFields> @select, string syncToken, string acceptDatetime, MatchConditions matchConditions, IEnumerable<string> tags, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.GetConfigurationSetting");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.GetKeyValue");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetConfigurationSettingRequest(key, label, @select, syncToken, acceptDateTime, matchConditions, tags, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreateGetKeyValueRequest(key, label, @select, syncToken, acceptDatetime, matchConditions, tags, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -116,7 +325,7 @@ namespace Azure.Data.AppConfiguration
         /// <param name="label"> The label of the key-value to retrieve. </param>
         /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
-        /// <param name="acceptDateTime">
+        /// <param name="acceptDatetime">
         /// Requests the server to respond with the state of the resource at the specified
         /// time.
         /// </param>
@@ -126,16 +335,110 @@ namespace Azure.Data.AppConfiguration
         /// https://aka.ms/azconfig/docs/keyvaluefiltering
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> GetConfigurationSettingAsync(string key, string label, IEnumerable<SettingFields> @select, string syncToken, string acceptDateTime, MatchConditions matchConditions, IEnumerable<string> tags, RequestContext context)
+        public virtual async Task<Response> GetKeyValueAsync(string key, string label, IEnumerable<SettingFields> @select, string syncToken, string acceptDatetime, MatchConditions matchConditions, IEnumerable<string> tags, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.GetConfigurationSetting");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.GetKeyValue");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetConfigurationSettingRequest(key, label, @select, syncToken, acceptDateTime, matchConditions, tags, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreateGetKeyValueRequest(key, label, @select, syncToken, acceptDatetime, matchConditions, tags, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary> Gets a single key-value. </summary>
+        /// <param name="key"> The key of the key-value. </param>
+        /// <param name="label"> The label of the key-value to retrieve. </param>
+        /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="acceptDatetime">
+        /// Requests the server to respond with the state of the resource at the specified
+        /// time.
+        /// </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="tags">
+        /// A filter used to query by tags. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<ConfigurationSetting> GetKeyValue(string key, string label = default, IEnumerable<SettingFields> @select = default, string syncToken = default, string acceptDatetime = default, MatchConditions matchConditions = default, IEnumerable<string> tags = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = GetKeyValue(key, label, @select, syncToken, acceptDatetime, matchConditions, tags, cancellationToken.ToRequestContext());
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
+        /// <summary> Gets a single key-value. </summary>
+        /// <param name="key"> The key of the key-value. </param>
+        /// <param name="label"> The label of the key-value to retrieve. </param>
+        /// <param name="select"> Used to select what fields are present in the returned resource(s). </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="acceptDatetime">
+        /// Requests the server to respond with the state of the resource at the specified
+        /// time.
+        /// </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="tags">
+        /// A filter used to query by tags. Syntax reference:
+        /// https://aka.ms/azconfig/docs/keyvaluefiltering
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<ConfigurationSetting>> GetKeyValueAsync(string key, string label = default, IEnumerable<SettingFields> @select = default, string syncToken = default, string acceptDatetime = default, MatchConditions matchConditions = default, IEnumerable<string> tags = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = await GetKeyValueAsync(key, label, @select, syncToken, acceptDatetime, matchConditions, tags, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
+        /// <summary>
+        /// [Protocol Method] Creates a key-value.
+        /// <list type="bullet">
+        /// <item>
+        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="key"> The key of the key-value to create. </param>
+        /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> Content-Type header. </param>
+        /// <param name="label"> The label of the key-value to create. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        /// <returns> The response returned from the service. </returns>
+        public virtual Response PutKeyValue(string key, RequestContent content, string contentType, string label = default, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
+        {
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.PutKeyValue");
+            scope.Start();
+            try
+            {
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreatePutKeyValueRequest(key, content, contentType, label, syncToken, matchConditions, context);
+                return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
             {
@@ -159,16 +462,21 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response SetConfigurationSettingInternal(string key, string contentType, RequestContent content = null, string label = default, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
+        public virtual async Task<Response> PutKeyValueAsync(string key, string contentType, RequestContent content, string label = default, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.SetConfigurationSettingInternal");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.PutKeyValue");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetConfigurationSettingInternalRequest(key, contentType, content, label, syncToken, matchConditions, context);
-                return Pipeline.ProcessMessage(message, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = this.CreatePutKeyValueRequest(key, contentType, content, label, syncToken, matchConditions, context);
+                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
             {
@@ -177,31 +485,66 @@ namespace Azure.Data.AppConfiguration
             }
         }
 
+        /// <summary> Creates a key-value. </summary>
+        /// <param name="key"> The key of the key-value to create. </param>
+        /// <param name="entity"> The key-value to create. </param>
+        /// <param name="contentType"> Content-Type header. </param>
+        /// <param name="label"> The label of the key-value to create. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        internal virtual Response<ConfigurationSetting> PutKeyValue(string key, ConfigurationSetting entity = default, PutKeyValueRequestContentType contentType, string label = default, string syncToken = default, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        {
+            Response result = PutKeyValue(key, entity, contentType.ToString(), label, syncToken, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
+        /// <summary> Creates a key-value. </summary>
+        /// <param name="key"> The key of the key-value to create. </param>
+        /// <param name="entity"> The key-value to create. </param>
+        /// <param name="contentType"> Content-Type header. </param>
+        /// <param name="label"> The label of the key-value to create. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        internal virtual async Task<Response<ConfigurationSetting>> PutKeyValueAsync(string key, ConfigurationSetting entity = default, PutKeyValueRequestContentType contentType, string label = default, string syncToken = default, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        {
+            Response result = await PutKeyValueAsync(key, contentType.ToString(), entity, label, syncToken, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
         /// <summary>
-        /// [Protocol Method] Creates a key-value.
+        /// [Protocol Method] Deletes a key-value.
         /// <list type="bullet">
         /// <item>
         /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="key"> The key of the key-value to create. </param>
-        /// <param name="contentType"> Content-Type header. </param>
-        /// <param name="content"> The content to send as the body of the request. </param>
-        /// <param name="label"> The label of the key-value to create. </param>
+        /// <param name="key"> The key of the key-value to delete. </param>
+        /// <param name="label"> The label of the key-value to delete. </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
-        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="ifMatch">
+        /// Used to perform an operation only if the targeted resource's etag matches the
+        /// value provided.
+        /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> SetConfigurationSettingInternalAsync(string key, string contentType, RequestContent content = null, string label = default, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
+        public virtual Response DeleteKeyValue(string key, string label, string syncToken, ETag? ifMatch, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.SetConfigurationSettingInternal");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteKeyValue");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateSetConfigurationSettingInternalRequest(key, contentType, content, label, syncToken, matchConditions, context);
-                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreateDeleteKeyValueRequest(key, label, syncToken, ifMatch, context);
+                return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
             {
@@ -226,16 +569,20 @@ namespace Azure.Data.AppConfiguration
         /// value provided.
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response DeleteConfigurationSetting(string key, string label, string syncToken, ETag? ifMatch, RequestContext context)
+        public virtual async Task<Response> DeleteKeyValueAsync(string key, string label, string syncToken, ETag? ifMatch, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteConfigurationSetting");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteKeyValue");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteConfigurationSettingRequest(key, label, syncToken, ifMatch, context);
-                return Pipeline.ProcessMessage(message, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreateDeleteKeyValueRequest(key, label, syncToken, ifMatch, context);
+                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
             {
@@ -244,14 +591,7 @@ namespace Azure.Data.AppConfiguration
             }
         }
 
-        /// <summary>
-        /// [Protocol Method] Deletes a key-value.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
+        /// <summary> Deletes a key-value. </summary>
         /// <param name="key"> The key of the key-value to delete. </param>
         /// <param name="label"> The label of the key-value to delete. </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
@@ -259,23 +599,42 @@ namespace Azure.Data.AppConfiguration
         /// Used to perform an operation only if the targeted resource's etag matches the
         /// value provided.
         /// </param>
-        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> DeleteConfigurationSettingAsync(string key, string label, string syncToken, ETag? ifMatch, RequestContext context)
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual NullableResponse<ConfigurationSetting> DeleteKeyValue(string key, string label = default, string syncToken = default, ETag? ifMatch = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteConfigurationSetting");
-            scope.Start();
-            try
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = DeleteKeyValue(key, label, syncToken, ifMatch, cancellationToken.ToRequestContext());
+            if (result.Status == 204)
             {
-                using HttpMessage message = CreateDeleteConfigurationSettingRequest(key, label, syncToken, ifMatch, context);
-                return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                return new NoValueResponse<ConfigurationSetting>(result);
             }
-            catch (Exception e)
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
+        /// <summary> Deletes a key-value. </summary>
+        /// <param name="key"> The key of the key-value to delete. </param>
+        /// <param name="label"> The label of the key-value to delete. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="ifMatch">
+        /// Used to perform an operation only if the targeted resource's etag matches the
+        /// value provided.
+        /// </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<NullableResponse<ConfigurationSetting>> DeleteKeyValueAsync(string key, string label = default, string syncToken = default, ETag? ifMatch = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = await DeleteKeyValueAsync(key, label, syncToken, ifMatch, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            if (result.Status == 204)
             {
-                scope.Failed(e);
-                throw;
+                return new NoValueResponse<ConfigurationSetting>(result);
             }
+            return Response.FromValue((ConfigurationSetting)result, result);
         }
 
         /// <summary>
@@ -291,14 +650,18 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response GetSnapshot(string name, IEnumerable<SnapshotFields> @select, string syncToken, MatchConditions matchConditions, RequestContext context)
+        public virtual Response GetSnapshot(string name, IEnumerable<SnapshotFields> @select, string syncToken, MatchConditions matchConditions, RequestContext context)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.GetSnapshot");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(name, nameof(name));
+
                 using HttpMessage message = CreateGetSnapshotRequest(name, @select, syncToken, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -322,14 +685,18 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> GetSnapshotAsync(string name, IEnumerable<SnapshotFields> @select, string syncToken, MatchConditions matchConditions, RequestContext context)
+        public virtual async Task<Response> GetSnapshotAsync(string name, IEnumerable<SnapshotFields> @select, string syncToken, MatchConditions matchConditions, RequestContext context)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.GetSnapshot");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(name, nameof(name));
+
                 using HttpMessage message = CreateGetSnapshotRequest(name, @select, syncToken, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -347,13 +714,19 @@ namespace Azure.Data.AppConfiguration
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="contentType"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Operation<BinaryData> CreateSnapshot(WaitUntil waitUntil, string name, string contentType, RequestContent content, string syncToken = default, RequestContext context = null)
+        public virtual Operation<BinaryData> CreateSnapshot(WaitUntil waitUntil, string name, string contentType, RequestContent content, string syncToken = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.CreateSnapshot");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(name, nameof(name));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+                Argument.AssertNotNull(content, nameof(content));
+
                 using HttpMessage message = CreateCreateSnapshotRequest(name, contentType, content, syncToken, context);
                 return ProtocolOperationHelpers.ProcessMessage(Pipeline, message, ClientDiagnostics, "ConfigurationClient.CreateSnapshot", OperationFinalStateVia.OriginalUri, context, waitUntil);
             }
@@ -371,13 +744,19 @@ namespace Azure.Data.AppConfiguration
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="contentType"/> or <paramref name="content"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Operation<BinaryData>> CreateSnapshotAsync(WaitUntil waitUntil, string name, string contentType, RequestContent content, string syncToken = default, RequestContext context = null)
+        public virtual async Task<Operation<BinaryData>> CreateSnapshotAsync(WaitUntil waitUntil, string name, string contentType, RequestContent content, string syncToken = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.CreateSnapshot");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(name, nameof(name));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+                Argument.AssertNotNull(content, nameof(content));
+
                 using HttpMessage message = CreateCreateSnapshotRequest(name, contentType, content, syncToken, context);
                 return await ProtocolOperationHelpers.ProcessMessageAsync(Pipeline, message, ClientDiagnostics, "ConfigurationClient.CreateSnapshot", OperationFinalStateVia.OriginalUri, context, waitUntil).ConfigureAwait(false);
             }
@@ -397,20 +776,26 @@ namespace Azure.Data.AppConfiguration
         /// </list>
         /// </summary>
         /// <param name="name"> The name of the key-value snapshot to update. </param>
-        /// <param name="contentType"> Content-Type header. </param>
         /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> Content-Type header. </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response UpdateSnapshotStatus(string name, string contentType, RequestContent content, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
+        public virtual Response UpdateSnapshot(string name, RequestContent content, string contentType, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.UpdateSnapshotStatus");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.UpdateSnapshot");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateSnapshotStatusRequest(name, contentType, content, syncToken, matchConditions, context);
+                Argument.AssertNotNullOrEmpty(name, nameof(name));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreateUpdateSnapshotRequest(name, content, contentType, syncToken, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -429,20 +814,26 @@ namespace Azure.Data.AppConfiguration
         /// </list>
         /// </summary>
         /// <param name="name"> The name of the key-value snapshot to update. </param>
-        /// <param name="contentType"> Content-Type header. </param>
         /// <param name="content"> The content to send as the body of the request. </param>
+        /// <param name="contentType"> Content-Type header. </param>
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> UpdateSnapshotStatusAsync(string name, string contentType, RequestContent content, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
+        public virtual async Task<Response> UpdateSnapshotAsync(string name, RequestContent content, string contentType, string syncToken = default, MatchConditions matchConditions = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.UpdateSnapshotStatus");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.UpdateSnapshot");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateUpdateSnapshotStatusRequest(name, contentType, content, syncToken, matchConditions, context);
+                Argument.AssertNotNullOrEmpty(name, nameof(name));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
+                using HttpMessage message = CreateUpdateSnapshotRequest(name, content, contentType, syncToken, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -465,15 +856,19 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response CreateReadOnlyLock(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
+        public virtual Response PutLock(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.CreateReadOnlyLock");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.PutLock");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateReadOnlyLockRequest(key, label, syncToken, matchConditions, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreatePutLockRequest(key, label, syncToken, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -496,15 +891,19 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> CreateReadOnlyLockAsync(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
+        public virtual async Task<Response> PutLockAsync(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.CreateReadOnlyLock");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.PutLock");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateCreateReadOnlyLockRequest(key, label, syncToken, matchConditions, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreatePutLockRequest(key, label, syncToken, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -512,6 +911,40 @@ namespace Azure.Data.AppConfiguration
                 scope.Failed(e);
                 throw;
             }
+        }
+
+        /// <summary> Locks a key-value. </summary>
+        /// <param name="key"> The key of the key-value to lock. </param>
+        /// <param name="label"> The label, if any, of the key-value to lock. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<ConfigurationSetting> PutLock(string key, string label = default, string syncToken = default, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = PutLock(key, label, syncToken, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
+        /// <summary> Locks a key-value. </summary>
+        /// <param name="key"> The key of the key-value to lock. </param>
+        /// <param name="label"> The label, if any, of the key-value to lock. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<ConfigurationSetting>> PutLockAsync(string key, string label = default, string syncToken = default, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = await PutLockAsync(key, label, syncToken, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((ConfigurationSetting)result, result);
         }
 
         /// <summary>
@@ -527,15 +960,19 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response DeleteReadOnlyLock(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
+        public virtual Response DeleteLock(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteReadOnlyLock");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteLock");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteReadOnlyLockRequest(key, label, syncToken, matchConditions, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreateDeleteLockRequest(key, label, syncToken, matchConditions, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -558,15 +995,19 @@ namespace Azure.Data.AppConfiguration
         /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
         /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> DeleteReadOnlyLockAsync(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
+        public virtual async Task<Response> DeleteLockAsync(string key, string label, string syncToken, MatchConditions matchConditions, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteReadOnlyLock");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConfigurationClient.DeleteLock");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateDeleteReadOnlyLockRequest(key, label, syncToken, matchConditions, context);
+                Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+                using HttpMessage message = CreateDeleteLockRequest(key, label, syncToken, matchConditions, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -574,6 +1015,40 @@ namespace Azure.Data.AppConfiguration
                 scope.Failed(e);
                 throw;
             }
+        }
+
+        /// <summary> Unlocks a key-value. </summary>
+        /// <param name="key"> The key of the key-value to unlock. </param>
+        /// <param name="label"> The label, if any, of the key-value to unlock. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual Response<ConfigurationSetting> DeleteLock(string key, string label = default, string syncToken = default, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = DeleteLock(key, label, syncToken, matchConditions, cancellationToken.ToRequestContext());
+            return Response.FromValue((ConfigurationSetting)result, result);
+        }
+
+        /// <summary> Unlocks a key-value. </summary>
+        /// <param name="key"> The key of the key-value to unlock. </param>
+        /// <param name="label"> The label, if any, of the key-value to unlock. </param>
+        /// <param name="syncToken"> Used to guarantee real-time consistency between requests. </param>
+        /// <param name="matchConditions"> The content to send as the request conditions of the request. </param>
+        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="key"/> is an empty string, and was expected to be non-empty. </exception>
+        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
+        public virtual async Task<Response<ConfigurationSetting>> DeleteLockAsync(string key, string label = default, string syncToken = default, MatchConditions matchConditions = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(key, nameof(key));
+
+            Response result = await DeleteLockAsync(key, label, syncToken, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((ConfigurationSetting)result, result);
         }
     }
 }

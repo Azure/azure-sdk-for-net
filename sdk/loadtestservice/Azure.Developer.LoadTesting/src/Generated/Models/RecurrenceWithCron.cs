@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Recurrence is set based on cron expression. </summary>
-    public partial class RecurrenceWithCron : LoadTestingRecurrence
+    public partial class RecurrenceWithCron : Recurrence
     {
         /// <summary> Initializes a new instance of <see cref="RecurrenceWithCron"/>. </summary>
         public RecurrenceWithCron() : base(RecurrenceFrequency.Cron)

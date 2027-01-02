@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> Represents the weight entity resolution model. </summary>
-    public partial class WeightResolution : ResolutionBase, IJsonModel<WeightResolution>
+    public partial class WeightResolution : BaseResolution, IJsonModel<WeightResolution>
     {
         /// <summary> Initializes a new instance of <see cref="WeightResolution"/> for deserialization. </summary>
         internal WeightResolution()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BaseResolution PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<WeightResolution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -92,7 +92,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BaseResolution JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<WeightResolution>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

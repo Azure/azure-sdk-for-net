@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.ExtendedLocations;
 
 namespace Azure.ResourceManager.ExtendedLocations.Models
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <summary> Initializes a new instance of <see cref="CustomLocationProperties"/>. </summary>
         public CustomLocationProperties()
         {
-            ClusterExtensionIds = new ChangeTrackingList<ResourceIdentifier>();
+            ClusterExtensionIds = new ChangeTrackingList<string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CustomLocationProperties"/>. </summary>
@@ -33,7 +32,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         /// <param name="namespace"> Kubernetes namespace that will be created on the specified cluster. </param>
         /// <param name="provisioningState"> Provisioning State for the Custom Location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomLocationProperties(CustomLocationAuthentication authentication, IList<ResourceIdentifier> clusterExtensionIds, string displayName, ResourceIdentifier hostResourceId, CustomLocationHostType? hostType, string @namespace, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomLocationProperties(CustomLocationPropertiesAuthentication authentication, IList<string> clusterExtensionIds, string displayName, string hostResourceId, HostType? hostType, string @namespace, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Authentication = authentication;
             ClusterExtensionIds = clusterExtensionIds;
@@ -46,19 +45,19 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
         }
 
         /// <summary> This is optional input that contains the authentication that should be used to generate the namespace. </summary>
-        public CustomLocationAuthentication Authentication { get; set; }
+        public CustomLocationPropertiesAuthentication Authentication { get; set; }
 
         /// <summary> Contains the reference to the add-on that contains charts to deploy CRDs and operators. </summary>
-        public IList<ResourceIdentifier> ClusterExtensionIds { get; } = new ChangeTrackingList<ResourceIdentifier>();
+        public IList<string> ClusterExtensionIds { get; } = new ChangeTrackingList<string>();
 
         /// <summary> Display name for the Custom Locations location. </summary>
         public string DisplayName { get; set; }
 
         /// <summary> Connected Cluster or AKS Cluster. The Custom Locations RP will perform a checkAccess API for listAdminCredentials permissions. </summary>
-        public ResourceIdentifier HostResourceId { get; set; }
+        public string HostResourceId { get; set; }
 
         /// <summary> Type of host the Custom Locations is referencing (Kubernetes, etc...). </summary>
-        public CustomLocationHostType? HostType { get; set; }
+        public HostType? HostType { get; set; }
 
         /// <summary> Kubernetes namespace that will be created on the specified cluster. </summary>
         public string Namespace { get; set; }

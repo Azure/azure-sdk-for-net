@@ -12,12 +12,12 @@ using Azure.ResourceManager.DataBox;
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> Request to validate export and import data details. </summary>
-    public partial class DataTransferDetailsValidationContent : DataBoxValidationInputContent
+    public partial class DataTransferDetailsValidationContent : ValidationInputContent
     {
         /// <summary> Initializes a new instance of <see cref="DataTransferDetailsValidationContent"/>. </summary>
         /// <param name="deviceType"> Device type. </param>
         /// <param name="transferType"> Type of the transfer. </param>
-        public DataTransferDetailsValidationContent(DataBoxSkuName deviceType, DataBoxJobTransferType transferType) : base(DataBoxValidationInputDiscriminator.ValidateDataTransferDetails)
+        public DataTransferDetailsValidationContent(DataBoxSkuName deviceType, DataBoxJobTransferType transferType) : base(ValidationInputDiscriminator.ValidateDataTransferDetails)
         {
             DataExportDetails = new ChangeTrackingList<DataExportDetails>();
             DataImportDetails = new ChangeTrackingList<DataImportDetails>();
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="deviceType"> Device type. </param>
         /// <param name="transferType"> Type of the transfer. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
-        internal DataTransferDetailsValidationContent(DataBoxValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<DataExportDetails> dataExportDetails, IList<DataImportDetails> dataImportDetails, DataBoxSkuName deviceType, DataBoxJobTransferType transferType, DeviceModelName? model) : base(validationType, additionalBinaryDataProperties)
+        internal DataTransferDetailsValidationContent(ValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<DataExportDetails> dataExportDetails, IList<DataImportDetails> dataImportDetails, DataBoxSkuName deviceType, DataBoxJobTransferType transferType, DeviceModelName? model) : base(validationType, additionalBinaryDataProperties)
         {
             DataExportDetails = dataExportDetails;
             DataImportDetails = dataImportDetails;

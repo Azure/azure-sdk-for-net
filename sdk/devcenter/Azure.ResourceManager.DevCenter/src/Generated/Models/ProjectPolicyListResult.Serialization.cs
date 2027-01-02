@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterProjectPolicyData item in Value)
+                foreach (ProjectPolicyData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterProjectPolicyData> value = default;
+            IReadOnlyList<ProjectPolicyData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterProjectPolicyData> array = new List<DevCenterProjectPolicyData>();
+                    List<ProjectPolicyData> array = new List<ProjectPolicyData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterProjectPolicyData.DeserializeDevCenterProjectPolicyData(item, options));
+                        array.Add(ProjectPolicyData.DeserializeProjectPolicyData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProjectPolicyListResult(value ?? new ChangeTrackingList<DevCenterProjectPolicyData>(), nextLink, additionalBinaryDataProperties);
+            return new ProjectPolicyListResult(value ?? new ChangeTrackingList<ProjectPolicyData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

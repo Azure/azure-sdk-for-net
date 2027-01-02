@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                 writer.WritePropertyName("name"u8);
                 writer.WriteStringValue(Name);
             }
-            if (Optional.IsDefined(QueryColumnType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(QueryColumnType);
+                writer.WriteStringValue(Type);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 return null;
             }
             string name = default;
-            string queryColumnType = default;
+            string @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("type"u8))
                 {
-                    queryColumnType = prop.Value.GetString();
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new QueryColumn(name, queryColumnType, additionalBinaryDataProperties);
+            return new QueryColumn(name, @type, additionalBinaryDataProperties);
         }
     }
 }

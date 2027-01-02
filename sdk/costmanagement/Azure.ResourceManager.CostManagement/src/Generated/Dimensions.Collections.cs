@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CostManagement
 {
     internal partial class Dimensions
     {
-        internal partial class GetDimensionsCollectionResultOfT : Pageable<CostManagementDimension>
+        internal partial class GetAllCollectionResultOfT : Pageable<Dimension>
         {
             private readonly Dimensions _client;
             private readonly string _scope;
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDimensionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Dimensions client used to send requests. </param>
             /// <param name="scope"> The scope associated with dimension operations. This includes '/subscriptions/{subscriptionId}/' for subscription scope, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resourceGroup scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for Billing Account scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/departments/{departmentId}' for Department scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/enrollmentAccounts/{enrollmentAccountId}' for EnrollmentAccount scope, '/providers/Microsoft.Management/managementGroups/{managementGroupId}' for Management Group scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for billingProfile scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/invoiceSections/{invoiceSectionId}' for invoiceSection scope, and 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}' specific for partners. </param>
             /// <param name="filter"> May be used to filter dimensions by properties/category, properties/usageStart, properties/usageEnd. Supported operators are 'eq','lt', 'gt', 'le', 'ge'. </param>
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDimensionsCollectionResultOfT(Dimensions client, string scope, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(Dimensions client, string scope, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _scope = scope;
@@ -51,11 +51,11 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDimensionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDimensionsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CostManagementDimension>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<Dimension>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -65,10 +65,10 @@ namespace Azure.ResourceManager.CostManagement
                     {
                         yield break;
                     }
-                    CostManagementDimensionsListResult result = CostManagementDimensionsListResult.FromResponse(response);
+                    DimensionsListResult result = DimensionsListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CostManagementDimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Dimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDimensionsRequest(nextLink, _scope, _filter, _expand, _skiptoken, _top, _context) : _client.CreateGetDimensionsRequest(_scope, _filter, _expand, _skiptoken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _scope, _filter, _expand, _skiptoken, _top, _context) : _client.CreateGetAllRequest(_scope, _filter, _expand, _skiptoken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetDimensionsAsyncCollectionResultOfT : AsyncPageable<CostManagementDimension>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<Dimension>
         {
             private readonly Dimensions _client;
             private readonly string _scope;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDimensionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Dimensions client used to send requests. </param>
             /// <param name="scope"> The scope associated with dimension operations. This includes '/subscriptions/{subscriptionId}/' for subscription scope, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resourceGroup scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for Billing Account scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/departments/{departmentId}' for Department scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/enrollmentAccounts/{enrollmentAccountId}' for EnrollmentAccount scope, '/providers/Microsoft.Management/managementGroups/{managementGroupId}' for Management Group scope, '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for billingProfile scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/invoiceSections/{invoiceSectionId}' for invoiceSection scope, and 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/customers/{customerId}' specific for partners. </param>
             /// <param name="filter"> May be used to filter dimensions by properties/category, properties/usageStart, properties/usageEnd. Supported operators are 'eq','lt', 'gt', 'le', 'ge'. </param>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDimensionsAsyncCollectionResultOfT(Dimensions client, string scope, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(Dimensions client, string scope, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _scope = scope;
@@ -128,11 +128,11 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDimensionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDimensionsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CostManagementDimension>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<Dimension>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CostManagementDimension>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<Dimension>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.CostManagement
                     {
                         yield break;
                     }
-                    CostManagementDimensionsListResult result = CostManagementDimensionsListResult.FromResponse(response);
+                    DimensionsListResult result = DimensionsListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CostManagementDimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Dimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDimensionsRequest(nextLink, _scope, _filter, _expand, _skiptoken, _top, _context) : _client.CreateGetDimensionsRequest(_scope, _filter, _expand, _skiptoken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _scope, _filter, _expand, _skiptoken, _top, _context) : _client.CreateGetAllRequest(_scope, _filter, _expand, _skiptoken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -190,7 +190,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class ByExternalCloudProviderTypeDimensionsCollectionResultOfT : Pageable<CostManagementDimension>
+        internal partial class ByExternalCloudProviderTypeCollectionResultOfT : Pageable<Dimension>
         {
             private readonly Dimensions _client;
             private readonly string _externalCloudProviderType;
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of ByExternalCloudProviderTypeDimensionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ByExternalCloudProviderTypeCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Dimensions client used to send requests. </param>
             /// <param name="externalCloudProviderType"> The external cloud provider type associated with dimension/query operations. This includes 'externalSubscriptions' for linked account and 'externalBillingAccounts' for consolidated account. </param>
             /// <param name="externalCloudProviderId"> This can be '{externalSubscriptionId}' for linked account or '{externalBillingAccountId}' for consolidated account used with dimension/query operations. </param>
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public ByExternalCloudProviderTypeDimensionsCollectionResultOfT(Dimensions client, string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ByExternalCloudProviderTypeCollectionResultOfT(Dimensions client, string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _externalCloudProviderType = externalCloudProviderType;
@@ -225,11 +225,11 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of ByExternalCloudProviderTypeDimensionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ByExternalCloudProviderTypeCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of ByExternalCloudProviderTypeDimensionsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CostManagementDimension>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of ByExternalCloudProviderTypeCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<Dimension>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -239,10 +239,10 @@ namespace Azure.ResourceManager.CostManagement
                     {
                         yield break;
                     }
-                    CostManagementDimensionsListResult result = CostManagementDimensionsListResult.FromResponse(response);
+                    DimensionsListResult result = DimensionsListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CostManagementDimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Dimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextByExternalCloudProviderTypeDimensionsRequest(nextLink, _externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context) : _client.CreateByExternalCloudProviderTypeDimensionsRequest(_externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextByExternalCloudProviderTypeRequest(nextLink, _externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context) : _client.CreateByExternalCloudProviderTypeRequest(_externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -270,7 +270,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT : AsyncPageable<CostManagementDimension>
+        internal partial class ByExternalCloudProviderTypeAsyncCollectionResultOfT : AsyncPageable<Dimension>
         {
             private readonly Dimensions _client;
             private readonly string _externalCloudProviderType;
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ByExternalCloudProviderTypeAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Dimensions client used to send requests. </param>
             /// <param name="externalCloudProviderType"> The external cloud provider type associated with dimension/query operations. This includes 'externalSubscriptions' for linked account and 'externalBillingAccounts' for consolidated account. </param>
             /// <param name="externalCloudProviderId"> This can be '{externalSubscriptionId}' for linked account or '{externalBillingAccountId}' for consolidated account used with dimension/query operations. </param>
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT(Dimensions client, string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ByExternalCloudProviderTypeAsyncCollectionResultOfT(Dimensions client, string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _externalCloudProviderType = externalCloudProviderType;
@@ -305,11 +305,11 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ByExternalCloudProviderTypeAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CostManagementDimension>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of ByExternalCloudProviderTypeAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<Dimension>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -317,7 +317,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CostManagementDimension>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<Dimension>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -327,10 +327,10 @@ namespace Azure.ResourceManager.CostManagement
                     {
                         yield break;
                     }
-                    CostManagementDimensionsListResult result = CostManagementDimensionsListResult.FromResponse(response);
+                    DimensionsListResult result = DimensionsListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CostManagementDimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Dimension>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -344,7 +344,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextByExternalCloudProviderTypeDimensionsRequest(nextLink, _externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context) : _client.CreateByExternalCloudProviderTypeDimensionsRequest(_externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextByExternalCloudProviderTypeRequest(nextLink, _externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context) : _client.CreateByExternalCloudProviderTypeRequest(_externalCloudProviderType, _externalCloudProviderId, _filter, _expand, _skiptoken, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

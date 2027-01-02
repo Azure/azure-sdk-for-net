@@ -134,14 +134,14 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 return null;
             }
             string appResourceGroup = default;
-            SapDeploymentType deploymentType = default;
+            SAPDeploymentType deploymentType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             NetworkConfiguration networkConfiguration = default;
             CentralServerConfiguration centralServer = default;
             ApplicationServerConfiguration applicationServer = default;
             DatabaseConfiguration databaseServer = default;
             HighAvailabilityConfiguration highAvailabilityConfig = default;
-            SapStorageConfiguration storageConfiguration = default;
+            StorageConfiguration storageConfiguration = default;
             ThreeTierCustomResourceNames customResourceNames = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 }
                 if (prop.NameEquals("deploymentType"u8))
                 {
-                    deploymentType = new SapDeploymentType(prop.Value.GetString());
+                    deploymentType = new SAPDeploymentType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkConfiguration"u8))
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     {
                         continue;
                     }
-                    storageConfiguration = SapStorageConfiguration.DeserializeSapStorageConfiguration(prop.Value, options);
+                    storageConfiguration = StorageConfiguration.DeserializeStorageConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("customResourceNames"u8))

@@ -25,9 +25,9 @@ namespace Azure.ResourceManager.SiteManager
     /// </summary>
     public partial class SubscriptionEdgeSiteResource : ArmResource
     {
-        private readonly ClientDiagnostics _subscriptionEdgeSiteClientDiagnostics;
-        private readonly SubscriptionEdgeSite _subscriptionEdgeSiteRestClient;
-        private readonly EdgeSiteData _data;
+        private readonly ClientDiagnostics _sitesBySubscriptionClientDiagnostics;
+        private readonly SitesBySubscription _sitesBySubscriptionRestClient;
+        private readonly SiteData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.Edge/sites";
 
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.SiteManager
         /// <summary> Initializes a new instance of <see cref="SubscriptionEdgeSiteResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal SubscriptionEdgeSiteResource(ArmClient client, EdgeSiteData data) : this(client, data.Id)
+        internal SubscriptionEdgeSiteResource(ArmClient client, SiteData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -51,8 +51,8 @@ namespace Azure.ResourceManager.SiteManager
         internal SubscriptionEdgeSiteResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string subscriptionEdgeSiteApiVersion);
-            _subscriptionEdgeSiteClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.SiteManager", ResourceType.Namespace, Diagnostics);
-            _subscriptionEdgeSiteRestClient = new SubscriptionEdgeSite(_subscriptionEdgeSiteClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, subscriptionEdgeSiteApiVersion ?? "2025-06-01");
+            _sitesBySubscriptionClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.SiteManager", ResourceType.Namespace, Diagnostics);
+            _sitesBySubscriptionRestClient = new SitesBySubscription(_sitesBySubscriptionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, subscriptionEdgeSiteApiVersion ?? "2025-06-01");
             ValidateResourceId(id);
         }
 
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.SiteManager
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual EdgeSiteData Data
+        public virtual SiteData Data
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.SiteManager
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<SubscriptionEdgeSiteResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _subscriptionEdgeSiteClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Get");
+            using DiagnosticScope scope = _sitesBySubscriptionClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Get");
             scope.Start();
             try
             {
@@ -123,9 +123,9 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionEdgeSiteRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
+                HttpMessage message = _sitesBySubscriptionRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<EdgeSiteData> response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                Response<SiteData> response = Response.FromValue(SiteData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.SiteManager
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<SubscriptionEdgeSiteResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _subscriptionEdgeSiteClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Get");
+            using DiagnosticScope scope = _sitesBySubscriptionClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Get");
             scope.Start();
             try
             {
@@ -171,9 +171,9 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionEdgeSiteRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
+                HttpMessage message = _sitesBySubscriptionRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<EdgeSiteData> response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                Response<SiteData> response = Response.FromValue(SiteData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -208,14 +208,14 @@ namespace Azure.ResourceManager.SiteManager
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="patch"> The resource properties to be updated. </param>
+        /// <param name="properties"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<SubscriptionEdgeSiteResource>> UpdateAsync(EdgeSitePatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
+        public virtual async Task<Response<SubscriptionEdgeSiteResource>> UpdateAsync(SiteUpdate properties, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(properties, nameof(properties));
 
-            using DiagnosticScope scope = _subscriptionEdgeSiteClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Update");
+            using DiagnosticScope scope = _sitesBySubscriptionClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Update");
             scope.Start();
             try
             {
@@ -223,9 +223,9 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionEdgeSiteRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.Name, EdgeSitePatch.ToRequestContent(patch), context);
+                HttpMessage message = _sitesBySubscriptionRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.Name, SiteUpdate.ToRequestContent(properties), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<EdgeSiteData> response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                Response<SiteData> response = Response.FromValue(SiteData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -260,14 +260,14 @@ namespace Azure.ResourceManager.SiteManager
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="patch"> The resource properties to be updated. </param>
+        /// <param name="properties"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<SubscriptionEdgeSiteResource> Update(EdgeSitePatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
+        public virtual Response<SubscriptionEdgeSiteResource> Update(SiteUpdate properties, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(properties, nameof(properties));
 
-            using DiagnosticScope scope = _subscriptionEdgeSiteClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Update");
+            using DiagnosticScope scope = _sitesBySubscriptionClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Update");
             scope.Start();
             try
             {
@@ -275,9 +275,9 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionEdgeSiteRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.Name, EdgeSitePatch.ToRequestContent(patch), context);
+                HttpMessage message = _sitesBySubscriptionRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.Name, SiteUpdate.ToRequestContent(properties), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<EdgeSiteData> response = Response.FromValue(EdgeSiteData.FromResponse(result), result);
+                Response<SiteData> response = Response.FromValue(SiteData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.SiteManager
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _subscriptionEdgeSiteClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Delete");
+            using DiagnosticScope scope = _sitesBySubscriptionClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Delete");
             scope.Start();
             try
             {
@@ -324,7 +324,7 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionEdgeSiteRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
+                HttpMessage message = _sitesBySubscriptionRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.SiteManager
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _subscriptionEdgeSiteClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Delete");
+            using DiagnosticScope scope = _sitesBySubscriptionClientDiagnostics.CreateScope("SubscriptionEdgeSiteResource.Delete");
             scope.Start();
             try
             {
@@ -375,7 +375,7 @@ namespace Azure.ResourceManager.SiteManager
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _subscriptionEdgeSiteRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
+                HttpMessage message = _sitesBySubscriptionRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());

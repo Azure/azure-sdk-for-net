@@ -11,7 +11,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure.Core;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     internal partial class Utf8JsonRequestContent : RequestContent
     {

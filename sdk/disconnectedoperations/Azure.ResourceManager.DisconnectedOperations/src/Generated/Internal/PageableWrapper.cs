@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     internal partial class PageableWrapper<T, U> : Pageable<U>
     {

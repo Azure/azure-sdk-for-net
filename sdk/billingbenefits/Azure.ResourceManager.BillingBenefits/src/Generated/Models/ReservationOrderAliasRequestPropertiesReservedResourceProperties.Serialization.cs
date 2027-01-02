@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsInstanceFlexibility? instanceFlexibility = default;
+            InstanceFlexibility? instanceFlexibility = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    instanceFlexibility = new BillingBenefitsInstanceFlexibility(prop.Value.GetString());
+                    instanceFlexibility = new InstanceFlexibility(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

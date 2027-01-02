@@ -13,6 +13,7 @@ using Azure.Security.KeyVault.Administration;
 
 namespace Azure.Security.KeyVault.Administration.Models
 {
+    /// <summary> Role assignment properties. </summary>
     internal partial class RoleAssignmentProperties : IJsonModel<RoleAssignmentProperties>
     {
         /// <summary> Initializes a new instance of <see cref="RoleAssignmentProperties"/> for deserialization. </summary>

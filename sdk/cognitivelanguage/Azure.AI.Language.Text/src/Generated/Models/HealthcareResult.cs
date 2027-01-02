@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Text
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> List of result objects for the processed Healthcare documents. </param>
-        internal HealthcareResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<HealthcareActionResult> documents)
+        internal HealthcareResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> List of result objects for the processed Healthcare documents. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthcareResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<HealthcareActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthcareResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Text
         public string ModelVersion { get; }
 
         /// <summary> List of result objects for the processed Healthcare documents. </summary>
-        public IList<HealthcareActionResult> Documents { get; }
+        public IList<HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage> Documents { get; }
     }
 }

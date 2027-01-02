@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     /// <summary>
     /// A class representing a collection of <see cref="DisconnectedOperationResource"/> and their operations.
@@ -26,8 +26,8 @@ namespace Azure.ResourceManager.DisconnectedOperations
     /// </summary>
     public partial class DisconnectedOperationCollection : ArmCollection, IEnumerable<DisconnectedOperationResource>, IAsyncEnumerable<DisconnectedOperationResource>
     {
-        private readonly ClientDiagnostics _disconnectedClientDiagnostics;
-        private readonly Disconnected _disconnectedRestClient;
+        private readonly ClientDiagnostics _disconnectedOperationsClientDiagnostics;
+        private readonly DisconnectedOperations _disconnectedOperationsRestClient;
 
         /// <summary> Initializes a new instance of DisconnectedOperationCollection for mocking. </summary>
         protected DisconnectedOperationCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.DisconnectedOperations
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal DisconnectedOperationCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _disconnectedClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DisconnectedOperations", DisconnectedOperationResource.ResourceType.Namespace, Diagnostics);
-            _disconnectedRestClient = new Disconnected(_disconnectedClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/disconnectedOperations", out string disconnectedApiVersionOverride) ? disconnectedApiVersionOverride : "2026-03-15");
+            _disconnectedOperationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._DisconnectedOperations", DisconnectedOperationResource.ResourceType.Namespace, Diagnostics);
+            _disconnectedOperationsRestClient = new DisconnectedOperations(_disconnectedOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Edge/disconnectedOperations", out string disconnectedOperationsApiVersionOverride) ? disconnectedOperationsApiVersionOverride : "2026-03-15");
             ValidateResourceId(id);
         }
 
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, DisconnectedOperationData.ToRequestContent(data), context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, DisconnectedOperationData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 DisconnectedOperationsArmOperation<DisconnectedOperationResource> operation = new DisconnectedOperationsArmOperation<DisconnectedOperationResource>(
                     new DisconnectedOperationResourceOperationSource(Client),
-                    _disconnectedClientDiagnostics,
+                    _disconnectedOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -148,11 +148,11 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, DisconnectedOperationData.ToRequestContent(data), context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, DisconnectedOperationData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 DisconnectedOperationsArmOperation<DisconnectedOperationResource> operation = new DisconnectedOperationsArmOperation<DisconnectedOperationResource>(
                     new DisconnectedOperationResourceOperationSource(Client),
-                    _disconnectedClientDiagnostics,
+                    _disconnectedOperationsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.Get");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.Get");
             scope.Start();
             try
             {
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DisconnectedOperationData> response = Response.FromValue(DisconnectedOperationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.Get");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.Get");
             scope.Start();
             try
             {
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DisconnectedOperationData> response = Response.FromValue(DisconnectedOperationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new Disconnected.GetByResourceGroupAsyncCollectionResultOfT(_disconnectedRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DisconnectedOperationCollection.GetAll"), data => new DisconnectedOperationResource(Client, data));
+            return new AsyncPageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new DisconnectedOperations.GetByResourceGroupAsyncCollectionResultOfT(_disconnectedOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DisconnectedOperationCollection.GetAll"), data => new DisconnectedOperationResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new Disconnected.GetByResourceGroupCollectionResultOfT(_disconnectedRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DisconnectedOperationCollection.GetAll"), data => new DisconnectedOperationResource(Client, data));
+            return new PageableWrapper<DisconnectedOperationData, DisconnectedOperationResource>(new DisconnectedOperations.GetByResourceGroupCollectionResultOfT(_disconnectedOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "DisconnectedOperationCollection.GetAll"), data => new DisconnectedOperationResource(Client, data));
         }
 
         /// <summary>
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.Exists");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.Exists");
             scope.Start();
             try
             {
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<DisconnectedOperationData> response = default;
@@ -406,7 +406,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.Exists");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.Exists");
             scope.Start();
             try
             {
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<DisconnectedOperationData> response = default;
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.GetIfExists");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<DisconnectedOperationData> response = default;
@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _disconnectedClientDiagnostics.CreateScope("DisconnectedOperationCollection.GetIfExists");
+            using DiagnosticScope scope = _disconnectedOperationsClientDiagnostics.CreateScope("DisconnectedOperationCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _disconnectedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
+                HttpMessage message = _disconnectedOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, name, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<DisconnectedOperationData> response = default;

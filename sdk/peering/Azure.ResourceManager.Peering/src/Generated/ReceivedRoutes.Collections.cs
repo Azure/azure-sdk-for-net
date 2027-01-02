@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Peering
 {
     internal partial class ReceivedRoutes
     {
-        internal partial class GetReceivedRoutesCollectionResultOfT : Pageable<PeeringReceivedRoute>
+        internal partial class GetByPeeringCollectionResultOfT : Pageable<PeeringReceivedRoute>
         {
             private readonly ReceivedRoutes _client;
             private readonly string _subscriptionId;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Peering
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetReceivedRoutesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByPeeringCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ReceivedRoutes client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="skipToken"> The optional page continuation token that is used in the event of paginated result. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetReceivedRoutesCollectionResultOfT(ReceivedRoutes client, string subscriptionId, string resourceGroupName, string peeringName, string prefix, string asPath, string originAsValidationState, string rpkiValidationState, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByPeeringCollectionResultOfT(ReceivedRoutes client, string subscriptionId, string resourceGroupName, string peeringName, string prefix, string asPath, string originAsValidationState, string rpkiValidationState, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -60,10 +60,10 @@ namespace Azure.ResourceManager.Peering
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetReceivedRoutesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByPeeringCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetReceivedRoutesCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByPeeringCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<PeeringReceivedRoute>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetReceivedRoutesRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context) : _client.CreateGetReceivedRoutesRequest(_subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByPeeringRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context) : _client.CreateGetByPeeringRequest(_subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.Peering
             }
         }
 
-        internal partial class GetReceivedRoutesAsyncCollectionResultOfT : AsyncPageable<PeeringReceivedRoute>
+        internal partial class GetByPeeringAsyncCollectionResultOfT : AsyncPageable<PeeringReceivedRoute>
         {
             private readonly ReceivedRoutes _client;
             private readonly string _subscriptionId;
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.Peering
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetReceivedRoutesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByPeeringAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ReceivedRoutes client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="skipToken"> The optional page continuation token that is used in the event of paginated result. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetReceivedRoutesAsyncCollectionResultOfT(ReceivedRoutes client, string subscriptionId, string resourceGroupName, string peeringName, string prefix, string asPath, string originAsValidationState, string rpkiValidationState, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByPeeringAsyncCollectionResultOfT(ReceivedRoutes client, string subscriptionId, string resourceGroupName, string peeringName, string prefix, string asPath, string originAsValidationState, string rpkiValidationState, string skipToken, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -145,10 +145,10 @@ namespace Azure.ResourceManager.Peering
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetReceivedRoutesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByPeeringAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetReceivedRoutesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByPeeringAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<PeeringReceivedRoute>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetReceivedRoutesRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context) : _client.CreateGetReceivedRoutesRequest(_subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByPeeringRequest(nextLink, _subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context) : _client.CreateGetByPeeringRequest(_subscriptionId, _resourceGroupName, _peeringName, _prefix, _asPath, _originAsValidationState, _rpkiValidationState, _skipToken, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

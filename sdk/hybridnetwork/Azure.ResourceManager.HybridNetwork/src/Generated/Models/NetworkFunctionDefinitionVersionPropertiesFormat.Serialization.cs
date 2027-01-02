@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
 {
     /// <summary>
     /// Network function definition version properties.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContainerizedNetworkFunctionDefinitionVersion"/> and <see cref="VirtualNetworkFunctionDefinitionVersion"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="ContainerizedNetworkFunctionDefinitionVersion"/> and <see cref="VirtualNetworkFunctionNetworkFunctionDefinitionVersion"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownNetworkFunctionDefinitionVersionPropertiesFormat))]
     public abstract partial class NetworkFunctionDefinitionVersionPropertiesFormat : IJsonModel<NetworkFunctionDefinitionVersionPropertiesFormat>
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     case "ContainerizedNetworkFunction":
                         return ContainerizedNetworkFunctionDefinitionVersion.DeserializeContainerizedNetworkFunctionDefinitionVersion(element, options);
                     case "VirtualNetworkFunction":
-                        return VirtualNetworkFunctionDefinitionVersion.DeserializeVirtualNetworkFunctionDefinitionVersion(element, options);
+                        return VirtualNetworkFunctionNetworkFunctionDefinitionVersion.DeserializeVirtualNetworkFunctionNetworkFunctionDefinitionVersion(element, options);
                 }
             }
             return UnknownNetworkFunctionDefinitionVersionPropertiesFormat.DeserializeUnknownNetworkFunctionDefinitionVersionPropertiesFormat(element, options);

@@ -23,9 +23,9 @@ namespace Azure.ResourceManager.CostManagement
     /// </summary>
     public partial class CostManagementViewsResource : ArmResource
     {
-        private readonly ClientDiagnostics _viewOperationGroupClientDiagnostics;
-        private readonly ViewOperationGroup _viewOperationGroupRestClient;
-        private readonly CostManagementViewData _data;
+        private readonly ClientDiagnostics _viewsClientDiagnostics;
+        private readonly Views _viewsRestClient;
+        private readonly ViewData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.CostManagement/views";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> Initializes a new instance of <see cref="CostManagementViewsResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal CostManagementViewsResource(ArmClient client, CostManagementViewData data) : this(client, data.Id)
+        internal CostManagementViewsResource(ArmClient client, ViewData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -49,8 +49,8 @@ namespace Azure.ResourceManager.CostManagement
         internal CostManagementViewsResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string costManagementViewsApiVersion);
-            _viewOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.CostManagement", ResourceType.Namespace, Diagnostics);
-            _viewOperationGroupRestClient = new ViewOperationGroup(_viewOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, costManagementViewsApiVersion ?? "2025-03-01");
+            _viewsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.CostManagement", ResourceType.Namespace, Diagnostics);
+            _viewsRestClient = new Views(_viewsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, costManagementViewsApiVersion ?? "2025-03-01");
             ValidateResourceId(id);
         }
 
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.CostManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual CostManagementViewData Data
+        public virtual ViewData Data
         {
             get
             {
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<CostManagementViewsResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _viewOperationGroupClientDiagnostics.CreateScope("CostManagementViewsResource.Get");
+            using DiagnosticScope scope = _viewsClientDiagnostics.CreateScope("CostManagementViewsResource.Get");
             scope.Start();
             try
             {
@@ -121,9 +121,9 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewOperationGroupRestClient.CreateGetByScopeRequest(Id.Parent.ToString(), Id.Name, context);
+                HttpMessage message = _viewsRestClient.CreateGetByScopeRequest(Id.Parent.ToString(), Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<CostManagementViewsResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _viewOperationGroupClientDiagnostics.CreateScope("CostManagementViewsResource.Get");
+            using DiagnosticScope scope = _viewsClientDiagnostics.CreateScope("CostManagementViewsResource.Get");
             scope.Start();
             try
             {
@@ -169,9 +169,9 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewOperationGroupRestClient.CreateGetByScopeRequest(Id.Parent.ToString(), Id.Name, context);
+                HttpMessage message = _viewsRestClient.CreateGetByScopeRequest(Id.Parent.ToString(), Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _viewOperationGroupClientDiagnostics.CreateScope("CostManagementViewsResource.Delete");
+            using DiagnosticScope scope = _viewsClientDiagnostics.CreateScope("CostManagementViewsResource.Delete");
             scope.Start();
             try
             {
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewOperationGroupRestClient.CreateDeleteByScopeRequest(Id.Parent.ToString(), Id.Name, context);
+                HttpMessage message = _viewsRestClient.CreateDeleteByScopeRequest(Id.Parent.ToString(), Id.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual ArmOperation Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _viewOperationGroupClientDiagnostics.CreateScope("CostManagementViewsResource.Delete");
+            using DiagnosticScope scope = _viewsClientDiagnostics.CreateScope("CostManagementViewsResource.Delete");
             scope.Start();
             try
             {
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewOperationGroupRestClient.CreateDeleteByScopeRequest(Id.Parent.ToString(), Id.Name, context);
+                HttpMessage message = _viewsRestClient.CreateDeleteByScopeRequest(Id.Parent.ToString(), Id.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
@@ -312,11 +312,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="data"> Parameters supplied to the CreateOrUpdate View operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual async Task<ArmOperation<CostManagementViewsResource>> UpdateAsync(WaitUntil waitUntil, CostManagementViewData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<CostManagementViewsResource>> UpdateAsync(WaitUntil waitUntil, ViewData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _viewOperationGroupClientDiagnostics.CreateScope("CostManagementViewsResource.Update");
+            using DiagnosticScope scope = _viewsClientDiagnostics.CreateScope("CostManagementViewsResource.Update");
             scope.Start();
             try
             {
@@ -324,9 +324,9 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewOperationGroupRestClient.CreateCreateOrUpdateByScopeRequest(Id.Parent.ToString(), Id.Name, CostManagementViewData.ToRequestContent(data), context);
+                HttpMessage message = _viewsRestClient.CreateCreateOrUpdateByScopeRequest(Id.Parent.ToString(), Id.Name, ViewData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 CostManagementArmOperation<CostManagementViewsResource> operation = new CostManagementArmOperation<CostManagementViewsResource>(Response.FromValue(new CostManagementViewsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -368,11 +368,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="data"> Parameters supplied to the CreateOrUpdate View operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual ArmOperation<CostManagementViewsResource> Update(WaitUntil waitUntil, CostManagementViewData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<CostManagementViewsResource> Update(WaitUntil waitUntil, ViewData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _viewOperationGroupClientDiagnostics.CreateScope("CostManagementViewsResource.Update");
+            using DiagnosticScope scope = _viewsClientDiagnostics.CreateScope("CostManagementViewsResource.Update");
             scope.Start();
             try
             {
@@ -380,9 +380,9 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewOperationGroupRestClient.CreateCreateOrUpdateByScopeRequest(Id.Parent.ToString(), Id.Name, CostManagementViewData.ToRequestContent(data), context);
+                HttpMessage message = _viewsRestClient.CreateCreateOrUpdateByScopeRequest(Id.Parent.ToString(), Id.Name, ViewData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 CostManagementArmOperation<CostManagementViewsResource> operation = new CostManagementArmOperation<CostManagementViewsResource>(Response.FromValue(new CostManagementViewsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);

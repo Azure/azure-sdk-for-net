@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.CertificateRegistration;
@@ -29,8 +30,8 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="domainVerificationToken"> Domain verification token. </param>
         /// <param name="validityInYears"> Duration in years (must be 1). </param>
         /// <param name="keySize"> Certificate key size. </param>
-        /// <param name="certificateProductType"> Certificate product type. </param>
-        /// <param name="isAutoRenew"> &lt;code&gt;true&lt;/code&gt; if the certificate should be automatically renewed when it expires; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="productType"> Certificate product type. </param>
+        /// <param name="autoRenew"> &lt;code&gt;true&lt;/code&gt; if the certificate should be automatically renewed when it expires; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="provisioningState"> Status of certificate order. </param>
         /// <param name="status"> Current order status. </param>
         /// <param name="signedCertificate"> Signed certificate. </param>
@@ -38,15 +39,15 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="intermediate"> Intermediate certificate. </param>
         /// <param name="root"> Root certificate. </param>
         /// <param name="serialNumber"> Current serial number of the certificate. </param>
-        /// <param name="lastCertificateIssuedOn"> Certificate last issuance time. </param>
+        /// <param name="lastCertificateIssuanceOn"> Certificate last issuance time. </param>
         /// <param name="expireOn"> Certificate expiration time. </param>
         /// <param name="isPrivateKeyExternal"> &lt;code&gt;true&lt;/code&gt; if private key is external; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="appServiceCertificateNotRenewableReasons"> Reasons why App Service Certificate is not renewable at the current moment. </param>
-        /// <param name="nextAutoRenewOn"> Time stamp when the certificate would be auto renewed next. </param>
+        /// <param name="nextAutoRenewalOn"> Time stamp when the certificate would be auto renewed next. </param>
         /// <param name="contact"> Contact info. </param>
         /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="CertificateRegistration.AppServiceCertificateOrderData"/> instance for mocking. </returns>
-        public static AppServiceCertificateOrderData AppServiceCertificateOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IDictionary<string, AppServiceCertificateProperties> certificates = default, string distinguishedName = default, string domainVerificationToken = default, int? validityInYears = default, int? keySize = default, CertificateProductType? certificateProductType = default, bool? isAutoRenew = default, CertificateRegistrationProvisioningState? provisioningState = default, CertificateOrderStatus? status = default, AppServiceCertificateDetails signedCertificate = default, string csr = default, AppServiceCertificateDetails intermediate = default, AppServiceCertificateDetails root = default, string serialNumber = default, DateTimeOffset? lastCertificateIssuedOn = default, DateTimeOffset? expireOn = default, bool? isPrivateKeyExternal = default, IEnumerable<AppServiceCertificateNotRenewableReason> appServiceCertificateNotRenewableReasons = default, DateTimeOffset? nextAutoRenewOn = default, CertificateOrderContact contact = default, string kind = default)
+        public static AppServiceCertificateOrderData AppServiceCertificateOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, IDictionary<string, AppServiceCertificate> certificates = default, string distinguishedName = default, string domainVerificationToken = default, int? validityInYears = default, int? keySize = default, CertificateProductType? productType = default, bool? autoRenew = default, ProvisioningState? provisioningState = default, CertificateOrderStatus? status = default, CertificateDetails signedCertificate = default, string csr = default, CertificateDetails intermediate = default, CertificateDetails root = default, string serialNumber = default, DateTimeOffset? lastCertificateIssuanceOn = default, DateTimeOffset? expireOn = default, bool? isPrivateKeyExternal = default, IEnumerable<ResourceNotRenewableReason> appServiceCertificateNotRenewableReasons = default, DateTimeOffset? nextAutoRenewalOn = default, CertificateOrderContact contact = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -57,14 +58,14 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                certificates is null && distinguishedName is null && domainVerificationToken is null && validityInYears is null && keySize is null && certificateProductType is null && isAutoRenew is null && provisioningState is null && status is null && signedCertificate is null && csr is null && intermediate is null && root is null && serialNumber is null && lastCertificateIssuedOn is null && expireOn is null && isPrivateKeyExternal is null && appServiceCertificateNotRenewableReasons is null && nextAutoRenewOn is null && contact is null ? default : new AppServiceCertificateOrderProperties(
-                    certificates ?? new ChangeTrackingDictionary<string, AppServiceCertificateProperties>(),
+                certificates is null && distinguishedName is null && domainVerificationToken is null && validityInYears is null && keySize is null && productType is null && autoRenew is null && provisioningState is null && status is null && signedCertificate is null && csr is null && intermediate is null && root is null && serialNumber is null && lastCertificateIssuanceOn is null && expireOn is null && isPrivateKeyExternal is null && appServiceCertificateNotRenewableReasons is null && nextAutoRenewalOn is null && contact is null ? default : new AppServiceCertificateOrderProperties(
+                    certificates ?? new ChangeTrackingDictionary<string, AppServiceCertificate>(),
                     distinguishedName,
                     domainVerificationToken,
                     validityInYears,
                     keySize,
-                    certificateProductType.GetValueOrDefault(),
-                    isAutoRenew,
+                    productType.GetValueOrDefault(),
+                    autoRenew,
                     provisioningState,
                     status,
                     signedCertificate,
@@ -72,11 +73,11 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     intermediate,
                     root,
                     serialNumber,
-                    lastCertificateIssuedOn,
+                    lastCertificateIssuanceOn,
                     expireOn,
                     isPrivateKeyExternal,
-                    (appServiceCertificateNotRenewableReasons ?? new ChangeTrackingList<AppServiceCertificateNotRenewableReason>()).ToList(),
-                    nextAutoRenewOn,
+                    (appServiceCertificateNotRenewableReasons ?? new ChangeTrackingList<ResourceNotRenewableReason>()).ToList(),
+                    nextAutoRenewalOn,
                     contact,
                     default),
                 kind,
@@ -87,10 +88,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="keyVaultId"> Key Vault resource Id. </param>
         /// <param name="keyVaultSecretName"> Key Vault secret name. </param>
         /// <param name="provisioningState"> Status of the Key Vault secret. </param>
-        /// <returns> A new <see cref="Models.AppServiceCertificateProperties"/> instance for mocking. </returns>
-        public static AppServiceCertificateProperties AppServiceCertificateProperties(ResourceIdentifier keyVaultId = default, string keyVaultSecretName = default, AppServiceVaultSecretStatus? provisioningState = default)
+        /// <returns> A new <see cref="Models.AppServiceCertificate"/> instance for mocking. </returns>
+        public static AppServiceCertificate AppServiceCertificate(string keyVaultId = default, string keyVaultSecretName = default, KeyVaultSecretStatus? provisioningState = default)
         {
-            return new AppServiceCertificateProperties(keyVaultId, keyVaultSecretName, provisioningState, default);
+            return new AppServiceCertificate(keyVaultId, keyVaultSecretName, provisioningState, default);
         }
 
         /// <summary> SSL certificate details. </summary>
@@ -103,10 +104,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="signatureAlgorithm"> Certificate Signature algorithm. </param>
         /// <param name="issuer"> Certificate Issuer. </param>
         /// <param name="rawData"> Raw certificate data. </param>
-        /// <returns> A new <see cref="Models.AppServiceCertificateDetails"/> instance for mocking. </returns>
-        public static AppServiceCertificateDetails AppServiceCertificateDetails(int? version = default, string serialNumber = default, string thumbprint = default, string subject = default, DateTimeOffset? notBefore = default, DateTimeOffset? notAfter = default, string signatureAlgorithm = default, string issuer = default, string rawData = default)
+        /// <returns> A new <see cref="Models.CertificateDetails"/> instance for mocking. </returns>
+        public static CertificateDetails CertificateDetails(int? version = default, string serialNumber = default, string thumbprint = default, string subject = default, DateTimeOffset? notBefore = default, DateTimeOffset? notAfter = default, string signatureAlgorithm = default, string issuer = default, string rawData = default)
         {
-            return new AppServiceCertificateDetails(
+            return new CertificateDetails(
                 version,
                 serialNumber,
                 thumbprint,
@@ -130,17 +131,17 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             return new CertificateOrderContact(email, nameFirst, nameLast, phone, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="certificates"> State of the Key Vault secret. </param>
         /// <param name="distinguishedName"> Certificate distinguished name. </param>
         /// <param name="domainVerificationToken"> Domain verification token. </param>
         /// <param name="validityInYears"> Duration in years (must be 1). </param>
         /// <param name="keySize"> Certificate key size. </param>
-        /// <param name="certificateProductType"> Certificate product type. </param>
-        /// <param name="isAutoRenew"> &lt;code&gt;true&lt;/code&gt; if the certificate should be automatically renewed when it expires; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="productType"> Certificate product type. </param>
+        /// <param name="autoRenew"> &lt;code&gt;true&lt;/code&gt; if the certificate should be automatically renewed when it expires; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="provisioningState"> Status of certificate order. </param>
         /// <param name="status"> Current order status. </param>
         /// <param name="signedCertificate"> Signed certificate. </param>
@@ -148,29 +149,29 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="intermediate"> Intermediate certificate. </param>
         /// <param name="root"> Root certificate. </param>
         /// <param name="serialNumber"> Current serial number of the certificate. </param>
-        /// <param name="lastCertificateIssuedOn"> Certificate last issuance time. </param>
+        /// <param name="lastCertificateIssuanceOn"> Certificate last issuance time. </param>
         /// <param name="expireOn"> Certificate expiration time. </param>
         /// <param name="isPrivateKeyExternal"> &lt;code&gt;true&lt;/code&gt; if private key is external; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
         /// <param name="appServiceCertificateNotRenewableReasons"> Reasons why App Service Certificate is not renewable at the current moment. </param>
-        /// <param name="nextAutoRenewOn"> Time stamp when the certificate would be auto renewed next. </param>
+        /// <param name="nextAutoRenewalOn"> Time stamp when the certificate would be auto renewed next. </param>
         /// <param name="contact"> Contact info. </param>
-        /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.AppServiceCertificateOrderPatch"/> instance for mocking. </returns>
-        public static AppServiceCertificateOrderPatch AppServiceCertificateOrderPatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, AppServiceCertificateProperties> certificates = default, string distinguishedName = default, string domainVerificationToken = default, int? validityInYears = default, int? keySize = default, CertificateProductType? certificateProductType = default, bool? isAutoRenew = default, CertificateRegistrationProvisioningState? provisioningState = default, CertificateOrderStatus? status = default, AppServiceCertificateDetails signedCertificate = default, string csr = default, AppServiceCertificateDetails intermediate = default, AppServiceCertificateDetails root = default, string serialNumber = default, DateTimeOffset? lastCertificateIssuedOn = default, DateTimeOffset? expireOn = default, bool? isPrivateKeyExternal = default, IEnumerable<AppServiceCertificateNotRenewableReason> appServiceCertificateNotRenewableReasons = default, DateTimeOffset? nextAutoRenewOn = default, CertificateOrderContact contact = default, string kind = default)
+        public static AppServiceCertificateOrderPatch AppServiceCertificateOrderPatch(string id = default, string name = default, string kind = default, string @type = default, IDictionary<string, AppServiceCertificate> certificates = default, string distinguishedName = default, string domainVerificationToken = default, int? validityInYears = default, int? keySize = default, CertificateProductType? productType = default, bool? autoRenew = default, ProvisioningState? provisioningState = default, CertificateOrderStatus? status = default, CertificateDetails signedCertificate = default, string csr = default, CertificateDetails intermediate = default, CertificateDetails root = default, string serialNumber = default, DateTimeOffset? lastCertificateIssuanceOn = default, DateTimeOffset? expireOn = default, bool? isPrivateKeyExternal = default, IEnumerable<ResourceNotRenewableReason> appServiceCertificateNotRenewableReasons = default, DateTimeOffset? nextAutoRenewalOn = default, CertificateOrderContact contact = default)
         {
             return new AppServiceCertificateOrderPatch(
                 id,
                 name,
-                resourceType,
-                systemData,
-                certificates is null && distinguishedName is null && domainVerificationToken is null && validityInYears is null && keySize is null && certificateProductType is null && isAutoRenew is null && provisioningState is null && status is null && signedCertificate is null && csr is null && intermediate is null && root is null && serialNumber is null && lastCertificateIssuedOn is null && expireOn is null && isPrivateKeyExternal is null && appServiceCertificateNotRenewableReasons is null && nextAutoRenewOn is null && contact is null ? default : new AppServiceCertificateOrderPatchResourceProperties(
-                    certificates ?? new ChangeTrackingDictionary<string, AppServiceCertificateProperties>(),
+                kind,
+                @type,
+                default,
+                certificates is null && distinguishedName is null && domainVerificationToken is null && validityInYears is null && keySize is null && productType is null && autoRenew is null && provisioningState is null && status is null && signedCertificate is null && csr is null && intermediate is null && root is null && serialNumber is null && lastCertificateIssuanceOn is null && expireOn is null && isPrivateKeyExternal is null && appServiceCertificateNotRenewableReasons is null && nextAutoRenewalOn is null && contact is null ? default : new AppServiceCertificateOrderPatchResourceProperties(
+                    certificates ?? new ChangeTrackingDictionary<string, AppServiceCertificate>(),
                     distinguishedName,
                     domainVerificationToken,
                     validityInYears,
                     keySize,
-                    certificateProductType.GetValueOrDefault(),
-                    isAutoRenew,
+                    productType.GetValueOrDefault(),
+                    autoRenew,
                     provisioningState,
                     status,
                     signedCertificate,
@@ -178,75 +179,80 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     intermediate,
                     root,
                     serialNumber,
-                    lastCertificateIssuedOn,
+                    lastCertificateIssuanceOn,
                     expireOn,
                     isPrivateKeyExternal,
-                    (appServiceCertificateNotRenewableReasons ?? new ChangeTrackingList<AppServiceCertificateNotRenewableReason>()).ToList(),
-                    nextAutoRenewOn,
+                    (appServiceCertificateNotRenewableReasons ?? new ChangeTrackingList<ResourceNotRenewableReason>()).ToList(),
+                    nextAutoRenewalOn,
                     contact,
-                    default),
-                kind,
-                default);
+                    default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Azure proxy only resource. This resource is not tracked by Azure Resource Manager. </summary>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <returns> A new <see cref="Models.ProxyOnlyResource"/> instance for mocking. </returns>
+        public static ProxyOnlyResource ProxyOnlyResource(string id = default, string name = default, string kind = default, string @type = default)
+        {
+            return new ProxyOnlyResource(id, name, kind, @type, default);
+        }
+
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="keySize"> Certificate Key Size. </param>
         /// <param name="delayExistingRevokeInHours"> Delay in hours to revoke existing certificate after the new certificate is issued. </param>
         /// <param name="csr"> Csr to be used for re-key operation. </param>
         /// <param name="isPrivateKeyExternal"> Should we change the ASC type (from managed private key to external private key and vice versa). </param>
-        /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.ReissueCertificateOrderContent"/> instance for mocking. </returns>
-        public static ReissueCertificateOrderContent ReissueCertificateOrderContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? keySize = default, int? delayExistingRevokeInHours = default, string csr = default, bool? isPrivateKeyExternal = default, string kind = default)
+        public static ReissueCertificateOrderContent ReissueCertificateOrderContent(string id = default, string name = default, string kind = default, string @type = default, int? keySize = default, int? delayExistingRevokeInHours = default, string csr = default, bool? isPrivateKeyExternal = default)
         {
             return new ReissueCertificateOrderContent(
                 id,
                 name,
-                resourceType,
-                systemData,
-                keySize is null && delayExistingRevokeInHours is null && csr is null && isPrivateKeyExternal is null ? default : new ReissueCertificateOrderRequestProperties(keySize, delayExistingRevokeInHours, csr, isPrivateKeyExternal, default),
                 kind,
-                default);
+                @type,
+                default,
+                keySize is null && delayExistingRevokeInHours is null && csr is null && isPrivateKeyExternal is null ? default : new ReissueCertificateOrderRequestProperties(keySize, delayExistingRevokeInHours, csr, isPrivateKeyExternal, default));
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="keySize"> Certificate Key Size. </param>
         /// <param name="csr"> Csr to be used for re-key operation. </param>
         /// <param name="isPrivateKeyExternal"> Should we change the ASC type (from managed private key to external private key and vice versa). </param>
-        /// <param name="kind"> Kind of resource. </param>
         /// <returns> A new <see cref="Models.RenewCertificateOrderContent"/> instance for mocking. </returns>
-        public static RenewCertificateOrderContent RenewCertificateOrderContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, int? keySize = default, string csr = default, bool? isPrivateKeyExternal = default, string kind = default)
+        public static RenewCertificateOrderContent RenewCertificateOrderContent(string id = default, string name = default, string kind = default, string @type = default, int? keySize = default, string csr = default, bool? isPrivateKeyExternal = default)
         {
             return new RenewCertificateOrderContent(
                 id,
                 name,
-                resourceType,
-                systemData,
-                keySize is null && csr is null && isPrivateKeyExternal is null ? default : new RenewCertificateOrderRequestProperties(keySize, csr, isPrivateKeyExternal, default),
                 kind,
-                default);
+                @type,
+                default,
+                keySize is null && csr is null && isPrivateKeyExternal is null ? default : new RenewCertificateOrderRequestProperties(keySize, csr, isPrivateKeyExternal, default));
         }
 
         /// <summary> Identifies an object. </summary>
         /// <param name="name"> Name of the object. </param>
-        /// <returns> A new <see cref="Models.AppServiceDomainNameIdentifier"/> instance for mocking. </returns>
-        public static AppServiceDomainNameIdentifier AppServiceDomainNameIdentifier(string name = default)
+        /// <returns> A new <see cref="Models.NameIdentifier"/> instance for mocking. </returns>
+        public static NameIdentifier NameIdentifier(string name = default)
         {
-            return new AppServiceDomainNameIdentifier(name, default);
+            return new NameIdentifier(name, default);
         }
 
         /// <summary> Site seal request. </summary>
-        /// <param name="isLightTheme"> If &lt;code&gt;true&lt;/code&gt; use the light color theme for site seal; otherwise, use the default color theme. </param>
+        /// <param name="lightTheme"> If &lt;code&gt;true&lt;/code&gt; use the light color theme for site seal; otherwise, use the default color theme. </param>
         /// <param name="locale"> Locale of site seal. </param>
         /// <returns> A new <see cref="Models.SiteSealContent"/> instance for mocking. </returns>
-        public static SiteSealContent SiteSealContent(bool? isLightTheme = default, string locale = default)
+        public static SiteSealContent SiteSealContent(bool? lightTheme = default, string locale = default)
         {
-            return new SiteSealContent(isLightTheme, locale, default);
+            return new SiteSealContent(lightTheme, locale, default);
         }
 
         /// <summary> Site seal. </summary>
@@ -268,11 +274,11 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
 
         /// <summary> SSL certificate email. </summary>
         /// <param name="emailId"> Email id. </param>
-        /// <param name="sentOn"> Time stamp. </param>
-        /// <returns> A new <see cref="Models.AppServiceCertificateEmail"/> instance for mocking. </returns>
-        public static AppServiceCertificateEmail AppServiceCertificateEmail(string emailId = default, DateTimeOffset? sentOn = default)
+        /// <param name="timeStamp"> Time stamp. </param>
+        /// <returns> A new <see cref="Models.CertificateEmail"/> instance for mocking. </returns>
+        public static CertificateEmail CertificateEmail(string emailId = default, DateTimeOffset? timeStamp = default)
         {
-            return new AppServiceCertificateEmail(emailId, sentOn, default);
+            return new CertificateEmail(emailId, timeStamp, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -285,42 +291,40 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="keyVaultSecretName"> Key Vault secret name. </param>
         /// <param name="provisioningState"> Status of the Key Vault secret. </param>
         /// <param name="kind"> Kind of resource. </param>
-        /// <returns> A new <see cref="CertificateRegistration.AppServiceCertificateData"/> instance for mocking. </returns>
-        public static AppServiceCertificateData AppServiceCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier keyVaultId = default, string keyVaultSecretName = default, AppServiceVaultSecretStatus? provisioningState = default, string kind = default)
+        /// <returns> A new <see cref="CertificateRegistration.AppServiceCertificateResourceData"/> instance for mocking. </returns>
+        public static AppServiceCertificateResourceData AppServiceCertificateResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string keyVaultId = default, string keyVaultSecretName = default, KeyVaultSecretStatus? provisioningState = default, string kind = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AppServiceCertificateData(
+            return new AppServiceCertificateResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                keyVaultId is null && keyVaultSecretName is null && provisioningState is null ? default : new AppServiceCertificateProperties(keyVaultId, keyVaultSecretName, provisioningState, default),
+                keyVaultId is null && keyVaultSecretName is null && provisioningState is null ? default : new AppServiceCertificate(keyVaultId, keyVaultSecretName, provisioningState, default),
                 kind,
                 default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="keyVaultId"> Key Vault resource Id. </param>
         /// <param name="keyVaultSecretName"> Key Vault secret name. </param>
         /// <param name="provisioningState"> Status of the Key Vault secret. </param>
-        /// <param name="kind"> Kind of resource. </param>
-        /// <returns> A new <see cref="Models.AppServiceCertificatePatch"/> instance for mocking. </returns>
-        public static AppServiceCertificatePatch AppServiceCertificatePatch(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResourceIdentifier keyVaultId = default, string keyVaultSecretName = default, AppServiceVaultSecretStatus? provisioningState = default, string kind = default)
+        /// <returns> A new <see cref="Models.AppServiceCertificateResourcePatch"/> instance for mocking. </returns>
+        public static AppServiceCertificateResourcePatch AppServiceCertificateResourcePatch(string id = default, string name = default, string kind = default, string @type = default, string keyVaultId = default, string keyVaultSecretName = default, KeyVaultSecretStatus? provisioningState = default)
         {
-            return new AppServiceCertificatePatch(
+            return new AppServiceCertificateResourcePatch(
                 id,
                 name,
-                resourceType,
-                systemData,
-                keyVaultId is null && keyVaultSecretName is null && provisioningState is null ? default : new AppServiceCertificateProperties(keyVaultId, keyVaultSecretName, provisioningState, default),
                 kind,
-                default);
+                @type,
+                default,
+                keyVaultId is null && keyVaultSecretName is null && provisioningState is null ? default : new AppServiceCertificate(keyVaultId, keyVaultSecretName, provisioningState, default));
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -333,17 +337,17 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="dataProvidersMetadata"> Additional configuration for different data providers to be used by the UI. </param>
         /// <param name="suggestedUtterances"> Suggested utterances where the detector can be applicable. </param>
         /// <param name="kind"> Kind of resource. </param>
-        /// <returns> A new <see cref="CertificateRegistration.AppServiceDetectorData"/> instance for mocking. </returns>
-        public static AppServiceDetectorData AppServiceDetectorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppServiceDetectorInfo metadata = default, IEnumerable<DiagnosticDataset> dataset = default, DetectorStatusInfo status = default, IEnumerable<DataProviderMetadata> dataProvidersMetadata = default, QueryUtterancesResults suggestedUtterances = default, string kind = default)
+        /// <returns> A new <see cref="CertificateRegistration.DetectorResultData"/> instance for mocking. </returns>
+        public static DetectorResultData DetectorResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DetectorInfo metadata = default, IEnumerable<DiagnosticData> dataset = default, Status status = default, IEnumerable<DataProviderMetadata> dataProvidersMetadata = default, QueryUtterancesResults suggestedUtterances = default, string kind = default)
         {
-            return new AppServiceDetectorData(
+            return new DetectorResultData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 metadata is null && dataset is null && status is null && dataProvidersMetadata is null && suggestedUtterances is null ? default : new DetectorResponseProperties(
                     metadata,
-                    (dataset ?? new ChangeTrackingList<DiagnosticDataset>()).ToList(),
+                    (dataset ?? new ChangeTrackingList<DiagnosticData>()).ToList(),
                     status,
                     (dataProvidersMetadata ?? new ChangeTrackingList<DataProviderMetadata>()).ToList(),
                     suggestedUtterances,
@@ -362,19 +366,19 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="analysisType"> Analysis Types for which this detector should apply to. </param>
         /// <param name="type"> Whether this detector is an Analysis Detector or not. </param>
         /// <param name="score"> Defines score of a detector to power ML based matching. </param>
-        /// <returns> A new <see cref="Models.AppServiceDetectorInfo"/> instance for mocking. </returns>
-        public static AppServiceDetectorInfo AppServiceDetectorInfo(string id = default, string name = default, string description = default, string author = default, string category = default, IEnumerable<DetectorSupportTopic> supportTopicList = default, IEnumerable<string> analysisType = default, AppServiceDetectorType? @type = default, float? score = default)
+        /// <returns> A new <see cref="Models.DetectorInfo"/> instance for mocking. </returns>
+        public static DetectorInfo DetectorInfo(string id = default, string name = default, string description = default, string author = default, string category = default, IEnumerable<SupportTopic> supportTopicList = default, IEnumerable<string> analysisType = default, DetectorType? @type = default, float? score = default)
         {
-            supportTopicList ??= new ChangeTrackingList<DetectorSupportTopic>();
+            supportTopicList ??= new ChangeTrackingList<SupportTopic>();
             analysisType ??= new ChangeTrackingList<string>();
 
-            return new AppServiceDetectorInfo(
+            return new DetectorInfo(
                 id,
                 name,
                 description,
                 author,
                 category,
-                (supportTopicList ?? new ChangeTrackingList<DetectorSupportTopic>()).ToList(),
+                (supportTopicList ?? new ChangeTrackingList<SupportTopic>()).ToList(),
                 (analysisType ?? new ChangeTrackingList<string>()).ToList(),
                 @type,
                 score,
@@ -384,61 +388,61 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <summary> Defines a unique Support Topic. </summary>
         /// <param name="id"> Support Topic Id. </param>
         /// <param name="pesId"> Unique resource Id. </param>
-        /// <returns> A new <see cref="Models.DetectorSupportTopic"/> instance for mocking. </returns>
-        public static DetectorSupportTopic DetectorSupportTopic(string id = default, ResourceIdentifier pesId = default)
+        /// <returns> A new <see cref="Models.SupportTopic"/> instance for mocking. </returns>
+        public static SupportTopic SupportTopic(string id = default, string pesId = default)
         {
-            return new DetectorSupportTopic(id, pesId, default);
+            return new SupportTopic(id, pesId, default);
         }
 
         /// <summary> Set of data with rendering instructions. </summary>
         /// <param name="table"> Data in table form. </param>
         /// <param name="renderingProperties"> Properties that describe how the table should be rendered. </param>
-        /// <returns> A new <see cref="Models.DiagnosticDataset"/> instance for mocking. </returns>
-        public static DiagnosticDataset DiagnosticDataset(DiagnosticDataTableObject table = default, DiagnosticDataRendering renderingProperties = default)
+        /// <returns> A new <see cref="Models.DiagnosticData"/> instance for mocking. </returns>
+        public static DiagnosticData DiagnosticData(DataTableResponseObject table = default, Rendering renderingProperties = default)
         {
-            return new DiagnosticDataset(table, renderingProperties, default);
+            return new DiagnosticData(table, renderingProperties, default);
         }
 
         /// <summary> Data Table which defines columns and raw row values. </summary>
         /// <param name="tableName"> Name of the table. </param>
         /// <param name="columns"> List of columns with data types. </param>
         /// <param name="rows"> Raw row values. </param>
-        /// <returns> A new <see cref="Models.DiagnosticDataTableObject"/> instance for mocking. </returns>
-        public static DiagnosticDataTableObject DiagnosticDataTableObject(string tableName = default, IEnumerable<DiagnosticDataTableColumn> columns = default, IEnumerable<IList<string>> rows = default)
+        /// <returns> A new <see cref="Models.DataTableResponseObject"/> instance for mocking. </returns>
+        public static DataTableResponseObject DataTableResponseObject(string tableName = default, IEnumerable<DataTableResponseColumn> columns = default, IEnumerable<IList<string>> rows = default)
         {
-            columns ??= new ChangeTrackingList<DiagnosticDataTableColumn>();
+            columns ??= new ChangeTrackingList<DataTableResponseColumn>();
             rows ??= new ChangeTrackingList<IList<string>>();
 
-            return new DiagnosticDataTableObject(tableName, (columns ?? new ChangeTrackingList<DiagnosticDataTableColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<string>>()).ToList(), default);
+            return new DataTableResponseObject(tableName, (columns ?? new ChangeTrackingList<DataTableResponseColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<string>>()).ToList(), default);
         }
 
         /// <summary> Column definition. </summary>
         /// <param name="columnName"> Name of the column. </param>
         /// <param name="dataType"> Data type which looks like 'String' or 'Int32'. </param>
         /// <param name="columnType"> Column Type. </param>
-        /// <returns> A new <see cref="Models.DiagnosticDataTableColumn"/> instance for mocking. </returns>
-        public static DiagnosticDataTableColumn DiagnosticDataTableColumn(string columnName = default, string dataType = default, string columnType = default)
+        /// <returns> A new <see cref="Models.DataTableResponseColumn"/> instance for mocking. </returns>
+        public static DataTableResponseColumn DataTableResponseColumn(string columnName = default, string dataType = default, string columnType = default)
         {
-            return new DiagnosticDataTableColumn(columnName, dataType, columnType, default);
+            return new DataTableResponseColumn(columnName, dataType, columnType, default);
         }
 
         /// <summary> Instructions for rendering the data. </summary>
         /// <param name="type"> Rendering Type. </param>
         /// <param name="title"> Title of data. </param>
         /// <param name="description"> Description of the data that will help it be interpreted. </param>
-        /// <returns> A new <see cref="Models.DiagnosticDataRendering"/> instance for mocking. </returns>
-        public static DiagnosticDataRendering DiagnosticDataRendering(DiagnosticDataRenderingType? @type = default, string title = default, string description = default)
+        /// <returns> A new <see cref="Models.Rendering"/> instance for mocking. </returns>
+        public static Rendering Rendering(RenderingType? @type = default, string title = default, string description = default)
         {
-            return new DiagnosticDataRendering(@type, title, description, default);
+            return new Rendering(@type, title, description, default);
         }
 
         /// <summary> Identify the status of the most severe insight generated by the detector. </summary>
         /// <param name="message"> Descriptive message. </param>
         /// <param name="statusId"> Level of the most severe insight generated by the detector. </param>
-        /// <returns> A new <see cref="Models.DetectorStatusInfo"/> instance for mocking. </returns>
-        public static DetectorStatusInfo DetectorStatusInfo(string message = default, DetectorInsightStatus? statusId = default)
+        /// <returns> A new <see cref="Models.Status"/> instance for mocking. </returns>
+        public static Status Status(string message = default, InsightStatus? statusId = default)
         {
-            return new DetectorStatusInfo(message, statusId, default);
+            return new Status(message, statusId, default);
         }
 
         /// <summary> Additional configuration for a data providers. </summary>
@@ -450,17 +454,6 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             propertyBag ??= new ChangeTrackingList<DataProviderKeyValuePair>();
 
             return new DataProviderMetadata(providerName, (propertyBag ?? new ChangeTrackingList<DataProviderKeyValuePair>()).ToList(), default);
-        }
-
-        /// <summary> The DataProviderKeyValuePair. </summary>
-        /// <param name="key"></param>
-        /// <param name="value"> Any object. </param>
-        /// <returns> A new <see cref="Models.DataProviderKeyValuePair"/> instance for mocking. </returns>
-        public static DataProviderKeyValuePair DataProviderKeyValuePair(string key = default, IReadOnlyDictionary<string, string> value = default)
-        {
-            value ??= new ChangeTrackingDictionary<string, string>();
-
-            return new DataProviderKeyValuePair(key, value ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Suggested utterances where the detector can be applicable. </summary>
@@ -493,6 +486,236 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             links ??= new ChangeTrackingList<string>();
 
             return new SampleUtterance(text, (links ?? new ChangeTrackingList<string>()).ToList(), qid, default);
+        }
+
+        /// <summary> SSL certificate purchase order. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="certificates"></param>
+        /// <param name="distinguishedName"> Certificate distinguished name. </param>
+        /// <param name="domainVerificationToken"> Domain verification token. </param>
+        /// <param name="validityInYears"> Duration in years (must be 1). </param>
+        /// <param name="keySize"> Certificate key size. </param>
+        /// <param name="certificateProductType"></param>
+        /// <param name="isAutoRenew"></param>
+        /// <param name="provisioningState"></param>
+        /// <param name="status"> Current order status. </param>
+        /// <param name="signedCertificate"></param>
+        /// <param name="csr"> Last CSR that was created for this order. </param>
+        /// <param name="intermediate"></param>
+        /// <param name="root"></param>
+        /// <param name="serialNumber"> Certificate Serial Number. </param>
+        /// <param name="lastCertificateIssuedOn"></param>
+        /// <param name="expireOn"></param>
+        /// <param name="isPrivateKeyExternal"> &lt;code&gt;true&lt;/code&gt; if private key is external; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="appServiceCertificateNotRenewableReasons"></param>
+        /// <param name="nextAutoRenewOn"></param>
+        /// <param name="contact"> Contact info. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="CertificateRegistration.AppServiceCertificateOrderData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServiceCertificateOrderData AppServiceCertificateOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, IDictionary<string, AppServiceCertificateProperties> certificates, string distinguishedName, string domainVerificationToken, int? validityInYears, int? keySize, CertificateProductType? certificateProductType, bool? isAutoRenew, CertificateRegistrationProvisioningState? provisioningState, CertificateOrderStatus? status, AppServiceCertificateDetails signedCertificate, string csr, AppServiceCertificateDetails intermediate, AppServiceCertificateDetails root, string serialNumber, DateTimeOffset? lastCertificateIssuedOn, DateTimeOffset? expireOn, bool? isPrivateKeyExternal, IEnumerable<AppServiceCertificateNotRenewableReason> appServiceCertificateNotRenewableReasons, DateTimeOffset? nextAutoRenewOn, CertificateOrderContact contact, string kind)
+        {
+            return new AppServiceCertificateOrderData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                distinguishedName is null && domainVerificationToken is null && validityInYears is null && keySize is null && status is null && serialNumber is null && csr is null && serialNumber is null && serialNumber is null && serialNumber is null && isPrivateKeyExternal is null && contact is null ? default : new AppServiceCertificateOrderProperties(
+                    default,
+                    distinguishedName,
+                    domainVerificationToken,
+                    validityInYears,
+                    keySize,
+                    default,
+                    default,
+                    default,
+                    status,
+                    serialNumber is null ? default : new CertificateDetails(
+                        default,
+                        serialNumber,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default),
+                    csr,
+                    serialNumber is null ? default : new CertificateDetails(
+                        default,
+                        serialNumber,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default),
+                    serialNumber is null ? default : new CertificateDetails(
+                        default,
+                        serialNumber,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default),
+                    serialNumber,
+                    default,
+                    default,
+                    isPrivateKeyExternal,
+                    default,
+                    default,
+                    contact,
+                    default),
+                kind,
+                default);
+        }
+
+        /// <summary> ARM resource for a certificate order that is purchased through Azure. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="certificates"></param>
+        /// <param name="distinguishedName"> Certificate distinguished name. </param>
+        /// <param name="domainVerificationToken"> Domain verification token. </param>
+        /// <param name="validityInYears"> Duration in years (must be 1). </param>
+        /// <param name="keySize"> Certificate key size. </param>
+        /// <param name="certificateProductType"></param>
+        /// <param name="isAutoRenew"></param>
+        /// <param name="provisioningState"></param>
+        /// <param name="status"> Current order status. </param>
+        /// <param name="signedCertificate"></param>
+        /// <param name="csr"> Last CSR that was created for this order. </param>
+        /// <param name="intermediate"></param>
+        /// <param name="root"></param>
+        /// <param name="serialNumber"> Certificate Serial Number. </param>
+        /// <param name="lastCertificateIssuedOn"></param>
+        /// <param name="expireOn"></param>
+        /// <param name="isPrivateKeyExternal"> &lt;code&gt;true&lt;/code&gt; if private key is external; otherwise, &lt;code&gt;false&lt;/code&gt;. </param>
+        /// <param name="appServiceCertificateNotRenewableReasons"></param>
+        /// <param name="nextAutoRenewOn"></param>
+        /// <param name="contact"> Contact info. </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.AppServiceCertificateOrderPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static AppServiceCertificateOrderPatch AppServiceCertificateOrderPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, AppServiceCertificateProperties> certificates, string distinguishedName, string domainVerificationToken, int? validityInYears, int? keySize, CertificateProductType? certificateProductType, bool? isAutoRenew, CertificateRegistrationProvisioningState? provisioningState, CertificateOrderStatus? status, AppServiceCertificateDetails signedCertificate, string csr, AppServiceCertificateDetails intermediate, AppServiceCertificateDetails root, string serialNumber, DateTimeOffset? lastCertificateIssuedOn, DateTimeOffset? expireOn, bool? isPrivateKeyExternal, IEnumerable<AppServiceCertificateNotRenewableReason> appServiceCertificateNotRenewableReasons, DateTimeOffset? nextAutoRenewOn, CertificateOrderContact contact, string kind)
+        {
+            return new AppServiceCertificateOrderPatch(
+                default,
+                name,
+                kind,
+                default,
+                default,
+                distinguishedName is null && domainVerificationToken is null && validityInYears is null && keySize is null && status is null && serialNumber is null && csr is null && serialNumber is null && serialNumber is null && serialNumber is null && isPrivateKeyExternal is null && contact is null ? default : new AppServiceCertificateOrderPatchResourceProperties(
+                    default,
+                    distinguishedName,
+                    domainVerificationToken,
+                    validityInYears,
+                    keySize,
+                    default,
+                    default,
+                    default,
+                    status,
+                    serialNumber is null ? default : new CertificateDetails(
+                        default,
+                        serialNumber,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default),
+                    csr,
+                    serialNumber is null ? default : new CertificateDetails(
+                        default,
+                        serialNumber,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default),
+                    serialNumber is null ? default : new CertificateDetails(
+                        default,
+                        serialNumber,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default,
+                        default),
+                    serialNumber,
+                    default,
+                    default,
+                    isPrivateKeyExternal,
+                    default,
+                    default,
+                    contact,
+                    default));
+        }
+
+        /// <summary> Class representing certificate reissue request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="keySize"> Certificate Key Size. </param>
+        /// <param name="delayExistingRevokeInHours"> Delay in hours to revoke existing certificate after the new certificate is issued. </param>
+        /// <param name="csr"> Csr to be used for re-key operation. </param>
+        /// <param name="isPrivateKeyExternal"> Should we change the ASC type (from managed private key to external private key and vice versa). </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.ReissueCertificateOrderContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ReissueCertificateOrderContent ReissueCertificateOrderContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? keySize, int? delayExistingRevokeInHours, string csr, bool? isPrivateKeyExternal, string kind)
+        {
+            return new ReissueCertificateOrderContent(
+                default,
+                name,
+                kind,
+                default,
+                default,
+                keySize is null && delayExistingRevokeInHours is null && csr is null && isPrivateKeyExternal is null ? default : new ReissueCertificateOrderRequestProperties(keySize, delayExistingRevokeInHours, csr, isPrivateKeyExternal, default));
+        }
+
+        /// <summary> Class representing certificate renew request. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource Name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="keySize"> Certificate Key Size. </param>
+        /// <param name="csr"> Csr to be used for re-key operation. </param>
+        /// <param name="isPrivateKeyExternal"> Should we change the ASC type (from managed private key to external private key and vice versa). </param>
+        /// <param name="kind"> Kind of resource. </param>
+        /// <returns> A new <see cref="Models.RenewCertificateOrderContent"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RenewCertificateOrderContent RenewCertificateOrderContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, int? keySize, string csr, bool? isPrivateKeyExternal, string kind)
+        {
+            return new RenewCertificateOrderContent(
+                default,
+                name,
+                kind,
+                default,
+                default,
+                keySize is null && csr is null && isPrivateKeyExternal is null ? default : new RenewCertificateOrderRequestProperties(keySize, csr, isPrivateKeyExternal, default));
         }
     }
 }

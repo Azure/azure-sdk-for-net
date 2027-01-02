@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Peering
 {
     internal partial class PeeringLocations
     {
-        internal partial class GetPeeringLocationsCollectionResultOfT : Pageable<PeeringLocation>
+        internal partial class GetAllCollectionResultOfT : Pageable<PeeringLocation>
         {
             private readonly PeeringLocations _client;
             private readonly string _subscriptionId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.Peering
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPeeringLocationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The PeeringLocations client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="kind"> The kind of the peering. </param>
             /// <param name="directPeeringType"> The type of direct peering. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPeeringLocationsCollectionResultOfT(PeeringLocations client, string subscriptionId, string kind, string directPeeringType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(PeeringLocations client, string subscriptionId, string kind, string directPeeringType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.Peering
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPeeringLocationsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPeeringLocationsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<PeeringLocation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPeeringLocationsRequest(nextLink, _subscriptionId, _kind, _directPeeringType, _context) : _client.CreateGetPeeringLocationsRequest(_subscriptionId, _kind, _directPeeringType, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _kind, _directPeeringType, _context) : _client.CreateGetAllRequest(_subscriptionId, _kind, _directPeeringType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Peering
             }
         }
 
-        internal partial class GetPeeringLocationsAsyncCollectionResultOfT : AsyncPageable<PeeringLocation>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<PeeringLocation>
         {
             private readonly PeeringLocations _client;
             private readonly string _subscriptionId;
@@ -98,14 +98,14 @@ namespace Azure.ResourceManager.Peering
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPeeringLocationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The PeeringLocations client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="kind"> The kind of the peering. </param>
             /// <param name="directPeeringType"> The type of direct peering. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPeeringLocationsAsyncCollectionResultOfT(PeeringLocations client, string subscriptionId, string kind, string directPeeringType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(PeeringLocations client, string subscriptionId, string kind, string directPeeringType, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -115,10 +115,10 @@ namespace Azure.ResourceManager.Peering
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPeeringLocationsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPeeringLocationsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<PeeringLocation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.Peering
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPeeringLocationsRequest(nextLink, _subscriptionId, _kind, _directPeeringType, _context) : _client.CreateGetPeeringLocationsRequest(_subscriptionId, _kind, _directPeeringType, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _kind, _directPeeringType, _context) : _client.CreateGetAllRequest(_subscriptionId, _kind, _directPeeringType, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the DNS resolver policy. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="resourceGuid"> The resourceGuid property of the DNS resolver policy resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsResolverPolicyProperties(DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsResolverPolicyProperties(ProvisioningState? provisioningState, string resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ResourceGuid = resourceGuid;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> The current provisioning state of the DNS resolver policy. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resourceGuid property of the DNS resolver policy resource. </summary>
-        public Guid? ResourceGuid { get; }
+        public string ResourceGuid { get; }
     }
 }

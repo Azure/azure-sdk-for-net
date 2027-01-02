@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Stop on disconnect configuration settings for Dev Boxes created in this pool. </summary>
     public partial class StopOnDisconnectConfiguration
@@ -21,7 +21,7 @@ namespace Azure.Developer.DevCenter.Models
         /// Indicates whether the feature to stop the devbox on disconnect once the grace
         /// period has lapsed is enabled.
         /// </param>
-        internal StopOnDisconnectConfiguration(StopOnDisconnectStatus status)
+        internal StopOnDisconnectConfiguration(StopOnDisconnectEnableStatus status)
         {
             Status = status;
         }
@@ -36,7 +36,7 @@ namespace Azure.Developer.DevCenter.Models
         /// is detected.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StopOnDisconnectConfiguration(StopOnDisconnectStatus status, int? gracePeriodMinutes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StopOnDisconnectConfiguration(StopOnDisconnectEnableStatus status, int? gracePeriodMinutes, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             GracePeriodMinutes = gracePeriodMinutes;
@@ -47,7 +47,7 @@ namespace Azure.Developer.DevCenter.Models
         /// Indicates whether the feature to stop the devbox on disconnect once the grace
         /// period has lapsed is enabled.
         /// </summary>
-        public StopOnDisconnectStatus Status { get; }
+        public StopOnDisconnectEnableStatus Status { get; }
 
         /// <summary>
         /// The specified time in minutes to wait before stopping a Dev Box once disconnect

@@ -689,11 +689,11 @@ namespace Azure.ResourceManager.DnsResolver
             }
         }
 
-        /// <summary> Gets a collection of DnsResolverInboundEndpoints in the <see cref="DnsResolverResource"/>. </summary>
-        /// <returns> An object representing collection of DnsResolverInboundEndpoints and their operations over a DnsResolverInboundEndpointResource. </returns>
-        public virtual DnsResolverInboundEndpointCollection GetDnsResolverInboundEndpoints()
+        /// <summary> Gets a collection of InboundEndpoints in the <see cref="DnsResolverResource"/>. </summary>
+        /// <returns> An object representing collection of InboundEndpoints and their operations over a InboundEndpointResource. </returns>
+        public virtual InboundEndpointCollection GetInboundEndpoints()
         {
-            return GetCachedClient(client => new DnsResolverInboundEndpointCollection(client, Id));
+            return GetCachedClient(client => new InboundEndpointCollection(client, Id));
         }
 
         /// <summary> Gets properties of an inbound endpoint for a DNS resolver. </summary>
@@ -702,11 +702,11 @@ namespace Azure.ResourceManager.DnsResolver
         /// <exception cref="ArgumentNullException"> <paramref name="inboundEndpointName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="inboundEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DnsResolverInboundEndpointResource>> GetDnsResolverInboundEndpointAsync(string inboundEndpointName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InboundEndpointResource>> GetInboundEndpointAsync(string inboundEndpointName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(inboundEndpointName, nameof(inboundEndpointName));
 
-            return await GetDnsResolverInboundEndpoints().GetAsync(inboundEndpointName, cancellationToken).ConfigureAwait(false);
+            return await GetInboundEndpoints().GetAsync(inboundEndpointName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets properties of an inbound endpoint for a DNS resolver. </summary>
@@ -715,31 +715,18 @@ namespace Azure.ResourceManager.DnsResolver
         /// <exception cref="ArgumentNullException"> <paramref name="inboundEndpointName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="inboundEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DnsResolverInboundEndpointResource> GetDnsResolverInboundEndpoint(string inboundEndpointName, CancellationToken cancellationToken = default)
+        public virtual Response<InboundEndpointResource> GetInboundEndpoint(string inboundEndpointName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(inboundEndpointName, nameof(inboundEndpointName));
 
-            return GetDnsResolverInboundEndpoints().Get(inboundEndpointName, cancellationToken);
+            return GetInboundEndpoints().Get(inboundEndpointName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DnsResolverOutboundEndpoints in the <see cref="DnsResolverResource"/>. </summary>
-        /// <returns> An object representing collection of DnsResolverOutboundEndpoints and their operations over a DnsResolverOutboundEndpointResource. </returns>
-        public virtual DnsResolverOutboundEndpointCollection GetDnsResolverOutboundEndpoints()
+        /// <summary> Gets a collection of OutboundEndpoints in the <see cref="DnsResolverResource"/>. </summary>
+        /// <returns> An object representing collection of OutboundEndpoints and their operations over a OutboundEndpointResource. </returns>
+        public virtual OutboundEndpointCollection GetOutboundEndpoints()
         {
-            return GetCachedClient(client => new DnsResolverOutboundEndpointCollection(client, Id));
-        }
-
-        /// <summary> Gets properties of an outbound endpoint for a DNS resolver. </summary>
-        /// <param name="outboundEndpointName"> The name of the outbound endpoint for the DNS resolver. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="outboundEndpointName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="outboundEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DnsResolverOutboundEndpointResource>> GetDnsResolverOutboundEndpointAsync(string outboundEndpointName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(outboundEndpointName, nameof(outboundEndpointName));
-
-            return await GetDnsResolverOutboundEndpoints().GetAsync(outboundEndpointName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new OutboundEndpointCollection(client, Id));
         }
 
         /// <summary> Gets properties of an outbound endpoint for a DNS resolver. </summary>
@@ -748,11 +735,24 @@ namespace Azure.ResourceManager.DnsResolver
         /// <exception cref="ArgumentNullException"> <paramref name="outboundEndpointName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="outboundEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DnsResolverOutboundEndpointResource> GetDnsResolverOutboundEndpoint(string outboundEndpointName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OutboundEndpointResource>> GetOutboundEndpointAsync(string outboundEndpointName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(outboundEndpointName, nameof(outboundEndpointName));
 
-            return GetDnsResolverOutboundEndpoints().Get(outboundEndpointName, cancellationToken);
+            return await GetOutboundEndpoints().GetAsync(outboundEndpointName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets properties of an outbound endpoint for a DNS resolver. </summary>
+        /// <param name="outboundEndpointName"> The name of the outbound endpoint for the DNS resolver. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="outboundEndpointName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="outboundEndpointName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<OutboundEndpointResource> GetOutboundEndpoint(string outboundEndpointName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(outboundEndpointName, nameof(outboundEndpointName));
+
+            return GetOutboundEndpoints().Get(outboundEndpointName, cancellationToken);
         }
 
         /// <summary>

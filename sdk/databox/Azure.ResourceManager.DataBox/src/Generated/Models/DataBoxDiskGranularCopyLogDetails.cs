@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class DataBoxDiskGranularCopyLogDetails : GranularCopyLogDetails
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxDiskGranularCopyLogDetails"/>. </summary>
-        internal DataBoxDiskGranularCopyLogDetails() : base(DataBoxOrderType.DataBoxCustomerDisk)
+        internal DataBoxDiskGranularCopyLogDetails() : base(ClassDiscriminator.DataBoxCustomerDisk)
         {
         }
 
@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="accountId"> Account id. </param>
         /// <param name="errorLogLink"> Link for copy error logs. </param>
         /// <param name="verboseLogLink"> Link for copy verbose logs. </param>
-        internal DataBoxDiskGranularCopyLogDetails(DataBoxOrderType copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serialNumber, ResourceIdentifier accountId, string errorLogLink, string verboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
+        internal DataBoxDiskGranularCopyLogDetails(ClassDiscriminator copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serialNumber, ResourceIdentifier accountId, string errorLogLink, string verboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
         {
             SerialNumber = serialNumber;
             AccountId = accountId;

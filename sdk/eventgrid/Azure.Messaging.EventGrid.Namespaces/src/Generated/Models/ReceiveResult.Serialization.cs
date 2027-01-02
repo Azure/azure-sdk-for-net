@@ -85,7 +85,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ReceiveDetails item in Details)
+                foreach (ReceiveDetails item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -133,7 +133,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
             {
                 return null;
             }
-            IReadOnlyList<ReceiveDetails> details = default;
+            IReadOnlyList<ReceiveDetails> value = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,7 +144,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
                     {
                         array.Add(ReceiveDetails.DeserializeReceiveDetails(item, options));
                     }
-                    details = array;
+                    value = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -152,7 +152,7 @@ namespace Azure.Messaging.EventGrid.Namespaces
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ReceiveResult(details ?? new ChangeTrackingList<ReceiveDetails>(), additionalBinaryDataProperties);
+            return new ReceiveResult(value ?? new ChangeTrackingList<ReceiveDetails>(), additionalBinaryDataProperties);
         }
     }
 }

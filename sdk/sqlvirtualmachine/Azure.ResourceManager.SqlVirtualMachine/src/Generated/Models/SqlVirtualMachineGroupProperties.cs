@@ -28,9 +28,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <param name="scaleType"> Scale type. </param>
         /// <param name="clusterManagerType"> Type of cluster manager: Windows Server Failover Cluster (WSFC), implied by the scale type of the group and the OS type. </param>
         /// <param name="clusterConfiguration"> Cluster type. </param>
-        /// <param name="windowsServerFailoverClusterDomainProfile"> Cluster Active Directory domain profile. </param>
+        /// <param name="wsfcDomainProfile"> Cluster Active Directory domain profile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SqlVirtualMachineGroupProperties(string provisioningState, string sqlImageOffer, SqlVmGroupImageSku? sqlImageSku, SqlVmGroupScaleType? scaleType, SqlVmClusterManagerType? clusterManagerType, SqlVmClusterConfiguration? clusterConfiguration, WindowsServerFailoverClusterDomainProfile windowsServerFailoverClusterDomainProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SqlVirtualMachineGroupProperties(string provisioningState, string sqlImageOffer, SqlVmGroupImageSku? sqlImageSku, ScaleType? scaleType, ClusterManagerType? clusterManagerType, ClusterConfiguration? clusterConfiguration, WsfcDomainProfile wsfcDomainProfile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             SqlImageOffer = sqlImageOffer;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             ScaleType = scaleType;
             ClusterManagerType = clusterManagerType;
             ClusterConfiguration = clusterConfiguration;
-            WindowsServerFailoverClusterDomainProfile = windowsServerFailoverClusterDomainProfile;
+            WsfcDomainProfile = wsfcDomainProfile;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -52,15 +52,15 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public SqlVmGroupImageSku? SqlImageSku { get; set; }
 
         /// <summary> Scale type. </summary>
-        public SqlVmGroupScaleType? ScaleType { get; }
+        public ScaleType? ScaleType { get; }
 
         /// <summary> Type of cluster manager: Windows Server Failover Cluster (WSFC), implied by the scale type of the group and the OS type. </summary>
-        public SqlVmClusterManagerType? ClusterManagerType { get; }
+        public ClusterManagerType? ClusterManagerType { get; }
 
         /// <summary> Cluster type. </summary>
-        public SqlVmClusterConfiguration? ClusterConfiguration { get; }
+        public ClusterConfiguration? ClusterConfiguration { get; }
 
         /// <summary> Cluster Active Directory domain profile. </summary>
-        public WindowsServerFailoverClusterDomainProfile WindowsServerFailoverClusterDomainProfile { get; set; }
+        public WsfcDomainProfile WsfcDomainProfile { get; set; }
     }
 }

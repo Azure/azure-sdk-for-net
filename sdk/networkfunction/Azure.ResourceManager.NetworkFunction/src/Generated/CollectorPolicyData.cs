@@ -7,23 +7,27 @@
 
 using System;
 using System.Collections.Generic;
-using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.NetworkFunction.Models;
+using Azure.ResourceManager._NetworkFunction.Models;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary> Collector policy resource. </summary>
-    public partial class CollectorPolicyData : TrackedResourceData
+    public partial class CollectorPolicyData : ResourceData
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="CollectorPolicyData"/>. </summary>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        public CollectorPolicyData(AzureLocation location) : base(location)
+        /// <param name="location"> Resource location. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        public CollectorPolicyData(string location)
         {
+            Argument.AssertNotNull(location, nameof(location));
+
+            Location = location;
+            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CollectorPolicyData"/>. </summary>
@@ -31,14 +35,16 @@ namespace Azure.ResourceManager.NetworkFunction
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties of the Collector Policy. </param>
+        /// <param name="location"> Resource location. </param>
+        /// <param name="tags"> Resource tags. </param>
         /// <param name="eTag"> A unique read-only string that changes whenever the resource is updated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CollectorPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, CollectorPolicyPropertiesFormat properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal CollectorPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CollectorPolicyPropertiesFormat properties, string location, IDictionary<string, string> tags, string eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
+            Location = location;
+            Tags = tags;
             ETag = eTag;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -46,8 +52,14 @@ namespace Azure.ResourceManager.NetworkFunction
         /// <summary> Properties of the Collector Policy. </summary>
         internal CollectorPolicyPropertiesFormat Properties { get; set; }
 
+        /// <summary> Resource location. </summary>
+        public string Location { get; set; }
+
+        /// <summary> Resource tags. </summary>
+        public IDictionary<string, string> Tags { get; }
+
         /// <summary> A unique read-only string that changes whenever the resource is updated. </summary>
-        public ETag? ETag { get; }
+        public string ETag { get; }
 
         /// <summary> Ingestion policies. </summary>
         public IngestionPolicyPropertiesFormat IngestionPolicy
@@ -80,7 +92,7 @@ namespace Azure.ResourceManager.NetworkFunction
         }
 
         /// <summary> The provisioning state. </summary>
-        public CollectorProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

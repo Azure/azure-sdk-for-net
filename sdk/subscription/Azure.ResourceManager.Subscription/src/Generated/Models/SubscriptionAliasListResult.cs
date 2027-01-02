@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <summary> Initializes a new instance of <see cref="SubscriptionAliasListResult"/>. </summary>
         internal SubscriptionAliasListResult()
         {
-            Value = new ChangeTrackingList<SubscriptionAliasData>();
+            Value = new ChangeTrackingList<SubscriptionAliasResultData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SubscriptionAliasListResult"/>. </summary>
         /// <param name="value"> The list of subscription aliases. </param>
         /// <param name="nextLink"> The link (url) to the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SubscriptionAliasListResult(IReadOnlyList<SubscriptionAliasData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SubscriptionAliasListResult(IReadOnlyList<SubscriptionAliasResultData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Subscription.Models
         }
 
         /// <summary> The list of subscription aliases. </summary>
-        public IReadOnlyList<SubscriptionAliasData> Value { get; }
+        public IReadOnlyList<SubscriptionAliasResultData> Value { get; }
 
         /// <summary> The link (url) to the next page of results. </summary>
         public string NextLink { get; }

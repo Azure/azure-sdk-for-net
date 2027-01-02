@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
             {
                 return null;
             }
-            DatabaseWatcherDatastore datastore = default;
+            Datastore datastore = default;
             ResourceIdentifier defaultAlertRuleIdentityResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
                     {
                         continue;
                     }
-                    datastore = DatabaseWatcherDatastore.DeserializeDatabaseWatcherDatastore(prop.Value, options);
+                    datastore = Datastore.DeserializeDatastore(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("defaultAlertRuleIdentityResourceId"u8))

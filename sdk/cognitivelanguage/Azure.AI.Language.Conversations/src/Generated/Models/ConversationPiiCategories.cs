@@ -28,7 +28,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Phone category. </summary>
         private const string PhoneValue = "Phone";
         /// <summary> US social security number category. </summary>
-        private const string UsSocialSecurityNumberValue = "USSocialSecurityNumber";
+        private const string USSocialSecurityNumberValue = "USSocialSecurityNumber";
         /// <summary> Driver's license number category. </summary>
         private const string DriversLicenseNumberValue = "DriversLicenseNumber";
         /// <summary> Passport number category. </summary>
@@ -105,7 +105,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static ConversationPiiCategories Phone { get; } = new ConversationPiiCategories(PhoneValue);
 
         /// <summary> US social security number category. </summary>
-        public static ConversationPiiCategories UsSocialSecurityNumber { get; } = new ConversationPiiCategories(UsSocialSecurityNumberValue);
+        public static ConversationPiiCategories USSocialSecurityNumber { get; } = new ConversationPiiCategories(USSocialSecurityNumberValue);
 
         /// <summary> Driver's license number category. </summary>
         public static ConversationPiiCategories DriversLicenseNumber { get; } = new ConversationPiiCategories(DriversLicenseNumberValue);

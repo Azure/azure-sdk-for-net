@@ -61,9 +61,13 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="scopeType"> The scope for the default account. </param>
         /// <param name="scope"> The Id of the scope object, for example if the scope is "Subscription" then it is the ID of that subscription. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<DefaultPurviewAccountPayload>> GetDefaultAccountAsync(Guid scopeTenantId, PurviewAccountScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scopeTenantId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="scopeTenantId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<DefaultAccountPayload>> GetAsync(string scopeTenantId, ScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.GetDefaultAccount");
+            Argument.AssertNotNullOrEmpty(scopeTenantId, nameof(scopeTenantId));
+
+            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.Get");
             scope0.Start();
             try
             {
@@ -71,9 +75,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DefaultAccountsRestClient.CreateGetDefaultAccountRequest(scopeTenantId, scopeType.ToString(), scope, context);
+                HttpMessage message = DefaultAccountsRestClient.CreateGetRequest(scopeTenantId, scopeType.ToString(), scope, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DefaultPurviewAccountPayload> response = Response.FromValue(DefaultPurviewAccountPayload.FromResponse(result), result);
+                Response<DefaultAccountPayload> response = Response.FromValue(DefaultAccountPayload.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -108,9 +112,13 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="scopeType"> The scope for the default account. </param>
         /// <param name="scope"> The Id of the scope object, for example if the scope is "Subscription" then it is the ID of that subscription. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<DefaultPurviewAccountPayload> GetDefaultAccount(Guid scopeTenantId, PurviewAccountScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scopeTenantId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="scopeTenantId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<DefaultAccountPayload> Get(string scopeTenantId, ScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.GetDefaultAccount");
+            Argument.AssertNotNullOrEmpty(scopeTenantId, nameof(scopeTenantId));
+
+            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.Get");
             scope0.Start();
             try
             {
@@ -118,9 +126,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DefaultAccountsRestClient.CreateGetDefaultAccountRequest(scopeTenantId, scopeType.ToString(), scope, context);
+                HttpMessage message = DefaultAccountsRestClient.CreateGetRequest(scopeTenantId, scopeType.ToString(), scope, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DefaultPurviewAccountPayload> response = Response.FromValue(DefaultPurviewAccountPayload.FromResponse(result), result);
+                Response<DefaultAccountPayload> response = Response.FromValue(DefaultAccountPayload.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -155,9 +163,13 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="scopeType"> The scope for the default account. </param>
         /// <param name="scope"> The Id of the scope object, for example if the scope is "Subscription" then it is the ID of that subscription. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response> RemoveDefaultAccountAsync(Guid scopeTenantId, PurviewAccountScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scopeTenantId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="scopeTenantId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response> RemoveAsync(string scopeTenantId, ScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.RemoveDefaultAccount");
+            Argument.AssertNotNullOrEmpty(scopeTenantId, nameof(scopeTenantId));
+
+            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.Remove");
             scope0.Start();
             try
             {
@@ -165,7 +177,7 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DefaultAccountsRestClient.CreateRemoveDefaultAccountRequest(scopeTenantId, scopeType.ToString(), scope, context);
+                HttpMessage message = DefaultAccountsRestClient.CreateRemoveRequest(scopeTenantId, scopeType.ToString(), scope, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 return response;
             }
@@ -197,9 +209,13 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="scopeType"> The scope for the default account. </param>
         /// <param name="scope"> The Id of the scope object, for example if the scope is "Subscription" then it is the ID of that subscription. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response RemoveDefaultAccount(Guid scopeTenantId, PurviewAccountScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scopeTenantId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="scopeTenantId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response Remove(string scopeTenantId, ScopeType scopeType, string scope = default, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.RemoveDefaultAccount");
+            Argument.AssertNotNullOrEmpty(scopeTenantId, nameof(scopeTenantId));
+
+            using DiagnosticScope scope0 = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.Remove");
             scope0.Start();
             try
             {
@@ -207,7 +223,7 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DefaultAccountsRestClient.CreateRemoveDefaultAccountRequest(scopeTenantId, scopeType.ToString(), scope, context);
+                HttpMessage message = DefaultAccountsRestClient.CreateRemoveRequest(scopeTenantId, scopeType.ToString(), scope, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 return response;
             }
@@ -238,11 +254,11 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="defaultAccountPayload"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="defaultAccountPayload"/> is null. </exception>
-        public virtual async Task<Response<DefaultPurviewAccountPayload>> SetDefaultAccountAsync(DefaultPurviewAccountPayload defaultAccountPayload, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DefaultAccountPayload>> SetAsync(DefaultAccountPayload defaultAccountPayload, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(defaultAccountPayload, nameof(defaultAccountPayload));
 
-            using DiagnosticScope scope = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.SetDefaultAccount");
+            using DiagnosticScope scope = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.Set");
             scope.Start();
             try
             {
@@ -250,9 +266,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DefaultAccountsRestClient.CreateSetDefaultAccountRequest(DefaultPurviewAccountPayload.ToRequestContent(defaultAccountPayload), context);
+                HttpMessage message = DefaultAccountsRestClient.CreateSetRequest(DefaultAccountPayload.ToRequestContent(defaultAccountPayload), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DefaultPurviewAccountPayload> response = Response.FromValue(DefaultPurviewAccountPayload.FromResponse(result), result);
+                Response<DefaultAccountPayload> response = Response.FromValue(DefaultAccountPayload.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -286,11 +302,11 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="defaultAccountPayload"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="defaultAccountPayload"/> is null. </exception>
-        public virtual Response<DefaultPurviewAccountPayload> SetDefaultAccount(DefaultPurviewAccountPayload defaultAccountPayload, CancellationToken cancellationToken = default)
+        public virtual Response<DefaultAccountPayload> Set(DefaultAccountPayload defaultAccountPayload, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(defaultAccountPayload, nameof(defaultAccountPayload));
 
-            using DiagnosticScope scope = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.SetDefaultAccount");
+            using DiagnosticScope scope = DefaultAccountsClientDiagnostics.CreateScope("MockablePurviewTenantResource.Set");
             scope.Start();
             try
             {
@@ -298,9 +314,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DefaultAccountsRestClient.CreateSetDefaultAccountRequest(DefaultPurviewAccountPayload.ToRequestContent(defaultAccountPayload), context);
+                HttpMessage message = DefaultAccountsRestClient.CreateSetRequest(DefaultAccountPayload.ToRequestContent(defaultAccountPayload), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DefaultPurviewAccountPayload> response = Response.FromValue(DefaultPurviewAccountPayload.FromResponse(result), result);
+                Response<DefaultAccountPayload> response = Response.FromValue(DefaultAccountPayload.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

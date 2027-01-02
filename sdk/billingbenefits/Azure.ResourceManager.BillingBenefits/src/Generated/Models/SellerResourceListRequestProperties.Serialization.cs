@@ -87,15 +87,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("$filter"u8);
                 writer.WriteStringValue(Filter);
             }
-            if (Optional.IsDefined(IncludeContributors))
+            if (Optional.IsDefined(Contributors))
             {
                 writer.WritePropertyName("contributors"u8);
-                writer.WriteBooleanValue(IncludeContributors.Value);
+                writer.WriteBooleanValue(Contributors.Value);
             }
-            if (Optional.IsDefined(IncludeMilestones))
+            if (Optional.IsDefined(Milestones))
             {
                 writer.WritePropertyName("milestones"u8);
-                writer.WriteBooleanValue(IncludeMilestones.Value);
+                writer.WriteBooleanValue(Milestones.Value);
             }
             if (Optional.IsDefined(PrimaryResourceId))
             {
@@ -146,8 +146,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             ResourceIdentifier billingAccountResourceId = default;
             string filter = default;
-            bool? includeContributors = default;
-            bool? includeMilestones = default;
+            bool? contributors = default;
+            bool? milestones = default;
             ResourceIdentifier primaryResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    includeContributors = prop.Value.GetBoolean();
+                    contributors = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("milestones"u8))
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    includeMilestones = prop.Value.GetBoolean();
+                    milestones = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("primaryResourceId"u8))
@@ -197,8 +197,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new SellerResourceListRequestProperties(
                 billingAccountResourceId,
                 filter,
-                includeContributors,
-                includeMilestones,
+                contributors,
+                milestones,
                 primaryResourceId,
                 additionalBinaryDataProperties);
         }

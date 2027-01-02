@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> Initializes a new instance of <see cref="ViewListResult"/>. </summary>
         internal ViewListResult()
         {
-            Value = new ChangeTrackingList<CostManagementViewData>();
+            Value = new ChangeTrackingList<ViewData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ViewListResult"/>. </summary>
         /// <param name="value"> The list of views. </param>
         /// <param name="nextLink"> The link (url) to the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ViewListResult(IReadOnlyList<CostManagementViewData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ViewListResult(IReadOnlyList<ViewData> value, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The list of views. </summary>
-        public IReadOnlyList<CostManagementViewData> Value { get; }
+        public IReadOnlyList<ViewData> Value { get; }
 
         /// <summary> The link (url) to the next page of results. </summary>
         public string NextLink { get; }

@@ -21,15 +21,15 @@ using Azure.ResourceManager.StandbyPool.Models;
 namespace Azure.ResourceManager.StandbyPool
 {
     /// <summary>
-    /// A class representing a StandbyVirtualMachinePool along with the instance operations that can be performed on it.
+    /// A class representing a StandbyVirtualMachinePoolResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="StandbyVirtualMachinePoolResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetStandbyVirtualMachinePools method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetStandbyVirtualMachinePoolResources method.
     /// </summary>
     public partial class StandbyVirtualMachinePoolResource : ArmResource
     {
         private readonly ClientDiagnostics _standbyVirtualMachinePoolsClientDiagnostics;
         private readonly StandbyVirtualMachinePools _standbyVirtualMachinePoolsRestClient;
-        private readonly StandbyVirtualMachinePoolData _data;
+        private readonly StandbyVirtualMachinePoolResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.StandbyPool/standbyVirtualMachinePools";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <summary> Initializes a new instance of <see cref="StandbyVirtualMachinePoolResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal StandbyVirtualMachinePoolResource(ArmClient client, StandbyVirtualMachinePoolData data) : this(client, data.Id)
+        internal StandbyVirtualMachinePoolResource(ArmClient client, StandbyVirtualMachinePoolResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.StandbyPool
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual StandbyVirtualMachinePoolData Data
+        public virtual StandbyVirtualMachinePoolResourceData Data
         {
             get
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.StandbyPool
                 };
                 HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.StandbyPool
                 };
                 HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<StandbyVirtualMachinePoolResource>> UpdateAsync(StandbyVirtualMachinePoolPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyVirtualMachinePoolResource>> UpdateAsync(StandbyVirtualMachinePoolResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -225,9 +225,9 @@ namespace Azure.ResourceManager.StandbyPool
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyVirtualMachinePoolPatch.ToRequestContent(patch), context);
+                HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyVirtualMachinePoolResourcePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<StandbyVirtualMachinePoolResource> Update(StandbyVirtualMachinePoolPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<StandbyVirtualMachinePoolResource> Update(StandbyVirtualMachinePoolResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -277,9 +277,9 @@ namespace Azure.ResourceManager.StandbyPool
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyVirtualMachinePoolPatch.ToRequestContent(patch), context);
+                HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyVirtualMachinePoolResourcePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -416,13 +416,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                    Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyVirtualMachinePoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyVirtualMachinePoolData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    StandbyVirtualMachinePoolPatch patch = new StandbyVirtualMachinePoolPatch();
+                    StandbyVirtualMachinePoolResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    StandbyVirtualMachinePoolResourcePatch patch = new StandbyVirtualMachinePoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -464,13 +464,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                    Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyVirtualMachinePoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyVirtualMachinePoolData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    StandbyVirtualMachinePoolPatch patch = new StandbyVirtualMachinePoolPatch();
+                    StandbyVirtualMachinePoolResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    StandbyVirtualMachinePoolResourcePatch patch = new StandbyVirtualMachinePoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -510,13 +510,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                    Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyVirtualMachinePoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyVirtualMachinePoolData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    StandbyVirtualMachinePoolPatch patch = new StandbyVirtualMachinePoolPatch();
+                    StandbyVirtualMachinePoolResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    StandbyVirtualMachinePoolResourcePatch patch = new StandbyVirtualMachinePoolResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<StandbyVirtualMachinePoolResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -552,13 +552,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                    Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyVirtualMachinePoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyVirtualMachinePoolData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    StandbyVirtualMachinePoolPatch patch = new StandbyVirtualMachinePoolPatch();
+                    StandbyVirtualMachinePoolResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    StandbyVirtualMachinePoolResourcePatch patch = new StandbyVirtualMachinePoolResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<StandbyVirtualMachinePoolResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -594,13 +594,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                    Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyVirtualMachinePoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyVirtualMachinePoolData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    StandbyVirtualMachinePoolPatch patch = new StandbyVirtualMachinePoolPatch();
+                    StandbyVirtualMachinePoolResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    StandbyVirtualMachinePoolResourcePatch patch = new StandbyVirtualMachinePoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -640,13 +640,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyVirtualMachinePoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<StandbyVirtualMachinePoolData> response = Response.FromValue(StandbyVirtualMachinePoolData.FromResponse(result), result);
+                    Response<StandbyVirtualMachinePoolResourceData> response = Response.FromValue(StandbyVirtualMachinePoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyVirtualMachinePoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyVirtualMachinePoolData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    StandbyVirtualMachinePoolPatch patch = new StandbyVirtualMachinePoolPatch();
+                    StandbyVirtualMachinePoolResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    StandbyVirtualMachinePoolResourcePatch patch = new StandbyVirtualMachinePoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -663,11 +663,11 @@ namespace Azure.ResourceManager.StandbyPool
             }
         }
 
-        /// <summary> Gets a collection of StandbyVirtualMachines in the <see cref="StandbyVirtualMachinePoolResource"/>. </summary>
-        /// <returns> An object representing collection of StandbyVirtualMachines and their operations over a StandbyVirtualMachineResource. </returns>
-        public virtual StandbyVirtualMachineCollection GetStandbyVirtualMachines()
+        /// <summary> Gets a collection of StandbyVirtualMachineResources in the <see cref="StandbyVirtualMachinePoolResource"/>. </summary>
+        /// <returns> An object representing collection of StandbyVirtualMachineResources and their operations over a StandbyVirtualMachineResource. </returns>
+        public virtual StandbyVirtualMachineResourceCollection GetStandbyVirtualMachineResources()
         {
-            return GetCachedClient(client => new StandbyVirtualMachineCollection(client, Id));
+            return GetCachedClient(client => new StandbyVirtualMachineResourceCollection(client, Id));
         }
 
         /// <summary> Get a StandbyVirtualMachineResource. </summary>
@@ -676,11 +676,11 @@ namespace Azure.ResourceManager.StandbyPool
         /// <exception cref="ArgumentNullException"> <paramref name="standbyVirtualMachineName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="standbyVirtualMachineName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<StandbyVirtualMachineResource>> GetStandbyVirtualMachineAsync(string standbyVirtualMachineName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyVirtualMachineResource>> GetStandbyVirtualMachineResourceAsync(string standbyVirtualMachineName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(standbyVirtualMachineName, nameof(standbyVirtualMachineName));
 
-            return await GetStandbyVirtualMachines().GetAsync(standbyVirtualMachineName, cancellationToken).ConfigureAwait(false);
+            return await GetStandbyVirtualMachineResources().GetAsync(standbyVirtualMachineName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a StandbyVirtualMachineResource. </summary>
@@ -689,31 +689,18 @@ namespace Azure.ResourceManager.StandbyPool
         /// <exception cref="ArgumentNullException"> <paramref name="standbyVirtualMachineName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="standbyVirtualMachineName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<StandbyVirtualMachineResource> GetStandbyVirtualMachine(string standbyVirtualMachineName, CancellationToken cancellationToken = default)
+        public virtual Response<StandbyVirtualMachineResource> GetStandbyVirtualMachineResource(string standbyVirtualMachineName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(standbyVirtualMachineName, nameof(standbyVirtualMachineName));
 
-            return GetStandbyVirtualMachines().Get(standbyVirtualMachineName, cancellationToken);
+            return GetStandbyVirtualMachineResources().Get(standbyVirtualMachineName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of StandbyVirtualMachinePoolRuntimeViews in the <see cref="StandbyVirtualMachinePoolResource"/>. </summary>
-        /// <returns> An object representing collection of StandbyVirtualMachinePoolRuntimeViews and their operations over a StandbyVirtualMachinePoolRuntimeViewResource. </returns>
-        public virtual StandbyVirtualMachinePoolRuntimeViewCollection GetStandbyVirtualMachinePoolRuntimeViews()
+        /// <summary> Gets a collection of StandbyVirtualMachinePoolRuntimeViewResources in the <see cref="StandbyVirtualMachinePoolResource"/>. </summary>
+        /// <returns> An object representing collection of StandbyVirtualMachinePoolRuntimeViewResources and their operations over a StandbyVirtualMachinePoolRuntimeViewResource. </returns>
+        public virtual StandbyVirtualMachinePoolRuntimeViewResourceCollection GetStandbyVirtualMachinePoolRuntimeViewResources()
         {
-            return GetCachedClient(client => new StandbyVirtualMachinePoolRuntimeViewCollection(client, Id));
-        }
-
-        /// <summary> Get a StandbyVirtualMachinePoolRuntimeViewResource. </summary>
-        /// <param name="runtimeView"> The unique identifier for the runtime view. The input string should be the word 'latest', which will get the latest runtime view of the pool, otherwise the request will fail with NotFound exception. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="runtimeView"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="runtimeView"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<StandbyVirtualMachinePoolRuntimeViewResource>> GetStandbyVirtualMachinePoolRuntimeViewAsync(string runtimeView, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(runtimeView, nameof(runtimeView));
-
-            return await GetStandbyVirtualMachinePoolRuntimeViews().GetAsync(runtimeView, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new StandbyVirtualMachinePoolRuntimeViewResourceCollection(client, Id));
         }
 
         /// <summary> Get a StandbyVirtualMachinePoolRuntimeViewResource. </summary>
@@ -722,11 +709,24 @@ namespace Azure.ResourceManager.StandbyPool
         /// <exception cref="ArgumentNullException"> <paramref name="runtimeView"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="runtimeView"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<StandbyVirtualMachinePoolRuntimeViewResource> GetStandbyVirtualMachinePoolRuntimeView(string runtimeView, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyVirtualMachinePoolRuntimeViewResource>> GetStandbyVirtualMachinePoolRuntimeViewResourceAsync(string runtimeView, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(runtimeView, nameof(runtimeView));
 
-            return GetStandbyVirtualMachinePoolRuntimeViews().Get(runtimeView, cancellationToken);
+            return await GetStandbyVirtualMachinePoolRuntimeViewResources().GetAsync(runtimeView, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Get a StandbyVirtualMachinePoolRuntimeViewResource. </summary>
+        /// <param name="runtimeView"> The unique identifier for the runtime view. The input string should be the word 'latest', which will get the latest runtime view of the pool, otherwise the request will fail with NotFound exception. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="runtimeView"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="runtimeView"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<StandbyVirtualMachinePoolRuntimeViewResource> GetStandbyVirtualMachinePoolRuntimeViewResource(string runtimeView, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(runtimeView, nameof(runtimeView));
+
+            return GetStandbyVirtualMachinePoolRuntimeViewResources().Get(runtimeView, cancellationToken);
         }
     }
 }

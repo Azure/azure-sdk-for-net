@@ -27,14 +27,14 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="acrToken"> The credential value. </param>
         /// <param name="acrServerUri"> The Acr server url. </param>
         /// <param name="repositories"> The repositories that could be accessed using the current credential. </param>
-        /// <param name="expiryOn"> The UTC time when credential will expire. </param>
-        internal AzureContainerRegistryScopedTokenCredential(CredentialType credentialType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string username, string acrToken, Uri acrServerUri, IList<string> repositories, DateTimeOffset? expiryOn) : base(credentialType, additionalBinaryDataProperties)
+        /// <param name="expiry"> The UTC time when credential will expire. </param>
+        internal AzureContainerRegistryScopedTokenCredential(CredentialType credentialType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string username, string acrToken, string acrServerUri, IList<string> repositories, DateTimeOffset? expiry) : base(credentialType, additionalBinaryDataProperties)
         {
             Username = username;
             AcrToken = acrToken;
             AcrServerUri = acrServerUri;
             Repositories = repositories;
-            ExpiryOn = expiryOn;
+            Expiry = expiry;
         }
 
         /// <summary> The username of the credential. </summary>
@@ -44,12 +44,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string AcrToken { get; }
 
         /// <summary> The Acr server url. </summary>
-        public Uri AcrServerUri { get; }
+        public string AcrServerUri { get; }
 
         /// <summary> The repositories that could be accessed using the current credential. </summary>
         public IList<string> Repositories { get; }
 
         /// <summary> The UTC time when credential will expire. </summary>
-        public DateTimeOffset? ExpiryOn { get; }
+        public DateTimeOffset? Expiry { get; }
     }
 }

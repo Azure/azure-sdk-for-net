@@ -74,15 +74,15 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 throw new FormatException($"The model {nameof(NotificationHubProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(NotificationHubName))
+            if (Optional.IsDefined(Name))
             {
                 writer.WritePropertyName("name"u8);
-                writer.WriteStringValue(NotificationHubName);
+                writer.WriteStringValue(Name);
             }
             if (Optional.IsDefined(RegistrationTtl))
             {
                 writer.WritePropertyName("registrationTtl"u8);
-                writer.WriteStringValue(RegistrationTtl.Value, "P");
+                writer.WriteStringValue(RegistrationTtl);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(AuthorizationRules))
             {
@@ -186,15 +186,15 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            string notificationHubName = default;
-            TimeSpan? registrationTtl = default;
+            string name = default;
+            string registrationTtl = default;
             IReadOnlyList<SharedAccessAuthorizationRuleProperties> authorizationRules = default;
-            NotificationHubApnsCredential apnsCredential = default;
-            NotificationHubWnsCredential wnsCredential = default;
-            NotificationHubGcmCredential gcmCredential = default;
-            NotificationHubMpnsCredential mpnsCredential = default;
-            NotificationHubAdmCredential admCredential = default;
-            NotificationHubBaiduCredential baiduCredential = default;
+            ApnsCredential apnsCredential = default;
+            WnsCredential wnsCredential = default;
+            GcmCredential gcmCredential = default;
+            MpnsCredential mpnsCredential = default;
+            AdmCredential admCredential = default;
+            BaiduCredential baiduCredential = default;
             BrowserCredential browserCredential = default;
             XiaomiCredential xiaomiCredential = default;
             FcmV1Credential fcmV1Credential = default;
@@ -204,16 +204,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    notificationHubName = prop.Value.GetString();
+                    name = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("registrationTtl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    registrationTtl = prop.Value.GetTimeSpan("P");
+                    registrationTtl = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("authorizationRules"u8))
@@ -236,7 +232,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    apnsCredential = NotificationHubApnsCredential.DeserializeNotificationHubApnsCredential(prop.Value, options);
+                    apnsCredential = ApnsCredential.DeserializeApnsCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("wnsCredential"u8))
@@ -245,7 +241,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    wnsCredential = NotificationHubWnsCredential.DeserializeNotificationHubWnsCredential(prop.Value, options);
+                    wnsCredential = WnsCredential.DeserializeWnsCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("gcmCredential"u8))
@@ -254,7 +250,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    gcmCredential = NotificationHubGcmCredential.DeserializeNotificationHubGcmCredential(prop.Value, options);
+                    gcmCredential = GcmCredential.DeserializeGcmCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mpnsCredential"u8))
@@ -263,7 +259,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    mpnsCredential = NotificationHubMpnsCredential.DeserializeNotificationHubMpnsCredential(prop.Value, options);
+                    mpnsCredential = MpnsCredential.DeserializeMpnsCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("admCredential"u8))
@@ -272,7 +268,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    admCredential = NotificationHubAdmCredential.DeserializeNotificationHubAdmCredential(prop.Value, options);
+                    admCredential = AdmCredential.DeserializeAdmCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("baiduCredential"u8))
@@ -281,7 +277,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    baiduCredential = NotificationHubBaiduCredential.DeserializeNotificationHubBaiduCredential(prop.Value, options);
+                    baiduCredential = BaiduCredential.DeserializeBaiduCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("browserCredential"u8))
@@ -326,7 +322,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
             }
             return new NotificationHubProperties(
-                notificationHubName,
+                name,
                 registrationTtl,
                 authorizationRules ?? new ChangeTrackingList<SharedAccessAuthorizationRuleProperties>(),
                 apnsCredential,

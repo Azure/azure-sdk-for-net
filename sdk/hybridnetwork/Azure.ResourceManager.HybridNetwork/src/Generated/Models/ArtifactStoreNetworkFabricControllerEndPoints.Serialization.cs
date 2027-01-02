@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 writer.WritePropertyName("networkFabricControllerIds"u8);
                 writer.WriteStartArray();
-                foreach (ReferencedResourceById item in NetworkFabricControllerIds)
+                foreach (ReferencedResource item in NetworkFabricControllerIds)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            IList<ReferencedResourceById> networkFabricControllerIds = default;
+            IList<ReferencedResource> networkFabricControllerIds = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -147,10 +147,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    List<ReferencedResourceById> array = new List<ReferencedResourceById>();
+                    List<ReferencedResource> array = new List<ReferencedResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReferencedResourceById.DeserializeReferencedResourceById(item, options));
+                        array.Add(ReferencedResource.DeserializeReferencedResource(item, options));
                     }
                     networkFabricControllerIds = array;
                     continue;
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ArtifactStoreNetworkFabricControllerEndPoints(networkFabricControllerIds ?? new ChangeTrackingList<ReferencedResourceById>(), additionalBinaryDataProperties);
+            return new ArtifactStoreNetworkFabricControllerEndPoints(networkFabricControllerIds ?? new ChangeTrackingList<ReferencedResource>(), additionalBinaryDataProperties);
         }
     }
 }

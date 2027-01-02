@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 writer.WritePropertyName("uuid"u8);
                 writer.WriteStringValue(Uuid);
             }
-            if (Optional.IsDefined(IsEnabled))
+            if (Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (Optional.IsDefined(ExternalAssetId))
             {
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             if (Optional.IsDefined(DefaultTopic))
             {
                 writer.WritePropertyName("defaultTopic"u8);
-                writer.WriteObjectValue(DefaultTopic, options);
+                writer.WriteObjectValue<DeviceRegistryTopic>(DefaultTopic, options);
             }
             if (Optional.IsCollectionDefined(Datasets))
             {
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 writer.WriteStartArray();
                 foreach (DeviceRegistryDataset item in Datasets)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DeviceRegistryDataset>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -220,14 +220,14 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 writer.WriteStartArray();
                 foreach (DeviceRegistryEvent item in Events)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DeviceRegistryEvent>(item, options);
                 }
                 writer.WriteEndArray();
             }
             if (options.Format != "W" && Optional.IsDefined(Status))
             {
                 writer.WritePropertyName("status"u8);
-                writer.WriteObjectValue(Status, options);
+                writer.WriteObjectValue<DeviceRegistryAssetStatus>(Status, options);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -277,7 +277,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 return null;
             }
             string uuid = default;
-            bool? isEnabled = default;
+            bool? enabled = default;
             string externalAssetId = default;
             string displayName = default;
             string description = default;
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("externalAssetId"u8))
@@ -508,7 +508,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             }
             return new AssetProperties(
                 uuid,
-                isEnabled,
+                enabled,
                 externalAssetId,
                 displayName,
                 description,

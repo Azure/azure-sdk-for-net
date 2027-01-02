@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.DatabaseWatcher.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DatabaseWatcherResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DatabaseWatcherResource> GetDatabaseWatchersAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="WatcherResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<WatcherResource> GetWatchersAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DatabaseWatcherData, DatabaseWatcherResource>(new Watchers.GetBySubscriptionAsyncCollectionResultOfT(WatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDatabaseWatcherSubscriptionResource.GetDatabaseWatchers"), data => new DatabaseWatcherResource(Client, data));
+            return new AsyncPageableWrapper<WatcherData, WatcherResource>(new Watchers.GetBySubscriptionAsyncCollectionResultOfT(WatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDatabaseWatcherSubscriptionResource.GetWatchers"), data => new WatcherResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.DatabaseWatcher.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DatabaseWatcherResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DatabaseWatcherResource> GetDatabaseWatchers(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="WatcherResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<WatcherResource> GetWatchers(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DatabaseWatcherData, DatabaseWatcherResource>(new Watchers.GetBySubscriptionCollectionResultOfT(WatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDatabaseWatcherSubscriptionResource.GetDatabaseWatchers"), data => new DatabaseWatcherResource(Client, data));
+            return new PageableWrapper<WatcherData, WatcherResource>(new Watchers.GetBySubscriptionCollectionResultOfT(WatchersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDatabaseWatcherSubscriptionResource.GetWatchers"), data => new WatcherResource(Client, data));
         }
     }
 }

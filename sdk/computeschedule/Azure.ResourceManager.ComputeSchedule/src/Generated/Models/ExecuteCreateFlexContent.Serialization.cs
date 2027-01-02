@@ -94,10 +94,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             writer.WriteObjectValue(ResourceConfigParameters, options);
             writer.WritePropertyName("executionParameters"u8);
             writer.WriteObjectValue(ExecutionParameters, options);
-            if (Optional.IsDefined(CorrelationId))
+            if (Optional.IsDefined(Correlationid))
             {
                 writer.WritePropertyName("correlationid"u8);
-                writer.WriteStringValue(CorrelationId);
+                writer.WriteStringValue(Correlationid);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -142,8 +142,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 return null;
             }
             ResourceProvisionFlexPayload resourceConfigParameters = default;
-            ScheduledActionExecutionParameterDetail executionParameters = default;
-            string correlationId = default;
+            ExecutionParameters executionParameters = default;
+            string correlationid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -154,12 +154,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("executionParameters"u8))
                 {
-                    executionParameters = ScheduledActionExecutionParameterDetail.DeserializeScheduledActionExecutionParameterDetail(prop.Value, options);
+                    executionParameters = ExecutionParameters.DeserializeExecutionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("correlationid"u8))
                 {
-                    correlationId = prop.Value.GetString();
+                    correlationid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExecuteCreateFlexContent(resourceConfigParameters, executionParameters, correlationId, additionalBinaryDataProperties);
+            return new ExecuteCreateFlexContent(resourceConfigParameters, executionParameters, correlationid, additionalBinaryDataProperties);
         }
     }
 }

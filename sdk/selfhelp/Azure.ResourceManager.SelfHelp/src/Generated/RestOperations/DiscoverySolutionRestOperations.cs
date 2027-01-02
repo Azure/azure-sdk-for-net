@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.SelfHelp
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateDiscoverSolutionsRequest(string filter, string skiptoken, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(string filter, string skiptoken, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.SelfHelp
             return message;
         }
 
-        internal HttpMessage CreateNextDiscoverSolutionsRequest(Uri nextPage, string filter, string skiptoken, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, string filter, string skiptoken, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

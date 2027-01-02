@@ -27,17 +27,17 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
             Argument.AssertNotNull(sqlVmInstance, nameof(sqlVmInstance));
 
             PrivateIPAddress = privateIPAddress;
-            SqlVmInstance = sqlVmInstance;
+            SqlVirtualMachineInstance = sqlVmInstance;
         }
 
         /// <summary> Initializes a new instance of <see cref="MultiSubnetIPConfiguration"/>. </summary>
         /// <param name="privateIPAddress"> Private IP address. </param>
-        /// <param name="sqlVmInstance"> SQL virtual machine instance resource id that are enrolled into the availability group listener. </param>
+        /// <param name="sqlVirtualMachineInstance"> SQL virtual machine instance resource id that are enrolled into the availability group listener. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MultiSubnetIPConfiguration(AvailabilityGroupListenerPrivateIPAddress privateIPAddress, string sqlVmInstance, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MultiSubnetIPConfiguration(AvailabilityGroupListenerPrivateIPAddress privateIPAddress, string sqlVirtualMachineInstance, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrivateIPAddress = privateIPAddress;
-            SqlVmInstance = sqlVmInstance;
+            SqlVirtualMachineInstance = sqlVirtualMachineInstance;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -45,6 +45,6 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public AvailabilityGroupListenerPrivateIPAddress PrivateIPAddress { get; set; }
 
         /// <summary> SQL virtual machine instance resource id that are enrolled into the availability group listener. </summary>
-        public string SqlVmInstance { get; set; }
+        public string SqlVirtualMachineInstance { get; set; }
     }
 }

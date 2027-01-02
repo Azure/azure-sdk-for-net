@@ -17,8 +17,12 @@ namespace Azure.Communication.JobRouter
         /// <summary> Initializes a new instance of <see cref="ConditionalQueueSelectorAttachment"/>. </summary>
         /// <param name="condition"> The condition that must be true for the queue selectors to be attached. </param>
         /// <param name="queueSelectors"> The queue selectors to attach. </param>
-        internal ConditionalQueueSelectorAttachment(RouterRule condition, IEnumerable<RouterQueueSelector> queueSelectors) : base(QueueSelectorAttachmentKind.Conditional)
+        /// <exception cref="ArgumentNullException"> <paramref name="condition"/> or <paramref name="queueSelectors"/> is null. </exception>
+        public ConditionalQueueSelectorAttachment(RouterRule condition, IEnumerable<RouterQueueSelector> queueSelectors) : base(QueueSelectorAttachmentKind.Conditional)
         {
+            Argument.AssertNotNull(condition, nameof(condition));
+            Argument.AssertNotNull(queueSelectors, nameof(queueSelectors));
+
             Condition = condition;
             QueueSelectors = queueSelectors.ToList();
         }
@@ -35,6 +39,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> The condition that must be true for the queue selectors to be attached. </summary>
-        public RouterRule Condition { get; }
+        public RouterRule Condition { get; set; }
     }
 }

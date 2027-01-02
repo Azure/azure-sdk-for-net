@@ -188,7 +188,7 @@ namespace Azure.AI.Agents.Persistent
             string name = default;
             VectorStoreConfiguration storeConfiguration = default;
             VectorStoreExpirationPolicy expiresAfter = default;
-            VectorStoreChunkingStrategy chunkingStrategy = default;
+            VectorStoreChunkingStrategyContent chunkingStrategy = default;
             IDictionary<string, string> metadata = new ChangeTrackingDictionary<string, string>();
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -243,7 +243,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    chunkingStrategy = VectorStoreChunkingStrategy.DeserializeVectorStoreChunkingStrategy(prop.Value, options);
+                    chunkingStrategy = VectorStoreChunkingStrategyContent.DeserializeVectorStoreChunkingStrategyContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("metadata"u8))

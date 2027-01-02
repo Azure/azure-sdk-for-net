@@ -16,7 +16,7 @@ using Azure.Storage.Queues;
 namespace Azure.Storage.Queues.Models
 {
     /// <summary> The received queue message. </summary>
-    internal partial class ReceivedMessage : IPersistableModel<ReceivedMessage>, IXmlSerializable
+    public partial class ReceivedMessage : IPersistableModel<ReceivedMessage>, IXmlSerializable
     {
         /// <summary> Initializes a new instance of <see cref="ReceivedMessage"/> for deserialization. </summary>
         internal ReceivedMessage()

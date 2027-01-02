@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxOrderType copyLogDetailsType = default;
+            ClassDiscriminator copyLogDetailsType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string accountName = default;
             IReadOnlyList<string> copyLogLink = default;
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 if (prop.NameEquals("copyLogDetailsType"u8))
                 {
-                    copyLogDetailsType = prop.Value.GetString().ToDataBoxOrderType();
+                    copyLogDetailsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (prop.NameEquals("accountName"u8))

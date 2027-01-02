@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.ImpactReporting;
 
 namespace Azure.ResourceManager.ImpactReporting.Models
@@ -130,7 +129,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
             {
                 writer.WritePropertyName("performance"u8);
                 writer.WriteStartArray();
-                foreach (ImpactPerformance item in Performance)
+                foreach (Performance item in Performance)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -231,23 +230,23 @@ namespace Azure.ResourceManager.ImpactReporting.Models
             {
                 return null;
             }
-            ImpactReportingProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             DateTimeOffset startsOn = default;
             DateTimeOffset? endsOn = default;
-            ResourceIdentifier impactedResourceId = default;
+            string impactedResourceId = default;
             string impactUniqueId = default;
             DateTimeOffset? reportedTimeUtc = default;
             string impactCategory = default;
             string impactDescription = default;
             IList<string> armCorrelationIds = default;
-            IList<ImpactPerformance> performance = default;
-            ImpactConnectivityDetails connectivity = default;
+            IList<Performance> performance = default;
+            Connectivity connectivity = default;
             IDictionary<string, BinaryData> additionalProperties = default;
-            ImpactErrorDetails errorDetails = default;
-            ImpactedWorkload workload = default;
+            ErrorDetailProperties errorDetails = default;
+            Workload workload = default;
             string impactGroupId = default;
-            ImpactConfidenceLevel? confidenceLevel = default;
-            ImpactClientIncidentDetails clientIncidentDetails = default;
+            ConfidenceLevel? confidenceLevel = default;
+            ClientIncidentDetails clientIncidentDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -257,7 +256,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    provisioningState = new ImpactReportingProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("startDateTime"u8))
@@ -276,7 +275,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                 }
                 if (prop.NameEquals("impactedResourceId"u8))
                 {
-                    impactedResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    impactedResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("impactUniqueId"u8))
@@ -330,10 +329,10 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    List<ImpactPerformance> array = new List<ImpactPerformance>();
+                    List<Performance> array = new List<Performance>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ImpactPerformance.DeserializeImpactPerformance(item, options));
+                        array.Add(Models.Performance.DeserializePerformance(item, options));
                     }
                     performance = array;
                     continue;
@@ -344,7 +343,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    connectivity = ImpactConnectivityDetails.DeserializeImpactConnectivityDetails(prop.Value, options);
+                    connectivity = Connectivity.DeserializeConnectivity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("additionalProperties"u8))
@@ -374,7 +373,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    errorDetails = ImpactErrorDetails.DeserializeImpactErrorDetails(prop.Value, options);
+                    errorDetails = ErrorDetailProperties.DeserializeErrorDetailProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workload"u8))
@@ -383,7 +382,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    workload = ImpactedWorkload.DeserializeImpactedWorkload(prop.Value, options);
+                    workload = Workload.DeserializeWorkload(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("impactGroupId"u8))
@@ -397,7 +396,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    confidenceLevel = new ImpactConfidenceLevel(prop.Value.GetString());
+                    confidenceLevel = new ConfidenceLevel(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("clientIncidentDetails"u8))
@@ -406,7 +405,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                     {
                         continue;
                     }
-                    clientIncidentDetails = ImpactClientIncidentDetails.DeserializeImpactClientIncidentDetails(prop.Value, options);
+                    clientIncidentDetails = ClientIncidentDetails.DeserializeClientIncidentDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -424,7 +423,7 @@ namespace Azure.ResourceManager.ImpactReporting.Models
                 impactCategory,
                 impactDescription,
                 armCorrelationIds ?? new ChangeTrackingList<string>(),
-                performance ?? new ChangeTrackingList<ImpactPerformance>(),
+                performance ?? new ChangeTrackingList<Performance>(),
                 connectivity,
                 additionalProperties ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 errorDetails,

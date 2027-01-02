@@ -6,7 +6,6 @@
 #nullable disable
 
 using System;
-using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 using Azure;
@@ -40,11 +39,11 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
 
         private OrdersOperationGroup OrdersOperationGroupRestClient => _ordersOperationGroupRestClient ??= new OrdersOperationGroup(OrdersOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-02-01");
 
-        /// <summary> Gets a collection of EdgeOrderAddresses in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of EdgeOrderAddresses and their operations over a EdgeOrderAddressResource. </returns>
-        public virtual EdgeOrderAddressCollection GetEdgeOrderAddresses()
+        /// <summary> Gets a collection of AddressResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of AddressResources and their operations over a AddressResource. </returns>
+        public virtual AddressResourceCollection GetAddressResources()
         {
-            return GetCachedClient(client => new EdgeOrderAddressCollection(client, Id));
+            return GetCachedClient(client => new AddressResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -69,11 +68,11 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="addressName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="addressName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<EdgeOrderAddressResource>> GetEdgeOrderAddressAsync(string addressName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AddressResource>> GetAddressResourceAsync(string addressName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(addressName, nameof(addressName));
 
-            return await GetEdgeOrderAddresses().GetAsync(addressName, cancellationToken).ConfigureAwait(false);
+            return await GetAddressResources().GetAsync(addressName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -98,18 +97,18 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="addressName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="addressName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<EdgeOrderAddressResource> GetEdgeOrderAddress(string addressName, CancellationToken cancellationToken = default)
+        public virtual Response<AddressResource> GetAddressResource(string addressName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(addressName, nameof(addressName));
 
-            return GetEdgeOrderAddresses().Get(addressName, cancellationToken);
+            return GetAddressResources().Get(addressName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of EdgeOrderItems in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of EdgeOrderItems and their operations over a EdgeOrderItemResource. </returns>
-        public virtual EdgeOrderItemCollection GetEdgeOrderItems()
+        /// <summary> Gets a collection of OrderItemResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of OrderItemResources and their operations over a OrderItemResource. </returns>
+        public virtual OrderItemResourceCollection GetOrderItemResources()
         {
-            return GetCachedClient(client => new EdgeOrderItemCollection(client, Id));
+            return GetCachedClient(client => new OrderItemResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -135,11 +134,11 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="orderItemName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="orderItemName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<EdgeOrderItemResource>> GetEdgeOrderItemAsync(string orderItemName, string expand = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OrderItemResource>> GetOrderItemResourceAsync(string orderItemName, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(orderItemName, nameof(orderItemName));
 
-            return await GetEdgeOrderItems().GetAsync(orderItemName, expand, cancellationToken).ConfigureAwait(false);
+            return await GetOrderItemResources().GetAsync(orderItemName, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -165,18 +164,18 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="orderItemName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="orderItemName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<EdgeOrderItemResource> GetEdgeOrderItem(string orderItemName, string expand = default, CancellationToken cancellationToken = default)
+        public virtual Response<OrderItemResource> GetOrderItemResource(string orderItemName, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(orderItemName, nameof(orderItemName));
 
-            return GetEdgeOrderItems().Get(orderItemName, expand, cancellationToken);
+            return GetOrderItemResources().Get(orderItemName, expand, cancellationToken);
         }
 
-        /// <summary> Gets a collection of EdgeOrders in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of EdgeOrders and their operations over a EdgeOrderResource. </returns>
-        public virtual EdgeOrderCollection GetEdgeOrders()
+        /// <summary> Gets a collection of OrderResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of OrderResources and their operations over a OrderResource. </returns>
+        public virtual OrderResourceCollection GetOrderResources()
         {
-            return GetCachedClient(client => new EdgeOrderCollection(client, Id));
+            return GetCachedClient(client => new OrderResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -202,11 +201,11 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="orderName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="orderName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<EdgeOrderResource>> GetEdgeOrderAsync(AzureLocation location, string orderName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OrderResource>> GetOrderResourceAsync(AzureLocation location, string orderName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(orderName, nameof(orderName));
 
-            return await GetEdgeOrders().GetAsync(location, orderName, cancellationToken).ConfigureAwait(false);
+            return await GetOrderResources().GetAsync(location, orderName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -232,11 +231,11 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="orderName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="orderName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<EdgeOrderResource> GetEdgeOrder(AzureLocation location, string orderName, CancellationToken cancellationToken = default)
+        public virtual Response<OrderResource> GetOrderResource(AzureLocation location, string orderName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(orderName, nameof(orderName));
 
-            return GetEdgeOrders().Get(location, orderName, cancellationToken);
+            return GetOrderResources().Get(location, orderName, cancellationToken);
         }
 
         /// <summary>
@@ -259,21 +258,21 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of orders, which provides the next page in the list of orders. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<EdgeOrderResource> GetEdgeOrdersAsync(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrderResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<OrderResource> GetByResourceGroupAsync(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup.GetEdgeOrdersAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<OrderResourceData, OrderResource>(new OrdersOperationGroup.GetByResourceGroupAsyncCollectionResultOfT(
                 OrdersOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderResourceGroupResource.GetEdgeOrders"), data => new EdgeOrderResource(Client, data));
+                "MockableEdgeOrderResourceGroupResource.GetByResourceGroup"), data => new OrderResource(Client, data));
         }
 
         /// <summary>
@@ -296,79 +295,21 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         /// <param name="skipToken"> $skipToken is supported on Get list of orders, which provides the next page in the list of orders. </param>
         /// <param name="top"> $top is supported on fetching list of resources. $top=10 means that the first 10 items in the list will be returned to the API caller. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<EdgeOrderResource> GetEdgeOrders(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OrderResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<OrderResource> GetByResourceGroup(string skipToken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EdgeOrderData, EdgeOrderResource>(new OrdersOperationGroup.GetEdgeOrdersCollectionResultOfT(
+            return new PageableWrapper<OrderResourceData, OrderResource>(new OrdersOperationGroup.GetByResourceGroupCollectionResultOfT(
                 OrdersOperationGroupRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 skipToken,
                 top,
                 context,
-                "MockableEdgeOrderResourceGroupResource.GetEdgeOrders"), data => new EdgeOrderResource(Client, data));
+                "MockableEdgeOrderResourceGroupResource.GetByResourceGroup"), data => new OrderResource(Client, data));
         }
-
-        /// <summary>
-        /// List orders at resource group level.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EdgeOrder/orders. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OrdersOperationGroup_ListByResourceGroup. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2024-02-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="skipToken"> $skipToken is supported on Get list of orders, which provides the next page in the list of orders. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderResource"/> that may take multiple service requests to iterate over. </returns>
-#pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [ForwardsClientCalls]
-        public virtual AsyncPageable<EdgeOrderResource> GetEdgeOrdersAsync(string skipToken, CancellationToken cancellationToken)
-        {
-            return GetEdgeOrdersAsync(skipToken: skipToken, top: default, cancellationToken: cancellationToken);
-        }
-#pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-
-        /// <summary>
-        /// List orders at resource group level.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EdgeOrder/orders. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> OrdersOperationGroup_ListByResourceGroup. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2024-02-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="skipToken"> $skipToken is supported on Get list of orders, which provides the next page in the list of orders. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="EdgeOrderResource"/> that may take multiple service requests to iterate over. </returns>
-#pragma warning disable AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        [ForwardsClientCalls]
-        public virtual Pageable<EdgeOrderResource> GetEdgeOrders(string skipToken, CancellationToken cancellationToken)
-        {
-            return GetEdgeOrders(skipToken: skipToken, top: default, cancellationToken: cancellationToken);
-        }
-#pragma warning restore AZC0002 // Back-compat overload preserves the previous method signature where CancellationToken was the trailing parameter. Making it optional would introduce an ambiguous call with the new method.
     }
 }

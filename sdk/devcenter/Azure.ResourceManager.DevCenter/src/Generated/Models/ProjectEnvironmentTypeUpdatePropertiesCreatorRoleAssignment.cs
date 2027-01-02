@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment"/>. </summary>
         public ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment()
         {
-            Roles = new ChangeTrackingDictionary<string, DevCenterEnvironmentRole>();
+            Roles = new ChangeTrackingDictionary<string, EnvironmentRole>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment"/>. </summary>
         /// <param name="roles"> A map of roles to assign to the environment creator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment(IDictionary<string, DevCenterEnvironmentRole> roles, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment(IDictionary<string, EnvironmentRole> roles, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Roles = roles;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> A map of roles to assign to the environment creator. </summary>
-        public IDictionary<string, DevCenterEnvironmentRole> Roles { get; } = new ChangeTrackingDictionary<string, DevCenterEnvironmentRole>();
+        public IDictionary<string, EnvironmentRole> Roles { get; } = new ChangeTrackingDictionary<string, EnvironmentRole>();
     }
 }

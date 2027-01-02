@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.DisconnectedOperations.Mocking;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._DisconnectedOperations.Mocking;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.DisconnectedOperations. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager._DisconnectedOperations. </summary>
     public static partial class DisconnectedOperationsExtensions
     {
         /// <param name="client"></param>
@@ -56,57 +56,57 @@ namespace Azure.ResourceManager.DisconnectedOperations
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DisconnectedOperationsImageResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ImageResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDisconnectedOperationsArmClient.GetDisconnectedOperationsImageResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDisconnectedOperationsArmClient.GetImageResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DisconnectedOperationsImageResource"/> object. </returns>
-        public static DisconnectedOperationsImageResource GetDisconnectedOperationsImageResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ImageResource"/> object. </returns>
+        public static ImageResource GetImageResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDisconnectedOperationsArmClient(client).GetDisconnectedOperationsImageResource(id);
+            return GetMockableDisconnectedOperationsArmClient(client).GetImageResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DisconnectedOperationsArtifactResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ArtifactResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDisconnectedOperationsArmClient.GetDisconnectedOperationsArtifactResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDisconnectedOperationsArmClient.GetArtifactResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DisconnectedOperationsArtifactResource"/> object. </returns>
-        public static DisconnectedOperationsArtifactResource GetDisconnectedOperationsArtifactResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArtifactResource"/> object. </returns>
+        public static ArtifactResource GetArtifactResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDisconnectedOperationsArmClient(client).GetDisconnectedOperationsArtifactResource(id);
+            return GetMockableDisconnectedOperationsArmClient(client).GetArtifactResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DisconnectedOperationsHardwareSettingResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="HardwareSettingResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDisconnectedOperationsArmClient.GetDisconnectedOperationsHardwareSettingResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDisconnectedOperationsArmClient.GetHardwareSettingResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DisconnectedOperationsHardwareSettingResource"/> object. </returns>
-        public static DisconnectedOperationsHardwareSettingResource GetDisconnectedOperationsHardwareSettingResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HardwareSettingResource"/> object. </returns>
+        public static HardwareSettingResource GetHardwareSettingResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDisconnectedOperationsArmClient(client).GetDisconnectedOperationsHardwareSettingResource(id);
+            return GetMockableDisconnectedOperationsArmClient(client).GetHardwareSettingResource(id);
         }
 
         /// <summary>

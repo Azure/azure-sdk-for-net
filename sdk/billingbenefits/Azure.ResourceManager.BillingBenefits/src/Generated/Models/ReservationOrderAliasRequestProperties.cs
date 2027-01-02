@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
@@ -30,12 +29,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="quantity"> Total Quantity of the SKUs purchased in the Reservation. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="reservedResourceType"> The type of the resource that is being reserved. </param>
         /// <param name="reviewOn"> This is the date-time when the Azure Hybrid Benefit needs to be reviewed. </param>
         /// <param name="reservedResourceProperties"> Properties specific to each reserved resource type. Not required if not applicable. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReservationOrderAliasRequestProperties(string displayName, ResourceIdentifier billingScopeId, BillingBenefitsTerm? term, BillingBenefitsBillingPlan? billingPlan, BillingBenefitsAppliedScopeType? appliedScopeType, BillingBenefitsAppliedScopeProperties appliedScopeProperties, int? quantity, bool? isRenewed, BillingBenefitsReservedResourceType? reservedResourceType, DateTimeOffset? reviewOn, ReservationOrderAliasRequestPropertiesReservedResourceProperties reservedResourceProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReservationOrderAliasRequestProperties(string displayName, string billingScopeId, Term? term, BillingPlan? billingPlan, AppliedScopeType? appliedScopeType, AppliedScopeProperties appliedScopeProperties, int? quantity, bool? renew, ReservedResourceType? reservedResourceType, DateTimeOffset? reviewOn, ReservationOrderAliasRequestPropertiesReservedResourceProperties reservedResourceProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             BillingScopeId = billingScopeId;
@@ -44,7 +43,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             AppliedScopeType = appliedScopeType;
             AppliedScopeProperties = appliedScopeProperties;
             Quantity = quantity;
-            IsRenewed = isRenewed;
+            Renew = renew;
             ReservedResourceType = reservedResourceType;
             ReviewOn = reviewOn;
             ReservedResourceProperties = reservedResourceProperties;
@@ -55,28 +54,28 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string DisplayName { get; set; }
 
         /// <summary> Subscription that will be charged for purchasing the benefit. </summary>
-        public ResourceIdentifier BillingScopeId { get; set; }
+        public string BillingScopeId { get; set; }
 
         /// <summary> Represent benefit term in ISO 8601 format. </summary>
-        public BillingBenefitsTerm? Term { get; set; }
+        public Term? Term { get; set; }
 
         /// <summary> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </summary>
-        public BillingBenefitsBillingPlan? BillingPlan { get; set; }
+        public BillingPlan? BillingPlan { get; set; }
 
         /// <summary> Type of the Applied Scope. </summary>
-        public BillingBenefitsAppliedScopeType? AppliedScopeType { get; set; }
+        public AppliedScopeType? AppliedScopeType { get; set; }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
-        public BillingBenefitsAppliedScopeProperties AppliedScopeProperties { get; set; }
+        public AppliedScopeProperties AppliedScopeProperties { get; set; }
 
         /// <summary> Total Quantity of the SKUs purchased in the Reservation. </summary>
         public int? Quantity { get; set; }
 
         /// <summary> Setting this to true will automatically purchase a new benefit on the expiration date time. </summary>
-        public bool? IsRenewed { get; set; }
+        public bool? Renew { get; set; }
 
         /// <summary> The type of the resource that is being reserved. </summary>
-        public BillingBenefitsReservedResourceType? ReservedResourceType { get; set; }
+        public ReservedResourceType? ReservedResourceType { get; set; }
 
         /// <summary> This is the date-time when the Azure Hybrid Benefit needs to be reviewed. </summary>
         public DateTimeOffset? ReviewOn { get; set; }
@@ -85,7 +84,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         internal ReservationOrderAliasRequestPropertiesReservedResourceProperties ReservedResourceProperties { get; set; }
 
         /// <summary> Turning this on will apply the reservation discount to other VMs in the same VM size group. </summary>
-        public BillingBenefitsInstanceFlexibility? ReservedResourceInstanceFlexibility
+        public InstanceFlexibility? ReservedResourceInstanceFlexibility
         {
             get
             {

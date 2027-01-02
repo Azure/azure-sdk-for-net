@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.SignalR.Models
         /// When it's false, the data plane of the resource is started.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReplicaProperties(SignalRProvisioningState? provisioningState, string regionEndpointEnabled, string resourceStopped, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReplicaProperties(ProvisioningState? provisioningState, string regionEndpointEnabled, string resourceStopped, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             RegionEndpointEnabled = regionEndpointEnabled;
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Provisioning state of the resource. </summary>
         [WirePath("provisioningState")]
-        public SignalRProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary>
         /// Enable or disable the regional endpoint. Default to "Enabled".

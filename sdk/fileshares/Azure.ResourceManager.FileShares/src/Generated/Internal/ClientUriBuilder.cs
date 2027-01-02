@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     internal partial class ClientUriBuilder
     {

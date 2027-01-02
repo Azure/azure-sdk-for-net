@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Initializes a new instance of <see cref="GranularCopyLogDetails"/>. </summary>
         /// <param name="copyLogDetailsType"> Indicates the type of job details. </param>
-        private protected GranularCopyLogDetails(DataBoxOrderType copyLogDetailsType)
+        private protected GranularCopyLogDetails(ClassDiscriminator copyLogDetailsType)
         {
             CopyLogDetailsType = copyLogDetailsType;
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Initializes a new instance of <see cref="GranularCopyLogDetails"/>. </summary>
         /// <param name="copyLogDetailsType"> Indicates the type of job details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GranularCopyLogDetails(DataBoxOrderType copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GranularCopyLogDetails(ClassDiscriminator copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CopyLogDetailsType = copyLogDetailsType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -41,6 +41,6 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Indicates the type of job details. </summary>
-        internal DataBoxOrderType CopyLogDetailsType { get; set; }
+        internal ClassDiscriminator CopyLogDetailsType { get; set; }
     }
 }

@@ -38,45 +38,45 @@ namespace Azure.ResourceManager.PlanetaryComputer
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="PlanetaryComputerGeoCatalogResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="GeoCatalogResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerArmClient.GetPlanetaryComputerGeoCatalogResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerArmClient.GetGeoCatalogResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="PlanetaryComputerGeoCatalogResource"/> object. </returns>
-        public static PlanetaryComputerGeoCatalogResource GetPlanetaryComputerGeoCatalogResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="GeoCatalogResource"/> object. </returns>
+        public static GeoCatalogResource GetGeoCatalogResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockablePlanetaryComputerArmClient(client).GetPlanetaryComputerGeoCatalogResource(id);
+            return GetMockablePlanetaryComputerArmClient(client).GetGeoCatalogResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of PlanetaryComputerGeoCatalogs in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of GeoCatalogs in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerResourceGroupResource.GetPlanetaryComputerGeoCatalogs()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerResourceGroupResource.GetGeoCatalogs()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of PlanetaryComputerGeoCatalogs and their operations over a PlanetaryComputerGeoCatalogResource. </returns>
-        public static PlanetaryComputerGeoCatalogCollection GetPlanetaryComputerGeoCatalogs(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of GeoCatalogs and their operations over a GeoCatalogResource. </returns>
+        public static GeoCatalogCollection GetGeoCatalogs(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockablePlanetaryComputerResourceGroupResource(resourceGroupResource).GetPlanetaryComputerGeoCatalogs();
+            return GetMockablePlanetaryComputerResourceGroupResource(resourceGroupResource).GetGeoCatalogs();
         }
 
         /// <summary>
         /// Get a GeoCatalog
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerResourceGroupResource.GetPlanetaryComputerGeoCatalogAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerResourceGroupResource.GetGeoCatalogAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -84,18 +84,18 @@ namespace Azure.ResourceManager.PlanetaryComputer
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<PlanetaryComputerGeoCatalogResource>> GetPlanetaryComputerGeoCatalogAsync(this ResourceGroupResource resourceGroupResource, string catalogName, CancellationToken cancellationToken = default)
+        public static async Task<Response<GeoCatalogResource>> GetGeoCatalogAsync(this ResourceGroupResource resourceGroupResource, string catalogName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockablePlanetaryComputerResourceGroupResource(resourceGroupResource).GetPlanetaryComputerGeoCatalogAsync(catalogName, cancellationToken).ConfigureAwait(false);
+            return await GetMockablePlanetaryComputerResourceGroupResource(resourceGroupResource).GetGeoCatalogAsync(catalogName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a GeoCatalog
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerResourceGroupResource.GetPlanetaryComputerGeoCatalog(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerResourceGroupResource.GetGeoCatalog(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -103,47 +103,47 @@ namespace Azure.ResourceManager.PlanetaryComputer
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<PlanetaryComputerGeoCatalogResource> GetPlanetaryComputerGeoCatalog(this ResourceGroupResource resourceGroupResource, string catalogName, CancellationToken cancellationToken = default)
+        public static Response<GeoCatalogResource> GetGeoCatalog(this ResourceGroupResource resourceGroupResource, string catalogName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockablePlanetaryComputerResourceGroupResource(resourceGroupResource).GetPlanetaryComputerGeoCatalog(catalogName, cancellationToken);
+            return GetMockablePlanetaryComputerResourceGroupResource(resourceGroupResource).GetGeoCatalog(catalogName, cancellationToken);
         }
 
         /// <summary>
         /// List GeoCatalog resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerSubscriptionResource.GetPlanetaryComputerGeoCatalogsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerSubscriptionResource.GetGeoCatalogsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="PlanetaryComputerGeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<PlanetaryComputerGeoCatalogResource> GetPlanetaryComputerGeoCatalogsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="GeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<GeoCatalogResource> GetGeoCatalogsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockablePlanetaryComputerSubscriptionResource(subscriptionResource).GetPlanetaryComputerGeoCatalogsAsync(cancellationToken);
+            return GetMockablePlanetaryComputerSubscriptionResource(subscriptionResource).GetGeoCatalogsAsync(cancellationToken);
         }
 
         /// <summary>
         /// List GeoCatalog resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerSubscriptionResource.GetPlanetaryComputerGeoCatalogs(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockablePlanetaryComputerSubscriptionResource.GetGeoCatalogs(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="PlanetaryComputerGeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<PlanetaryComputerGeoCatalogResource> GetPlanetaryComputerGeoCatalogs(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="GeoCatalogResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<GeoCatalogResource> GetGeoCatalogs(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockablePlanetaryComputerSubscriptionResource(subscriptionResource).GetPlanetaryComputerGeoCatalogs(cancellationToken);
+            return GetMockablePlanetaryComputerSubscriptionResource(subscriptionResource).GetGeoCatalogs(cancellationToken);
         }
     }
 }

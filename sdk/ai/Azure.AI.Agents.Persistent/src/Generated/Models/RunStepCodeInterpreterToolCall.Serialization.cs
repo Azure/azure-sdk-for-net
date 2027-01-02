@@ -83,7 +83,7 @@ namespace Azure.AI.Agents.Persistent
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("code_interpreter"u8);
-            writer.WriteObjectValue(InternalDetails, options);
+            writer.WriteObjectValue(CodeInterpreter, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -114,7 +114,7 @@ namespace Azure.AI.Agents.Persistent
             string @type = "code_interpreter";
             string id = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            InternalCodeInterpreterToolCallDetails internalDetails = default;
+            RunStepCodeInterpreterToolCallDetails codeInterpreter = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -129,7 +129,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("code_interpreter"u8))
                 {
-                    internalDetails = InternalCodeInterpreterToolCallDetails.DeserializeInternalCodeInterpreterToolCallDetails(prop.Value, options);
+                    codeInterpreter = RunStepCodeInterpreterToolCallDetails.DeserializeRunStepCodeInterpreterToolCallDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -137,7 +137,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RunStepCodeInterpreterToolCall(@type, id, additionalBinaryDataProperties, internalDetails);
+            return new RunStepCodeInterpreterToolCall(@type, id, additionalBinaryDataProperties, codeInterpreter);
         }
     }
 }

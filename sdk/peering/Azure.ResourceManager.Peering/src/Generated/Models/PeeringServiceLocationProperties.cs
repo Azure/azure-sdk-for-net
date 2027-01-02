@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Peering.Models
 {
@@ -18,7 +17,7 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PeeringServiceLocationProperties"/>. </summary>
-        public PeeringServiceLocationProperties()
+        internal PeeringServiceLocationProperties()
         {
         }
 
@@ -27,7 +26,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="state"> State of the customer. </param>
         /// <param name="azureRegion"> Azure region for the location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PeeringServiceLocationProperties(string country, string state, AzureLocation? azureRegion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PeeringServiceLocationProperties(string country, string state, string azureRegion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Country = country;
             State = state;
@@ -36,12 +35,12 @@ namespace Azure.ResourceManager.Peering.Models
         }
 
         /// <summary> Country of the customer. </summary>
-        public string Country { get; set; }
+        public string Country { get; }
 
         /// <summary> State of the customer. </summary>
-        public string State { get; set; }
+        public string State { get; }
 
         /// <summary> Azure region for the location. </summary>
-        public AzureLocation? AzureRegion { get; set; }
+        public string AzureRegion { get; }
     }
 }

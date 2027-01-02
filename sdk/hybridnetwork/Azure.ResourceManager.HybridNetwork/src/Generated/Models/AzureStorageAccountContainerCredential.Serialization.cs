@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             if (Optional.IsDefined(ContainerSasUri))
             {
                 writer.WritePropertyName("containerSasUri"u8);
-                writer.WriteStringValue(ContainerSasUri.AbsoluteUri);
+                writer.WriteStringValue(ContainerSasUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 return null;
             }
             string containerName = default;
-            Uri containerSasUri = default;
+            string containerSasUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -138,11 +138,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("containerSasUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    containerSasUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    containerSasUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

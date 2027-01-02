@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             }
             ResourceIdentifier id = default;
             string name = default;
-            ResourceType resourceType = default;
+            Core.ResourceType resourceType = default;
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ComputeSchedule
                     {
                         continue;
                     }
-                    resourceType = new ResourceType(prop.Value.GetString());
+                    resourceType = new Core.ResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("systemData"u8))

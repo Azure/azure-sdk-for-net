@@ -139,8 +139,8 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 return null;
             }
             string topic = default;
-            DeviceRegistryTopicRetainType? retain = default;
-            MqttDestinationQo? qos = default;
+            TopicRetainType? retain = default;
+            MqttDestinationQos? qos = default;
             long? ttl = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    retain = new DeviceRegistryTopicRetainType(prop.Value.GetString());
+                    retain = new TopicRetainType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("qos"u8))
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    qos = new MqttDestinationQo(prop.Value.GetString());
+                    qos = new MqttDestinationQos(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("ttl"u8))

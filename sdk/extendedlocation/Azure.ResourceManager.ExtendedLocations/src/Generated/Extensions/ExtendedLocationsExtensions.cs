@@ -181,8 +181,8 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CustomLocationOperationInfo"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<CustomLocationOperationInfo> GetOperationsAsync(this TenantResource tenantResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CustomLocationOperation"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<CustomLocationOperation> GetOperationsAsync(this TenantResource tenantResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
@@ -199,8 +199,8 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CustomLocationOperationInfo"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<CustomLocationOperationInfo> GetOperations(this TenantResource tenantResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CustomLocationOperation"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<CustomLocationOperation> GetOperations(this TenantResource tenantResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 

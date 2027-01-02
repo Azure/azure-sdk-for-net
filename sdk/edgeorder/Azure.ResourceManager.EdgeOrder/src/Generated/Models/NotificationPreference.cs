@@ -22,17 +22,17 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         public NotificationPreference(NotificationStageName stageName, bool isNotificationRequired)
         {
             StageName = stageName;
-            IsNotificationRequired = isNotificationRequired;
+            SendNotification = isNotificationRequired;
         }
 
         /// <summary> Initializes a new instance of <see cref="NotificationPreference"/>. </summary>
         /// <param name="stageName"> Name of the stage. </param>
-        /// <param name="isNotificationRequired"> Notification is required or not. </param>
+        /// <param name="sendNotification"> Notification is required or not. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NotificationPreference(NotificationStageName stageName, bool isNotificationRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NotificationPreference(NotificationStageName stageName, bool sendNotification, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             StageName = stageName;
-            IsNotificationRequired = isNotificationRequired;
+            SendNotification = sendNotification;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -40,6 +40,6 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         public NotificationStageName StageName { get; set; }
 
         /// <summary> Notification is required or not. </summary>
-        public bool IsNotificationRequired { get; set; }
+        public bool SendNotification { get; set; }
     }
 }

@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(string subscriptionId, string resourceGroupName, string dedicatedCapacityName, RequestContext context)
+        internal HttpMessage CreateGetDetailsRequest(string subscriptionId, string resourceGroupName, string dedicatedCapacityName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
             return message;
         }
 
-        internal HttpMessage CreateGetSkusCapacitiesRequest(string subscriptionId, RequestContext context)
+        internal HttpMessage CreateGetSkusRequest(string subscriptionId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -289,14 +289,14 @@ namespace Azure.ResourceManager.PowerBIDedicated
             return message;
         }
 
-        internal HttpMessage CreateCheckNameAvailabilityCapacityRequest(string subscriptionId, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(string subscriptionId, string location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId, true);
             uri.AppendPath("/providers/Microsoft.PowerBIDedicated/locations/", false);
-            uri.AppendPath(location.ToString(), true);
+            uri.AppendPath(location, true);
             uri.AppendPath("/checkNameAvailability", false);
             if (_apiVersion != null)
             {

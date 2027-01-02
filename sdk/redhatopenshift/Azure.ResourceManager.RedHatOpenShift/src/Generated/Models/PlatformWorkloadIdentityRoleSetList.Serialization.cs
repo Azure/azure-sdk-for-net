@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (OpenShiftPlatformWorkloadIdentityRoleSetData item in Value)
+            foreach (PlatformWorkloadIdentityRoleSetData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             {
                 return null;
             }
-            IList<OpenShiftPlatformWorkloadIdentityRoleSetData> value = default;
+            IList<PlatformWorkloadIdentityRoleSetData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<OpenShiftPlatformWorkloadIdentityRoleSetData> array = new List<OpenShiftPlatformWorkloadIdentityRoleSetData>();
+                    List<PlatformWorkloadIdentityRoleSetData> array = new List<PlatformWorkloadIdentityRoleSetData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OpenShiftPlatformWorkloadIdentityRoleSetData.DeserializeOpenShiftPlatformWorkloadIdentityRoleSetData(item, options));
+                        array.Add(PlatformWorkloadIdentityRoleSetData.DeserializePlatformWorkloadIdentityRoleSetData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PlatformWorkloadIdentityRoleSetList(value ?? new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRoleSetData>(), nextLink, additionalBinaryDataProperties);
+            return new PlatformWorkloadIdentityRoleSetList(value ?? new ChangeTrackingList<PlatformWorkloadIdentityRoleSetData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

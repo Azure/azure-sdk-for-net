@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 writer.WritePropertyName("connectivityProbes"u8);
                 writer.WriteStartArray();
-                foreach (PeeringConnectivityProbe item in ConnectivityProbes)
+                foreach (ConnectivityProbe item in ConnectivityProbes)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -146,11 +146,11 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 return null;
             }
-            DirectPeeringProperties direct = default;
-            ExchangePeeringProperties exchange = default;
-            IList<PeeringConnectivityProbe> connectivityProbes = default;
+            PeeringPropertiesDirect direct = default;
+            PeeringPropertiesExchange exchange = default;
+            IList<ConnectivityProbe> connectivityProbes = default;
             string peeringLocation = default;
-            PeeringProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    direct = DirectPeeringProperties.DeserializeDirectPeeringProperties(prop.Value, options);
+                    direct = PeeringPropertiesDirect.DeserializePeeringPropertiesDirect(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("exchange"u8))
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    exchange = ExchangePeeringProperties.DeserializeExchangePeeringProperties(prop.Value, options);
+                    exchange = PeeringPropertiesExchange.DeserializePeeringPropertiesExchange(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connectivityProbes"u8))
@@ -178,10 +178,10 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    List<PeeringConnectivityProbe> array = new List<PeeringConnectivityProbe>();
+                    List<ConnectivityProbe> array = new List<ConnectivityProbe>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PeeringConnectivityProbe.DeserializePeeringConnectivityProbe(item, options));
+                        array.Add(ConnectivityProbe.DeserializeConnectivityProbe(item, options));
                     }
                     connectivityProbes = array;
                     continue;
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    provisioningState = new PeeringProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.Peering.Models
             return new PeeringProperties(
                 direct,
                 exchange,
-                connectivityProbes ?? new ChangeTrackingList<PeeringConnectivityProbe>(),
+                connectivityProbes ?? new ChangeTrackingList<ConnectivityProbe>(),
                 peeringLocation,
                 provisioningState,
                 additionalBinaryDataProperties);

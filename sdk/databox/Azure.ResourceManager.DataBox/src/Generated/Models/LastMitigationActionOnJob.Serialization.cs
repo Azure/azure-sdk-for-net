@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 throw new FormatException($"The model {nameof(LastMitigationActionOnJob)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ActionPerformedOn))
+            if (Optional.IsDefined(ActionDateTimeInUtc))
             {
                 writer.WritePropertyName("actionDateTimeInUtc"u8);
-                writer.WriteStringValue(ActionPerformedOn.Value, "O");
+                writer.WriteStringValue(ActionDateTimeInUtc.Value, "O");
             }
             if (Optional.IsDefined(IsPerformedByCustomer))
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DateTimeOffset? actionPerformedOn = default;
+            DateTimeOffset? actionDateTimeInUtc = default;
             bool? isPerformedByCustomer = default;
             CustomerResolutionCode? customerResolution = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    actionPerformedOn = prop.Value.GetDateTimeOffset("O");
+                    actionDateTimeInUtc = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("isPerformedByCustomer"u8))
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LastMitigationActionOnJob(actionPerformedOn, isPerformedByCustomer, customerResolution, additionalBinaryDataProperties);
+            return new LastMitigationActionOnJob(actionDateTimeInUtc, isPerformedByCustomer, customerResolution, additionalBinaryDataProperties);
         }
     }
 }

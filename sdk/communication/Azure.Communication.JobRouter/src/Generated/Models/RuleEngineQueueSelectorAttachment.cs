@@ -23,6 +23,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> A RouterRule that resolves a collection of queue selectors to attach. </summary>
-        public RouterRule Rule { get; }
+        public RouterRule Rule { get; set; }
     }
 }

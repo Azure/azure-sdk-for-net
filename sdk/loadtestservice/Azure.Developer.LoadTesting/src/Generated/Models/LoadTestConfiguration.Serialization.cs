@@ -78,26 +78,26 @@ namespace Azure.Developer.LoadTesting
                 writer.WritePropertyName("engineInstances"u8);
                 writer.WriteNumberValue(EngineInstances.Value);
             }
-            if (Optional.IsDefined(SplitAllCsvs))
+            if (Optional.IsDefined(SplitAllCSVs))
             {
                 writer.WritePropertyName("splitAllCSVs"u8);
-                writer.WriteBooleanValue(SplitAllCsvs.Value);
+                writer.WriteBooleanValue(SplitAllCSVs.Value);
             }
             if (Optional.IsDefined(QuickStartTest))
             {
                 writer.WritePropertyName("quickStartTest"u8);
                 writer.WriteBooleanValue(QuickStartTest.Value);
             }
-            if (Optional.IsDefined(OptionalLoadTestConfiguration))
+            if (Optional.IsDefined(OptionalLoadTestConfig))
             {
                 writer.WritePropertyName("optionalLoadTestConfig"u8);
-                writer.WriteObjectValue(OptionalLoadTestConfiguration, options);
+                writer.WriteObjectValue(OptionalLoadTestConfig, options);
             }
-            if (Optional.IsCollectionDefined(RegionalLoadTestConfiguration))
+            if (Optional.IsCollectionDefined(RegionalLoadTestConfig))
             {
                 writer.WritePropertyName("regionalLoadTestConfig"u8);
                 writer.WriteStartArray();
-                foreach (RegionalConfiguration item in RegionalLoadTestConfiguration)
+                foreach (RegionalConfiguration item in RegionalLoadTestConfig)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -146,10 +146,10 @@ namespace Azure.Developer.LoadTesting
                 return null;
             }
             int? engineInstances = default;
-            bool? splitAllCsvs = default;
+            bool? splitAllCSVs = default;
             bool? quickStartTest = default;
-            OptionalLoadTestConfiguration optionalLoadTestConfiguration = default;
-            IList<RegionalConfiguration> regionalLoadTestConfiguration = default;
+            OptionalLoadTestConfiguration optionalLoadTestConfig = default;
+            IList<RegionalConfiguration> regionalLoadTestConfig = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -168,7 +168,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    splitAllCsvs = prop.Value.GetBoolean();
+                    splitAllCSVs = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("quickStartTest"u8))
@@ -186,7 +186,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    optionalLoadTestConfiguration = OptionalLoadTestConfiguration.DeserializeOptionalLoadTestConfiguration(prop.Value, options);
+                    optionalLoadTestConfig = OptionalLoadTestConfiguration.DeserializeOptionalLoadTestConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("regionalLoadTestConfig"u8))
@@ -200,7 +200,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         array.Add(RegionalConfiguration.DeserializeRegionalConfiguration(item, options));
                     }
-                    regionalLoadTestConfiguration = array;
+                    regionalLoadTestConfig = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -210,10 +210,10 @@ namespace Azure.Developer.LoadTesting
             }
             return new LoadTestConfiguration(
                 engineInstances,
-                splitAllCsvs,
+                splitAllCSVs,
                 quickStartTest,
-                optionalLoadTestConfiguration,
-                regionalLoadTestConfiguration ?? new ChangeTrackingList<RegionalConfiguration>(),
+                optionalLoadTestConfig,
+                regionalLoadTestConfig ?? new ChangeTrackingList<RegionalConfiguration>(),
                 additionalBinaryDataProperties);
         }
     }

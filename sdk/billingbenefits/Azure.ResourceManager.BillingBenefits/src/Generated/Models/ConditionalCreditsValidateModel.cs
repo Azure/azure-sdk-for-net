@@ -22,12 +22,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="benefitType"> Type of benefit to validate. This is used to determine the model type for validation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Conditional Credits validate properties. </param>
-        internal ConditionalCreditsValidateModel(BenefitType benefitType, IDictionary<string, BinaryData> additionalBinaryDataProperties, BillingBenefitsConditionalCreditProperties properties) : base(benefitType, additionalBinaryDataProperties)
+        internal ConditionalCreditsValidateModel(BenefitType benefitType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ConditionalCreditProperties properties) : base(benefitType, additionalBinaryDataProperties)
         {
             Properties = properties;
         }
 
         /// <summary> Conditional Credits validate properties. </summary>
-        public BillingBenefitsConditionalCreditProperties Properties { get; set; }
+        public ConditionalCreditProperties Properties { get; set; }
     }
 }

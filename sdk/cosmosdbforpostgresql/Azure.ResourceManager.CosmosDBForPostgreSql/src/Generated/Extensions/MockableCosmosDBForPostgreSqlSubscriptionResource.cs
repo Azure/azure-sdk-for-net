@@ -64,14 +64,14 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CosmosDBForPostgreSqlClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CosmosDBForPostgreSqlClusterResource> GetCosmosDBForPostgreSqlClustersAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ClusterResource> GetClustersAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CosmosDBForPostgreSqlClusterData, CosmosDBForPostgreSqlClusterResource>(new Clusters.GetAllAsyncCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCosmosDBForPostgreSqlSubscriptionResource.GetCosmosDBForPostgreSqlClusters"), data => new CosmosDBForPostgreSqlClusterResource(Client, data));
+            return new AsyncPageableWrapper<ClusterData, ClusterResource>(new Clusters.GetAllAsyncCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCosmosDBForPostgreSqlSubscriptionResource.GetClusters"), data => new ClusterResource(Client, data));
         }
 
         /// <summary>
@@ -92,14 +92,14 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CosmosDBForPostgreSqlClusterResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CosmosDBForPostgreSqlClusterResource> GetCosmosDBForPostgreSqlClusters(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ClusterResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ClusterResource> GetClusters(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<CosmosDBForPostgreSqlClusterData, CosmosDBForPostgreSqlClusterResource>(new Clusters.GetAllCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCosmosDBForPostgreSqlSubscriptionResource.GetCosmosDBForPostgreSqlClusters"), data => new CosmosDBForPostgreSqlClusterResource(Client, data));
+            return new PageableWrapper<ClusterData, ClusterResource>(new Clusters.GetAllCollectionResultOfT(ClustersRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCosmosDBForPostgreSqlSubscriptionResource.GetClusters"), data => new ClusterResource(Client, data));
         }
 
         /// <summary>
@@ -122,11 +122,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CosmosDBForPostgreSqlClusterNameAvailabilityResult>> CheckCosmosDBForPostgreSqlClusterNameAvailabilityAsync(CosmosDBForPostgreSqlClusterNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NameAvailability>> CheckNameAvailabilityAsync(NameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ClustersClientDiagnostics.CreateScope("MockableCosmosDBForPostgreSqlSubscriptionResource.CheckCosmosDBForPostgreSqlClusterNameAvailability");
+            using DiagnosticScope scope = ClustersClientDiagnostics.CreateScope("MockableCosmosDBForPostgreSqlSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -134,9 +134,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ClustersRestClient.CreateCheckCosmosDBForPostgreSqlClusterNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CosmosDBForPostgreSqlClusterNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ClustersRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), NameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CosmosDBForPostgreSqlClusterNameAvailabilityResult> response = Response.FromValue(CosmosDBForPostgreSqlClusterNameAvailabilityResult.FromResponse(result), result);
+                Response<NameAvailability> response = Response.FromValue(NameAvailability.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -170,11 +170,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CosmosDBForPostgreSqlClusterNameAvailabilityResult> CheckCosmosDBForPostgreSqlClusterNameAvailability(CosmosDBForPostgreSqlClusterNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<NameAvailability> CheckNameAvailability(NameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ClustersClientDiagnostics.CreateScope("MockableCosmosDBForPostgreSqlSubscriptionResource.CheckCosmosDBForPostgreSqlClusterNameAvailability");
+            using DiagnosticScope scope = ClustersClientDiagnostics.CreateScope("MockableCosmosDBForPostgreSqlSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -182,9 +182,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ClustersRestClient.CreateCheckCosmosDBForPostgreSqlClusterNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CosmosDBForPostgreSqlClusterNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ClustersRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), NameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CosmosDBForPostgreSqlClusterNameAvailabilityResult> response = Response.FromValue(CosmosDBForPostgreSqlClusterNameAvailabilityResult.FromResponse(result), result);
+                Response<NameAvailability> response = Response.FromValue(NameAvailability.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

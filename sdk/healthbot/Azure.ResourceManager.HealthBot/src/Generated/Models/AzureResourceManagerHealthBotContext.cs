@@ -20,7 +20,6 @@ namespace Azure.ResourceManager.HealthBot
     [ModelReaderWriterBuildable(typeof(HealthBotData))]
     [ModelReaderWriterBuildable(typeof(HealthBotKey))]
     [ModelReaderWriterBuildable(typeof(HealthBotKeysResult))]
-    [ModelReaderWriterBuildable(typeof(HealthBotKeyVaultProperties))]
     [ModelReaderWriterBuildable(typeof(HealthBotPatch))]
     [ModelReaderWriterBuildable(typeof(HealthBotProperties))]
     [ModelReaderWriterBuildable(typeof(HealthBotResource))]

@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.Communication
             return message;
         }
 
-        internal HttpMessage CreateGetVerifiedExchangeOnlineDomainsEmailServicesRequest(Guid subscriptionId, RequestContext context)
+        internal HttpMessage CreateGetVerifiedExchangeOnlineDomainsRequest(Guid subscriptionId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

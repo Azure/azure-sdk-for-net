@@ -16,23 +16,23 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class DataBoxDiskJobSecrets : JobSecrets
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxDiskJobSecrets"/>. </summary>
-        internal DataBoxDiskJobSecrets() : base(DataBoxOrderType.DataBoxDisk)
+        internal DataBoxDiskJobSecrets() : base(ClassDiscriminator.DataBoxDisk)
         {
             DiskSecrets = new ChangeTrackingList<DataBoxDiskSecret>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DataBoxDiskJobSecrets"/>. </summary>
         /// <param name="jobSecretsType"> Used to indicate what type of job secrets object. </param>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="diskSecrets"> Contains the list of secrets object for that device. </param>
-        /// <param name="passkey"> PassKey for the disk Job. </param>
+        /// <param name="passKey"> PassKey for the disk Job. </param>
         /// <param name="isPasskeyUserDefined"> Whether passkey was provided by user. </param>
-        internal DataBoxDiskJobSecrets(DataBoxOrderType jobSecretsType, DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<DataBoxDiskSecret> diskSecrets, string passkey, bool? isPasskeyUserDefined) : base(jobSecretsType, dataCenterAccessSecurityCode, error, additionalBinaryDataProperties)
+        internal DataBoxDiskJobSecrets(ClassDiscriminator jobSecretsType, DcAccessSecurityCode dcAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<DataBoxDiskSecret> diskSecrets, string passKey, bool? isPasskeyUserDefined) : base(jobSecretsType, dcAccessSecurityCode, error, additionalBinaryDataProperties)
         {
             DiskSecrets = diskSecrets;
-            Passkey = passkey;
+            PassKey = passKey;
             IsPasskeyUserDefined = isPasskeyUserDefined;
         }
 
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public IReadOnlyList<DataBoxDiskSecret> DiskSecrets { get; }
 
         /// <summary> PassKey for the disk Job. </summary>
-        public string Passkey { get; }
+        public string PassKey { get; }
 
         /// <summary> Whether passkey was provided by user. </summary>
         public bool? IsPasskeyUserDefined { get; }

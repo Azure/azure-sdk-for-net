@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.Resources.Bicep.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DecompileOperationSuccessResult>> BicepDecompileAsync(DecompileOperationContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DecompileOperationSuccessResult>> BicepAsync(DecompileOperationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = DecompileOperationGroupClientDiagnostics.CreateScope("MockableResourcesBicepSubscriptionResource.BicepDecompile");
+            using DiagnosticScope scope = DecompileOperationGroupClientDiagnostics.CreateScope("MockableResourcesBicepSubscriptionResource.Bicep");
             scope.Start();
             try
             {
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.Resources.Bicep.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DecompileOperationGroupRestClient.CreateBicepDecompileRequest(Guid.Parse(Id.SubscriptionId), DecompileOperationContent.ToRequestContent(content), context);
+                HttpMessage message = DecompileOperationGroupRestClient.CreateBicepRequest(Guid.Parse(Id.SubscriptionId), DecompileOperationContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DecompileOperationSuccessResult> response = Response.FromValue(DecompileOperationSuccessResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -108,11 +108,11 @@ namespace Azure.ResourceManager.Resources.Bicep.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DecompileOperationSuccessResult> BicepDecompile(DecompileOperationContent content, CancellationToken cancellationToken = default)
+        public virtual Response<DecompileOperationSuccessResult> Bicep(DecompileOperationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = DecompileOperationGroupClientDiagnostics.CreateScope("MockableResourcesBicepSubscriptionResource.BicepDecompile");
+            using DiagnosticScope scope = DecompileOperationGroupClientDiagnostics.CreateScope("MockableResourcesBicepSubscriptionResource.Bicep");
             scope.Start();
             try
             {
@@ -120,7 +120,7 @@ namespace Azure.ResourceManager.Resources.Bicep.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = DecompileOperationGroupRestClient.CreateBicepDecompileRequest(Guid.Parse(Id.SubscriptionId), DecompileOperationContent.ToRequestContent(content), context);
+                HttpMessage message = DecompileOperationGroupRestClient.CreateBicepRequest(Guid.Parse(Id.SubscriptionId), DecompileOperationContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DecompileOperationSuccessResult> response = Response.FromValue(DecompileOperationSuccessResult.FromResponse(result), result);
                 if (response.Value == null)

@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             decimal? costWithoutBenefit = default;
             AllSavingsBenefitDetails recommendationDetails = default;
             AllSavingsList allRecommendationDetails = default;
-            BenefitRecommendationScope scope = default;
+            Scope scope = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("scope"u8))
                 {
-                    scope = new BenefitRecommendationScope(prop.Value.GetString());
+                    scope = new Scope(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -20,12 +20,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="ChildConfigurationProperties"/>. </summary>
         internal ChildConfigurationProperties()
         {
-            Specifications = new ChangeTrackingList<ProductSpecification>();
-            ChildConfigurationTypes = new ChangeTrackingList<EdgeOrderChildConfigurationType>();
-            GroupedChildConfigurations = new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>();
+            Specifications = new ChangeTrackingList<Specification>();
+            ChildConfigurationTypes = new ChangeTrackingList<ChildConfigurationType>();
+            GroupedChildConfigurations = new ChangeTrackingList<GroupedChildConfigurations>();
             SupportedTermCommitmentDurations = new ChangeTrackingList<TimeSpan>();
             FilterableProperties = new ChangeTrackingList<FilterableProperty>();
-            ImageInformation = new ChangeTrackingList<EdgeOrderProductImageInformation>();
+            ImageInformation = new ChangeTrackingList<ImageInformation>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ChildConfigurationProperties"/>. </summary>
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
         /// <param name="fulfilledBy"> The entity responsible for fulfillment of the item at the given hierarchy level. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ChildConfigurationProperties(EdgeOrderChildConfigurationType? childConfigurationType, bool? isPartOfBaseConfiguration, int? minimumQuantity, int? maximumQuantity, IReadOnlyList<ProductSpecification> specifications, ProductDimensions dimensions, EdgeOrderProvisioningSupport? provisioningSupport, IReadOnlyList<EdgeOrderChildConfigurationType> childConfigurationTypes, IReadOnlyList<EdgeOrderGroupedChildConfigurations> groupedChildConfigurations, IReadOnlyList<TimeSpan> supportedTermCommitmentDurations, IReadOnlyList<FilterableProperty> filterableProperties, string displayName, ProductDescription description, IReadOnlyList<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ChildConfigurationProperties(ChildConfigurationType? childConfigurationType, bool? isPartOfBaseConfiguration, int? minimumQuantity, int? maximumQuantity, IReadOnlyList<Specification> specifications, Dimensions dimensions, ProvisioningSupport? provisioningSupport, IReadOnlyList<ChildConfigurationType> childConfigurationTypes, IReadOnlyList<GroupedChildConfigurations> groupedChildConfigurations, IReadOnlyList<TimeSpan> supportedTermCommitmentDurations, IReadOnlyList<FilterableProperty> filterableProperties, string displayName, Description description, IReadOnlyList<ImageInformation> imageInformation, CostInformation costInformation, AvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, FulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ChildConfigurationType = childConfigurationType;
             IsPartOfBaseConfiguration = isPartOfBaseConfiguration;
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> Child configuration type. </summary>
-        public EdgeOrderChildConfigurationType? ChildConfigurationType { get; }
+        public ChildConfigurationType? ChildConfigurationType { get; }
 
         /// <summary> Flag to indicate if the child configuration is part of the base configuration, which means the customer need not pass this configuration in OptInAdditionalConfigurations while placing an order, it will be shipped by default. </summary>
         public bool? IsPartOfBaseConfiguration { get; }
@@ -84,19 +84,19 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         public int? MaximumQuantity { get; }
 
         /// <summary> Specifications of the configuration. </summary>
-        public IReadOnlyList<ProductSpecification> Specifications { get; } = new ChangeTrackingList<ProductSpecification>();
+        public IReadOnlyList<Specification> Specifications { get; } = new ChangeTrackingList<Specification>();
 
         /// <summary> Dimensions of the configuration. </summary>
-        public ProductDimensions Dimensions { get; }
+        public Dimensions Dimensions { get; }
 
         /// <summary> Determining nature of provisioning that the configuration supports. </summary>
-        public EdgeOrderProvisioningSupport? ProvisioningSupport { get; }
+        public ProvisioningSupport? ProvisioningSupport { get; }
 
         /// <summary> Different types of child configurations which exist for this configuration, these can be used to populate the child configuration filter. </summary>
-        public IReadOnlyList<EdgeOrderChildConfigurationType> ChildConfigurationTypes { get; } = new ChangeTrackingList<EdgeOrderChildConfigurationType>();
+        public IReadOnlyList<ChildConfigurationType> ChildConfigurationTypes { get; } = new ChangeTrackingList<ChildConfigurationType>();
 
         /// <summary> Child configurations present for the configuration after applying child configuration filter, grouped by the category name of the child configuration. </summary>
-        public IReadOnlyList<EdgeOrderGroupedChildConfigurations> GroupedChildConfigurations { get; } = new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>();
+        public IReadOnlyList<GroupedChildConfigurations> GroupedChildConfigurations { get; } = new ChangeTrackingList<GroupedChildConfigurations>();
 
         /// <summary> The Term Commitment Durations that are supported for a configuration. </summary>
         public IReadOnlyList<TimeSpan> SupportedTermCommitmentDurations { get; } = new ChangeTrackingList<TimeSpan>();
@@ -108,21 +108,21 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         public string DisplayName { get; }
 
         /// <summary> Description related to the product system. </summary>
-        public ProductDescription Description { get; }
+        public Description Description { get; }
 
         /// <summary> Image information for the product system. </summary>
-        public IReadOnlyList<EdgeOrderProductImageInformation> ImageInformation { get; } = new ChangeTrackingList<EdgeOrderProductImageInformation>();
+        public IReadOnlyList<ImageInformation> ImageInformation { get; } = new ChangeTrackingList<ImageInformation>();
 
         /// <summary> Cost information for the product system. </summary>
-        public EdgeOrderProductCostInformation CostInformation { get; }
+        public CostInformation CostInformation { get; }
 
         /// <summary> Availability information of the product system. </summary>
-        public ProductAvailabilityInformation AvailabilityInformation { get; }
+        public AvailabilityInformation AvailabilityInformation { get; }
 
         /// <summary> Hierarchy information of a product. </summary>
         public HierarchyInformation HierarchyInformation { get; }
 
         /// <summary> The entity responsible for fulfillment of the item at the given hierarchy level. </summary>
-        public EdgeOrderFulfillmentType? FulfilledBy { get; }
+        public FulfillmentType? FulfilledBy { get; }
     }
 }

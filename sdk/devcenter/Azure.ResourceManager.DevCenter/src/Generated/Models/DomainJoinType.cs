@@ -16,11 +16,13 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         private readonly string _value;
         /// <summary> Hybrid Azure AD Join type. </summary>
-        private const string HybridAadJoinValue = "HybridAzureADJoin";
+        private const string HybridAzureADJoinValue = "HybridAzureADJoin";
         /// <summary> Azure AD Join type. </summary>
-        private const string AadJoinValue = "AzureADJoin";
+        private const string AzureADJoinValue = "AzureADJoin";
         /// <summary> No Active Directory join type. </summary>
         private const string NoneValue = "None";
+        private const string HybridAadJoinValue = "HybridAzureADJoin";
+        private const string AadJoinValue = "AzureADJoin";
 
         /// <summary> Initializes a new instance of <see cref="DomainJoinType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -33,13 +35,19 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Hybrid Azure AD Join type. </summary>
-        public static DomainJoinType HybridAadJoin { get; } = new DomainJoinType(HybridAadJoinValue);
+        public static DomainJoinType HybridAzureADJoin { get; } = new DomainJoinType(HybridAzureADJoinValue);
 
         /// <summary> Azure AD Join type. </summary>
-        public static DomainJoinType AadJoin { get; } = new DomainJoinType(AadJoinValue);
+        public static DomainJoinType AzureADJoin { get; } = new DomainJoinType(AzureADJoinValue);
 
         /// <summary> No Active Directory join type. </summary>
         public static DomainJoinType None { get; } = new DomainJoinType(NoneValue);
+
+        /// <summary> Gets the HybridAadJoin. </summary>
+        public static DomainJoinType HybridAadJoin { get; } = new DomainJoinType(HybridAadJoinValue);
+
+        /// <summary> Gets the AadJoin. </summary>
+        public static DomainJoinType AadJoin { get; } = new DomainJoinType(AadJoinValue);
 
         /// <summary> Determines if two <see cref="DomainJoinType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

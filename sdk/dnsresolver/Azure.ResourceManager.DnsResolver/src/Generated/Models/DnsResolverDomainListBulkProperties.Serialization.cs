@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 throw new FormatException($"The model {nameof(DnsResolverDomainListBulkProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("storageUrl"u8);
-            writer.WriteStringValue(StorageUri.AbsoluteUri);
+            writer.WriteStringValue(StorageUri);
             writer.WritePropertyName("action"u8);
             writer.WriteStringValue(Action.ToString());
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -125,19 +125,19 @@ namespace Azure.ResourceManager.DnsResolver.Models
             {
                 return null;
             }
-            Uri storageUri = default;
-            DnsResolverDomainListBulkAction action = default;
+            string storageUri = default;
+            Action action = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("storageUrl"u8))
                 {
-                    storageUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    storageUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("action"u8))
                 {
-                    action = new DnsResolverDomainListBulkAction(prop.Value.GetString());
+                    action = new Action(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

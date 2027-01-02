@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 return null;
             }
             string regex = default;
-            TroubleshooterValidationScope? validationScope = default;
+            ValidationScope? validationScope = default;
             bool? isRequired = default;
             string validationErrorMessage = default;
             long? maxLength = default;
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    validationScope = new TroubleshooterValidationScope(prop.Value.GetString());
+                    validationScope = new ValidationScope(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("isRequired"u8))

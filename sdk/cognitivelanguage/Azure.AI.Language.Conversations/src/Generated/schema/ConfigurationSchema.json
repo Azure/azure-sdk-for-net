@@ -4,9 +4,9 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "ConversationAnalysisClient": {
+        "ConversationsClient": {
           "type": "object",
-          "description": "Configuration for ConversationAnalysisClient.",
+          "description": "Configuration for ConversationsClient.",
           "properties": {
             "Endpoint": {
               "type": "string",

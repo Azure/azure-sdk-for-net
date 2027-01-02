@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.DeviceRegistry
         internal CredentialProperties Properties { get; set; }
 
         /// <summary> The status of the last operation. </summary>
-        public DeviceRegistryProvisioningState? CredentialProvisioningState
+        public ProvisioningState? CredentialProvisioningState
         {
             get
             {

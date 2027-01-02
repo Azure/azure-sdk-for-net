@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetProxyArtifactsRequest(string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.HybridNetwork
             return message;
         }
 
-        internal HttpMessage CreateNextGetProxyArtifactsRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.HybridNetwork
             return message;
         }
 
-        internal HttpMessage CreateGetProxyArtifactVersionsRequest(string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context)
+        internal HttpMessage CreateProxyArtifactGetRequest(string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.HybridNetwork
             return message;
         }
 
-        internal HttpMessage CreateNextGetProxyArtifactVersionsRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context)
+        internal HttpMessage CreateNextProxyArtifactGetRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.HybridNetwork
             return message;
         }
 
-        internal HttpMessage CreateUpdateStateProxyArtifactRequest(string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactVersionName, string artifactName, RequestContent content, RequestContext context)
+        internal HttpMessage CreateUpdateStateRequest(string subscriptionId, string resourceGroupName, string publisherName, string artifactStoreName, string artifactVersionName, string artifactName, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

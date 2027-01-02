@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
@@ -25,7 +24,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="status"> Status of the scheduled action. </param>
         /// <param name="viewId"> Cost analysis viewId used for scheduled action. For example, '/providers/Microsoft.CostManagement/views/swaggerExample'. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="displayName"/>, <paramref name="notification"/>, <paramref name="schedule"/> or <paramref name="viewId"/> is null. </exception>
-        public ScheduledActionProperties(string displayName, NotificationProperties notification, ScheduleProperties schedule, ScheduledActionStatus? status, ResourceIdentifier viewId)
+        public ScheduledActionProperties(string displayName, NotificationProperties notification, ScheduleProperties schedule, ScheduledActionStatus status, string viewId)
         {
             Argument.AssertNotNull(displayName, nameof(displayName));
             Argument.AssertNotNull(notification, nameof(notification));
@@ -49,7 +48,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="status"> Status of the scheduled action. </param>
         /// <param name="viewId"> Cost analysis viewId used for scheduled action. For example, '/providers/Microsoft.CostManagement/views/swaggerExample'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduledActionProperties(string displayName, FileDestination fileDestination, NotificationProperties notification, string notificationEmail, ScheduleProperties schedule, ResourceIdentifier scope, ScheduledActionStatus? status, ResourceIdentifier viewId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduledActionProperties(string displayName, FileDestination fileDestination, NotificationProperties notification, string notificationEmail, ScheduleProperties schedule, string scope, ScheduledActionStatus status, string viewId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             FileDestination = fileDestination;
@@ -78,16 +77,16 @@ namespace Azure.ResourceManager.CostManagement.Models
         public ScheduleProperties Schedule { get; set; }
 
         /// <summary> For private scheduled action(Create or Update), scope will be empty.&lt;br /&gt; For shared scheduled action(Create or Update By Scope), Cost Management scope can be 'subscriptions/{subscriptionId}' for subscription scope, 'subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resourceGroup scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for Billing Account scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/departments/{departmentId}' for Department scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/enrollmentAccounts/{enrollmentAccountId}' for EnrollmentAccount scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for BillingProfile scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/invoiceSections/{invoiceSectionId}' for InvoiceSection scope, '/providers/Microsoft.CostManagement/externalBillingAccounts/{externalBillingAccountName}' for ExternalBillingAccount scope, and '/providers/Microsoft.CostManagement/externalSubscriptions/{externalSubscriptionName}' for ExternalSubscription scope. </summary>
-        public ResourceIdentifier Scope { get; set; }
+        public string Scope { get; set; }
 
         /// <summary> Status of the scheduled action. </summary>
-        public ScheduledActionStatus? Status { get; set; }
+        public ScheduledActionStatus Status { get; set; }
 
         /// <summary> Cost analysis viewId used for scheduled action. For example, '/providers/Microsoft.CostManagement/views/swaggerExample'. </summary>
-        public ResourceIdentifier ViewId { get; set; }
+        public string ViewId { get; set; }
 
         /// <summary> Destination of the view data. Currently only CSV format is supported. </summary>
-        public IList<ScheduledActionFileFormat> FileFormats
+        public IList<FileFormat> FileFormats
         {
             get
             {

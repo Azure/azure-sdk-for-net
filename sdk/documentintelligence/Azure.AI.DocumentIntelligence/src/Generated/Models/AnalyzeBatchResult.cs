@@ -25,7 +25,7 @@ namespace Azure.AI.DocumentIntelligence
             SucceededCount = succeededCount;
             FailedCount = failedCount;
             SkippedCount = skippedCount;
-            Details = new ChangeTrackingList<AnalyzeBatchResultDetails>();
+            Details = new ChangeTrackingList<AnalyzeBatchOperationDetail>();
         }
 
         /// <summary> Initializes a new instance of <see cref="AnalyzeBatchResult"/>. </summary>
@@ -34,7 +34,7 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="skippedCount"> Number of documents that completed with status skipped. </param>
         /// <param name="details"> Operation detail for each document in the batch. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnalyzeBatchResult(int succeededCount, int failedCount, int skippedCount, IReadOnlyList<AnalyzeBatchResultDetails> details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnalyzeBatchResult(int succeededCount, int failedCount, int skippedCount, IList<AnalyzeBatchOperationDetail> details, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SucceededCount = succeededCount;
             FailedCount = failedCount;
@@ -53,6 +53,6 @@ namespace Azure.AI.DocumentIntelligence
         public int SkippedCount { get; }
 
         /// <summary> Operation detail for each document in the batch. </summary>
-        public IReadOnlyList<AnalyzeBatchResultDetails> Details { get; }
+        public IList<AnalyzeBatchOperationDetail> Details { get; }
     }
 }

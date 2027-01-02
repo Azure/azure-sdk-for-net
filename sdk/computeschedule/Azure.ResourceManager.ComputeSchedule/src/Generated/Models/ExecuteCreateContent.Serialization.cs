@@ -93,11 +93,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             writer.WritePropertyName("resourceConfigParameters"u8);
             writer.WriteObjectValue(ResourceConfigParameters, options);
             writer.WritePropertyName("executionParameters"u8);
-            writer.WriteObjectValue(ExecutionParameters, options);
-            if (Optional.IsDefined(CorrelationId))
+            writer.WriteObjectValue<ScheduledActionExecutionParameterDetail>(ExecutionParameters, options);
+            if (Optional.IsDefined(Correlationid))
             {
                 writer.WritePropertyName("correlationid"u8);
-                writer.WriteStringValue(CorrelationId);
+                writer.WriteStringValue(Correlationid);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             ResourceProvisionPayload resourceConfigParameters = default;
             ScheduledActionExecutionParameterDetail executionParameters = default;
-            string correlationId = default;
+            string correlationid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("correlationid"u8))
                 {
-                    correlationId = prop.Value.GetString();
+                    correlationid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExecuteCreateContent(resourceConfigParameters, executionParameters, correlationId, additionalBinaryDataProperties);
+            return new ExecuteCreateContent(resourceConfigParameters, executionParameters, correlationid, additionalBinaryDataProperties);
         }
     }
 }

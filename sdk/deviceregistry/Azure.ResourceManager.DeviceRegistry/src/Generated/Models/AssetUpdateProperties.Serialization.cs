@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             {
                 throw new FormatException($"The model {nameof(AssetUpdateProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsEnabled))
+            if (Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (Optional.IsDefined(DisplayName))
             {
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             if (Optional.IsDefined(DefaultTopic))
             {
                 writer.WritePropertyName("defaultTopic"u8);
-                writer.WriteObjectValue(DefaultTopic, options);
+                writer.WriteObjectValue<DeviceRegistryTopic>(DefaultTopic, options);
             }
             if (Optional.IsCollectionDefined(Datasets))
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 writer.WriteStartArray();
                 foreach (DeviceRegistryDataset item in Datasets)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DeviceRegistryDataset>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 writer.WriteStartArray();
                 foreach (DeviceRegistryEvent item in Events)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DeviceRegistryEvent>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             {
                 return null;
             }
-            bool? isEnabled = default;
+            bool? enabled = default;
             string displayName = default;
             string description = default;
             string manufacturer = default;
@@ -255,7 +255,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))
@@ -390,7 +390,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 }
             }
             return new AssetUpdateProperties(
-                isEnabled,
+                enabled,
                 displayName,
                 description,
                 manufacturer,

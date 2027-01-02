@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="validationErrorMessage"> Validation Error Message. </param>
         /// <param name="maxLength"> Max text input (open Ended Text). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResponseValidationProperties(string regex, TroubleshooterValidationScope? validationScope, bool? isRequired, string validationErrorMessage, long? maxLength, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResponseValidationProperties(string regex, ValidationScope? validationScope, bool? isRequired, string validationErrorMessage, long? maxLength, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Regex = regex;
             ValidationScope = validationScope;
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string Regex { get; }
 
         /// <summary> Validation scope. </summary>
-        public TroubleshooterValidationScope? ValidationScope { get; }
+        public ValidationScope? ValidationScope { get; }
 
         /// <summary> Default True. </summary>
         public bool? IsRequired { get; }

@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.SignalR
     {
         private readonly ClientDiagnostics _signalRSharedPrivateLinkResourcesClientDiagnostics;
         private readonly SignalRSharedPrivateLinkResources _signalRSharedPrivateLinkResourcesRestClient;
-        private readonly SignalRSharedPrivateLinkResourceData _data;
+        private readonly SharedPrivateLinkResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.SignalRService/signalR/sharedPrivateLinkResources";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.SignalR
         /// <summary> Initializes a new instance of <see cref="SignalRSharedPrivateLinkResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal SignalRSharedPrivateLinkResource(ArmClient client, SignalRSharedPrivateLinkResourceData data) : this(client, data.Id)
+        internal SignalRSharedPrivateLinkResource(ArmClient client, SharedPrivateLinkResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.SignalR
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual SignalRSharedPrivateLinkResourceData Data
+        public virtual SharedPrivateLinkResourceData Data
         {
             get
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.SignalR
                 };
                 HttpMessage message = _signalRSharedPrivateLinkResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SignalRSharedPrivateLinkResourceData> response = Response.FromValue(SignalRSharedPrivateLinkResourceData.FromResponse(result), result);
+                Response<SharedPrivateLinkResourceData> response = Response.FromValue(SharedPrivateLinkResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.SignalR
                 };
                 HttpMessage message = _signalRSharedPrivateLinkResourcesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SignalRSharedPrivateLinkResourceData> response = Response.FromValue(SignalRSharedPrivateLinkResourceData.FromResponse(result), result);
+                Response<SharedPrivateLinkResourceData> response = Response.FromValue(SharedPrivateLinkResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -310,7 +310,7 @@ namespace Azure.ResourceManager.SignalR
         /// <param name="data"> The shared private link resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual async Task<ArmOperation<SignalRSharedPrivateLinkResource>> UpdateAsync(WaitUntil waitUntil, SignalRSharedPrivateLinkResourceData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<SignalRSharedPrivateLinkResource>> UpdateAsync(WaitUntil waitUntil, SharedPrivateLinkResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -322,7 +322,7 @@ namespace Azure.ResourceManager.SignalR
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _signalRSharedPrivateLinkResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, SignalRSharedPrivateLinkResourceData.ToRequestContent(data), context);
+                HttpMessage message = _signalRSharedPrivateLinkResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, SharedPrivateLinkResourceData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 SignalRArmOperation<SignalRSharedPrivateLinkResource> operation = new SignalRArmOperation<SignalRSharedPrivateLinkResource>(
                     new SignalRSharedPrivateLinkResourceOperationSource(Client),
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.SignalR
         /// <param name="data"> The shared private link resource. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual ArmOperation<SignalRSharedPrivateLinkResource> Update(WaitUntil waitUntil, SignalRSharedPrivateLinkResourceData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<SignalRSharedPrivateLinkResource> Update(WaitUntil waitUntil, SharedPrivateLinkResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -381,7 +381,7 @@ namespace Azure.ResourceManager.SignalR
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _signalRSharedPrivateLinkResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, SignalRSharedPrivateLinkResourceData.ToRequestContent(data), context);
+                HttpMessage message = _signalRSharedPrivateLinkResourcesRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, SharedPrivateLinkResourceData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 SignalRArmOperation<SignalRSharedPrivateLinkResource> operation = new SignalRArmOperation<SignalRSharedPrivateLinkResource>(
                     new SignalRSharedPrivateLinkResourceOperationSource(Client),

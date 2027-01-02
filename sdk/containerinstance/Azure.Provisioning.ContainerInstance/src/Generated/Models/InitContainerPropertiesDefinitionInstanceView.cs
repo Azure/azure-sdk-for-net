@@ -16,7 +16,7 @@ namespace Azure.Provisioning.ContainerInstance
         private BicepValue<int> _restartCount;
         private ContainerState _currentState;
         private ContainerState _previousState;
-        private BicepList<ContainerEvent> _events;
+        private BicepList<Event> _events;
 
         /// <summary> Creates a new InitContainerPropertiesDefinitionInstanceView. </summary>
         public InitContainerPropertiesDefinitionInstanceView()
@@ -54,7 +54,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets the Events. </summary>
-        public BicepList<ContainerEvent> Events
+        public BicepList<Event> Events
         {
             get
             {
@@ -70,7 +70,7 @@ namespace Azure.Provisioning.ContainerInstance
             _restartCount = DefineProperty<int>(nameof(RestartCount), new string[] { "restartCount" }, isOutput: true);
             _currentState = DefineModelProperty<ContainerState>(nameof(CurrentState), new string[] { "currentState" }, isOutput: true);
             _previousState = DefineModelProperty<ContainerState>(nameof(PreviousState), new string[] { "previousState" }, isOutput: true);
-            _events = DefineListProperty<ContainerEvent>(nameof(Events), new string[] { "events" }, isOutput: true);
+            _events = DefineListProperty<Event>(nameof(Events), new string[] { "events" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

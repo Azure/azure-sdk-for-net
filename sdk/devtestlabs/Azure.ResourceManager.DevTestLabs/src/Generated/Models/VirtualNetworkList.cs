@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
 
         /// <summary> Initializes a new instance of <see cref="VirtualNetworkList"/>. </summary>
         /// <param name="value"> The VirtualNetwork items on this page. </param>
-        internal VirtualNetworkList(IEnumerable<DevTestLabVirtualNetworkData> value)
+        internal VirtualNetworkList(IEnumerable<VirtualNetworkData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="value"> The VirtualNetwork items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal VirtualNetworkList(IList<DevTestLabVirtualNetworkData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal VirtualNetworkList(IList<VirtualNetworkData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The VirtualNetwork items on this page. </summary>
-        public IList<DevTestLabVirtualNetworkData> Value { get; }
+        public IList<VirtualNetworkData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 throw new FormatException($"The model {nameof(ReportConfigGrouping)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(QueryColumnType.ToString());
+            writer.WriteStringValue(Type.ToString());
             writer.WritePropertyName("name"u8);
             writer.WriteStringValue(Name);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -125,14 +125,14 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            QueryColumnType queryColumnType = default;
+            QueryColumnType @type = default;
             string name = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    queryColumnType = new QueryColumnType(prop.Value.GetString());
+                    @type = new QueryColumnType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ReportConfigGrouping(queryColumnType, name, additionalBinaryDataProperties);
+            return new ReportConfigGrouping(@type, name, additionalBinaryDataProperties);
         }
     }
 }

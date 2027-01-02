@@ -18,7 +18,7 @@ using Azure.Storage.Queues;
 namespace Azure.Storage.Queues.Models
 {
     /// <summary> The response of send message. </summary>
-    internal partial class ListOfSentMessage : IPersistableModel<ListOfSentMessage>, IXmlSerializable
+    public partial class ListOfSentMessage : IPersistableModel<ListOfSentMessage>, IXmlSerializable
     {
         /// <summary> Initializes a new instance of <see cref="ListOfSentMessage"/> for deserialization. </summary>
         internal ListOfSentMessage()
@@ -119,7 +119,7 @@ namespace Azure.Storage.Queues.Models
                 throw new FormatException($"The model {nameof(ListOfSentMessage)} does not support writing '{format}' format.");
             }
 
-            foreach (SendReceipt item in Items)
+            foreach (SentMessage item in Items)
             {
                 writer.WriteStartElement("QueueMessage");
                 writer.WriteObjectValue(item, options);
@@ -136,18 +136,18 @@ namespace Azure.Storage.Queues.Models
                 return null;
             }
 
-            IList<SendReceipt> items = new List<SendReceipt>();
+            IList<SentMessage> items = new List<SentMessage>();
 
             foreach (var child in element.Elements())
             {
                 string localName = child.Name.LocalName;
                 if (localName == "QueueMessage")
                 {
-                    items.Add(SendReceipt.DeserializeSendReceipt(child, options));
+                    items.Add(SentMessage.DeserializeSentMessage(child, options));
                     continue;
                 }
             }
-            return new ListOfSentMessage(items ?? new ChangeTrackingList<SendReceipt>());
+            return new ListOfSentMessage(items ?? new ChangeTrackingList<SentMessage>());
         }
 
         /// <param name="writer"> The XML writer. </param>

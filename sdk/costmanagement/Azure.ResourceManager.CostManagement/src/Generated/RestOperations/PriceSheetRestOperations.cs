@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateDownloadPriceSheetRequest(string billingAccountName, string billingProfileName, string invoiceName, RequestContext context)
+        internal HttpMessage CreateDownloadByInvoiceRequest(string billingAccountName, string billingProfileName, string invoiceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateDownloadByBillingProfilePriceSheetRequest(string billingAccountName, string billingProfileName, RequestContext context)
+        internal HttpMessage CreateDownloadByBillingProfileRequest(string billingAccountName, string billingProfileName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

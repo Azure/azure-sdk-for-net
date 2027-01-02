@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ProjectNetworkSettings"/>. </summary>
         /// <param name="microsoftHostedNetworkEnableStatus"> Indicates whether pools in this Dev Center can use Microsoft Hosted Networks. Defaults to Enabled if not set. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectNetworkSettings(DevCenterMicrosoftHostedNetworkEnableStatus? microsoftHostedNetworkEnableStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectNetworkSettings(MicrosoftHostedNetworkEnableStatus? microsoftHostedNetworkEnableStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MicrosoftHostedNetworkEnableStatus = microsoftHostedNetworkEnableStatus;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates whether pools in this Dev Center can use Microsoft Hosted Networks. Defaults to Enabled if not set. </summary>
-        public DevCenterMicrosoftHostedNetworkEnableStatus? MicrosoftHostedNetworkEnableStatus { get; }
+        public MicrosoftHostedNetworkEnableStatus? MicrosoftHostedNetworkEnableStatus { get; }
     }
 }

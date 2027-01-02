@@ -11,11 +11,11 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> Request to validate preference of transport and data center. </summary>
-    public partial class PreferencesValidationContent : DataBoxValidationInputContent
+    public partial class PreferencesValidationContent : ValidationInputContent
     {
         /// <summary> Initializes a new instance of <see cref="PreferencesValidationContent"/>. </summary>
         /// <param name="deviceType"> Device type to be used for the job. </param>
-        public PreferencesValidationContent(DataBoxSkuName deviceType) : base(DataBoxValidationInputDiscriminator.ValidatePreferences)
+        public PreferencesValidationContent(DataBoxSkuName deviceType) : base(ValidationInputDiscriminator.ValidatePreferences)
         {
             DeviceType = deviceType;
         }
@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="preference"> Preference of transport and data center. </param>
         /// <param name="deviceType"> Device type to be used for the job. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
-        internal PreferencesValidationContent(DataBoxValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, DataBoxOrderPreferences preference, DataBoxSkuName deviceType, DeviceModelName? model) : base(validationType, additionalBinaryDataProperties)
+        internal PreferencesValidationContent(ValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, DataBoxOrderPreferences preference, DataBoxSkuName deviceType, DeviceModelName? model) : base(validationType, additionalBinaryDataProperties)
         {
             Preference = preference;
             DeviceType = deviceType;

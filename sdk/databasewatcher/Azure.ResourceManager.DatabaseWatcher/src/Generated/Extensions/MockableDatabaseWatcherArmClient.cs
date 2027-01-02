@@ -26,44 +26,44 @@ namespace Azure.ResourceManager.DatabaseWatcher.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DatabaseWatcherResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="WatcherResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DatabaseWatcherResource"/> object. </returns>
-        public virtual DatabaseWatcherResource GetDatabaseWatcherResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WatcherResource"/> object. </returns>
+        public virtual WatcherResource GetWatcherResource(ResourceIdentifier id)
         {
-            return new DatabaseWatcherResource(Client, id);
+            return new WatcherResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DatabaseWatcherAlertRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AlertRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DatabaseWatcherAlertRuleResource"/> object. </returns>
-        public virtual DatabaseWatcherAlertRuleResource GetDatabaseWatcherAlertRuleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AlertRuleResource"/> object. </returns>
+        public virtual AlertRuleResource GetAlertRuleResource(ResourceIdentifier id)
         {
-            return new DatabaseWatcherAlertRuleResource(Client, id);
+            return new AlertRuleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DatabaseWatcherHealthValidationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HealthValidationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DatabaseWatcherHealthValidationResource"/> object. </returns>
-        public virtual DatabaseWatcherHealthValidationResource GetDatabaseWatcherHealthValidationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HealthValidationResource"/> object. </returns>
+        public virtual HealthValidationResource GetHealthValidationResource(ResourceIdentifier id)
         {
-            return new DatabaseWatcherHealthValidationResource(Client, id);
+            return new HealthValidationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DatabaseWatcherTargetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="TargetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DatabaseWatcherTargetResource"/> object. </returns>
-        public virtual DatabaseWatcherTargetResource GetDatabaseWatcherTargetResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="TargetResource"/> object. </returns>
+        public virtual TargetResource GetTargetResource(ResourceIdentifier id)
         {
-            return new DatabaseWatcherTargetResource(Client, id);
+            return new TargetResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DatabaseWatcherSharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DatabaseWatcherSharedPrivateLinkResource"/> object. </returns>
-        public virtual DatabaseWatcherSharedPrivateLinkResource GetDatabaseWatcherSharedPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SharedPrivateLinkResource"/> object. </returns>
+        public virtual SharedPrivateLinkResource GetSharedPrivateLinkResource(ResourceIdentifier id)
         {
-            return new DatabaseWatcherSharedPrivateLinkResource(Client, id);
+            return new SharedPrivateLinkResource(Client, id);
         }
     }
 }

@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 throw new FormatException($"The model {nameof(ForecastDefinition)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(ForecastType.ToString());
+            writer.WriteStringValue(Type.ToString());
             writer.WritePropertyName("timeframe"u8);
             writer.WriteStringValue(Timeframe.ToString());
             if (Optional.IsDefined(TimePeriod))
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            ForecastType forecastType = default;
+            ForecastType @type = default;
             ForecastTimeframe timeframe = default;
             ForecastTimePeriod timePeriod = default;
             ForecastDataset dataset = default;
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    forecastType = new ForecastType(prop.Value.GetString());
+                    @type = new ForecastType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("timeframe"u8))
@@ -210,7 +210,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
             }
             return new ForecastDefinition(
-                forecastType,
+                @type,
                 timeframe,
                 timePeriod,
                 dataset,

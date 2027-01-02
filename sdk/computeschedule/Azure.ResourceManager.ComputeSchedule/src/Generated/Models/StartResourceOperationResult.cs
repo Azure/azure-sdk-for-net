@@ -20,26 +20,26 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
 
         /// <summary> Initializes a new instance of <see cref="StartResourceOperationResult"/>. </summary>
         /// <param name="description"> The description of the operation response. </param>
-        /// <param name="resourceType"> The type of resources used in the start request eg virtual machines. </param>
+        /// <param name="type"> The type of resources used in the start request eg virtual machines. </param>
         /// <param name="location"> The location of the start request eg westus. </param>
-        internal StartResourceOperationResult(string description, string resourceType, AzureLocation location)
+        internal StartResourceOperationResult(string description, string @type, AzureLocation location)
         {
             Description = description;
-            ResourceType = resourceType;
+            Type = @type;
             Location = location;
             Results = new ChangeTrackingList<ResourceOperationResult>();
         }
 
         /// <summary> Initializes a new instance of <see cref="StartResourceOperationResult"/>. </summary>
         /// <param name="description"> The description of the operation response. </param>
-        /// <param name="resourceType"> The type of resources used in the start request eg virtual machines. </param>
+        /// <param name="type"> The type of resources used in the start request eg virtual machines. </param>
         /// <param name="location"> The location of the start request eg westus. </param>
         /// <param name="results"> The results from the start request if no errors exist. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StartResourceOperationResult(string description, string resourceType, AzureLocation location, IReadOnlyList<ResourceOperationResult> results, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StartResourceOperationResult(string description, string @type, AzureLocation location, IReadOnlyList<ResourceOperationResult> results, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
-            ResourceType = resourceType;
+            Type = @type;
             Location = location;
             Results = results;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public string Description { get; }
 
         /// <summary> The type of resources used in the start request eg virtual machines. </summary>
-        public string ResourceType { get; }
+        public string Type { get; }
 
         /// <summary> The location of the start request eg westus. </summary>
         public AzureLocation Location { get; }

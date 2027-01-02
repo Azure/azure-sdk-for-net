@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -14,7 +13,7 @@ namespace Azure.Provisioning.KeyVault
     /// <summary> Private endpoint object properties. </summary>
     internal partial class PrivateEndpoint : ProvisionableConstruct
     {
-        private BicepValue<ResourceIdentifier> _id;
+        private BicepValue<string> _id;
 
         /// <summary> Creates a new PrivateEndpoint. </summary>
         public PrivateEndpoint()
@@ -22,7 +21,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> Id
+        public BicepValue<string> Id
         {
             get
             {
@@ -35,7 +34,7 @@ namespace Azure.Provisioning.KeyVault
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

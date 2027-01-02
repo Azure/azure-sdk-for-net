@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="UefiSettings"/>. </summary>
-        /// <param name="isSecureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
-        /// <param name="isVirtualTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
+        /// <param name="secureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
+        /// <param name="vTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UefiSettings(bool? isSecureBootEnabled, bool? isVirtualTpmEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UefiSettings(bool? secureBootEnabled, bool? vTpmEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsSecureBootEnabled = isSecureBootEnabled;
-            IsVirtualTpmEnabled = isVirtualTpmEnabled;
+            SecureBootEnabled = secureBootEnabled;
+            VTpmEnabled = vTpmEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </summary>
-        public bool? IsSecureBootEnabled { get; set; }
+        public bool? SecureBootEnabled { get; set; }
 
         /// <summary> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </summary>
-        public bool? IsVirtualTpmEnabled { get; set; }
+        public bool? VTpmEnabled { get; set; }
     }
 }

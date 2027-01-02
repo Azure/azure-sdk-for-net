@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ApplicableScheduleProperties"/>. </summary>
-        public ApplicableScheduleProperties()
+        internal ApplicableScheduleProperties()
         {
         }
 
@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="labVmsShutdown"> The auto-shutdown schedule, if one has been set at the lab or lab resource level. </param>
         /// <param name="labVmsStartup"> The auto-startup schedule, if one has been set at the lab or lab resource level. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicableScheduleProperties(DevTestLabScheduleData labVmsShutdown, DevTestLabScheduleData labVmsStartup, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicableScheduleProperties(ScheduleData labVmsShutdown, ScheduleData labVmsStartup, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LabVmsShutdown = labVmsShutdown;
             LabVmsStartup = labVmsStartup;
@@ -34,9 +34,9 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The auto-shutdown schedule, if one has been set at the lab or lab resource level. </summary>
-        public DevTestLabScheduleData LabVmsShutdown { get; set; }
+        public ScheduleData LabVmsShutdown { get; }
 
         /// <summary> The auto-startup schedule, if one has been set at the lab or lab resource level. </summary>
-        public DevTestLabScheduleData LabVmsStartup { get; set; }
+        public ScheduleData LabVmsStartup { get; }
     }
 }

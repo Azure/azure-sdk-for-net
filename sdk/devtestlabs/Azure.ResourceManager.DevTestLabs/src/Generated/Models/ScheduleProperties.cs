@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduleProperties(DevTestLabEnableStatus? status, string taskType, DevTestLabWeekDetails weeklyRecurrence, DayDetails dailyRecurrence, HourDetails hourlyRecurrence, string timeZoneId, DevTestLabNotificationSettings notificationSettings, DateTimeOffset? createdOn, string targetResourceId, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduleProperties(EnableStatus? status, string taskType, WeekDetails weeklyRecurrence, DayDetails dailyRecurrence, HourDetails hourlyRecurrence, string timeZoneId, NotificationSettings notificationSettings, DateTimeOffset? createdOn, string targetResourceId, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             TaskType = taskType;
@@ -51,13 +51,13 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The status of the schedule (i.e. Enabled, Disabled). </summary>
-        public DevTestLabEnableStatus? Status { get; set; }
+        public EnableStatus? Status { get; set; }
 
         /// <summary> The task type of the schedule (e.g. LabVmsShutdownTask, LabVmAutoStart). </summary>
         public string TaskType { get; set; }
 
         /// <summary> If the schedule will occur only some days of the week, specify the weekly recurrence. </summary>
-        public DevTestLabWeekDetails WeeklyRecurrence { get; set; }
+        public WeekDetails WeeklyRecurrence { get; set; }
 
         /// <summary> If the schedule will occur once each day of the week, specify the daily recurrence. </summary>
         internal DayDetails DailyRecurrence { get; set; }
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string TimeZoneId { get; set; }
 
         /// <summary> Notification settings. </summary>
-        public DevTestLabNotificationSettings NotificationSettings { get; set; }
+        public NotificationSettings NotificationSettings { get; set; }
 
         /// <summary> The creation date of the schedule. </summary>
         public DateTimeOffset? CreatedOn { get; }
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
 
         /// <summary> The time of day the schedule will occur. </summary>
         public string DailyRecurrenceTime

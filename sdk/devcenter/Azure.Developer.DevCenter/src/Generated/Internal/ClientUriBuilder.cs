@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Azure.Developer.DevCenter
+namespace Azure.Developer._DevCenter
 {
     internal partial class ClientUriBuilder
     {

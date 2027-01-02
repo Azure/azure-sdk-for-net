@@ -22,7 +22,7 @@ namespace Azure.AI.DocumentIntelligence
         {
             ModelId = modelId;
             Tags = new ChangeTrackingDictionary<string, string>();
-            DocumentTypes = new ChangeTrackingDictionary<string, DocumentTypeDetails>();
+            DocTypes = new ChangeTrackingDictionary<string, DocumentTypeDetails>();
             Warnings = new ChangeTrackingList<DocumentIntelligenceWarning>();
         }
 
@@ -35,21 +35,21 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="apiVersion"> API version used to create this document model. </param>
         /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
         /// <param name="buildMode"> Custom document model build mode. </param>
-        /// <param name="blobSource">
+        /// <param name="azureBlobSource">
         /// Azure Blob Storage location containing the training data.  Either
         /// azureBlobSource or azureBlobFileListSource must be specified.
         /// </param>
-        /// <param name="blobFileListSource">
+        /// <param name="azureBlobFileListSource">
         /// Azure Blob Storage file list specifying the training data.  Either
         /// azureBlobSource or azureBlobFileListSource must be specified.
         /// </param>
         /// <param name="classifierId"> For composed models, the custom classifier to split and classify the input file. </param>
         /// <param name="split"> For composed models, the file splitting behavior. </param>
-        /// <param name="documentTypes"> Supported document types. </param>
+        /// <param name="docTypes"> Supported document types. </param>
         /// <param name="warnings"> List of warnings encountered while building the model. </param>
         /// <param name="trainingHours"> Number of V100-equivalent GPU hours consumed for model training. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentModelDetails(string modelId, string description, DateTimeOffset createdOn, DateTimeOffset? expiresOn, DateTimeOffset? modifiedOn, string apiVersion, IReadOnlyDictionary<string, string> tags, DocumentBuildMode? buildMode, BlobContentSource blobSource, BlobFileListContentSource blobFileListSource, string classifierId, SplitMode? split, IReadOnlyDictionary<string, DocumentTypeDetails> documentTypes, IReadOnlyList<DocumentIntelligenceWarning> warnings, float? trainingHours, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentModelDetails(string modelId, string description, DateTimeOffset createdOn, DateTimeOffset? expiresOn, DateTimeOffset? modifiedOn, string apiVersion, IReadOnlyDictionary<string, string> tags, DocumentBuildMode? buildMode, AzureBlobContentSource azureBlobSource, AzureBlobFileListContentSource azureBlobFileListSource, string classifierId, SplitMode? split, IReadOnlyDictionary<string, DocumentTypeDetails> docTypes, IReadOnlyList<DocumentIntelligenceWarning> warnings, float? trainingHours, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ModelId = modelId;
             Description = description;
@@ -59,11 +59,11 @@ namespace Azure.AI.DocumentIntelligence
             ApiVersion = apiVersion;
             Tags = tags;
             BuildMode = buildMode;
-            BlobSource = blobSource;
-            BlobFileListSource = blobFileListSource;
+            AzureBlobSource = azureBlobSource;
+            AzureBlobFileListSource = azureBlobFileListSource;
             ClassifierId = classifierId;
             Split = split;
-            DocumentTypes = documentTypes;
+            DocTypes = docTypes;
             Warnings = warnings;
             TrainingHours = trainingHours;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -97,13 +97,13 @@ namespace Azure.AI.DocumentIntelligence
         /// Azure Blob Storage location containing the training data.  Either
         /// azureBlobSource or azureBlobFileListSource must be specified.
         /// </summary>
-        public BlobContentSource BlobSource { get; }
+        public AzureBlobContentSource AzureBlobSource { get; }
 
         /// <summary>
         /// Azure Blob Storage file list specifying the training data.  Either
         /// azureBlobSource or azureBlobFileListSource must be specified.
         /// </summary>
-        public BlobFileListContentSource BlobFileListSource { get; }
+        public AzureBlobFileListContentSource AzureBlobFileListSource { get; }
 
         /// <summary> For composed models, the custom classifier to split and classify the input file. </summary>
         public string ClassifierId { get; }
@@ -112,7 +112,7 @@ namespace Azure.AI.DocumentIntelligence
         public SplitMode? Split { get; }
 
         /// <summary> Supported document types. </summary>
-        public IReadOnlyDictionary<string, DocumentTypeDetails> DocumentTypes { get; }
+        public IReadOnlyDictionary<string, DocumentTypeDetails> DocTypes { get; }
 
         /// <summary> List of warnings encountered while building the model. </summary>
         public IReadOnlyList<DocumentIntelligenceWarning> Warnings { get; }

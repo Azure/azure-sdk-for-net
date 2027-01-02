@@ -13,13 +13,13 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
-using Azure.ResourceManager.DisconnectedOperations.Models;
+using Azure.ResourceManager._DisconnectedOperations.Models;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     internal partial class Images
     {
-        internal partial class GetByDisconnectedOperationCollectionResultOfT : Pageable<DisconnectedOperationsImageData>
+        internal partial class GetByDisconnectedOperationCollectionResultOfT : Pageable<ImageData>
         {
             private readonly Images _client;
             private readonly Guid _subscriptionId;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDisconnectedOperationCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DisconnectedOperationsImageData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ImageData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -68,9 +68,9 @@ namespace Azure.ResourceManager.DisconnectedOperations
                     {
                         yield break;
                     }
-                    DisconnectedOperationsImageListResult result = DisconnectedOperationsImageListResult.FromResponse(response);
+                    ImageListResult result = ImageListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DisconnectedOperationsImageData>.FromValues((IReadOnlyList<DisconnectedOperationsImageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ImageData>.FromValues((IReadOnlyList<ImageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             }
         }
 
-        internal partial class GetByDisconnectedOperationAsyncCollectionResultOfT : AsyncPageable<DisconnectedOperationsImageData>
+        internal partial class GetByDisconnectedOperationAsyncCollectionResultOfT : AsyncPageable<ImageData>
         {
             private readonly Images _client;
             private readonly Guid _subscriptionId;
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDisconnectedOperationAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DisconnectedOperationsImageData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ImageData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DisconnectedOperationsImageData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ImageData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -155,9 +155,9 @@ namespace Azure.ResourceManager.DisconnectedOperations
                     {
                         yield break;
                     }
-                    DisconnectedOperationsImageListResult result = DisconnectedOperationsImageListResult.FromResponse(response);
+                    ImageListResult result = ImageListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DisconnectedOperationsImageData>.FromValues((IReadOnlyList<DisconnectedOperationsImageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ImageData>.FromValues((IReadOnlyList<ImageData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

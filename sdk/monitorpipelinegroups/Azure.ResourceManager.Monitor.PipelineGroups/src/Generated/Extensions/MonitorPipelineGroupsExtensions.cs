@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Monitor.PipelineGroups.Mocking;
+using Azure.ResourceManager.Monitor._PipelineGroups.Mocking;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.Monitor.PipelineGroups. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager.Monitor._PipelineGroups. </summary>
     public static partial class MonitorPipelineGroupsExtensions
     {
         /// <param name="client"></param>

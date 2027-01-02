@@ -7,35 +7,49 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
 {
     /// <summary> Query Parameters for ItemDetailsReport. </summary>
     public partial class ItemDetailsQueryFilter : CarbonEmissionQueryFilter
     {
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
         /// <summary> Initializes a new instance of <see cref="ItemDetailsQueryFilter"/>. </summary>
-        /// <param name="reportType"> The ReportType requested for carbon emissions data. Required. Specifies how data is aggregated and displayed in the output, as explained in the ReportTypeEnum. </param>
-        /// <param name="dateRange"> The start and end dates for carbon emissions data. Required. For ItemDetailsReport and TopItemsSummaryReport, only one month of data is supported at a time, so start and end dates should be equal within DateRange (e.g., start: 2024-06-01 and end: 2024-06-01). </param>
-        /// <param name="subscriptionList"> List of subscription IDs for which carbon emissions data is requested. Required. Each subscription ID should be in lowercase format. The max length of list is 100. </param>
-        /// <param name="resourceGroupUrlList"> List of resource group URLs for carbon emissions data. Optional. Each URL must follow the format '/subscriptions/{subscriptionId}/resourcegroups/{resourceGroup}', and should be in all lowercase. </param>
-        /// <param name="resourceTypeList"> List of resource types for carbon emissions data. Optional. Each resource type should be specified in lowercase, following the format 'microsoft.{service}/{resourceType}', e.g., 'microsoft.storage/storageaccounts'. </param>
-        /// <param name="locationList"> List of locations(Azure Region Display Name) for carbon emissions data, with each location specified in lowercase (e.g., 'east us'). Optional. You can use the command 'az account list-locations -o table' to find Azure Region Display Names. </param>
-        /// <param name="carbonScopeList"> List of carbon emission scopes. Required. Accepts one or more values from EmissionScopeEnum (e.g., Scope1, Scope2, Scope3) in list form. The output will include the total emissions for the specified scopes. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="categoryType"> Specifies the category type for detailed emissions data, such as Resource, ResourceGroup, ResourceType, Location, or Subscription. See supported types in CategoryTypeEnum. </param>
         /// <param name="orderBy"> The column name to order the results by. See supported values in OrderByColumnEnum. </param>
         /// <param name="sortDirection"> Direction for sorting results. See supported values in SortDirectionEnum. </param>
         /// <param name="pageSize"> Number of items to return in one request, max value is 5000. </param>
-        /// <param name="skipToken"> Pagination token for fetching the next page of data. This token is nullable and will be returned in the previous response if additional data pages are available. </param>
-        internal ItemDetailsQueryFilter(CarbonEmissionQueryReportType reportType, CarbonEmissionQueryDateRange dateRange, IList<string> subscriptionList, IList<string> resourceGroupUrlList, IList<ResourceType> resourceTypeList, IList<AzureLocation> locationList, IList<CarbonEmissionScope> carbonScopeList, IDictionary<string, BinaryData> additionalBinaryDataProperties, CarbonEmissionCategoryType categoryType, CarbonEmissionQueryOrderByColumn orderBy, CarbonEmissionQuerySortDirection sortDirection, int pageSize, string skipToken) : base(reportType, dateRange, subscriptionList, resourceGroupUrlList, resourceTypeList, locationList, carbonScopeList, additionalBinaryDataProperties)
+        public ItemDetailsQueryFilter(CarbonEmissionCategoryType categoryType, CarbonEmissionQueryOrderByColumn orderBy, CarbonEmissionQuerySortDirection sortDirection, int pageSize)
         {
             CategoryType = categoryType;
             OrderBy = orderBy;
             SortDirection = sortDirection;
             PageSize = pageSize;
-            SkipToken = skipToken;
         }
+
+        /// <summary> Initializes a new instance of <see cref="ItemDetailsQueryFilter"/>. </summary>
+        /// <param name="reportType"> Specifies that the report type is an item details report for granular carbon emissions data. This is a paginated report. </param>
+        /// <param name="categoryType"> Specifies the category type for detailed emissions data, such as Resource, ResourceGroup, ResourceType, Location, or Subscription. See supported types in CategoryTypeEnum. </param>
+        /// <param name="orderBy"> The column name to order the results by. See supported values in OrderByColumnEnum. </param>
+        /// <param name="sortDirection"> Direction for sorting results. See supported values in SortDirectionEnum. </param>
+        /// <param name="pageSize"> Number of items to return in one request, max value is 5000. </param>
+        /// <param name="skipToken"> Pagination token for fetching the next page of data. This token is nullable and will be returned in the previous response if additional data pages are available. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal ItemDetailsQueryFilter(ReportTypeEnum reportType, CarbonEmissionCategoryType categoryType, CarbonEmissionQueryOrderByColumn orderBy, CarbonEmissionQuerySortDirection sortDirection, int pageSize, string skipToken, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        {
+            ReportType = reportType;
+            CategoryType = categoryType;
+            OrderBy = orderBy;
+            SortDirection = sortDirection;
+            PageSize = pageSize;
+            SkipToken = skipToken;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
+        /// <summary> Specifies that the report type is an item details report for granular carbon emissions data. This is a paginated report. </summary>
+        internal ReportTypeEnum ReportType { get; set; } = "ItemDetailsReport";
 
         /// <summary> Specifies the category type for detailed emissions data, such as Resource, ResourceGroup, ResourceType, Location, or Subscription. See supported types in CategoryTypeEnum. </summary>
         public CarbonEmissionCategoryType CategoryType { get; }

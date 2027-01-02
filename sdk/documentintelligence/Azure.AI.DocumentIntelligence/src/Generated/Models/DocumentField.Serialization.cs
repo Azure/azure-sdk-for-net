@@ -79,7 +79,7 @@ namespace Azure.AI.DocumentIntelligence
                 throw new FormatException($"The model {nameof(DocumentField)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(FieldType.ToString());
+            writer.WriteStringValue(Type.ToString());
             if (Optional.IsDefined(ValueString))
             {
                 writer.WritePropertyName("valueString"u8);
@@ -100,15 +100,15 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("valuePhoneNumber"u8);
                 writer.WriteStringValue(ValuePhoneNumber);
             }
-            if (Optional.IsDefined(ValueDouble))
+            if (Optional.IsDefined(ValueNumber))
             {
                 writer.WritePropertyName("valueNumber"u8);
-                writer.WriteNumberValue(ValueDouble.Value);
+                writer.WriteNumberValue(ValueNumber.Value);
             }
-            if (Optional.IsDefined(ValueInt64))
+            if (Optional.IsDefined(ValueInteger))
             {
                 writer.WritePropertyName("valueInteger"u8);
-                writer.WriteNumberValue(ValueInt64.Value);
+                writer.WriteNumberValue(ValueInteger.Value);
             }
             if (Optional.IsDefined(ValueSelectionMark))
             {
@@ -125,11 +125,11 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("valueCountryRegion"u8);
                 writer.WriteStringValue(ValueCountryRegion);
             }
-            if (Optional.IsCollectionDefined(ValueList))
+            if (Optional.IsCollectionDefined(ValueArray))
             {
                 writer.WritePropertyName("valueArray"u8);
                 writer.WriteStartArray();
-                foreach (DocumentField item in ValueList)
+                foreach (DocumentField item in ValueArray)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -248,17 +248,17 @@ namespace Azure.AI.DocumentIntelligence
             {
                 return null;
             }
-            DocumentFieldType fieldType = default;
+            DocumentFieldType @type = default;
             string valueString = default;
             DateTimeOffset? valueDate = default;
             TimeSpan? valueTime = default;
             string valuePhoneNumber = default;
-            double? valueDouble = default;
-            long? valueInt64 = default;
+            double? valueNumber = default;
+            long? valueInteger = default;
             DocumentSelectionMarkState? valueSelectionMark = default;
             DocumentSignatureType? valueSignature = default;
             string valueCountryRegion = default;
-            IReadOnlyList<DocumentField> valueList = default;
+            IList<DocumentField> valueArray = default;
             IReadOnlyDictionary<string, DocumentField> valueObject = default;
             CurrencyValue valueCurrency = default;
             AddressValue valueAddress = default;
@@ -273,7 +273,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    fieldType = new DocumentFieldType(prop.Value.GetString());
+                    @type = new DocumentFieldType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("valueString"u8))
@@ -310,7 +310,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    valueDouble = prop.Value.GetDouble();
+                    valueNumber = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("valueInteger"u8))
@@ -319,7 +319,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    valueInt64 = prop.Value.GetInt64();
+                    valueInteger = prop.Value.GetInt64();
                     continue;
                 }
                 if (prop.NameEquals("valueSelectionMark"u8))
@@ -356,7 +356,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         array.Add(DeserializeDocumentField(item, options));
                     }
-                    valueList = array;
+                    valueArray = array;
                     continue;
                 }
                 if (prop.NameEquals("valueObject"u8))
@@ -469,17 +469,17 @@ namespace Azure.AI.DocumentIntelligence
                 }
             }
             return new DocumentField(
-                fieldType,
+                @type,
                 valueString,
                 valueDate,
                 valueTime,
                 valuePhoneNumber,
-                valueDouble,
-                valueInt64,
+                valueNumber,
+                valueInteger,
                 valueSelectionMark,
                 valueSignature,
                 valueCountryRegion,
-                valueList ?? new ChangeTrackingList<DocumentField>(),
+                valueArray ?? new ChangeTrackingList<DocumentField>(),
                 valueObject ?? new ChangeTrackingDictionary<string, DocumentField>(),
                 valueCurrency,
                 valueAddress,

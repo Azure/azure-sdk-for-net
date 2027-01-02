@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Distribution policy for spreading instances across compute units. </summary>
     internal partial class DistributionPolicy : IJsonModel<DistributionPolicy>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DistributionPolicy)} does not support writing '{options.Format}' format.");
             }

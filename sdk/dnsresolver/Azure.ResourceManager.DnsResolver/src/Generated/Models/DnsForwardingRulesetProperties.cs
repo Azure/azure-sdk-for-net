@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -22,7 +21,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="DnsForwardingRulesetProperties"/>. </summary>
         /// <param name="dnsResolverOutboundEndpoints"> The reference to the DNS resolver outbound endpoints that are used to route DNS queries matching the forwarding rules in the ruleset to the target DNS servers. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="dnsResolverOutboundEndpoints"/> is null. </exception>
-        public DnsForwardingRulesetProperties(IEnumerable<WritableSubResource> dnsResolverOutboundEndpoints)
+        public DnsForwardingRulesetProperties(IEnumerable<SubResource> dnsResolverOutboundEndpoints)
         {
             Argument.AssertNotNull(dnsResolverOutboundEndpoints, nameof(dnsResolverOutboundEndpoints));
 
@@ -34,7 +33,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the DNS forwarding ruleset. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="resourceGuid"> The resourceGuid for the DNS forwarding ruleset. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsForwardingRulesetProperties(IList<WritableSubResource> dnsResolverOutboundEndpoints, DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsForwardingRulesetProperties(IList<SubResource> dnsResolverOutboundEndpoints, ProvisioningState? provisioningState, string resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DnsResolverOutboundEndpoints = dnsResolverOutboundEndpoints;
             ProvisioningState = provisioningState;
@@ -43,12 +42,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
         }
 
         /// <summary> The reference to the DNS resolver outbound endpoints that are used to route DNS queries matching the forwarding rules in the ruleset to the target DNS servers. </summary>
-        public IList<WritableSubResource> DnsResolverOutboundEndpoints { get; } = new ChangeTrackingList<WritableSubResource>();
+        public IList<SubResource> DnsResolverOutboundEndpoints { get; } = new ChangeTrackingList<SubResource>();
 
         /// <summary> The current provisioning state of the DNS forwarding ruleset. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resourceGuid for the DNS forwarding ruleset. </summary>
-        public Guid? ResourceGuid { get; }
+        public string ResourceGuid { get; }
     }
 }

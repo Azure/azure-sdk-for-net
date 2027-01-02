@@ -20,13 +20,13 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="classifierId"> Unique document classifier name. </param>
         /// <param name="createdOn"> Date and time (UTC) when the document classifier was created. </param>
         /// <param name="apiVersion"> API version used to create this document classifier. </param>
-        /// <param name="documentTypes"> List of document types to classify against. </param>
-        internal DocumentClassifierDetails(string classifierId, DateTimeOffset createdOn, string apiVersion, IReadOnlyDictionary<string, ClassifierDocumentTypeDetails> documentTypes)
+        /// <param name="docTypes"> List of document types to classify against. </param>
+        internal DocumentClassifierDetails(string classifierId, DateTimeOffset createdOn, string apiVersion, IDictionary<string, ClassifierDocumentTypeDetails> docTypes)
         {
             ClassifierId = classifierId;
             CreatedOn = createdOn;
             ApiVersion = apiVersion;
-            DocumentTypes = documentTypes;
+            DocTypes = docTypes;
             Warnings = new ChangeTrackingList<DocumentIntelligenceWarning>();
         }
 
@@ -38,10 +38,10 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="modifiedOn"> Date and time (UTC) when the document model was last modified. </param>
         /// <param name="apiVersion"> API version used to create this document classifier. </param>
         /// <param name="baseClassifierId"> Base classifierId on top of which the classifier was trained. </param>
-        /// <param name="documentTypes"> List of document types to classify against. </param>
+        /// <param name="docTypes"> List of document types to classify against. </param>
         /// <param name="warnings"> List of warnings encountered while building the classifier. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentClassifierDetails(string classifierId, string description, DateTimeOffset createdOn, DateTimeOffset? expiresOn, DateTimeOffset? modifiedOn, string apiVersion, string baseClassifierId, IReadOnlyDictionary<string, ClassifierDocumentTypeDetails> documentTypes, IReadOnlyList<DocumentIntelligenceWarning> warnings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentClassifierDetails(string classifierId, string description, DateTimeOffset createdOn, DateTimeOffset? expiresOn, DateTimeOffset? modifiedOn, string apiVersion, string baseClassifierId, IDictionary<string, ClassifierDocumentTypeDetails> docTypes, IReadOnlyList<DocumentIntelligenceWarning> warnings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ClassifierId = classifierId;
             Description = description;
@@ -50,7 +50,7 @@ namespace Azure.AI.DocumentIntelligence
             ModifiedOn = modifiedOn;
             ApiVersion = apiVersion;
             BaseClassifierId = baseClassifierId;
-            DocumentTypes = documentTypes;
+            DocTypes = docTypes;
             Warnings = warnings;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -77,7 +77,7 @@ namespace Azure.AI.DocumentIntelligence
         public string BaseClassifierId { get; }
 
         /// <summary> List of document types to classify against. </summary>
-        public IReadOnlyDictionary<string, ClassifierDocumentTypeDetails> DocumentTypes { get; }
+        public IDictionary<string, ClassifierDocumentTypeDetails> DocTypes { get; }
 
         /// <summary> List of warnings encountered while building the classifier. </summary>
         public IReadOnlyList<DocumentIntelligenceWarning> Warnings { get; }

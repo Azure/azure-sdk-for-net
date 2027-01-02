@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> The set of keys which can be used to access the Maps REST APIs. Two keys are provided for key rotation without interruption. </summary>
     public partial class MapsAccountKeys : IJsonModel<MapsAccountKeys>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.Maps.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MapsAccountKeys)} does not support writing '{options.Format}' format.");
             }
@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 throw new FormatException($"The model {nameof(MapsAccountKeys)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(PrimaryKeyLastUpdatedOn))
+            if (options.Format != "W" && Optional.IsDefined(PrimaryKeyLastUpdated))
             {
                 writer.WritePropertyName("primaryKeyLastUpdated"u8);
-                writer.WriteStringValue(PrimaryKeyLastUpdatedOn.Value, "O");
+                writer.WriteStringValue(PrimaryKeyLastUpdated);
             }
             if (options.Format != "W" && Optional.IsDefined(PrimaryKey))
             {
@@ -97,10 +97,10 @@ namespace Azure.ResourceManager.Maps.Models
                 writer.WritePropertyName("secondaryKey"u8);
                 writer.WriteStringValue(SecondaryKey);
             }
-            if (options.Format != "W" && Optional.IsDefined(SecondaryKeyLastUpdatedOn))
+            if (options.Format != "W" && Optional.IsDefined(SecondaryKeyLastUpdated))
             {
                 writer.WritePropertyName("secondaryKeyLastUpdated"u8);
-                writer.WriteStringValue(SecondaryKeyLastUpdatedOn.Value, "O");
+                writer.WriteStringValue(SecondaryKeyLastUpdated);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -144,20 +144,16 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 return null;
             }
-            DateTimeOffset? primaryKeyLastUpdatedOn = default;
+            string primaryKeyLastUpdated = default;
             string primaryKey = default;
             string secondaryKey = default;
-            DateTimeOffset? secondaryKeyLastUpdatedOn = default;
+            string secondaryKeyLastUpdated = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("primaryKeyLastUpdated"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    primaryKeyLastUpdatedOn = prop.Value.GetDateTimeOffset("O");
+                    primaryKeyLastUpdated = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("primaryKey"u8))
@@ -172,11 +168,7 @@ namespace Azure.ResourceManager.Maps.Models
                 }
                 if (prop.NameEquals("secondaryKeyLastUpdated"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    secondaryKeyLastUpdatedOn = prop.Value.GetDateTimeOffset("O");
+                    secondaryKeyLastUpdated = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -184,7 +176,7 @@ namespace Azure.ResourceManager.Maps.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MapsAccountKeys(primaryKeyLastUpdatedOn, primaryKey, secondaryKey, secondaryKeyLastUpdatedOn, additionalBinaryDataProperties);
+            return new MapsAccountKeys(primaryKeyLastUpdated, primaryKey, secondaryKey, secondaryKeyLastUpdated, additionalBinaryDataProperties);
         }
     }
 }

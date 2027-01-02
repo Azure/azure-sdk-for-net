@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
 {
     internal partial class CustomizationTasks
     {
-        internal partial class GetByCatalogCollectionResultOfT : Pageable<DevCenterCatalogTaskData>
+        internal partial class GetByCatalogCollectionResultOfT : Pageable<CustomizationTaskData>
         {
             private readonly CustomizationTasks _client;
             private readonly Guid _subscriptionId;
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByCatalogCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterCatalogTaskData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CustomizationTaskData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     CustomizationTaskListResult result = CustomizationTaskListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterCatalogTaskData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CustomizationTaskData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetByCatalogAsyncCollectionResultOfT : AsyncPageable<DevCenterCatalogTaskData>
+        internal partial class GetByCatalogAsyncCollectionResultOfT : AsyncPageable<CustomizationTaskData>
         {
             private readonly CustomizationTasks _client;
             private readonly Guid _subscriptionId;
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByCatalogAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterCatalogTaskData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CustomizationTaskData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterCatalogTaskData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CustomizationTaskData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     CustomizationTaskListResult result = CustomizationTaskListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterCatalogTaskData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CustomizationTaskData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

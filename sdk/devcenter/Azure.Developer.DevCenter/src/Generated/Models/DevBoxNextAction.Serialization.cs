@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Details about the next run of an action. </summary>
     public partial class DevBoxNextAction : IJsonModel<DevBoxNextAction>
@@ -45,7 +45,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DevBoxNextAction)} does not support writing '{options.Format}' format.");
             }
@@ -80,7 +80,7 @@ namespace Azure.Developer.DevCenter.Models
                 throw new FormatException($"The model {nameof(DevBoxNextAction)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("scheduledTime"u8);
-            writer.WriteStringValue(ScheduledTime, "O");
+            writer.WriteStringValue(ScheduledOn, "O");
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -123,13 +123,13 @@ namespace Azure.Developer.DevCenter.Models
             {
                 return null;
             }
-            DateTimeOffset scheduledTime = default;
+            DateTimeOffset scheduledOn = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("scheduledTime"u8))
                 {
-                    scheduledTime = prop.Value.GetDateTimeOffset("O");
+                    scheduledOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -137,7 +137,7 @@ namespace Azure.Developer.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DevBoxNextAction(scheduledTime, additionalBinaryDataProperties);
+            return new DevBoxNextAction(scheduledOn, additionalBinaryDataProperties);
         }
     }
 }

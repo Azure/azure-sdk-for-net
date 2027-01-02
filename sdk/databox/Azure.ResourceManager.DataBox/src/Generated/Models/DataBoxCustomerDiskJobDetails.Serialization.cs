@@ -14,7 +14,7 @@ using Azure.ResourceManager.DataBox;
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> Customer disk job details. </summary>
-    public partial class DataBoxCustomerDiskJobDetails : DataBoxBasicJobDetails, IJsonModel<DataBoxCustomerDiskJobDetails>
+    public partial class DataBoxCustomerDiskJobDetails : JobDetails, IJsonModel<DataBoxCustomerDiskJobDetails>
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxCustomerDiskJobDetails"/> for deserialization. </summary>
         internal DataBoxCustomerDiskJobDetails()
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxBasicJobDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override JobDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DataBoxCustomerDiskJobDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -80,22 +80,22 @@ namespace Azure.ResourceManager.DataBox.Models
                 throw new FormatException($"The model {nameof(DataBoxCustomerDiskJobDetails)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsCollectionDefined(ImportDiskDetails))
+            if (Optional.IsCollectionDefined(ImportDiskDetailsCollection))
             {
                 writer.WritePropertyName("importDiskDetailsCollection"u8);
                 writer.WriteStartObject();
-                foreach (var item in ImportDiskDetails)
+                foreach (var item in ImportDiskDetailsCollection)
                 {
                     writer.WritePropertyName(item.Key);
                     writer.WriteObjectValue(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ExportDiskDetails))
+            if (options.Format != "W" && Optional.IsCollectionDefined(ExportDiskDetailsCollection))
             {
                 writer.WritePropertyName("exportDiskDetailsCollection"u8);
                 writer.WriteStartObject();
-                foreach (var item in ExportDiskDetails)
+                foreach (var item in ExportDiskDetailsCollection)
                 {
                     writer.WritePropertyName(item.Key);
                     writer.WriteObjectValue(item.Value, options);
@@ -112,10 +112,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(DeliverToDataCenterPackageDetails))
+            if (options.Format != "W" && Optional.IsDefined(DeliverToDcPackageDetails))
             {
                 writer.WritePropertyName("deliverToDcPackageDetails"u8);
-                writer.WriteObjectValue(DeliverToDataCenterPackageDetails, options);
+                writer.WriteObjectValue(DeliverToDcPackageDetails, options);
             }
             writer.WritePropertyName("returnToCustomerPackageDetails"u8);
             writer.WriteObjectValue(ReturnToCustomerPackageDetails, options);
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxBasicJobDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override JobDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DataBoxCustomerDiskJobDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -151,31 +151,31 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            IReadOnlyList<DataBoxJobStage> jobStages = default;
-            DataBoxContactDetails contactDetails = default;
-            DataBoxShippingAddress shippingAddress = default;
+            IReadOnlyList<JobStages> jobStages = default;
+            ContactDetails contactDetails = default;
+            ShippingAddress shippingAddress = default;
             PackageShippingDetails deliveryPackage = default;
             PackageShippingDetails returnPackage = default;
             IList<DataImportDetails> dataImportDetails = default;
             IList<DataExportDetails> dataExportDetails = default;
-            DataBoxOrderType jobDetailsType = default;
-            DataBoxOrderPreferences preferences = default;
+            ClassDiscriminator jobDetailsType = default;
+            Preferences preferences = default;
             ReverseShippingDetails reverseShippingDetails = default;
             IReadOnlyList<CopyLogDetails> copyLogDetails = default;
             string reverseShipmentLabelSasKey = default;
             string chainOfCustodySasKey = default;
             DeviceErasureDetails deviceErasureDetails = default;
-            DataBoxKeyEncryptionKey keyEncryptionKey = default;
-            int? expectedDataSizeInTerabytes = default;
+            KeyEncryptionKey keyEncryptionKey = default;
+            int? expectedDataSizeInTeraBytes = default;
             IReadOnlyList<CustomerResolutionCode> actions = default;
             LastMitigationActionOnJob lastMitigationActionOnJob = default;
-            DataCenterAddressResult dataCenterAddress = default;
+            DatacenterAddressResult datacenterAddress = default;
             DataCenterCode? dataCenterCode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            IDictionary<string, ImportDiskDetails> importDiskDetails = default;
-            IReadOnlyDictionary<string, ExportDiskDetails> exportDiskDetails = default;
+            IDictionary<string, ImportDiskDetails> importDiskDetailsCollection = default;
+            IReadOnlyDictionary<string, ExportDiskDetails> exportDiskDetailsCollection = default;
             IReadOnlyList<DataBoxCustomerDiskCopyProgress> copyProgress = default;
-            PackageCarrierInfo deliverToDataCenterPackageDetails = default;
+            PackageCarrierInfo deliverToDcPackageDetails = default;
             PackageCarrierDetails returnToCustomerPackageDetails = default;
             bool? enableManifestBackup = default;
             foreach (var prop in element.EnumerateObject())
@@ -186,17 +186,17 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    List<DataBoxJobStage> array = new List<DataBoxJobStage>();
+                    List<JobStages> array = new List<JobStages>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataBoxJobStage.DeserializeDataBoxJobStage(item, options));
+                        array.Add(Models.JobStages.DeserializeJobStages(item, options));
                     }
                     jobStages = array;
                     continue;
                 }
                 if (prop.NameEquals("contactDetails"u8))
                 {
-                    contactDetails = DataBoxContactDetails.DeserializeDataBoxContactDetails(prop.Value, options);
+                    contactDetails = ContactDetails.DeserializeContactDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("shippingAddress"u8))
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    shippingAddress = DataBoxShippingAddress.DeserializeDataBoxShippingAddress(prop.Value, options);
+                    shippingAddress = ShippingAddress.DeserializeShippingAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deliveryPackage"u8))
@@ -256,7 +256,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
                 if (prop.NameEquals("jobDetailsType"u8))
                 {
-                    jobDetailsType = prop.Value.GetString().ToDataBoxOrderType();
+                    jobDetailsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (prop.NameEquals("preferences"u8))
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    preferences = DataBoxOrderPreferences.DeserializeDataBoxOrderPreferences(prop.Value, options);
+                    preferences = Preferences.DeserializePreferences(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reverseShippingDetails"u8))
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    keyEncryptionKey = DataBoxKeyEncryptionKey.DeserializeDataBoxKeyEncryptionKey(prop.Value, options);
+                    keyEncryptionKey = KeyEncryptionKey.DeserializeKeyEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("expectedDataSizeInTeraBytes"u8))
@@ -325,7 +325,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    expectedDataSizeInTerabytes = prop.Value.GetInt32();
+                    expectedDataSizeInTeraBytes = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("actions"u8))
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAddress = DataCenterAddressResult.DeserializeDataCenterAddressResult(prop.Value, options);
+                    datacenterAddress = DatacenterAddressResult.DeserializeDatacenterAddressResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataCenterCode"u8))
@@ -378,9 +378,9 @@ namespace Azure.ResourceManager.DataBox.Models
                     Dictionary<string, ImportDiskDetails> dictionary = new Dictionary<string, ImportDiskDetails>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, Models.ImportDiskDetails.DeserializeImportDiskDetails(prop0.Value, options));
+                        dictionary.Add(prop0.Name, ImportDiskDetails.DeserializeImportDiskDetails(prop0.Value, options));
                     }
-                    importDiskDetails = dictionary;
+                    importDiskDetailsCollection = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("exportDiskDetailsCollection"u8))
@@ -392,9 +392,9 @@ namespace Azure.ResourceManager.DataBox.Models
                     Dictionary<string, ExportDiskDetails> dictionary = new Dictionary<string, ExportDiskDetails>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, Models.ExportDiskDetails.DeserializeExportDiskDetails(prop0.Value, options));
+                        dictionary.Add(prop0.Name, ExportDiskDetails.DeserializeExportDiskDetails(prop0.Value, options));
                     }
-                    exportDiskDetails = dictionary;
+                    exportDiskDetailsCollection = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("copyProgress"u8))
@@ -417,7 +417,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    deliverToDataCenterPackageDetails = PackageCarrierInfo.DeserializePackageCarrierInfo(prop.Value, options);
+                    deliverToDcPackageDetails = PackageCarrierInfo.DeserializePackageCarrierInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("returnToCustomerPackageDetails"u8))
@@ -440,7 +440,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
             }
             return new DataBoxCustomerDiskJobDetails(
-                jobStages ?? new ChangeTrackingList<DataBoxJobStage>(),
+                jobStages ?? new ChangeTrackingList<JobStages>(),
                 contactDetails,
                 shippingAddress,
                 deliveryPackage,
@@ -455,16 +455,16 @@ namespace Azure.ResourceManager.DataBox.Models
                 chainOfCustodySasKey,
                 deviceErasureDetails,
                 keyEncryptionKey,
-                expectedDataSizeInTerabytes,
+                expectedDataSizeInTeraBytes,
                 actions ?? new ChangeTrackingList<CustomerResolutionCode>(),
                 lastMitigationActionOnJob,
-                dataCenterAddress,
+                datacenterAddress,
                 dataCenterCode,
                 additionalBinaryDataProperties,
-                importDiskDetails ?? new ChangeTrackingDictionary<string, ImportDiskDetails>(),
-                exportDiskDetails ?? new ChangeTrackingDictionary<string, ExportDiskDetails>(),
+                importDiskDetailsCollection ?? new ChangeTrackingDictionary<string, ImportDiskDetails>(),
+                exportDiskDetailsCollection ?? new ChangeTrackingDictionary<string, ExportDiskDetails>(),
                 copyProgress ?? new ChangeTrackingList<DataBoxCustomerDiskCopyProgress>(),
-                deliverToDataCenterPackageDetails,
+                deliverToDcPackageDetails,
                 returnToCustomerPackageDetails,
                 enableManifestBackup);
         }

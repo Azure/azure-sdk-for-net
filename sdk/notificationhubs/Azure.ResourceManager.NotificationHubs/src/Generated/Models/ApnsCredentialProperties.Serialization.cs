@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 writer.WriteStringValue(CertificateKey);
             }
             writer.WritePropertyName("endpoint"u8);
-            writer.WriteStringValue(Endpoint.AbsoluteUri);
-            if (Optional.IsDefined(ThumbprintString))
+            writer.WriteStringValue(Endpoint);
+            if (Optional.IsDefined(Thumbprint))
             {
                 writer.WritePropertyName("thumbprint"u8);
-                writer.WriteStringValue(ThumbprintString);
+                writer.WriteStringValue(Thumbprint);
             }
             if (Optional.IsDefined(KeyId))
             {
@@ -160,8 +160,8 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             string apnsCertificate = default;
             string certificateKey = default;
-            Uri endpoint = default;
-            string thumbprintString = default;
+            string endpoint = default;
+            string thumbprint = default;
             string keyId = default;
             string appName = default;
             string appId = default;
@@ -181,12 +181,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
                 if (prop.NameEquals("endpoint"u8))
                 {
-                    endpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    endpoint = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("thumbprint"u8))
                 {
-                    thumbprintString = prop.Value.GetString();
+                    thumbprint = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("keyId"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 apnsCertificate,
                 certificateKey,
                 endpoint,
-                thumbprintString,
+                thumbprint,
                 keyId,
                 appName,
                 appId,

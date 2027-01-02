@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Stop on disconnect configuration settings for Dev Boxes created in this pool. </summary>
     public partial class StopOnDisconnectConfiguration : IJsonModel<StopOnDisconnectConfiguration>
@@ -45,7 +45,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(StopOnDisconnectConfiguration)} does not support writing '{options.Format}' format.");
             }
@@ -128,14 +128,14 @@ namespace Azure.Developer.DevCenter.Models
             {
                 return null;
             }
-            StopOnDisconnectStatus status = default;
+            StopOnDisconnectEnableStatus status = default;
             int? gracePeriodMinutes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("status"u8))
                 {
-                    status = new StopOnDisconnectStatus(prop.Value.GetString());
+                    status = new StopOnDisconnectEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("gracePeriodMinutes"u8))

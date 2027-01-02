@@ -216,16 +216,32 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <returns> A collection of <see cref="CostManagementAlertResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CostManagementAlertResource> GetCostManagementAlertsAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AlertsResult>> GetExternalAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
 
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = AlertsClientDiagnostics.CreateScope("MockableCostManagementTenantResource.GetExternal");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<CostManagementAlertData, CostManagementAlertResource>(new Alerts.GetCostManagementAlertsAsyncCollectionResultOfT(AlertsRestClient, externalCloudProviderType.ToString(), externalCloudProviderId, context, "MockableCostManagementTenantResource.GetCostManagementAlerts"), data => new CostManagementAlertResource(Client, data));
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AlertsRestClient.CreateGetExternalRequest(externalCloudProviderType.ToString(), externalCloudProviderId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<AlertsResult> response = Response.FromValue(AlertsResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -250,43 +266,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <returns> A collection of <see cref="CostManagementAlertResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CostManagementAlertResource> GetCostManagementAlerts(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
+        public virtual Response<AlertsResult> GetExternal(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
 
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<CostManagementAlertData, CostManagementAlertResource>(new Alerts.GetCostManagementAlertsCollectionResultOfT(AlertsRestClient, externalCloudProviderType.ToString(), externalCloudProviderId, context, "MockableCostManagementTenantResource.GetCostManagementAlerts"), data => new CostManagementAlertResource(Client, data));
-        }
-
-        /// <summary>
-        /// Checks availability and correctness of the name for a scheduled action.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.CostManagement/checkNameAvailability. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ScheduledActionsOperationGroup_CheckNameAvailability. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-03-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CostManagementNameAvailabilityResult>> CheckCostManagementNameAvailabilityByScheduledActionAsync(CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementTenantResource.CheckCostManagementNameAvailabilityByScheduledAction");
+            using DiagnosticScope scope = AlertsClientDiagnostics.CreateScope("MockableCostManagementTenantResource.GetExternal");
             scope.Start();
             try
             {
@@ -294,9 +278,9 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateCheckCostManagementNameAvailabilityByScheduledActionRequest(CostManagementNameAvailabilityContent.ToRequestContent(content), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CostManagementNameAvailabilityResult> response = Response.FromValue(CostManagementNameAvailabilityResult.FromResponse(result), result);
+                HttpMessage message = AlertsRestClient.CreateGetExternalRequest(externalCloudProviderType.ToString(), externalCloudProviderId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<AlertsResult> response = Response.FromValue(AlertsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -330,11 +314,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CostManagementNameAvailabilityResult> CheckCostManagementNameAvailabilityByScheduledAction(CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementTenantResource.CheckCostManagementNameAvailabilityByScheduledAction");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementTenantResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -342,9 +326,57 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateCheckCostManagementNameAvailabilityByScheduledActionRequest(CostManagementNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateCheckNameAvailabilityRequest(CheckNameAvailabilityContent.ToRequestContent(content), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Checks availability and correctness of the name for a scheduled action.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.CostManagement/checkNameAvailability. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ScheduledActionsOperationGroup_CheckNameAvailability. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="content"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(content, nameof(content));
+
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementTenantResource.CheckNameAvailability");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = ScheduledActionsRestClient.CreateCheckNameAvailabilityRequest(CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CostManagementNameAvailabilityResult> response = Response.FromValue(CostManagementNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -382,12 +414,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> or <paramref name="forecastDefinition"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<ForecastResult>> ExternalCloudProviderUsageForecastAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ForecastResult>> ExternalCloudProviderUsageAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
             Argument.AssertNotNull(forecastDefinition, nameof(forecastDefinition));
 
-            using DiagnosticScope scope = ForecastClientDiagnostics.CreateScope("MockableCostManagementTenantResource.ExternalCloudProviderUsageForecast");
+            using DiagnosticScope scope = ForecastClientDiagnostics.CreateScope("MockableCostManagementTenantResource.ExternalCloudProviderUsage");
             scope.Start();
             try
             {
@@ -395,7 +427,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ForecastRestClient.CreateExternalCloudProviderUsageForecastRequest(externalCloudProviderType.ToString(), externalCloudProviderId, ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
+                HttpMessage message = ForecastRestClient.CreateExternalCloudProviderUsageRequest(externalCloudProviderType.ToString(), externalCloudProviderId, ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ForecastResult> response = Response.FromValue(ForecastResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -435,12 +467,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> or <paramref name="forecastDefinition"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<ForecastResult> ExternalCloudProviderUsageForecast(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public virtual Response<ForecastResult> ExternalCloudProviderUsage(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
             Argument.AssertNotNull(forecastDefinition, nameof(forecastDefinition));
 
-            using DiagnosticScope scope = ForecastClientDiagnostics.CreateScope("MockableCostManagementTenantResource.ExternalCloudProviderUsageForecast");
+            using DiagnosticScope scope = ForecastClientDiagnostics.CreateScope("MockableCostManagementTenantResource.ExternalCloudProviderUsage");
             scope.Start();
             try
             {
@@ -448,7 +480,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ForecastRestClient.CreateExternalCloudProviderUsageForecastRequest(externalCloudProviderType.ToString(), externalCloudProviderId, ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
+                HttpMessage message = ForecastRestClient.CreateExternalCloudProviderUsageRequest(externalCloudProviderType.ToString(), externalCloudProviderId, ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ForecastResult> response = Response.FromValue(ForecastResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -490,8 +522,8 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CostManagementDimension> ByExternalCloudProviderTypeDimensionsAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Dimension> ByExternalCloudProviderTypeAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
 
@@ -499,7 +531,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new Dimensions.ByExternalCloudProviderTypeDimensionsAsyncCollectionResultOfT(
+            return new Dimensions.ByExternalCloudProviderTypeAsyncCollectionResultOfT(
                 DimensionsRestClient,
                 externalCloudProviderType.ToString(),
                 externalCloudProviderId,
@@ -508,7 +540,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 skiptoken,
                 top,
                 context,
-                "MockableCostManagementTenantResource.ByExternalCloudProviderTypeDimensions");
+                "MockableCostManagementTenantResource.ByExternalCloudProviderType");
         }
 
         /// <summary>
@@ -537,8 +569,8 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CostManagementDimension> ByExternalCloudProviderTypeDimensions(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Dimension> ByExternalCloudProviderType(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
 
@@ -546,7 +578,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new Dimensions.ByExternalCloudProviderTypeDimensionsCollectionResultOfT(
+            return new Dimensions.ByExternalCloudProviderTypeCollectionResultOfT(
                 DimensionsRestClient,
                 externalCloudProviderType.ToString(),
                 externalCloudProviderId,
@@ -555,7 +587,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 skiptoken,
                 top,
                 context,
-                "MockableCostManagementTenantResource.ByExternalCloudProviderTypeDimensions");
+                "MockableCostManagementTenantResource.ByExternalCloudProviderType");
         }
 
         /// <summary>
@@ -581,12 +613,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> or <paramref name="queryDefinition"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<QueryResult>> UsageByExternalCloudProviderTypeQueryAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<QueryResult>> UsageByExternalCloudProviderTypeAsync(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
             Argument.AssertNotNull(queryDefinition, nameof(queryDefinition));
 
-            using DiagnosticScope scope = QueryClientDiagnostics.CreateScope("MockableCostManagementTenantResource.UsageByExternalCloudProviderTypeQuery");
+            using DiagnosticScope scope = QueryClientDiagnostics.CreateScope("MockableCostManagementTenantResource.UsageByExternalCloudProviderType");
             scope.Start();
             try
             {
@@ -594,7 +626,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = QueryRestClient.CreateUsageByExternalCloudProviderTypeQueryRequest(externalCloudProviderType.ToString(), externalCloudProviderId, QueryDefinition.ToRequestContent(queryDefinition), context);
+                HttpMessage message = QueryRestClient.CreateUsageByExternalCloudProviderTypeRequest(externalCloudProviderType.ToString(), externalCloudProviderId, QueryDefinition.ToRequestContent(queryDefinition), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<QueryResult> response = Response.FromValue(QueryResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -633,12 +665,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="externalCloudProviderId"/> or <paramref name="queryDefinition"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="externalCloudProviderId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<QueryResult> UsageByExternalCloudProviderTypeQuery(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public virtual Response<QueryResult> UsageByExternalCloudProviderType(ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(externalCloudProviderId, nameof(externalCloudProviderId));
             Argument.AssertNotNull(queryDefinition, nameof(queryDefinition));
 
-            using DiagnosticScope scope = QueryClientDiagnostics.CreateScope("MockableCostManagementTenantResource.UsageByExternalCloudProviderTypeQuery");
+            using DiagnosticScope scope = QueryClientDiagnostics.CreateScope("MockableCostManagementTenantResource.UsageByExternalCloudProviderType");
             scope.Start();
             try
             {
@@ -646,7 +678,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = QueryRestClient.CreateUsageByExternalCloudProviderTypeQueryRequest(externalCloudProviderType.ToString(), externalCloudProviderId, QueryDefinition.ToRequestContent(queryDefinition), context);
+                HttpMessage message = QueryRestClient.CreateUsageByExternalCloudProviderTypeRequest(externalCloudProviderType.ToString(), externalCloudProviderId, QueryDefinition.ToRequestContent(queryDefinition), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<QueryResult> response = Response.FromValue(QueryResult.FromResponse(result), result);
                 if (response.Value == null)

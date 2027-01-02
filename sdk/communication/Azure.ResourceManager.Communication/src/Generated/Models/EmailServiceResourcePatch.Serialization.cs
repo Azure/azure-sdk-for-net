@@ -15,11 +15,11 @@ using Azure.ResourceManager.Communication;
 namespace Azure.ResourceManager.Communication.Models
 {
     /// <summary> A class representing update parameters for EmailService resource. </summary>
-    public partial class EmailServiceResourcePatch : CommunicationAcceptTags, IJsonModel<EmailServiceResourcePatch>
+    public partial class EmailServiceResourcePatch : TaggedResource, IJsonModel<EmailServiceResourcePatch>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override CommunicationAcceptTags PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override TaggedResource PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<EmailServiceResourcePatch>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override CommunicationAcceptTags JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override TaggedResource JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<EmailServiceResourcePatch>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

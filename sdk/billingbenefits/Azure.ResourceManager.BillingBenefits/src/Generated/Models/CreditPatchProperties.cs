@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="endsOn"> End DateTime in UTC. </param>
         /// <param name="breakdown"> Credit line-items/milestones/no-charge services breakdown. Entire breakdown will be replaced in a PATCH operation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreditPatchProperties(BillingBenefitsCommitment credit, DateTimeOffset? endsOn, IList<CreditBreakdownItem> breakdown, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreditPatchProperties(Commitment credit, DateTimeOffset? endsOn, IList<CreditBreakdownItem> breakdown, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Credit = credit;
             EndsOn = endsOn;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> The entire investment amount for the credit contract, including currency and amount. Only amount can be modified. </summary>
-        public BillingBenefitsCommitment Credit { get; set; }
+        public Commitment Credit { get; set; }
 
         /// <summary> End DateTime in UTC. </summary>
         public DateTimeOffset? EndsOn { get; set; }

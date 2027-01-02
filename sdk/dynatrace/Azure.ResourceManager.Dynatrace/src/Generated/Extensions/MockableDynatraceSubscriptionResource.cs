@@ -23,6 +23,8 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
     {
         private ClientDiagnostics _monitorsClientDiagnostics;
         private Monitors _monitorsRestClient;
+        private ClientDiagnostics _creationSupportedClientDiagnostics;
+        private CreationSupported _creationSupportedRestClient;
 
         /// <summary> Initializes a new instance of MockableDynatraceSubscriptionResource for mocking. </summary>
         protected MockableDynatraceSubscriptionResource()
@@ -46,6 +48,10 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
             "2024-04-24",
             resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
 
+        private ClientDiagnostics CreationSupportedClientDiagnostics => _creationSupportedClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Dynatrace.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private CreationSupported CreationSupportedRestClient => _creationSupportedRestClient ??= new CreationSupported(CreationSupportedClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-04-24");
+
         /// <summary>
         /// List all MonitorResource by subscriptionId
         /// <list type="bullet">
@@ -64,14 +70,14 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DynatraceMonitorResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DynatraceMonitorResource> GetDynatraceMonitorsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="MonitorResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<MonitorResource> GetMonitorResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new Monitors.GetBySubscriptionIdAsyncCollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetDynatraceMonitors"), data => new DynatraceMonitorResource(Client, data));
+            return new AsyncPageableWrapper<MonitorResourceData, MonitorResource>(new Monitors.GetBySubscriptionIdAsyncCollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetMonitorResources"), data => new MonitorResource(Client, data));
         }
 
         /// <summary>
@@ -92,14 +98,110 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DynatraceMonitorResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DynatraceMonitorResource> GetDynatraceMonitors(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="MonitorResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<MonitorResource> GetMonitorResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DynatraceMonitorData, DynatraceMonitorResource>(new Monitors.GetBySubscriptionIdCollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetDynatraceMonitors"), data => new DynatraceMonitorResource(Client, data));
+            return new PageableWrapper<MonitorResourceData, MonitorResource>(new Monitors.GetBySubscriptionIdCollectionResultOfT(MonitorsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableDynatraceSubscriptionResource.GetMonitorResources"), data => new MonitorResource(Client, data));
+        }
+
+        /// <summary>
+        /// Get the total number of connected resources for the given marketplace subscription Id
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/getAllConnectedResourcesCount. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> MonitorsOperationGroup_GetAllConnectedResourcesCount. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-24. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="content"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual async Task<Response<ConnectedResourcesCountResult>> GetAllConnectedResourcesCountAsync(MarketplaceSubscriptionIdContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(content, nameof(content));
+
+            using DiagnosticScope scope = MonitorsClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetAllConnectedResourcesCount");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = MonitorsRestClient.CreateGetAllConnectedResourcesCountRequest(Guid.Parse(Id.SubscriptionId), MarketplaceSubscriptionIdContent.ToRequestContent(content), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<ConnectedResourcesCountResult> response = Response.FromValue(ConnectedResourcesCountResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Get the total number of connected resources for the given marketplace subscription Id
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/getAllConnectedResourcesCount. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> MonitorsOperationGroup_GetAllConnectedResourcesCount. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-24. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="content"> The request body. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual Response<ConnectedResourcesCountResult> GetAllConnectedResourcesCount(MarketplaceSubscriptionIdContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(content, nameof(content));
+
+            using DiagnosticScope scope = MonitorsClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetAllConnectedResourcesCount");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = MonitorsRestClient.CreateGetAllConnectedResourcesCountRequest(Guid.Parse(Id.SubscriptionId), MarketplaceSubscriptionIdContent.ToRequestContent(content), context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<ConnectedResourcesCountResult> response = Response.FromValue(ConnectedResourcesCountResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -122,11 +224,11 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<MarketplaceSaaSResourceDetailsResult>> GetMarketplaceSaaSResourceDetailsResultAsync(MarketplaceSaaSResourceDetailsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MarketplaceSaaSResourceDetailsResult>> GetMarketplaceSaaSResourceDetailsAsync(MarketplaceSaaSResourceDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = MonitorsClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetMarketplaceSaaSResourceDetailsResult");
+            using DiagnosticScope scope = MonitorsClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetMarketplaceSaaSResourceDetails");
             scope.Start();
             try
             {
@@ -134,7 +236,7 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = MonitorsRestClient.CreateGetMarketplaceSaaSResourceDetailsResultRequest(Guid.Parse(Id.SubscriptionId), MarketplaceSaaSResourceDetailsContent.ToRequestContent(content), context);
+                HttpMessage message = MonitorsRestClient.CreateGetMarketplaceSaaSResourceDetailsRequest(Guid.Parse(Id.SubscriptionId), MarketplaceSaaSResourceDetailsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<MarketplaceSaaSResourceDetailsResult> response = Response.FromValue(MarketplaceSaaSResourceDetailsResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -170,11 +272,11 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<MarketplaceSaaSResourceDetailsResult> GetMarketplaceSaaSResourceDetailsResult(MarketplaceSaaSResourceDetailsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<MarketplaceSaaSResourceDetailsResult> GetMarketplaceSaaSResourceDetails(MarketplaceSaaSResourceDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = MonitorsClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetMarketplaceSaaSResourceDetailsResult");
+            using DiagnosticScope scope = MonitorsClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetMarketplaceSaaSResourceDetails");
             scope.Start();
             try
             {
@@ -182,9 +284,205 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = MonitorsRestClient.CreateGetMarketplaceSaaSResourceDetailsResultRequest(Guid.Parse(Id.SubscriptionId), MarketplaceSaaSResourceDetailsContent.ToRequestContent(content), context);
+                HttpMessage message = MonitorsRestClient.CreateGetMarketplaceSaaSResourceDetailsRequest(Guid.Parse(Id.SubscriptionId), MarketplaceSaaSResourceDetailsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<MarketplaceSaaSResourceDetailsResult> response = Response.FromValue(MarketplaceSaaSResourceDetailsResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Informs if the current subscription is being already monitored for selected Dynatrace environment.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> CreationSupportedOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-24. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="dynatraceEnvironmentId"> Dynatrace Environment Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="dynatraceEnvironmentId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="dynatraceEnvironmentId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<CreateResourceSupportedResult>> GetAllAsync(string dynatraceEnvironmentId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(dynatraceEnvironmentId, nameof(dynatraceEnvironmentId));
+
+            using DiagnosticScope scope = CreationSupportedClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetAll");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = CreationSupportedRestClient.CreateGetAllRequest(Guid.Parse(Id.SubscriptionId), dynatraceEnvironmentId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<CreateResourceSupportedResult> response = Response.FromValue(CreateResourceSupportedResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Informs if the current subscription is being already monitored for selected Dynatrace environment.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> CreationSupportedOperationGroup_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-24. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="dynatraceEnvironmentId"> Dynatrace Environment Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="dynatraceEnvironmentId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="dynatraceEnvironmentId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<CreateResourceSupportedResult> GetAll(string dynatraceEnvironmentId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(dynatraceEnvironmentId, nameof(dynatraceEnvironmentId));
+
+            using DiagnosticScope scope = CreationSupportedClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.GetAll");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = CreationSupportedRestClient.CreateGetAllRequest(Guid.Parse(Id.SubscriptionId), dynatraceEnvironmentId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<CreateResourceSupportedResult> response = Response.FromValue(CreateResourceSupportedResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Informs if the current subscription is being already monitored for selected Dynatrace environment.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}/default. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> CreationSupportedOperationGroup_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-24. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="dynatraceEnvironmentId"> Dynatrace Environment Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="dynatraceEnvironmentId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="dynatraceEnvironmentId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual async Task<Response<CreateResourceSupportedResult>> GetAsync(string dynatraceEnvironmentId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(dynatraceEnvironmentId, nameof(dynatraceEnvironmentId));
+
+            using DiagnosticScope scope = CreationSupportedClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = CreationSupportedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), dynatraceEnvironmentId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<CreateResourceSupportedResult> response = Response.FromValue(CreateResourceSupportedResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Informs if the current subscription is being already monitored for selected Dynatrace environment.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/providers/Dynatrace.Observability/subscriptionStatuses/{dynatraceEnvironmentId}/default. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> CreationSupportedOperationGroup_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-04-24. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="dynatraceEnvironmentId"> Dynatrace Environment Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="dynatraceEnvironmentId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="dynatraceEnvironmentId"/> is an empty string, and was expected to be non-empty. </exception>
+        public virtual Response<CreateResourceSupportedResult> Get(string dynatraceEnvironmentId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(dynatraceEnvironmentId, nameof(dynatraceEnvironmentId));
+
+            using DiagnosticScope scope = CreationSupportedClientDiagnostics.CreateScope("MockableDynatraceSubscriptionResource.Get");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = CreationSupportedRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), dynatraceEnvironmentId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<CreateResourceSupportedResult> response = Response.FromValue(CreateResourceSupportedResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

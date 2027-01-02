@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CostManagement
 {
     internal partial class BenefitRecommendations
     {
-        internal partial class GetBenefitRecommendationsCollectionResultOfT : Pageable<BenefitRecommendationModel>
+        internal partial class GetAllCollectionResultOfT : Pageable<BenefitRecommendationModel>
         {
             private readonly BenefitRecommendations _client;
             private readonly string _billingScope;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitRecommendationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitRecommendations client used to send requests. </param>
             /// <param name="billingScope"> The scope associated with benefit recommendation operations. This includes '/subscriptions/{subscriptionId}/' for subscription scope, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resource group scope, /providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for enterprise agreement scope, and '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for billing profile scope. </param>
             /// <param name="filter"> Can be used to filter benefitRecommendations by: properties/scope with allowed values ['Single', 'Shared'] and default value 'Shared'; and properties/lookBackPeriod with allowed values ['Last7Days', 'Last30Days', 'Last60Days'] and default value 'Last60Days'; properties/term with allowed values ['P1Y', 'P3Y'] and default value 'P3Y'; properties/subscriptionId; properties/resourceGroup. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="expand"> May be used to expand the properties by: properties/usage, properties/allRecommendationDetails. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitRecommendationsCollectionResultOfT(BenefitRecommendations client, string billingScope, string filter, string @orderby, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(BenefitRecommendations client, string billingScope, string filter, string @orderby, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _billingScope = billingScope;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitRecommendationsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitRecommendationsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BenefitRecommendationModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitRecommendationsRequest(nextLink, _billingScope, _filter, _orderby, _expand, _context) : _client.CreateGetBenefitRecommendationsRequest(_billingScope, _filter, _orderby, _expand, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _billingScope, _filter, _orderby, _expand, _context) : _client.CreateGetAllRequest(_billingScope, _filter, _orderby, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitRecommendationsAsyncCollectionResultOfT : AsyncPageable<BenefitRecommendationModel>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<BenefitRecommendationModel>
         {
             private readonly BenefitRecommendations _client;
             private readonly string _billingScope;
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitRecommendationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitRecommendations client used to send requests. </param>
             /// <param name="billingScope"> The scope associated with benefit recommendation operations. This includes '/subscriptions/{subscriptionId}/' for subscription scope, '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resource group scope, /providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for enterprise agreement scope, and '/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for billing profile scope. </param>
             /// <param name="filter"> Can be used to filter benefitRecommendations by: properties/scope with allowed values ['Single', 'Shared'] and default value 'Shared'; and properties/lookBackPeriod with allowed values ['Last7Days', 'Last30Days', 'Last60Days'] and default value 'Last60Days'; properties/term with allowed values ['P1Y', 'P3Y'] and default value 'P3Y'; properties/subscriptionId; properties/resourceGroup. </param>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="expand"> May be used to expand the properties by: properties/usage, properties/allRecommendationDetails. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitRecommendationsAsyncCollectionResultOfT(BenefitRecommendations client, string billingScope, string filter, string @orderby, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(BenefitRecommendations client, string billingScope, string filter, string @orderby, string expand, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _billingScope = billingScope;
@@ -122,10 +122,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitRecommendationsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitRecommendationsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BenefitRecommendationModel>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitRecommendationsRequest(nextLink, _billingScope, _filter, _orderby, _expand, _context) : _client.CreateGetBenefitRecommendationsRequest(_billingScope, _filter, _orderby, _expand, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _billingScope, _filter, _orderby, _expand, _context) : _client.CreateGetAllRequest(_billingScope, _filter, _orderby, _expand, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a catalog. </summary>
-    internal partial class CatalogProperties : CatalogUpdateProperties
+    public partial class CatalogProperties : CatalogUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="CatalogProperties"/>. </summary>
         public CatalogProperties()
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="connectionState"> The connection state of the catalog. </param>
         /// <param name="lastConnectionOn"> When the catalog was last connected. </param>
         /// <param name="lastSyncOn"> When the catalog was last synced. </param>
-        internal CatalogProperties(DevCenterGitCatalog gitHub, DevCenterGitCatalog adoGit, DevCenterCatalogSyncType? syncType, DevCenterCatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState, DevCenterCatalogSyncState? syncState, DevCenterSyncStats lastSyncStats, DevCenterCatalogConnectionState? connectionState, DateTimeOffset? lastConnectionOn, DateTimeOffset? lastSyncOn) : base(gitHub, adoGit, syncType, autoImageBuildEnableStatus, tags, additionalBinaryDataProperties)
+        internal CatalogProperties(GitCatalog gitHub, GitCatalog adoGit, CatalogSyncType? syncType, CatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus, IDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState, CatalogSyncState? syncState, SyncStats lastSyncStats, CatalogConnectionState? connectionState, DateTimeOffset? lastConnectionOn, DateTimeOffset? lastSyncOn) : base(gitHub, adoGit, syncType, autoImageBuildEnableStatus, tags, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             SyncState = syncState;
@@ -42,16 +42,16 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The synchronization state of the catalog. </summary>
-        public DevCenterCatalogSyncState? SyncState { get; }
+        public CatalogSyncState? SyncState { get; }
 
         /// <summary> Stats of the latest synchronization. </summary>
-        public DevCenterSyncStats LastSyncStats { get; }
+        public SyncStats LastSyncStats { get; }
 
         /// <summary> The connection state of the catalog. </summary>
-        public DevCenterCatalogConnectionState? ConnectionState { get; }
+        public CatalogConnectionState? ConnectionState { get; }
 
         /// <summary> When the catalog was last connected. </summary>
         public DateTimeOffset? LastConnectionOn { get; }

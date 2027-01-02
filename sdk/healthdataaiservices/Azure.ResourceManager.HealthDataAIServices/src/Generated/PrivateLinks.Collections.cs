@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
 {
     internal partial class PrivateLinks
     {
-        internal partial class GetPrivateLinksCollectionResultOfT : Pageable<HealthDataAIServicesPrivateLinkResourceData>
+        internal partial class GetByDeidServiceCollectionResultOfT : Pageable<HealthDataAIServicesPrivateLinkResource>
         {
             private readonly PrivateLinks _client;
             private readonly Guid _subscriptionId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.HealthDataAIServices
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPrivateLinksCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByDeidServiceCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The PrivateLinks client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="deidServiceName"> The name of the deid service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPrivateLinksCollectionResultOfT(PrivateLinks client, Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByDeidServiceCollectionResultOfT(PrivateLinks client, Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -45,11 +45,11 @@ namespace Azure.ResourceManager.HealthDataAIServices
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPrivateLinksCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByDeidServiceCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPrivateLinksCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<HealthDataAIServicesPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetByDeidServiceCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<HealthDataAIServicesPrivateLinkResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.HealthDataAIServices
                     {
                         yield break;
                     }
-                    HealthDataAIServicesPrivateLinkResourceDataListResult result = HealthDataAIServicesPrivateLinkResourceDataListResult.FromResponse(response);
+                    HealthDataAIServicesPrivateLinkResourceListResult result = HealthDataAIServicesPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<HealthDataAIServicesPrivateLinkResourceData>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<HealthDataAIServicesPrivateLinkResource>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateLinkResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -74,7 +74,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPrivateLinksRequest(nextLink, _subscriptionId, _resourceGroupName, _deidServiceName, _context) : _client.CreateGetPrivateLinksRequest(_subscriptionId, _resourceGroupName, _deidServiceName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByDeidServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _deidServiceName, _context) : _client.CreateGetByDeidServiceRequest(_subscriptionId, _resourceGroupName, _deidServiceName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             }
         }
 
-        internal partial class GetPrivateLinksAsyncCollectionResultOfT : AsyncPageable<HealthDataAIServicesPrivateLinkResourceData>
+        internal partial class GetByDeidServiceAsyncCollectionResultOfT : AsyncPageable<HealthDataAIServicesPrivateLinkResource>
         {
             private readonly PrivateLinks _client;
             private readonly Guid _subscriptionId;
@@ -98,14 +98,14 @@ namespace Azure.ResourceManager.HealthDataAIServices
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetPrivateLinksAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByDeidServiceAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The PrivateLinks client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="deidServiceName"> The name of the deid service. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetPrivateLinksAsyncCollectionResultOfT(PrivateLinks client, Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByDeidServiceAsyncCollectionResultOfT(PrivateLinks client, Guid subscriptionId, string resourceGroupName, string deidServiceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -115,11 +115,11 @@ namespace Azure.ResourceManager.HealthDataAIServices
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetPrivateLinksAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByDeidServiceAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetPrivateLinksAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<HealthDataAIServicesPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetByDeidServiceAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<HealthDataAIServicesPrivateLinkResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<HealthDataAIServicesPrivateLinkResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<HealthDataAIServicesPrivateLinkResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.HealthDataAIServices
                     {
                         yield break;
                     }
-                    HealthDataAIServicesPrivateLinkResourceDataListResult result = HealthDataAIServicesPrivateLinkResourceDataListResult.FromResponse(response);
+                    HealthDataAIServicesPrivateLinkResourceListResult result = HealthDataAIServicesPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<HealthDataAIServicesPrivateLinkResourceData>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<HealthDataAIServicesPrivateLinkResource>.FromValues((IReadOnlyList<HealthDataAIServicesPrivateLinkResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.HealthDataAIServices
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetPrivateLinksRequest(nextLink, _subscriptionId, _resourceGroupName, _deidServiceName, _context) : _client.CreateGetPrivateLinksRequest(_subscriptionId, _resourceGroupName, _deidServiceName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByDeidServiceRequest(nextLink, _subscriptionId, _resourceGroupName, _deidServiceName, _context) : _client.CreateGetByDeidServiceRequest(_subscriptionId, _resourceGroupName, _deidServiceName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

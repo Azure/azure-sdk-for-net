@@ -16,10 +16,10 @@ namespace Azure.AI.Agents.Persistent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-        private string _overrideModelName;
-        private bool _overrideModelNameIsDefined;
-        private string _overrideInstructions;
-        private bool _overrideInstructionsIsDefined;
+        private string _model;
+        private bool _modelIsDefined;
+        private string _instructions;
+        private bool _instructionsIsDefined;
         private string _additionalInstructions;
         private bool _additionalInstructionsIsDefined;
         private ToolResources _toolResources;
@@ -32,7 +32,7 @@ namespace Azure.AI.Agents.Persistent
         private bool _maxPromptTokensIsDefined;
         private int? _maxCompletionTokens;
         private bool _maxCompletionTokensIsDefined;
-        private Truncation _truncationStrategy;
+        private TruncationObject _truncationStrategy;
         private bool _truncationStrategyIsDefined;
         private BinaryData _toolChoice;
         private bool _toolChoiceIsDefined;
@@ -45,20 +45,20 @@ namespace Azure.AI.Agents.Persistent
         {
             AssistantId = assistantId;
             AdditionalMessages = new ChangeTrackingList<ThreadMessageOptions>();
-            OverrideTools = new ChangeTrackingList<ToolDefinition>();
+            Tools = new ChangeTrackingList<ToolDefinition>();
             Metadata = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CreateRunContent"/>. </summary>
         /// <param name="assistantId"> The ID of the agent that should run the thread. </param>
-        /// <param name="overrideModelName"> The overridden model name that the agent should use to run the thread. </param>
-        /// <param name="overrideInstructions"> The overridden system instructions that the agent should use to run the thread. </param>
+        /// <param name="model"> The overridden model name that the agent should use to run the thread. </param>
+        /// <param name="instructions"> The overridden system instructions that the agent should use to run the thread. </param>
         /// <param name="additionalInstructions">
         /// Additional instructions to append at the end of the instructions for the run. This is useful for modifying the behavior
         /// on a per-run basis without overriding other instructions.
         /// </param>
         /// <param name="additionalMessages"> Adds additional messages to the thread before creating the run. </param>
-        /// <param name="overrideTools"> The overridden list of enabled tools that the agent should use to run the thread. </param>
+        /// <param name="tools"> The overridden list of enabled tools that the agent should use to run the thread. </param>
         /// <param name="toolResources"> The overridden enabled tool resources that the agent should use to run the thread. </param>
         /// <param name="stream">
         /// If `true`, returns a stream of events that happen during the Run as server-sent events,
@@ -90,14 +90,14 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="parallelToolCalls"> If `true` functions will run in parallel during tool use. </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreateRunContent(string assistantId, string overrideModelName, string overrideInstructions, string additionalInstructions, IList<ThreadMessageOptions> additionalMessages, IList<ToolDefinition> overrideTools, ToolResources toolResources, bool? stream, float? temperature, float? topP, int? maxPromptTokens, int? maxCompletionTokens, Truncation truncationStrategy, BinaryData toolChoice, BinaryData responseFormat, bool? parallelToolCalls, IDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreateRunContent(string assistantId, string model, string instructions, string additionalInstructions, IList<ThreadMessageOptions> additionalMessages, IList<ToolDefinition> tools, ToolResources toolResources, bool? stream, float? temperature, float? topP, int? maxPromptTokens, int? maxCompletionTokens, TruncationObject truncationStrategy, BinaryData toolChoice, BinaryData responseFormat, bool? parallelToolCalls, IDictionary<string, string> metadata, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AssistantId = assistantId;
-            _overrideModelName = overrideModelName;
-            _overrideInstructions = overrideInstructions;
+            _model = model;
+            _instructions = instructions;
             _additionalInstructions = additionalInstructions;
             AdditionalMessages = additionalMessages;
-            OverrideTools = overrideTools;
+            Tools = tools;
             _toolResources = toolResources;
             Stream = stream;
             _temperature = temperature;
@@ -116,20 +116,20 @@ namespace Azure.AI.Agents.Persistent
         public string AssistantId { get; }
 
         /// <summary> The overridden model name that the agent should use to run the thread. </summary>
-        public string OverrideModelName
+        public string Model
         {
             get
             {
-                return _overrideModelName;
+                return _model;
             }
         }
 
         /// <summary> The overridden system instructions that the agent should use to run the thread. </summary>
-        public string OverrideInstructions
+        public string Instructions
         {
             get
             {
-                return _overrideInstructions;
+                return _instructions;
             }
         }
 
@@ -149,7 +149,7 @@ namespace Azure.AI.Agents.Persistent
         public IList<ThreadMessageOptions> AdditionalMessages { get; }
 
         /// <summary> The overridden list of enabled tools that the agent should use to run the thread. </summary>
-        public IList<ToolDefinition> OverrideTools { get; }
+        public IList<ToolDefinition> Tools { get; }
 
         /// <summary> The overridden enabled tool resources that the agent should use to run the thread. </summary>
         public ToolResources ToolResources
@@ -219,7 +219,7 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <summary> The strategy to use for dropping messages as the context windows moves forward. </summary>
-        public Truncation TruncationStrategy
+        public TruncationObject TruncationStrategy
         {
             get
             {
@@ -239,10 +239,10 @@ namespace Azure.AI.Agents.Persistent
         /// <description> <see cref="string"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsToolChoiceOptionMode"/>. </description>
+        /// <description> <see cref="AgentsToolChoiceOptionMode"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsNamedToolChoice"/>. </description>
+        /// <description> <see cref="AgentsNamedToolChoice"/>. </description>
         /// </item>
         /// </list>
         /// </remarks>
@@ -289,10 +289,10 @@ namespace Azure.AI.Agents.Persistent
         /// <description> <see cref="string"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsResponseFormatMode"/>. </description>
+        /// <description> <see cref="AgentsResponseFormatMode"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="InternalPersistentAgentsResponseFormat"/>. </description>
+        /// <description> <see cref="AgentsResponseFormat"/>. </description>
         /// </item>
         /// <item>
         /// <description> <see cref="ResponseFormatJsonSchemaType"/>. </description>

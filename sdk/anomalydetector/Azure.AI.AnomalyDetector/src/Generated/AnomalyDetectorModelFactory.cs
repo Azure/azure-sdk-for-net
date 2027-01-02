@@ -75,6 +75,74 @@ namespace Azure.AI.AnomalyDetector
             return new TimeSeriesPoint(timestamp, value, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Response of the entire anomaly detection. </summary>
+        /// <param name="period">
+        /// Frequency extracted from the series. Zero means no recurrent pattern has been
+        /// found.
+        /// </param>
+        /// <param name="expectedValues">
+        /// Expected value for each input point. The index of the
+        /// array is consistent with the input series.
+        /// </param>
+        /// <param name="upperMargins">
+        /// Upper margin of each input point. UpperMargin is used to
+        /// calculate upperBoundary, which is equal to expectedValue + (100 -
+        /// marginScale)*upperMargin. Anomalies in the response can be filtered by
+        /// upperBoundary and lowerBoundary. Adjusting the marginScale value can help filter less
+        /// significant anomalies on the client side. The index of the array is
+        /// consistent with the input series.
+        /// </param>
+        /// <param name="lowerMargins">
+        /// Lower margin of each input point. LowerMargin is used to
+        /// calculate lowerBoundary, which is equal to expectedValue - (100 -
+        /// marginScale)*lowerMargin. Points between the boundary can be marked as normal
+        /// ones on the client side. The index of the array is consistent with the input
+        /// series.
+        /// </param>
+        /// <param name="isAnomaly">
+        /// Anomaly properties for each input point. True means an
+        /// anomaly (either negative or positive) has been detected. The index of the array
+        /// is consistent with the input series.
+        /// </param>
+        /// <param name="isNegativeAnomaly">
+        /// Anomaly status in a negative direction for each input
+        /// point. True means a negative anomaly has been detected. A negative anomaly
+        /// means the point is detected as an anomaly and its real value is smaller than
+        /// the expected one. The index of the array is consistent with the input series.
+        /// </param>
+        /// <param name="isPositiveAnomaly">
+        /// Anomaly status in a positive direction for each input
+        /// point. True means a positive anomaly has been detected. A positive anomaly
+        /// means the point is detected as an anomaly and its real value is larger than the
+        /// expected one. The index of the array is consistent with the input series.
+        /// </param>
+        /// <param name="severity">
+        /// Severity score for each input point. The larger the value is, the more
+        /// severe the anomaly is. For normal points, the severity is always 0.
+        /// </param>
+        /// <returns> A new <see cref="AnomalyDetector.UnivariateEntireDetectionResult"/> instance for mocking. </returns>
+        public static UnivariateEntireDetectionResult UnivariateEntireDetectionResult(int period = default, IEnumerable<float> expectedValues = default, IEnumerable<float> upperMargins = default, IEnumerable<float> lowerMargins = default, IEnumerable<bool> isAnomaly = default, IEnumerable<bool> isNegativeAnomaly = default, IEnumerable<bool> isPositiveAnomaly = default, IEnumerable<float> severity = default)
+        {
+            expectedValues ??= new ChangeTrackingList<float>();
+            upperMargins ??= new ChangeTrackingList<float>();
+            lowerMargins ??= new ChangeTrackingList<float>();
+            isAnomaly ??= new ChangeTrackingList<bool>();
+            isNegativeAnomaly ??= new ChangeTrackingList<bool>();
+            isPositiveAnomaly ??= new ChangeTrackingList<bool>();
+            severity ??= new ChangeTrackingList<float>();
+
+            return new UnivariateEntireDetectionResult(
+                period,
+                expectedValues.ToList(),
+                upperMargins.ToList(),
+                lowerMargins.ToList(),
+                isAnomaly.ToList(),
+                isNegativeAnomaly.ToList(),
+                isPositiveAnomaly.ToList(),
+                severity.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
         /// <summary> Response of the last anomaly detection. </summary>
         /// <param name="period">
         /// Frequency extracted from the series. Zero means no recurrent pattern has been

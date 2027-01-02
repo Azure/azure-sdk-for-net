@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Communication.Models
                 return null;
             }
             IList<string> linkedDomains = default;
-            CommunicationPublicNetworkAccess? publicNetworkAccess = default;
+            PublicNetworkAccess? publicNetworkAccess = default;
             bool? disableLocalAuth = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = new CommunicationPublicNetworkAccess(prop.Value.GetString());
+                    publicNetworkAccess = new PublicNetworkAccess(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("disableLocalAuth"u8))

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Resources.DeploymentStacks;
 
 namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
@@ -22,7 +21,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="keyVaultId"> Azure Key Vault resourceId. </param>
         /// <param name="secretName"> Azure Key Vault secret name. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="keyVaultId"/> or <paramref name="secretName"/> is null. </exception>
-        public KeyVaultParameterReference(ResourceIdentifier keyVaultId, string secretName)
+        public KeyVaultParameterReference(string keyVaultId, string secretName)
         {
             Argument.AssertNotNull(keyVaultId, nameof(keyVaultId));
             Argument.AssertNotNull(secretName, nameof(secretName));
@@ -54,7 +53,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         public string SecretVersion { get; set; }
 
         /// <summary> Azure Key Vault resourceId. </summary>
-        public ResourceIdentifier KeyVaultId
+        public string KeyVaultId
         {
             get
             {

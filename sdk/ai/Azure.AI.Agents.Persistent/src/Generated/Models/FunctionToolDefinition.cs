@@ -14,12 +14,25 @@ namespace Azure.AI.Agents.Persistent
     public partial class FunctionToolDefinition : ToolDefinition
     {
         /// <summary> Initializes a new instance of <see cref="FunctionToolDefinition"/>. </summary>
+        /// <param name="function"> The definition of the concrete function that the function tool should call. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="function"/> is null. </exception>
+        public FunctionToolDefinition(FunctionDefinition function) : base("function")
+        {
+            Argument.AssertNotNull(function, nameof(function));
+
+            Function = function;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="FunctionToolDefinition"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalFunction"> The definition of the concrete function that the function tool should call. </param>
-        internal FunctionToolDefinition(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalFunctionDefinition internalFunction) : base(@type, additionalBinaryDataProperties)
+        /// <param name="function"> The definition of the concrete function that the function tool should call. </param>
+        internal FunctionToolDefinition(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, FunctionDefinition function) : base(@type, additionalBinaryDataProperties)
         {
-            InternalFunction = internalFunction;
+            Function = function;
         }
+
+        /// <summary> The definition of the concrete function that the function tool should call. </summary>
+        public FunctionDefinition Function { get; set; }
     }
 }

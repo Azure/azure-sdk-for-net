@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
@@ -91,10 +90,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(ExpiryOn))
+            if (Optional.IsDefined(Expiry))
             {
                 writer.WritePropertyName("expiry"u8);
-                writer.WriteStringValue(ExpiryOn.Value, "O");
+                writer.WriteStringValue(Expiry.Value, "O");
             }
         }
 
@@ -125,9 +124,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             }
             CredentialType credentialType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            ResourceIdentifier storageAccountId = default;
+            string storageAccountId = default;
             IList<AzureStorageAccountContainerCredential> containerCredentials = default;
-            DateTimeOffset? expiryOn = default;
+            DateTimeOffset? expiry = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("credentialType"u8))
@@ -137,11 +136,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 }
                 if (prop.NameEquals("storageAccountId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    storageAccountId = new ResourceIdentifier(prop.Value.GetString());
+                    storageAccountId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("containerCredentials"u8))
@@ -164,7 +159,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    expiryOn = prop.Value.GetDateTimeOffset("O");
+                    expiry = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (options.Format != "W")
@@ -172,7 +167,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AzureStorageAccountCredential(credentialType, additionalBinaryDataProperties, storageAccountId, containerCredentials ?? new ChangeTrackingList<AzureStorageAccountContainerCredential>(), expiryOn);
+            return new AzureStorageAccountCredential(credentialType, additionalBinaryDataProperties, storageAccountId, containerCredentials ?? new ChangeTrackingList<AzureStorageAccountContainerCredential>(), expiry);
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.BillingBenefits
 {
     internal partial class SavingsPlanOperationGroup
     {
-        internal partial class GetBillingBenefitsSavingsPlansCollectionResultOfT : Pageable<BillingBenefitsSavingsPlanData>
+        internal partial class GetAllCollectionResultOfT : Pageable<SavingsPlanModelData>
         {
             private readonly SavingsPlanOperationGroup _client;
             private readonly string _filter;
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.BillingBenefits
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBillingBenefitsSavingsPlansCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The SavingsPlanOperationGroup client used to send requests. </param>
             /// <param name="filter"> May be used to filter by reservation properties. The filter supports 'eq', 'or', and 'and'. It does not currently support 'ne', 'gt', 'le', 'ge', or 'not'. Reservation properties include sku/name, properties/{appliedScopeType, archived, displayName, displayProvisioningState, effectiveDateTime, expiryDate, provisioningState, quantity, renew, reservedResourceType, term, userFriendlyAppliedScopeType, userFriendlyRenewState}. </param>
             /// <param name="orderby"> May be used to sort order by reservation properties. </param>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="take"> To number of savings plans to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBillingBenefitsSavingsPlansCollectionResultOfT(SavingsPlanOperationGroup client, string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllCollectionResultOfT(SavingsPlanOperationGroup client, string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _filter = filter;
@@ -54,11 +54,11 @@ namespace Azure.ResourceManager.BillingBenefits
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBillingBenefitsSavingsPlansCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBillingBenefitsSavingsPlansCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<BillingBenefitsSavingsPlanData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SavingsPlanModelData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     SavingsPlanModelListResult result = SavingsPlanModelListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<BillingBenefitsSavingsPlanData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SavingsPlanModelData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBillingBenefitsSavingsPlansRequest(nextLink, _filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context) : _client.CreateGetBillingBenefitsSavingsPlansRequest(_filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context) : _client.CreateGetAllRequest(_filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.BillingBenefits
             }
         }
 
-        internal partial class GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT : AsyncPageable<BillingBenefitsSavingsPlanData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SavingsPlanModelData>
         {
             private readonly SavingsPlanOperationGroup _client;
             private readonly string _filter;
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.BillingBenefits
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAllAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The SavingsPlanOperationGroup client used to send requests. </param>
             /// <param name="filter"> May be used to filter by reservation properties. The filter supports 'eq', 'or', and 'and'. It does not currently support 'ne', 'gt', 'le', 'ge', or 'not'. Reservation properties include sku/name, properties/{appliedScopeType, archived, displayName, displayProvisioningState, effectiveDateTime, expiryDate, provisioningState, quantity, renew, reservedResourceType, term, userFriendlyAppliedScopeType, userFriendlyRenewState}. </param>
             /// <param name="orderby"> May be used to sort order by reservation properties. </param>
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="take"> To number of savings plans to return. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT(SavingsPlanOperationGroup client, string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAllAsyncCollectionResultOfT(SavingsPlanOperationGroup client, string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _filter = filter;
@@ -134,11 +134,11 @@ namespace Azure.ResourceManager.BillingBenefits
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<BillingBenefitsSavingsPlanData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SavingsPlanModelData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BillingBenefitsSavingsPlanData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SavingsPlanModelData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     SavingsPlanModelListResult result = SavingsPlanModelListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<BillingBenefitsSavingsPlanData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SavingsPlanModelData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBillingBenefitsSavingsPlansRequest(nextLink, _filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context) : _client.CreateGetBillingBenefitsSavingsPlansRequest(_filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context) : _client.CreateGetAllRequest(_filter, _orderby, _refreshSummary, _skiptoken, _selectedState, _take, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

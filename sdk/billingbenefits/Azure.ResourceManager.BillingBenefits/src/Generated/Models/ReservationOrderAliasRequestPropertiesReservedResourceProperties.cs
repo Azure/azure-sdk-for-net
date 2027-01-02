@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Initializes a new instance of <see cref="ReservationOrderAliasRequestPropertiesReservedResourceProperties"/>. </summary>
         /// <param name="instanceFlexibility"> Turning this on will apply the reservation discount to other VMs in the same VM size group. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReservationOrderAliasRequestPropertiesReservedResourceProperties(BillingBenefitsInstanceFlexibility? instanceFlexibility, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReservationOrderAliasRequestPropertiesReservedResourceProperties(InstanceFlexibility? instanceFlexibility, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             InstanceFlexibility = instanceFlexibility;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Turning this on will apply the reservation discount to other VMs in the same VM size group. </summary>
-        public BillingBenefitsInstanceFlexibility? InstanceFlexibility { get; set; }
+        public InstanceFlexibility? InstanceFlexibility { get; set; }
     }
 }

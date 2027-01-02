@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a project environment type. </summary>
-    internal partial class ProjectEnvironmentTypeProperties : ProjectEnvironmentTypeUpdateProperties
+    public partial class ProjectEnvironmentTypeProperties : ProjectEnvironmentTypeUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeProperties"/>. </summary>
         public ProjectEnvironmentTypeProperties()
@@ -28,14 +27,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="environmentCount"> The number of environments of this type. </param>
-        internal ProjectEnvironmentTypeProperties(ResourceIdentifier deploymentTargetId, string displayName, EnvironmentTypeEnableStatus? status, ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment creatorRoleAssignment, IDictionary<string, DevCenterUserRoleAssignments> userRoleAssignments, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState, int? environmentCount) : base(deploymentTargetId, displayName, status, creatorRoleAssignment, userRoleAssignments, additionalBinaryDataProperties)
+        internal ProjectEnvironmentTypeProperties(string deploymentTargetId, string displayName, EnvironmentTypeEnableStatus? status, ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment creatorRoleAssignment, IDictionary<string, UserRoleAssignment> userRoleAssignments, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState, int? environmentCount) : base(deploymentTargetId, displayName, status, creatorRoleAssignment, userRoleAssignments, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             EnvironmentCount = environmentCount;
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The number of environments of this type. </summary>
         public int? EnvironmentCount { get; }

@@ -23,12 +23,12 @@ namespace Azure.ResourceManager.DevCenter.Models
 
         /// <summary> Initializes a new instance of <see cref="RecommendedMachineConfiguration"/>. </summary>
         /// <param name="memory"> Recommended memory range. </param>
-        /// <param name="vCpus"> Recommended vCPU range. </param>
+        /// <param name="vcpUs"> Recommended vCPU range. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RecommendedMachineConfiguration(DevCenterResourceRange memory, DevCenterResourceRange vCpus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RecommendedMachineConfiguration(DevCenterResourceRange memory, ResourceRange vcpUs, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Memory = memory;
-            VCpus = vCpus;
+            VCPUs = vcpUs;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public DevCenterResourceRange Memory { get; }
 
         /// <summary> Recommended vCPU range. </summary>
-        public DevCenterResourceRange VCpus { get; }
+        public ResourceRange VCPUs { get; }
     }
 }

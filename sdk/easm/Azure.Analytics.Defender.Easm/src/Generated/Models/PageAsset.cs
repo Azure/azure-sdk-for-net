@@ -32,21 +32,21 @@ namespace Azure.Analytics.Defender.Easm
             Titles = new ChangeTrackingList<ObservedString>();
             Languages = new ChangeTrackingList<ObservedString>();
             ResponseHeaders = new ChangeTrackingList<ObservedHeader>();
-            Cookies = new ChangeTrackingList<CookieDetails>();
+            Cookies = new ChangeTrackingList<Cookie>();
             WebComponents = new ChangeTrackingList<WebComponent>();
-            Attributes = new ChangeTrackingList<AttributeDetails>();
+            Attributes = new ChangeTrackingList<Attribute>();
             AssetSecurityPolicies = new ChangeTrackingList<AssetSecurityPolicy>();
             ResponseBodyMinhashSignatures = new ChangeTrackingList<ObservedIntegers>();
             FullDomMinhashSignatures = new ChangeTrackingList<ObservedIntegers>();
             ResponseBodyHashSignatures = new ChangeTrackingList<ObservedString>();
             Errors = new ChangeTrackingList<ObservedString>();
             SslCerts = new ChangeTrackingList<SslCertAsset>();
-            Sources = new ChangeTrackingList<SourceDetails>();
+            Sources = new ChangeTrackingList<Source>();
             RedirectUrls = new ChangeTrackingList<ObservedString>();
             FinalUrls = new ChangeTrackingList<ObservedString>();
             FinalResponseCodes = new ChangeTrackingList<ObservedInteger>();
             ParkedPage = new ChangeTrackingList<ObservedBoolean>();
-            ResourceUrls = new ChangeTrackingList<ResourceUri>();
+            ResourceUrls = new ChangeTrackingList<ResourceUrl>();
             Guids = new ChangeTrackingList<GuidPair>();
             FinalIPAddresses = new ChangeTrackingList<ObservedString>();
             Asns = new ChangeTrackingList<ObservedLong>();
@@ -55,7 +55,7 @@ namespace Azure.Analytics.Defender.Easm
             FinalIPBlocks = new ChangeTrackingList<IPBlock>();
             ResponseBodies = new ChangeTrackingList<ObservedString>();
             Location = new ChangeTrackingList<ObservedLocation>();
-            Services = new ChangeTrackingList<AssetService>();
+            Services = new ChangeTrackingList<Service>();
             Cnames = new ChangeTrackingList<ObservedString>();
             Cdns = new ChangeTrackingList<ObservedString>();
             SslServerConfig = new ChangeTrackingList<SslServerConfig>();
@@ -127,7 +127,7 @@ namespace Azure.Analytics.Defender.Easm
         /// <param name="gdprAssetSecurityPolicies"></param>
         /// <param name="ipv4"></param>
         /// <param name="ipv6"></param>
-        internal PageAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri url, string httpMethod, string service, IList<ObservedString> ipAddresses, IList<ObservedBoolean> successful, IList<ObservedInteger> httpResponseCodes, IList<ObservedString> httpResponseMessages, IList<ObservedLong> responseTimes, IList<ObservedBoolean> frames, IList<ObservedBoolean> windows, IList<ObservedBoolean> nonHtmlFrames, IList<ObservedBoolean> undirectedContent, IList<ObservedString> contentTypes, IList<ObservedLong> contentLengths, IList<ObservedString> windowNames, IList<ObservedString> charsets, IList<ObservedString> titles, IList<ObservedString> languages, IList<ObservedHeader> responseHeaders, IList<CookieDetails> cookies, IList<WebComponent> webComponents, IList<AttributeDetails> attributes, IList<AssetSecurityPolicy> assetSecurityPolicies, IList<ObservedIntegers> responseBodyMinhashSignatures, IList<ObservedIntegers> fullDomMinhashSignatures, IList<ObservedString> responseBodyHashSignatures, IList<ObservedString> errors, IList<SslCertAsset> sslCerts, IList<SourceDetails> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, PageCause cause, string referrer, IList<ObservedString> redirectUrls, PageAssetRedirectType? redirectType, IList<ObservedString> finalUrls, IList<ObservedInteger> finalResponseCodes, IList<ObservedBoolean> parkedPage, IList<ResourceUri> resourceUrls, IList<GuidPair> guids, IList<ObservedString> finalIPAddresses, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedLong> finalAsns, IList<IPBlock> finalIPBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, ObservedBoolean rootUrl, bool? isRootUrl, IList<ObservedLocation> location, IList<AssetService> services, string siteStatus, IList<ObservedString> cnames, IList<ObservedString> cdns, string host, string domain, IList<SslServerConfig> sslServerConfig, IList<AssetSecurityPolicy> gdprAssetSecurityPolicies, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
+        internal PageAsset(IDictionary<string, BinaryData> additionalBinaryDataProperties, Uri url, string httpMethod, string service, IList<ObservedString> ipAddresses, IList<ObservedBoolean> successful, IList<ObservedInteger> httpResponseCodes, IList<ObservedString> httpResponseMessages, IList<ObservedLong> responseTimes, IList<ObservedBoolean> frames, IList<ObservedBoolean> windows, IList<ObservedBoolean> nonHtmlFrames, IList<ObservedBoolean> undirectedContent, IList<ObservedString> contentTypes, IList<ObservedLong> contentLengths, IList<ObservedString> windowNames, IList<ObservedString> charsets, IList<ObservedString> titles, IList<ObservedString> languages, IList<ObservedHeader> responseHeaders, IList<Cookie> cookies, IList<WebComponent> webComponents, IList<Attribute> attributes, IList<AssetSecurityPolicy> assetSecurityPolicies, IList<ObservedIntegers> responseBodyMinhashSignatures, IList<ObservedIntegers> fullDomMinhashSignatures, IList<ObservedString> responseBodyHashSignatures, IList<ObservedString> errors, IList<SslCertAsset> sslCerts, IList<Source> sources, DateTimeOffset? firstSeen, DateTimeOffset? lastSeen, long? count, PageCause cause, string referrer, IList<ObservedString> redirectUrls, PageAssetRedirectType? redirectType, IList<ObservedString> finalUrls, IList<ObservedInteger> finalResponseCodes, IList<ObservedBoolean> parkedPage, IList<ResourceUrl> resourceUrls, IList<GuidPair> guids, IList<ObservedString> finalIPAddresses, IList<ObservedLong> asns, IList<IPBlock> ipBlocks, IList<ObservedLong> finalAsns, IList<IPBlock> finalIPBlocks, IList<ObservedString> responseBodies, DomainAsset domainAsset, ObservedBoolean rootUrl, bool? isRootUrl, IList<ObservedLocation> location, IList<Service> services, string siteStatus, IList<ObservedString> cnames, IList<ObservedString> cdns, string host, string domain, IList<SslServerConfig> sslServerConfig, IList<AssetSecurityPolicy> gdprAssetSecurityPolicies, IList<ObservedBoolean> ipv4, IList<ObservedBoolean> ipv6) : base(additionalBinaryDataProperties)
         {
             Url = url;
             HttpMethod = httpMethod;
@@ -250,13 +250,13 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedHeader> ResponseHeaders { get; }
 
         /// <summary> Gets the Cookies. </summary>
-        public IList<CookieDetails> Cookies { get; }
+        public IList<Cookie> Cookies { get; }
 
         /// <summary> Gets the WebComponents. </summary>
         public IList<WebComponent> WebComponents { get; }
 
         /// <summary> Gets the Attributes. </summary>
-        public IList<AttributeDetails> Attributes { get; }
+        public IList<Attribute> Attributes { get; }
 
         /// <summary> Gets the AssetSecurityPolicies. </summary>
         public IList<AssetSecurityPolicy> AssetSecurityPolicies { get; }
@@ -277,7 +277,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<SslCertAsset> SslCerts { get; }
 
         /// <summary> Gets the Sources. </summary>
-        public IList<SourceDetails> Sources { get; }
+        public IList<Source> Sources { get; }
 
         /// <summary> Gets the FirstSeen. </summary>
         public DateTimeOffset? FirstSeen { get; }
@@ -310,7 +310,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedBoolean> ParkedPage { get; }
 
         /// <summary> Gets the ResourceUrls. </summary>
-        public IList<ResourceUri> ResourceUrls { get; }
+        public IList<ResourceUrl> ResourceUrls { get; }
 
         /// <summary> Gets the Guids. </summary>
         public IList<GuidPair> Guids { get; }
@@ -346,7 +346,7 @@ namespace Azure.Analytics.Defender.Easm
         public IList<ObservedLocation> Location { get; }
 
         /// <summary> Gets the Services. </summary>
-        public IList<AssetService> Services { get; }
+        public IList<Service> Services { get; }
 
         /// <summary> Gets the SiteStatus. </summary>
         public string SiteStatus { get; }

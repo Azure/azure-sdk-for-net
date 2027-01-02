@@ -10,10 +10,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 using Azure.ResourceManager.Resources.Models;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmMonitorPipelineGroupsModelFactory
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="extendedLocation"> The extended location of the resource. </param>
-        /// <returns> A new <see cref="PipelineGroups.PipelineGroupData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="_PipelineGroups.PipelineGroupData"/> instance for mocking. </returns>
         public static PipelineGroupData PipelineGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PipelineGroupProperties properties = default, ExtendedLocation extendedLocation = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -55,39 +55,39 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="tlsConfigurations"> TLS configurations for the pipeline group instance. </param>
         /// <param name="provisioningState"> The provisioning state of a pipeline group instance. Set to Succeeded if everything is healthy. </param>
         /// <returns> A new <see cref="Models.PipelineGroupProperties"/> instance for mocking. </returns>
-        public static PipelineGroupProperties PipelineGroupProperties(int? replicas = default, IEnumerable<PipelineGroupReceiver> receivers = default, IEnumerable<PipelineGroupProcessor> processors = default, IEnumerable<PipelineGroupExporter> exporters = default, PipelineGroupService service = default, PipelineGroupExecutionPlacement executionPlacement = default, IEnumerable<PipelineGroupTlsConfiguration> tlsConfigurations = default, MonitorPipelineGroupProvisioningState? provisioningState = default)
+        public static PipelineGroupProperties PipelineGroupProperties(int? replicas = default, IEnumerable<Receiver> receivers = default, IEnumerable<Processor> processors = default, IEnumerable<Exporter> exporters = default, Service service = default, ExecutionPlacement executionPlacement = default, IEnumerable<TlsConfiguration> tlsConfigurations = default, ProvisioningState? provisioningState = default)
         {
-            receivers ??= new ChangeTrackingList<PipelineGroupReceiver>();
-            processors ??= new ChangeTrackingList<PipelineGroupProcessor>();
-            exporters ??= new ChangeTrackingList<PipelineGroupExporter>();
-            tlsConfigurations ??= new ChangeTrackingList<PipelineGroupTlsConfiguration>();
+            receivers ??= new ChangeTrackingList<Receiver>();
+            processors ??= new ChangeTrackingList<Processor>();
+            exporters ??= new ChangeTrackingList<Exporter>();
+            tlsConfigurations ??= new ChangeTrackingList<TlsConfiguration>();
 
             return new PipelineGroupProperties(
                 replicas,
-                (receivers ?? new ChangeTrackingList<PipelineGroupReceiver>()).ToList(),
-                (processors ?? new ChangeTrackingList<PipelineGroupProcessor>()).ToList(),
-                (exporters ?? new ChangeTrackingList<PipelineGroupExporter>()).ToList(),
+                (receivers ?? new ChangeTrackingList<Receiver>()).ToList(),
+                (processors ?? new ChangeTrackingList<Processor>()).ToList(),
+                (exporters ?? new ChangeTrackingList<Exporter>()).ToList(),
                 service,
                 executionPlacement,
-                (tlsConfigurations ?? new ChangeTrackingList<PipelineGroupTlsConfiguration>()).ToList(),
+                (tlsConfigurations ?? new ChangeTrackingList<TlsConfiguration>()).ToList(),
                 provisioningState,
                 default);
         }
 
         /// <param name="type"> The type of receiver. </param>
         /// <param name="name"> The name of receiver. </param>
-        /// <param name="tlsConfigurationName"> Reference to a named TLS configuration. If not specified, default TLS configuration is used. </param>
+        /// <param name="tlsConfiguration"> Reference to a named TLS configuration. If not specified, default TLS configuration is used. </param>
         /// <param name="syslog"> Syslog configurations. This field is mandatory for syslog type receivers. </param>
         /// <param name="otlpEndpoint"> OTLP GRPC endpoint definition. Example: 0.0.0.0:&lt;port&gt;. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupReceiver"/> instance for mocking. </returns>
-        public static PipelineGroupReceiver PipelineGroupReceiver(PipelineGroupReceiverType @type = default, string name = default, string tlsConfigurationName = default, PipelineGroupSyslogReceiver syslog = default, string otlpEndpoint = default)
+        /// <returns> A new <see cref="Models.Receiver"/> instance for mocking. </returns>
+        public static Receiver Receiver(ReceiverType @type = default, string name = default, string tlsConfiguration = default, SyslogReceiver syslog = default, string otlpEndpoint = default)
         {
-            return new PipelineGroupReceiver(
+            return new Receiver(
                 @type,
                 name,
-                tlsConfigurationName,
+                tlsConfiguration,
                 syslog,
-                otlpEndpoint is null ? default : new PipelineGroupOtlpReceiver(otlpEndpoint, default),
+                otlpEndpoint is null ? default : new OtlpReceiver(otlpEndpoint, default),
                 default);
         }
 
@@ -96,48 +96,48 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="allowedFormats"> List of allowed message formats for syslog/CEF ingestion. Default 'all'. </param>
         /// <param name="transportProtocol"> Transport protocol. Default tcp. </param>
         /// <param name="allowSkipPriHeader"> Configure the receiver to allow parsing of messages without the PRI header. Default false. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupSyslogReceiver"/> instance for mocking. </returns>
-        public static PipelineGroupSyslogReceiver PipelineGroupSyslogReceiver(string endpoint = default, IEnumerable<PipelineGroupAllowedFormat> allowedFormats = default, PipelineGroupTransportProtocol? transportProtocol = default, bool? allowSkipPriHeader = default)
+        /// <returns> A new <see cref="Models.SyslogReceiver"/> instance for mocking. </returns>
+        public static SyslogReceiver SyslogReceiver(string endpoint = default, IEnumerable<AllowedFormats> allowedFormats = default, TransportProtocol? transportProtocol = default, bool? allowSkipPriHeader = default)
         {
-            allowedFormats ??= new ChangeTrackingList<PipelineGroupAllowedFormat>();
+            allowedFormats ??= new ChangeTrackingList<AllowedFormats>();
 
-            return new PipelineGroupSyslogReceiver(endpoint, (allowedFormats ?? new ChangeTrackingList<PipelineGroupAllowedFormat>()).ToList(), transportProtocol, allowSkipPriHeader, default);
+            return new SyslogReceiver(endpoint, (allowedFormats ?? new ChangeTrackingList<AllowedFormats>()).ToList(), transportProtocol, allowSkipPriHeader, default);
         }
 
         /// <param name="type"> The type of processor. </param>
         /// <param name="name"> The name of processor. </param>
         /// <param name="batch"> Batch processor configurations. </param>
         /// <param name="transformStatement"> Transform statement to execute over the data passing through the processor. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupProcessor"/> instance for mocking. </returns>
-        public static PipelineGroupProcessor PipelineGroupProcessor(PipelineGroupProcessorType @type = default, string name = default, PipelineGroupBatchProcessor batch = default, string transformStatement = default)
+        /// <returns> A new <see cref="Models.Processor"/> instance for mocking. </returns>
+        public static Processor Processor(ProcessorType @type = default, string name = default, BatchProcessor batch = default, string transformStatement = default)
         {
-            return new PipelineGroupProcessor(@type, name, batch, transformStatement is null ? default : new PipelineGroupTransformLanguageProcessor(transformStatement, default), default);
+            return new Processor(@type, name, batch, transformStatement is null ? default : new TransformLanguageProcessor(transformStatement, default), default);
         }
 
         /// <summary> Batch processor. </summary>
         /// <param name="batchSize"> Size of the batch. </param>
-        /// <param name="timeoutInMilliseconds"> Timeout in milliseconds. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupBatchProcessor"/> instance for mocking. </returns>
-        public static PipelineGroupBatchProcessor PipelineGroupBatchProcessor(int? batchSize = default, int? timeoutInMilliseconds = default)
+        /// <param name="timeout"> Timeout in milliseconds. </param>
+        /// <returns> A new <see cref="Models.BatchProcessor"/> instance for mocking. </returns>
+        public static BatchProcessor BatchProcessor(int? batchSize = default, int? timeout = default)
         {
-            return new PipelineGroupBatchProcessor(batchSize, timeoutInMilliseconds, default);
+            return new BatchProcessor(batchSize, timeout, default);
         }
 
         /// <summary> Exporter Info. </summary>
         /// <param name="type"> The type of exporter. </param>
         /// <param name="name"> The name of exporter. </param>
         /// <param name="azureMonitorWorkspaceLogs"> Azure Monitor Workspace Logs specific configurations. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupExporter"/> instance for mocking. </returns>
-        public static PipelineGroupExporter PipelineGroupExporter(PipelineGroupExporterType @type = default, string name = default, AzureMonitorWorkspaceLogsExporter azureMonitorWorkspaceLogs = default)
+        /// <returns> A new <see cref="Models.Exporter"/> instance for mocking. </returns>
+        public static Exporter Exporter(ExporterType @type = default, string name = default, AzureMonitorWorkspaceLogsExporter azureMonitorWorkspaceLogs = default)
         {
-            return new PipelineGroupExporter(@type, name, azureMonitorWorkspaceLogs, default);
+            return new Exporter(@type, name, azureMonitorWorkspaceLogs, default);
         }
 
         /// <summary> Azure Monitor Workspace Logs specific configurations. </summary>
         /// <param name="api"> API configurations for Azure Monitor workspace exporter. </param>
         /// <param name="persistence"> Persistence options for the exporter. </param>
         /// <returns> A new <see cref="Models.AzureMonitorWorkspaceLogsExporter"/> instance for mocking. </returns>
-        public static AzureMonitorWorkspaceLogsExporter AzureMonitorWorkspaceLogsExporter(AzureMonitorWorkspaceLogsApiConfig api = default, PipelineGroupExporterPersistenceConfiguration persistence = default)
+        public static AzureMonitorWorkspaceLogsExporter AzureMonitorWorkspaceLogsExporter(AzureMonitorWorkspaceLogsApiConfig api = default, ExporterPersistenceConfiguration persistence = default)
         {
             return new AzureMonitorWorkspaceLogsExporter(api, persistence, default);
         }
@@ -145,72 +145,72 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <summary> Azure Monitor Workspace Logs Api configurations. </summary>
         /// <param name="dataCollectionEndpointUri"> Data collection endpoint ingestion url. </param>
         /// <param name="stream"> Stream name in destination. Azure Monitor stream is related to the destination table. </param>
-        /// <param name="dataCollectionRuleId"> Data Collection Rule (DCR) immutable id. </param>
+        /// <param name="dataCollectionRule"> Data Collection Rule (DCR) immutable id. </param>
         /// <param name="schema"> The schema mapping for incoming data. </param>
         /// <returns> A new <see cref="Models.AzureMonitorWorkspaceLogsApiConfig"/> instance for mocking. </returns>
-        public static AzureMonitorWorkspaceLogsApiConfig AzureMonitorWorkspaceLogsApiConfig(string dataCollectionEndpointUri = default, string stream = default, string dataCollectionRuleId = default, PipelineGroupSchemaMap schema = default)
+        public static AzureMonitorWorkspaceLogsApiConfig AzureMonitorWorkspaceLogsApiConfig(string dataCollectionEndpointUri = default, string stream = default, string dataCollectionRule = default, SchemaMap schema = default)
         {
-            return new AzureMonitorWorkspaceLogsApiConfig(dataCollectionEndpointUri, stream, dataCollectionRuleId, schema, default);
+            return new AzureMonitorWorkspaceLogsApiConfig(dataCollectionEndpointUri, stream, dataCollectionRule, schema, default);
         }
 
         /// <summary> Schema map for azure monitor for logs. </summary>
         /// <param name="recordMap"> Record Map. </param>
         /// <param name="resourceMap"> Resource Map captures information about the entity for which telemetry is recorded. For example, metrics exposed by a Kubernetes container can be linked to a resource that specifies the cluster, namespace, pod, and container name.Resource may capture an entire hierarchy of entity identification. It may describe the host in the cloud and specific container or an application running in the process. </param>
         /// <param name="scopeMap"> A scope map is a logical unit of the application code with which the emitted telemetry can be associated. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupSchemaMap"/> instance for mocking. </returns>
-        public static PipelineGroupSchemaMap PipelineGroupSchemaMap(IEnumerable<PipelineGroupRecordMap> recordMap = default, IEnumerable<PipelineGroupResourceMap> resourceMap = default, IEnumerable<PipelineGroupScopeMap> scopeMap = default)
+        /// <returns> A new <see cref="Models.SchemaMap"/> instance for mocking. </returns>
+        public static SchemaMap SchemaMap(IEnumerable<RecordMap> recordMap = default, IEnumerable<ResourceMap> resourceMap = default, IEnumerable<ScopeMap> scopeMap = default)
         {
-            recordMap ??= new ChangeTrackingList<PipelineGroupRecordMap>();
-            resourceMap ??= new ChangeTrackingList<PipelineGroupResourceMap>();
-            scopeMap ??= new ChangeTrackingList<PipelineGroupScopeMap>();
+            recordMap ??= new ChangeTrackingList<RecordMap>();
+            resourceMap ??= new ChangeTrackingList<ResourceMap>();
+            scopeMap ??= new ChangeTrackingList<ScopeMap>();
 
-            return new PipelineGroupSchemaMap((recordMap ?? new ChangeTrackingList<PipelineGroupRecordMap>()).ToList(), (resourceMap ?? new ChangeTrackingList<PipelineGroupResourceMap>()).ToList(), (scopeMap ?? new ChangeTrackingList<PipelineGroupScopeMap>()).ToList(), default);
+            return new SchemaMap((recordMap ?? new ChangeTrackingList<RecordMap>()).ToList(), (resourceMap ?? new ChangeTrackingList<ResourceMap>()).ToList(), (scopeMap ?? new ChangeTrackingList<ScopeMap>()).ToList(), default);
         }
 
         /// <summary> Record map for schema in azure monitor. </summary>
         /// <param name="from"> Record Map Key. </param>
         /// <param name="to"> Record Map Value. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupRecordMap"/> instance for mocking. </returns>
-        public static PipelineGroupRecordMap PipelineGroupRecordMap(string @from = default, string to = default)
+        /// <returns> A new <see cref="Models.RecordMap"/> instance for mocking. </returns>
+        public static RecordMap RecordMap(string @from = default, string to = default)
         {
-            return new PipelineGroupRecordMap(@from, to, default);
+            return new RecordMap(@from, to, default);
         }
 
         /// <summary> Resource map for schema in azure monitor. </summary>
         /// <param name="from"> Resource Map Key. </param>
         /// <param name="to"> Resource Map Value. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupResourceMap"/> instance for mocking. </returns>
-        public static PipelineGroupResourceMap PipelineGroupResourceMap(string @from = default, string to = default)
+        /// <returns> A new <see cref="Models.ResourceMap"/> instance for mocking. </returns>
+        public static ResourceMap ResourceMap(string @from = default, string to = default)
         {
-            return new PipelineGroupResourceMap(@from, to, default);
+            return new ResourceMap(@from, to, default);
         }
 
         /// <summary> Scope map for schema in azure monitor. </summary>
         /// <param name="from"> Scope Map Key. </param>
         /// <param name="to"> Scope Map Value. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupScopeMap"/> instance for mocking. </returns>
-        public static PipelineGroupScopeMap PipelineGroupScopeMap(string @from = default, string to = default)
+        /// <returns> A new <see cref="Models.ScopeMap"/> instance for mocking. </returns>
+        public static ScopeMap ScopeMap(string @from = default, string to = default)
         {
-            return new PipelineGroupScopeMap(@from, to, default);
+            return new ScopeMap(@from, to, default);
         }
 
         /// <summary> Persistence options for this exporter. </summary>
-        /// <param name="maxStorageUsageInGigabytes"> Max storage usage in gigabytes. </param>
-        /// <param name="retentionPeriodInMinutes"> Retention period in minutes. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupExporterPersistenceConfiguration"/> instance for mocking. </returns>
-        public static PipelineGroupExporterPersistenceConfiguration PipelineGroupExporterPersistenceConfiguration(int? maxStorageUsageInGigabytes = default, int? retentionPeriodInMinutes = default)
+        /// <param name="maxStorageUsage"> Max storage usage in gigabytes. </param>
+        /// <param name="retentionPeriod"> Retention period in minutes. </param>
+        /// <returns> A new <see cref="Models.ExporterPersistenceConfiguration"/> instance for mocking. </returns>
+        public static ExporterPersistenceConfiguration ExporterPersistenceConfiguration(int? maxStorageUsage = default, int? retentionPeriod = default)
         {
-            return new PipelineGroupExporterPersistenceConfiguration(maxStorageUsageInGigabytes, retentionPeriodInMinutes, default);
+            return new ExporterPersistenceConfiguration(maxStorageUsage, retentionPeriod, default);
         }
 
         /// <param name="pipelines"> Pipelines belonging to a given pipeline group. </param>
         /// <param name="persistencePersistentVolumeName"> The name of the mounted persistent volume. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupService"/> instance for mocking. </returns>
-        public static PipelineGroupService PipelineGroupService(IEnumerable<PipelineGroupPipeline> pipelines = default, string persistencePersistentVolumeName = default)
+        /// <returns> A new <see cref="Models.Service"/> instance for mocking. </returns>
+        public static Service Service(IEnumerable<Pipeline> pipelines = default, string persistencePersistentVolumeName = default)
         {
-            pipelines ??= new ChangeTrackingList<PipelineGroupPipeline>();
+            pipelines ??= new ChangeTrackingList<Pipeline>();
 
-            return new PipelineGroupService((pipelines ?? new ChangeTrackingList<PipelineGroupPipeline>()).ToList(), persistencePersistentVolumeName is null ? default : new PersistenceConfigurations(persistencePersistentVolumeName, default), default);
+            return new Service((pipelines ?? new ChangeTrackingList<Pipeline>()).ToList(), persistencePersistentVolumeName is null ? default : new PersistenceConfigurations(persistencePersistentVolumeName, default), default);
         }
 
         /// <summary> Pipeline Info. </summary>
@@ -219,14 +219,14 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="receivers"> Reference to receivers configured for the pipeline. </param>
         /// <param name="processors"> Reference to processors configured for the pipeline. </param>
         /// <param name="exporters"> Reference to exporters configured for the pipeline. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupPipeline"/> instance for mocking. </returns>
-        public static PipelineGroupPipeline PipelineGroupPipeline(string name = default, PipelineGroupPipelineType @type = default, IEnumerable<string> receivers = default, IEnumerable<string> processors = default, IEnumerable<string> exporters = default)
+        /// <returns> A new <see cref="Models.Pipeline"/> instance for mocking. </returns>
+        public static Pipeline Pipeline(string name = default, PipelineType @type = default, IEnumerable<string> receivers = default, IEnumerable<string> processors = default, IEnumerable<string> exporters = default)
         {
             receivers ??= new ChangeTrackingList<string>();
             processors ??= new ChangeTrackingList<string>();
             exporters ??= new ChangeTrackingList<string>();
 
-            return new PipelineGroupPipeline(
+            return new Pipeline(
                 name,
                 @type,
                 (receivers ?? new ChangeTrackingList<string>()).ToList(),
@@ -237,24 +237,24 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
 
         /// <param name="constraints"> A list of placement constraints to guide where pipelineGroup instances should run. </param>
         /// <param name="distributionMaxInstancesPerHost"> Maximum number of instances allowed per compute unit (node/VM). If not specified, default scheduling applies. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupExecutionPlacement"/> instance for mocking. </returns>
-        public static PipelineGroupExecutionPlacement PipelineGroupExecutionPlacement(IEnumerable<PipelineGroupPlacementConstraint> constraints = default, int? distributionMaxInstancesPerHost = default)
+        /// <returns> A new <see cref="Models.ExecutionPlacement"/> instance for mocking. </returns>
+        public static ExecutionPlacement ExecutionPlacement(IEnumerable<PlacementConstraint> constraints = default, int? distributionMaxInstancesPerHost = default)
         {
-            constraints ??= new ChangeTrackingList<PipelineGroupPlacementConstraint>();
+            constraints ??= new ChangeTrackingList<PlacementConstraint>();
 
-            return new PipelineGroupExecutionPlacement((constraints ?? new ChangeTrackingList<PipelineGroupPlacementConstraint>()).ToList(), distributionMaxInstancesPerHost is null ? default : new DistributionPolicy(distributionMaxInstancesPerHost, default), default);
+            return new ExecutionPlacement((constraints ?? new ChangeTrackingList<PlacementConstraint>()).ToList(), distributionMaxInstancesPerHost is null ? default : new DistributionPolicy(distributionMaxInstancesPerHost, default), default);
         }
 
         /// <summary> A placement constraint defines requirements for where pipeline group instances can be scheduled. </summary>
         /// <param name="capability"> The capability or attribute key used to match compute unit properties. </param>
         /// <param name="operator"> The match operator, e.g., In, NotIn, Exists, DoesNotExist. </param>
         /// <param name="values"> The values to match against. Not required for Exists/DoesNotExist. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupPlacementConstraint"/> instance for mocking. </returns>
-        public static PipelineGroupPlacementConstraint PipelineGroupPlacementConstraint(string capability = default, PipelineGroupCapabilityOperator @operator = default, IEnumerable<string> values = default)
+        /// <returns> A new <see cref="Models.PlacementConstraint"/> instance for mocking. </returns>
+        public static PlacementConstraint PlacementConstraint(string capability = default, CapabilityOperator @operator = default, IEnumerable<string> values = default)
         {
             values ??= new ChangeTrackingList<string>();
 
-            return new PipelineGroupPlacementConstraint(capability, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new PlacementConstraint(capability, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> TLS configuration that can be referenced by receivers. </summary>
@@ -262,39 +262,39 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="mode"> The TLS security mode for receivers using this configuration. Default is 'mutualTls'. </param>
         /// <param name="tlsCertificate"> TLS certificate and its private key. If not specified, default TLS certificate is used. </param>
         /// <param name="clientCa"> Certificate source configuration for the client CA certificate for validating client certificates. If not specified, default CA certificates are used. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupTlsConfiguration"/> instance for mocking. </returns>
-        public static PipelineGroupTlsConfiguration PipelineGroupTlsConfiguration(string name = default, PipelineGroupTlsMode? mode = default, PipelineGroupCertificateWithKey tlsCertificate = default, PipelineGroupCertificateSource clientCa = default)
+        /// <returns> A new <see cref="Models.TlsConfiguration"/> instance for mocking. </returns>
+        public static TlsConfiguration TlsConfiguration(string name = default, TlsMode? mode = default, CertificateWithKey tlsCertificate = default, CertificateSource clientCa = default)
         {
-            return new PipelineGroupTlsConfiguration(name, mode, tlsCertificate, clientCa, default);
+            return new TlsConfiguration(name, mode, tlsCertificate, clientCa, default);
         }
 
         /// <summary> TLS certificate and private key pair. </summary>
         /// <param name="certificate"> Source configuration for the TLS certificate. </param>
         /// <param name="privateKey"> Source configuration for the private key. Private keys must be stored in Kubernetes secrets for security reasons. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupCertificateWithKey"/> instance for mocking. </returns>
-        public static PipelineGroupCertificateWithKey PipelineGroupCertificateWithKey(PipelineGroupCertificateSource certificate = default, PipelineGroupPrivateKeySource privateKey = default)
+        /// <returns> A new <see cref="Models.CertificateWithKey"/> instance for mocking. </returns>
+        public static CertificateWithKey CertificateWithKey(CertificateSource certificate = default, PrivateKeySource privateKey = default)
         {
-            return new PipelineGroupCertificateWithKey(certificate, privateKey, default);
+            return new CertificateWithKey(certificate, privateKey, default);
         }
 
         /// <summary> Configuration for certificate source location. </summary>
         /// <param name="type"> The type of certificate source. </param>
         /// <param name="location"> Location of the certificate source. </param>
         /// <param name="subLocation"> Sub-location within the certificate source. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupCertificateSource"/> instance for mocking. </returns>
-        public static PipelineGroupCertificateSource PipelineGroupCertificateSource(PipelineGroupCertificateSourceType @type = default, string location = default, string subLocation = default)
+        /// <returns> A new <see cref="Models.CertificateSource"/> instance for mocking. </returns>
+        public static CertificateSource CertificateSource(CertificateSourceType @type = default, string location = default, string subLocation = default)
         {
-            return new PipelineGroupCertificateSource(@type, location, subLocation, default);
+            return new CertificateSource(@type, location, subLocation, default);
         }
 
         /// <summary> Configuration for private key source location. </summary>
         /// <param name="type"> The type of private key source. Only kubernetesSecret is supported for security reasons. </param>
         /// <param name="location"> Location of the private key source. </param>
         /// <param name="subLocation"> Sub-location within the private key source. </param>
-        /// <returns> A new <see cref="Models.PipelineGroupPrivateKeySource"/> instance for mocking. </returns>
-        public static PipelineGroupPrivateKeySource PipelineGroupPrivateKeySource(PipelineGroupPrivateKeySourceType @type = default, string location = default, string subLocation = default)
+        /// <returns> A new <see cref="Models.PrivateKeySource"/> instance for mocking. </returns>
+        public static PrivateKeySource PrivateKeySource(PrivateKeySourceType @type = default, string location = default, string subLocation = default)
         {
-            return new PipelineGroupPrivateKeySource(@type, location, subLocation, default);
+            return new PrivateKeySource(@type, location, subLocation, default);
         }
     }
 }

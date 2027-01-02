@@ -13,7 +13,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> model for text conversation. </summary>
-    public partial class TextConversation : ConversationInput
+    public partial class TextConversation : Conversation
     {
         /// <summary> Initializes a new instance of <see cref="TextConversation"/>. </summary>
         /// <param name="id"> Unique identifier for the conversation. </param>

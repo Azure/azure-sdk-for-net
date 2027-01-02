@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="NetworkServiceDesignVersionPropertiesFormat"/>. </summary>
         public NetworkServiceDesignVersionPropertiesFormat()
         {
-            ReferencedConfigurationGroupSchemas = new ChangeTrackingDictionary<string, ReferencedResourceById>();
-            NfvisFromSite = new ChangeTrackingDictionary<string, NfviSiteDetails>();
+            ConfigurationGroupSchemaReferences = new ChangeTrackingDictionary<string, ReferencedResource>();
+            NfvisFromSite = new ChangeTrackingDictionary<string, NfviDetails>();
             ResourceElementTemplates = new ChangeTrackingList<ResourceElementTemplate>();
         }
 
@@ -29,16 +29,16 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="provisioningState"> The provisioning state of the network service design version resource. </param>
         /// <param name="versionState"> The network service design version state. </param>
         /// <param name="description"> The network service design version description. </param>
-        /// <param name="referencedConfigurationGroupSchemas"> The configuration schemas to used to define the values. </param>
+        /// <param name="configurationGroupSchemaReferences"> The configuration schemas to used to define the values. </param>
         /// <param name="nfvisFromSite"> The nfvis from the site. </param>
         /// <param name="resourceElementTemplates"> List of resource element template. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkServiceDesignVersionPropertiesFormat(ProvisioningState? provisioningState, VersionState? versionState, string description, IDictionary<string, ReferencedResourceById> referencedConfigurationGroupSchemas, IDictionary<string, NfviSiteDetails> nfvisFromSite, IList<ResourceElementTemplate> resourceElementTemplates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkServiceDesignVersionPropertiesFormat(ProvisioningState? provisioningState, VersionState? versionState, string description, IDictionary<string, ReferencedResource> configurationGroupSchemaReferences, IDictionary<string, NfviDetails> nfvisFromSite, IList<ResourceElementTemplate> resourceElementTemplates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             VersionState = versionState;
             Description = description;
-            ReferencedConfigurationGroupSchemas = referencedConfigurationGroupSchemas;
+            ConfigurationGroupSchemaReferences = configurationGroupSchemaReferences;
             NfvisFromSite = nfvisFromSite;
             ResourceElementTemplates = resourceElementTemplates;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -54,10 +54,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string Description { get; set; }
 
         /// <summary> The configuration schemas to used to define the values. </summary>
-        public IDictionary<string, ReferencedResourceById> ReferencedConfigurationGroupSchemas { get; }
+        public IDictionary<string, ReferencedResource> ConfigurationGroupSchemaReferences { get; }
 
         /// <summary> The nfvis from the site. </summary>
-        public IDictionary<string, NfviSiteDetails> NfvisFromSite { get; }
+        public IDictionary<string, NfviDetails> NfvisFromSite { get; }
 
         /// <summary> List of resource element template. </summary>
         public IList<ResourceElementTemplate> ResourceElementTemplates { get; }

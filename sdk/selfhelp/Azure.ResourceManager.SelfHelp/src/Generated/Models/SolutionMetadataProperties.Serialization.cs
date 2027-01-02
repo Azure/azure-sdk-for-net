@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 return null;
             }
             string solutionId = default;
-            SelfHelpSolutionType? solutionType = default;
+            SolutionType? solutionType = default;
             string description = default;
             IReadOnlyList<string> requiredInputs = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    solutionType = new SelfHelpSolutionType(prop.Value.GetString());
+                    solutionType = new SolutionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("description"u8))

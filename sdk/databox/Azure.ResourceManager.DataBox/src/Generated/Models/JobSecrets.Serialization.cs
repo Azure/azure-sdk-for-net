@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary>
     /// The base class for the secrets
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomerDiskJobSecrets"/>, <see cref="DataBoxDiskJobSecrets"/>, <see cref="DataBoxHeavyJobSecrets"/>, and <see cref="DataBoxJobSecrets"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomerDiskJobSecrets"/>, <see cref="DataBoxDiskJobSecrets"/>, <see cref="DataBoxHeavyJobSecrets"/>, and <see cref="DataboxJobSecrets"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownJobSecrets))]
     public abstract partial class JobSecrets : IJsonModel<JobSecrets>
@@ -80,10 +80,10 @@ namespace Azure.ResourceManager.DataBox.Models
             }
             writer.WritePropertyName("jobSecretsType"u8);
             writer.WriteStringValue(JobSecretsType.ToSerialString());
-            if (options.Format != "W" && Optional.IsDefined(DataCenterAccessSecurityCode))
+            if (options.Format != "W" && Optional.IsDefined(DcAccessSecurityCode))
             {
                 writer.WritePropertyName("dcAccessSecurityCode"u8);
-                writer.WriteObjectValue(DataCenterAccessSecurityCode, options);
+                writer.WriteObjectValue(DcAccessSecurityCode, options);
             }
             if (options.Format != "W" && Optional.IsDefined(Error))
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     case "DataBoxHeavy":
                         return DataBoxHeavyJobSecrets.DeserializeDataBoxHeavyJobSecrets(element, options);
                     case "DataBox":
-                        return DataBoxJobSecrets.DeserializeDataBoxJobSecrets(element, options);
+                        return DataboxJobSecrets.DeserializeDataboxJobSecrets(element, options);
                 }
             }
             return UnknownJobSecrets.DeserializeUnknownJobSecrets(element, options);

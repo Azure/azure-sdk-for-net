@@ -74,15 +74,15 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 throw new FormatException($"The model {nameof(WindowsConfiguration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ProvisionVmAgent))
+            if (Optional.IsDefined(ProvisionVMAgent))
             {
                 writer.WritePropertyName("provisionVMAgent"u8);
-                writer.WriteBooleanValue(ProvisionVmAgent.Value);
+                writer.WriteBooleanValue(ProvisionVMAgent.Value);
             }
-            if (Optional.IsDefined(IsAutomaticUpdatesEnabled))
+            if (Optional.IsDefined(EnableAutomaticUpdates))
             {
                 writer.WritePropertyName("enableAutomaticUpdates"u8);
-                writer.WriteBooleanValue(IsAutomaticUpdatesEnabled.Value);
+                writer.WriteBooleanValue(EnableAutomaticUpdates.Value);
             }
             if (Optional.IsDefined(TimeZone))
             {
@@ -151,8 +151,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            bool? provisionVmAgent = default;
-            bool? isAutomaticUpdatesEnabled = default;
+            bool? provisionVMAgent = default;
+            bool? enableAutomaticUpdates = default;
             string timeZone = default;
             IList<AdditionalUnattendContent> additionalUnattendContent = default;
             PatchSettings patchSettings = default;
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    provisionVmAgent = prop.Value.GetBoolean();
+                    provisionVMAgent = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enableAutomaticUpdates"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isAutomaticUpdatesEnabled = prop.Value.GetBoolean();
+                    enableAutomaticUpdates = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("timeZone"u8))
@@ -221,8 +221,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
             }
             return new WindowsConfiguration(
-                provisionVmAgent,
-                isAutomaticUpdatesEnabled,
+                provisionVMAgent,
+                enableAutomaticUpdates,
                 timeZone,
                 additionalUnattendContent ?? new ChangeTrackingList<AdditionalUnattendContent>(),
                 patchSettings,

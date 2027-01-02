@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="azureStorageAccountName"> Azure Storage Account Name. </param>
         /// <param name="azureStorageAccountKey"> Azure Storage Account Key. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="azureStorageAccountName"/> or <paramref name="azureStorageAccountKey"/> is null. </exception>
-        public BlobStorageClassTypeProperties(string azureStorageAccountName, string azureStorageAccountKey) : base(StorageClassType.Blob)
+        public BlobStorageClassTypeProperties(string azureStorageAccountName, string azureStorageAccountKey) : base(SCType.Blob)
         {
             Argument.AssertNotNull(azureStorageAccountName, nameof(azureStorageAccountName));
             Argument.AssertNotNull(azureStorageAccountKey, nameof(azureStorageAccountKey));
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="azureStorageAccountName"> Azure Storage Account Name. </param>
         /// <param name="azureStorageAccountKey"> Azure Storage Account Key. </param>
-        internal BlobStorageClassTypeProperties(StorageClassType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string azureStorageAccountName, string azureStorageAccountKey) : base(@type, additionalBinaryDataProperties)
+        internal BlobStorageClassTypeProperties(SCType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string azureStorageAccountName, string azureStorageAccountKey) : base(@type, additionalBinaryDataProperties)
         {
             AzureStorageAccountName = azureStorageAccountName;
             AzureStorageAccountKey = azureStorageAccountKey;

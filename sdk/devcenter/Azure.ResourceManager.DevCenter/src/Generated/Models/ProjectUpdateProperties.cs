@@ -7,13 +7,12 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a project. These properties can be updated after the resource has been created. </summary>
-    internal partial class ProjectUpdateProperties
+    public partial class ProjectUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ProjectUpdateProperties"/>. </summary>
         public ProjectUpdateProperties()
         {
-            AssignedGroups = new ChangeTrackingList<DevCenterAssignedGroup>();
+            AssignedGroups = new ChangeTrackingList<AssignedGroup>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProjectUpdateProperties"/>. </summary>
@@ -37,7 +36,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="workspaceStorageSettings"> Settings to be used for workspace storage. </param>
         /// <param name="assignedGroups"> List of Entra ID group assignments associated with this project. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectUpdateProperties(ResourceIdentifier devCenterId, string description, int? maxDevBoxesPerUser, string displayName, ProjectCatalogSettings catalogSettings, DevCenterProjectCustomizationSettings customizationSettings, DevCenterDevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings, AzureAiServicesSettings azureAiServicesSettings, DevCenterServerlessGpuSessionsSettings serverlessGpuSessionsSettings, WorkspaceStorageSettings workspaceStorageSettings, IList<DevCenterAssignedGroup> assignedGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectUpdateProperties(string devCenterId, string description, int? maxDevBoxesPerUser, string displayName, ProjectCatalogSettings catalogSettings, ProjectCustomizationSettings customizationSettings, DevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings, AzureAiServicesSettings azureAiServicesSettings, ServerlessGpuSessionsSettings serverlessGpuSessionsSettings, WorkspaceStorageSettings workspaceStorageSettings, IList<AssignedGroup> assignedGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DevCenterId = devCenterId;
             Description = description;
@@ -54,7 +53,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Resource Id of an associated DevCenter. </summary>
-        public ResourceIdentifier DevCenterId { get; set; }
+        public string DevCenterId { get; set; }
 
         /// <summary> Description of the project. </summary>
         public string Description { get; set; }
@@ -69,25 +68,25 @@ namespace Azure.ResourceManager.DevCenter.Models
         internal ProjectCatalogSettings CatalogSettings { get; set; }
 
         /// <summary> Settings to be used for customizations. </summary>
-        public DevCenterProjectCustomizationSettings CustomizationSettings { get; set; }
+        public ProjectCustomizationSettings CustomizationSettings { get; set; }
 
         /// <summary> Dev Box Schedule Delete settings. </summary>
-        public DevCenterDevBoxScheduleDeleteSettings DevBoxScheduleDeleteSettings { get; set; }
+        public DevBoxScheduleDeleteSettings DevBoxScheduleDeleteSettings { get; set; }
 
         /// <summary> Indicates whether Azure AI services are enabled for a project. </summary>
         internal AzureAiServicesSettings AzureAiServicesSettings { get; set; }
 
         /// <summary> Settings to be used for serverless GPU. </summary>
-        public DevCenterServerlessGpuSessionsSettings ServerlessGpuSessionsSettings { get; set; }
+        public ServerlessGpuSessionsSettings ServerlessGpuSessionsSettings { get; set; }
 
         /// <summary> Settings to be used for workspace storage. </summary>
         internal WorkspaceStorageSettings WorkspaceStorageSettings { get; set; }
 
         /// <summary> List of Entra ID group assignments associated with this project. </summary>
-        public IList<DevCenterAssignedGroup> AssignedGroups { get; } = new ChangeTrackingList<DevCenterAssignedGroup>();
+        public IList<AssignedGroup> AssignedGroups { get; } = new ChangeTrackingList<AssignedGroup>();
 
         /// <summary> Indicates catalog item types that can be synced. </summary>
-        public IList<DevCenterCatalogItemType> CatalogItemSyncTypes
+        public IList<CatalogItemType> CatalogItemSyncTypes
         {
             get
             {
@@ -117,7 +116,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Indicates whether workspace storage is enabled. </summary>
-        public DevCenterWorkspaceStorageMode? WorkspaceStorageMode
+        public WorkspaceStorageMode? WorkspaceStorageMode
         {
             get
             {

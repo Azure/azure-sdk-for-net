@@ -10,9 +10,10 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager.FileShares.Models;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> The type used for update operations of the FileShare. </summary>
     public partial class FileSharePatch : IJsonModel<FileSharePatch>
@@ -41,7 +42,7 @@ namespace Azure.ResourceManager.FileShares.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileSharePatch)} does not support writing '{options.Format}' format.");
             }

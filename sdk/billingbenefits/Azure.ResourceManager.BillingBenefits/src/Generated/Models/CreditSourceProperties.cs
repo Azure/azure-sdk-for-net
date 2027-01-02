@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="impactedBillingPeriod"> The billing period of the impact for the resource. Format YYYYMM. </param>
         /// <param name="credit"> Commitment towards the benefit. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreditSourceProperties(CreditStatus? status, ResourceIdentifier sourceResourceId, string impactedBillingPeriod, BillingBenefitsCommitment credit, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreditSourceProperties(CreditStatus? status, ResourceIdentifier sourceResourceId, string impactedBillingPeriod, Commitment credit, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             SourceResourceId = sourceResourceId;
@@ -47,6 +47,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string ImpactedBillingPeriod { get; set; }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Credit { get; set; }
+        public Commitment Credit { get; set; }
     }
 }

@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Peering
         public PeeringKind Kind { get; set; }
 
         /// <summary> The properties that define a direct peering. </summary>
-        public DirectPeeringProperties Direct
+        public PeeringPropertiesDirect Direct
         {
             get
             {
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The properties that define an exchange peering. </summary>
-        public ExchangePeeringProperties Exchange
+        public PeeringPropertiesExchange Exchange
         {
             get
             {
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The connectivity probes associated with the peering. </summary>
-        public IList<PeeringConnectivityProbe> ConnectivityProbes
+        public IList<ConnectivityProbe> ConnectivityProbes
         {
             get
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Peering
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public PeeringProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

@@ -161,11 +161,11 @@ namespace Azure.ResourceManager.ImpactReporting.Mocking
             return GetImpactCategories().Get(impactCategoryName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of ImpactConnectors in the <see cref="SubscriptionResource"/>. </summary>
-        /// <returns> An object representing collection of ImpactConnectors and their operations over a ImpactConnectorResource. </returns>
-        public virtual ImpactConnectorCollection GetImpactConnectors()
+        /// <summary> Gets a collection of Connectors in the <see cref="SubscriptionResource"/>. </summary>
+        /// <returns> An object representing collection of Connectors and their operations over a ConnectorResource. </returns>
+        public virtual ConnectorCollection GetConnectors()
         {
-            return GetCachedClient(client => new ImpactConnectorCollection(client, Id));
+            return GetCachedClient(client => new ConnectorCollection(client, Id));
         }
 
         /// <summary>
@@ -190,11 +190,11 @@ namespace Azure.ResourceManager.ImpactReporting.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="connectorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="connectorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ImpactConnectorResource>> GetImpactConnectorAsync(string connectorName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ConnectorResource>> GetConnectorAsync(string connectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(connectorName, nameof(connectorName));
 
-            return await GetImpactConnectors().GetAsync(connectorName, cancellationToken).ConfigureAwait(false);
+            return await GetConnectors().GetAsync(connectorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -219,11 +219,11 @@ namespace Azure.ResourceManager.ImpactReporting.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="connectorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="connectorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ImpactConnectorResource> GetImpactConnector(string connectorName, CancellationToken cancellationToken = default)
+        public virtual Response<ConnectorResource> GetConnector(string connectorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(connectorName, nameof(connectorName));
 
-            return GetImpactConnectors().Get(connectorName, cancellationToken);
+            return GetConnectors().Get(connectorName, cancellationToken);
         }
     }
 }

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Recurrence model when frequency is set as Hourly. </summary>
-    public partial class HourlyRecurrence : LoadTestingRecurrence
+    public partial class HourlyRecurrence : Recurrence
     {
         /// <summary> Initializes a new instance of <see cref="HourlyRecurrence"/>. </summary>
         public HourlyRecurrence() : base(RecurrenceFrequency.Hourly)

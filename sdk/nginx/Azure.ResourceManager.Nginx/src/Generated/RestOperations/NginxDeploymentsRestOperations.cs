@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.Nginx
             return message;
         }
 
-        internal HttpMessage CreateGetWafPoliciesRequest(Guid subscriptionId, string resourceGroupName, string deploymentName, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string deploymentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.Nginx
             return message;
         }
 
-        internal HttpMessage CreateNextGetWafPoliciesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string deploymentName, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string deploymentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Nginx
             return message;
         }
 
-        internal HttpMessage CreateGetDefaultWafPoliciesRequest(Guid subscriptionId, string resourceGroupName, string deploymentName, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string deploymentName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

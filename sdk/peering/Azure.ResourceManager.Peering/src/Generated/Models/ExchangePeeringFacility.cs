@@ -18,11 +18,6 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ExchangePeeringFacility"/>. </summary>
-        public ExchangePeeringFacility()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="ExchangePeeringFacility"/>. </summary>
         /// <param name="exchangeName"> The name of the exchange peering facility. </param>
         /// <param name="bandwidthInMbps"> The bandwidth of the connection between Microsoft and the exchange peering facility. </param>
         /// <param name="microsoftIPv4Address"> The IPv4 address of Microsoft at the exchange peering facility. </param>
@@ -45,28 +40,33 @@ namespace Azure.ResourceManager.Peering.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="ExchangePeeringFacility"/>. </summary>
+        public ExchangePeeringFacility()
+        {
+        }
+
         /// <summary> The name of the exchange peering facility. </summary>
-        public string ExchangeName { get; set; }
+        public string ExchangeName { get; }
 
         /// <summary> The bandwidth of the connection between Microsoft and the exchange peering facility. </summary>
-        public int? BandwidthInMbps { get; set; }
+        public int? BandwidthInMbps { get; }
 
         /// <summary> The IPv4 address of Microsoft at the exchange peering facility. </summary>
-        public IPAddress MicrosoftIPv4Address { get; set; }
+        public IPAddress MicrosoftIPv4Address { get; }
 
         /// <summary> The IPv6 address of Microsoft at the exchange peering facility. </summary>
-        public IPAddress MicrosoftIPv6Address { get; set; }
+        public IPAddress MicrosoftIPv6Address { get; }
 
         /// <summary> The IPv4 prefixes associated with the exchange peering facility. </summary>
-        public string FacilityIPv4Prefix { get; set; }
+        public string FacilityIPv4Prefix { get; }
 
         /// <summary> The IPv6 prefixes associated with the exchange peering facility. </summary>
-        public string FacilityIPv6Prefix { get; set; }
+        public string FacilityIPv6Prefix { get; }
 
         /// <summary> The PeeringDB.com ID of the facility. </summary>
-        public int? PeeringDBFacilityId { get; set; }
+        public int? PeeringDBFacilityId { get; }
 
         /// <summary> The PeeringDB.com URL of the facility. </summary>
-        public string PeeringDBFacilityLink { get; set; }
+        public string PeeringDBFacilityLink { get; }
     }
 }

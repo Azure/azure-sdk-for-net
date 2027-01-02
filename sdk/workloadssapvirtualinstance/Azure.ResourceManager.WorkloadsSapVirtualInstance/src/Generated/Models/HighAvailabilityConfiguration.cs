@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> Initializes a new instance of <see cref="HighAvailabilityConfiguration"/>. </summary>
         /// <param name="highAvailabilityType"> The high availability type. </param>
-        public HighAvailabilityConfiguration(SapHighAvailabilityType highAvailabilityType)
+        public HighAvailabilityConfiguration(SAPHighAvailabilityType highAvailabilityType)
         {
             HighAvailabilityType = highAvailabilityType;
         }
@@ -26,13 +26,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <summary> Initializes a new instance of <see cref="HighAvailabilityConfiguration"/>. </summary>
         /// <param name="highAvailabilityType"> The high availability type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HighAvailabilityConfiguration(SapHighAvailabilityType highAvailabilityType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HighAvailabilityConfiguration(SAPHighAvailabilityType highAvailabilityType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             HighAvailabilityType = highAvailabilityType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The high availability type. </summary>
-        public SapHighAvailabilityType HighAvailabilityType { get; set; }
+        public SAPHighAvailabilityType HighAvailabilityType { get; set; }
     }
 }

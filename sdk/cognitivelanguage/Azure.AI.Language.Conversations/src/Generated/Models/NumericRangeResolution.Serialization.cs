@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> represents the resolution of numeric intervals. </summary>
-    public partial class NumericRangeResolution : ResolutionBase, IJsonModel<NumericRangeResolution>
+    public partial class NumericRangeResolution : BaseResolution, IJsonModel<NumericRangeResolution>
     {
         /// <summary> Initializes a new instance of <see cref="NumericRangeResolution"/> for deserialization. </summary>
         internal NumericRangeResolution()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BaseResolution PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<NumericRangeResolution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -94,7 +94,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BaseResolution JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<NumericRangeResolution>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

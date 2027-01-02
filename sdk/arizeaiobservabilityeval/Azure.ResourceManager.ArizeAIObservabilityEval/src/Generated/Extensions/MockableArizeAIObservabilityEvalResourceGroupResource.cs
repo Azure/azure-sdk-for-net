@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Mocking
         {
         }
 
-        /// <summary> Gets a collection of ArizeAIObservabilityEvalOrganizations in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of ArizeAIObservabilityEvalOrganizations and their operations over a ArizeAIObservabilityEvalOrganizationResource. </returns>
-        public virtual ArizeAIObservabilityEvalOrganizationCollection GetArizeAIObservabilityEvalOrganizations()
+        /// <summary> Gets a collection of OrganizationResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of OrganizationResources and their operations over a OrganizationResource. </returns>
+        public virtual OrganizationResourceCollection GetOrganizationResources()
         {
-            return GetCachedClient(client => new ArizeAIObservabilityEvalOrganizationCollection(client, Id));
+            return GetCachedClient(client => new OrganizationResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="organizationname"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="organizationname"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ArizeAIObservabilityEvalOrganizationResource>> GetArizeAIObservabilityEvalOrganizationAsync(string organizationname, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OrganizationResource>> GetOrganizationResourceAsync(string organizationname, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(organizationname, nameof(organizationname));
 
-            return await GetArizeAIObservabilityEvalOrganizations().GetAsync(organizationname, cancellationToken).ConfigureAwait(false);
+            return await GetOrganizationResources().GetAsync(organizationname, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.ArizeAIObservabilityEval.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="organizationname"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="organizationname"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ArizeAIObservabilityEvalOrganizationResource> GetArizeAIObservabilityEvalOrganization(string organizationname, CancellationToken cancellationToken = default)
+        public virtual Response<OrganizationResource> GetOrganizationResource(string organizationname, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(organizationname, nameof(organizationname));
 
-            return GetArizeAIObservabilityEvalOrganizations().Get(organizationname, cancellationToken);
+            return GetOrganizationResources().Get(organizationname, cancellationToken);
         }
     }
 }

@@ -21,19 +21,19 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="timeframe"> The time frame for pulling data for the export. If custom, then a specific time period must be provided. </param>
         public ExportDefinition(ExportType exportType, TimeframeType timeframe)
         {
-            ExportType = exportType;
+            Type = exportType;
             Timeframe = timeframe;
         }
 
         /// <summary> Initializes a new instance of <see cref="ExportDefinition"/>. </summary>
-        /// <param name="exportType"> The type of the export. Note that 'Usage' is equivalent to 'ActualCost' and is applicable to exports that do not yet provide data for charges or amortization for service reservations. </param>
+        /// <param name="type"> The type of the export. Note that 'Usage' is equivalent to 'ActualCost' and is applicable to exports that do not yet provide data for charges or amortization for service reservations. </param>
         /// <param name="timeframe"> The time frame for pulling data for the export. If custom, then a specific time period must be provided. </param>
         /// <param name="timePeriod"> Has time period for pulling data for the export. </param>
         /// <param name="dataSet"> The definition for data in the export. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExportDefinition(ExportType exportType, TimeframeType timeframe, ExportTimePeriod timePeriod, ExportDataset dataSet, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExportDefinition(ExportType @type, TimeframeType timeframe, ExportTimePeriod timePeriod, ExportDataset dataSet, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ExportType = exportType;
+            Type = @type;
             Timeframe = timeframe;
             TimePeriod = timePeriod;
             DataSet = dataSet;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The type of the export. Note that 'Usage' is equivalent to 'ActualCost' and is applicable to exports that do not yet provide data for charges or amortization for service reservations. </summary>
-        public ExportType ExportType { get; set; }
+        public ExportType Type { get; set; }
 
         /// <summary> The time frame for pulling data for the export. If custom, then a specific time period must be provided. </summary>
         public TimeframeType Timeframe { get; set; }

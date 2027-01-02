@@ -9,7 +9,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     internal static partial class Argument
     {

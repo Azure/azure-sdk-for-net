@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Initializes a new instance of <see cref="DomainResourceList"/>. </summary>
         /// <param name="value"> The DomainResource items on this page. </param>
-        internal DomainResourceList(IEnumerable<CommunicationDomainResourceData> value)
+        internal DomainResourceList(IEnumerable<DomainResourceData> value)
         {
             Value = value.ToList();
         }
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="value"> The DomainResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DomainResourceList(IList<CommunicationDomainResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DomainResourceList(IList<DomainResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> The DomainResource items on this page. </summary>
         [WirePath("value")]
-        public IList<CommunicationDomainResourceData> Value { get; }
+        public IList<DomainResourceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         [WirePath("nextLink")]

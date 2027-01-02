@@ -19,7 +19,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Initializes a new instance of <see cref="DocumentWarning"/>. </summary>
         /// <param name="code"> Warning code. </param>
         /// <param name="message"> Warning message. </param>
-        internal DocumentWarning(WarningCode code, string message)
+        internal DocumentWarning(WarningCodeValue code, string message)
         {
             Code = code;
             Message = message;
@@ -30,7 +30,7 @@ namespace Azure.AI.Language.Text
         /// <param name="message"> Warning message. </param>
         /// <param name="targetRef"> A JSON pointer reference indicating the target object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentWarning(WarningCode code, string message, string targetRef, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentWarning(WarningCodeValue code, string message, string targetRef, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Code = code;
             Message = message;
@@ -39,7 +39,7 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> Warning code. </summary>
-        public WarningCode Code { get; }
+        public WarningCodeValue Code { get; }
 
         /// <summary> Warning message. </summary>
         public string Message { get; }

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.BillingBenefits;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
@@ -105,15 +104,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("commitment"u8);
                 writer.WriteObjectValue(Commitment, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(EffectOn))
+            if (options.Format != "W" && Optional.IsDefined(EffectiveOn))
             {
                 writer.WritePropertyName("effectiveDateTime"u8);
-                writer.WriteStringValue(EffectOn.Value, "O");
+                writer.WriteStringValue(EffectiveOn.Value, "O");
             }
-            if (Optional.IsDefined(IsRenewed))
+            if (Optional.IsDefined(Renew))
             {
                 writer.WritePropertyName("renew"u8);
-                writer.WriteBooleanValue(IsRenewed.Value);
+                writer.WriteBooleanValue(Renew.Value);
             }
             if (Optional.IsDefined(AppliedScopeProperties))
             {
@@ -163,14 +162,14 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string displayName = default;
-            ResourceIdentifier billingScopeId = default;
-            BillingBenefitsTerm? term = default;
-            BillingBenefitsBillingPlan? billingPlan = default;
-            BillingBenefitsAppliedScopeType? appliedScopeType = default;
-            BillingBenefitsCommitment commitment = default;
-            DateTimeOffset? effectOn = default;
-            bool? isRenewed = default;
-            BillingBenefitsAppliedScopeProperties appliedScopeProperties = default;
+            string billingScopeId = default;
+            Term? term = default;
+            BillingPlan? billingPlan = default;
+            AppliedScopeType? appliedScopeType = default;
+            Commitment commitment = default;
+            DateTimeOffset? effectiveOn = default;
+            bool? renew = default;
+            AppliedScopeProperties appliedScopeProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -181,11 +180,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 }
                 if (prop.NameEquals("billingScopeId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    billingScopeId = new ResourceIdentifier(prop.Value.GetString());
+                    billingScopeId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("term"u8))
@@ -194,7 +189,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    term = new BillingBenefitsTerm(prop.Value.GetString());
+                    term = new Term(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingPlan"u8))
@@ -203,7 +198,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    billingPlan = new BillingBenefitsBillingPlan(prop.Value.GetString());
+                    billingPlan = new BillingPlan(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("appliedScopeType"u8))
@@ -212,7 +207,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    appliedScopeType = new BillingBenefitsAppliedScopeType(prop.Value.GetString());
+                    appliedScopeType = new AppliedScopeType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("commitment"u8))
@@ -221,7 +216,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    commitment = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    commitment = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("effectiveDateTime"u8))
@@ -230,7 +225,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    effectOn = prop.Value.GetDateTimeOffset("O");
+                    effectiveOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("renew"u8))
@@ -239,7 +234,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    isRenewed = prop.Value.GetBoolean();
+                    renew = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("appliedScopeProperties"u8))
@@ -248,7 +243,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    appliedScopeProperties = BillingBenefitsAppliedScopeProperties.DeserializeBillingBenefitsAppliedScopeProperties(prop.Value, options);
+                    appliedScopeProperties = AppliedScopeProperties.DeserializeAppliedScopeProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -263,8 +258,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 billingPlan,
                 appliedScopeType,
                 commitment,
-                effectOn,
-                isRenewed,
+                effectiveOn,
+                renew,
                 appliedScopeProperties,
                 additionalBinaryDataProperties);
         }

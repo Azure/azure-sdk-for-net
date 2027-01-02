@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (Optional.IsDefined(WebHookUri))
             {
                 writer.WritePropertyName("webHookUrl"u8);
-                writer.WriteStringValue(WebHookUri.AbsoluteUri);
+                writer.WriteStringValue(WebHookUri);
             }
             if (Optional.IsDefined(EmailRecipient))
             {
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("events"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabNotificationChannelEvent item in Events)
+                foreach (Event item in Events)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -161,24 +161,20 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            Uri webHookUri = default;
+            string webHookUri = default;
             string emailRecipient = default;
             string notificationLocale = default;
             string description = default;
-            IList<DevTestLabNotificationChannelEvent> events = default;
+            IList<Event> events = default;
             DateTimeOffset? createdOn = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("webHookUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    webHookUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    webHookUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("emailRecipient"u8))
@@ -202,10 +198,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabNotificationChannelEvent> array = new List<DevTestLabNotificationChannelEvent>();
+                    List<Event> array = new List<Event>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabNotificationChannelEvent.DeserializeDevTestLabNotificationChannelEvent(item, options));
+                        array.Add(Event.DeserializeEvent(item, options));
                     }
                     events = array;
                     continue;
@@ -226,11 +222,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -243,7 +235,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 emailRecipient,
                 notificationLocale,
                 description,
-                events ?? new ChangeTrackingList<DevTestLabNotificationChannelEvent>(),
+                events ?? new ChangeTrackingList<Event>(),
                 createdOn,
                 provisioningState,
                 uniqueIdentifier,

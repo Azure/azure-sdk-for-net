@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of the devcenter. These properties can be updated after the resource has been created. </summary>
-    internal partial class DevCenterUpdateProperties
+    public partial class DevCenterUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         internal DevBoxProvisioningSettings DevBoxProvisioningSettings { get; set; }
 
         /// <summary> All Customer-managed key encryption properties for the resource. </summary>
-        public DevCenterCustomerManagedKeyEncryption CustomerManagedKeyEncryption
+        public CustomerManagedKeyEncryption CustomerManagedKeyEncryption
         {
             get
             {
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Whether project catalogs associated with projects in this dev center can be configured to sync catalog items. </summary>
-        public DevCenterCatalogItemSyncEnableStatus? CatalogItemSyncEnableStatus
+        public CatalogItemSyncEnableStatus? CatalogItemSyncEnableStatus
         {
             get
             {
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Indicates whether pools in this Dev Center can use Microsoft Hosted Networks. Defaults to Enabled if not set. </summary>
-        public DevCenterMicrosoftHostedNetworkEnableStatus? MicrosoftHostedNetworkEnableStatus
+        public MicrosoftHostedNetworkEnableStatus? MicrosoftHostedNetworkEnableStatus
         {
             get
             {
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Indicates whether to install the Azure Monitor Agent service on Dev Boxes that belong to this dev center. </summary>
-        public DevCenterInstallAzureMonitorAgentEnableStatus? DevBoxProvisioningInstallAzureMonitorAgentEnableStatus
+        public InstallAzureMonitorAgentEnableStatus? DevBoxProvisioningInstallAzureMonitorAgentEnableStatus
         {
             get
             {

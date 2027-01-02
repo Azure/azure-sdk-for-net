@@ -24,17 +24,17 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <summary> Initializes a new instance of <see cref="EvidenceFileDownloadResult"/>. </summary>
         /// <param name="evidenceFile"> The uri of evidence file. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EvidenceFileDownloadResult(EvidenceFileUrlInfo evidenceFile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EvidenceFileDownloadResult(EvidenceFileDownloadResponseEvidenceFile evidenceFile, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EvidenceFile = evidenceFile;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The uri of evidence file. </summary>
-        internal EvidenceFileUrlInfo EvidenceFile { get; }
+        internal EvidenceFileDownloadResponseEvidenceFile EvidenceFile { get; }
 
         /// <summary> The url of evidence file. </summary>
-        public Uri EvidenceFileUri
+        public string EvidenceFileUri
         {
             get
             {

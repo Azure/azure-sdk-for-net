@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AssetUpdateProperties"/>. </summary>
-        /// <param name="isEnabled"> Enabled/Disabled status of the asset. </param>
+        /// <param name="enabled"> Enabled/Disabled status of the asset. </param>
         /// <param name="displayName"> Human-readable display name. </param>
         /// <param name="description"> Human-readable description of the asset. </param>
         /// <param name="manufacturer"> Asset manufacturer name. </param>
@@ -45,9 +45,9 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="datasets"> Array of datasets that are part of the asset. Each dataset describes the data points that make up the set. </param>
         /// <param name="events"> Array of events that are part of the asset. Each event can have per-event configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AssetUpdateProperties(bool? isEnabled, string displayName, string description, string manufacturer, Uri manufacturerUri, string model, string productCode, string hardwareRevision, string softwareRevision, Uri documentationUri, string serialNumber, IDictionary<string, BinaryData> attributes, string defaultDatasetsConfiguration, string defaultEventsConfiguration, DeviceRegistryTopic defaultTopic, IList<DeviceRegistryDataset> datasets, IList<DeviceRegistryEvent> events, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AssetUpdateProperties(bool? enabled, string displayName, string description, string manufacturer, Uri manufacturerUri, string model, string productCode, string hardwareRevision, string softwareRevision, Uri documentationUri, string serialNumber, IDictionary<string, BinaryData> attributes, string defaultDatasetsConfiguration, string defaultEventsConfiguration, DeviceRegistryTopic defaultTopic, IList<DeviceRegistryDataset> datasets, IList<DeviceRegistryEvent> events, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             DisplayName = displayName;
             Description = description;
             Manufacturer = manufacturer;
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         }
 
         /// <summary> Enabled/Disabled status of the asset. </summary>
-        public bool? IsEnabled { get; set; }
+        public bool? Enabled { get; set; }
 
         /// <summary> Human-readable display name. </summary>
         public string DisplayName { get; set; }

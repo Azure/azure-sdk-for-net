@@ -39,63 +39,63 @@ namespace Azure.ResourceManager.ArtifactSigning
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ArtifactSigningAccountResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="CodeSigningAccountResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningArmClient.GetArtifactSigningAccountResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningArmClient.GetCodeSigningAccountResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ArtifactSigningAccountResource"/> object. </returns>
-        public static ArtifactSigningAccountResource GetArtifactSigningAccountResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CodeSigningAccountResource"/> object. </returns>
+        public static CodeSigningAccountResource GetCodeSigningAccountResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableArtifactSigningArmClient(client).GetArtifactSigningAccountResource(id);
+            return GetMockableArtifactSigningArmClient(client).GetCodeSigningAccountResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="ArtifactSigningCertificateProfileResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="CertificateProfileResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningArmClient.GetArtifactSigningCertificateProfileResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningArmClient.GetCertificateProfileResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="ArtifactSigningCertificateProfileResource"/> object. </returns>
-        public static ArtifactSigningCertificateProfileResource GetArtifactSigningCertificateProfileResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CertificateProfileResource"/> object. </returns>
+        public static CertificateProfileResource GetCertificateProfileResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableArtifactSigningArmClient(client).GetArtifactSigningCertificateProfileResource(id);
+            return GetMockableArtifactSigningArmClient(client).GetCertificateProfileResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of ArtifactSigningAccounts in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of CodeSigningAccounts in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningResourceGroupResource.GetArtifactSigningAccounts()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningResourceGroupResource.GetCodeSigningAccounts()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of ArtifactSigningAccounts and their operations over a ArtifactSigningAccountResource. </returns>
-        public static ArtifactSigningAccountCollection GetArtifactSigningAccounts(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of CodeSigningAccounts and their operations over a CodeSigningAccountResource. </returns>
+        public static CodeSigningAccountCollection GetCodeSigningAccounts(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableArtifactSigningResourceGroupResource(resourceGroupResource).GetArtifactSigningAccounts();
+            return GetMockableArtifactSigningResourceGroupResource(resourceGroupResource).GetCodeSigningAccounts();
         }
 
         /// <summary>
         /// Get an artifact Signing Account.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningResourceGroupResource.GetArtifactSigningAccountAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningResourceGroupResource.GetCodeSigningAccountAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -103,18 +103,18 @@ namespace Azure.ResourceManager.ArtifactSigning
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<ArtifactSigningAccountResource>> GetArtifactSigningAccountAsync(this ResourceGroupResource resourceGroupResource, string accountName, CancellationToken cancellationToken = default)
+        public static async Task<Response<CodeSigningAccountResource>> GetCodeSigningAccountAsync(this ResourceGroupResource resourceGroupResource, string accountName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableArtifactSigningResourceGroupResource(resourceGroupResource).GetArtifactSigningAccountAsync(accountName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableArtifactSigningResourceGroupResource(resourceGroupResource).GetCodeSigningAccountAsync(accountName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get an artifact Signing Account.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningResourceGroupResource.GetArtifactSigningAccount(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningResourceGroupResource.GetCodeSigningAccount(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -122,83 +122,83 @@ namespace Azure.ResourceManager.ArtifactSigning
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<ArtifactSigningAccountResource> GetArtifactSigningAccount(this ResourceGroupResource resourceGroupResource, string accountName, CancellationToken cancellationToken = default)
+        public static Response<CodeSigningAccountResource> GetCodeSigningAccount(this ResourceGroupResource resourceGroupResource, string accountName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableArtifactSigningResourceGroupResource(resourceGroupResource).GetArtifactSigningAccount(accountName, cancellationToken);
+            return GetMockableArtifactSigningResourceGroupResource(resourceGroupResource).GetCodeSigningAccount(accountName, cancellationToken);
         }
 
         /// <summary>
         /// Lists artifact signing accounts within a subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccountsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.GetCodeSigningAccountsAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ArtifactSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ArtifactSigningAccountResource> GetArtifactSigningAccountsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CodeSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<CodeSigningAccountResource> GetCodeSigningAccountsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableArtifactSigningSubscriptionResource(subscriptionResource).GetArtifactSigningAccountsAsync(cancellationToken);
+            return GetMockableArtifactSigningSubscriptionResource(subscriptionResource).GetCodeSigningAccountsAsync(cancellationToken);
         }
 
         /// <summary>
         /// Lists artifact signing accounts within a subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.GetArtifactSigningAccounts(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.GetCodeSigningAccounts(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="ArtifactSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ArtifactSigningAccountResource> GetArtifactSigningAccounts(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CodeSigningAccountResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<CodeSigningAccountResource> GetCodeSigningAccounts(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableArtifactSigningSubscriptionResource(subscriptionResource).GetArtifactSigningAccounts(cancellationToken);
+            return GetMockableArtifactSigningSubscriptionResource(subscriptionResource).GetCodeSigningAccounts(cancellationToken);
         }
 
         /// <summary>
         /// Checks if the artifact signing account name is valid and is not already in use.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.CheckArtifactSigningAccountNameAvailabilityAsync(ArtifactSigningAccountNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.CheckNameAvailabilityAsync(Models.CheckNameAvailability, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="content"> The CheckAvailability request. </param>
+        /// <param name="body"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<ArtifactSigningAccountNameAvailabilityResult>> CheckArtifactSigningAccountNameAvailabilityAsync(this SubscriptionResource subscriptionResource, ArtifactSigningAccountNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(this SubscriptionResource subscriptionResource, CheckNameAvailability body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableArtifactSigningSubscriptionResource(subscriptionResource).CheckArtifactSigningAccountNameAvailabilityAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableArtifactSigningSubscriptionResource(subscriptionResource).CheckNameAvailabilityAsync(body, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Checks if the artifact signing account name is valid and is not already in use.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.CheckArtifactSigningAccountNameAvailability(ArtifactSigningAccountNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableArtifactSigningSubscriptionResource.CheckNameAvailability(Models.CheckNameAvailability, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
-        /// <param name="content"> The CheckAvailability request. </param>
+        /// <param name="body"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<ArtifactSigningAccountNameAvailabilityResult> CheckArtifactSigningAccountNameAvailability(this SubscriptionResource subscriptionResource, ArtifactSigningAccountNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static Response<CheckNameAvailabilityResult> CheckNameAvailability(this SubscriptionResource subscriptionResource, CheckNameAvailability body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableArtifactSigningSubscriptionResource(subscriptionResource).CheckArtifactSigningAccountNameAvailability(content, cancellationToken);
+            return GetMockableArtifactSigningSubscriptionResource(subscriptionResource).CheckNameAvailability(body, cancellationToken);
         }
     }
 }

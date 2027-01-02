@@ -20,24 +20,24 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Initializes a new instance of <see cref="TranscriptConversationItem"/>. </summary>
         /// <param name="id"> The ID of a conversation item. </param>
         /// <param name="participantId"> The participant ID of a conversation item. </param>
-        /// <param name="inverseTextNormalized"> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </param>
-        /// <param name="maskedInverseTextNormalized"> Inverse-text-normalized format with profanity masking applied. </param>
+        /// <param name="itn"> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </param>
+        /// <param name="maskedItn"> Inverse-text-normalized format with profanity masking applied. </param>
         /// <param name="text"> Display form of the recognized text from the speech-to-text API, with punctuation and capitalization added. </param>
         /// <param name="lexical"> Lexical form of the recognized text from the speech-to-text API, with the actual words recognized. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="participantId"/>, <paramref name="inverseTextNormalized"/>, <paramref name="maskedInverseTextNormalized"/>, <paramref name="text"/> or <paramref name="lexical"/> is null. </exception>
-        public TranscriptConversationItem(string id, string participantId, string inverseTextNormalized, string maskedInverseTextNormalized, string text, string lexical)
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="participantId"/>, <paramref name="itn"/>, <paramref name="maskedItn"/>, <paramref name="text"/> or <paramref name="lexical"/> is null. </exception>
+        public TranscriptConversationItem(string id, string participantId, string itn, string maskedItn, string text, string lexical)
         {
             Argument.AssertNotNull(id, nameof(id));
             Argument.AssertNotNull(participantId, nameof(participantId));
-            Argument.AssertNotNull(inverseTextNormalized, nameof(inverseTextNormalized));
-            Argument.AssertNotNull(maskedInverseTextNormalized, nameof(maskedInverseTextNormalized));
+            Argument.AssertNotNull(itn, nameof(itn));
+            Argument.AssertNotNull(maskedItn, nameof(maskedItn));
             Argument.AssertNotNull(text, nameof(text));
             Argument.AssertNotNull(lexical, nameof(lexical));
 
             Id = id;
             ParticipantId = participantId;
-            InverseTextNormalized = inverseTextNormalized;
-            MaskedInverseTextNormalized = maskedInverseTextNormalized;
+            Itn = itn;
+            MaskedItn = maskedItn;
             Text = text;
             Lexical = lexical;
             WordLevelTimings = new ChangeTrackingList<WordLevelTiming>();
@@ -49,22 +49,22 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="language"> The override language of a conversation item in BCP 47 language representation. </param>
         /// <param name="modality"> Enumeration of supported conversational modalities. </param>
         /// <param name="role"> Role of the participant. </param>
-        /// <param name="inverseTextNormalized"> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </param>
-        /// <param name="maskedInverseTextNormalized"> Inverse-text-normalized format with profanity masking applied. </param>
+        /// <param name="itn"> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </param>
+        /// <param name="maskedItn"> Inverse-text-normalized format with profanity masking applied. </param>
         /// <param name="text"> Display form of the recognized text from the speech-to-text API, with punctuation and capitalization added. </param>
         /// <param name="lexical"> Lexical form of the recognized text from the speech-to-text API, with the actual words recognized. </param>
         /// <param name="wordLevelTimings"> List of word-level audio timing information. </param>
         /// <param name="conversationItemLevelTiming"> Audio timing at the conversation item level. This still can help with AI quality if word-level audio timings are not available. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TranscriptConversationItem(string id, string participantId, string language, InputModality? modality, ParticipantRole? role, string inverseTextNormalized, string maskedInverseTextNormalized, string text, string lexical, IList<WordLevelTiming> wordLevelTimings, ConversationItemLevelTiming conversationItemLevelTiming, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TranscriptConversationItem(string id, string participantId, string language, InputModality? modality, Role? role, string itn, string maskedItn, string text, string lexical, IList<WordLevelTiming> wordLevelTimings, ConversationItemLevelTiming conversationItemLevelTiming, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             ParticipantId = participantId;
             Language = language;
             Modality = modality;
             Role = role;
-            InverseTextNormalized = inverseTextNormalized;
-            MaskedInverseTextNormalized = maskedInverseTextNormalized;
+            Itn = itn;
+            MaskedItn = maskedItn;
             Text = text;
             Lexical = lexical;
             WordLevelTimings = wordLevelTimings;
@@ -85,13 +85,13 @@ namespace Azure.AI.Language.Conversations.Models
         public InputModality? Modality { get; set; }
 
         /// <summary> Role of the participant. </summary>
-        public ParticipantRole? Role { get; set; }
+        public Role? Role { get; set; }
 
         /// <summary> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </summary>
-        public string InverseTextNormalized { get; }
+        public string Itn { get; }
 
         /// <summary> Inverse-text-normalized format with profanity masking applied. </summary>
-        public string MaskedInverseTextNormalized { get; }
+        public string MaskedItn { get; }
 
         /// <summary> Display form of the recognized text from the speech-to-text API, with punctuation and capitalization added. </summary>
         public string Text { get; }

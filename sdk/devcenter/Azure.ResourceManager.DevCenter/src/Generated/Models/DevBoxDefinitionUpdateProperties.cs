@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Dev Box definition. These properties can be updated after the resource has been created. </summary>
-    internal partial class DevBoxDefinitionUpdateProperties
+    public partial class DevBoxDefinitionUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="osStorageType"> The storage type used for the Operating System disk of Dev Boxes created using this definition. </param>
         /// <param name="hibernateSupport"> Indicates whether Dev Boxes created with this definition are capable of hibernation. Not all images are capable of supporting hibernation. To find out more see https://aka.ms/devbox/hibernate. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevBoxDefinitionUpdateProperties(DevCenterImageReference imageReference, DevCenterSku sku, string osStorageType, DevCenterHibernateSupport? hibernateSupport, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DevBoxDefinitionUpdateProperties(ImageReference imageReference, DevCenterSku sku, string osStorageType, HibernateSupport? hibernateSupport, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ImageReference = imageReference;
             Sku = sku;
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Image reference information. </summary>
-        public DevCenterImageReference ImageReference { get; set; }
+        public ImageReference ImageReference { get; set; }
 
         /// <summary> The SKU for Dev Boxes created using this definition. </summary>
         public DevCenterSku Sku { get; set; }
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public string OSStorageType { get; set; }
 
         /// <summary> Indicates whether Dev Boxes created with this definition are capable of hibernation. Not all images are capable of supporting hibernation. To find out more see https://aka.ms/devbox/hibernate. </summary>
-        public DevCenterHibernateSupport? HibernateSupport { get; set; }
+        public HibernateSupport? HibernateSupport { get; set; }
     }
 }

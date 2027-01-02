@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <summary> Initializes a new instance of <see cref="AvailabilityGroupListenerProperties"/>. </summary>
         public AvailabilityGroupListenerProperties()
         {
-            LoadBalancerConfigurations = new ChangeTrackingList<AvailabilityGroupListenerLoadBalancerConfiguration>();
+            LoadBalancerConfigurations = new ChangeTrackingList<LoadBalancerConfiguration>();
             MultiSubnetIPConfigurations = new ChangeTrackingList<MultiSubnetIPConfiguration>();
         }
 
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         /// <param name="port"> Listener port. </param>
         /// <param name="availabilityGroupConfiguration"> Availability Group configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AvailabilityGroupListenerProperties(string provisioningState, string availabilityGroupName, IList<AvailabilityGroupListenerLoadBalancerConfiguration> loadBalancerConfigurations, IList<MultiSubnetIPConfiguration> multiSubnetIPConfigurations, bool? createDefaultAvailabilityGroupIfNotExist, int? port, AvailabilityGroupConfiguration availabilityGroupConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AvailabilityGroupListenerProperties(string provisioningState, string availabilityGroupName, IList<LoadBalancerConfiguration> loadBalancerConfigurations, IList<MultiSubnetIPConfiguration> multiSubnetIPConfigurations, bool? createDefaultAvailabilityGroupIfNotExist, int? port, AgConfiguration availabilityGroupConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             AvailabilityGroupName = availabilityGroupName;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public string AvailabilityGroupName { get; set; }
 
         /// <summary> List of load balancer configurations for an availability group listener. </summary>
-        public IList<AvailabilityGroupListenerLoadBalancerConfiguration> LoadBalancerConfigurations { get; } = new ChangeTrackingList<AvailabilityGroupListenerLoadBalancerConfiguration>();
+        public IList<LoadBalancerConfiguration> LoadBalancerConfigurations { get; } = new ChangeTrackingList<LoadBalancerConfiguration>();
 
         /// <summary> List of multi subnet IP configurations for an AG listener. </summary>
         public IList<MultiSubnetIPConfiguration> MultiSubnetIPConfigurations { get; } = new ChangeTrackingList<MultiSubnetIPConfiguration>();
@@ -64,16 +64,16 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Models
         public int? Port { get; set; }
 
         /// <summary> Availability Group configuration. </summary>
-        internal AvailabilityGroupConfiguration AvailabilityGroupConfiguration { get; set; }
+        internal AgConfiguration AvailabilityGroupConfiguration { get; set; }
 
         /// <summary> Replica configurations. </summary>
-        public IList<AvailabilityGroupReplica> AvailabilityGroupReplicas
+        public IList<AgReplica> AvailabilityGroupReplicas
         {
             get
             {
                 if (AvailabilityGroupConfiguration is null)
                 {
-                    AvailabilityGroupConfiguration = new AvailabilityGroupConfiguration();
+                    AvailabilityGroupConfiguration = new AgConfiguration();
                 }
                 return AvailabilityGroupConfiguration.Replicas;
             }

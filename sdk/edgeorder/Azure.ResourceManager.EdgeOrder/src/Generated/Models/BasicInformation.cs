@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="BasicInformation"/>. </summary>
         internal BasicInformation()
         {
-            ImageInformation = new ChangeTrackingList<EdgeOrderProductImageInformation>();
+            ImageInformation = new ChangeTrackingList<ImageInformation>();
         }
 
         /// <summary> Initializes a new instance of <see cref="BasicInformation"/>. </summary>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
         /// <param name="fulfilledBy"> The entity responsible for fulfillment of the item at the given hierarchy level. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BasicInformation(string displayName, ProductDescription description, IReadOnlyList<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BasicInformation(string displayName, Description description, IReadOnlyList<ImageInformation> imageInformation, CostInformation costInformation, AvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, FulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             Description = description;
@@ -48,21 +48,21 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         public string DisplayName { get; }
 
         /// <summary> Description related to the product system. </summary>
-        public ProductDescription Description { get; }
+        public Description Description { get; }
 
         /// <summary> Image information for the product system. </summary>
-        public IReadOnlyList<EdgeOrderProductImageInformation> ImageInformation { get; } = new ChangeTrackingList<EdgeOrderProductImageInformation>();
+        public IReadOnlyList<ImageInformation> ImageInformation { get; } = new ChangeTrackingList<ImageInformation>();
 
         /// <summary> Cost information for the product system. </summary>
-        public EdgeOrderProductCostInformation CostInformation { get; }
+        public CostInformation CostInformation { get; }
 
         /// <summary> Availability information of the product system. </summary>
-        public ProductAvailabilityInformation AvailabilityInformation { get; }
+        public AvailabilityInformation AvailabilityInformation { get; }
 
         /// <summary> Hierarchy information of a product. </summary>
         public HierarchyInformation HierarchyInformation { get; }
 
         /// <summary> The entity responsible for fulfillment of the item at the given hierarchy level. </summary>
-        public EdgeOrderFulfillmentType? FulfilledBy { get; }
+        public FulfillmentType? FulfilledBy { get; }
     }
 }

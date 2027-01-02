@@ -184,11 +184,11 @@ namespace Azure.ResourceManager.BillingBenefits
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            BillingBenefitsDiscountProperties properties = default;
+            DiscountProperties properties = default;
             string managedBy = default;
             string kind = default;
             string eTag = default;
-            BillingBenefitsManagedServiceIdentity identity = default;
+            Models.ManagedServiceIdentity identity = default;
             BillingBenefitsSku sku = default;
             BillingBenefitsPlan plan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     {
                         continue;
                     }
-                    properties = BillingBenefitsDiscountProperties.DeserializeBillingBenefitsDiscountProperties(prop.Value, options);
+                    properties = DiscountProperties.DeserializeDiscountProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("managedBy"u8))
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     {
                         continue;
                     }
-                    identity = BillingBenefitsManagedServiceIdentity.DeserializeBillingBenefitsManagedServiceIdentity(prop.Value, options);
+                    identity = Models.ManagedServiceIdentity.DeserializeManagedServiceIdentity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))

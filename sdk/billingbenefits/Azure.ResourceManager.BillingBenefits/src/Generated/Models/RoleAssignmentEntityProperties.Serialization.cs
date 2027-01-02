@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.BillingBenefits;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
@@ -133,8 +132,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string principalId = default;
-            ResourceIdentifier roleDefinitionId = default;
-            ResourceIdentifier scope = default;
+            string roleDefinitionId = default;
+            string scope = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,20 +144,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 }
                 if (prop.NameEquals("roleDefinitionId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    roleDefinitionId = new ResourceIdentifier(prop.Value.GetString());
+                    roleDefinitionId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("scope"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    scope = new ResourceIdentifier(prop.Value.GetString());
+                    scope = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

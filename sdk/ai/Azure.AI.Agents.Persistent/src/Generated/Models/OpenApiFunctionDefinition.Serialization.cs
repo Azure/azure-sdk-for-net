@@ -95,7 +95,7 @@ namespace Azure.AI.Agents.Persistent
             }
 #endif
             writer.WritePropertyName("auth"u8);
-            writer.WriteObjectValue(OpenApiAuthentication, options);
+            writer.WriteObjectValue(Auth, options);
             if (Optional.IsCollectionDefined(DefaultParams))
             {
                 writer.WritePropertyName("default_params"u8);
@@ -115,7 +115,7 @@ namespace Azure.AI.Agents.Persistent
             {
                 writer.WritePropertyName("functions"u8);
                 writer.WriteStartArray();
-                foreach (InternalFunctionDefinition item in Functions)
+                foreach (FunctionDefinition item in Functions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -166,9 +166,9 @@ namespace Azure.AI.Agents.Persistent
             string name = default;
             string description = default;
             BinaryData spec = default;
-            OpenApiAuthDetails openApiAuthentication = default;
+            OpenApiAuthDetails auth = default;
             IList<string> defaultParams = default;
-            IList<InternalFunctionDefinition> functions = default;
+            IList<FunctionDefinition> functions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -189,7 +189,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("auth"u8))
                 {
-                    openApiAuthentication = OpenApiAuthDetails.DeserializeOpenApiAuthDetails(prop.Value, options);
+                    auth = OpenApiAuthDetails.DeserializeOpenApiAuthDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("default_params"u8))
@@ -219,10 +219,10 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    List<InternalFunctionDefinition> array = new List<InternalFunctionDefinition>();
+                    List<FunctionDefinition> array = new List<FunctionDefinition>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(InternalFunctionDefinition.DeserializeInternalFunctionDefinition(item, options));
+                        array.Add(FunctionDefinition.DeserializeFunctionDefinition(item, options));
                     }
                     functions = array;
                     continue;
@@ -236,9 +236,9 @@ namespace Azure.AI.Agents.Persistent
                 name,
                 description,
                 spec,
-                openApiAuthentication,
+                auth,
                 defaultParams ?? new ChangeTrackingList<string>(),
-                functions ?? new ChangeTrackingList<InternalFunctionDefinition>(),
+                functions ?? new ChangeTrackingList<FunctionDefinition>(),
                 additionalBinaryDataProperties);
         }
     }

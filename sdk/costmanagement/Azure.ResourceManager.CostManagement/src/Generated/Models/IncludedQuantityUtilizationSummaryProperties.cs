@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.CostManagement.Models
     internal partial class IncludedQuantityUtilizationSummaryProperties : BenefitUtilizationSummaryProperties
     {
         /// <summary> Initializes a new instance of <see cref="IncludedQuantityUtilizationSummaryProperties"/>. </summary>
-        public IncludedQuantityUtilizationSummaryProperties()
+        internal IncludedQuantityUtilizationSummaryProperties()
         {
         }
 
@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="usageOn"> Date corresponding to the utilization summary record. If the grain of data is monthly, value for this field will be first day of the month. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="utilizationPercentage"> This is the utilized percentage for the benefit ID. </param>
-        internal IncludedQuantityUtilizationSummaryProperties(string armSkuName, string benefitId, string benefitOrderId, BillingAccountBenefitKind? benefitType, DateTimeOffset? usageOn, IDictionary<string, BinaryData> additionalBinaryDataProperties, decimal? utilizationPercentage) : base(armSkuName, benefitId, benefitOrderId, benefitType, usageOn, additionalBinaryDataProperties)
+        internal IncludedQuantityUtilizationSummaryProperties(string armSkuName, string benefitId, string benefitOrderId, BenefitKind? benefitType, DateTimeOffset? usageOn, IDictionary<string, BinaryData> additionalBinaryDataProperties, decimal? utilizationPercentage) : base(armSkuName, benefitId, benefitOrderId, benefitType, usageOn, additionalBinaryDataProperties)
         {
             UtilizationPercentage = utilizationPercentage;
         }

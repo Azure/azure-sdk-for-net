@@ -16,7 +16,7 @@ namespace Azure.Provisioning.MySql
         private BicepValue<string> _name;
         private BicepValue<string> _defaultSku;
         private BicepValue<int> _defaultStorageSize;
-        private BicepList<MySqlFlexibleServerStorageEditionCapability> _supportedStorageEditions;
+        private BicepList<StorageEditionCapability> _supportedStorageEditions;
         private BicepList<SkuCapabilityV2> _supportedSkus;
 
         /// <summary> Creates a new ServerEditionCapabilityV2. </summary>
@@ -55,7 +55,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the SupportedStorageEditions. </summary>
-        public BicepList<MySqlFlexibleServerStorageEditionCapability> SupportedStorageEditions
+        public BicepList<StorageEditionCapability> SupportedStorageEditions
         {
             get
             {
@@ -81,7 +81,7 @@ namespace Azure.Provisioning.MySql
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isOutput: true);
             _defaultSku = DefineProperty<string>(nameof(DefaultSku), new string[] { "defaultSku" }, isOutput: true);
             _defaultStorageSize = DefineProperty<int>(nameof(DefaultStorageSize), new string[] { "defaultStorageSize" }, isOutput: true);
-            _supportedStorageEditions = DefineListProperty<MySqlFlexibleServerStorageEditionCapability>(nameof(SupportedStorageEditions), new string[] { "supportedStorageEditions" }, isOutput: true);
+            _supportedStorageEditions = DefineListProperty<StorageEditionCapability>(nameof(SupportedStorageEditions), new string[] { "supportedStorageEditions" }, isOutput: true);
             _supportedSkus = DefineListProperty<SkuCapabilityV2>(nameof(SupportedSkus), new string[] { "supportedSkus" }, isOutput: true);
             DefineAdditionalProperties();
         }

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
@@ -79,7 +78,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("orderItemIds"u8);
                 writer.WriteStartArray();
-                foreach (ResourceIdentifier item in OrderItemIds)
+                foreach (string item in OrderItemIds)
                 {
                     if (item == null)
                     {
@@ -99,7 +98,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("orderStageHistory"u8);
                 writer.WriteStartArray();
-                foreach (EdgeOrderStageDetails item in OrderStageHistory)
+                foreach (StageDetails item in OrderStageHistory)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -152,10 +151,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            IReadOnlyList<ResourceIdentifier> orderItemIds = default;
-            EdgeOrderStageDetails currentStage = default;
-            IReadOnlyList<EdgeOrderStageDetails> orderStageHistory = default;
-            EdgeOrderOrderMode? orderMode = default;
+            IReadOnlyList<string> orderItemIds = default;
+            StageDetails currentStage = default;
+            IReadOnlyList<StageDetails> orderStageHistory = default;
+            OrderMode? orderMode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -165,7 +164,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<ResourceIdentifier> array = new List<ResourceIdentifier>();
+                    List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -174,7 +173,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                         }
                         else
                         {
-                            array.Add(new ResourceIdentifier(item.GetString()));
+                            array.Add(item.GetString());
                         }
                     }
                     orderItemIds = array;
@@ -186,7 +185,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    currentStage = EdgeOrderStageDetails.DeserializeEdgeOrderStageDetails(prop.Value, options);
+                    currentStage = StageDetails.DeserializeStageDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("orderStageHistory"u8))
@@ -195,10 +194,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    List<EdgeOrderStageDetails> array = new List<EdgeOrderStageDetails>();
+                    List<StageDetails> array = new List<StageDetails>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EdgeOrderStageDetails.DeserializeEdgeOrderStageDetails(item, options));
+                        array.Add(StageDetails.DeserializeStageDetails(item, options));
                     }
                     orderStageHistory = array;
                     continue;
@@ -209,7 +208,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    orderMode = new EdgeOrderOrderMode(prop.Value.GetString());
+                    orderMode = new OrderMode(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -217,7 +216,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OrderProperties(orderItemIds ?? new ChangeTrackingList<ResourceIdentifier>(), currentStage, orderStageHistory ?? new ChangeTrackingList<EdgeOrderStageDetails>(), orderMode, additionalBinaryDataProperties);
+            return new OrderProperties(orderItemIds ?? new ChangeTrackingList<string>(), currentStage, orderStageHistory ?? new ChangeTrackingList<StageDetails>(), orderMode, additionalBinaryDataProperties);
         }
     }
 }

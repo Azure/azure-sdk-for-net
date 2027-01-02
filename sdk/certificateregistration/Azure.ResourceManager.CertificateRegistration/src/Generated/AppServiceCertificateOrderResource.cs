@@ -691,7 +691,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <param name="nameIdentifier"> Email address. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="nameIdentifier"/> is null. </exception>
-        public virtual async Task<Response> ResendRequestEmailsAsync(AppServiceDomainNameIdentifier nameIdentifier, CancellationToken cancellationToken = default)
+        public virtual async Task<Response> ResendRequestEmailsAsync(NameIdentifier nameIdentifier, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(nameIdentifier, nameof(nameIdentifier));
 
@@ -703,7 +703,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _appServiceCertificateOrdersRestClient.CreateResendRequestEmailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, AppServiceDomainNameIdentifier.ToRequestContent(nameIdentifier), context);
+                HttpMessage message = _appServiceCertificateOrdersRestClient.CreateResendRequestEmailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, NameIdentifier.ToRequestContent(nameIdentifier), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 return response;
             }
@@ -738,7 +738,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <param name="nameIdentifier"> Email address. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="nameIdentifier"/> is null. </exception>
-        public virtual Response ResendRequestEmails(AppServiceDomainNameIdentifier nameIdentifier, CancellationToken cancellationToken = default)
+        public virtual Response ResendRequestEmails(NameIdentifier nameIdentifier, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(nameIdentifier, nameof(nameIdentifier));
 
@@ -750,7 +750,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _appServiceCertificateOrdersRestClient.CreateResendRequestEmailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, AppServiceDomainNameIdentifier.ToRequestContent(nameIdentifier), context);
+                HttpMessage message = _appServiceCertificateOrdersRestClient.CreateResendRequestEmailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, NameIdentifier.ToRequestContent(nameIdentifier), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 return response;
             }
@@ -859,8 +859,8 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AppServiceCertificateEmail"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AppServiceCertificateEmail> RetrieveCertificateEmailHistoryAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CertificateEmail"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<CertificateEmail> RetrieveCertificateEmailHistoryAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -897,8 +897,8 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AppServiceCertificateEmail"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AppServiceCertificateEmail> RetrieveCertificateEmailHistory(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CertificateEmail"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<CertificateEmail> RetrieveCertificateEmailHistory(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -1103,11 +1103,11 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
         }
 
-        /// <summary> Gets a collection of AppServiceCertificates in the <see cref="AppServiceCertificateOrderResource"/>. </summary>
-        /// <returns> An object representing collection of AppServiceCertificates and their operations over a AppServiceCertificateResource. </returns>
-        public virtual AppServiceCertificateCollection GetAppServiceCertificates()
+        /// <summary> Gets a collection of AppServiceCertificateResources in the <see cref="AppServiceCertificateOrderResource"/>. </summary>
+        /// <returns> An object representing collection of AppServiceCertificateResources and their operations over a AppServiceCertificateResource. </returns>
+        public virtual AppServiceCertificateResourceCollection GetAppServiceCertificateResources()
         {
-            return GetCachedClient(client => new AppServiceCertificateCollection(client, Id));
+            return GetCachedClient(client => new AppServiceCertificateResourceCollection(client, Id));
         }
 
         /// <summary> Description for Get the certificate associated with a certificate order. </summary>
@@ -1116,11 +1116,11 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AppServiceCertificateResource>> GetAppServiceCertificateAsync(string name, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AppServiceCertificateResource>> GetAppServiceCertificateResourceAsync(string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await GetAppServiceCertificates().GetAsync(name, cancellationToken).ConfigureAwait(false);
+            return await GetAppServiceCertificateResources().GetAsync(name, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Description for Get the certificate associated with a certificate order. </summary>
@@ -1129,50 +1129,50 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AppServiceCertificateResource> GetAppServiceCertificate(string name, CancellationToken cancellationToken = default)
+        public virtual Response<AppServiceCertificateResource> GetAppServiceCertificateResource(string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return GetAppServiceCertificates().Get(name, cancellationToken);
+            return GetAppServiceCertificateResources().Get(name, cancellationToken);
         }
 
-        /// <summary> Gets a collection of AppServiceDetectors in the <see cref="AppServiceCertificateOrderResource"/>. </summary>
-        /// <returns> An object representing collection of AppServiceDetectors and their operations over a AppServiceDetectorResource. </returns>
-        public virtual AppServiceDetectorCollection GetAppServiceDetectors()
+        /// <summary> Gets a collection of DetectorResponses in the <see cref="AppServiceCertificateOrderResource"/>. </summary>
+        /// <returns> An object representing collection of DetectorResponses and their operations over a DetectorResponseResource. </returns>
+        public virtual DetectorResponseCollection GetDetectorResponses()
         {
-            return GetCachedClient(client => new AppServiceDetectorCollection(client, Id));
+            return GetCachedClient(client => new DetectorResponseCollection(client, Id));
         }
 
         /// <summary> Description for Microsoft.CertificateRegistration call to get a detector response from App Lens. </summary>
         /// <param name="detectorName"> The detector name which needs to be run. </param>
-        /// <param name="startOn"> The start time for detector response. </param>
-        /// <param name="endOn"> The end time for the detector response. </param>
+        /// <param name="startsOn"> The start time for detector response. </param>
+        /// <param name="endsOn"> The end time for the detector response. </param>
         /// <param name="timeGrain"> The time grain for the detector response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="detectorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="detectorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<AppServiceDetectorResource>> GetAppServiceDetectorAsync(string detectorName, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string timeGrain = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DetectorResponseResource>> GetDetectorResponseAsync(string detectorName, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string timeGrain = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(detectorName, nameof(detectorName));
 
-            return await GetAppServiceDetectors().GetAsync(detectorName, startOn, endOn, timeGrain, cancellationToken).ConfigureAwait(false);
+            return await GetDetectorResponses().GetAsync(detectorName, startsOn, endsOn, timeGrain, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Description for Microsoft.CertificateRegistration call to get a detector response from App Lens. </summary>
         /// <param name="detectorName"> The detector name which needs to be run. </param>
-        /// <param name="startOn"> The start time for detector response. </param>
-        /// <param name="endOn"> The end time for the detector response. </param>
+        /// <param name="startsOn"> The start time for detector response. </param>
+        /// <param name="endsOn"> The end time for the detector response. </param>
         /// <param name="timeGrain"> The time grain for the detector response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="detectorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="detectorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<AppServiceDetectorResource> GetAppServiceDetector(string detectorName, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string timeGrain = default, CancellationToken cancellationToken = default)
+        public virtual Response<DetectorResponseResource> GetDetectorResponse(string detectorName, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string timeGrain = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(detectorName, nameof(detectorName));
 
-            return GetAppServiceDetectors().Get(detectorName, startOn, endOn, timeGrain, cancellationToken);
+            return GetDetectorResponses().Get(detectorName, startsOn, endsOn, timeGrain, cancellationToken);
         }
     }
 }

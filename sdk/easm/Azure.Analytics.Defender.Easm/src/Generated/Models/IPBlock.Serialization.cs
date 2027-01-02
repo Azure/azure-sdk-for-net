@@ -73,16 +73,16 @@ namespace Azure.Analytics.Defender.Easm
             {
                 throw new FormatException($"The model {nameof(IPBlock)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IPBlockName))
+            if (Optional.IsDefined(IPBlockProperty))
             {
                 writer.WritePropertyName("ipBlock"u8);
-                writer.WriteStringValue(IPBlockName);
+                writer.WriteStringValue(IPBlockProperty);
             }
             if (Optional.IsCollectionDefined(Sources))
             {
                 writer.WritePropertyName("sources"u8);
                 writer.WriteStartArray();
-                foreach (SourceDetails item in Sources)
+                foreach (Source item in Sources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -150,8 +150,8 @@ namespace Azure.Analytics.Defender.Easm
             {
                 return null;
             }
-            string ipBlockName = default;
-            IList<SourceDetails> sources = default;
+            string ipBlockProperty = default;
+            IList<Source> sources = default;
             DateTimeOffset? firstSeen = default;
             DateTimeOffset? lastSeen = default;
             long? count = default;
@@ -161,7 +161,7 @@ namespace Azure.Analytics.Defender.Easm
             {
                 if (prop.NameEquals("ipBlock"u8))
                 {
-                    ipBlockName = prop.Value.GetString();
+                    ipBlockProperty = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sources"u8))
@@ -170,10 +170,10 @@ namespace Azure.Analytics.Defender.Easm
                     {
                         continue;
                     }
-                    List<SourceDetails> array = new List<SourceDetails>();
+                    List<Source> array = new List<Source>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SourceDetails.DeserializeSourceDetails(item, options));
+                        array.Add(Source.DeserializeSource(item, options));
                     }
                     sources = array;
                     continue;
@@ -220,8 +220,8 @@ namespace Azure.Analytics.Defender.Easm
                 }
             }
             return new IPBlock(
-                ipBlockName,
-                sources ?? new ChangeTrackingList<SourceDetails>(),
+                ipBlockProperty,
+                sources ?? new ChangeTrackingList<Source>(),
                 firstSeen,
                 lastSeen,
                 count,

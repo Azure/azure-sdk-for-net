@@ -5,18 +5,651 @@
 
 #nullable disable
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Azure.Monitor.Query.Logs;
+
 namespace Azure.Monitor.Query.Logs.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class LogsQueryModelFactory
     {
+        /// <summary> Contains the tables, columns &amp; rows resulting from a query. </summary>
+        /// <param name="tables"> The results of the query in tabular format. </param>
+        /// <param name="statistics"> Statistics represented in JSON format. </param>
+        /// <param name="render"> Visualization data in JSON format. </param>
+        /// <param name="error"> The code and message for an error. </param>
+        /// <returns> A new <see cref="Models.QueryResults"/> instance for mocking. </returns>
+        public static QueryResults QueryResults(IEnumerable<Table> tables = default, IDictionary<string, BinaryData> statistics = default, IDictionary<string, BinaryData> render = default, ErrorInfo error = default)
+        {
+            tables ??= new ChangeTrackingList<Table>();
+            statistics ??= new ChangeTrackingDictionary<string, BinaryData>();
+            render ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new QueryResults(tables.ToList(), statistics, render, error, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Contains the columns and rows for one table in a query response. </summary>
+        /// <param name="name"> The name of the table. </param>
+        /// <param name="columns"> The list of columns in this table. </param>
+        /// <param name="rows"> The resulting rows from this query. </param>
+        /// <returns> A new <see cref="Models.Table"/> instance for mocking. </returns>
+        public static Table Table(string name = default, IEnumerable<Column> columns = default, IEnumerable<IList<BinaryData>> rows = default)
+        {
+            columns ??= new ChangeTrackingList<Column>();
+            rows ??= new ChangeTrackingList<IList<BinaryData>>();
+
+            return new Table(name, columns.ToList(), rows.ToList(), additionalBinaryDataProperties: null);
+        }
+
         /// <summary> A column in a table. </summary>
         /// <param name="name"> The name of this column. </param>
         /// <param name="type"> The data type of this column. </param>
-        /// <returns> A new <see cref="Models.LogsTableColumn"/> instance for mocking. </returns>
-        public static LogsTableColumn LogsTableColumn(string name = default, LogsColumnType @type = default)
+        /// <returns> A new <see cref="Models.Column"/> instance for mocking. </returns>
+        public static Column Column(string name = default, ColumnDataType @type = default)
         {
-            return new LogsTableColumn(name, @type, additionalBinaryDataProperties: null);
+            return new Column(name, @type, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The code and message for an error. </summary>
+        /// <param name="code"> A machine readable error code. </param>
+        /// <param name="message"> A human readable error message. </param>
+        /// <param name="details"> error details. </param>
+        /// <param name="innererror"> Inner error details if they exist. </param>
+        /// <param name="additionalProperties"> Additional properties that can be provided on the error info object. </param>
+        /// <returns> A new <see cref="Models.ErrorInfo"/> instance for mocking. </returns>
+        public static ErrorInfo ErrorInfo(string code = default, string message = default, IEnumerable<ErrorDetail> details = default, ErrorInfo innererror = default, IDictionary<string, BinaryData> additionalProperties = default)
+        {
+            details ??= new ChangeTrackingList<ErrorDetail>();
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ErrorInfo(
+                code,
+                message,
+                details.ToList(),
+                innererror,
+                additionalProperties,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Error details. </summary>
+        /// <param name="code"> The error's code. </param>
+        /// <param name="message"> A human readable error message. </param>
+        /// <param name="target"> Indicates which property in the request is responsible for the error. </param>
+        /// <param name="value"> Indicates which value in 'target' is responsible for the error. </param>
+        /// <param name="resources"> Indicates resources which were responsible for the error. </param>
+        /// <param name="additionalProperties"> Additional properties that can be provided on the error details object. </param>
+        /// <returns> A new <see cref="Models.ErrorDetail"/> instance for mocking. </returns>
+        public static ErrorDetail ErrorDetail(string code = default, string message = default, string target = default, string value = default, IEnumerable<string> resources = default, IDictionary<string, BinaryData> additionalProperties = default)
+        {
+            resources ??= new ChangeTrackingList<string>();
+            additionalProperties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ErrorDetail(
+                code,
+                message,
+                target,
+                value,
+                resources.ToList(),
+                additionalProperties,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> An array of requests. </summary>
+        /// <param name="requests"> An single request in a batch. </param>
+        /// <returns> A new <see cref="Models.BatchContent"/> instance for mocking. </returns>
+        public static BatchContent BatchContent(IEnumerable<BatchQueryRequest> requests = default)
+        {
+            requests ??= new ChangeTrackingList<BatchQueryRequest>();
+
+            return new BatchContent(requests.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Response to a batch query. </summary>
+        /// <param name="responses"> An array of responses corresponding to each individual request in a batch. </param>
+        /// <returns> A new <see cref="Models.BatchResult"/> instance for mocking. </returns>
+        public static BatchResult BatchResult(IEnumerable<BatchQueryResult> responses = default)
+        {
+            responses ??= new ChangeTrackingList<BatchQueryResult>();
+
+            return new BatchResult(responses.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Contains the batch query response and the headers, id, and status of the request. </summary>
+        /// <param name="id"> Unique ID corresponding to each request in the batch. </param>
+        /// <param name="status"> The HTTP status code of the response. </param>
+        /// <param name="body"> Contains the tables, columns &amp; rows resulting from a query. </param>
+        /// <param name="headers"> Dictionary of &lt;string&gt;. </param>
+        /// <returns> A new <see cref="Models.BatchQueryResult"/> instance for mocking. </returns>
+        public static BatchQueryResult BatchQueryResult(string id = default, int? status = default, BatchQueryResults body = default, IDictionary<string, string> headers = default)
+        {
+            headers ??= new ChangeTrackingDictionary<string, string>();
+
+            return new BatchQueryResult(id, status, body, headers, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Contains the tables, columns &amp; rows resulting from a query. </summary>
+        /// <param name="tables"> The results of the query in tabular format. </param>
+        /// <param name="statistics"> Statistics represented in JSON format. </param>
+        /// <param name="render"> Visualization data in JSON format. </param>
+        /// <param name="error"> The code and message for an error. </param>
+        /// <returns> A new <see cref="Models.BatchQueryResults"/> instance for mocking. </returns>
+        public static BatchQueryResults BatchQueryResults(IEnumerable<Table> tables = default, IDictionary<string, BinaryData> statistics = default, IDictionary<string, BinaryData> render = default, ErrorInfo error = default)
+        {
+            tables ??= new ChangeTrackingList<Table>();
+            statistics ??= new ChangeTrackingDictionary<string, BinaryData>();
+            render ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new BatchQueryResults(tables.ToList(), statistics, render, error, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The metadata response for the app, including available tables, etc. </summary>
+        /// <param name="categories"> The list of categories that are referenced in this metadata response. </param>
+        /// <param name="resourceTypes"> The list of resource types that are referenced in this metadata response. </param>
+        /// <param name="solutions"> The list of Log Analytics solutions installed on the workspace. </param>
+        /// <param name="tables"> The list of tables and columns that comprise the schema of the workspace. </param>
+        /// <param name="functions"> The list of functions stored on the workspace, or introduced by solutions etc. </param>
+        /// <param name="queries">
+        /// The list of saved queries stored on the workspace, or introduced by solutions,
+        /// resource types, etc.
+        /// </param>
+        /// <param name="applications">
+        /// The list of Application Insights apps that were referenced in the metadata
+        /// request.
+        /// </param>
+        /// <param name="workspaces">
+        /// The list of Log Analytics workspaces that were referenced in the metadata
+        /// request.
+        /// </param>
+        /// <param name="resources"> The list of Azure resources that were referenced in the metadata request. </param>
+        /// <param name="permissions"> The list of permission rules that affected the metadata request. </param>
+        /// <returns> A new <see cref="Models.MetadataResults"/> instance for mocking. </returns>
+        public static MetadataResults MetadataResults(IEnumerable<MetadataCategory> categories = default, IEnumerable<MetadataResourceType> resourceTypes = default, IEnumerable<MetadataSolution> solutions = default, IEnumerable<MetadataTable> tables = default, IEnumerable<MetadataFunction> functions = default, IEnumerable<MetadataQuery> queries = default, IEnumerable<MetadataApplication> applications = default, IEnumerable<MetadataWorkspace> workspaces = default, IEnumerable<string> resources = default, IEnumerable<MetadataPermissions> permissions = default)
+        {
+            categories ??= new ChangeTrackingList<MetadataCategory>();
+            resourceTypes ??= new ChangeTrackingList<MetadataResourceType>();
+            solutions ??= new ChangeTrackingList<MetadataSolution>();
+            tables ??= new ChangeTrackingList<MetadataTable>();
+            functions ??= new ChangeTrackingList<MetadataFunction>();
+            queries ??= new ChangeTrackingList<MetadataQuery>();
+            applications ??= new ChangeTrackingList<MetadataApplication>();
+            workspaces ??= new ChangeTrackingList<MetadataWorkspace>();
+            resources ??= new ChangeTrackingList<string>();
+            permissions ??= new ChangeTrackingList<MetadataPermissions>();
+
+            return new MetadataResults(
+                categories.ToList(),
+                resourceTypes.ToList(),
+                solutions.ToList(),
+                tables.ToList(),
+                functions.ToList(),
+                queries.ToList(),
+                applications.ToList(),
+                workspaces.ToList(),
+                resources.ToList(),
+                permissions.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Categories are used to group other metadata entities. </summary>
+        /// <param name="id"> The ID of the category. </param>
+        /// <param name="displayName"> The display name of the category. </param>
+        /// <param name="description"> The description of the category. </param>
+        /// <param name="related"> The related metadata items for the category. </param>
+        /// <returns> A new <see cref="Models.MetadataCategory"/> instance for mocking. </returns>
+        public static MetadataCategory MetadataCategory(string id = default, string displayName = default, string description = default, MetadataCategoryRelated related = default)
+        {
+            return new MetadataCategory(id, displayName, description, related, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the category. </summary>
+        /// <param name="tables"> The tables related to the category. </param>
+        /// <param name="functions"> The functions related to the category. </param>
+        /// <param name="resourceTypes"> The resource types related to the category. </param>
+        /// <param name="queries"> The saved queries related to the category. </param>
+        /// <param name="solutions"> The Log Analytics solutions related to the category. </param>
+        /// <returns> A new <see cref="Models.MetadataCategoryRelated"/> instance for mocking. </returns>
+        public static MetadataCategoryRelated MetadataCategoryRelated(IEnumerable<string> tables = default, IEnumerable<string> functions = default, IEnumerable<string> resourceTypes = default, IEnumerable<string> queries = default, IEnumerable<string> solutions = default)
+        {
+            tables ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<string>();
+            resourceTypes ??= new ChangeTrackingList<string>();
+            queries ??= new ChangeTrackingList<string>();
+            solutions ??= new ChangeTrackingList<string>();
+
+            return new MetadataCategoryRelated(
+                tables.ToList(),
+                functions.ToList(),
+                resourceTypes.ToList(),
+                queries.ToList(),
+                solutions.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Metadata about types of Azure resources, containing relevant tables, functions,
+        /// etc.
+        /// </summary>
+        /// <param name="id"> The ID of the resource-type. </param>
+        /// <param name="type"> The type of the resource-type. </param>
+        /// <param name="displayName"> The display name of the resource-type. </param>
+        /// <param name="description"> The description of the resource-type. </param>
+        /// <param name="labels"> The user-defined labels of the resource-type. </param>
+        /// <param name="tags"> The tags associated with the resource-type. </param>
+        /// <param name="properties"> The properties of the resource-type. </param>
+        /// <param name="related"> The related metadata items for the resource-type. </param>
+        /// <returns> A new <see cref="Models.MetadataResourceType"/> instance for mocking. </returns>
+        public static MetadataResourceType MetadataResourceType(string id = default, string @type = default, string displayName = default, string description = default, IEnumerable<string> labels = default, IDictionary<string, string> tags = default, IDictionary<string, BinaryData> properties = default, MetadataResourceTypeRelated related = default)
+        {
+            labels ??= new ChangeTrackingList<string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new MetadataResourceType(
+                id,
+                @type,
+                displayName,
+                description,
+                labels.ToList(),
+                tags,
+                properties,
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the resource-type. </summary>
+        /// <param name="tables"> The tables related to the resource-type. </param>
+        /// <param name="functions"> The functions related to the resource-type. </param>
+        /// <param name="categories"> The categories related to the resource-type. </param>
+        /// <param name="queries"> The queries related to the resource-type. </param>
+        /// <param name="workspaces"> The Log Analytics workspaces related to the resource-type. </param>
+        /// <param name="resources"> The Azure resources related to the resource-type. </param>
+        /// <returns> A new <see cref="Models.MetadataResourceTypeRelated"/> instance for mocking. </returns>
+        public static MetadataResourceTypeRelated MetadataResourceTypeRelated(IEnumerable<string> tables = default, IEnumerable<string> functions = default, IEnumerable<string> categories = default, IEnumerable<string> queries = default, IEnumerable<string> workspaces = default, IEnumerable<string> resources = default)
+        {
+            tables ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<string>();
+            categories ??= new ChangeTrackingList<string>();
+            queries ??= new ChangeTrackingList<string>();
+            workspaces ??= new ChangeTrackingList<string>();
+            resources ??= new ChangeTrackingList<string>();
+
+            return new MetadataResourceTypeRelated(
+                tables.ToList(),
+                functions.ToList(),
+                categories.ToList(),
+                queries.ToList(),
+                workspaces.ToList(),
+                resources.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Solutions can group tables and functions that are associated with a certain
+        /// Azure Log Analytics offering.
+        /// </summary>
+        /// <param name="id"> The ID of the Log Analytics solution. </param>
+        /// <param name="name"> The name of the Log Analytics solution. </param>
+        /// <param name="displayName"> The display name of the Log Analytics solution. </param>
+        /// <param name="description"> The description of the Log Analytics solution. </param>
+        /// <param name="tags"> The tags that are associated with the Log Analytics solution. </param>
+        /// <param name="properties"> The properties of the Log Analytics solution. </param>
+        /// <param name="related"> The related metadata items for the Log Analytics solution. </param>
+        /// <returns> A new <see cref="Models.MetadataSolution"/> instance for mocking. </returns>
+        public static MetadataSolution MetadataSolution(string id = default, string name = default, string displayName = default, string description = default, IDictionary<string, string> tags = default, IDictionary<string, BinaryData> properties = default, MetadataSolutionRelated related = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new MetadataSolution(
+                id,
+                name,
+                displayName,
+                description,
+                tags,
+                properties,
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the Log Analytics solution. </summary>
+        /// <param name="tables"> The tables related to the Log Analytics solution. </param>
+        /// <param name="functions"> The functions related to the Log Analytics solution. </param>
+        /// <param name="categories"> The categories related to the Log Analytics solution. </param>
+        /// <param name="queries"> The saved queries related to the Log Analytics solution. </param>
+        /// <param name="workspaces">
+        /// The Workspaces referenced in the metadata request that are related to the Log
+        /// Analytics solution
+        /// </param>
+        /// <returns> A new <see cref="Models.MetadataSolutionRelated"/> instance for mocking. </returns>
+        public static MetadataSolutionRelated MetadataSolutionRelated(IEnumerable<string> tables = default, IEnumerable<string> functions = default, IEnumerable<string> categories = default, IEnumerable<string> queries = default, IEnumerable<string> workspaces = default)
+        {
+            tables ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<string>();
+            categories ??= new ChangeTrackingList<string>();
+            queries ??= new ChangeTrackingList<string>();
+            workspaces ??= new ChangeTrackingList<string>();
+
+            return new MetadataSolutionRelated(
+                tables.ToList(),
+                functions.ToList(),
+                categories.ToList(),
+                queries.ToList(),
+                workspaces.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Tables are part of the workspace schema, and contain a list of columns and a
+        /// reference to other relevant metadata items.
+        /// </summary>
+        /// <param name="id"> The ID of the table. </param>
+        /// <param name="name"> The name of the table. </param>
+        /// <param name="description"> The description of the table. </param>
+        /// <param name="timespanColumn"> The column associated with the timespan query parameter for the table. </param>
+        /// <param name="labels"> The user defined labels of the table. </param>
+        /// <param name="tags"> The tags associated with the table. </param>
+        /// <param name="properties"> The properties of the table. </param>
+        /// <param name="columns"> The list of columns defined on the table. </param>
+        /// <param name="related"> The related metadata items for the table. </param>
+        /// <returns> A new <see cref="Models.MetadataTable"/> instance for mocking. </returns>
+        public static MetadataTable MetadataTable(string id = default, string name = default, string description = default, string timespanColumn = default, IEnumerable<string> labels = default, IDictionary<string, string> tags = default, IDictionary<string, BinaryData> properties = default, IEnumerable<MetadataTableColumnsItem> columns = default, MetadataTableRelated related = default)
+        {
+            labels ??= new ChangeTrackingList<string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, BinaryData>();
+            columns ??= new ChangeTrackingList<MetadataTableColumnsItem>();
+
+            return new MetadataTable(
+                id,
+                name,
+                description,
+                timespanColumn,
+                labels.ToList(),
+                tags,
+                properties,
+                columns.ToList(),
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A column in a metadata table. </summary>
+        /// <param name="name"> The name of the column. </param>
+        /// <param name="description"> The description of the column. </param>
+        /// <param name="type"> The data type of the column. </param>
+        /// <param name="isPreferredFacet"> A flag indicating this column is a preferred facet. </param>
+        /// <param name="source">
+        /// An indication of the source of the column, used only when multiple workspaces
+        /// have conflicting definition for the column
+        /// </param>
+        /// <returns> A new <see cref="Models.MetadataTableColumnsItem"/> instance for mocking. </returns>
+        public static MetadataTableColumnsItem MetadataTableColumnsItem(string name = default, string description = default, ColumnDataType @type = default, bool? isPreferredFacet = default, IDictionary<string, BinaryData> source = default)
+        {
+            source ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new MetadataTableColumnsItem(
+                name,
+                description,
+                @type,
+                isPreferredFacet,
+                source,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the table. </summary>
+        /// <param name="categories"> The related categories for the table. </param>
+        /// <param name="solutions"> The related Log Analytics solutions for the table. </param>
+        /// <param name="resourceTypes"> The related resource types for the table. </param>
+        /// <param name="workspaces"> The related Log Analytics workspaces for the table. </param>
+        /// <param name="functions"> The related functions for the table. </param>
+        /// <param name="queries"> The related saved queries for the table. </param>
+        /// <returns> A new <see cref="Models.MetadataTableRelated"/> instance for mocking. </returns>
+        public static MetadataTableRelated MetadataTableRelated(IEnumerable<string> categories = default, IEnumerable<string> solutions = default, IEnumerable<string> resourceTypes = default, IEnumerable<string> workspaces = default, IEnumerable<string> functions = default, IEnumerable<string> queries = default)
+        {
+            categories ??= new ChangeTrackingList<string>();
+            solutions ??= new ChangeTrackingList<string>();
+            resourceTypes ??= new ChangeTrackingList<string>();
+            workspaces ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<string>();
+            queries ??= new ChangeTrackingList<string>();
+
+            return new MetadataTableRelated(
+                categories.ToList(),
+                solutions.ToList(),
+                resourceTypes.ToList(),
+                workspaces.ToList(),
+                functions.ToList(),
+                queries.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Functions are stored Kusto queries that can be specified as part of queries by
+        /// using their name.
+        /// </summary>
+        /// <param name="id"> The ID of the function. </param>
+        /// <param name="name"> The name of the function, to be used in queries. </param>
+        /// <param name="parameters"> The parameters/arguments of the function, if any. </param>
+        /// <param name="displayName"> The display name of the function. </param>
+        /// <param name="description"> The description of the function. </param>
+        /// <param name="body"> The KQL body of the function. </param>
+        /// <param name="tags"> The tags associated with the function. </param>
+        /// <param name="properties"> The properties of the function. </param>
+        /// <param name="related"> The related metadata items for the function. </param>
+        /// <returns> A new <see cref="Models.MetadataFunction"/> instance for mocking. </returns>
+        public static MetadataFunction MetadataFunction(string id = default, string name = default, string parameters = default, string displayName = default, string description = default, string body = default, IDictionary<string, string> tags = default, IDictionary<string, BinaryData> properties = default, MetadataFunctionRelated related = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new MetadataFunction(
+                id,
+                name,
+                parameters,
+                displayName,
+                description,
+                body,
+                tags,
+                properties,
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the function. </summary>
+        /// <param name="tables"> The related tables for the function. </param>
+        /// <param name="solutions"> The related Log Analytics solutions for the function. </param>
+        /// <param name="resourceTypes"> The related resource types for the function. </param>
+        /// <param name="categories"> The related categories for the function. </param>
+        /// <param name="workspaces"> The related workspaces for the function. </param>
+        /// <returns> A new <see cref="Models.MetadataFunctionRelated"/> instance for mocking. </returns>
+        public static MetadataFunctionRelated MetadataFunctionRelated(IEnumerable<string> tables = default, IEnumerable<string> solutions = default, IEnumerable<string> resourceTypes = default, IEnumerable<string> categories = default, IEnumerable<string> workspaces = default)
+        {
+            tables ??= new ChangeTrackingList<string>();
+            solutions ??= new ChangeTrackingList<string>();
+            resourceTypes ??= new ChangeTrackingList<string>();
+            categories ??= new ChangeTrackingList<string>();
+            workspaces ??= new ChangeTrackingList<string>();
+
+            return new MetadataFunctionRelated(
+                tables.ToList(),
+                solutions.ToList(),
+                resourceTypes.ToList(),
+                categories.ToList(),
+                workspaces.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Queries are stored pieces of KQL, along with a list of relevant metadata items. </summary>
+        /// <param name="id"> The ID of the query. </param>
+        /// <param name="displayName"> The display name of the query. </param>
+        /// <param name="description"> The description of the query. </param>
+        /// <param name="body"> The KQL body of the query. </param>
+        /// <param name="labels"> The user defined labels associated with the query. </param>
+        /// <param name="tags"> The tags associated with the query. </param>
+        /// <param name="properties"> The properties of the query. </param>
+        /// <param name="related"> The related metadata items for the query. </param>
+        /// <returns> A new <see cref="Models.MetadataQuery"/> instance for mocking. </returns>
+        public static MetadataQuery MetadataQuery(string id = default, string displayName = default, string description = default, string body = default, IEnumerable<string> labels = default, IDictionary<string, string> tags = default, IDictionary<string, BinaryData> properties = default, MetadataQueryRelated related = default)
+        {
+            labels ??= new ChangeTrackingList<string>();
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            properties ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new MetadataQuery(
+                id,
+                displayName,
+                description,
+                body,
+                labels.ToList(),
+                tags,
+                properties,
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the query. </summary>
+        /// <param name="categories"> The related categories for the query. </param>
+        /// <param name="solutions"> The related Log Analytics solutions for the query. </param>
+        /// <param name="resourceTypes"> The related resource types for the query. </param>
+        /// <param name="tables"> The related tables for the query. </param>
+        /// <returns> A new <see cref="Models.MetadataQueryRelated"/> instance for mocking. </returns>
+        public static MetadataQueryRelated MetadataQueryRelated(IEnumerable<string> categories = default, IEnumerable<string> solutions = default, IEnumerable<string> resourceTypes = default, IEnumerable<string> tables = default)
+        {
+            categories ??= new ChangeTrackingList<string>();
+            solutions ??= new ChangeTrackingList<string>();
+            resourceTypes ??= new ChangeTrackingList<string>();
+            tables ??= new ChangeTrackingList<string>();
+
+            return new MetadataQueryRelated(categories.ToList(), solutions.ToList(), resourceTypes.ToList(), tables.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Application Insights apps that were part of the metadata request and that the
+        /// user has access to.
+        /// </summary>
+        /// <param name="id"> The ID of the Application Insights app. </param>
+        /// <param name="resourceId"> The ARM resource ID of the Application Insights app. </param>
+        /// <param name="name"> The name of the Application Insights app. </param>
+        /// <param name="region"> The Azure region of the Application Insights app. </param>
+        /// <param name="related"> The related metadata items for the Application Insights app. </param>
+        /// <returns> A new <see cref="Models.MetadataApplication"/> instance for mocking. </returns>
+        public static MetadataApplication MetadataApplication(string id = default, string resourceId = default, string name = default, string region = default, MetadataApplicationRelated related = default)
+        {
+            return new MetadataApplication(
+                id,
+                resourceId,
+                name,
+                region,
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the Application Insights app. </summary>
+        /// <param name="tables"> The related tables for the Application Insights app. </param>
+        /// <param name="functions"> The related functions for the Application Insights app. </param>
+        /// <returns> A new <see cref="Models.MetadataApplicationRelated"/> instance for mocking. </returns>
+        public static MetadataApplicationRelated MetadataApplicationRelated(IEnumerable<string> tables = default, IEnumerable<string> functions = default)
+        {
+            tables ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<string>();
+
+            return new MetadataApplicationRelated(tables.ToList(), functions.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Log Analytics workspaces that were part of the metadata request and that the
+        /// user has access to.
+        /// </summary>
+        /// <param name="id"> The ID of the Log Analytics workspace. </param>
+        /// <param name="resourceId"> The ARM resource ID of the Log Analytics workspace. </param>
+        /// <param name="name"> The name of the Log Analytics workspace. </param>
+        /// <param name="region"> The Azure region of the Log Analytics workspace. </param>
+        /// <param name="related"> The related metadata items for the Log Analytics workspace. </param>
+        /// <returns> A new <see cref="Models.MetadataWorkspace"/> instance for mocking. </returns>
+        public static MetadataWorkspace MetadataWorkspace(string id = default, string resourceId = default, string name = default, string region = default, MetadataWorkspaceRelated related = default)
+        {
+            return new MetadataWorkspace(
+                id,
+                resourceId,
+                name,
+                region,
+                related,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The related metadata items for the Log Analytics workspace. </summary>
+        /// <param name="tables"> The related tables for the Log Analytics workspace. </param>
+        /// <param name="solutions"> The related Log Analytics solutions for the Log Analytics workspace. </param>
+        /// <param name="resourceTypes"> The related resource types for the Log Analytics workspace. </param>
+        /// <param name="functions"> The related functions for the Log Analytics workspace. </param>
+        /// <param name="resources"> The related Azure resources for the Log Analytics workspace. </param>
+        /// <returns> A new <see cref="Models.MetadataWorkspaceRelated"/> instance for mocking. </returns>
+        public static MetadataWorkspaceRelated MetadataWorkspaceRelated(IEnumerable<string> tables = default, IEnumerable<string> solutions = default, IEnumerable<string> resourceTypes = default, IEnumerable<string> functions = default, IEnumerable<string> resources = default)
+        {
+            tables ??= new ChangeTrackingList<string>();
+            solutions ??= new ChangeTrackingList<string>();
+            resourceTypes ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<string>();
+            resources ??= new ChangeTrackingList<string>();
+
+            return new MetadataWorkspaceRelated(
+                tables.ToList(),
+                solutions.ToList(),
+                resourceTypes.ToList(),
+                functions.ToList(),
+                resources.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Permission information for the metadata call, includes apps/workspaces/resource
+        /// the user didn't have access to.
+        /// </summary>
+        /// <param name="workspaces"> The permission indication for the workspaces on the metadata request. </param>
+        /// <param name="resources"> The permission indication for the Azure resources on the metadata request. </param>
+        /// <param name="applications">
+        /// The permission indication for the Application Insights apps on the metadata
+        /// request.
+        /// </param>
+        /// <returns> A new <see cref="Models.MetadataPermissions"/> instance for mocking. </returns>
+        public static MetadataPermissions MetadataPermissions(IEnumerable<MetadataPermissionsWorkspacesItem> workspaces = default, IEnumerable<MetadataPermissionsResourcesItem> resources = default, IEnumerable<MetadataPermissionsApplicationsItem> applications = default)
+        {
+            workspaces ??= new ChangeTrackingList<MetadataPermissionsWorkspacesItem>();
+            resources ??= new ChangeTrackingList<MetadataPermissionsResourcesItem>();
+            applications ??= new ChangeTrackingList<MetadataPermissionsApplicationsItem>();
+
+            return new MetadataPermissions(workspaces.ToList(), resources.ToList(), applications.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The permission indication for the workspaces on the metadata request. </summary>
+        /// <param name="resourceId"> The resource ID on the permission indication. </param>
+        /// <param name="denyTables"> The list of tables that were denied access for the resource ID. </param>
+        /// <returns> A new <see cref="Models.MetadataPermissionsWorkspacesItem"/> instance for mocking. </returns>
+        public static MetadataPermissionsWorkspacesItem MetadataPermissionsWorkspacesItem(string resourceId = default, IEnumerable<string> denyTables = default)
+        {
+            denyTables ??= new ChangeTrackingList<string>();
+
+            return new MetadataPermissionsWorkspacesItem(resourceId, denyTables.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The permission indication for the Azure resources on the metadata request. </summary>
+        /// <param name="resourceId"> The resource ID on the permission indication. </param>
+        /// <param name="denyTables"> The list of tables that were denied access for the resource ID. </param>
+        /// <returns> A new <see cref="Models.MetadataPermissionsResourcesItem"/> instance for mocking. </returns>
+        public static MetadataPermissionsResourcesItem MetadataPermissionsResourcesItem(string resourceId = default, IEnumerable<string> denyTables = default)
+        {
+            denyTables ??= new ChangeTrackingList<string>();
+
+            return new MetadataPermissionsResourcesItem(resourceId, denyTables.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The permission indication for the Application Insights apps on the metadata request. </summary>
+        /// <param name="resourceId"> The resource ID on the permission indication. </param>
+        /// <returns> A new <see cref="Models.MetadataPermissionsApplicationsItem"/> instance for mocking. </returns>
+        public static MetadataPermissionsApplicationsItem MetadataPermissionsApplicationsItem(string resourceId = default)
+        {
+            return new MetadataPermissionsApplicationsItem(resourceId, additionalBinaryDataProperties: null);
         }
     }
 }

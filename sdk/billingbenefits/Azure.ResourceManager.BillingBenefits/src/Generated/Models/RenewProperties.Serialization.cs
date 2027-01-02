@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsPurchaseContent purchaseProperties = default;
+            PurchaseContent purchaseProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    purchaseProperties = BillingBenefitsPurchaseContent.DeserializeBillingBenefitsPurchaseContent(prop.Value, options);
+                    purchaseProperties = PurchaseContent.DeserializePurchaseContent(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
@@ -31,9 +30,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="commitment"> Commitment towards the benefit. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsPlanOrderAliasProperties(string displayName, ResourceIdentifier savingsPlanOrderId, BillingBenefitsProvisioningState? provisioningState, ResourceIdentifier billingScopeId, BillingBenefitsTerm? term, BillingBenefitsBillingPlan? billingPlan, BillingBenefitsAppliedScopeType? appliedScopeType, BillingBenefitsAppliedScopeProperties appliedScopeProperties, BillingBenefitsCommitment commitment, bool? isRenewed, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsPlanOrderAliasProperties(string displayName, string savingsPlanOrderId, ProvisioningState? provisioningState, string billingScopeId, Term? term, BillingPlan? billingPlan, AppliedScopeType? appliedScopeType, AppliedScopeProperties appliedScopeProperties, Commitment commitment, bool? renew, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             SavingsPlanOrderId = savingsPlanOrderId;
@@ -44,7 +43,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             AppliedScopeType = appliedScopeType;
             AppliedScopeProperties = appliedScopeProperties;
             Commitment = commitment;
-            IsRenewed = isRenewed;
+            Renew = renew;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -52,30 +51,30 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string DisplayName { get; set; }
 
         /// <summary> Identifier of the savings plan created. </summary>
-        public ResourceIdentifier SavingsPlanOrderId { get; }
+        public string SavingsPlanOrderId { get; }
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Subscription that will be charged for purchasing the benefit. </summary>
-        public ResourceIdentifier BillingScopeId { get; set; }
+        public string BillingScopeId { get; set; }
 
         /// <summary> Represent benefit term in ISO 8601 format. </summary>
-        public BillingBenefitsTerm? Term { get; set; }
+        public Term? Term { get; set; }
 
         /// <summary> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </summary>
-        public BillingBenefitsBillingPlan? BillingPlan { get; set; }
+        public BillingPlan? BillingPlan { get; set; }
 
         /// <summary> Type of the Applied Scope. </summary>
-        public BillingBenefitsAppliedScopeType? AppliedScopeType { get; set; }
+        public AppliedScopeType? AppliedScopeType { get; set; }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
-        public BillingBenefitsAppliedScopeProperties AppliedScopeProperties { get; set; }
+        public AppliedScopeProperties AppliedScopeProperties { get; set; }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment { get; set; }
+        public Commitment Commitment { get; set; }
 
         /// <summary> Setting this to true will automatically purchase a new benefit on the expiration date time. </summary>
-        public bool? IsRenewed { get; set; }
+        public bool? Renew { get; set; }
     }
 }

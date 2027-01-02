@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DynatraceOneAgentEnabledAppServiceInfo item in Value)
+            foreach (AppServiceInfo item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Dynatrace.Models
             {
                 return null;
             }
-            IList<DynatraceOneAgentEnabledAppServiceInfo> value = default;
+            IList<AppServiceInfo> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DynatraceOneAgentEnabledAppServiceInfo> array = new List<DynatraceOneAgentEnabledAppServiceInfo>();
+                    List<AppServiceInfo> array = new List<AppServiceInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DynatraceOneAgentEnabledAppServiceInfo.DeserializeDynatraceOneAgentEnabledAppServiceInfo(item, options));
+                        array.Add(AppServiceInfo.DeserializeAppServiceInfo(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AppServiceListResult(value ?? new ChangeTrackingList<DynatraceOneAgentEnabledAppServiceInfo>(), nextLink, additionalBinaryDataProperties);
+            return new AppServiceListResult(value ?? new ChangeTrackingList<AppServiceInfo>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

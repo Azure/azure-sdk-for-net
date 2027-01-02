@@ -10,7 +10,8 @@ using System.Collections.Generic;
 
 namespace Azure.Security.KeyVault.Administration.Models
 {
-    internal partial class PreBackupOperationParameters
+    /// <summary> The authentication method and location for the backup operation. </summary>
+    public partial class PreBackupOperationParameters
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

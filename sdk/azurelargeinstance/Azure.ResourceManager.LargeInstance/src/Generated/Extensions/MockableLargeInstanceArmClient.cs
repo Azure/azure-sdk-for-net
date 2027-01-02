@@ -26,20 +26,20 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="LargeInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AzureLargeInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="LargeInstanceResource"/> object. </returns>
-        public virtual LargeInstanceResource GetLargeInstanceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AzureLargeInstanceResource"/> object. </returns>
+        public virtual AzureLargeInstanceResource GetAzureLargeInstanceResource(ResourceIdentifier id)
         {
-            return new LargeInstanceResource(Client, id);
+            return new AzureLargeInstanceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="LargeStorageInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AzureLargeStorageInstanceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="LargeStorageInstanceResource"/> object. </returns>
-        public virtual LargeStorageInstanceResource GetLargeStorageInstanceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AzureLargeStorageInstanceResource"/> object. </returns>
+        public virtual AzureLargeStorageInstanceResource GetAzureLargeStorageInstanceResource(ResourceIdentifier id)
         {
-            return new LargeStorageInstanceResource(Client, id);
+            return new AzureLargeStorageInstanceResource(Client, id);
         }
     }
 }

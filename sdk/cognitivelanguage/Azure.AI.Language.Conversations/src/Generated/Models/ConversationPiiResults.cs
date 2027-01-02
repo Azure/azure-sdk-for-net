@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="conversations"> array of conversations. </param>
-        internal ConversationPiiResults(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<ConversationalPiiResult> conversations)
+        internal ConversationPiiResults(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<ConversationalPiiResultWithResultBase> conversations)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="conversations"> array of conversations. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConversationPiiResults(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<ConversationalPiiResult> conversations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConversationPiiResults(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<ConversationalPiiResultWithResultBase> conversations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Conversations.Models
         public string ModelVersion { get; }
 
         /// <summary> array of conversations. </summary>
-        public IList<ConversationalPiiResult> Conversations { get; }
+        public IList<ConversationalPiiResultWithResultBase> Conversations { get; }
     }
 }

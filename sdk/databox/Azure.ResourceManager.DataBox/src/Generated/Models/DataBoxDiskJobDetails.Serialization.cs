@@ -14,7 +14,7 @@ using Azure.ResourceManager.DataBox;
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> DataBox Disk Job Details. </summary>
-    public partial class DataBoxDiskJobDetails : DataBoxBasicJobDetails, IJsonModel<DataBoxDiskJobDetails>
+    public partial class DataBoxDiskJobDetails : JobDetails, IJsonModel<DataBoxDiskJobDetails>
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxDiskJobDetails"/> for deserialization. </summary>
         internal DataBoxDiskJobDetails()
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxBasicJobDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override JobDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DataBoxDiskJobDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxBasicJobDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override JobDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DataBoxDiskJobDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -164,25 +164,25 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            IReadOnlyList<DataBoxJobStage> jobStages = default;
-            DataBoxContactDetails contactDetails = default;
-            DataBoxShippingAddress shippingAddress = default;
+            IReadOnlyList<JobStages> jobStages = default;
+            ContactDetails contactDetails = default;
+            ShippingAddress shippingAddress = default;
             PackageShippingDetails deliveryPackage = default;
             PackageShippingDetails returnPackage = default;
             IList<DataImportDetails> dataImportDetails = default;
             IList<DataExportDetails> dataExportDetails = default;
-            DataBoxOrderType jobDetailsType = default;
-            DataBoxOrderPreferences preferences = default;
+            ClassDiscriminator jobDetailsType = default;
+            Preferences preferences = default;
             ReverseShippingDetails reverseShippingDetails = default;
             IReadOnlyList<CopyLogDetails> copyLogDetails = default;
             string reverseShipmentLabelSasKey = default;
             string chainOfCustodySasKey = default;
             DeviceErasureDetails deviceErasureDetails = default;
-            DataBoxKeyEncryptionKey keyEncryptionKey = default;
-            int? expectedDataSizeInTerabytes = default;
+            KeyEncryptionKey keyEncryptionKey = default;
+            int? expectedDataSizeInTeraBytes = default;
             IReadOnlyList<CustomerResolutionCode> actions = default;
             LastMitigationActionOnJob lastMitigationActionOnJob = default;
-            DataCenterAddressResult dataCenterAddress = default;
+            DatacenterAddressResult datacenterAddress = default;
             DataCenterCode? dataCenterCode = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IDictionary<string, int> preferredDisks = default;
@@ -199,17 +199,17 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    List<DataBoxJobStage> array = new List<DataBoxJobStage>();
+                    List<JobStages> array = new List<JobStages>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataBoxJobStage.DeserializeDataBoxJobStage(item, options));
+                        array.Add(Models.JobStages.DeserializeJobStages(item, options));
                     }
                     jobStages = array;
                     continue;
                 }
                 if (prop.NameEquals("contactDetails"u8))
                 {
-                    contactDetails = DataBoxContactDetails.DeserializeDataBoxContactDetails(prop.Value, options);
+                    contactDetails = ContactDetails.DeserializeContactDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("shippingAddress"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    shippingAddress = DataBoxShippingAddress.DeserializeDataBoxShippingAddress(prop.Value, options);
+                    shippingAddress = ShippingAddress.DeserializeShippingAddress(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deliveryPackage"u8))
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
                 if (prop.NameEquals("jobDetailsType"u8))
                 {
-                    jobDetailsType = prop.Value.GetString().ToDataBoxOrderType();
+                    jobDetailsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (prop.NameEquals("preferences"u8))
@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    preferences = DataBoxOrderPreferences.DeserializeDataBoxOrderPreferences(prop.Value, options);
+                    preferences = Preferences.DeserializePreferences(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("reverseShippingDetails"u8))
@@ -329,7 +329,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    keyEncryptionKey = DataBoxKeyEncryptionKey.DeserializeDataBoxKeyEncryptionKey(prop.Value, options);
+                    keyEncryptionKey = KeyEncryptionKey.DeserializeKeyEncryptionKey(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("expectedDataSizeInTeraBytes"u8))
@@ -338,7 +338,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    expectedDataSizeInTerabytes = prop.Value.GetInt32();
+                    expectedDataSizeInTeraBytes = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("actions"u8))
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAddress = DataCenterAddressResult.DeserializeDataCenterAddressResult(prop.Value, options);
+                    datacenterAddress = DatacenterAddressResult.DeserializeDatacenterAddressResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataCenterCode"u8))
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
             }
             return new DataBoxDiskJobDetails(
-                jobStages ?? new ChangeTrackingList<DataBoxJobStage>(),
+                jobStages ?? new ChangeTrackingList<JobStages>(),
                 contactDetails,
                 shippingAddress,
                 deliveryPackage,
@@ -478,10 +478,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 chainOfCustodySasKey,
                 deviceErasureDetails,
                 keyEncryptionKey,
-                expectedDataSizeInTerabytes,
+                expectedDataSizeInTeraBytes,
                 actions ?? new ChangeTrackingList<CustomerResolutionCode>(),
                 lastMitigationActionOnJob,
-                dataCenterAddress,
+                datacenterAddress,
                 dataCenterCode,
                 additionalBinaryDataProperties,
                 preferredDisks ?? new ChangeTrackingDictionary<string, int>(),

@@ -56,13 +56,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="InformaticaOrganizationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<InformaticaOrganizationResource> GetInformaticaOrganizationsAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<InformaticaOrganizationResource> GetInformaticaOrganizationResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<InformaticaOrganizationData, InformaticaOrganizationResource>(new Organizations.GetBySubscriptionAsyncCollectionResultOfT(OrganizationsRestClient, Id.SubscriptionId, context, "MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizations"), data => new InformaticaOrganizationResource(Client, data));
+            return new AsyncPageableWrapper<InformaticaOrganizationResourceData, InformaticaOrganizationResource>(new Organizations.GetBySubscriptionAsyncCollectionResultOfT(OrganizationsRestClient, Id.SubscriptionId, context, "MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizationResources"), data => new InformaticaOrganizationResource(Client, data));
         }
 
         /// <summary>
@@ -84,13 +84,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="InformaticaOrganizationResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<InformaticaOrganizationResource> GetInformaticaOrganizations(CancellationToken cancellationToken = default)
+        public virtual Pageable<InformaticaOrganizationResource> GetInformaticaOrganizationResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<InformaticaOrganizationData, InformaticaOrganizationResource>(new Organizations.GetBySubscriptionCollectionResultOfT(OrganizationsRestClient, Id.SubscriptionId, context, "MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizations"), data => new InformaticaOrganizationResource(Client, data));
+            return new PageableWrapper<InformaticaOrganizationResourceData, InformaticaOrganizationResource>(new Organizations.GetBySubscriptionCollectionResultOfT(OrganizationsRestClient, Id.SubscriptionId, context, "MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizationResources"), data => new InformaticaOrganizationResource(Client, data));
         }
     }
 }

@@ -44,14 +44,14 @@ namespace Azure.ResourceManager.SignalR
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetUsagesRequest(Guid subscriptionId, AzureLocation location, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string location, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
             uri.AppendPath("/subscriptions/", false);
             uri.AppendPath(subscriptionId.ToString(), true);
             uri.AppendPath("/providers/Microsoft.SignalRService/locations/", false);
-            uri.AppendPath(location.ToString(), true);
+            uri.AppendPath(location, true);
             uri.AppendPath("/usages", false);
             if (_apiVersion != null)
             {
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.SignalR
             return message;
         }
 
-        internal HttpMessage CreateNextGetUsagesRequest(Uri nextPage, Guid subscriptionId, AzureLocation location, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string location, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

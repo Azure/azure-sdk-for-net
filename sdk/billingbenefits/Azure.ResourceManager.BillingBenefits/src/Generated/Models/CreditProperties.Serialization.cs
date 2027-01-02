@@ -195,14 +195,14 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             CreditStatus? status = default;
             string productCode = default;
             CreditReason reason = default;
-            BillingBenefitsCommitment credit = default;
+            Commitment credit = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             CreditPolicies policies = default;
             ResourceIdentifier billingAccountResourceId = default;
             ResourceIdentifier billingProfileResourceId = default;
             IList<CreditBreakdownItem> breakdown = default;
-            BillingBenefitsProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string systemId = default;
             string customerId = default;
             ResourceIdentifier resourceId = default;
@@ -238,7 +238,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    credit = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    credit = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startAt"u8))
@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    provisioningState = new BillingBenefitsProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("systemId"u8))

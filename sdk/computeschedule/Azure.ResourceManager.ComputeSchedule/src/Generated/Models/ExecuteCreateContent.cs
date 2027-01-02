@@ -33,13 +33,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Initializes a new instance of <see cref="ExecuteCreateContent"/>. </summary>
         /// <param name="resourceConfigParameters"> resource creation payload. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExecuteCreateContent(ResourceProvisionPayload resourceConfigParameters, ScheduledActionExecutionParameterDetail executionParameters, string correlationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExecuteCreateContent(ResourceProvisionPayload resourceConfigParameters, ScheduledActionExecutionParameterDetail executionParameters, string correlationid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceConfigParameters = resourceConfigParameters;
             ExecutionParameters = executionParameters;
-            CorrelationId = correlationId;
+            Correlationid = correlationid;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -50,6 +50,6 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ScheduledActionExecutionParameterDetail ExecutionParameters { get; }
 
         /// <summary> CorrelationId item. </summary>
-        public string CorrelationId { get; set; }
+        public string Correlationid { get; set; }
     }
 }

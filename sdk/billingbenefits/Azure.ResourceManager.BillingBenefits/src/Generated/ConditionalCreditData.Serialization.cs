@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.BillingBenefits
             if (Optional.IsDefined(Identity))
             {
                 writer.WritePropertyName("identity"u8);
-                ((IJsonModel<ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
+                ((IJsonModel<ResourceManager.Models.ManagedServiceIdentity>)Identity).Write(writer, options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options);
             }
             if (Optional.IsDefined(Sku))
             {
@@ -184,11 +184,11 @@ namespace Azure.ResourceManager.BillingBenefits
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            BillingBenefitsConditionalCreditProperties properties = default;
+            ConditionalCreditProperties properties = default;
             string managedBy = default;
             string kind = default;
             string eTag = default;
-            ManagedServiceIdentity identity = default;
+            ResourceManager.Models.ManagedServiceIdentity identity = default;
             BillingBenefitsSku sku = default;
             BillingBenefitsPlan plan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     {
                         continue;
                     }
-                    properties = BillingBenefitsConditionalCreditProperties.DeserializeBillingBenefitsConditionalCreditProperties(prop.Value, options);
+                    properties = ConditionalCreditProperties.DeserializeConditionalCreditProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("managedBy"u8))
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     {
                         continue;
                     }
-                    identity = ModelReaderWriter.Read<ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerBillingBenefitsContext.Default);
+                    identity = ModelReaderWriter.Read<ResourceManager.Models.ManagedServiceIdentity>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options.Format == "W" ? ModelSerializationExtensions.WireV3Options : ModelSerializationExtensions.JsonV3Options, AzureResourceManagerBillingBenefitsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))

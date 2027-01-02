@@ -5,18 +5,17 @@
 
 #nullable disable
 
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
 namespace Azure.Provisioning.ServiceNetworking
 {
     /// <summary> SecurityPolicy Properties. </summary>
-    internal partial class SecurityPolicyProperties : ProvisionableConstruct
+    public partial class SecurityPolicyProperties : ProvisionableConstruct
     {
-        private BicepValue<ApplicationGatewayForContainersSecurityPolicyType> _policyType;
+        private BicepValue<PolicyType> _policyType;
         private WafPolicy _wafPolicy;
-        private BicepValue<ServiceNetworkingProvisioningState> _provisioningState;
+        private BicepValue<ProvisioningState> _provisioningState;
 
         /// <summary> Creates a new SecurityPolicyProperties. </summary>
         public SecurityPolicyProperties()
@@ -24,7 +23,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the PolicyType. </summary>
-        public BicepValue<ApplicationGatewayForContainersSecurityPolicyType> PolicyType
+        public BicepValue<PolicyType> PolicyType
         {
             get
             {
@@ -49,7 +48,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> ProvisioningState
+        public BicepValue<ProvisioningState> ProvisioningState
         {
             get
             {
@@ -59,7 +58,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafPolicyId
+        public BicepValue<string> WafPolicyId
         {
             get
             {
@@ -79,9 +78,9 @@ namespace Azure.Provisioning.ServiceNetworking
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _policyType = DefineProperty<ApplicationGatewayForContainersSecurityPolicyType>(nameof(PolicyType), new string[] { "policyType" }, isOutput: true);
+            _policyType = DefineProperty<PolicyType>(nameof(PolicyType), new string[] { "policyType" }, isOutput: true);
             _wafPolicy = DefineModelProperty<WafPolicy>(nameof(WafPolicy), new string[] { "wafPolicy" });
-            _provisioningState = DefineProperty<ServiceNetworkingProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<ProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

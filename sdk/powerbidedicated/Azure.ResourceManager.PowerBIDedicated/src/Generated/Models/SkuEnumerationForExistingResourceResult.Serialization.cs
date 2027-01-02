@@ -15,7 +15,7 @@ using Azure.ResourceManager.PowerBIDedicated;
 namespace Azure.ResourceManager.PowerBIDedicated.Models
 {
     /// <summary> An object that represents enumerating SKUs for existing resources. </summary>
-    internal partial class SkuEnumerationForExistingResourceResult : IJsonModel<SkuEnumerationForExistingResourceResult>
+    public partial class SkuEnumerationForExistingResourceResult : IJsonModel<SkuEnumerationForExistingResourceResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (SkuDetails item in Value)
+                foreach (SkuDetailsForExistingResource item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             {
                 return null;
             }
-            IList<SkuDetails> value = default;
+            IList<SkuDetailsForExistingResource> value = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,10 +144,10 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
                     {
                         continue;
                     }
-                    List<SkuDetails> array = new List<SkuDetails>();
+                    List<SkuDetailsForExistingResource> array = new List<SkuDetailsForExistingResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SkuDetails.DeserializeSkuDetails(item, options));
+                        array.Add(SkuDetailsForExistingResource.DeserializeSkuDetailsForExistingResource(item, options));
                     }
                     value = array;
                     continue;
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SkuEnumerationForExistingResourceResult(value ?? new ChangeTrackingList<SkuDetails>(), additionalBinaryDataProperties);
+            return new SkuEnumerationForExistingResourceResult(value ?? new ChangeTrackingList<SkuDetailsForExistingResource>(), additionalBinaryDataProperties);
         }
     }
 }

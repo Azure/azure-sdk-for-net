@@ -14,11 +14,11 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Maps.Models;
 using Azure.ResourceManager.Resources;
 using Azure.ResourceManager.Resources.Models;
+using Azure.ResourceManager._Maps.Models;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     /// <summary>
     /// A class representing a MapsAccount along with the instance operations that can be performed on it.
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Maps
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MapsAccountResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _accountsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Maps", ResourceType.Namespace, Diagnostics);
+            _accountsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._Maps", ResourceType.Namespace, Diagnostics);
             _accountsRestClient = new Accounts(_accountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Maps/accounts", out string accountsApiVersionOverride) ? accountsApiVersionOverride : "2025-10-01-preview");
             ValidateResourceId(id);
         }
@@ -517,7 +517,7 @@ namespace Azure.ResourceManager.Maps
         /// <param name="content"> The updated parameters for the Maps Account. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<MapsAccountSasToken>> GetSasAsync(MapsAccountSasContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MapsAccountSasToken>> GetSasAsync(AccountSasParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.Maps
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _accountsRestClient.CreateGetSasRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, MapsAccountSasContent.ToRequestContent(content), context);
+                HttpMessage message = _accountsRestClient.CreateGetSasRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AccountSasParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<MapsAccountSasToken> response = Response.FromValue(MapsAccountSasToken.FromResponse(result), result);
                 if (response.Value == null)
@@ -571,7 +571,7 @@ namespace Azure.ResourceManager.Maps
         /// <param name="content"> The updated parameters for the Maps Account. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<MapsAccountSasToken> GetSas(MapsAccountSasContent content, CancellationToken cancellationToken = default)
+        public virtual Response<MapsAccountSasToken> GetSas(AccountSasParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -583,7 +583,7 @@ namespace Azure.ResourceManager.Maps
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _accountsRestClient.CreateGetSasRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, MapsAccountSasContent.ToRequestContent(content), context);
+                HttpMessage message = _accountsRestClient.CreateGetSasRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, AccountSasParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<MapsAccountSasToken> response = Response.FromValue(MapsAccountSasToken.FromResponse(result), result);
                 if (response.Value == null)
@@ -975,11 +975,11 @@ namespace Azure.ResourceManager.Maps
             }
         }
 
-        /// <summary> Gets a collection of MapsCreators in the <see cref="MapsAccountResource"/>. </summary>
-        /// <returns> An object representing collection of MapsCreators and their operations over a MapsCreatorResource. </returns>
-        public virtual MapsCreatorCollection GetMapsCreators()
+        /// <summary> Gets a collection of Creators in the <see cref="MapsAccountResource"/>. </summary>
+        /// <returns> An object representing collection of Creators and their operations over a CreatorResource. </returns>
+        public virtual CreatorCollection GetCreators()
         {
-            return GetCachedClient(client => new MapsCreatorCollection(client, Id));
+            return GetCachedClient(client => new CreatorCollection(client, Id));
         }
 
         /// <summary> Get a Maps Creator resource. </summary>
@@ -988,11 +988,11 @@ namespace Azure.ResourceManager.Maps
         /// <exception cref="ArgumentNullException"> <paramref name="creatorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="creatorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<MapsCreatorResource>> GetMapsCreatorAsync(string creatorName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CreatorResource>> GetCreatorAsync(string creatorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(creatorName, nameof(creatorName));
 
-            return await GetMapsCreators().GetAsync(creatorName, cancellationToken).ConfigureAwait(false);
+            return await GetCreators().GetAsync(creatorName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a Maps Creator resource. </summary>
@@ -1001,31 +1001,18 @@ namespace Azure.ResourceManager.Maps
         /// <exception cref="ArgumentNullException"> <paramref name="creatorName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="creatorName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<MapsCreatorResource> GetMapsCreator(string creatorName, CancellationToken cancellationToken = default)
+        public virtual Response<CreatorResource> GetCreator(string creatorName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(creatorName, nameof(creatorName));
 
-            return GetMapsCreators().Get(creatorName, cancellationToken);
+            return GetCreators().Get(creatorName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of MapsPrivateLinkResources in the <see cref="MapsAccountResource"/>. </summary>
-        /// <returns> An object representing collection of MapsPrivateLinkResources and their operations over a MapsPrivateLinkResource. </returns>
-        public virtual MapsPrivateLinkResourceCollection GetMapsPrivateLinkResources()
+        /// <summary> Gets a collection of PrivateLinkResources in the <see cref="MapsAccountResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateLinkResources and their operations over a PrivateLinkResource. </returns>
+        public virtual PrivateLinkResourceCollection GetPrivateLinkResources()
         {
-            return GetCachedClient(client => new MapsPrivateLinkResourceCollection(client, Id));
-        }
-
-        /// <summary> Gets a private link resource by name which can be used for the Maps Account. </summary>
-        /// <param name="privateLinkResourceName"> The name of the private link resource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<MapsPrivateLinkResource>> GetMapsPrivateLinkResourceAsync(string privateLinkResourceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
-
-            return await GetMapsPrivateLinkResources().GetAsync(privateLinkResourceName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new PrivateLinkResourceCollection(client, Id));
         }
 
         /// <summary> Gets a private link resource by name which can be used for the Maps Account. </summary>
@@ -1034,18 +1021,31 @@ namespace Azure.ResourceManager.Maps
         /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<MapsPrivateLinkResource> GetMapsPrivateLinkResource(string privateLinkResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateLinkResource>> GetPrivateLinkResourceAsync(string privateLinkResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
 
-            return GetMapsPrivateLinkResources().Get(privateLinkResourceName, cancellationToken);
+            return await GetPrivateLinkResources().GetAsync(privateLinkResourceName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets a collection of MapsPrivateEndpointConnections in the <see cref="MapsAccountResource"/>. </summary>
-        /// <returns> An object representing collection of MapsPrivateEndpointConnections and their operations over a MapsPrivateEndpointConnectionResource. </returns>
-        public virtual MapsPrivateEndpointConnectionCollection GetMapsPrivateEndpointConnections()
+        /// <summary> Gets a private link resource by name which can be used for the Maps Account. </summary>
+        /// <param name="privateLinkResourceName"> The name of the private link resource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<PrivateLinkResource> GetPrivateLinkResource(string privateLinkResourceName, CancellationToken cancellationToken = default)
         {
-            return GetCachedClient(client => new MapsPrivateEndpointConnectionCollection(client, Id));
+            Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
+
+            return GetPrivateLinkResources().Get(privateLinkResourceName, cancellationToken);
+        }
+
+        /// <summary> Gets a collection of PrivateEndpointConnections in the <see cref="MapsAccountResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateEndpointConnections and their operations over a PrivateEndpointConnectionResource. </returns>
+        public virtual PrivateEndpointConnectionCollection GetPrivateEndpointConnections()
+        {
+            return GetCachedClient(client => new PrivateEndpointConnectionCollection(client, Id));
         }
 
         /// <summary> Gets the specified private endpoint connection associated with the Maps Account. </summary>
@@ -1054,11 +1054,11 @@ namespace Azure.ResourceManager.Maps
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<MapsPrivateEndpointConnectionResource>> GetMapsPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetMapsPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the specified private endpoint connection associated with the Maps Account. </summary>
@@ -1067,11 +1067,11 @@ namespace Azure.ResourceManager.Maps
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<MapsPrivateEndpointConnectionResource> GetMapsPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetMapsPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
+            return GetPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
     }
 }

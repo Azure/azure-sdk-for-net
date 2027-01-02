@@ -8,10 +8,8 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
 using Azure.ResourceManager.OnlineExperimentation;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.OnlineExperimentation.Models
 {
@@ -99,7 +97,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
             if (Optional.IsDefined(PrivateEndpoint))
             {
                 writer.WritePropertyName("privateEndpoint"u8);
-                ((IJsonModel<SubResource>)PrivateEndpoint).Write(writer, options);
+                writer.WriteObjectValue(PrivateEndpoint, options);
             }
             writer.WritePropertyName("privateLinkServiceConnectionState"u8);
             writer.WriteObjectValue(PrivateLinkServiceConnectionState, options);
@@ -151,7 +149,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
                 return null;
             }
             IReadOnlyList<string> groupIds = default;
-            SubResource privateEndpoint = default;
+            PrivateEndpoint privateEndpoint = default;
             OnlineExperimentationPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default;
             OnlineExperimentationPrivateEndpointConnectionProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -184,7 +182,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
                     {
                         continue;
                     }
-                    privateEndpoint = ModelReaderWriter.Read<SubResource>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerOnlineExperimentationContext.Default);
+                    privateEndpoint = PrivateEndpoint.DeserializePrivateEndpoint(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("privateLinkServiceConnectionState"u8))

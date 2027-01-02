@@ -27,13 +27,13 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="ForwardingRulePatchProperties"/>. </summary>
         /// <param name="targetDnsServers"> DNS servers to forward the DNS query to. </param>
         /// <param name="metadata"> Metadata attached to the forwarding rule. </param>
-        /// <param name="dnsForwardingRuleState"> The state of forwarding rule. </param>
+        /// <param name="forwardingRuleState"> The state of forwarding rule. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ForwardingRulePatchProperties(IList<TargetDnsServer> targetDnsServers, IDictionary<string, string> metadata, DnsForwardingRuleState? dnsForwardingRuleState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ForwardingRulePatchProperties(IList<TargetDnsServer> targetDnsServers, IDictionary<string, string> metadata, ForwardingRuleState? forwardingRuleState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetDnsServers = targetDnsServers;
             Metadata = metadata;
-            DnsForwardingRuleState = dnsForwardingRuleState;
+            ForwardingRuleState = forwardingRuleState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.DnsResolver.Models
         public IDictionary<string, string> Metadata { get; } = new ChangeTrackingDictionary<string, string>();
 
         /// <summary> The state of forwarding rule. </summary>
-        public DnsForwardingRuleState? DnsForwardingRuleState { get; set; }
+        public ForwardingRuleState? ForwardingRuleState { get; set; }
     }
 }

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Resources.DeploymentStacks;
 
 namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
 {
@@ -16,14 +15,6 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
-        /// <summary> Initializes a new instance of <see cref="DeploymentStackValidateProperties"/>. </summary>
-        public DeploymentStackValidateProperties()
-        {
-            Parameters = new ChangeTrackingDictionary<string, DeploymentParameterItem>();
-            ValidatedResources = new ChangeTrackingList<DeploymentStackResourceReference>();
-            DeploymentExtensions = new ChangeTrackingList<DeploymentExtension>();
-        }
 
         /// <summary> Initializes a new instance of <see cref="DeploymentStackValidateProperties"/>. </summary>
         /// <param name="actionOnUnmanage"> Defines the behavior of resources that are no longer managed after the Deployment stack is updated or deleted. </param>
@@ -52,26 +43,31 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="DeploymentStackValidateProperties"/>. </summary>
+        public DeploymentStackValidateProperties()
+        {
+        }
+
         /// <summary> Defines the behavior of resources that are no longer managed after the Deployment stack is updated or deleted. </summary>
-        public ActionOnUnmanage ActionOnUnmanage { get; set; }
+        public ActionOnUnmanage ActionOnUnmanage { get; }
 
         /// <summary> The correlation id of the Deployment stack validate operation. It is in GUID format and is used for tracing. </summary>
-        public string CorrelationId { get; set; }
+        public string CorrelationId { get; }
 
         /// <summary> The Deployment stack deny settings. </summary>
-        public DeploymentStackDenySettings DenySettings { get; set; }
+        public DeploymentStackDenySettings DenySettings { get; }
 
         /// <summary> The Deployment stack deployment scope. </summary>
-        public string DeploymentScope { get; set; }
+        public string DeploymentScope { get; }
 
         /// <summary> The Deployment stack validation description. </summary>
-        public string Description { get; set; }
+        public string Description { get; }
 
         /// <summary> Deployment parameters. </summary>
         public IDictionary<string, DeploymentParameterItem> Parameters { get; }
 
         /// <summary> The URI of the template. </summary>
-        public DeploymentStacksTemplateLink TemplateLink { get; set; }
+        public DeploymentStacksTemplateLink TemplateLink { get; }
 
         /// <summary> The array of resources that were validated. </summary>
         public IList<DeploymentStackResourceReference> ValidatedResources { get; }
@@ -80,6 +76,6 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         public IList<DeploymentExtension> DeploymentExtensions { get; }
 
         /// <summary> The validation level of the deployment stack. </summary>
-        public DeploymentStackValidationLevel? ValidationLevel { get; set; }
+        public DeploymentStackValidationLevel? ValidationLevel { get; }
     }
 }

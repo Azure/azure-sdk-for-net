@@ -8,10 +8,10 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
-using Azure.ResourceManager.DisconnectedOperations.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._DisconnectedOperations.Models;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     /// <summary> Disconnected operation resource. </summary>
     public partial class DisconnectedOperationData : TrackedResourceData

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
 {
     internal partial class Roles
     {
-        internal partial class GetByClusterCollectionResultOfT : Pageable<CosmosDBForPostgreSqlRoleData>
+        internal partial class GetByClusterCollectionResultOfT : Pageable<RoleData>
         {
             private readonly Roles _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClusterCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CosmosDBForPostgreSqlRoleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<RoleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlRoleListResult result = CosmosDBForPostgreSqlRoleListResult.FromResponse(response);
+                    RoleListResult result = RoleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CosmosDBForPostgreSqlRoleData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlRoleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<RoleData>.FromValues((IReadOnlyList<RoleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
         }
 
-        internal partial class GetByClusterAsyncCollectionResultOfT : AsyncPageable<CosmosDBForPostgreSqlRoleData>
+        internal partial class GetByClusterAsyncCollectionResultOfT : AsyncPageable<RoleData>
         {
             private readonly Roles _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClusterAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CosmosDBForPostgreSqlRoleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<RoleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CosmosDBForPostgreSqlRoleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<RoleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlRoleListResult result = CosmosDBForPostgreSqlRoleListResult.FromResponse(response);
+                    RoleListResult result = RoleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CosmosDBForPostgreSqlRoleData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlRoleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<RoleData>.FromValues((IReadOnlyList<RoleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("inboundNatRules"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabInboundNatRule item in InboundNatRules)
+                foreach (InboundNatRule item in InboundNatRules)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabInboundNatRule> inboundNatRules = default;
+            IList<InboundNatRule> inboundNatRules = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabInboundNatRule> array = new List<DevTestLabInboundNatRule>();
+                    List<InboundNatRule> array = new List<InboundNatRule>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabInboundNatRule.DeserializeDevTestLabInboundNatRule(item, options));
+                        array.Add(InboundNatRule.DeserializeInboundNatRule(item, options));
                     }
                     inboundNatRules = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SharedPublicIPAddressConfiguration(inboundNatRules ?? new ChangeTrackingList<DevTestLabInboundNatRule>(), additionalBinaryDataProperties);
+            return new SharedPublicIPAddressConfiguration(inboundNatRules ?? new ChangeTrackingList<InboundNatRule>(), additionalBinaryDataProperties);
         }
     }
 }

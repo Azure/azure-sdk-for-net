@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.Attestation.Models
             if (Optional.IsDefined(AttestUri))
             {
                 writer.WritePropertyName("attestUri"u8);
-                writer.WriteStringValue(AttestUri.AbsoluteUri);
+                writer.WriteStringValue(AttestUri);
             }
             if (Optional.IsDefined(PublicNetworkAccess))
             {
@@ -153,8 +153,8 @@ namespace Azure.ResourceManager.Attestation.Models
             }
             string trustModel = default;
             AttestationServiceStatus? status = default;
-            Uri attestUri = default;
-            AttestationPublicNetworkAccessType? publicNetworkAccess = default;
+            string attestUri = default;
+            PublicNetworkAccessType? publicNetworkAccess = default;
             IReadOnlyList<AttestationPrivateEndpointConnectionData> privateEndpointConnections = default;
             TpmAttestationAuthenticationType? tpmAttestationAuthentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -176,11 +176,7 @@ namespace Azure.ResourceManager.Attestation.Models
                 }
                 if (prop.NameEquals("attestUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    attestUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    attestUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("publicNetworkAccess"u8))
@@ -189,7 +185,7 @@ namespace Azure.ResourceManager.Attestation.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = new AttestationPublicNetworkAccessType(prop.Value.GetString());
+                    publicNetworkAccess = new PublicNetworkAccessType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("privateEndpointConnections"u8))

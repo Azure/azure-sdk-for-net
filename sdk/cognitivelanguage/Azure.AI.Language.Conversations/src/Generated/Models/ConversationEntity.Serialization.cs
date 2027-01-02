@@ -88,12 +88,12 @@ namespace Azure.AI.Language.Conversations.Models
             writer.WritePropertyName("length"u8);
             writer.WriteNumberValue(Length);
             writer.WritePropertyName("confidenceScore"u8);
-            writer.WriteNumberValue(Confidence);
+            writer.WriteNumberValue(ConfidenceScore);
             if (Optional.IsCollectionDefined(Resolutions))
             {
                 writer.WritePropertyName("resolutions"u8);
                 writer.WriteStartArray();
-                foreach (ResolutionBase item in Resolutions)
+                foreach (BaseResolution item in Resolutions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -103,7 +103,7 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 writer.WritePropertyName("extraInformation"u8);
                 writer.WriteStartArray();
-                foreach (ConversationEntityExtraInformation item in ExtraInformation)
+                foreach (BaseExtraInformation item in ExtraInformation)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -155,9 +155,9 @@ namespace Azure.AI.Language.Conversations.Models
             string text = default;
             int offset = default;
             int length = default;
-            float confidence = default;
-            IList<ResolutionBase> resolutions = default;
-            IList<ConversationEntityExtraInformation> extraInformation = default;
+            float confidenceScore = default;
+            IList<BaseResolution> resolutions = default;
+            IList<BaseExtraInformation> extraInformation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -183,7 +183,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("confidenceScore"u8))
                 {
-                    confidence = prop.Value.GetSingle();
+                    confidenceScore = prop.Value.GetSingle();
                     continue;
                 }
                 if (prop.NameEquals("resolutions"u8))
@@ -192,10 +192,10 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    List<ResolutionBase> array = new List<ResolutionBase>();
+                    List<BaseResolution> array = new List<BaseResolution>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResolutionBase.DeserializeResolutionBase(item, options));
+                        array.Add(BaseResolution.DeserializeBaseResolution(item, options));
                     }
                     resolutions = array;
                     continue;
@@ -206,10 +206,10 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    List<ConversationEntityExtraInformation> array = new List<ConversationEntityExtraInformation>();
+                    List<BaseExtraInformation> array = new List<BaseExtraInformation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationEntityExtraInformation.DeserializeConversationEntityExtraInformation(item, options));
+                        array.Add(BaseExtraInformation.DeserializeBaseExtraInformation(item, options));
                     }
                     extraInformation = array;
                     continue;
@@ -224,9 +224,9 @@ namespace Azure.AI.Language.Conversations.Models
                 text,
                 offset,
                 length,
-                confidence,
-                resolutions ?? new ChangeTrackingList<ResolutionBase>(),
-                extraInformation ?? new ChangeTrackingList<ConversationEntityExtraInformation>(),
+                confidenceScore,
+                resolutions ?? new ChangeTrackingList<BaseResolution>(),
+                extraInformation ?? new ChangeTrackingList<BaseExtraInformation>(),
                 additionalBinaryDataProperties);
         }
     }

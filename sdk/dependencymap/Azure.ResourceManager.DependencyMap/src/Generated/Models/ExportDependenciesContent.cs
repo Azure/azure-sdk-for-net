@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DependencyMap;
 
 namespace Azure.ResourceManager.DependencyMap.Models
@@ -29,7 +28,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="filters"> Filters for ExportDependencies. </param>
         /// <param name="applianceNameList"> List of Appliance Names. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExportDependenciesContent(ResourceIdentifier focusedMachineId, DependencyMapVisualizationFilter filters, IList<string> applianceNameList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExportDependenciesContent(string focusedMachineId, DependencyMapVisualizationFilter filters, IList<string> applianceNameList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FocusedMachineId = focusedMachineId;
             Filters = filters;
@@ -38,7 +37,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         }
 
         /// <summary> Machine arm id. </summary>
-        public ResourceIdentifier FocusedMachineId { get; set; }
+        public string FocusedMachineId { get; set; }
 
         /// <summary> Filters for ExportDependencies. </summary>
         public DependencyMapVisualizationFilter Filters { get; set; }

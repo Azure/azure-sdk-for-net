@@ -89,7 +89,7 @@ namespace Azure.AI.DocumentIntelligence
             {
                 writer.WritePropertyName("details"u8);
                 writer.WriteStartArray();
-                foreach (AnalyzeBatchResultDetails item in Details)
+                foreach (AnalyzeBatchOperationDetail item in Details)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -140,7 +140,7 @@ namespace Azure.AI.DocumentIntelligence
             int succeededCount = default;
             int failedCount = default;
             int skippedCount = default;
-            IReadOnlyList<AnalyzeBatchResultDetails> details = default;
+            IList<AnalyzeBatchOperationDetail> details = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -165,10 +165,10 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    List<AnalyzeBatchResultDetails> array = new List<AnalyzeBatchResultDetails>();
+                    List<AnalyzeBatchOperationDetail> array = new List<AnalyzeBatchOperationDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeBatchResultDetails.DeserializeAnalyzeBatchResultDetails(item, options));
+                        array.Add(AnalyzeBatchOperationDetail.DeserializeAnalyzeBatchOperationDetail(item, options));
                     }
                     details = array;
                     continue;
@@ -178,7 +178,7 @@ namespace Azure.AI.DocumentIntelligence
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AnalyzeBatchResult(succeededCount, failedCount, skippedCount, details ?? new ChangeTrackingList<AnalyzeBatchResultDetails>(), additionalBinaryDataProperties);
+            return new AnalyzeBatchResult(succeededCount, failedCount, skippedCount, details ?? new ChangeTrackingList<AnalyzeBatchOperationDetail>(), additionalBinaryDataProperties);
         }
 
         /// <summary> Converts a response to a AnalyzeBatchResult using the LRO result path. </summary>

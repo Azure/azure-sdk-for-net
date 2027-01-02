@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.DataBox.Models
             if (Optional.IsDefined(ShippingAddress))
             {
                 writer.WritePropertyName("shippingAddress"u8);
-                writer.WriteObjectValue(ShippingAddress, options);
+                writer.WriteObjectValue<DataBoxShippingAddress>(ShippingAddress, options);
             }
             if (options.Format != "W" && Optional.IsDefined(IsUpdated))
             {

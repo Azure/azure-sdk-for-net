@@ -146,10 +146,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            EdgeOrderItemAddressProperties forwardAddress = default;
-            OrderItemPreferences preferences = default;
+            AddressProperties forwardAddress = default;
+            Preferences preferences = default;
             IList<string> notificationEmailList = default;
-            EdgeOrderItemDetailsPatch orderItemDetails = default;
+            OrderItemDetailsUpdateParameter orderItemDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    forwardAddress = EdgeOrderItemAddressProperties.DeserializeEdgeOrderItemAddressProperties(prop.Value, options);
+                    forwardAddress = AddressProperties.DeserializeAddressProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("preferences"u8))
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    preferences = OrderItemPreferences.DeserializeOrderItemPreferences(prop.Value, options);
+                    preferences = Preferences.DeserializePreferences(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("notificationEmailList"u8))
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    orderItemDetails = EdgeOrderItemDetailsPatch.DeserializeEdgeOrderItemDetailsPatch(prop.Value, options);
+                    orderItemDetails = OrderItemDetailsUpdateParameter.DeserializeOrderItemDetailsUpdateParameter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

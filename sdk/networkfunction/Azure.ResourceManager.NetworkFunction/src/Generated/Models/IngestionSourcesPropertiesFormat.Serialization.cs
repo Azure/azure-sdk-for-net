@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Ingestion policy properties. </summary>
     public partial class IngestionSourcesPropertiesFormat : IJsonModel<IngestionSourcesPropertiesFormat>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(IngestionSourcesPropertiesFormat)} does not support writing '{options.Format}' format.");
             }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             {
                 return null;
             }
-            IngestionSourceType? sourceType = default;
+            SourceType? sourceType = default;
             string resourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
                     {
                         continue;
                     }
-                    sourceType = new IngestionSourceType(prop.Value.GetString());
+                    sourceType = new SourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceId"u8))

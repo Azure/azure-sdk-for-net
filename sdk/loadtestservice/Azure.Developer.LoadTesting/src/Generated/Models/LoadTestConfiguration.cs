@@ -19,12 +19,12 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Initializes a new instance of <see cref="LoadTestConfiguration"/>. </summary>
         public LoadTestConfiguration()
         {
-            RegionalLoadTestConfiguration = new ChangeTrackingList<RegionalConfiguration>();
+            RegionalLoadTestConfig = new ChangeTrackingList<RegionalConfiguration>();
         }
 
         /// <summary> Initializes a new instance of <see cref="LoadTestConfiguration"/>. </summary>
         /// <param name="engineInstances"> The number of engine instances to execute load test. Supported values are in range of 1-400. Required for creating a new test. </param>
-        /// <param name="splitAllCsvs">
+        /// <param name="splitAllCSVs">
         /// If false, Azure Load Testing copies and processes your input files unmodified
         /// across all test engine instances. If true, Azure Load Testing splits the CSV
         /// input data evenly across all engine instances. If you provide multiple CSV
@@ -34,16 +34,16 @@ namespace Azure.Developer.LoadTesting
         /// If true, optionalLoadTestConfig is required and JMX script for the load test is
         /// not required to upload.
         /// </param>
-        /// <param name="optionalLoadTestConfiguration"> Configuration for quick load test. </param>
-        /// <param name="regionalLoadTestConfiguration"> Region distribution configuration for the load test. </param>
+        /// <param name="optionalLoadTestConfig"> Configuration for quick load test. </param>
+        /// <param name="regionalLoadTestConfig"> Region distribution configuration for the load test. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LoadTestConfiguration(int? engineInstances, bool? splitAllCsvs, bool? quickStartTest, OptionalLoadTestConfiguration optionalLoadTestConfiguration, IList<RegionalConfiguration> regionalLoadTestConfiguration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LoadTestConfiguration(int? engineInstances, bool? splitAllCSVs, bool? quickStartTest, OptionalLoadTestConfiguration optionalLoadTestConfig, IList<RegionalConfiguration> regionalLoadTestConfig, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             EngineInstances = engineInstances;
-            SplitAllCsvs = splitAllCsvs;
+            SplitAllCSVs = splitAllCSVs;
             QuickStartTest = quickStartTest;
-            OptionalLoadTestConfiguration = optionalLoadTestConfiguration;
-            RegionalLoadTestConfiguration = regionalLoadTestConfiguration;
+            OptionalLoadTestConfig = optionalLoadTestConfig;
+            RegionalLoadTestConfig = regionalLoadTestConfig;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -56,7 +56,7 @@ namespace Azure.Developer.LoadTesting
         /// input data evenly across all engine instances. If you provide multiple CSV
         /// files, each file will be split evenly.
         /// </summary>
-        public bool? SplitAllCsvs { get; set; }
+        public bool? SplitAllCSVs { get; set; }
 
         /// <summary>
         /// If true, optionalLoadTestConfig is required and JMX script for the load test is
@@ -65,9 +65,9 @@ namespace Azure.Developer.LoadTesting
         public bool? QuickStartTest { get; set; }
 
         /// <summary> Configuration for quick load test. </summary>
-        public OptionalLoadTestConfiguration OptionalLoadTestConfiguration { get; set; }
+        public OptionalLoadTestConfiguration OptionalLoadTestConfig { get; set; }
 
         /// <summary> Region distribution configuration for the load test. </summary>
-        public IList<RegionalConfiguration> RegionalLoadTestConfiguration { get; }
+        public IList<RegionalConfiguration> RegionalLoadTestConfig { get; }
     }
 }

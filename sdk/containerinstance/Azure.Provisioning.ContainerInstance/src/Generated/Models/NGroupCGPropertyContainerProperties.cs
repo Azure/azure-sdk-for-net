@@ -13,7 +13,7 @@ namespace Azure.Provisioning.ContainerInstance
     /// <summary> container properties. </summary>
     internal partial class NGroupCGPropertyContainerProperties : ProvisionableConstruct
     {
-        private BicepList<ContainerVolumeMount> _volumeMounts;
+        private BicepList<VolumeMount> _volumeMounts;
 
         /// <summary> Creates a new NGroupCGPropertyContainerProperties. </summary>
         public NGroupCGPropertyContainerProperties()
@@ -21,7 +21,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the VolumeMounts. </summary>
-        public BicepList<ContainerVolumeMount> VolumeMounts
+        public BicepList<VolumeMount> VolumeMounts
         {
             get
             {
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.ContainerInstance
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _volumeMounts = DefineListProperty<ContainerVolumeMount>(nameof(VolumeMounts), new string[] { "volumeMounts" });
+            _volumeMounts = DefineListProperty<VolumeMount>(nameof(VolumeMounts), new string[] { "volumeMounts" });
             DefineAdditionalProperties();
         }
 

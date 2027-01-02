@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
 {
     internal partial class SqlVirtualMachines
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<SqlVmData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<SqlVirtualMachineData>
         {
             private readonly SqlVirtualMachines _client;
             private readonly string _subscriptionId;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SqlVmData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SqlVirtualMachineData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -56,9 +56,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
+                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SqlVirtualMachineData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<SqlVmData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<SqlVirtualMachineData>
         {
             private readonly SqlVirtualMachines _client;
             private readonly string _subscriptionId;
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SqlVmData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SqlVirtualMachineData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SqlVmData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SqlVirtualMachineData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
+                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SqlVirtualMachineData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
         }
 
-        internal partial class GetAllCollectionResultOfT : Pageable<SqlVmData>
+        internal partial class GetAllCollectionResultOfT : Pageable<SqlVirtualMachineData>
         {
             private readonly SqlVirtualMachines _client;
             private readonly string _subscriptionId;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SqlVmData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SqlVirtualMachineData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -204,9 +204,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
+                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SqlVirtualMachineData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SqlVmData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SqlVirtualMachineData>
         {
             private readonly SqlVirtualMachines _client;
             private readonly string _subscriptionId;
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SqlVmData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SqlVirtualMachineData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -266,7 +266,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SqlVmData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SqlVirtualMachineData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
+                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SqlVirtualMachineData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -315,37 +315,37 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
         }
 
-        internal partial class GetSqlVmsBySqlVmGroupCollectionResultOfT : Pageable<SqlVmData>
+        internal partial class GetBySqlVmGroupCollectionResultOfT : Pageable<SqlVirtualMachineData>
         {
             private readonly SqlVirtualMachines _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
-            private readonly string _sqlVmGroupName;
+            private readonly string _sqlVirtualMachineGroupName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetSqlVmsBySqlVmGroupCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySqlVmGroupCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The SqlVirtualMachines client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+            /// <param name="sqlVirtualMachineGroupName"> Name of the SQL virtual machine group. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSqlVmsBySqlVmGroupCollectionResultOfT(SqlVirtualMachines client, string subscriptionId, string resourceGroupName, string sqlVmGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySqlVmGroupCollectionResultOfT(SqlVirtualMachines client, string subscriptionId, string resourceGroupName, string sqlVirtualMachineGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
-                _sqlVmGroupName = sqlVmGroupName;
+                _sqlVirtualMachineGroupName = sqlVirtualMachineGroupName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetSqlVmsBySqlVmGroupCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySqlVmGroupCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetSqlVmsBySqlVmGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SqlVmData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetBySqlVmGroupCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SqlVirtualMachineData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -355,9 +355,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
+                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SqlVirtualMachineData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSqlVmsBySqlVmGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVmGroupName, _context) : _client.CreateGetSqlVmsBySqlVmGroupRequest(_subscriptionId, _resourceGroupName, _sqlVmGroupName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySqlVmGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context) : _client.CreateGetBySqlVmGroupRequest(_subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -385,37 +385,37 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             }
         }
 
-        internal partial class GetSqlVmsBySqlVmGroupAsyncCollectionResultOfT : AsyncPageable<SqlVmData>
+        internal partial class GetBySqlVmGroupAsyncCollectionResultOfT : AsyncPageable<SqlVirtualMachineData>
         {
             private readonly SqlVirtualMachines _client;
             private readonly string _subscriptionId;
             private readonly string _resourceGroupName;
-            private readonly string _sqlVmGroupName;
+            private readonly string _sqlVirtualMachineGroupName;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetSqlVmsBySqlVmGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySqlVmGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The SqlVirtualMachines client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="sqlVmGroupName"> Name of the SQL virtual machine group. </param>
+            /// <param name="sqlVirtualMachineGroupName"> Name of the SQL virtual machine group. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSqlVmsBySqlVmGroupAsyncCollectionResultOfT(SqlVirtualMachines client, string subscriptionId, string resourceGroupName, string sqlVmGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySqlVmGroupAsyncCollectionResultOfT(SqlVirtualMachines client, string subscriptionId, string resourceGroupName, string sqlVirtualMachineGroupName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
                 _resourceGroupName = resourceGroupName;
-                _sqlVmGroupName = sqlVmGroupName;
+                _sqlVirtualMachineGroupName = sqlVirtualMachineGroupName;
                 _context = context;
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetSqlVmsBySqlVmGroupAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySqlVmGroupAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetSqlVmsBySqlVmGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SqlVmData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetBySqlVmGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SqlVirtualMachineData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SqlVmData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SqlVirtualMachineData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -433,9 +433,9 @@ namespace Azure.ResourceManager.SqlVirtualMachine
                     {
                         yield break;
                     }
-                    SqlVmListResult result = SqlVmListResult.FromResponse(response);
+                    SqlVirtualMachineListResult result = SqlVirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SqlVmData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SqlVirtualMachineData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -449,7 +449,7 @@ namespace Azure.ResourceManager.SqlVirtualMachine
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSqlVmsBySqlVmGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVmGroupName, _context) : _client.CreateGetSqlVmsBySqlVmGroupRequest(_subscriptionId, _resourceGroupName, _sqlVmGroupName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySqlVmGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context) : _client.CreateGetBySqlVmGroupRequest(_subscriptionId, _resourceGroupName, _sqlVirtualMachineGroupName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

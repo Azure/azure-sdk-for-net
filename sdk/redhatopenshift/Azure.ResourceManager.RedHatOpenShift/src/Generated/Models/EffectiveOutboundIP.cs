@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.RedHatOpenShift.Models
 {
@@ -25,13 +24,13 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <summary> Initializes a new instance of <see cref="EffectiveOutboundIP"/>. </summary>
         /// <param name="id"> The fully qualified Azure resource id of an IP address resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EffectiveOutboundIP(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EffectiveOutboundIP(string id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The fully qualified Azure resource id of an IP address resource. </summary>
-        public ResourceIdentifier Id { get; }
+        public string Id { get; }
     }
 }

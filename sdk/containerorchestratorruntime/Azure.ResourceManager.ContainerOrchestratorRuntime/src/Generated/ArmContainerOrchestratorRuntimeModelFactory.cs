@@ -23,10 +23,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterStorageClassData"/> instance for mocking. </returns>
-        public static ConnectedClusterStorageClassData ConnectedClusterStorageClassData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterStorageClassProperties properties = default)
+        /// <returns> A new <see cref="ContainerOrchestratorRuntime.StorageClassResourceData"/> instance for mocking. </returns>
+        public static StorageClassResourceData StorageClassResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, StorageClassProperties properties = default)
         {
-            return new ConnectedClusterStorageClassData(
+            return new StorageClassResourceData(
                 id,
                 name,
                 resourceType,
@@ -48,19 +48,19 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="priority"> Selection priority when multiple storage classes meet the criteria. 0: Highest, -1: Never use. </param>
         /// <param name="typeProperties"> Properties of the StorageClass. </param>
         /// <param name="provisioningState"> Resource provision state. </param>
-        /// <returns> A new <see cref="Models.ConnectedClusterStorageClassProperties"/> instance for mocking. </returns>
-        public static ConnectedClusterStorageClassProperties ConnectedClusterStorageClassProperties(VolumeExpansion? allowVolumeExpansion = default, IEnumerable<string> mountOptions = default, string provisioner = default, VolumeBindingMode? volumeBindingMode = default, IEnumerable<StorageClassAccessMode> accessModes = default, DataResilienceTier? dataResilience = default, FailoverTier? failoverSpeed = default, IEnumerable<string> limitations = default, PerformanceTier? performance = default, long? priority = default, StorageClassTypeProperties typeProperties = default, ContainerOrchestratorProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.StorageClassProperties"/> instance for mocking. </returns>
+        public static StorageClassProperties StorageClassProperties(VolumeExpansion? allowVolumeExpansion = default, IEnumerable<string> mountOptions = default, string provisioner = default, VolumeBindingMode? volumeBindingMode = default, IEnumerable<AccessMode> accessModes = default, DataResilienceTier? dataResilience = default, FailoverTier? failoverSpeed = default, IEnumerable<string> limitations = default, PerformanceTier? performance = default, long? priority = default, StorageClassTypeProperties typeProperties = default, ProvisioningState? provisioningState = default)
         {
             mountOptions ??= new ChangeTrackingList<string>();
-            accessModes ??= new ChangeTrackingList<StorageClassAccessMode>();
+            accessModes ??= new ChangeTrackingList<AccessMode>();
             limitations ??= new ChangeTrackingList<string>();
 
-            return new ConnectedClusterStorageClassProperties(
+            return new StorageClassProperties(
                 allowVolumeExpansion,
                 (mountOptions ?? new ChangeTrackingList<string>()).ToList(),
                 provisioner,
                 volumeBindingMode,
-                (accessModes ?? new ChangeTrackingList<StorageClassAccessMode>()).ToList(),
+                (accessModes ?? new ChangeTrackingList<AccessMode>()).ToList(),
                 dataResilience,
                 failoverSpeed,
                 (limitations ?? new ChangeTrackingList<string>()).ToList(),
@@ -79,14 +79,14 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <returns> A new <see cref="Models.StorageClassTypeProperties"/> instance for mocking. </returns>
         public static StorageClassTypeProperties StorageClassTypeProperties(string @type = default)
         {
-            return new UnknownStorageClassTypeProperties(@type is null ? default : new StorageClassType(@type), default);
+            return new UnknownStorageClassTypeProperties(@type is null ? default : new SCType(@type), default);
         }
 
         /// <summary> The properties of Native StorageClass. </summary>
         /// <returns> A new <see cref="Models.NativeStorageClassTypeProperties"/> instance for mocking. </returns>
         public static NativeStorageClassTypeProperties NativeStorageClassTypeProperties()
         {
-            return new NativeStorageClassTypeProperties(StorageClassType.Native, default);
+            return new NativeStorageClassTypeProperties(SCType.Native, default);
         }
 
         /// <summary> The properties of RWX StorageClass. </summary>
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <returns> A new <see cref="Models.RwxStorageClassTypeProperties"/> instance for mocking. </returns>
         public static RwxStorageClassTypeProperties RwxStorageClassTypeProperties(string backingStorageClassName = default)
         {
-            return new RwxStorageClassTypeProperties(StorageClassType.Rwx, default, backingStorageClassName);
+            return new RwxStorageClassTypeProperties(SCType.RWX, default, backingStorageClassName);
         }
 
         /// <summary> The properties of Blob StorageClass. </summary>
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <returns> A new <see cref="Models.BlobStorageClassTypeProperties"/> instance for mocking. </returns>
         public static BlobStorageClassTypeProperties BlobStorageClassTypeProperties(string azureStorageAccountName = default, string azureStorageAccountKey = default)
         {
-            return new BlobStorageClassTypeProperties(StorageClassType.Blob, default, azureStorageAccountName, azureStorageAccountKey);
+            return new BlobStorageClassTypeProperties(SCType.Blob, default, azureStorageAccountName, azureStorageAccountKey);
         }
 
         /// <summary> The properties of NFS StorageClass. </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         public static NfsStorageClassTypeProperties NfsStorageClassTypeProperties(string server = default, string share = default, string subDir = default, string mountPermissions = default, NfsDirectoryActionOnVolumeDeletion? onDelete = default)
         {
             return new NfsStorageClassTypeProperties(
-                StorageClassType.Nfs,
+                SCType.NFS,
                 default,
                 server,
                 share,
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         public static SmbStorageClassTypeProperties SmbStorageClassTypeProperties(string source = default, string subDir = default, string username = default, string password = default, string domain = default)
         {
             return new SmbStorageClassTypeProperties(
-                StorageClassType.Smb,
+                SCType.SMB,
                 default,
                 source,
                 subDir,
@@ -146,10 +146,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
 
         /// <summary> The model for updating a storageClass. </summary>
         /// <param name="properties"> The properties of StorageClass. </param>
-        /// <returns> A new <see cref="Models.ConnectedClusterStorageClassPatch"/> instance for mocking. </returns>
-        public static ConnectedClusterStorageClassPatch ConnectedClusterStorageClassPatch(StorageClassPropertiesUpdate properties = default)
+        /// <returns> A new <see cref="Models.StorageClassResourcePatch"/> instance for mocking. </returns>
+        public static StorageClassResourcePatch StorageClassResourcePatch(StorageClassPropertiesUpdate properties = default)
         {
-            return new ConnectedClusterStorageClassPatch(properties, default);
+            return new StorageClassResourcePatch(properties, default);
         }
 
         /// <summary> The model for updating storageClass properties. </summary>
@@ -163,16 +163,16 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="priority"> Selection priority when multiple storage classes meet the criteria. 0: Highest, -1: Never use. </param>
         /// <param name="typeProperties"> New storage class type of storageClass. </param>
         /// <returns> A new <see cref="Models.StorageClassPropertiesUpdate"/> instance for mocking. </returns>
-        public static StorageClassPropertiesUpdate StorageClassPropertiesUpdate(VolumeExpansion? allowVolumeExpansion = default, IEnumerable<string> mountOptions = default, IEnumerable<StorageClassAccessMode> accessModes = default, DataResilienceTier? dataResilience = default, FailoverTier? failoverSpeed = default, IEnumerable<string> limitations = default, PerformanceTier? performance = default, long? priority = default, StorageClassTypePropertiesUpdate typeProperties = default)
+        public static StorageClassPropertiesUpdate StorageClassPropertiesUpdate(VolumeExpansion? allowVolumeExpansion = default, IEnumerable<string> mountOptions = default, IEnumerable<AccessMode> accessModes = default, DataResilienceTier? dataResilience = default, FailoverTier? failoverSpeed = default, IEnumerable<string> limitations = default, PerformanceTier? performance = default, long? priority = default, StorageClassTypePropertiesUpdate typeProperties = default)
         {
             mountOptions ??= new ChangeTrackingList<string>();
-            accessModes ??= new ChangeTrackingList<StorageClassAccessMode>();
+            accessModes ??= new ChangeTrackingList<AccessMode>();
             limitations ??= new ChangeTrackingList<string>();
 
             return new StorageClassPropertiesUpdate(
                 allowVolumeExpansion,
                 (mountOptions ?? new ChangeTrackingList<string>()).ToList(),
-                (accessModes ?? new ChangeTrackingList<StorageClassAccessMode>()).ToList(),
+                (accessModes ?? new ChangeTrackingList<AccessMode>()).ToList(),
                 dataResilience,
                 failoverSpeed,
                 (limitations ?? new ChangeTrackingList<string>()).ToList(),
@@ -220,10 +220,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterLoadBalancerData"/> instance for mocking. </returns>
-        public static ConnectedClusterLoadBalancerData ConnectedClusterLoadBalancerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterLoadBalancerProperties properties = default)
+        /// <returns> A new <see cref="ContainerOrchestratorRuntime.LoadBalancerData"/> instance for mocking. </returns>
+        public static LoadBalancerData LoadBalancerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, LoadBalancerProperties properties = default)
         {
-            return new ConnectedClusterLoadBalancerData(
+            return new LoadBalancerData(
                 id,
                 name,
                 resourceType,
@@ -238,14 +238,14 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="advertiseMode"> Advertise Mode. </param>
         /// <param name="bgpPeers"> The list of BGP peers it should advertise to. Null or empty means to advertise to all peers. </param>
         /// <param name="provisioningState"> Resource provision state. </param>
-        /// <returns> A new <see cref="Models.ConnectedClusterLoadBalancerProperties"/> instance for mocking. </returns>
-        public static ConnectedClusterLoadBalancerProperties ConnectedClusterLoadBalancerProperties(IEnumerable<string> addresses = default, IDictionary<string, string> serviceSelector = default, AdvertiseMode advertiseMode = default, IEnumerable<string> bgpPeers = default, ContainerOrchestratorProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.LoadBalancerProperties"/> instance for mocking. </returns>
+        public static LoadBalancerProperties LoadBalancerProperties(IEnumerable<string> addresses = default, IDictionary<string, string> serviceSelector = default, AdvertiseMode advertiseMode = default, IEnumerable<string> bgpPeers = default, ProvisioningState? provisioningState = default)
         {
             addresses ??= new ChangeTrackingList<string>();
             serviceSelector ??= new ChangeTrackingDictionary<string, string>();
             bgpPeers ??= new ChangeTrackingList<string>();
 
-            return new ConnectedClusterLoadBalancerProperties(
+            return new LoadBalancerProperties(
                 (addresses ?? new ChangeTrackingList<string>()).ToList(),
                 serviceSelector ?? new ChangeTrackingDictionary<string, string>(),
                 advertiseMode,
@@ -260,10 +260,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterBgpPeerData"/> instance for mocking. </returns>
-        public static ConnectedClusterBgpPeerData ConnectedClusterBgpPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterBgpPeerProperties properties = default)
+        /// <returns> A new <see cref="ContainerOrchestratorRuntime.BgpPeerData"/> instance for mocking. </returns>
+        public static BgpPeerData BgpPeerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BgpPeerProperties properties = default)
         {
-            return new ConnectedClusterBgpPeerData(
+            return new BgpPeerData(
                 id,
                 name,
                 resourceType,
@@ -277,10 +277,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="peerAsn"> Peer ASN. </param>
         /// <param name="peerAddress"> Peer Address. </param>
         /// <param name="provisioningState"> Resource provision state. </param>
-        /// <returns> A new <see cref="Models.ConnectedClusterBgpPeerProperties"/> instance for mocking. </returns>
-        public static ConnectedClusterBgpPeerProperties ConnectedClusterBgpPeerProperties(int myAsn = default, int peerAsn = default, string peerAddress = default, ContainerOrchestratorProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.BgpPeerProperties"/> instance for mocking. </returns>
+        public static BgpPeerProperties BgpPeerProperties(int myAsn = default, int peerAsn = default, string peerAddress = default, ProvisioningState? provisioningState = default)
         {
-            return new ConnectedClusterBgpPeerProperties(myAsn, peerAsn, peerAddress, provisioningState, default);
+            return new BgpPeerProperties(myAsn, peerAsn, peerAddress, provisioningState, default);
         }
 
         /// <summary> A Service resource for an Arc connected cluster (Microsoft.Kubernetes/connectedClusters). </summary>
@@ -289,10 +289,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ContainerOrchestratorRuntime.ConnectedClusterServiceData"/> instance for mocking. </returns>
-        public static ConnectedClusterServiceData ConnectedClusterServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ConnectedClusterServiceProperties properties = default)
+        /// <returns> A new <see cref="ContainerOrchestratorRuntime.ServiceResourceData"/> instance for mocking. </returns>
+        public static ServiceResourceData ServiceResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ServiceProperties properties = default)
         {
-            return new ConnectedClusterServiceData(
+            return new ServiceResourceData(
                 id,
                 name,
                 resourceType,
@@ -304,10 +304,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <summary> Properties for the service resource. </summary>
         /// <param name="rpObjectId"> The object id of the service principal of the RP provisioned in the tenant. </param>
         /// <param name="provisioningState"> Resource provision state. </param>
-        /// <returns> A new <see cref="Models.ConnectedClusterServiceProperties"/> instance for mocking. </returns>
-        public static ConnectedClusterServiceProperties ConnectedClusterServiceProperties(Guid? rpObjectId = default, ContainerOrchestratorProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.ServiceProperties"/> instance for mocking. </returns>
+        public static ServiceProperties ServiceProperties(Guid? rpObjectId = default, ProvisioningState? provisioningState = default)
         {
-            return new ConnectedClusterServiceProperties(rpObjectId, provisioningState, default);
+            return new ServiceProperties(rpObjectId, provisioningState, default);
         }
     }
 }

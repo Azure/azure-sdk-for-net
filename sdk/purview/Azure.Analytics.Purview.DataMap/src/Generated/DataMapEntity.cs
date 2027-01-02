@@ -211,15 +211,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response GetByIds(IEnumerable<string> guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
+        public virtual Response GetByGuids(IEnumerable<string> guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByIds");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByGuids");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetByIdsRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = CreateGetByGuidsRequest(guid, minExtInfo, ignoreRelationships, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -244,15 +244,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> GetByIdsAsync(IEnumerable<string> guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
+        public virtual async Task<Response> GetByGuidsAsync(IEnumerable<string> guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByIds");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByGuids");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetByIdsRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = CreateGetByGuidsRequest(guid, minExtInfo, ignoreRelationships, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -269,11 +269,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<AtlasEntitiesWithExtInfo> GetByIds(IEnumerable<string> guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
+        public virtual Response<AtlasEntitiesWithExtInfo> GetByGuids(IEnumerable<string> guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = GetByIds(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
+            Response result = GetByGuids(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
             return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
         }
 
@@ -284,11 +284,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<AtlasEntitiesWithExtInfo>> GetByIdsAsync(IEnumerable<string> guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AtlasEntitiesWithExtInfo>> GetByGuidsAsync(IEnumerable<string> guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = await GetByIdsAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetByGuidsAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
         }
 
@@ -320,15 +320,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response BatchCreateOrUpdate(RequestContent content, string collectionId = default, string businessAttributeUpdateBehavior = default, RequestContext context = null)
+        public virtual Response BulkCreateOrUpdate(RequestContent content, string collectionId = default, string businessAttributeUpdateBehavior = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchCreateOrUpdate");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BulkCreateOrUpdate");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
+                using HttpMessage message = CreateBulkCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -366,15 +366,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> BatchCreateOrUpdateAsync(RequestContent content, string collectionId = default, string businessAttributeUpdateBehavior = default, RequestContext context = null)
+        public virtual async Task<Response> BulkCreateOrUpdateAsync(RequestContent content, string collectionId = default, string businessAttributeUpdateBehavior = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchCreateOrUpdate");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BulkCreateOrUpdate");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
+                using HttpMessage message = CreateBulkCreateOrUpdateRequest(content, collectionId, businessAttributeUpdateBehavior, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -406,11 +406,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<EntityMutationResult> BatchCreateOrUpdate(AtlasEntitiesWithExtInfo body, string collectionId = default, BusinessAttributeUpdateBehavior? businessAttributeUpdateBehavior = default, CancellationToken cancellationToken = default)
+        public virtual Response<EntityMutationResult> BulkCreateOrUpdate(AtlasEntitiesWithExtInfo body, string collectionId = default, BusinessAttributeUpdateBehavior? businessAttributeUpdateBehavior = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchCreateOrUpdate(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext());
+            Response result = BulkCreateOrUpdate(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext());
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -436,11 +436,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<EntityMutationResult>> BatchCreateOrUpdateAsync(AtlasEntitiesWithExtInfo body, string collectionId = default, BusinessAttributeUpdateBehavior? businessAttributeUpdateBehavior = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EntityMutationResult>> BulkCreateOrUpdateAsync(AtlasEntitiesWithExtInfo body, string collectionId = default, BusinessAttributeUpdateBehavior? businessAttributeUpdateBehavior = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchCreateOrUpdateAsync(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await BulkCreateOrUpdateAsync(body, collectionId, businessAttributeUpdateBehavior?.ToString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -458,15 +458,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response BatchDelete(IEnumerable<string> guid, RequestContext context)
+        public virtual Response BulkDelete(IEnumerable<string> guid, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchDelete");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BulkDelete");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateBatchDeleteRequest(guid, context);
+                using HttpMessage message = CreateBulkDeleteRequest(guid, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -490,15 +490,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> BatchDeleteAsync(IEnumerable<string> guid, RequestContext context)
+        public virtual async Task<Response> BulkDeleteAsync(IEnumerable<string> guid, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchDelete");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BulkDelete");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(guid, nameof(guid));
 
-                using HttpMessage message = CreateBatchDeleteRequest(guid, context);
+                using HttpMessage message = CreateBulkDeleteRequest(guid, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -516,11 +516,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<EntityMutationResult> BatchDelete(IEnumerable<string> guid, CancellationToken cancellationToken = default)
+        public virtual Response<EntityMutationResult> BulkDelete(IEnumerable<string> guid, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = BatchDelete(guid, cancellationToken.ToRequestContext());
+            Response result = BulkDelete(guid, cancellationToken.ToRequestContext());
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -532,11 +532,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<EntityMutationResult>> BatchDeleteAsync(IEnumerable<string> guid, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EntityMutationResult>> BulkDeleteAsync(IEnumerable<string> guid, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(guid, nameof(guid));
 
-            Response result = await BatchDeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await BulkDeleteAsync(guid, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -607,7 +607,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response AddClassification(ClassificationAssociateConfig body, CancellationToken cancellationToken = default)
+        public virtual Response AddClassification(ClassificationAssociateOptions body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
@@ -619,7 +619,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response> AddClassificationAsync(ClassificationAssociateConfig body, CancellationToken cancellationToken = default)
+        public virtual async Task<Response> AddClassificationAsync(ClassificationAssociateOptions body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
@@ -642,15 +642,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="guid"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response GetEntity(string guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
+        public virtual Response Get(string guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetEntity");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.Get");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEntityRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = CreateGetRequest(guid, minExtInfo, ignoreRelationships, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -676,15 +676,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="guid"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> GetEntityAsync(string guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
+        public virtual async Task<Response> GetAsync(string guid, bool? minExtInfo, bool? ignoreRelationships, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetEntity");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.Get");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-                using HttpMessage message = CreateGetEntityRequest(guid, minExtInfo, ignoreRelationships, context);
+                using HttpMessage message = CreateGetRequest(guid, minExtInfo, ignoreRelationships, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -702,11 +702,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="guid"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<AtlasEntityWithExtInfo> GetEntity(string guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
+        public virtual Response<AtlasEntityWithExtInfo> Get(string guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = GetEntity(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
+            Response result = Get(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext());
             return Response.FromValue((AtlasEntityWithExtInfo)result, result);
         }
 
@@ -718,11 +718,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="guid"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<AtlasEntityWithExtInfo>> GetEntityAsync(string guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AtlasEntityWithExtInfo>> GetAsync(string guid, bool? minExtInfo = default, bool? ignoreRelationships = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
 
-            Response result = await GetEntityAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetAsync(guid, minExtInfo, ignoreRelationships, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((AtlasEntityWithExtInfo)result, result);
         }
 
@@ -746,9 +746,9 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="guid"/> or <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response UpdateAttributeById(string guid, string name, RequestContent content, RequestContext context = null)
+        public virtual Response PartialUpdateAttributeByGuid(string guid, string name, RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateAttributeById");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.PartialUpdateAttributeByGuid");
             scope.Start();
             try
             {
@@ -756,7 +756,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAttributeByIdRequest(guid, name, content, context);
+                using HttpMessage message = CreatePartialUpdateAttributeByGuidRequest(guid, name, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -786,9 +786,9 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="guid"/> or <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> UpdateAttributeByIdAsync(string guid, string name, RequestContent content, RequestContext context = null)
+        public virtual async Task<Response> PartialUpdateAttributeByGuidAsync(string guid, string name, RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateAttributeById");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.PartialUpdateAttributeByGuid");
             scope.Start();
             try
             {
@@ -796,7 +796,7 @@ namespace Azure.Analytics.Purview.DataMap
                 Argument.AssertNotNullOrEmpty(name, nameof(name));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateAttributeByIdRequest(guid, name, content, context);
+                using HttpMessage message = CreatePartialUpdateAttributeByGuidRequest(guid, name, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -820,13 +820,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/>, <paramref name="name"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="guid"/> or <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<EntityMutationResult> UpdateAttributeById(string guid, string name, BinaryData body, CancellationToken cancellationToken = default)
+        public virtual Response<EntityMutationResult> PartialUpdateAttributeByGuid(string guid, string name, BinaryData body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateAttributeById(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext());
+            Response result = PartialUpdateAttributeByGuid(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext());
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -844,13 +844,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="guid"/>, <paramref name="name"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="guid"/> or <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<EntityMutationResult>> UpdateAttributeByIdAsync(string guid, string name, BinaryData body, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EntityMutationResult>> PartialUpdateAttributeByGuidAsync(string guid, string name, BinaryData body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(guid, nameof(guid));
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateAttributeByIdAsync(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await PartialUpdateAttributeByGuidAsync(guid, name, RequestContent.Create(body), cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -1466,15 +1466,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response GetByUniqueAttribute(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attribute, RequestContext context)
+        public virtual Response GetByUniqueAttributes(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attribute, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByUniqueAttribute");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByUniqueAttributes");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateGetByUniqueAttributeRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
+                using HttpMessage message = CreateGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1514,15 +1514,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> GetByUniqueAttributeAsync(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attribute, RequestContext context)
+        public virtual async Task<Response> GetByUniqueAttributesAsync(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attribute, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByUniqueAttribute");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetByUniqueAttributes");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateGetByUniqueAttributeRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
+                using HttpMessage message = CreateGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1556,11 +1556,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<AtlasEntityWithExtInfo> GetByUniqueAttribute(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attribute = default, CancellationToken cancellationToken = default)
+        public virtual Response<AtlasEntityWithExtInfo> GetByUniqueAttributes(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attribute = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = GetByUniqueAttribute(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext());
+            Response result = GetByUniqueAttributes(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext());
             return Response.FromValue((AtlasEntityWithExtInfo)result, result);
         }
 
@@ -1588,11 +1588,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<AtlasEntityWithExtInfo>> GetByUniqueAttributeAsync(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attribute = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AtlasEntityWithExtInfo>> GetByUniqueAttributesAsync(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attribute = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = await GetByUniqueAttributeAsync(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetByUniqueAttributesAsync(typeName, minExtInfo, ignoreRelationships, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((AtlasEntityWithExtInfo)result, result);
         }
 
@@ -1627,16 +1627,16 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response UpdateByUniqueAttribute(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
+        public virtual Response PartialUpdateByUniqueAttributes(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateByUniqueAttribute");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.PartialUpdateByUniqueAttributes");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = CreatePartialUpdateByUniqueAttributesRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1677,16 +1677,16 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> UpdateByUniqueAttributeAsync(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
+        public virtual async Task<Response> PartialUpdateByUniqueAttributesAsync(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateByUniqueAttribute");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.PartialUpdateByUniqueAttributes");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateByUniqueAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = CreatePartialUpdateByUniqueAttributesRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1721,12 +1721,12 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<EntityMutationResult> UpdateByUniqueAttribute(string typeName, AtlasEntityWithExtInfo body, string attribute = default, CancellationToken cancellationToken = default)
+        public virtual Response<EntityMutationResult> PartialUpdateByUniqueAttributes(string typeName, AtlasEntityWithExtInfo body, string attribute = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = UpdateByUniqueAttribute(typeName, body, attribute, cancellationToken.ToRequestContext());
+            Response result = PartialUpdateByUniqueAttributes(typeName, body, attribute, cancellationToken.ToRequestContext());
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -1755,12 +1755,12 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<EntityMutationResult>> UpdateByUniqueAttributeAsync(string typeName, AtlasEntityWithExtInfo body, string attribute = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EntityMutationResult>> PartialUpdateByUniqueAttributesAsync(string typeName, AtlasEntityWithExtInfo body, string attribute = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await UpdateByUniqueAttributeAsync(typeName, body, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await PartialUpdateByUniqueAttributesAsync(typeName, body, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((EntityMutationResult)result, result);
         }
 
@@ -2173,16 +2173,16 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response UpdateClassificationsUniqueByAttribute(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
+        public virtual Response UpdateClassificationsByUniqueAttribute(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateClassificationsUniqueByAttribute");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateClassificationsByUniqueAttribute");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateClassificationsUniqueByAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = CreateUpdateClassificationsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2211,16 +2211,16 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> UpdateClassificationsUniqueByAttributeAsync(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
+        public virtual async Task<Response> UpdateClassificationsByUniqueAttributeAsync(string typeName, RequestContent content, string attribute = default, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateClassificationsUniqueByAttribute");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.UpdateClassificationsByUniqueAttribute");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateUpdateClassificationsUniqueByAttributeRequest(typeName, content, attribute, context);
+                using HttpMessage message = CreateUpdateClassificationsByUniqueAttributeRequest(typeName, content, attribute, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2241,13 +2241,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response UpdateClassificationsUniqueByAttribute(string typeName, IEnumerable<AtlasClassification> body, string attribute = default, CancellationToken cancellationToken = default)
+        public virtual Response UpdateClassificationsByUniqueAttribute(string typeName, IEnumerable<AtlasClassification> body, string attribute = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return UpdateClassificationsUniqueByAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
+            return UpdateClassificationsByUniqueAttribute(typeName, content, attribute, cancellationToken.ToRequestContext());
         }
 
         /// <summary> Update classification on an entity identified by its type and unique attributes. </summary>
@@ -2261,13 +2261,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response> UpdateClassificationsUniqueByAttributeAsync(string typeName, IEnumerable<AtlasClassification> body, string attribute = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response> UpdateClassificationsByUniqueAttributeAsync(string typeName, IEnumerable<AtlasClassification> body, string attribute = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
             Argument.AssertNotNull(body, nameof(body));
 
             using RequestContent content = BinaryContentHelper.FromEnumerable(body);
-            return await UpdateClassificationsUniqueByAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return await UpdateClassificationsByUniqueAttributeAsync(typeName, content, attribute, cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -2283,15 +2283,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response BatchSetClassifications(RequestContent content, RequestContext context = null)
+        public virtual Response BulkSetClassifications(RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchSetClassifications");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BulkSetClassifications");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchSetClassificationsRequest(content, context);
+                using HttpMessage message = CreateBulkSetClassificationsRequest(content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2314,15 +2314,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> BatchSetClassificationsAsync(RequestContent content, RequestContext context = null)
+        public virtual async Task<Response> BulkSetClassificationsAsync(RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchSetClassifications");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BulkSetClassifications");
             scope.Start();
             try
             {
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateBatchSetClassificationsRequest(content, context);
+                using HttpMessage message = CreateBulkSetClassificationsRequest(content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2337,11 +2337,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<IReadOnlyList<string>> BatchSetClassifications(AtlasEntityHeaders body, CancellationToken cancellationToken = default)
+        public virtual Response<IReadOnlyList<string>> BulkSetClassifications(AtlasEntityHeaders body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = BatchSetClassifications(body, cancellationToken.ToRequestContext());
+            Response result = BulkSetClassifications(body, cancellationToken.ToRequestContext());
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
@@ -2362,11 +2362,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<IReadOnlyList<string>>> BatchSetClassificationsAsync(AtlasEntityHeaders body, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<IReadOnlyList<string>>> BulkSetClassificationsAsync(AtlasEntityHeaders body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(body, nameof(body));
 
-            Response result = await BatchSetClassificationsAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await BulkSetClassificationsAsync(body, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             List<string> value = new List<string>();
             BinaryData data = result.Content;
             Utf8JsonReader jsonReader = new Utf8JsonReader(data.ToMemory().Span);
@@ -2416,15 +2416,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response BatchGetByUniqueAttributes(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attrNQualifiedName, RequestContext context)
+        public virtual Response ListByUniqueAttributes(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attrNQualifiedName, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchGetByUniqueAttributes");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.ListByUniqueAttributes");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateBatchGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
+                using HttpMessage message = CreateListByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -2468,15 +2468,15 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> BatchGetByUniqueAttributesAsync(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attrNQualifiedName, RequestContext context)
+        public virtual async Task<Response> ListByUniqueAttributesAsync(string typeName, bool? minExtInfo, bool? ignoreRelationships, string attrNQualifiedName, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.BatchGetByUniqueAttributes");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.ListByUniqueAttributes");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-                using HttpMessage message = CreateBatchGetByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
+                using HttpMessage message = CreateListByUniqueAttributesRequest(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -2514,11 +2514,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<AtlasEntitiesWithExtInfo> BatchGetByUniqueAttributes(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attrNQualifiedName = default, CancellationToken cancellationToken = default)
+        public virtual Response<AtlasEntitiesWithExtInfo> ListByUniqueAttributes(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attrNQualifiedName = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = BatchGetByUniqueAttributes(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext());
+            Response result = ListByUniqueAttributes(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext());
             return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
         }
 
@@ -2550,11 +2550,11 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="typeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="typeName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<AtlasEntitiesWithExtInfo>> BatchGetByUniqueAttributesAsync(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attrNQualifiedName = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AtlasEntitiesWithExtInfo>> ListByUniqueAttributesAsync(string typeName, bool? minExtInfo = default, bool? ignoreRelationships = default, string attrNQualifiedName = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(typeName, nameof(typeName));
 
-            Response result = await BatchGetByUniqueAttributesAsync(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await ListByUniqueAttributesAsync(typeName, minExtInfo, ignoreRelationships, attrNQualifiedName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((AtlasEntitiesWithExtInfo)result, result);
         }
 
@@ -3093,13 +3093,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response GetBusinessMetadataTemplate(RequestContext context)
+        public virtual Response GetSampleBusinessMetadataTemplate(RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetBusinessMetadataTemplate");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetSampleBusinessMetadataTemplate");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBusinessMetadataTemplateRequest(context);
+                using HttpMessage message = CreateGetSampleBusinessMetadataTemplateRequest(context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -3120,13 +3120,13 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> GetBusinessMetadataTemplateAsync(RequestContext context)
+        public virtual async Task<Response> GetSampleBusinessMetadataTemplateAsync(RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetBusinessMetadataTemplate");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("DataMapEntity.GetSampleBusinessMetadataTemplate");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateGetBusinessMetadataTemplateRequest(context);
+                using HttpMessage message = CreateGetSampleBusinessMetadataTemplateRequest(context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -3139,18 +3139,18 @@ namespace Azure.Analytics.Purview.DataMap
         /// <summary> Get the sample Template for uploading/creating bulk BusinessMetaData. </summary>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<BinaryData> GetBusinessMetadataTemplate(CancellationToken cancellationToken = default)
+        public virtual Response<BinaryData> GetSampleBusinessMetadataTemplate(CancellationToken cancellationToken = default)
         {
-            Response result = GetBusinessMetadataTemplate(cancellationToken.ToRequestContext());
+            Response result = GetSampleBusinessMetadataTemplate(cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
 
         /// <summary> Get the sample Template for uploading/creating bulk BusinessMetaData. </summary>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<BinaryData>> GetBusinessMetadataTemplateAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BinaryData>> GetSampleBusinessMetadataTemplateAsync(CancellationToken cancellationToken = default)
         {
-            Response result = await GetBusinessMetadataTemplateAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await GetSampleBusinessMetadataTemplateAsync(cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
 
@@ -4085,7 +4085,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="collectionId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="collectionId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<EntityMutationResult> MoveEntitiesToCollection(string collectionId, MoveEntitiesConfig body, CancellationToken cancellationToken = default)
+        public virtual Response<EntityMutationResult> MoveEntitiesToCollection(string collectionId, MoveEntitiesOptions body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));
@@ -4101,7 +4101,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <exception cref="ArgumentNullException"> <paramref name="collectionId"/> or <paramref name="body"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="collectionId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<EntityMutationResult>> MoveEntitiesToCollectionAsync(string collectionId, MoveEntitiesConfig body, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EntityMutationResult>> MoveEntitiesToCollectionAsync(string collectionId, MoveEntitiesOptions body, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(collectionId, nameof(collectionId));
             Argument.AssertNotNull(body, nameof(body));

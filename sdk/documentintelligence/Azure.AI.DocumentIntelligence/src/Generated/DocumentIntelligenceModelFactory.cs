@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace Azure.AI.DocumentIntelligence
@@ -14,6 +15,39 @@ namespace Azure.AI.DocumentIntelligence
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class DocumentIntelligenceModelFactory
     {
+
+        /// <summary>
+        /// Operation info.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DocumentIntelligence.DocumentClassifierBuildOperationDetails"/>, <see cref="DocumentIntelligence.DocumentClassifierCopyToOperationDetails"/>, <see cref="DocumentIntelligence.DocumentModelBuildOperationDetails"/>, <see cref="DocumentIntelligence.DocumentModelComposeOperationDetails"/>, and <see cref="DocumentIntelligence.DocumentModelCopyToOperationDetails"/>.
+        /// </summary>
+        /// <param name="operationId"> Operation ID. </param>
+        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
+        /// <param name="percentCompleted"> Operation progress (0-100). </param>
+        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="kind"> Type of operation. </param>
+        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
+        /// <param name="apiVersion"> API version used to create this operation. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentIntelligenceOperationDetails"/> instance for mocking. </returns>
+        public static DocumentIntelligenceOperationDetails DocumentIntelligenceOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, string kind = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new UnknownDocumentIntelligenceOperationDetails(
+                operationId,
+                status,
+                percentCompleted,
+                createdOn,
+                lastUpdatedOn,
+                new OperationKind(kind),
+                resourceLocation,
+                apiVersion,
+                tags,
+                error,
+                additionalBinaryDataProperties: null);
+        }
 
         /// <summary> The error object. </summary>
         /// <param name="code"> One of a server-defined set of error codes. </param>
@@ -43,6 +77,370 @@ namespace Azure.AI.DocumentIntelligence
         public static DocumentIntelligenceInnerError DocumentIntelligenceInnerError(string code = default, string message = default, DocumentIntelligenceInnerError innerError = default)
         {
             return new DocumentIntelligenceInnerError(code, message, innerError, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Get Operation response object. </summary>
+        /// <param name="operationId"> Operation ID. </param>
+        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
+        /// <param name="percentCompleted"> Operation progress (0-100). </param>
+        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
+        /// <param name="apiVersion"> API version used to create this operation. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <param name="result"> Operation result upon success. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelBuildOperationDetails"/> instance for mocking. </returns>
+        public static DocumentModelBuildOperationDetails DocumentModelBuildOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentModelDetails result = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DocumentModelBuildOperationDetails(
+                operationId,
+                status,
+                percentCompleted,
+                createdOn,
+                lastUpdatedOn,
+                OperationKind.DocumentModelBuild,
+                resourceLocation,
+                apiVersion,
+                tags,
+                error,
+                additionalBinaryDataProperties: null,
+                result);
+        }
+
+        /// <summary> Document model info. </summary>
+        /// <param name="modelId"> Unique document model name. </param>
+        /// <param name="description"> Document model description. </param>
+        /// <param name="createdOn"> Date and time (UTC) when the document model was created. </param>
+        /// <param name="expiresOn"> Date and time (UTC) when the document model will expire. </param>
+        /// <param name="modifiedOn"> Date and time (UTC) when the document model was last modified. </param>
+        /// <param name="apiVersion"> API version used to create this document model. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="buildMode"> Custom document model build mode. </param>
+        /// <param name="azureBlobSource">
+        /// Azure Blob Storage location containing the training data.  Either
+        /// azureBlobSource or azureBlobFileListSource must be specified.
+        /// </param>
+        /// <param name="azureBlobFileListSource">
+        /// Azure Blob Storage file list specifying the training data.  Either
+        /// azureBlobSource or azureBlobFileListSource must be specified.
+        /// </param>
+        /// <param name="classifierId"> For composed models, the custom classifier to split and classify the input file. </param>
+        /// <param name="split"> For composed models, the file splitting behavior. </param>
+        /// <param name="docTypes"> Supported document types. </param>
+        /// <param name="warnings"> List of warnings encountered while building the model. </param>
+        /// <param name="trainingHours"> Number of V100-equivalent GPU hours consumed for model training. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelDetails"/> instance for mocking. </returns>
+        public static DocumentModelDetails DocumentModelDetails(string modelId = default, string description = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? modifiedOn = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentBuildMode? buildMode = default, AzureBlobContentSource azureBlobSource = default, AzureBlobFileListContentSource azureBlobFileListSource = default, string classifierId = default, SplitMode? split = default, IReadOnlyDictionary<string, DocumentTypeDetails> docTypes = default, IEnumerable<DocumentIntelligenceWarning> warnings = default, float? trainingHours = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+            docTypes ??= new ChangeTrackingDictionary<string, DocumentTypeDetails>();
+            warnings ??= new ChangeTrackingList<DocumentIntelligenceWarning>();
+
+            return new DocumentModelDetails(
+                modelId,
+                description,
+                createdOn,
+                expiresOn,
+                modifiedOn,
+                apiVersion,
+                tags,
+                buildMode,
+                azureBlobSource,
+                azureBlobFileListSource,
+                classifierId,
+                split,
+                docTypes,
+                warnings.ToList(),
+                trainingHours,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Azure Blob Storage content. </summary>
+        /// <param name="containerUrl"> Azure Blob Storage container URL. </param>
+        /// <param name="prefix"> Blob name prefix. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.AzureBlobContentSource"/> instance for mocking. </returns>
+        public static AzureBlobContentSource AzureBlobContentSource(Uri containerUrl = default, string prefix = default)
+        {
+            return new AzureBlobContentSource(containerUrl, prefix, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> File list in Azure Blob Storage. </summary>
+        /// <param name="containerUrl"> Azure Blob Storage container URL. </param>
+        /// <param name="fileList"> Path to a JSONL file within the container specifying a subset of documents. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.AzureBlobFileListContentSource"/> instance for mocking. </returns>
+        public static AzureBlobFileListContentSource AzureBlobFileListContentSource(Uri containerUrl = default, string fileList = default)
+        {
+            return new AzureBlobFileListContentSource(containerUrl, fileList, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Document type info. </summary>
+        /// <param name="description"> Document model description. </param>
+        /// <param name="buildMode"> Custom document model build mode. </param>
+        /// <param name="fieldSchema"> Description of the document semantic schema using a JSON Schema style syntax. </param>
+        /// <param name="fieldConfidence"> Estimated confidence for each field. </param>
+        /// <param name="modelId"> Document model to use for analyzing documents with specified type. </param>
+        /// <param name="confidenceThreshold"> Only perform analysis if docType confidence is above threshold. </param>
+        /// <param name="features"> List of optional analysis features. </param>
+        /// <param name="queryFields"> List of additional fields to extract.  Ex. "NumberOfGuests,StoreNumber". </param>
+        /// <param name="maxDocumentsToAnalyze"> Maximum number of documents of specified type to analyze.  Default=all. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentTypeDetails"/> instance for mocking. </returns>
+        public static DocumentTypeDetails DocumentTypeDetails(string description = default, DocumentBuildMode? buildMode = default, IDictionary<string, DocumentFieldSchema> fieldSchema = default, IDictionary<string, float> fieldConfidence = default, string modelId = default, float? confidenceThreshold = default, IEnumerable<DocumentAnalysisFeature> features = default, IEnumerable<string> queryFields = default, int? maxDocumentsToAnalyze = default)
+        {
+            fieldSchema ??= new ChangeTrackingDictionary<string, DocumentFieldSchema>();
+            fieldConfidence ??= new ChangeTrackingDictionary<string, float>();
+            features ??= new ChangeTrackingList<DocumentAnalysisFeature>();
+            queryFields ??= new ChangeTrackingList<string>();
+
+            return new DocumentTypeDetails(
+                description,
+                buildMode,
+                fieldSchema,
+                fieldConfidence,
+                modelId,
+                confidenceThreshold,
+                features.ToList(),
+                queryFields.ToList(),
+                maxDocumentsToAnalyze,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Description of the field semantic schema using a JSON Schema style syntax. </summary>
+        /// <param name="type"> Semantic data type of the field value. </param>
+        /// <param name="description"> Field description. </param>
+        /// <param name="example"> Example field content. </param>
+        /// <param name="items"> Field type schema of each array element. </param>
+        /// <param name="properties"> Named sub-fields of the object field. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentFieldSchema"/> instance for mocking. </returns>
+        public static DocumentFieldSchema DocumentFieldSchema(DocumentFieldType @type = default, string description = default, string example = default, DocumentFieldSchema items = default, IDictionary<string, DocumentFieldSchema> properties = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, DocumentFieldSchema>();
+
+            return new DocumentFieldSchema(
+                @type,
+                description,
+                example,
+                items,
+                properties,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The error object. </summary>
+        /// <param name="code"> One of a server-defined set of warning codes. </param>
+        /// <param name="message"> A human-readable representation of the warning. </param>
+        /// <param name="target"> The target of the error. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentIntelligenceWarning"/> instance for mocking. </returns>
+        public static DocumentIntelligenceWarning DocumentIntelligenceWarning(string code = default, string message = default, string target = default)
+        {
+            return new DocumentIntelligenceWarning(code, message, target, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Get Operation response object. </summary>
+        /// <param name="operationId"> Operation ID. </param>
+        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
+        /// <param name="percentCompleted"> Operation progress (0-100). </param>
+        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
+        /// <param name="apiVersion"> API version used to create this operation. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <param name="result"> Operation result upon success. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelComposeOperationDetails"/> instance for mocking. </returns>
+        public static DocumentModelComposeOperationDetails DocumentModelComposeOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentModelDetails result = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DocumentModelComposeOperationDetails(
+                operationId,
+                status,
+                percentCompleted,
+                createdOn,
+                lastUpdatedOn,
+                OperationKind.DocumentModelCompose,
+                resourceLocation,
+                apiVersion,
+                tags,
+                error,
+                additionalBinaryDataProperties: null,
+                result);
+        }
+
+        /// <summary> Get Operation response object. </summary>
+        /// <param name="operationId"> Operation ID. </param>
+        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
+        /// <param name="percentCompleted"> Operation progress (0-100). </param>
+        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
+        /// <param name="apiVersion"> API version used to create this operation. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <param name="result"> Operation result upon success. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelCopyToOperationDetails"/> instance for mocking. </returns>
+        public static DocumentModelCopyToOperationDetails DocumentModelCopyToOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentModelDetails result = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DocumentModelCopyToOperationDetails(
+                operationId,
+                status,
+                percentCompleted,
+                createdOn,
+                lastUpdatedOn,
+                OperationKind.DocumentModelCopyTo,
+                resourceLocation,
+                apiVersion,
+                tags,
+                error,
+                additionalBinaryDataProperties: null,
+                result);
+        }
+
+        /// <summary> Get Operation response object. </summary>
+        /// <param name="operationId"> Operation ID. </param>
+        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
+        /// <param name="percentCompleted"> Operation progress (0-100). </param>
+        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
+        /// <param name="apiVersion"> API version used to create this operation. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <param name="result"> Operation result upon success. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierCopyToOperationDetails"/> instance for mocking. </returns>
+        public static DocumentClassifierCopyToOperationDetails DocumentClassifierCopyToOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentClassifierDetails result = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DocumentClassifierCopyToOperationDetails(
+                operationId,
+                status,
+                percentCompleted,
+                createdOn,
+                lastUpdatedOn,
+                OperationKind.DocumentClassifierCopyTo,
+                resourceLocation,
+                apiVersion,
+                tags,
+                error,
+                additionalBinaryDataProperties: null,
+                result);
+        }
+
+        /// <summary> Document classifier info. </summary>
+        /// <param name="classifierId"> Unique document classifier name. </param>
+        /// <param name="description"> Document classifier description. </param>
+        /// <param name="createdOn"> Date and time (UTC) when the document classifier was created. </param>
+        /// <param name="expiresOn"> Date and time (UTC) when the document classifier will expire. </param>
+        /// <param name="modifiedOn"> Date and time (UTC) when the document model was last modified. </param>
+        /// <param name="apiVersion"> API version used to create this document classifier. </param>
+        /// <param name="baseClassifierId"> Base classifierId on top of which the classifier was trained. </param>
+        /// <param name="docTypes"> List of document types to classify against. </param>
+        /// <param name="warnings"> List of warnings encountered while building the classifier. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierDetails"/> instance for mocking. </returns>
+        public static DocumentClassifierDetails DocumentClassifierDetails(string classifierId = default, string description = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? modifiedOn = default, string apiVersion = default, string baseClassifierId = default, IDictionary<string, ClassifierDocumentTypeDetails> docTypes = default, IEnumerable<DocumentIntelligenceWarning> warnings = default)
+        {
+            docTypes ??= new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>();
+            warnings ??= new ChangeTrackingList<DocumentIntelligenceWarning>();
+
+            return new DocumentClassifierDetails(
+                classifierId,
+                description,
+                createdOn,
+                expiresOn,
+                modifiedOn,
+                apiVersion,
+                baseClassifierId,
+                docTypes,
+                warnings.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Classifier document type info. </summary>
+        /// <param name="sourceKind"> Type of training data source. </param>
+        /// <param name="azureBlobSource">
+        /// Azure Blob Storage location containing the training data for a classifier
+        /// document type.  Either azureBlobSource or azureBlobFileListSource must be
+        /// specified.
+        /// </param>
+        /// <param name="azureBlobFileListSource">
+        /// Azure Blob Storage file list specifying the training data for a classifier
+        /// document type.  Either azureBlobSource or azureBlobFileListSource must be
+        /// specified.
+        /// </param>
+        /// <returns> A new <see cref="DocumentIntelligence.ClassifierDocumentTypeDetails"/> instance for mocking. </returns>
+        public static ClassifierDocumentTypeDetails ClassifierDocumentTypeDetails(ContentSourceKind? sourceKind = default, AzureBlobContentSource azureBlobSource = default, AzureBlobFileListContentSource azureBlobFileListSource = default)
+        {
+            return new ClassifierDocumentTypeDetails(sourceKind, azureBlobSource, azureBlobFileListSource, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Get Operation response object. </summary>
+        /// <param name="operationId"> Operation ID. </param>
+        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
+        /// <param name="percentCompleted"> Operation progress (0-100). </param>
+        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
+        /// <param name="apiVersion"> API version used to create this operation. </param>
+        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <param name="result"> Operation result upon success. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierBuildOperationDetails"/> instance for mocking. </returns>
+        public static DocumentClassifierBuildOperationDetails DocumentClassifierBuildOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentClassifierDetails result = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new DocumentClassifierBuildOperationDetails(
+                operationId,
+                status,
+                percentCompleted,
+                createdOn,
+                lastUpdatedOn,
+                OperationKind.DocumentClassifierBuild,
+                resourceLocation,
+                apiVersion,
+                tags,
+                error,
+                additionalBinaryDataProperties: null,
+                result);
+        }
+
+        /// <summary> General information regarding the current resource. </summary>
+        /// <param name="customDocumentModels"> Details regarding custom document models. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentIntelligenceResourceDetails"/> instance for mocking. </returns>
+        public static DocumentIntelligenceResourceDetails DocumentIntelligenceResourceDetails(CustomDocumentModelsDetails customDocumentModels = default)
+        {
+            return new DocumentIntelligenceResourceDetails(customDocumentModels, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Details regarding custom document models. </summary>
+        /// <param name="count"> Number of custom document models in the current resource. </param>
+        /// <param name="limit"> Maximum number of custom document models supported in the current resource. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.CustomDocumentModelsDetails"/> instance for mocking. </returns>
+        public static CustomDocumentModelsDetails CustomDocumentModelsDetails(int count = default, int limit = default)
+        {
+            return new CustomDocumentModelsDetails(count, limit, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Status and result of the analyze operation. </summary>
+        /// <param name="status"> Operation status.  notStarted, running, succeeded, or failed. </param>
+        /// <param name="createdOn"> Date and time (UTC) when the analyze operation was submitted. </param>
+        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
+        /// <param name="error"> Encountered error during document analysis. </param>
+        /// <param name="analyzeResult"> Document analysis result. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeOperation"/> instance for mocking. </returns>
+        public static AnalyzeOperation AnalyzeOperation(DocumentIntelligenceOperationStatus status = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DocumentIntelligenceError error = default, AnalyzeResult analyzeResult = default)
+        {
+            return new AnalyzeOperation(
+                status,
+                createdOn,
+                lastUpdatedOn,
+                error,
+                analyzeResult,
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary> Content and layout elements extracted from a page from the input. </summary>
@@ -448,20 +846,20 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> An object describing the location and semantic content of a document. </summary>
-        /// <param name="documentType"> Document type. </param>
+        /// <param name="docType"> Document type. </param>
         /// <param name="boundingRegions"> Bounding regions covering the document. </param>
         /// <param name="spans"> Location of the document in the reading order concatenated content. </param>
         /// <param name="fieldsPrivate"> Dictionary of named field values. </param>
         /// <param name="confidence"> Confidence of correctly extracting the document. </param>
         /// <returns> A new <see cref="DocumentIntelligence.AnalyzedDocument"/> instance for mocking. </returns>
-        public static AnalyzedDocument AnalyzedDocument(string documentType, IEnumerable<BoundingRegion> boundingRegions, IEnumerable<DocumentSpan> spans, IReadOnlyDictionary<string, DocumentField> fieldsPrivate, float confidence)
+        public static AnalyzedDocument AnalyzedDocument(string docType, IEnumerable<BoundingRegion> boundingRegions, IEnumerable<DocumentSpan> spans, IReadOnlyDictionary<string, DocumentField> fieldsPrivate, float confidence)
         {
             boundingRegions ??= new ChangeTrackingList<BoundingRegion>();
             spans ??= new ChangeTrackingList<DocumentSpan>();
             fieldsPrivate ??= new ChangeTrackingDictionary<string, DocumentField>();
 
             return new AnalyzedDocument(
-                documentType,
+                docType,
                 boundingRegions.ToList(),
                 spans.ToList(),
                 fieldsPrivate,
@@ -470,17 +868,17 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> An object representing the content and location of a field value. </summary>
-        /// <param name="fieldType"> Data type of the field value. </param>
+        /// <param name="type"> Data type of the field value. </param>
         /// <param name="valueString"> String value. </param>
         /// <param name="valueDate"> Date value in YYYY-MM-DD format (ISO 8601). </param>
         /// <param name="valueTime"> Time value in hh:mm:ss format (ISO 8601). </param>
         /// <param name="valuePhoneNumber"> Phone number value in E.164 format (ex. +19876543210). </param>
-        /// <param name="valueDouble"> Floating point value. </param>
-        /// <param name="valueInt64"> Integer value. </param>
+        /// <param name="valueNumber"> Floating point value. </param>
+        /// <param name="valueInteger"> Integer value. </param>
         /// <param name="valueSelectionMark"> Selection mark value. </param>
         /// <param name="valueSignature"> Presence of signature. </param>
         /// <param name="valueCountryRegion"> 3-letter country code value (ISO 3166-1 alpha-3). </param>
-        /// <param name="valueList"> Array of field values. </param>
+        /// <param name="valueArray"> Array of field values. </param>
         /// <param name="valueObject"> Dictionary of named field values. </param>
         /// <param name="valueCurrency"> Currency value. </param>
         /// <param name="valueAddress"> Address value. </param>
@@ -491,26 +889,26 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="spans"> Location of the field in the reading order concatenated content. </param>
         /// <param name="confidence"> Confidence of correctly extracting the field. </param>
         /// <returns> A new <see cref="DocumentIntelligence.DocumentField"/> instance for mocking. </returns>
-        public static DocumentField DocumentField(DocumentFieldType fieldType, string valueString, DateTimeOffset? valueDate, TimeSpan? valueTime, string valuePhoneNumber, double? valueDouble, long? valueInt64, DocumentSelectionMarkState? valueSelectionMark, DocumentSignatureType? valueSignature, string valueCountryRegion, IEnumerable<DocumentField> valueList, IReadOnlyDictionary<string, DocumentField> valueObject, CurrencyValue valueCurrency, AddressValue valueAddress, bool? valueBoolean, IEnumerable<string> valueSelectionGroup, string content, IEnumerable<BoundingRegion> boundingRegions, IEnumerable<DocumentSpan> spans, float? confidence)
+        public static DocumentField DocumentField(DocumentFieldType @type, string valueString, DateTimeOffset? valueDate, TimeSpan? valueTime, string valuePhoneNumber, double? valueNumber, long? valueInteger, DocumentSelectionMarkState? valueSelectionMark, DocumentSignatureType? valueSignature, string valueCountryRegion, IEnumerable<DocumentField> valueArray, IReadOnlyDictionary<string, DocumentField> valueObject, CurrencyValue valueCurrency, AddressValue valueAddress, bool? valueBoolean, IEnumerable<string> valueSelectionGroup, string content, IEnumerable<BoundingRegion> boundingRegions, IEnumerable<DocumentSpan> spans, float? confidence)
         {
-            valueList ??= new ChangeTrackingList<DocumentField>();
+            valueArray ??= new ChangeTrackingList<DocumentField>();
             valueObject ??= new ChangeTrackingDictionary<string, DocumentField>();
             valueSelectionGroup ??= new ChangeTrackingList<string>();
             boundingRegions ??= new ChangeTrackingList<BoundingRegion>();
             spans ??= new ChangeTrackingList<DocumentSpan>();
 
             return new DocumentField(
-                fieldType,
+                @type,
                 valueString,
                 valueDate,
                 valueTime,
                 valuePhoneNumber,
-                valueDouble,
-                valueInt64,
+                valueNumber,
+                valueInteger,
                 valueSelectionMark,
                 valueSignature,
                 valueCountryRegion,
-                valueList.ToList(),
+                valueArray.ToList(),
                 valueObject,
                 valueCurrency,
                 valueAddress,
@@ -572,82 +970,6 @@ namespace Azure.AI.DocumentIntelligence
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The error object. </summary>
-        /// <param name="code"> One of a server-defined set of warning codes. </param>
-        /// <param name="message"> A human-readable representation of the warning. </param>
-        /// <param name="target"> The target of the error. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentIntelligenceWarning"/> instance for mocking. </returns>
-        public static DocumentIntelligenceWarning DocumentIntelligenceWarning(string code = default, string message = default, string target = default)
-        {
-            return new DocumentIntelligenceWarning(code, message, target, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Batch document analysis parameters. </summary>
-        /// <param name="blobSource">
-        /// Azure Blob Storage location containing the batch documents.  Either
-        /// azureBlobSource or azureBlobFileListSource must be specified.
-        /// </param>
-        /// <param name="blobFileListSource">
-        /// Azure Blob Storage file list specifying the batch documents.  Either
-        /// azureBlobSource or azureBlobFileListSource must be specified.
-        /// </param>
-        /// <param name="resultContainerUri"> Azure Blob Storage container URL where analyze result files will be stored. </param>
-        /// <param name="resultPrefix"> Blob name prefix of result files. </param>
-        /// <param name="overwriteExisting"> Overwrite existing analyze result files?. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchDocumentsOptions"/> instance for mocking. </returns>
-        public static AnalyzeBatchDocumentsOptions AnalyzeBatchDocumentsOptions(BlobContentSource blobSource = default, BlobFileListContentSource blobFileListSource = default, Uri resultContainerUri = default, string resultPrefix = default, bool? overwriteExisting = default)
-        {
-            return new AnalyzeBatchDocumentsOptions(
-                blobSource,
-                blobFileListSource,
-                resultContainerUri,
-                resultPrefix,
-                overwriteExisting,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Azure Blob Storage content. </summary>
-        /// <param name="containerUri"> Azure Blob Storage container URL. </param>
-        /// <param name="prefix"> Blob name prefix. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.BlobContentSource"/> instance for mocking. </returns>
-        public static BlobContentSource BlobContentSource(Uri containerUri = default, string prefix = default)
-        {
-            return new BlobContentSource(containerUri, prefix, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> File list in Azure Blob Storage. </summary>
-        /// <param name="containerUri"> Azure Blob Storage container URL. </param>
-        /// <param name="fileList"> Path to a JSONL file within the container specifying a subset of documents. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.BlobFileListContentSource"/> instance for mocking. </returns>
-        public static BlobFileListContentSource BlobFileListContentSource(Uri containerUri = default, string fileList = default)
-        {
-            return new BlobFileListContentSource(containerUri, fileList, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Batch document analysis result. </summary>
-        /// <param name="succeededCount"> Number of documents that completed with status succeeded. </param>
-        /// <param name="failedCount"> Number of documents that completed with status failed. </param>
-        /// <param name="skippedCount"> Number of documents that completed with status skipped. </param>
-        /// <param name="details"> Operation detail for each document in the batch. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchResult"/> instance for mocking. </returns>
-        public static AnalyzeBatchResult AnalyzeBatchResult(int succeededCount = default, int failedCount = default, int skippedCount = default, IEnumerable<AnalyzeBatchResultDetails> details = default)
-        {
-            details ??= new ChangeTrackingList<AnalyzeBatchResultDetails>();
-
-            return new AnalyzeBatchResult(succeededCount, failedCount, skippedCount, details.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Operation detail for a document in a batch analysis. </summary>
-        /// <param name="status"> Analyze status.  succeeded, failed, or skipped. </param>
-        /// <param name="sourceUri"> URL of the source document. </param>
-        /// <param name="resultUri"> URL of the analyze result JSON. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchResultDetails"/> instance for mocking. </returns>
-        public static AnalyzeBatchResultDetails AnalyzeBatchResultDetails(DocumentIntelligenceOperationStatus status = default, Uri sourceUri = default, Uri resultUri = default, DocumentIntelligenceError error = default)
-        {
-            return new AnalyzeBatchResultDetails(status, sourceUri, resultUri, error, additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Status and result of the analyze batch operation. </summary>
         /// <param name="resultId"> Analyze batch operation result ID. </param>
         /// <param name="status"> Operation status.  notStarted, running, succeeded, or failed. </param>
@@ -656,10 +978,10 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="percentCompleted"> Operation progress (0-100). </param>
         /// <param name="error"> Encountered error during batch document analysis. </param>
         /// <param name="result"> Batch document analysis result. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchOperationDetails"/> instance for mocking. </returns>
-        public static AnalyzeBatchOperationDetails AnalyzeBatchOperationDetails(string resultId = default, DocumentIntelligenceOperationStatus status = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, int? percentCompleted = default, DocumentIntelligenceError error = default, AnalyzeBatchResult result = default)
+        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchOperation"/> instance for mocking. </returns>
+        public static AnalyzeBatchOperation AnalyzeBatchOperation(Guid? resultId = default, DocumentIntelligenceOperationStatus status = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, int? percentCompleted = default, DocumentIntelligenceError error = default, AnalyzeBatchResult result = default)
         {
-            return new AnalyzeBatchOperationDetails(
+            return new AnalyzeBatchOperation(
                 resultId,
                 status,
                 createdOn,
@@ -670,352 +992,60 @@ namespace Azure.AI.DocumentIntelligence
                 additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Batch document analysis result. </summary>
+        /// <param name="succeededCount"> Number of documents that completed with status succeeded. </param>
+        /// <param name="failedCount"> Number of documents that completed with status failed. </param>
+        /// <param name="skippedCount"> Number of documents that completed with status skipped. </param>
+        /// <param name="details"> Operation detail for each document in the batch. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchResult"/> instance for mocking. </returns>
+        public static AnalyzeBatchResult AnalyzeBatchResult(int succeededCount = default, int failedCount = default, int skippedCount = default, IEnumerable<AnalyzeBatchOperationDetail> details = default)
+        {
+            details ??= new ChangeTrackingList<AnalyzeBatchOperationDetail>();
+
+            return new AnalyzeBatchResult(succeededCount, failedCount, skippedCount, details.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Operation detail for a document in a batch analysis. </summary>
+        /// <param name="status"> Analyze status.  succeeded, failed, or skipped. </param>
+        /// <param name="sourceUrl"> URL of the source document. </param>
+        /// <param name="resultUrl"> URL of the analyze result JSON. </param>
+        /// <param name="error"> Encountered error. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.AnalyzeBatchOperationDetail"/> instance for mocking. </returns>
+        public static AnalyzeBatchOperationDetail AnalyzeBatchOperationDetail(DocumentIntelligenceOperationStatus status = default, Uri sourceUrl = default, Uri resultUrl = default, DocumentIntelligenceError error = default)
+        {
+            return new AnalyzeBatchOperationDetail(status, sourceUrl, resultUrl, error, additionalBinaryDataProperties: null);
+        }
+
         /// <summary> Request body to build a new custom document model. </summary>
         /// <param name="modelId"> Unique document model name. </param>
         /// <param name="description"> Document model description. </param>
         /// <param name="buildMode"> Custom document model build mode. </param>
-        /// <param name="blobSource">
+        /// <param name="azureBlobSource">
         /// Azure Blob Storage location containing the training data.  Either
         /// azureBlobSource or azureBlobFileListSource must be specified.
         /// </param>
-        /// <param name="blobFileListSource">
+        /// <param name="azureBlobFileListSource">
         /// Azure Blob Storage file list specifying the training data.  Either
         /// azureBlobSource or azureBlobFileListSource must be specified.
         /// </param>
         /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
         /// <param name="maxTrainingHours"> Max number of V100-equivalent GPU hours to use for model training.  Default=0.5. </param>
         /// <param name="allowOverwrite"> Allow overwriting an existing model with the same name. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.BuildDocumentModelOptions"/> instance for mocking. </returns>
-        public static BuildDocumentModelOptions BuildDocumentModelOptions(string modelId = default, string description = default, DocumentBuildMode buildMode = default, BlobContentSource blobSource = default, BlobFileListContentSource blobFileListSource = default, IDictionary<string, string> tags = default, float? maxTrainingHours = default, bool? allowOverwrite = default)
+        /// <returns> A new <see cref="DocumentIntelligence.BuildDocumentModelContent"/> instance for mocking. </returns>
+        public static BuildDocumentModelContent BuildDocumentModelContent(string modelId = default, string description = default, DocumentBuildMode buildMode = default, AzureBlobContentSource azureBlobSource = default, AzureBlobFileListContentSource azureBlobFileListSource = default, IDictionary<string, string> tags = default, float? maxTrainingHours = default, bool? allowOverwrite = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new BuildDocumentModelOptions(
+            return new BuildDocumentModelContent(
                 modelId,
                 description,
                 buildMode,
-                blobSource,
-                blobFileListSource,
+                azureBlobSource,
+                azureBlobFileListSource,
                 tags,
                 maxTrainingHours,
                 allowOverwrite,
                 additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Document model info. </summary>
-        /// <param name="modelId"> Unique document model name. </param>
-        /// <param name="description"> Document model description. </param>
-        /// <param name="createdOn"> Date and time (UTC) when the document model was created. </param>
-        /// <param name="expiresOn"> Date and time (UTC) when the document model will expire. </param>
-        /// <param name="modifiedOn"> Date and time (UTC) when the document model was last modified. </param>
-        /// <param name="apiVersion"> API version used to create this document model. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="buildMode"> Custom document model build mode. </param>
-        /// <param name="blobSource">
-        /// Azure Blob Storage location containing the training data.  Either
-        /// azureBlobSource or azureBlobFileListSource must be specified.
-        /// </param>
-        /// <param name="blobFileListSource">
-        /// Azure Blob Storage file list specifying the training data.  Either
-        /// azureBlobSource or azureBlobFileListSource must be specified.
-        /// </param>
-        /// <param name="classifierId"> For composed models, the custom classifier to split and classify the input file. </param>
-        /// <param name="split"> For composed models, the file splitting behavior. </param>
-        /// <param name="documentTypes"> Supported document types. </param>
-        /// <param name="warnings"> List of warnings encountered while building the model. </param>
-        /// <param name="trainingHours"> Number of V100-equivalent GPU hours consumed for model training. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelDetails"/> instance for mocking. </returns>
-        public static DocumentModelDetails DocumentModelDetails(string modelId = default, string description = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? modifiedOn = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentBuildMode? buildMode = default, BlobContentSource blobSource = default, BlobFileListContentSource blobFileListSource = default, string classifierId = default, SplitMode? split = default, IReadOnlyDictionary<string, DocumentTypeDetails> documentTypes = default, IEnumerable<DocumentIntelligenceWarning> warnings = default, float? trainingHours = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-            documentTypes ??= new ChangeTrackingDictionary<string, DocumentTypeDetails>();
-            warnings ??= new ChangeTrackingList<DocumentIntelligenceWarning>();
-
-            return new DocumentModelDetails(
-                modelId,
-                description,
-                createdOn,
-                expiresOn,
-                modifiedOn,
-                apiVersion,
-                tags,
-                buildMode,
-                blobSource,
-                blobFileListSource,
-                classifierId,
-                split,
-                documentTypes,
-                warnings.ToList(),
-                trainingHours,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Document type info. </summary>
-        /// <param name="description"> Document model description. </param>
-        /// <param name="buildMode"> Custom document model build mode. </param>
-        /// <param name="fieldSchema"> Description of the document semantic schema using a JSON Schema style syntax. </param>
-        /// <param name="fieldConfidence"> Estimated confidence for each field. </param>
-        /// <param name="modelId"> Document model to use for analyzing documents with specified type. </param>
-        /// <param name="confidenceThreshold"> Only perform analysis if docType confidence is above threshold. </param>
-        /// <param name="features"> List of optional analysis features. </param>
-        /// <param name="queryFields"> List of additional fields to extract.  Ex. "NumberOfGuests,StoreNumber". </param>
-        /// <param name="maxDocumentsToAnalyze"> Maximum number of documents of specified type to analyze.  Default=all. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentTypeDetails"/> instance for mocking. </returns>
-        public static DocumentTypeDetails DocumentTypeDetails(string description = default, DocumentBuildMode? buildMode = default, IDictionary<string, DocumentFieldSchema> fieldSchema = default, IDictionary<string, float> fieldConfidence = default, string modelId = default, float? confidenceThreshold = default, IEnumerable<DocumentAnalysisFeature> features = default, IEnumerable<string> queryFields = default, int? maxDocumentsToAnalyze = default)
-        {
-            fieldSchema ??= new ChangeTrackingDictionary<string, DocumentFieldSchema>();
-            fieldConfidence ??= new ChangeTrackingDictionary<string, float>();
-            features ??= new ChangeTrackingList<DocumentAnalysisFeature>();
-            queryFields ??= new ChangeTrackingList<string>();
-
-            return new DocumentTypeDetails(
-                description,
-                buildMode,
-                fieldSchema,
-                fieldConfidence,
-                modelId,
-                confidenceThreshold,
-                features.ToList(),
-                queryFields.ToList(),
-                maxDocumentsToAnalyze,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Description of the field semantic schema using a JSON Schema style syntax. </summary>
-        /// <param name="fieldType"> Semantic data type of the field value. </param>
-        /// <param name="description"> Field description. </param>
-        /// <param name="example"> Example field content. </param>
-        /// <param name="items"> Field type schema of each array element. </param>
-        /// <param name="properties"> Named sub-fields of the object field. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentFieldSchema"/> instance for mocking. </returns>
-        public static DocumentFieldSchema DocumentFieldSchema(DocumentFieldType fieldType = default, string description = default, string example = default, DocumentFieldSchema items = default, IDictionary<string, DocumentFieldSchema> properties = default)
-        {
-            properties ??= new ChangeTrackingDictionary<string, DocumentFieldSchema>();
-
-            return new DocumentFieldSchema(
-                fieldType,
-                description,
-                example,
-                items,
-                properties,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Get Operation response object. </summary>
-        /// <param name="operationId"> Operation ID. </param>
-        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
-        /// <param name="percentCompleted"> Operation progress (0-100). </param>
-        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
-        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
-        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
-        /// <param name="apiVersion"> API version used to create this operation. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <param name="result"> Operation result upon success. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelBuildOperationDetails"/> instance for mocking. </returns>
-        public static DocumentModelBuildOperationDetails DocumentModelBuildOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentModelDetails result = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new DocumentModelBuildOperationDetails(
-                operationId,
-                status,
-                percentCompleted,
-                createdOn,
-                lastUpdatedOn,
-                OperationKind.DocumentModelBuild,
-                resourceLocation,
-                apiVersion,
-                tags,
-                error,
-                additionalBinaryDataProperties: null,
-                result);
-        }
-
-        /// <summary>
-        /// Operation info.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="DocumentIntelligence.DocumentClassifierBuildOperationDetails"/>, <see cref="DocumentIntelligence.DocumentClassifierCopyToOperationDetails"/>, <see cref="DocumentIntelligence.DocumentModelBuildOperationDetails"/>, <see cref="DocumentIntelligence.DocumentModelComposeOperationDetails"/>, and <see cref="DocumentIntelligence.DocumentModelCopyToOperationDetails"/>.
-        /// </summary>
-        /// <param name="operationId"> Operation ID. </param>
-        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
-        /// <param name="percentCompleted"> Operation progress (0-100). </param>
-        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
-        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
-        /// <param name="kind"> Type of operation. </param>
-        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
-        /// <param name="apiVersion"> API version used to create this operation. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentIntelligenceOperationDetails"/> instance for mocking. </returns>
-        public static DocumentIntelligenceOperationDetails DocumentIntelligenceOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, string kind = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new UnknownDocumentIntelligenceOperationDetails(
-                operationId,
-                status,
-                percentCompleted,
-                createdOn,
-                lastUpdatedOn,
-                new OperationKind(kind),
-                resourceLocation,
-                apiVersion,
-                tags,
-                error,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Get Operation response object. </summary>
-        /// <param name="operationId"> Operation ID. </param>
-        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
-        /// <param name="percentCompleted"> Operation progress (0-100). </param>
-        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
-        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
-        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
-        /// <param name="apiVersion"> API version used to create this operation. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <param name="result"> Operation result upon success. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelComposeOperationDetails"/> instance for mocking. </returns>
-        public static DocumentModelComposeOperationDetails DocumentModelComposeOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentModelDetails result = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new DocumentModelComposeOperationDetails(
-                operationId,
-                status,
-                percentCompleted,
-                createdOn,
-                lastUpdatedOn,
-                OperationKind.DocumentModelCompose,
-                resourceLocation,
-                apiVersion,
-                tags,
-                error,
-                additionalBinaryDataProperties: null,
-                result);
-        }
-
-        /// <summary> Get Operation response object. </summary>
-        /// <param name="operationId"> Operation ID. </param>
-        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
-        /// <param name="percentCompleted"> Operation progress (0-100). </param>
-        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
-        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
-        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
-        /// <param name="apiVersion"> API version used to create this operation. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <param name="result"> Operation result upon success. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentModelCopyToOperationDetails"/> instance for mocking. </returns>
-        public static DocumentModelCopyToOperationDetails DocumentModelCopyToOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentModelDetails result = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new DocumentModelCopyToOperationDetails(
-                operationId,
-                status,
-                percentCompleted,
-                createdOn,
-                lastUpdatedOn,
-                OperationKind.DocumentModelCopyTo,
-                resourceLocation,
-                apiVersion,
-                tags,
-                error,
-                additionalBinaryDataProperties: null,
-                result);
-        }
-
-        /// <summary> Get Operation response object. </summary>
-        /// <param name="operationId"> Operation ID. </param>
-        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
-        /// <param name="percentCompleted"> Operation progress (0-100). </param>
-        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
-        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
-        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
-        /// <param name="apiVersion"> API version used to create this operation. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <param name="result"> Operation result upon success. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierCopyToOperationDetails"/> instance for mocking. </returns>
-        public static DocumentClassifierCopyToOperationDetails DocumentClassifierCopyToOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentClassifierDetails result = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new DocumentClassifierCopyToOperationDetails(
-                operationId,
-                status,
-                percentCompleted,
-                createdOn,
-                lastUpdatedOn,
-                OperationKind.DocumentClassifierCopyTo,
-                resourceLocation,
-                apiVersion,
-                tags,
-                error,
-                additionalBinaryDataProperties: null,
-                result);
-        }
-
-        /// <summary> Document classifier info. </summary>
-        /// <param name="classifierId"> Unique document classifier name. </param>
-        /// <param name="description"> Document classifier description. </param>
-        /// <param name="createdOn"> Date and time (UTC) when the document classifier was created. </param>
-        /// <param name="expiresOn"> Date and time (UTC) when the document classifier will expire. </param>
-        /// <param name="modifiedOn"> Date and time (UTC) when the document model was last modified. </param>
-        /// <param name="apiVersion"> API version used to create this document classifier. </param>
-        /// <param name="baseClassifierId"> Base classifierId on top of which the classifier was trained. </param>
-        /// <param name="documentTypes"> List of document types to classify against. </param>
-        /// <param name="warnings"> List of warnings encountered while building the classifier. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierDetails"/> instance for mocking. </returns>
-        public static DocumentClassifierDetails DocumentClassifierDetails(string classifierId = default, string description = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? modifiedOn = default, string apiVersion = default, string baseClassifierId = default, IReadOnlyDictionary<string, ClassifierDocumentTypeDetails> documentTypes = default, IEnumerable<DocumentIntelligenceWarning> warnings = default)
-        {
-            documentTypes ??= new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>();
-            warnings ??= new ChangeTrackingList<DocumentIntelligenceWarning>();
-
-            return new DocumentClassifierDetails(
-                classifierId,
-                description,
-                createdOn,
-                expiresOn,
-                modifiedOn,
-                apiVersion,
-                baseClassifierId,
-                documentTypes,
-                warnings.ToList(),
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Get Operation response object. </summary>
-        /// <param name="operationId"> Operation ID. </param>
-        /// <param name="status"> Operation status.  notStarted, running, completed, or failed. </param>
-        /// <param name="percentCompleted"> Operation progress (0-100). </param>
-        /// <param name="createdOn"> Date and time (UTC) when the operation was created. </param>
-        /// <param name="lastUpdatedOn"> Date and time (UTC) when the status was last updated. </param>
-        /// <param name="resourceLocation"> URL of the resource targeted by this operation. </param>
-        /// <param name="apiVersion"> API version used to create this operation. </param>
-        /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <param name="error"> Encountered error. </param>
-        /// <param name="result"> Operation result upon success. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierBuildOperationDetails"/> instance for mocking. </returns>
-        public static DocumentClassifierBuildOperationDetails DocumentClassifierBuildOperationDetails(string operationId = default, DocumentIntelligenceOperationStatus status = default, int? percentCompleted = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, Uri resourceLocation = default, string apiVersion = default, IReadOnlyDictionary<string, string> tags = default, DocumentIntelligenceError error = default, DocumentClassifierDetails result = default)
-        {
-            tags ??= new ChangeTrackingDictionary<string, string>();
-
-            return new DocumentClassifierBuildOperationDetails(
-                operationId,
-                status,
-                percentCompleted,
-                createdOn,
-                lastUpdatedOn,
-                OperationKind.DocumentClassifierBuild,
-                resourceLocation,
-                apiVersion,
-                tags,
-                error,
-                additionalBinaryDataProperties: null,
-                result);
         }
 
         /// <summary> Request body to create a composed document model from component document models. </summary>
@@ -1023,20 +1053,20 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="description"> Document model description. </param>
         /// <param name="classifierId"> Custom classifier to split and classify the input file. </param>
         /// <param name="split"> File splitting behavior. </param>
-        /// <param name="documentTypes"> Dictionary mapping supported docTypes to the corresponding document models. </param>
+        /// <param name="docTypes"> Dictionary mapping supported docTypes to the corresponding document models. </param>
         /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.ComposeModelOptions"/> instance for mocking. </returns>
-        public static ComposeModelOptions ComposeModelOptions(string modelId = default, string description = default, string classifierId = default, SplitMode? split = default, IDictionary<string, DocumentTypeDetails> documentTypes = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="DocumentIntelligence.ComposeDocumentModelContent"/> instance for mocking. </returns>
+        public static ComposeDocumentModelContent ComposeDocumentModelContent(string modelId = default, string description = default, string classifierId = default, SplitMode? split = default, IDictionary<string, DocumentTypeDetails> docTypes = default, IDictionary<string, string> tags = default)
         {
-            documentTypes ??= new ChangeTrackingDictionary<string, DocumentTypeDetails>();
+            docTypes ??= new ChangeTrackingDictionary<string, DocumentTypeDetails>();
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ComposeModelOptions(
+            return new ComposeDocumentModelContent(
                 modelId,
                 description,
                 classifierId,
                 split,
-                documentTypes,
+                docTypes,
                 tags,
                 additionalBinaryDataProperties: null);
         }
@@ -1045,12 +1075,12 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="modelId"> Unique document model name. </param>
         /// <param name="description"> Document model description. </param>
         /// <param name="tags"> List of key-value tag attributes associated with the document model. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.AuthorizeModelCopyOptions"/> instance for mocking. </returns>
-        public static AuthorizeModelCopyOptions AuthorizeModelCopyOptions(string modelId = default, string description = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="DocumentIntelligence.AuthorizeCopyContent"/> instance for mocking. </returns>
+        public static AuthorizeCopyContent AuthorizeCopyContent(string modelId = default, string description = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AuthorizeModelCopyOptions(modelId, description, tags, additionalBinaryDataProperties: null);
+            return new AuthorizeCopyContent(modelId, description, tags, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -1079,39 +1109,22 @@ namespace Azure.AI.DocumentIntelligence
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> General information regarding the current resource. </summary>
-        /// <param name="customDocumentModels"> Details regarding custom document models. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.DocumentIntelligenceResourceDetails"/> instance for mocking. </returns>
-        public static DocumentIntelligenceResourceDetails DocumentIntelligenceResourceDetails(CustomDocumentModelsDetails customDocumentModels = default)
-        {
-            return new DocumentIntelligenceResourceDetails(customDocumentModels, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Details regarding custom document models. </summary>
-        /// <param name="count"> Number of custom document models in the current resource. </param>
-        /// <param name="limit"> Maximum number of custom document models supported in the current resource. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.CustomDocumentModelsDetails"/> instance for mocking. </returns>
-        public static CustomDocumentModelsDetails CustomDocumentModelsDetails(int count = default, int limit = default)
-        {
-            return new CustomDocumentModelsDetails(count, limit, additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Request body to build a new custom document classifier. </summary>
         /// <param name="classifierId"> Unique document classifier name. </param>
         /// <param name="description"> Document classifier description. </param>
         /// <param name="baseClassifierId"> Base classifierId on top of which to train the classifier. </param>
-        /// <param name="documentTypes"> List of document types to classify against. </param>
+        /// <param name="docTypes"> List of document types to classify against. </param>
         /// <param name="allowOverwrite"> Allow overwriting an existing classifier with the same name. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.BuildClassifierOptions"/> instance for mocking. </returns>
-        public static BuildClassifierOptions BuildClassifierOptions(string classifierId = default, string description = default, string baseClassifierId = default, IDictionary<string, ClassifierDocumentTypeDetails> documentTypes = default, bool? allowOverwrite = default)
+        /// <returns> A new <see cref="DocumentIntelligence.BuildDocumentClassifierContent"/> instance for mocking. </returns>
+        public static BuildDocumentClassifierContent BuildDocumentClassifierContent(string classifierId = default, string description = default, string baseClassifierId = default, IDictionary<string, ClassifierDocumentTypeDetails> docTypes = default, bool? allowOverwrite = default)
         {
-            documentTypes ??= new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>();
+            docTypes ??= new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>();
 
-            return new BuildClassifierOptions(
+            return new BuildDocumentClassifierContent(
                 classifierId,
                 description,
                 baseClassifierId,
-                documentTypes,
+                docTypes,
                 allowOverwrite,
                 additionalBinaryDataProperties: null);
         }
@@ -1120,12 +1133,12 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="classifierId"> Unique document classifier name. </param>
         /// <param name="description"> Document classifier description. </param>
         /// <param name="tags"> List of key-value tag attributes associated with the document classifier. </param>
-        /// <returns> A new <see cref="DocumentIntelligence.AuthorizeClassifierCopyOptions"/> instance for mocking. </returns>
-        public static AuthorizeClassifierCopyOptions AuthorizeClassifierCopyOptions(string classifierId = default, string description = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="DocumentIntelligence.AuthorizeClassifierCopyContent"/> instance for mocking. </returns>
+        public static AuthorizeClassifierCopyContent AuthorizeClassifierCopyContent(string classifierId = default, string description = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AuthorizeClassifierCopyOptions(classifierId, description, tags, additionalBinaryDataProperties: null);
+            return new AuthorizeClassifierCopyContent(classifierId, description, tags, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -1151,6 +1164,36 @@ namespace Azure.AI.DocumentIntelligence
                 targetClassifierLocation,
                 accessToken,
                 expiresOn,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="DocumentIntelligence.DocumentClassifierDetails"/>. </summary>
+        /// <param name="classifierId"> Unique document classifier name. </param>
+        /// <param name="description"> Document classifier description. </param>
+        /// <param name="createdOn"> Date and time (UTC) when the document classifier was created. </param>
+        /// <param name="expiresOn"> Date and time (UTC) when the document classifier will expire. </param>
+        /// <param name="modifiedOn"> Date and time (UTC) when the document model was last modified. </param>
+        /// <param name="apiVersion"> API version used to create this document classifier. </param>
+        /// <param name="baseClassifierId"> Base classifierId on top of which the classifier was trained. </param>
+        /// <param name="documentTypes"> List of document types to classify against. </param>
+        /// <param name="warnings"> List of warnings encountered while building the classifier. </param>
+        /// <returns> A new <see cref="DocumentIntelligence.DocumentClassifierDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DocumentClassifierDetails DocumentClassifierDetails(string classifierId, string description, DateTimeOffset createdOn, DateTimeOffset? expiresOn, DateTimeOffset? modifiedOn, string apiVersion, string baseClassifierId, IReadOnlyDictionary<string, ClassifierDocumentTypeDetails> documentTypes, IEnumerable<DocumentIntelligenceWarning> warnings)
+        {
+            documentTypes ??= new ChangeTrackingDictionary<string, ClassifierDocumentTypeDetails>();
+            warnings ??= new ChangeTrackingList<DocumentIntelligenceWarning>();
+
+            return new DocumentClassifierDetails(
+                classifierId,
+                description,
+                createdOn,
+                expiresOn,
+                modifiedOn,
+                apiVersion,
+                baseClassifierId,
+                default,
+                warnings.ToList(),
                 additionalBinaryDataProperties: null);
         }
     }

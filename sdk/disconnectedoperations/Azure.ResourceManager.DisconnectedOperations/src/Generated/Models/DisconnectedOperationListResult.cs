@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The response of a DisconnectedOperation list operation. </summary>
     internal partial class DisconnectedOperationListResult

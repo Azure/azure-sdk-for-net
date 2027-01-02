@@ -11,7 +11,7 @@ using System.Linq;
 namespace Azure.Storage.Queues.Models
 {
     /// <summary> The response of receive messages. </summary>
-    internal partial class ReceivedMessages
+    public partial class ReceivedMessages
     {
         /// <summary> Initializes a new instance of <see cref="ReceivedMessages"/>. </summary>
         /// <param name="items"> The list of received messages. </param>

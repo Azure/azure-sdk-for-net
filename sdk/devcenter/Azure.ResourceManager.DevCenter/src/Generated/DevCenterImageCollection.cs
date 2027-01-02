@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.DevCenter
 {
     /// <summary>
     /// A class representing a collection of <see cref="DevCenterImageResource"/> and their operations.
-    /// Each <see cref="DevCenterImageResource"/> in the collection will belong to the same instance of <see cref="DevCenterGalleryResource"/>.
-    /// To get a <see cref="DevCenterImageCollection"/> instance call the GetDevCenterImages method from an instance of <see cref="DevCenterGalleryResource"/>.
+    /// Each <see cref="DevCenterImageResource"/> in the collection will belong to the same instance of <see cref="GalleryResource"/>.
+    /// To get a <see cref="DevCenterImageCollection"/> instance call the GetDevCenterImages method from an instance of <see cref="GalleryResource"/>.
     /// </summary>
     public partial class DevCenterImageCollection : ArmCollection, IEnumerable<DevCenterImageResource>, IAsyncEnumerable<DevCenterImageResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DevCenter
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != DevCenterGalleryResource.ResourceType)
+            if (id.ResourceType != GalleryResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, DevCenterGalleryResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, GalleryResource.ResourceType), nameof(id));
             }
         }
 
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, imageName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, imageName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterImageData, DevCenterImageResource>(new Images.GetByGalleryAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<ImageData, DevCenterImageResource>(new Images.GetByGalleryAsyncCollectionResultOfT(
                 _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterImageData, DevCenterImageResource>(new Images.GetByGalleryCollectionResultOfT(
+            return new PageableWrapper<ImageData, DevCenterImageResource>(new Images.GetByGalleryCollectionResultOfT(
                 _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -262,14 +262,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, imageName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -319,14 +319,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, imageName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -376,14 +376,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, imageName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -437,14 +437,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, imageName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

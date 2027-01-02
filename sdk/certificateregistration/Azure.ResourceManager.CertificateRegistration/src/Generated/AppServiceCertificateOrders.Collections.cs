@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                     {
                         yield break;
                     }
-                    AppServiceCertificateOrderListResult result = AppServiceCertificateOrderListResult.FromResponse(response);
+                    Models.AppServiceCertificateOrderCollection result = Models.AppServiceCertificateOrderCollection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppServiceCertificateOrderData>.FromValues((IReadOnlyList<AppServiceCertificateOrderData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                     {
                         yield break;
                     }
-                    AppServiceCertificateOrderListResult result = AppServiceCertificateOrderListResult.FromResponse(response);
+                    Models.AppServiceCertificateOrderCollection result = Models.AppServiceCertificateOrderCollection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppServiceCertificateOrderData>.FromValues((IReadOnlyList<AppServiceCertificateOrderData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                     {
                         yield break;
                     }
-                    AppServiceCertificateOrderListResult result = AppServiceCertificateOrderListResult.FromResponse(response);
+                    Models.AppServiceCertificateOrderCollection result = Models.AppServiceCertificateOrderCollection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppServiceCertificateOrderData>.FromValues((IReadOnlyList<AppServiceCertificateOrderData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -279,7 +279,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                     {
                         yield break;
                     }
-                    AppServiceCertificateOrderListResult result = AppServiceCertificateOrderListResult.FromResponse(response);
+                    Models.AppServiceCertificateOrderCollection result = Models.AppServiceCertificateOrderCollection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AppServiceCertificateOrderData>.FromValues((IReadOnlyList<AppServiceCertificateOrderData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -485,7 +485,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
         }
 
-        internal partial class RetrieveCertificateEmailHistoryAsyncCollectionResultOfT : AsyncPageable<AppServiceCertificateEmail>
+        internal partial class RetrieveCertificateEmailHistoryAsyncCollectionResultOfT : AsyncPageable<CertificateEmail>
         {
             private readonly AppServiceCertificateOrders _client;
             private readonly string _subscriptionId;
@@ -515,7 +515,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of RetrieveCertificateEmailHistoryAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<AppServiceCertificateEmail>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CertificateEmail>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -523,15 +523,15 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AppServiceCertificateEmail>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CertificateEmail>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
                 if (response is null)
                 {
                     yield break;
                 }
-                IReadOnlyList<AppServiceCertificateEmail> result = ParseArrayFromResponse(response);
-                yield return Page<AppServiceCertificateEmail>.FromValues(result, null, response);
+                IReadOnlyList<CertificateEmail> result = ParseArrayFromResponse(response);
+                yield return Page<CertificateEmail>.FromValues(result, null, response);
             }
 
             /// <summary> Get next page. </summary>
@@ -563,20 +563,20 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <summary> Parse the array from the response. </summary>
             /// <param name="response"> The response to parse. </param>
             /// <returns> The parsed array. </returns>
-            private static IReadOnlyList<AppServiceCertificateEmail> ParseArrayFromResponse(Response response)
+            private static IReadOnlyList<CertificateEmail> ParseArrayFromResponse(Response response)
             {
                 using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
                 JsonElement array = document.RootElement;
-                List<AppServiceCertificateEmail> result = new List<AppServiceCertificateEmail>();
+                List<CertificateEmail> result = new List<CertificateEmail>();
                 foreach (JsonElement element in array.EnumerateArray())
                 {
-                    result.Add(ModelReaderWriter.Read<AppServiceCertificateEmail>(new BinaryData(Encoding.UTF8.GetBytes(element.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerCertificateRegistrationContext.Default));
+                    result.Add(ModelReaderWriter.Read<CertificateEmail>(new BinaryData(Encoding.UTF8.GetBytes(element.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerCertificateRegistrationContext.Default));
                 }
                 return result;
             }
         }
 
-        internal partial class RetrieveCertificateEmailHistoryCollectionResultOfT : Pageable<AppServiceCertificateEmail>
+        internal partial class RetrieveCertificateEmailHistoryCollectionResultOfT : Pageable<CertificateEmail>
         {
             private readonly AppServiceCertificateOrders _client;
             private readonly string _subscriptionId;
@@ -606,15 +606,15 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of RetrieveCertificateEmailHistoryCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<AppServiceCertificateEmail>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CertificateEmail>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
                 if (response is null)
                 {
                     yield break;
                 }
-                IReadOnlyList<AppServiceCertificateEmail> result = ParseArrayFromResponse(response);
-                yield return Page<AppServiceCertificateEmail>.FromValues(result, null, response);
+                IReadOnlyList<CertificateEmail> result = ParseArrayFromResponse(response);
+                yield return Page<CertificateEmail>.FromValues(result, null, response);
             }
 
             /// <summary> Get next page. </summary>
@@ -639,14 +639,14 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <summary> Parse the array from the response. </summary>
             /// <param name="response"> The response to parse. </param>
             /// <returns> The parsed array. </returns>
-            private static IReadOnlyList<AppServiceCertificateEmail> ParseArrayFromResponse(Response response)
+            private static IReadOnlyList<CertificateEmail> ParseArrayFromResponse(Response response)
             {
                 using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
                 JsonElement array = document.RootElement;
-                List<AppServiceCertificateEmail> result = new List<AppServiceCertificateEmail>();
+                List<CertificateEmail> result = new List<CertificateEmail>();
                 foreach (JsonElement element in array.EnumerateArray())
                 {
-                    result.Add(ModelReaderWriter.Read<AppServiceCertificateEmail>(new BinaryData(Encoding.UTF8.GetBytes(element.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerCertificateRegistrationContext.Default));
+                    result.Add(ModelReaderWriter.Read<CertificateEmail>(new BinaryData(Encoding.UTF8.GetBytes(element.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerCertificateRegistrationContext.Default));
                 }
                 return result;
             }

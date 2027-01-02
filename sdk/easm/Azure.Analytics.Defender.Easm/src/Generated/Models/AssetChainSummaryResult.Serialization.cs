@@ -95,7 +95,7 @@ namespace Azure.Analytics.Defender.Easm
             writer.WriteEndArray();
             writer.WritePropertyName("affectedGroupsSummary"u8);
             writer.WriteStartArray();
-            foreach (DiscoveryGroupSummaryResult item in AffectedGroupsSummary)
+            foreach (DiscoGroupSummaryResult item in AffectedGroupsSummary)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -153,7 +153,7 @@ namespace Azure.Analytics.Defender.Easm
                 return null;
             }
             IList<AssetChainKindSummaryResult> affectedAssetsSummary = default;
-            IList<DiscoveryGroupSummaryResult> affectedGroupsSummary = default;
+            IList<DiscoGroupSummaryResult> affectedGroupsSummary = default;
             IList<ErrorResult> errors = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -170,10 +170,10 @@ namespace Azure.Analytics.Defender.Easm
                 }
                 if (prop.NameEquals("affectedGroupsSummary"u8))
                 {
-                    List<DiscoveryGroupSummaryResult> array = new List<DiscoveryGroupSummaryResult>();
+                    List<DiscoGroupSummaryResult> array = new List<DiscoGroupSummaryResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiscoveryGroupSummaryResult.DeserializeDiscoveryGroupSummaryResult(item, options));
+                        array.Add(DiscoGroupSummaryResult.DeserializeDiscoGroupSummaryResult(item, options));
                     }
                     affectedGroupsSummary = array;
                     continue;
@@ -197,7 +197,7 @@ namespace Azure.Analytics.Defender.Easm
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AssetChainSummaryResult(affectedAssetsSummary ?? new ChangeTrackingList<AssetChainKindSummaryResult>(), affectedGroupsSummary ?? new ChangeTrackingList<DiscoveryGroupSummaryResult>(), errors ?? new ChangeTrackingList<ErrorResult>(), additionalBinaryDataProperties);
+            return new AssetChainSummaryResult(affectedAssetsSummary ?? new ChangeTrackingList<AssetChainKindSummaryResult>(), affectedGroupsSummary ?? new ChangeTrackingList<DiscoGroupSummaryResult>(), errors ?? new ChangeTrackingList<ErrorResult>(), additionalBinaryDataProperties);
         }
     }
 }

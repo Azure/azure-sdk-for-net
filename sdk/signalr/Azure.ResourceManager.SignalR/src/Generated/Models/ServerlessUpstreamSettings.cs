@@ -20,13 +20,13 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <summary> Initializes a new instance of <see cref="ServerlessUpstreamSettings"/>. </summary>
         public ServerlessUpstreamSettings()
         {
-            Templates = new ChangeTrackingList<SignalRUpstreamTemplate>();
+            Templates = new ChangeTrackingList<UpstreamTemplate>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ServerlessUpstreamSettings"/>. </summary>
         /// <param name="templates"> Gets or sets the list of Upstream URL templates. Order matters, and the first matching template takes effects. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServerlessUpstreamSettings(IList<SignalRUpstreamTemplate> templates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServerlessUpstreamSettings(IList<UpstreamTemplate> templates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Templates = templates;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -34,6 +34,6 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Gets or sets the list of Upstream URL templates. Order matters, and the first matching template takes effects. </summary>
         [WirePath("templates")]
-        public IList<SignalRUpstreamTemplate> Templates { get; } = new ChangeTrackingList<SignalRUpstreamTemplate>();
+        public IList<UpstreamTemplate> Templates { get; } = new ChangeTrackingList<UpstreamTemplate>();
     }
 }

@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.DnsResolver
             }
         }
 
-        internal partial class GetDnsForwardingRulesetsByVirtualNetworkCollectionResultOfT : Pageable<VirtualNetworkDnsForwardingRuleset>
+        internal partial class GetByVirtualNetworkCollectionResultOfT : Pageable<VirtualNetworkDnsForwardingRuleset>
         {
             private readonly DnsForwardingRulesets _client;
             private readonly Guid _subscriptionId;
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.DnsResolver
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDnsForwardingRulesetsByVirtualNetworkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByVirtualNetworkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DnsForwardingRulesets client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -345,7 +345,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="top"> The maximum number of results to return. If not specified, returns up to 100 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDnsForwardingRulesetsByVirtualNetworkCollectionResultOfT(DnsForwardingRulesets client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByVirtualNetworkCollectionResultOfT(DnsForwardingRulesets client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -356,10 +356,10 @@ namespace Azure.ResourceManager.DnsResolver
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDnsForwardingRulesetsByVirtualNetworkCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByVirtualNetworkCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDnsForwardingRulesetsByVirtualNetworkCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByVirtualNetworkCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<VirtualNetworkDnsForwardingRuleset>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -385,7 +385,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDnsForwardingRulesetsByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context) : _client.CreateGetDnsForwardingRulesetsByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context) : _client.CreateGetByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.DnsResolver
             }
         }
 
-        internal partial class GetDnsForwardingRulesetsByVirtualNetworkAsyncCollectionResultOfT : AsyncPageable<VirtualNetworkDnsForwardingRuleset>
+        internal partial class GetByVirtualNetworkAsyncCollectionResultOfT : AsyncPageable<VirtualNetworkDnsForwardingRuleset>
         {
             private readonly DnsForwardingRulesets _client;
             private readonly Guid _subscriptionId;
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.DnsResolver
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDnsForwardingRulesetsByVirtualNetworkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByVirtualNetworkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DnsForwardingRulesets client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -418,7 +418,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="top"> The maximum number of results to return. If not specified, returns up to 100 results. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDnsForwardingRulesetsByVirtualNetworkAsyncCollectionResultOfT(DnsForwardingRulesets client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByVirtualNetworkAsyncCollectionResultOfT(DnsForwardingRulesets client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -429,10 +429,10 @@ namespace Azure.ResourceManager.DnsResolver
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDnsForwardingRulesetsByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDnsForwardingRulesetsByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<VirtualNetworkDnsForwardingRuleset>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -467,7 +467,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDnsForwardingRulesetsByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context) : _client.CreateGetDnsForwardingRulesetsByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context) : _client.CreateGetByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> This is optional input that contains the authentication that should be used to generate the namespace. </summary>
-        public CustomLocationAuthentication Authentication
+        public CustomLocationPropertiesAuthentication Authentication
         {
             get
             {
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         }
 
         /// <summary> Contains the reference to the add-on that contains charts to deploy CRDs and operators. </summary>
-        public IList<ResourceIdentifier> ClusterExtensionIds
+        public IList<string> ClusterExtensionIds
         {
             get
             {
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         }
 
         /// <summary> Connected Cluster or AKS Cluster. The Custom Locations RP will perform a checkAccess API for listAdminCredentials permissions. </summary>
-        public ResourceIdentifier HostResourceId
+        public string HostResourceId
         {
             get
             {
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         }
 
         /// <summary> Type of host the Custom Locations is referencing (Kubernetes, etc...). </summary>
-        public CustomLocationHostType? HostType
+        public HostType? HostType
         {
             get
             {

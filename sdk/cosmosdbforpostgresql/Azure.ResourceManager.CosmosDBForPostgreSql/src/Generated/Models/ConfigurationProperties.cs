@@ -20,11 +20,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
 
         /// <summary> Initializes a new instance of <see cref="ConfigurationProperties"/>. </summary>
         /// <param name="serverRoleGroupConfigurations"> The list of server role group configuration values. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="serverRoleGroupConfigurations"/> is null. </exception>
-        public ConfigurationProperties(IEnumerable<CosmosDBForPostgreSqlServerRoleGroupConfiguration> serverRoleGroupConfigurations)
+        internal ConfigurationProperties(IEnumerable<ServerRoleGroupConfiguration> serverRoleGroupConfigurations)
         {
-            Argument.AssertNotNull(serverRoleGroupConfigurations, nameof(serverRoleGroupConfigurations));
-
             ServerRoleGroupConfigurations = serverRoleGroupConfigurations.ToList();
         }
 
@@ -32,16 +29,16 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="description"> Description of the configuration. </param>
         /// <param name="dataType"> Data type of the configuration. </param>
         /// <param name="allowedValues"> Allowed values of the configuration. </param>
-        /// <param name="isRestartRequired"> If configuration change requires restart. </param>
+        /// <param name="requiresRestart"> If configuration change requires restart. </param>
         /// <param name="serverRoleGroupConfigurations"> The list of server role group configuration values. </param>
         /// <param name="provisioningState"> Provisioning state of the configuration. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfigurationProperties(string description, CosmosDBForPostgreSqlConfigurationDataType? dataType, string allowedValues, bool? isRestartRequired, IList<CosmosDBForPostgreSqlServerRoleGroupConfiguration> serverRoleGroupConfigurations, CosmosDBForPostgreSqlProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConfigurationProperties(string description, ConfigurationDataType? dataType, string allowedValues, bool? requiresRestart, IList<ServerRoleGroupConfiguration> serverRoleGroupConfigurations, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             DataType = dataType;
             AllowedValues = allowedValues;
-            IsRestartRequired = isRestartRequired;
+            RequiresRestart = requiresRestart;
             ServerRoleGroupConfigurations = serverRoleGroupConfigurations;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -51,18 +48,18 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         public string Description { get; }
 
         /// <summary> Data type of the configuration. </summary>
-        public CosmosDBForPostgreSqlConfigurationDataType? DataType { get; }
+        public ConfigurationDataType? DataType { get; }
 
         /// <summary> Allowed values of the configuration. </summary>
         public string AllowedValues { get; }
 
         /// <summary> If configuration change requires restart. </summary>
-        public bool? IsRestartRequired { get; set; }
+        public bool? RequiresRestart { get; }
 
         /// <summary> The list of server role group configuration values. </summary>
-        public IList<CosmosDBForPostgreSqlServerRoleGroupConfiguration> ServerRoleGroupConfigurations { get; } = new ChangeTrackingList<CosmosDBForPostgreSqlServerRoleGroupConfiguration>();
+        public IList<ServerRoleGroupConfiguration> ServerRoleGroupConfigurations { get; } = new ChangeTrackingList<ServerRoleGroupConfiguration>();
 
         /// <summary> Provisioning state of the configuration. </summary>
-        public CosmosDBForPostgreSqlProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

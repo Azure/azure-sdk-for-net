@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> The list key extra data kind. </summary>
-    public partial class ListKey : ConversationEntityExtraInformation
+    public partial class ListKey : BaseExtraInformation
     {
         /// <summary> Initializes a new instance of <see cref="ListKey"/>. </summary>
         internal ListKey() : base(ExtraInformationKind.ListKey)

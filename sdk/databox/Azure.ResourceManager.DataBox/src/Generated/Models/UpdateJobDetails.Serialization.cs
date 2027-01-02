@@ -77,12 +77,12 @@ namespace Azure.ResourceManager.DataBox.Models
             if (Optional.IsDefined(ContactDetails))
             {
                 writer.WritePropertyName("contactDetails"u8);
-                writer.WriteObjectValue(ContactDetails, options);
+                writer.WriteObjectValue<DataBoxContactDetails>(ContactDetails, options);
             }
             if (Optional.IsDefined(ShippingAddress))
             {
                 writer.WritePropertyName("shippingAddress"u8);
-                writer.WriteObjectValue(ShippingAddress, options);
+                writer.WriteObjectValue<DataBoxShippingAddress>(ShippingAddress, options);
             }
             if (Optional.IsDefined(ReverseShippingDetails))
             {
@@ -97,7 +97,7 @@ namespace Azure.ResourceManager.DataBox.Models
             if (Optional.IsDefined(KeyEncryptionKey))
             {
                 writer.WritePropertyName("keyEncryptionKey"u8);
-                writer.WriteObjectValue(KeyEncryptionKey, options);
+                writer.WriteObjectValue<DataBoxKeyEncryptionKey>(KeyEncryptionKey, options);
             }
             if (Optional.IsDefined(ReturnToCustomerPackageDetails))
             {

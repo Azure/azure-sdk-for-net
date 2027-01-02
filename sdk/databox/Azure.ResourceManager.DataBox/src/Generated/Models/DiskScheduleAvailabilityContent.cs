@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
         public DiskScheduleAvailabilityContent(AzureLocation storageLocation, int expectedDataSizeInTerabytes) : base(storageLocation, DataBoxSkuName.DataBoxDisk)
         {
-            ExpectedDataSizeInTerabytes = expectedDataSizeInTerabytes;
+            ExpectedDataSizeInTeraBytes = expectedDataSizeInTerabytes;
         }
 
         /// <summary> Initializes a new instance of <see cref="DiskScheduleAvailabilityContent"/>. </summary>
@@ -28,13 +28,13 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="country"> Country in which storage location should be supported. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
-        internal DiskScheduleAvailabilityContent(AzureLocation storageLocation, DataBoxSkuName skuName, string country, DeviceModelName? model, IDictionary<string, BinaryData> additionalBinaryDataProperties, int expectedDataSizeInTerabytes) : base(storageLocation, skuName, country, model, additionalBinaryDataProperties)
+        /// <param name="expectedDataSizeInTeraBytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        internal DiskScheduleAvailabilityContent(AzureLocation storageLocation, DataBoxSkuName skuName, string country, DeviceModelName? model, IDictionary<string, BinaryData> additionalBinaryDataProperties, int expectedDataSizeInTeraBytes) : base(storageLocation, skuName, country, model, additionalBinaryDataProperties)
         {
-            ExpectedDataSizeInTerabytes = expectedDataSizeInTerabytes;
+            ExpectedDataSizeInTeraBytes = expectedDataSizeInTeraBytes;
         }
 
         /// <summary> The expected size of the data, which needs to be transferred in this job, in terabytes. </summary>
-        public int ExpectedDataSizeInTerabytes { get; }
+        public int ExpectedDataSizeInTeraBytes { get; }
     }
 }

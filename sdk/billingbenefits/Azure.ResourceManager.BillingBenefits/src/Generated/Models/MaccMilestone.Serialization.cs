@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string milestoneId = default;
-            BillingBenefitsPrice commitment = default;
+            Price commitment = default;
             DateTimeOffset? endsOn = default;
             EnablementMode? automaticShortfall = default;
             AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    commitment = BillingBenefitsPrice.DeserializeBillingBenefitsPrice(prop.Value, options);
+                    commitment = Price.DeserializePrice(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("endAt"u8))

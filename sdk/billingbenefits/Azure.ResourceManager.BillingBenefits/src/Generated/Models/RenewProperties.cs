@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Initializes a new instance of <see cref="RenewProperties"/>. </summary>
         /// <param name="purchaseProperties"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RenewProperties(BillingBenefitsPurchaseContent purchaseProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RenewProperties(PurchaseContent purchaseProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PurchaseProperties = purchaseProperties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the PurchaseProperties. </summary>
-        public BillingBenefitsPurchaseContent PurchaseProperties { get; set; }
+        public PurchaseContent PurchaseProperties { get; set; }
     }
 }

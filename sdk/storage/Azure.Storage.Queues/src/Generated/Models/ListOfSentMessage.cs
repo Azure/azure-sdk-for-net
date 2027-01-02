@@ -11,23 +11,23 @@ using System.Linq;
 namespace Azure.Storage.Queues.Models
 {
     /// <summary> The response of send message. </summary>
-    internal partial class ListOfSentMessage
+    public partial class ListOfSentMessage
     {
         /// <summary> Initializes a new instance of <see cref="ListOfSentMessage"/>. </summary>
         /// <param name="items"> The list of sent messages. </param>
-        internal ListOfSentMessage(IEnumerable<SendReceipt> items)
+        internal ListOfSentMessage(IEnumerable<SentMessage> items)
         {
             Items = items.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="ListOfSentMessage"/>. </summary>
         /// <param name="items"> The list of sent messages. </param>
-        internal ListOfSentMessage(IList<SendReceipt> items)
+        internal ListOfSentMessage(IList<SentMessage> items)
         {
             Items = items;
         }
 
         /// <summary> The list of sent messages. </summary>
-        public IList<SendReceipt> Items { get; }
+        public IList<SentMessage> Items { get; }
     }
 }

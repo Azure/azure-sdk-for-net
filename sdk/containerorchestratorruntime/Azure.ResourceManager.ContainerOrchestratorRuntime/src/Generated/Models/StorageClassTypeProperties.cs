@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
 
         /// <summary> Initializes a new instance of <see cref="StorageClassTypeProperties"/>. </summary>
         /// <param name="type"> Type of the storage class. </param>
-        private protected StorageClassTypeProperties(StorageClassType @type)
+        private protected StorageClassTypeProperties(SCType @type)
         {
             Type = @type;
         }
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <summary> Initializes a new instance of <see cref="StorageClassTypeProperties"/>. </summary>
         /// <param name="type"> Type of the storage class. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageClassTypeProperties(StorageClassType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StorageClassTypeProperties(SCType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Type of the storage class. </summary>
-        internal StorageClassType Type { get; set; }
+        internal SCType Type { get; set; }
     }
 }

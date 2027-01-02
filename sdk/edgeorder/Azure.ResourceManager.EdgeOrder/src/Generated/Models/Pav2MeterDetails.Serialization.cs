@@ -14,11 +14,11 @@ using Azure.ResourceManager.EdgeOrder;
 namespace Azure.ResourceManager.EdgeOrder.Models
 {
     /// <summary> Billing type PAV2 meter details. </summary>
-    public partial class Pav2MeterDetails : EdgeOrderProductMeterDetails, IJsonModel<Pav2MeterDetails>
+    public partial class Pav2MeterDetails : MeterDetails, IJsonModel<Pav2MeterDetails>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override EdgeOrderProductMeterDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override MeterDetails PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<Pav2MeterDetails>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override EdgeOrderProductMeterDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override MeterDetails JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<Pav2MeterDetails>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             }
             BillingType billingType = default;
             double? multiplier = default;
-            EdgeOrderProductChargingType? chargingType = default;
+            ChargingType? chargingType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             Guid? meterGuid = default;
             foreach (var prop in element.EnumerateObject())
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    chargingType = new EdgeOrderProductChargingType(prop.Value.GetString());
+                    chargingType = new ChargingType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("meterGuid"u8))

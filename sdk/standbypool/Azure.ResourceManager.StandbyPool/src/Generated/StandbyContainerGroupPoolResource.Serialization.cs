@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.StandbyPool
 {
     /// <summary></summary>
-    public partial class StandbyContainerGroupPoolResource : IJsonModel<StandbyContainerGroupPoolData>
+    public partial class StandbyContainerGroupPoolResource : IJsonModel<StandbyContainerGroupPoolResourceData>
     {
-        private static IJsonModel<StandbyContainerGroupPoolData> s_dataDeserializationInstance;
+        private static IJsonModel<StandbyContainerGroupPoolResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<StandbyContainerGroupPoolData> DataDeserializationInstance => s_dataDeserializationInstance ??= new StandbyContainerGroupPoolData();
+        private static IJsonModel<StandbyContainerGroupPoolResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new StandbyContainerGroupPoolResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<StandbyContainerGroupPoolData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<StandbyContainerGroupPoolData>)Data).Write(writer, options);
+        void IJsonModel<StandbyContainerGroupPoolResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<StandbyContainerGroupPoolResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StandbyContainerGroupPoolData IJsonModel<StandbyContainerGroupPoolData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        StandbyContainerGroupPoolResourceData IJsonModel<StandbyContainerGroupPoolResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StandbyContainerGroupPoolData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<StandbyContainerGroupPoolData>(Data, options, AzureResourceManagerStandbyPoolContext.Default);
+        BinaryData IPersistableModel<StandbyContainerGroupPoolResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<StandbyContainerGroupPoolResourceData>(Data, options, AzureResourceManagerStandbyPoolContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StandbyContainerGroupPoolData IPersistableModel<StandbyContainerGroupPoolData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<StandbyContainerGroupPoolData>(data, options, AzureResourceManagerStandbyPoolContext.Default);
+        StandbyContainerGroupPoolResourceData IPersistableModel<StandbyContainerGroupPoolResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<StandbyContainerGroupPoolResourceData>(data, options, AzureResourceManagerStandbyPoolContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<StandbyContainerGroupPoolData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<StandbyContainerGroupPoolResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

@@ -92,13 +92,13 @@ namespace Azure.Messaging.EventGrid.Namespaces
         /// <summary> The result of the RenewLock operation. </summary>
         /// <param name="failedLockTokens"> Array of FailedLockToken for failed cloud events. Each FailedLockToken includes the lock token along with the related error information (namely, the error code and description). </param>
         /// <param name="succeededLockTokens"> Array of lock tokens for the successfully renewed locks. </param>
-        /// <returns> A new <see cref="Namespaces.RenewLocksResult"/> instance for mocking. </returns>
-        public static RenewLocksResult RenewLocksResult(IEnumerable<FailedLockToken> failedLockTokens = default, IEnumerable<string> succeededLockTokens = default)
+        /// <returns> A new <see cref="Namespaces.RenewCloudEventLocksResult"/> instance for mocking. </returns>
+        public static RenewCloudEventLocksResult RenewCloudEventLocksResult(IEnumerable<FailedLockToken> failedLockTokens = default, IEnumerable<string> succeededLockTokens = default)
         {
             failedLockTokens ??= new ChangeTrackingList<FailedLockToken>();
             succeededLockTokens ??= new ChangeTrackingList<string>();
 
-            return new RenewLocksResult(failedLockTokens.ToList(), succeededLockTokens.ToList(), additionalBinaryDataProperties: null);
+            return new RenewCloudEventLocksResult(failedLockTokens.ToList(), succeededLockTokens.ToList(), additionalBinaryDataProperties: null);
         }
     }
 }

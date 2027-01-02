@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterPoolData item in Value)
+                foreach (PoolData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterPoolData> value = default;
+            IReadOnlyList<PoolData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterPoolData> array = new List<DevCenterPoolData>();
+                    List<PoolData> array = new List<PoolData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterPoolData.DeserializeDevCenterPoolData(item, options));
+                        array.Add(PoolData.DeserializePoolData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PoolListResult(value ?? new ChangeTrackingList<DevCenterPoolData>(), nextLink, additionalBinaryDataProperties);
+            return new PoolListResult(value ?? new ChangeTrackingList<PoolData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

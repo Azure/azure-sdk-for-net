@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Conversations.Models
             }
             string query = default;
             string detectedLanguage = default;
-            PredictionBase prediction = default;
+            BasePrediction prediction = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("prediction"u8))
                 {
-                    prediction = PredictionBase.DeserializePredictionBase(prop.Value, options);
+                    prediction = BasePrediction.DeserializeBasePrediction(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

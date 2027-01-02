@@ -13,7 +13,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Entity type for primary discounts. </summary>
-    public partial class EntityTypePrimaryDiscount : BillingBenefitsDiscountProperties
+    public partial class EntityTypePrimaryDiscount : DiscountProperties
     {
         /// <summary> Initializes a new instance of <see cref="EntityTypePrimaryDiscount"/>. </summary>
         /// <param name="productCode"> This is the catalog UPN for the product. </param>

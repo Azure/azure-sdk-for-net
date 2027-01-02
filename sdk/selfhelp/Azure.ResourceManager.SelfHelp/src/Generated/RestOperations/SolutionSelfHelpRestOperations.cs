@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.SelfHelp
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetSelfHelpSolutionByIdRequest(string solutionId, RequestContext context)
+        internal HttpMessage CreateGetRequest(string solutionId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (UserAssignedIdentityData item in Value)
+            foreach (IdentityData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
             {
                 return null;
             }
-            IList<UserAssignedIdentityData> value = default;
+            IList<IdentityData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<UserAssignedIdentityData> array = new List<UserAssignedIdentityData>();
+                    List<IdentityData> array = new List<IdentityData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(UserAssignedIdentityData.DeserializeUserAssignedIdentityData(item, options));
+                        array.Add(IdentityData.DeserializeIdentityData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UserAssignedIdentitiesListResult(value ?? new ChangeTrackingList<UserAssignedIdentityData>(), nextLink, additionalBinaryDataProperties);
+            return new UserAssignedIdentitiesListResult(value ?? new ChangeTrackingList<IdentityData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

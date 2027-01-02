@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             writer.WritePropertyName("baiduApiKey"u8);
             writer.WriteStringValue(BaiduApiKey);
             writer.WritePropertyName("baiduEndPoint"u8);
-            writer.WriteStringValue(BaiduEndpoint.AbsoluteUri);
+            writer.WriteStringValue(BaiduEndPoint);
             writer.WritePropertyName("baiduSecretKey"u8);
             writer.WriteStringValue(BaiduSecretKey);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 return null;
             }
             string baiduApiKey = default;
-            Uri baiduEndpoint = default;
+            string baiduEndPoint = default;
             string baiduSecretKey = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
                 if (prop.NameEquals("baiduEndPoint"u8))
                 {
-                    baiduEndpoint = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    baiduEndPoint = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("baiduSecretKey"u8))
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BaiduCredentialProperties(baiduApiKey, baiduEndpoint, baiduSecretKey, additionalBinaryDataProperties);
+            return new BaiduCredentialProperties(baiduApiKey, baiduEndPoint, baiduSecretKey, additionalBinaryDataProperties);
         }
     }
 }

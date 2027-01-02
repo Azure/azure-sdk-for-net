@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Alert processing rule properties defining scopes, conditions and scheduling logic for alert processing rule. </summary>
     public partial class AlertProcessingRuleProperties
@@ -22,13 +22,13 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         /// <param name="scopes"> Scopes on which alert processing rule will apply. </param>
         /// <param name="actions"> Actions to be applied. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scopes"/> or <paramref name="actions"/> is null. </exception>
-        public AlertProcessingRuleProperties(IEnumerable<string> scopes, IEnumerable<AlertProcessingRuleAction> actions)
+        public AlertProcessingRuleProperties(IEnumerable<string> scopes, IEnumerable<Action> actions)
         {
             Argument.AssertNotNull(scopes, nameof(scopes));
             Argument.AssertNotNull(actions, nameof(actions));
 
             Scopes = scopes.ToList();
-            Conditions = new ChangeTrackingList<AlertProcessingRuleCondition>();
+            Conditions = new ChangeTrackingList<Condition>();
             Actions = actions.ToList();
         }
 
@@ -38,16 +38,16 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         /// <param name="schedule"> Scheduling for alert processing rule. </param>
         /// <param name="actions"> Actions to be applied. </param>
         /// <param name="description"> Actions to be applied.Description of alert processing rule. </param>
-        /// <param name="isEnabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
+        /// <param name="enabled"> Indicates if the given alert processing rule is enabled or disabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AlertProcessingRuleProperties(IList<string> scopes, IList<AlertProcessingRuleCondition> conditions, AlertProcessingRuleSchedule schedule, IList<AlertProcessingRuleAction> actions, string description, bool? isEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AlertProcessingRuleProperties(IList<string> scopes, IList<Condition> conditions, Schedule schedule, IList<Action> actions, string description, bool? enabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Scopes = scopes;
             Conditions = conditions;
             Schedule = schedule;
             Actions = actions;
             Description = description;
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -55,18 +55,18 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
         public IList<string> Scopes { get; }
 
         /// <summary> Conditions on which alerts will be filtered. </summary>
-        public IList<AlertProcessingRuleCondition> Conditions { get; }
+        public IList<Condition> Conditions { get; }
 
         /// <summary> Scheduling for alert processing rule. </summary>
-        public AlertProcessingRuleSchedule Schedule { get; set; }
+        public Schedule Schedule { get; set; }
 
         /// <summary> Actions to be applied. </summary>
-        public IList<AlertProcessingRuleAction> Actions { get; }
+        public IList<Action> Actions { get; }
 
         /// <summary> Actions to be applied.Description of alert processing rule. </summary>
         public string Description { get; set; }
 
         /// <summary> Indicates if the given alert processing rule is enabled or disabled. </summary>
-        public bool? IsEnabled { get; set; }
+        public bool? Enabled { get; set; }
     }
 }

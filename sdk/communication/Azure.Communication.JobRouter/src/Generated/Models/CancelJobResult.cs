@@ -10,7 +10,8 @@ using System.Collections.Generic;
 
 namespace Azure.Communication.JobRouter
 {
-    internal partial class CancelJobResult
+    /// <summary> Response payload from cancelling a job. </summary>
+    public partial class CancelJobResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

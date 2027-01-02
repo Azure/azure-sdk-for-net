@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The cluster provisioning state. </summary>
-        public OpenShiftClusterProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster profile. </summary>
-        public OpenShiftClusterProfile ClusterProfile
+        public ClusterProfile ClusterProfile
         {
             get
             {
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster service principal profile. </summary>
-        public OpenShiftServicePrincipalProfile ServicePrincipalProfile
+        public ServicePrincipalProfile ServicePrincipalProfile
         {
             get
             {
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The workload identity profile. </summary>
-        public OpenShiftPlatformWorkloadIdentityProfile PlatformWorkloadIdentityProfile
+        public PlatformWorkloadIdentityProfile PlatformWorkloadIdentityProfile
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster network profile. </summary>
-        public OpenShiftNetworkProfile NetworkProfile
+        public NetworkProfile NetworkProfile
         {
             get
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster master profile. </summary>
-        public OpenShiftMasterProfile MasterProfile
+        public MasterProfile MasterProfile
         {
             get
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster worker profiles. </summary>
-        public IList<OpenShiftWorkerProfile> WorkerProfiles
+        public IList<WorkerProfile> WorkerProfiles
         {
             get
             {
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster worker profiles status. </summary>
-        public IReadOnlyList<OpenShiftWorkerProfile> WorkerProfilesStatus
+        public IReadOnlyList<WorkerProfile> WorkerProfilesStatus
         {
             get
             {
@@ -175,11 +175,11 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The cluster API server profile. </summary>
-        public OpenShiftApiServerProfile ApiServerProfile
+        public APIServerProfile ApiserverProfile
         {
             get
             {
-                return Properties is null ? default : Properties.ApiServerProfile;
+                return Properties is null ? default : Properties.ApiserverProfile;
             }
             set
             {
@@ -187,12 +187,12 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                 {
                     Properties = new OpenShiftClusterProperties();
                 }
-                Properties.ApiServerProfile = value;
+                Properties.ApiserverProfile = value;
             }
         }
 
         /// <summary> The cluster ingress profiles. </summary>
-        public IList<OpenShiftIngressProfile> IngressProfiles
+        public IList<IngressProfile> IngressProfiles
         {
             get
             {
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         }
 
         /// <summary> The URL to access the cluster console. </summary>
-        public Uri ConsoleUri
+        public string ConsoleUri
         {
             get
             {

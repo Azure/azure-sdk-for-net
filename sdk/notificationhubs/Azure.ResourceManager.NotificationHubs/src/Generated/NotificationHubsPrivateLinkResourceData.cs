@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.NotificationHubs
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="NotificationHubsPrivateLinkResourceData"/>. </summary>
-        public NotificationHubsPrivateLinkResourceData()
+        internal NotificationHubsPrivateLinkResourceData()
         {
         }
 
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.NotificationHubs
         }
 
         /// <summary> Represents properties of Private Link Resource. </summary>
-        public NotificationHubsPrivateLinkResourceProperties Properties { get; set; }
+        public NotificationHubsPrivateLinkResourceProperties Properties { get; }
     }
 }

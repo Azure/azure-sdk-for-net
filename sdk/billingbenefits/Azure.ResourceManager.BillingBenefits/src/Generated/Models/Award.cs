@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="balanceVersion"> Points to BalanceVersion document that indicates the remaining commitment balance when the credit was created. </param>
         /// <param name="duration"> Duration for which the benefit is active. Will be in format P{int}M or P{int}Y. Any values representing up to 12 years are valid. Upper limit examples: P144M, P12Y. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Award(BillingBenefitsCommitment credit, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ResourceIdentifier resourceId, string systemId, float? balanceVersion, BillingBenefitsTerm? duration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Award(Commitment credit, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ResourceIdentifier resourceId, string systemId, float? balanceVersion, Term? duration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Credit = credit;
             StartsOn = startsOn;
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Credit amount to be awarded. </summary>
-        public BillingBenefitsCommitment Credit { get; set; }
+        public Commitment Credit { get; set; }
 
         /// <summary> Start date when the credit becomes effective. </summary>
         public DateTimeOffset? StartsOn { get; set; }
@@ -62,6 +62,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public float? BalanceVersion { get; }
 
         /// <summary> Duration for which the benefit is active. Will be in format P{int}M or P{int}Y. Any values representing up to 12 years are valid. Upper limit examples: P144M, P12Y. </summary>
-        public BillingBenefitsTerm? Duration { get; set; }
+        public Term? Duration { get; set; }
     }
 }

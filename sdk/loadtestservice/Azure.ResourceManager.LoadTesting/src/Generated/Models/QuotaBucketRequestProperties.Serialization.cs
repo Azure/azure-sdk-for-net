@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
             int? currentUsage = default;
             int? currentQuota = default;
             int? newQuota = default;
-            LoadTestingQuotaBucketDimensions dimensions = default;
+            QuotaBucketRequestPropertiesDimensions dimensions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
                     {
                         continue;
                     }
-                    dimensions = LoadTestingQuotaBucketDimensions.DeserializeLoadTestingQuotaBucketDimensions(prop.Value, options);
+                    dimensions = QuotaBucketRequestPropertiesDimensions.DeserializeQuotaBucketRequestPropertiesDimensions(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

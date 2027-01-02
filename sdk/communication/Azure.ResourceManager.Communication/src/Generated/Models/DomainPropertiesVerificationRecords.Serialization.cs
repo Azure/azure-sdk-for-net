@@ -77,27 +77,27 @@ namespace Azure.ResourceManager.Communication.Models
             if (Optional.IsDefined(Domain))
             {
                 writer.WritePropertyName("Domain"u8);
-                writer.WriteObjectValue(Domain, options);
+                writer.WriteObjectValue<VerificationDnsRecord>(Domain, options);
             }
-            if (Optional.IsDefined(Spf))
+            if (Optional.IsDefined(SPF))
             {
                 writer.WritePropertyName("SPF"u8);
-                writer.WriteObjectValue(Spf, options);
+                writer.WriteObjectValue(SPF, options);
             }
-            if (Optional.IsDefined(Dkim))
+            if (Optional.IsDefined(DKIM))
             {
                 writer.WritePropertyName("DKIM"u8);
-                writer.WriteObjectValue(Dkim, options);
+                writer.WriteObjectValue(DKIM, options);
             }
-            if (Optional.IsDefined(Dkim2))
+            if (Optional.IsDefined(DKIM2))
             {
                 writer.WritePropertyName("DKIM2"u8);
-                writer.WriteObjectValue(Dkim2, options);
+                writer.WriteObjectValue(DKIM2, options);
             }
-            if (Optional.IsDefined(Dmarc))
+            if (Optional.IsDefined(DMARC))
             {
                 writer.WritePropertyName("DMARC"u8);
-                writer.WriteObjectValue(Dmarc, options);
+                writer.WriteObjectValue(DMARC, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.Communication.Models
                 return null;
             }
             VerificationDnsRecord domain = default;
-            VerificationDnsRecord spf = default;
-            VerificationDnsRecord dkim = default;
-            VerificationDnsRecord dkim2 = default;
-            VerificationDnsRecord dmarc = default;
+            DnsRecord spf = default;
+            DnsRecord dkim = default;
+            DnsRecord dkiM2 = default;
+            DnsRecord dmarc = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    spf = VerificationDnsRecord.DeserializeVerificationDnsRecord(prop.Value, options);
+                    spf = DnsRecord.DeserializeDnsRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("DKIM"u8))
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    dkim = VerificationDnsRecord.DeserializeVerificationDnsRecord(prop.Value, options);
+                    dkim = DnsRecord.DeserializeDnsRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("DKIM2"u8))
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    dkim2 = VerificationDnsRecord.DeserializeVerificationDnsRecord(prop.Value, options);
+                    dkiM2 = DnsRecord.DeserializeDnsRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("DMARC"u8))
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    dmarc = VerificationDnsRecord.DeserializeVerificationDnsRecord(prop.Value, options);
+                    dmarc = DnsRecord.DeserializeDnsRecord(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Communication.Models
                 domain,
                 spf,
                 dkim,
-                dkim2,
+                dkiM2,
                 dmarc,
                 additionalBinaryDataProperties);
         }

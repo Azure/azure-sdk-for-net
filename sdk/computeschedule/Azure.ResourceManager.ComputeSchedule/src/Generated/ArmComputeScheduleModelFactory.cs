@@ -24,61 +24,32 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="schedule"> The schedule for the request. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.SubmitDeallocateContent"/> instance for mocking. </returns>
-        public static SubmitDeallocateContent SubmitDeallocateContent(UserRequestSchedule schedule = default, ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default)
+        public static SubmitDeallocateContent SubmitDeallocateContent(UserRequestSchedule schedule = default, ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationid = default)
         {
-            return new SubmitDeallocateContent(schedule, executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default);
-        }
-
-        /// <summary> The schedule details for the user request. </summary>
-        /// <param name="deadline"> The deadline for the operation. </param>
-        /// <param name="userRequestDeadline"> The deadline for the operation. </param>
-        /// <param name="timezone"> The timezone for the operation. </param>
-        /// <param name="userRequestTimezone"> The timezone for the operation. </param>
-        /// <param name="deadlineType"> The deadlinetype of the operation, this can either be InitiateAt or CompleteBy. </param>
-        /// <returns> A new <see cref="Models.UserRequestSchedule"/> instance for mocking. </returns>
-        public static UserRequestSchedule UserRequestSchedule(DateTimeOffset? deadline = default, DateTimeOffset? userRequestDeadline = default, string timezone = default, string userRequestTimezone = default, ScheduledActionDeadlineType deadlineType = default)
-        {
-            return new UserRequestSchedule(
-                deadline,
-                userRequestDeadline,
-                timezone,
-                userRequestTimezone,
-                deadlineType,
-                default);
+            return new SubmitDeallocateContent(schedule, executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationid, default);
         }
 
         /// <summary> Extra details needed to run the user's request. </summary>
         /// <param name="optimizationPreference"> Details that could optimize the user's request. </param>
         /// <param name="retryPolicy"> Retry policy the user can pass. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionExecutionParameterDetail"/> instance for mocking. </returns>
-        public static ScheduledActionExecutionParameterDetail ScheduledActionExecutionParameterDetail(ScheduledActionOptimizationPreference? optimizationPreference = default, UserRequestRetryPolicy retryPolicy = default)
+        /// <returns> A new <see cref="Models.ExecutionParameters"/> instance for mocking. </returns>
+        public static ExecutionParameters ExecutionParameters(OptimizationPreference? optimizationPreference = default, RetryPolicy retryPolicy = default)
         {
-            return new ScheduledActionExecutionParameterDetail(optimizationPreference, retryPolicy, default);
+            return new ExecutionParameters(optimizationPreference, retryPolicy, default);
         }
 
         /// <summary> The retry policy for the user request. </summary>
         /// <param name="retryCount"> Retry count for user request. </param>
         /// <param name="retryWindowInMinutes"> Retry window in minutes for user request. </param>
         /// <param name="onFailureAction"> Action to take on failure. </param>
-        /// <returns> A new <see cref="Models.UserRequestRetryPolicy"/> instance for mocking. </returns>
-        public static UserRequestRetryPolicy UserRequestRetryPolicy(int? retryCount = default, int? retryWindowInMinutes = default, ResourceOperationType? onFailureAction = default)
+        /// <returns> A new <see cref="Models.RetryPolicy"/> instance for mocking. </returns>
+        public static RetryPolicy RetryPolicy(int? retryCount = default, int? retryWindowInMinutes = default, ResourceOperationType? onFailureAction = default)
         {
-            return new UserRequestRetryPolicy(retryCount, retryWindowInMinutes, onFailureAction, default);
+            return new RetryPolicy(retryCount, retryWindowInMinutes, onFailureAction, default);
         }
 
-        /// <summary> The resources needed for the user request. </summary>
-        /// <param name="ids"> The resource ids used for the request. </param>
-        /// <returns> A new <see cref="Models.UserRequestResources"/> instance for mocking. </returns>
-        public static UserRequestResources UserRequestResources(IEnumerable<ResourceIdentifier> ids = default)
-        {
-            ids ??= new ChangeTrackingList<ResourceIdentifier>();
-
-            return new UserRequestResources((ids ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
-        }
-
-        /// <summary> The response from a deallocate request. </summary>
         /// <param name="description"> The description of the operation response. </param>
         /// <param name="resourceType"> The type of resources used in the deallocate request eg virtual machines. </param>
         /// <param name="location"> The location of the deallocate request eg westus. </param>
@@ -88,7 +59,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         {
             results ??= new ChangeTrackingList<ResourceOperationResult>();
 
-            return new DeallocateResourceOperationResult(description, resourceType, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
+            return new DeallocateResourceOperationResult(description, default, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
         }
 
         /// <summary> High level response from an operation on a resource. </summary>
@@ -96,10 +67,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="errorCode"> Resource level error code if it exists. </param>
         /// <param name="errorDetails"> Resource level error details if they exist. </param>
         /// <param name="operation"> Details of the operation performed on a resource. </param>
-        /// <returns> A new <see cref="Models.ResourceOperationResult"/> instance for mocking. </returns>
-        public static ResourceOperationResult ResourceOperationResult(ResourceIdentifier resourceId = default, string errorCode = default, string errorDetails = default, ResourceOperationDetails operation = default)
+        /// <returns> A new <see cref="Models.ResourceOperation"/> instance for mocking. </returns>
+        public static ResourceOperation ResourceOperation(ResourceIdentifier resourceId = default, string errorCode = default, string errorDetails = default, ResourceOperationDetails operation = default)
         {
-            return new ResourceOperationResult(resourceId, errorCode, errorDetails, operation, default);
+            return new ResourceOperation(resourceId, errorCode, errorDetails, operation, default);
         }
 
         /// <summary> The details of a response from an operation on a resource. </summary>
@@ -111,13 +82,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="deadlineType"> Type of deadline of the operation. </param>
         /// <param name="state"> Current state of the operation. </param>
         /// <param name="timezone"> Timezone for the operation. </param>
-        /// <param name="operationTimezone"> Timezone for the operation. </param>
+        /// <param name="timeZone"> Timezone for the operation. </param>
         /// <param name="resourceOperationError"> Operation level errors if they exist. </param>
         /// <param name="fallbackOperationInfo"> Fallback operation details if a fallback was performed. </param>
         /// <param name="completedOn"> Time the operation was complete if errors are null. </param>
         /// <param name="retryPolicy"> Retry policy the user can pass. </param>
         /// <returns> A new <see cref="Models.ResourceOperationDetails"/> instance for mocking. </returns>
-        public static ResourceOperationDetails ResourceOperationDetails(string operationId, ResourceIdentifier resourceId, ResourceOperationType? opType, string subscriptionId, DateTimeOffset? deadline, ScheduledActionDeadlineType? deadlineType, ScheduledActionOperationState? state, string timezone, string operationTimezone, ResourceOperationError resourceOperationError, ScheduledActionFallbackInfo fallbackOperationInfo, DateTimeOffset? completedOn, UserRequestRetryPolicy retryPolicy)
+        public static ResourceOperationDetails ResourceOperationDetails(string operationId, ResourceIdentifier resourceId, ResourceOperationType? opType, string subscriptionId, DateTimeOffset? deadline, ScheduledActionDeadlineType? deadlineType, ScheduledActionOperationState? state, string timezone, string timeZone, ResourceOperationError resourceOperationError, FallbackOperationInfo fallbackOperationInfo, DateTimeOffset? completedOn, UserRequestRetryPolicy retryPolicy)
         {
             return new ResourceOperationDetails(
                 operationId,
@@ -128,7 +99,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 deadlineType,
                 state,
                 timezone,
-                operationTimezone,
+                timeZone,
                 resourceOperationError,
                 fallbackOperationInfo,
                 completedOn,
@@ -149,23 +120,22 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="lastOpType"> The last operation type that was performed as a fallback. </param>
         /// <param name="status"> The status of the fallback operation. </param>
         /// <param name="error"> The error code if the fallback operation failed. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionFallbackInfo"/> instance for mocking. </returns>
-        public static ScheduledActionFallbackInfo ScheduledActionFallbackInfo(ResourceOperationType lastOpType = default, string status = default, ResourceOperationError error = default)
+        /// <returns> A new <see cref="Models.FallbackOperationInfo"/> instance for mocking. </returns>
+        public static FallbackOperationInfo FallbackOperationInfo(ResourceOperationType lastOpType = default, string status = default, ResourceOperationError error = default)
         {
-            return new ScheduledActionFallbackInfo(lastOpType, status, error, default);
+            return new FallbackOperationInfo(lastOpType, status, error, default);
         }
 
         /// <param name="schedule"> The schedule for the request. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.SubmitHibernateContent"/> instance for mocking. </returns>
-        public static SubmitHibernateContent SubmitHibernateContent(UserRequestSchedule schedule = default, ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default)
+        public static SubmitHibernateContent SubmitHibernateContent(UserRequestSchedule schedule = default, ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationid = default)
         {
-            return new SubmitHibernateContent(schedule, executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default);
+            return new SubmitHibernateContent(schedule, executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationid, default);
         }
 
-        /// <summary> The response from a Hibernate request. </summary>
         /// <param name="description"> The description of the operation response. </param>
         /// <param name="resourceType"> The type of resources used in the Hibernate request eg virtual machines. </param>
         /// <param name="location"> The location of the Hibernate request eg westus. </param>
@@ -175,20 +145,19 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         {
             results ??= new ChangeTrackingList<ResourceOperationResult>();
 
-            return new HibernateResourceOperationResult(description, resourceType, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
+            return new HibernateResourceOperationResult(description, default, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
         }
 
         /// <param name="schedule"> The schedule for the request. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.SubmitStartContent"/> instance for mocking. </returns>
-        public static SubmitStartContent SubmitStartContent(UserRequestSchedule schedule = default, ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default)
+        public static SubmitStartContent SubmitStartContent(UserRequestSchedule schedule = default, ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationid = default)
         {
-            return new SubmitStartContent(schedule, executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default);
+            return new SubmitStartContent(schedule, executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationid, default);
         }
 
-        /// <summary> The response from a start request. </summary>
         /// <param name="description"> The description of the operation response. </param>
         /// <param name="resourceType"> The type of resources used in the start request eg virtual machines. </param>
         /// <param name="location"> The location of the start request eg westus. </param>
@@ -198,44 +167,44 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         {
             results ??= new ChangeTrackingList<ResourceOperationResult>();
 
-            return new StartResourceOperationResult(description, resourceType, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
+            return new StartResourceOperationResult(description, default, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
         }
 
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.ExecuteDeallocateContent"/> instance for mocking. </returns>
-        public static ExecuteDeallocateContent ExecuteDeallocateContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default)
+        public static ExecuteDeallocateContent ExecuteDeallocateContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationid = default)
         {
-            return new ExecuteDeallocateContent(executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default);
+            return new ExecuteDeallocateContent(executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationid, default);
         }
 
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.ExecuteHibernateContent"/> instance for mocking. </returns>
-        public static ExecuteHibernateContent ExecuteHibernateContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default)
+        public static ExecuteHibernateContent ExecuteHibernateContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationid = default)
         {
-            return new ExecuteHibernateContent(executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default);
+            return new ExecuteHibernateContent(executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationid, default);
         }
 
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.ExecuteStartContent"/> instance for mocking. </returns>
-        public static ExecuteStartContent ExecuteStartContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default)
+        public static ExecuteStartContent ExecuteStartContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationid = default)
         {
-            return new ExecuteStartContent(executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default);
+            return new ExecuteStartContent(executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationid, default);
         }
 
         /// <summary> The ExecuteCreateFlexRequest request for executeCreateFlex operations. </summary>
         /// <param name="resourceConfigParameters"> Resource creation payload with flex properties. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
-        /// <param name="correlationId"> Correlationid item. </param>
+        /// <param name="correlationid"> Correlationid item. </param>
         /// <returns> A new <see cref="Models.ExecuteCreateFlexContent"/> instance for mocking. </returns>
-        public static ExecuteCreateFlexContent ExecuteCreateFlexContent(ResourceProvisionFlexPayload resourceConfigParameters = default, ScheduledActionExecutionParameterDetail executionParameters = default, string correlationId = default)
+        public static ExecuteCreateFlexContent ExecuteCreateFlexContent(ResourceProvisionFlexPayload resourceConfigParameters = default, ExecutionParameters executionParameters = default, string correlationid = default)
         {
-            return new ExecuteCreateFlexContent(resourceConfigParameters, executionParameters, correlationId, default);
+            return new ExecuteCreateFlexContent(resourceConfigParameters, executionParameters, correlationid, default);
         }
 
         /// <summary> Resource creation data model for flex VM provisioning. </summary>
@@ -245,13 +214,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourcePrefix"> If resourceOverrides doesn't contain name, service will create name based on prefix and resourceCount. </param>
         /// <param name="flexProperties"> The flex properties for flexible VM creation. </param>
         /// <returns> A new <see cref="Models.ResourceProvisionFlexPayload"/> instance for mocking. </returns>
-        public static ResourceProvisionFlexPayload ResourceProvisionFlexPayload(BulkVmConfiguration virtualMachineBaseProfile = default, IEnumerable<BulkVmConfiguration> virtualMachineOverrides = default, int resourceCount = default, string resourcePrefix = default, ComputeScheduleFlexProperties flexProperties = default)
+        public static ResourceProvisionFlexPayload ResourceProvisionFlexPayload(BulkVMConfiguration virtualMachineBaseProfile = default, IEnumerable<BulkVMConfiguration> virtualMachineOverrides = default, int resourceCount = default, string resourcePrefix = default, FlexProperties flexProperties = default)
         {
-            virtualMachineOverrides ??= new ChangeTrackingList<BulkVmConfiguration>();
+            virtualMachineOverrides ??= new ChangeTrackingList<BulkVMConfiguration>();
 
             return new ResourceProvisionFlexPayload(
                 virtualMachineBaseProfile,
-                (virtualMachineOverrides ?? new ChangeTrackingList<BulkVmConfiguration>()).ToList(),
+                (virtualMachineOverrides ?? new ChangeTrackingList<BulkVMConfiguration>()).ToList(),
                 resourceCount,
                 resourcePrefix,
                 flexProperties,
@@ -270,14 +239,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="tags"> Resource tags to apply to the virtual machines created by this bulk action. </param>
         /// <param name="properties"> Specifies the properties of the virtual machine to be created. </param>
         /// <param name="vmExtensions"> Virtual Machine Extensions Array to be applied to the Virtual Machines. </param>
-        /// <returns> A new <see cref="Models.BulkVmConfiguration"/> instance for mocking. </returns>
-        public static BulkVmConfiguration BulkVmConfiguration(string name = default, string computeApiVersion = default, string resourceGroupName = default, IEnumerable<string> zones = default, ArmPlan plan = default, ManagedServiceIdentity identity = default, ExtendedLocation extendedLocation = default, Placement placement = default, IDictionary<string, string> tags = default, BulkActionVirtualMachineProperties properties = default, IEnumerable<BulkActionVmExtension> vmExtensions = default)
+        /// <returns> A new <see cref="Models.BulkVMConfiguration"/> instance for mocking. </returns>
+        public static BulkVMConfiguration BulkVMConfiguration(string name = default, string computeApiVersion = default, string resourceGroupName = default, IEnumerable<string> zones = default, ArmPlan plan = default, VirtualMachineIdentity identity = default, ExtendedLocation extendedLocation = default, Placement placement = default, IDictionary<string, string> tags = default, BulkActionVMProperties properties = default, IEnumerable<BulkActionVMExtension> vmExtensions = default)
         {
             zones ??= new ChangeTrackingList<string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
-            vmExtensions ??= new ChangeTrackingList<BulkActionVmExtension>();
+            vmExtensions ??= new ChangeTrackingList<BulkActionVMExtension>();
 
-            return new BulkVmConfiguration(
+            return new BulkVMConfiguration(
                 name,
                 computeApiVersion,
                 resourceGroupName,
@@ -288,8 +257,30 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 placement,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 properties,
-                (vmExtensions ?? new ChangeTrackingList<BulkActionVmExtension>()).ToList(),
+                (vmExtensions ?? new ChangeTrackingList<BulkActionVMExtension>()).ToList(),
                 default);
+        }
+
+        /// <summary> Identity for the virtual machine. </summary>
+        /// <param name="principalId"> The principal id of virtual machine identity. This property will only be provided for a system assigned identity. </param>
+        /// <param name="tenantId"> The tenant id associated with the virtual machine. This property will only be provided for a system assigned identity. </param>
+        /// <param name="type"> The type of identity used for the virtual machine. The type 'SystemAssigned, UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the virtual machine. </param>
+        /// <param name="userAssignedIdentities"> The list of user identities associated with the Virtual Machine. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. </param>
+        /// <returns> A new <see cref="Models.VirtualMachineIdentity"/> instance for mocking. </returns>
+        public static VirtualMachineIdentity VirtualMachineIdentity(string principalId = default, string tenantId = default, ResourceIdentityType? @type = default, IDictionary<string, UserAssignedIdentitiesValue> userAssignedIdentities = default)
+        {
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentitiesValue>();
+
+            return new VirtualMachineIdentity(principalId, tenantId, @type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentitiesValue>(), default);
+        }
+
+        /// <summary> The UserAssignedIdentitiesValue. </summary>
+        /// <param name="principalId"> The principal id of user assigned identity. </param>
+        /// <param name="clientId"> The client id of user assigned identity. </param>
+        /// <returns> A new <see cref="Models.UserAssignedIdentitiesValue"/> instance for mocking. </returns>
+        public static UserAssignedIdentitiesValue UserAssignedIdentitiesValue(string principalId = default, string clientId = default)
+        {
+            return new UserAssignedIdentitiesValue(principalId, clientId, default);
         }
 
         /// <summary> Describes the user-defined constraints for resource hardware placement. </summary>
@@ -319,10 +310,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="userData"> UserData for the VM, which must be base-64 encoded. Customer should not pass any secrets in here. Minimum compute api-version: 2021-03-01. </param>
         /// <param name="capacityReservationGroupId"> The ID of the sub-resource. </param>
         /// <param name="galleryApplications"> Specifies the gallery applications that should be made available to the VM. </param>
-        /// <returns> A new <see cref="Models.BulkActionVirtualMachineProperties"/> instance for mocking. </returns>
-        public static BulkActionVirtualMachineProperties BulkActionVirtualMachineProperties(ScheduledEventsPolicy scheduledEventsPolicy = default, VirtualMachineStorageProfile storageProfile = default, AdditionalCapabilities additionalCapabilities = default, VirtualMachineOSProfile osProfile = default, VirtualMachineNetworkProfile networkProfile = default, VirtualMachineHardwareProfile hardwareProfile = default, SecurityProfile securityProfile = default, BootDiagnostics bootDiagnostics = default, string licenseType = default, string extensionsTimeBudget = default, ScheduledEventsProfile scheduledEventsProfile = default, string userData = default, ResourceIdentifier capacityReservationGroupId = default, IEnumerable<VmGalleryApplication> galleryApplications = default)
+        /// <returns> A new <see cref="Models.BulkActionVMProperties"/> instance for mocking. </returns>
+        public static BulkActionVMProperties BulkActionVMProperties(ScheduledEventsPolicy scheduledEventsPolicy = default, StorageProfile storageProfile = default, AdditionalCapabilities additionalCapabilities = default, OSProfile osProfile = default, NetworkProfile networkProfile = default, HardwareProfile hardwareProfile = default, SecurityProfile securityProfile = default, BootDiagnostics bootDiagnostics = default, string licenseType = default, string extensionsTimeBudget = default, ScheduledEventsProfile scheduledEventsProfile = default, string userData = default, string capacityReservationGroupId = default, IEnumerable<VMGalleryApplication> galleryApplications = default)
         {
-            return new BulkActionVirtualMachineProperties(
+            return new BulkActionVMProperties(
                 scheduledEventsPolicy,
                 storageProfile,
                 additionalCapabilities,
@@ -336,18 +327,16 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 scheduledEventsProfile,
                 userData,
                 capacityReservationGroupId is null ? default : new CapacityReservationProfile(capacityReservationGroupId is null ? default : new SubResource(capacityReservationGroupId, default), default),
-                galleryApplications is null ? default : new ApplicationProfile((galleryApplications ?? new ChangeTrackingList<VmGalleryApplication>()).ToList(), default),
+                galleryApplications is null ? default : new ApplicationProfile((galleryApplications ?? new ChangeTrackingList<VMGalleryApplication>()).ToList(), default),
                 default);
         }
 
-        /// <param name="isAutomaticallyApprovedForRedeploy"> Specifies Redeploy Scheduled Event related configurations. </param>
-        /// <param name="isAutomaticallyApprovedForReboot"> Specifies Reboot Scheduled Event related configurations. </param>
+        /// <param name="automaticallyApprove"> Specifies Redeploy Scheduled Event related configurations. </param>
         /// <param name="scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph"> The configuration parameters used while creating eventGridAndResourceGraph Scheduled Event setting. </param>
-        /// <param name="isAutomaticallyApprovedForAllInstancesDown"> Specifies if Scheduled Events should be auto-approved when all instances are down. Its default value is true. </param>
         /// <returns> A new <see cref="Models.ScheduledEventsPolicy"/> instance for mocking. </returns>
-        public static ScheduledEventsPolicy ScheduledEventsPolicy(bool? isAutomaticallyApprovedForRedeploy = default, bool? isAutomaticallyApprovedForReboot = default, EventGridAndResourceGraph scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph = default, bool? isAutomaticallyApprovedForAllInstancesDown = default)
+        public static ScheduledEventsPolicy ScheduledEventsPolicy(bool? automaticallyApprove = default, EventGridAndResourceGraph scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph = default)
         {
-            return new ScheduledEventsPolicy(isAutomaticallyApprovedForRedeploy is null ? default : new UserInitiatedRedeploy(isAutomaticallyApprovedForRedeploy, default), isAutomaticallyApprovedForReboot is null ? default : new UserInitiatedReboot(isAutomaticallyApprovedForReboot, default), scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph is null ? default : new ScheduledEventsAdditionalPublishingTargets(scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph, default), isAutomaticallyApprovedForAllInstancesDown is null ? default : new AllInstancesDown(isAutomaticallyApprovedForAllInstancesDown, default), default);
+            return new ScheduledEventsPolicy(automaticallyApprove is null ? default : new UserInitiatedRedeploy(automaticallyApprove, default), automaticallyApprove is null ? default : new UserInitiatedReboot(automaticallyApprove, default), scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph is null ? default : new ScheduledEventsAdditionalPublishingTargets(scheduledEventsAdditionalPublishingTargetsEventGridAndResourceGraph, default), automaticallyApprove is null ? default : new AllInstancesDown(automaticallyApprove, default), default);
         }
 
         /// <summary> Specifies eventGridAndResourceGraph related Scheduled Event related configurations. </summary>
@@ -364,12 +353,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="osDisk"> Specifies information about the operating system disk used by the virtual machine. For more information about disks, see [About disks and VHDs for Azure virtual machines](https://docs.microsoft.com/azure/virtual-machines/managed-disks-overview). </param>
         /// <param name="dataDisks"> Specifies the parameters that are used to add a data disk to a virtual machine. For more information about disks, see [About disks and VHDs for Azure virtual machines](https://docs.microsoft.com/azure/virtual-machines/managed-disks-overview). </param>
         /// <param name="diskControllerType"> Specifies the disk controller type configured for the VM. <b>Note:</b> This property will be set to the default disk controller type if not specified provided virtual machine is being created with 'hyperVGeneration' set to V2 based on the capabilities of the operating system disk and VM size from the the specified minimum api version. You need to deallocate the VM before updating its disk controller type unless you are updating the VM size in the VM configuration which implicitly deallocates and reallocates the VM. Minimum api-version: 2022-08-01. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineStorageProfile"/> instance for mocking. </returns>
-        public static VirtualMachineStorageProfile VirtualMachineStorageProfile(ImageReference imageReference = default, VirtualMachineOSDisk osDisk = default, IEnumerable<VirtualMachineDataDisk> dataDisks = default, DiskControllerType? diskControllerType = default)
+        /// <returns> A new <see cref="Models.StorageProfile"/> instance for mocking. </returns>
+        public static StorageProfile StorageProfile(ImageReference imageReference = default, OSDisk osDisk = default, IEnumerable<DataDisk> dataDisks = default, DiskControllerTypes? diskControllerType = default)
         {
-            dataDisks ??= new ChangeTrackingList<VirtualMachineDataDisk>();
+            dataDisks ??= new ChangeTrackingList<DataDisk>();
 
-            return new VirtualMachineStorageProfile(imageReference, osDisk, (dataDisks ?? new ChangeTrackingList<VirtualMachineDataDisk>()).ToList(), diskControllerType, default);
+            return new StorageProfile(imageReference, osDisk, (dataDisks ?? new ChangeTrackingList<DataDisk>()).ToList(), diskControllerType, default);
         }
 
         /// <summary> Specifies information about the image to use. You can specify information about platform images, marketplace images, or virtual machine images. This element is required when you want to use a platform image, marketplace image, or virtual machine image, but is not used in other creation operations. NOTE: Image reference publisher and offer can only be set when you create the scale set. </summary>
@@ -378,10 +367,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="offer"> Specifies the offer of the platform image or marketplace image used to create the virtual machine. </param>
         /// <param name="sku"> The image SKU. </param>
         /// <param name="version"> Specifies the version of the platform image or marketplace image used to create the virtual machine. The allowed formats are Major.Minor.Build or 'latest'. Major, Minor, and Build are decimal numbers. Specify 'latest' to use the latest version of an image available at deploy time. Even if you use 'latest', the VM image will not automatically update after deploy time even if a new version becomes available. Please do not use field 'version' for gallery image deployment, gallery image should always use 'id' field for deployment, to use 'latest' version of gallery image, just set '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/images/{imageName}' in the 'id' field without version input. </param>
-        /// <param name="sharedGalleryImageUniqueId"> Specified the shared gallery image unique id for vm deployment. This can be fetched from shared gallery image GET call. </param>
+        /// <param name="sharedGalleryImageId"> Specified the shared gallery image unique id for vm deployment. This can be fetched from shared gallery image GET call. </param>
         /// <param name="communityGalleryImageId"> Specified the community gallery image unique id for vm deployment. This can be fetched from community gallery image GET call. </param>
         /// <returns> A new <see cref="Models.ImageReference"/> instance for mocking. </returns>
-        public static ImageReference ImageReference(ResourceIdentifier id = default, string publisher = default, string offer = default, string sku = default, string version = default, string sharedGalleryImageUniqueId = default, string communityGalleryImageId = default)
+        public static ImageReference ImageReference(string id = default, string publisher = default, string offer = default, string sku = default, string version = default, string sharedGalleryImageId = default, string communityGalleryImageId = default)
         {
             return new ImageReference(
                 id,
@@ -390,14 +379,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 offer,
                 sku,
                 version,
-                sharedGalleryImageUniqueId,
+                sharedGalleryImageId,
                 communityGalleryImageId);
         }
 
         /// <summary> Describes a reference to a sub-resource. </summary>
         /// <param name="id"> The ID of the sub-resource. </param>
         /// <returns> A new <see cref="Models.SubResource"/> instance for mocking. </returns>
-        public static SubResource SubResource(ResourceIdentifier id = default)
+        public static SubResource SubResource(string id = default)
         {
             return new SubResource(id, default);
         }
@@ -414,10 +403,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="diskSizeGB"> Specifies the size of an empty data disk in gigabytes. This element can be used to overwrite the size of the disk in a virtual machine image. The property 'diskSizeGB' is the number of bytes x 1024^3 for the disk and the value cannot be larger than 1023. </param>
         /// <param name="managedDisk"> The managed disk parameters. </param>
         /// <param name="deleteOption"> Specifies whether OS Disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. For an ephemeral OS Disk, the default value is set to Delete. The user cannot change the delete option for an ephemeral OS Disk. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineOSDisk"/> instance for mocking. </returns>
-        public static VirtualMachineOSDisk VirtualMachineOSDisk(OperatingSystemType? osType = default, DiskEncryptionSettings encryptionSettings = default, string name = default, Uri vhdUri = default, Uri imageUri = default, CachingType? caching = default, bool? writeAcceleratorEnabled = default, DiffDiskSettings diffDiskSettings = default, DiskCreateOptionType createOption = default, int? diskSizeGB = default, ComputeScheduleManagedDiskConfig managedDisk = default, DiskDeleteOptionType? deleteOption = default)
+        /// <returns> A new <see cref="Models.OSDisk"/> instance for mocking. </returns>
+        public static OSDisk OSDisk(OperatingSystemTypes? osType = default, DiskEncryptionSettings encryptionSettings = default, string name = default, string vhdUri = default, string imageUri = default, CachingTypes? caching = default, bool? writeAcceleratorEnabled = default, DiffDiskSettings diffDiskSettings = default, DiskCreateOptionTypes createOption = default, int? diskSizeGB = default, ManagedDiskParameters managedDisk = default, DiskDeleteOptionTypes? deleteOption = default)
         {
-            return new VirtualMachineOSDisk(
+            return new OSDisk(
                 osType,
                 encryptionSettings,
                 name,
@@ -443,22 +432,20 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             return new DiskEncryptionSettings(diskEncryptionKey, keyEncryptionKey, enabled, default);
         }
 
-        /// <summary> Describes a reference to Key Vault Secret. </summary>
         /// <param name="secretUri"> The URL referencing a secret in a Key Vault. </param>
-        /// <param name="sourceVault"> The relative URL of the Key Vault containing the secret. </param>
+        /// <param name="sourceVaultId"> The ID of the sub-resource. </param>
         /// <returns> A new <see cref="Models.KeyVaultSecretReference"/> instance for mocking. </returns>
-        public static KeyVaultSecretReference KeyVaultSecretReference(Uri secretUri = default, WritableSubResource sourceVault = default)
+        public static KeyVaultSecretReference KeyVaultSecretReference(string secretUri = default, string sourceVaultId = default)
         {
-            return new KeyVaultSecretReference(secretUri, sourceVault, default);
+            return new KeyVaultSecretReference(secretUri, sourceVaultId is null ? default : new SubResource(sourceVaultId, default), default);
         }
 
-        /// <summary> Describes a reference to Key Vault Key. </summary>
         /// <param name="keyUri"> The URL referencing a key encryption key in Key Vault. </param>
-        /// <param name="sourceVault"> The relative URL of the Key Vault containing the key. </param>
+        /// <param name="sourceVaultId"> The ID of the sub-resource. </param>
         /// <returns> A new <see cref="Models.KeyVaultKeyReference"/> instance for mocking. </returns>
-        public static KeyVaultKeyReference KeyVaultKeyReference(Uri keyUri = default, WritableSubResource sourceVault = default)
+        public static KeyVaultKeyReference KeyVaultKeyReference(string keyUri = default, string sourceVaultId = default)
         {
-            return new KeyVaultKeyReference(keyUri, sourceVault, default);
+            return new KeyVaultKeyReference(keyUri, sourceVaultId is null ? default : new SubResource(sourceVaultId, default), default);
         }
 
         /// <summary> Describes the parameters of ephemeral disk settings that can be specified for operating system disk. Note: The ephemeral disk settings can only be specified for managed disk. </summary>
@@ -474,18 +461,18 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="storageAccountType"> Specifies the storage account type for the managed disk. NOTE: UltraSSD_LRS can only be used with data disks, it cannot be used with OS Disk. </param>
         /// <param name="diskEncryptionSetId"> The ID of the sub-resource. </param>
         /// <param name="securityProfile"> Specifies the security profile for the managed disk. </param>
-        /// <returns> A new <see cref="Models.ComputeScheduleManagedDiskConfig"/> instance for mocking. </returns>
-        public static ComputeScheduleManagedDiskConfig ComputeScheduleManagedDiskConfig(ResourceIdentifier id = default, StorageAccountType? storageAccountType = default, ResourceIdentifier diskEncryptionSetId = default, VirtualMachineDiskSecurityProfile securityProfile = default)
+        /// <returns> A new <see cref="Models.ManagedDiskParameters"/> instance for mocking. </returns>
+        public static ManagedDiskParameters ManagedDiskParameters(string id = default, StorageAccountTypes? storageAccountType = default, string diskEncryptionSetId = default, VMDiskSecurityProfile securityProfile = default)
         {
-            return new ComputeScheduleManagedDiskConfig(id, default, storageAccountType, diskEncryptionSetId is null ? default : new ComputeScheduleDiskEncryptionSetConfig(diskEncryptionSetId, default), securityProfile);
+            return new ManagedDiskParameters(id, default, storageAccountType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParameters(diskEncryptionSetId, default), securityProfile);
         }
 
         /// <param name="securityEncryptionType"> Specifies the EncryptionType of the managed disk. It is set to DiskWithVMGuestState for encryption of the managed disk along with VMGuestState blob, VMGuestStateOnly for encryption of just the VMGuestState blob, and NonPersistedTPM for not persisting firmware state in the VMGuestState blob.. <b>Note:</b> It can be set for only Confidential VMs. </param>
         /// <param name="diskEncryptionSetId"> The ID of the sub-resource. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineDiskSecurityProfile"/> instance for mocking. </returns>
-        public static VirtualMachineDiskSecurityProfile VirtualMachineDiskSecurityProfile(SecurityEncryptionType? securityEncryptionType = default, ResourceIdentifier diskEncryptionSetId = default)
+        /// <returns> A new <see cref="Models.VMDiskSecurityProfile"/> instance for mocking. </returns>
+        public static VMDiskSecurityProfile VMDiskSecurityProfile(SecurityEncryptionTypes? securityEncryptionType = default, string diskEncryptionSetId = default)
         {
-            return new VirtualMachineDiskSecurityProfile(securityEncryptionType, diskEncryptionSetId is null ? default : new ComputeScheduleDiskEncryptionSetConfig(diskEncryptionSetId, default), default);
+            return new VMDiskSecurityProfile(securityEncryptionType, diskEncryptionSetId is null ? default : new DiskEncryptionSetParameters(diskEncryptionSetId, default), default);
         }
 
         /// <param name="lun"> Specifies the logical unit number of the data disk. This value is used to identify data disks within the VM and therefore must be unique for each data disk attached to a VM. </param>
@@ -501,10 +488,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="toBeDetached"> Specifies whether the data disk is in process of detachment from the VirtualMachine/VirtualMachineScaleset. </param>
         /// <param name="detachOption"> Specifies the detach behavior to be used while detaching a disk or which is already in the process of detachment from the virtual machine. Supported values: ForceDetach. This feature is still in preview. To force-detach a data disk update toBeDetached to 'true' along with setting detachOption: 'ForceDetach'. </param>
         /// <param name="deleteOption"> Specifies whether data disk should be deleted or detached upon VM deletion. Possible values are: Delete, Detach. The default value is set to Detach. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineDataDisk"/> instance for mocking. </returns>
-        public static VirtualMachineDataDisk VirtualMachineDataDisk(int lun = default, string name = default, Uri vhdUri = default, Uri imageUri = default, CachingType? caching = default, bool? writeAcceleratorEnabled = default, DiskCreateOptionType createOption = default, int? diskSizeGB = default, ComputeScheduleManagedDiskConfig managedDisk = default, ResourceIdentifier sourceResourceId = default, bool? toBeDetached = default, DiskDetachOptionType? detachOption = default, DiskDeleteOptionType? deleteOption = default)
+        /// <returns> A new <see cref="Models.DataDisk"/> instance for mocking. </returns>
+        public static DataDisk DataDisk(int lun = default, string name = default, string vhdUri = default, string imageUri = default, CachingTypes? caching = default, bool? writeAcceleratorEnabled = default, DiskCreateOptionTypes createOption = default, int? diskSizeGB = default, ManagedDiskParameters managedDisk = default, string sourceResourceId = default, bool? toBeDetached = default, DiskDetachOptionTypes? detachOption = default, DiskDeleteOptionTypes? deleteOption = default)
         {
-            return new VirtualMachineDataDisk(
+            return new DataDisk(
                 lun,
                 name,
                 vhdUri is null ? default : new VirtualHardDisk(vhdUri, default),
@@ -522,12 +509,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> Enables or disables a capability on the virtual machine or virtual machine scale set. </summary>
-        /// <param name="ultraSsdEnabled"> The flag that enables or disables a capability to have one or more managed data disks with UltraSSD_LRS storage account type on the VM or VMSS. Managed disks with storage account type UltraSSD_LRS can be added to a virtual machine or virtual machine scale set only if this property is enabled. </param>
+        /// <param name="ultraSSDEnabled"> The flag that enables or disables a capability to have one or more managed data disks with UltraSSD_LRS storage account type on the VM or VMSS. Managed disks with storage account type UltraSSD_LRS can be added to a virtual machine or virtual machine scale set only if this property is enabled. </param>
         /// <param name="hibernationEnabled"> The flag that enables or disables hibernation capability on the VM. </param>
         /// <returns> A new <see cref="Models.AdditionalCapabilities"/> instance for mocking. </returns>
-        public static AdditionalCapabilities AdditionalCapabilities(bool? ultraSsdEnabled = default, bool? hibernationEnabled = default)
+        public static AdditionalCapabilities AdditionalCapabilities(bool? ultraSSDEnabled = default, bool? hibernationEnabled = default)
         {
-            return new AdditionalCapabilities(ultraSsdEnabled, hibernationEnabled, default);
+            return new AdditionalCapabilities(ultraSSDEnabled, hibernationEnabled, default);
         }
 
         /// <summary> Specifies the operating system settings for the virtual machine. Some of the settings cannot be changed once VM is provisioned. </summary>
@@ -540,12 +527,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="secrets"> Specifies set of certificates that should be installed onto the virtual machine. To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
         /// <param name="allowExtensionOperations"> Specifies whether extension operations should be allowed on the virtual machine. This may only be set to False when no extensions are present on the virtual machine. </param>
         /// <param name="requireGuestProvisionSignal"> Optional property which must either be set to True or omitted. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineOSProfile"/> instance for mocking. </returns>
-        public static VirtualMachineOSProfile VirtualMachineOSProfile(string computerName = default, string adminUsername = default, string adminPassword = default, string customData = default, WindowsConfiguration windowsConfiguration = default, LinuxConfiguration linuxConfiguration = default, IEnumerable<VaultSecretGroup> secrets = default, bool? allowExtensionOperations = default, bool? requireGuestProvisionSignal = default)
+        /// <returns> A new <see cref="Models.OSProfile"/> instance for mocking. </returns>
+        public static OSProfile OSProfile(string computerName = default, string adminUsername = default, string adminPassword = default, string customData = default, WindowsConfiguration windowsConfiguration = default, LinuxConfiguration linuxConfiguration = default, IEnumerable<VaultSecretGroup> secrets = default, bool? allowExtensionOperations = default, bool? requireGuestProvisionSignal = default)
         {
             secrets ??= new ChangeTrackingList<VaultSecretGroup>();
 
-            return new VirtualMachineOSProfile(
+            return new OSProfile(
                 computerName,
                 adminUsername,
                 adminPassword,
@@ -558,20 +545,20 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 default);
         }
 
-        /// <param name="provisionVmAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, it is set to true by default. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
-        /// <param name="isAutomaticUpdatesEnabled"> Indicates whether Automatic Updates is enabled for the Windows virtual machine. Default value is true. For virtual machine scale sets, this property can be updated and updates will take effect on OS reprovisioning. </param>
+        /// <param name="provisionVMAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, it is set to true by default. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
+        /// <param name="enableAutomaticUpdates"> Indicates whether Automatic Updates is enabled for the Windows virtual machine. Default value is true. For virtual machine scale sets, this property can be updated and updates will take effect on OS reprovisioning. </param>
         /// <param name="timeZone"> Specifies the time zone of the virtual machine. e.g. "Pacific Standard Time". Possible values can be [TimeZoneInfo.Id](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.id?#System_TimeZoneInfo_Id) value from time zones returned by [TimeZoneInfo.GetSystemTimeZones](https://docs.microsoft.com/dotnet/api/system.timezoneinfo.getsystemtimezones). </param>
         /// <param name="additionalUnattendContent"> Specifies additional base-64 encoded XML formatted information that can be included in the Unattend.xml file, which is used by Windows Setup. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Windows. </param>
         /// <param name="winRMListeners"> The list of Windows Remote Management listeners. </param>
         /// <returns> A new <see cref="Models.WindowsConfiguration"/> instance for mocking. </returns>
-        public static WindowsConfiguration WindowsConfiguration(bool? provisionVmAgent = default, bool? isAutomaticUpdatesEnabled = default, string timeZone = default, IEnumerable<AdditionalUnattendContent> additionalUnattendContent = default, PatchSettings patchSettings = default, IEnumerable<WinRMListener> winRMListeners = default)
+        public static WindowsConfiguration WindowsConfiguration(bool? provisionVMAgent = default, bool? enableAutomaticUpdates = default, string timeZone = default, IEnumerable<AdditionalUnattendContent> additionalUnattendContent = default, PatchSettings patchSettings = default, IEnumerable<WinRMListener> winRMListeners = default)
         {
             additionalUnattendContent ??= new ChangeTrackingList<AdditionalUnattendContent>();
 
             return new WindowsConfiguration(
-                provisionVmAgent,
-                isAutomaticUpdatesEnabled,
+                provisionVMAgent,
+                enableAutomaticUpdates,
                 timeZone,
                 (additionalUnattendContent ?? new ChangeTrackingList<AdditionalUnattendContent>()).ToList(),
                 patchSettings,
@@ -585,7 +572,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="settingName"> Specifies the name of the setting to which the content applies. Possible values are: FirstLogonCommands and AutoLogon. </param>
         /// <param name="content"> Specifies the XML formatted content that is added to the unattend.xml file for the specified path and component. The XML must be less than 4KB and must include the root element for the setting or feature that is being inserted. </param>
         /// <returns> A new <see cref="Models.AdditionalUnattendContent"/> instance for mocking. </returns>
-        public static AdditionalUnattendContent AdditionalUnattendContent(AdditionalUnattendContentPassName? passName = default, AdditionalUnattendContentComponentName? componentName = default, SettingName? settingName = default, string content = default)
+        public static AdditionalUnattendContent AdditionalUnattendContent(AdditionalUnattendContentPassName? passName = default, AdditionalUnattendContentComponentName? componentName = default, SettingNames? settingName = default, string content = default)
         {
             return new AdditionalUnattendContent(passName, componentName, settingName, content, default);
         }
@@ -596,7 +583,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="assessmentMode"> Specifies the mode of VM Guest patch assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine.&lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
         /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Windows. </param>
         /// <returns> A new <see cref="Models.PatchSettings"/> instance for mocking. </returns>
-        public static PatchSettings PatchSettings(WindowsVmGuestPatchMode? patchMode = default, bool? enableHotpatching = default, WindowsPatchAssessmentMode? assessmentMode = default, WindowsVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
+        public static PatchSettings PatchSettings(WindowsVMGuestPatchMode? patchMode = default, bool? enableHotpatching = default, WindowsPatchAssessmentMode? assessmentMode = default, WindowsVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
         {
             return new PatchSettings(patchMode, enableHotpatching, assessmentMode, automaticByPlatformSettings, default);
         }
@@ -604,45 +591,45 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Windows patch settings. </summary>
         /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
         /// <param name="bypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
-        /// <returns> A new <see cref="Models.WindowsVmGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
-        public static WindowsVmGuestPatchAutomaticByPlatformSettings WindowsVmGuestPatchAutomaticByPlatformSettings(WindowsVmGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? bypassPlatformSafetyChecksOnUserSchedule = default)
+        /// <returns> A new <see cref="Models.WindowsVMGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
+        public static WindowsVMGuestPatchAutomaticByPlatformSettings WindowsVMGuestPatchAutomaticByPlatformSettings(WindowsVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? bypassPlatformSafetyChecksOnUserSchedule = default)
         {
-            return new WindowsVmGuestPatchAutomaticByPlatformSettings(rebootSetting, bypassPlatformSafetyChecksOnUserSchedule, default);
+            return new WindowsVMGuestPatchAutomaticByPlatformSettings(rebootSetting, bypassPlatformSafetyChecksOnUserSchedule, default);
         }
 
         /// <summary> Describes Protocol and thumbprint of Windows Remote Management listener. </summary>
         /// <param name="protocol"> Specifies the protocol of WinRM listener. Possible values are: <b>http,</b> <b>https.</b>. </param>
         /// <param name="certificateUri"> This is the URL of a certificate that has been uploaded to Key Vault as a secret. For adding a secret to the Key Vault, see [Add a key or secret to the key vault](https://docs.microsoft.com/azure/key-vault/key-vault-get-started/#add). In this case, your certificate needs to be the Base64 encoding of the following JSON Object which is encoded in UTF-8: &lt;br&gt;&lt;br&gt; {&lt;br&gt;  "data":"&lt;Base64-encoded-certificate&gt;",&lt;br&gt;  "dataType":"pfx",&lt;br&gt;  "password":"&lt;pfx-file-password&gt;"&lt;br&gt;} &lt;br&gt; To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
         /// <returns> A new <see cref="Models.WinRMListener"/> instance for mocking. </returns>
-        public static WinRMListener WinRMListener(WinRMListenerProtocolType? protocol = default, Uri certificateUri = default)
+        public static WinRMListener WinRMListener(ProtocolTypes? protocol = default, string certificateUri = default)
         {
             return new WinRMListener(protocol, certificateUri, default);
         }
 
-        /// <param name="isPasswordAuthenticationDisabled"> Specifies whether password authentication should be disabled. </param>
+        /// <param name="disablePasswordAuthentication"> Specifies whether password authentication should be disabled. </param>
         /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
-        /// <param name="provisionVmAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
+        /// <param name="provisionVMAgent"> Indicates whether virtual machine agent should be provisioned on the virtual machine. When this property is not specified in the request body, default behavior is to set it to true. This will ensure that VM Agent is installed on the VM so that extensions can be added to the VM later. </param>
         /// <param name="patchSettings"> [Preview Feature] Specifies settings related to VM Guest Patching on Linux. </param>
-        /// <param name="isVmAgentPlatformUpdatesEnabled"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
+        /// <param name="enableVMAgentPlatformUpdates"> Indicates whether VMAgent Platform Updates is enabled for the Linux virtual machine. Default value is false. </param>
         /// <returns> A new <see cref="Models.LinuxConfiguration"/> instance for mocking. </returns>
-        public static LinuxConfiguration LinuxConfiguration(bool? isPasswordAuthenticationDisabled = default, IEnumerable<SshPublicKeyConfiguration> sshPublicKeys = default, bool? provisionVmAgent = default, LinuxPatchSettings patchSettings = default, bool? isVmAgentPlatformUpdatesEnabled = default)
+        public static LinuxConfiguration LinuxConfiguration(bool? disablePasswordAuthentication = default, IEnumerable<SshPublicKey> sshPublicKeys = default, bool? provisionVMAgent = default, LinuxPatchSettings patchSettings = default, bool? enableVMAgentPlatformUpdates = default)
         {
             return new LinuxConfiguration(
-                isPasswordAuthenticationDisabled,
-                sshPublicKeys is null ? default : new SshConfiguration((sshPublicKeys ?? new ChangeTrackingList<SshPublicKeyConfiguration>()).ToList(), default),
-                provisionVmAgent,
+                disablePasswordAuthentication,
+                sshPublicKeys is null ? default : new SshConfiguration((sshPublicKeys ?? new ChangeTrackingList<SshPublicKey>()).ToList(), default),
+                provisionVMAgent,
                 patchSettings,
-                isVmAgentPlatformUpdatesEnabled,
+                enableVMAgentPlatformUpdates,
                 default);
         }
 
         /// <summary> Contains information about SSH certificate public key and the path on the Linux VM where the public key is placed. </summary>
         /// <param name="path"> Specifies the full path on the created VM where ssh public key is stored. If the file already exists, the specified key is appended to the file. Example: /home/user/.ssh/authorized_keys. </param>
         /// <param name="keyData"> SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit and in ssh-rsa format. For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in Azure]https://docs.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed). </param>
-        /// <returns> A new <see cref="Models.SshPublicKeyConfiguration"/> instance for mocking. </returns>
-        public static SshPublicKeyConfiguration SshPublicKeyConfiguration(string path = default, string keyData = default)
+        /// <returns> A new <see cref="Models.SshPublicKey"/> instance for mocking. </returns>
+        public static SshPublicKey SshPublicKey(string path = default, string keyData = default)
         {
-            return new SshPublicKeyConfiguration(path, keyData, default);
+            return new SshPublicKey(path, keyData, default);
         }
 
         /// <summary> Specifies settings related to VM Guest Patching on Linux. </summary>
@@ -650,7 +637,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="assessmentMode"> Specifies the mode of VM Guest Patch Assessment for the IaaS virtual machine.&lt;br /&gt;&lt;br /&gt; Possible values are:&lt;br /&gt;&lt;br /&gt; <b>ImageDefault</b> - You control the timing of patch assessments on a virtual machine. &lt;br /&gt;&lt;br /&gt; <b>AutomaticByPlatform</b> - The platform will trigger periodic patch assessments. The property provisionVMAgent must be true. </param>
         /// <param name="automaticByPlatformSettings"> Specifies additional settings for patch mode AutomaticByPlatform in VM Guest Patching on Linux. </param>
         /// <returns> A new <see cref="Models.LinuxPatchSettings"/> instance for mocking. </returns>
-        public static LinuxPatchSettings LinuxPatchSettings(LinuxVmGuestPatchMode? patchMode = default, LinuxPatchAssessmentMode? assessmentMode = default, LinuxVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
+        public static LinuxPatchSettings LinuxPatchSettings(LinuxVMGuestPatchMode? patchMode = default, LinuxPatchAssessmentMode? assessmentMode = default, LinuxVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default)
         {
             return new LinuxPatchSettings(patchMode, assessmentMode, automaticByPlatformSettings, default);
         }
@@ -658,28 +645,27 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Specifies additional settings to be applied when patch mode AutomaticByPlatform is selected in Linux patch settings. </summary>
         /// <param name="rebootSetting"> Specifies the reboot setting for all AutomaticByPlatform patch installation operations. </param>
         /// <param name="bypassPlatformSafetyChecksOnUserSchedule"> Enables customer to schedule patching without accidental upgrades. </param>
-        /// <returns> A new <see cref="Models.LinuxVmGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
-        public static LinuxVmGuestPatchAutomaticByPlatformSettings LinuxVmGuestPatchAutomaticByPlatformSettings(LinuxVmGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? bypassPlatformSafetyChecksOnUserSchedule = default)
+        /// <returns> A new <see cref="Models.LinuxVMGuestPatchAutomaticByPlatformSettings"/> instance for mocking. </returns>
+        public static LinuxVMGuestPatchAutomaticByPlatformSettings LinuxVMGuestPatchAutomaticByPlatformSettings(LinuxVMGuestPatchAutomaticByPlatformRebootSetting? rebootSetting = default, bool? bypassPlatformSafetyChecksOnUserSchedule = default)
         {
-            return new LinuxVmGuestPatchAutomaticByPlatformSettings(rebootSetting, bypassPlatformSafetyChecksOnUserSchedule, default);
+            return new LinuxVMGuestPatchAutomaticByPlatformSettings(rebootSetting, bypassPlatformSafetyChecksOnUserSchedule, default);
         }
 
-        /// <summary> Describes a set of certificates which are all in the same Key Vault. </summary>
-        /// <param name="sourceVault"> The relative URL of the Key Vault containing all of the certificates in VaultCertificates. </param>
+        /// <param name="sourceVaultId"> The ID of the sub-resource. </param>
         /// <param name="vaultCertificates"> The list of key vault references in SourceVault which contain certificates. </param>
         /// <returns> A new <see cref="Models.VaultSecretGroup"/> instance for mocking. </returns>
-        public static VaultSecretGroup VaultSecretGroup(WritableSubResource sourceVault = default, IEnumerable<VaultCertificate> vaultCertificates = default)
+        public static VaultSecretGroup VaultSecretGroup(string sourceVaultId = default, IEnumerable<VaultCertificate> vaultCertificates = default)
         {
             vaultCertificates ??= new ChangeTrackingList<VaultCertificate>();
 
-            return new VaultSecretGroup(sourceVault, (vaultCertificates ?? new ChangeTrackingList<VaultCertificate>()).ToList(), default);
+            return new VaultSecretGroup(sourceVaultId is null ? default : new SubResource(sourceVaultId, default), (vaultCertificates ?? new ChangeTrackingList<VaultCertificate>()).ToList(), default);
         }
 
         /// <summary> Describes a single certificate reference in a Key Vault, and where the certificate should reside on the VM. </summary>
         /// <param name="certificateUri"> This is the URL of a certificate that has been uploaded to Key Vault as a secret. For adding a secret to the Key Vault, see [Add a key or secret to the key vault](https://docs.microsoft.com/azure/key-vault/key-vault-get-started/#add). In this case, your certificate needs to be It is the Base64 encoding of the following JSON Object which is encoded in UTF-8: &lt;br&gt;&lt;br&gt; {&lt;br&gt;  'data':'&lt;Base64-encoded-certificate&gt;',&lt;br&gt;  'dataType':'pfx',&lt;br&gt;  'password':'&lt;pfx-file-password&gt;'&lt;br&gt;} &lt;br&gt; To install certificates on a virtual machine it is recommended to use the [Azure Key Vault virtual machine extension for Linux](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-linux) or the [Azure Key Vault virtual machine extension for Windows](https://docs.microsoft.com/azure/virtual-machines/extensions/key-vault-windows). </param>
         /// <param name="certificateStore"> For Windows VMs, specifies the certificate store on the Virtual Machine to which the certificate should be added. The specified certificate store is implicitly in the LocalMachine account. For Linux VMs, the certificate file is placed under the /var/lib/waagent directory, with the file name &lt;UppercaseThumbprint&gt;.crt for the X509 certificate file and &lt;UppercaseThumbprint&gt;.prv for private key. Both of these files are .pem formatted. </param>
         /// <returns> A new <see cref="Models.VaultCertificate"/> instance for mocking. </returns>
-        public static VaultCertificate VaultCertificate(Uri certificateUri = default, string certificateStore = default)
+        public static VaultCertificate VaultCertificate(string certificateUri = default, string certificateStore = default)
         {
             return new VaultCertificate(certificateUri, certificateStore, default);
         }
@@ -688,31 +674,31 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="networkInterfaces"> Specifies the list of resource Ids for the network interfaces associated with the virtual machine. </param>
         /// <param name="networkApiVersion"> specifies the Microsoft.Network API version used when creating networking resources in the Network Interface Configurations. </param>
         /// <param name="networkInterfaceConfigurations"> Specifies the networking configurations that will be used to create the virtual machine networking resources. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineNetworkProfile"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkProfile VirtualMachineNetworkProfile(IEnumerable<VirtualMachineNetworkInterfaceReference> networkInterfaces = default, NetworkApiVersion? networkApiVersion = default, IEnumerable<VirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default)
+        /// <returns> A new <see cref="Models.NetworkProfile"/> instance for mocking. </returns>
+        public static NetworkProfile NetworkProfile(IEnumerable<NetworkInterfaceReference> networkInterfaces = default, NetworkApiVersion? networkApiVersion = default, IEnumerable<VirtualMachineNetworkInterfaceConfiguration> networkInterfaceConfigurations = default)
         {
-            networkInterfaces ??= new ChangeTrackingList<VirtualMachineNetworkInterfaceReference>();
+            networkInterfaces ??= new ChangeTrackingList<NetworkInterfaceReference>();
             networkInterfaceConfigurations ??= new ChangeTrackingList<VirtualMachineNetworkInterfaceConfiguration>();
 
-            return new VirtualMachineNetworkProfile((networkInterfaces ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceReference>()).ToList(), networkApiVersion, (networkInterfaceConfigurations ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceConfiguration>()).ToList(), default);
+            return new NetworkProfile((networkInterfaces ?? new ChangeTrackingList<NetworkInterfaceReference>()).ToList(), networkApiVersion, (networkInterfaceConfigurations ?? new ChangeTrackingList<VirtualMachineNetworkInterfaceConfiguration>()).ToList(), default);
         }
 
         /// <summary> Describes a network interface reference. </summary>
         /// <param name="id"> The ID of the sub-resource. </param>
         /// <param name="properties"> Describes a network interface reference properties. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceReference"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceReference VirtualMachineNetworkInterfaceReference(ResourceIdentifier id = default, VirtualMachineNetworkInterfaceReferenceProperties properties = default)
+        /// <returns> A new <see cref="Models.NetworkInterfaceReference"/> instance for mocking. </returns>
+        public static NetworkInterfaceReference NetworkInterfaceReference(string id = default, NetworkInterfaceReferenceProperties properties = default)
         {
-            return new VirtualMachineNetworkInterfaceReference(id, default, properties);
+            return new NetworkInterfaceReference(id, default, properties);
         }
 
         /// <summary> Describes a network interface reference properties. </summary>
         /// <param name="primary"> Specifies the primary network interface in case the virtual machine has more than 1 network interface. </param>
         /// <param name="deleteOption"> Specify what happens to the network interface when the VM is deleted. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceReferenceProperties"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceReferenceProperties VirtualMachineNetworkInterfaceReferenceProperties(bool? primary = default, DeleteOptions? deleteOption = default)
+        /// <returns> A new <see cref="Models.NetworkInterfaceReferenceProperties"/> instance for mocking. </returns>
+        public static NetworkInterfaceReferenceProperties NetworkInterfaceReferenceProperties(bool? primary = default, DeleteOptions? deleteOption = default)
         {
-            return new VirtualMachineNetworkInterfaceReferenceProperties(primary, deleteOption, default);
+            return new NetworkInterfaceReferenceProperties(primary, deleteOption, default);
         }
 
         /// <summary> Describes a virtual machine network interface configurations. </summary>
@@ -740,7 +726,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="auxiliaryMode"> Specifies whether the Auxiliary mode is enabled for the Network Interface resource. </param>
         /// <param name="auxiliarySku"> Specifies whether the Auxiliary sku is enabled for the Network Interface resource. </param>
         /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceConfigurationProperties"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceConfigurationProperties VirtualMachineNetworkInterfaceConfigurationProperties(bool? primary = default, DeleteOptions? deleteOption = default, bool? enableAcceleratedNetworking = default, bool? disableTcpStateTracking = default, bool? enableFpga = default, bool? enableIPForwarding = default, ResourceIdentifier networkSecurityGroupId = default, IEnumerable<string> dnsServers = default, IEnumerable<VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = default, ResourceIdentifier dscpConfigurationId = default, NetworkInterfaceAuxiliaryMode? auxiliaryMode = default, NetworkInterfaceAuxiliarySku? auxiliarySku = default)
+        public static VirtualMachineNetworkInterfaceConfigurationProperties VirtualMachineNetworkInterfaceConfigurationProperties(bool? primary = default, DeleteOptions? deleteOption = default, bool? enableAcceleratedNetworking = default, bool? disableTcpStateTracking = default, bool? enableFpga = default, bool? enableIPForwarding = default, string networkSecurityGroupId = default, IEnumerable<string> dnsServers = default, IEnumerable<VirtualMachineNetworkInterfaceIPConfiguration> ipConfigurations = default, string dscpConfigurationId = default, NetworkInterfaceAuxiliaryMode? auxiliaryMode = default, NetworkInterfaceAuxiliarySku? auxiliarySku = default)
         {
             ipConfigurations ??= new ChangeTrackingList<VirtualMachineNetworkInterfaceIPConfiguration>();
 
@@ -777,7 +763,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="applicationGatewayBackendAddressPools"> Specifies an array of references to backend address pools of application gateways. A virtual machine can reference backend address pools of multiple application gateways. Multiple virtual machines cannot use the same application gateway. </param>
         /// <param name="loadBalancerBackendAddressPools"> Specifies an array of references to backend address pools of load balancers. A virtual machine can reference backend address pools of one public and one internal load balancer. [Multiple virtual machines cannot use the same basic sku load balancer]. </param>
         /// <returns> A new <see cref="Models.VirtualMachineNetworkInterfaceIPConfigurationProperties"/> instance for mocking. </returns>
-        public static VirtualMachineNetworkInterfaceIPConfigurationProperties VirtualMachineNetworkInterfaceIPConfigurationProperties(ResourceIdentifier subnetId = default, bool? primary = default, VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default, IPVersion? privateIPAddressVersion = default, IEnumerable<SubResource> applicationSecurityGroups = default, IEnumerable<SubResource> applicationGatewayBackendAddressPools = default, IEnumerable<SubResource> loadBalancerBackendAddressPools = default)
+        public static VirtualMachineNetworkInterfaceIPConfigurationProperties VirtualMachineNetworkInterfaceIPConfigurationProperties(string subnetId = default, bool? primary = default, VirtualMachinePublicIPAddressConfiguration publicIPAddressConfiguration = default, IPVersions? privateIPAddressVersion = default, IEnumerable<SubResource> applicationSecurityGroups = default, IEnumerable<SubResource> applicationGatewayBackendAddressPools = default, IEnumerable<SubResource> loadBalancerBackendAddressPools = default)
         {
             applicationSecurityGroups ??= new ChangeTrackingList<SubResource>();
             applicationGatewayBackendAddressPools ??= new ChangeTrackingList<SubResource>();
@@ -815,7 +801,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="publicIPAddressVersion"> Available from Api-Version 2019-07-01 onwards, it represents whether the specific ipconfiguration is IPv4 or IPv6. Default is taken as IPv4. Possible values are: 'IPv4' and 'IPv6'. </param>
         /// <param name="publicIPAllocationMethod"> Specify the public IP allocation type. </param>
         /// <returns> A new <see cref="Models.VirtualMachinePublicIPAddressConfigurationProperties"/> instance for mocking. </returns>
-        public static VirtualMachinePublicIPAddressConfigurationProperties VirtualMachinePublicIPAddressConfigurationProperties(int? idleTimeoutInMinutes = default, DeleteOptions? deleteOption = default, VirtualMachinePublicIPAddressDnsSettingsConfiguration dnsSettings = default, IEnumerable<VirtualMachineIPTag> ipTags = default, ResourceIdentifier publicIPPrefixId = default, IPVersion? publicIPAddressVersion = default, PublicIPAllocationMethod? publicIPAllocationMethod = default)
+        public static VirtualMachinePublicIPAddressConfigurationProperties VirtualMachinePublicIPAddressConfigurationProperties(int? idleTimeoutInMinutes = default, DeleteOptions? deleteOption = default, VirtualMachinePublicIPAddressDnsSettingsConfiguration dnsSettings = default, IEnumerable<VirtualMachineIPTag> ipTags = default, string publicIPPrefixId = default, IPVersions? publicIPAddressVersion = default, PublicIPAllocationMethod? publicIPAllocationMethod = default)
         {
             ipTags ??= new ChangeTrackingList<VirtualMachineIPTag>();
 
@@ -834,7 +820,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="domainNameLabel"> The Domain name label prefix of the PublicIPAddress resources that will be created. The generated name label is the concatenation of the domain name label and vm network profile unique ID. </param>
         /// <param name="domainNameLabelScope"> The Domain name label scope of the PublicIPAddress resources that will be created. The generated name label is the concatenation of the hashed domain name label with policy according to the domain name label scope and vm network profile unique ID. </param>
         /// <returns> A new <see cref="Models.VirtualMachinePublicIPAddressDnsSettingsConfiguration"/> instance for mocking. </returns>
-        public static VirtualMachinePublicIPAddressDnsSettingsConfiguration VirtualMachinePublicIPAddressDnsSettingsConfiguration(string domainNameLabel = default, DomainNameLabelScopeType? domainNameLabelScope = default)
+        public static VirtualMachinePublicIPAddressDnsSettingsConfiguration VirtualMachinePublicIPAddressDnsSettingsConfiguration(string domainNameLabel = default, DomainNameLabelScopeTypes? domainNameLabelScope = default)
         {
             return new VirtualMachinePublicIPAddressDnsSettingsConfiguration(domainNameLabel, domainNameLabelScope, default);
         }
@@ -860,19 +846,19 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Specifies the hardware profile for the virtual machine. </summary>
         /// <param name="vmSize"> Specifies the size of the virtual machine. The enum data type is currently deprecated and will be removed by December 23rd 2023. The recommended way to get the list of available sizes is using these APIs: [List all available virtual machine sizes in an availability set](https://docs.microsoft.com/rest/api/compute/availabilitysets/listavailablesizes), [List all available virtual machine sizes in a region]( https://docs.microsoft.com/rest/api/compute/resourceskus/list), [List all available virtual machine sizes for resizing](https://docs.microsoft.com/rest/api/compute/virtualmachines/listavailablesizes). For more information about virtual machine sizes, see [Sizes for virtual machines](https://docs.microsoft.com/azure/virtual-machines/sizes). The available VM sizes depend on region and availability set. </param>
         /// <param name="vmSizeProperties"> Specifies the properties for customizing the size of the virtual machine. Minimum api-version: 2021-07-01. This feature is still in preview mode and is not supported for VirtualMachineScaleSet. Please follow the instructions in [VM Customization](https://aka.ms/vmcustomization) for more details. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineHardwareProfile"/> instance for mocking. </returns>
-        public static VirtualMachineHardwareProfile VirtualMachineHardwareProfile(string vmSize = default, VirtualMachineSizeProperties vmSizeProperties = default)
+        /// <returns> A new <see cref="Models.HardwareProfile"/> instance for mocking. </returns>
+        public static HardwareProfile HardwareProfile(string vmSize = default, VmSizeProperties vmSizeProperties = default)
         {
-            return new VirtualMachineHardwareProfile(vmSize, vmSizeProperties, default);
+            return new HardwareProfile(vmSize, vmSizeProperties, default);
         }
 
         /// <summary> Specifies VM Size Property settings on the virtual machine. </summary>
         /// <param name="vCpusAvailable"> Specifies the number of vCPUs available for the VM. When this property is not specified in the request body the default behavior is to set it to the value of vCPUs available for that VM size exposed in api response of [List all available virtual machine sizes in a region](https://docs.microsoft.com/en-us/rest/api/compute/resource-skus/list). </param>
         /// <param name="vCpusPerCore"> Specifies the vCPU to physical core ratio. When this property is not specified in the request body the default behavior is set to the value of vCPUsPerCore for the VM Size exposed in api response of [List all available virtual machine sizes in a region](https://docs.microsoft.com/en-us/rest/api/compute/resource-skus/list). <b>Setting this property to 1 also means that hyper-threading is disabled.</b>. </param>
-        /// <returns> A new <see cref="Models.VirtualMachineSizeProperties"/> instance for mocking. </returns>
-        public static VirtualMachineSizeProperties VirtualMachineSizeProperties(int? vCpusAvailable = default, int? vCpusPerCore = default)
+        /// <returns> A new <see cref="Models.VmSizeProperties"/> instance for mocking. </returns>
+        public static VmSizeProperties VmSizeProperties(int? vCpusAvailable = default, int? vCpusPerCore = default)
         {
-            return new VirtualMachineSizeProperties(vCpusAvailable, vCpusPerCore, default);
+            return new VmSizeProperties(vCpusAvailable, vCpusPerCore, default);
         }
 
         /// <param name="uefiSettings"> Specifies the security settings like secure boot and vTPM used while creating the virtual machine. Minimum compute api-version: 2020-12-01. </param>
@@ -881,7 +867,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="userAssignedIdentityResourceId"> Specifies ARM Resource ID of one of the user identities associated with the VM. </param>
         /// <param name="proxyAgentSettings"> Specifies ProxyAgent settings while creating the virtual machine. Minimum compute api-version: 2023-09-01. </param>
         /// <returns> A new <see cref="Models.SecurityProfile"/> instance for mocking. </returns>
-        public static SecurityProfile SecurityProfile(UefiSettings uefiSettings = default, bool? encryptionAtHost = default, SecurityType? securityType = default, string userAssignedIdentityResourceId = default, ProxyAgentSettings proxyAgentSettings = default)
+        public static SecurityProfile SecurityProfile(UefiSettings uefiSettings = default, bool? encryptionAtHost = default, SecurityTypes? securityType = default, string userAssignedIdentityResourceId = default, ProxyAgentSettings proxyAgentSettings = default)
         {
             return new SecurityProfile(
                 uefiSettings,
@@ -893,12 +879,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> Specifies the security settings like secure boot and vTPM used while creating the virtual machine. Minimum api-version: 2020-12-01. </summary>
-        /// <param name="isSecureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
-        /// <param name="isVirtualTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
+        /// <param name="secureBootEnabled"> Specifies whether secure boot should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
+        /// <param name="vTpmEnabled"> Specifies whether vTPM should be enabled on the virtual machine. Minimum compute api-version: 2020-12-01. </param>
         /// <returns> A new <see cref="Models.UefiSettings"/> instance for mocking. </returns>
-        public static UefiSettings UefiSettings(bool? isSecureBootEnabled = default, bool? isVirtualTpmEnabled = default)
+        public static UefiSettings UefiSettings(bool? secureBootEnabled = default, bool? vTpmEnabled = default)
         {
-            return new UefiSettings(isSecureBootEnabled, isVirtualTpmEnabled, default);
+            return new UefiSettings(secureBootEnabled, vTpmEnabled, default);
         }
 
         /// <summary> Specifies ProxyAgent settings for the virtual machine or virtual machine scale set. Minimum api-version: 2023-09-01. </summary>
@@ -925,7 +911,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="mode"> Specifies the execution mode. In Audit mode, the system acts as if it is enforcing the access control policy, including emitting access denial entries in the logs but it does not actually deny any requests to host endpoints. In Enforce mode, the system will enforce the access control and it is the recommended mode of operation. </param>
         /// <param name="inVMAccessControlProfileReferenceId"> Specifies the InVMAccessControlProfileVersion resource id in the format of /subscriptions/{SubscriptionId}/resourceGroups/{ResourceGroupName}/providers/Microsoft.Compute/galleries/{galleryName}/inVMAccessControlProfiles/{profile}/versions/{version}. </param>
         /// <returns> A new <see cref="Models.HostEndpointSettings"/> instance for mocking. </returns>
-        public static HostEndpointSettings HostEndpointSettings(HostEndpointSettingsMode? mode = default, string inVMAccessControlProfileReferenceId = default)
+        public static HostEndpointSettings HostEndpointSettings(Modes? mode = default, string inVMAccessControlProfileReferenceId = default)
         {
             return new HostEndpointSettings(mode, inVMAccessControlProfileReferenceId, default);
         }
@@ -934,7 +920,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="enabled"> Whether boot diagnostics should be enabled on the Virtual Machine. </param>
         /// <param name="storageUri"> Uri of the storage account to use for placing the console output and screenshot. If storageUri is not specified while enabling boot diagnostics, managed storage will be used. </param>
         /// <returns> A new <see cref="Models.BootDiagnostics"/> instance for mocking. </returns>
-        public static BootDiagnostics BootDiagnostics(bool? enabled = default, Uri storageUri = default)
+        public static BootDiagnostics BootDiagnostics(bool? enabled = default, string storageUri = default)
         {
             return new BootDiagnostics(enabled, storageUri, default);
         }
@@ -973,10 +959,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="configurationReference"> Optional, Specifies the uri to an azure blob that will replace the default configuration for the package if provided. </param>
         /// <param name="treatFailureAsDeploymentFailure"> Optional, If true, any failure for any operation in the VmApplication will fail the deployment. </param>
         /// <param name="enableAutomaticUpgrade"> If set to true, when a new Gallery Application version is available in PIR/SIG, it will be automatically updated for the VM/VMSS. </param>
-        /// <returns> A new <see cref="Models.VmGalleryApplication"/> instance for mocking. </returns>
-        public static VmGalleryApplication VmGalleryApplication(string tags = default, int? order = default, string packageReferenceId = default, string configurationReference = default, bool? treatFailureAsDeploymentFailure = default, bool? enableAutomaticUpgrade = default)
+        /// <returns> A new <see cref="Models.VMGalleryApplication"/> instance for mocking. </returns>
+        public static VMGalleryApplication VMGalleryApplication(string tags = default, int? order = default, string packageReferenceId = default, string configurationReference = default, bool? treatFailureAsDeploymentFailure = default, bool? enableAutomaticUpgrade = default)
         {
-            return new VmGalleryApplication(
+            return new VMGalleryApplication(
                 tags,
                 order,
                 packageReferenceId,
@@ -989,10 +975,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Defines a virtual machine extension. </summary>
         /// <param name="name"> The name of the virtual machine extension. </param>
         /// <param name="properties"> Properties of the virtual machine extension. </param>
-        /// <returns> A new <see cref="Models.BulkActionVmExtension"/> instance for mocking. </returns>
-        public static BulkActionVmExtension BulkActionVmExtension(string name = default, BulkActionVirtualMachineExtensionProperties properties = default)
+        /// <returns> A new <see cref="Models.BulkActionVMExtension"/> instance for mocking. </returns>
+        public static BulkActionVMExtension BulkActionVMExtension(string name = default, BulkActionVmExtensionProperties properties = default)
         {
-            return new BulkActionVmExtension(name, properties, default);
+            return new BulkActionVMExtension(name, properties, default);
         }
 
         /// <summary> Describes the properties of a Virtual Machine Extension. </summary>
@@ -1007,14 +993,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="suppressFailures"> Indicates whether failures stemming from the extension will be suppressed (Operational failures such as not connecting to the VM will not be suppressed regardless of this value). The default is false. </param>
         /// <param name="protectedSettingsFromKeyVault"> The extensions protected settings that are passed by reference, and consumed from key vault. </param>
         /// <param name="provisionAfterExtensions"> Collection of extension names after which this extension needs to be provisioned. </param>
-        /// <returns> A new <see cref="Models.BulkActionVirtualMachineExtensionProperties"/> instance for mocking. </returns>
-        public static BulkActionVirtualMachineExtensionProperties BulkActionVirtualMachineExtensionProperties(string forceUpdateTag = default, string publisher = default, string @type = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, IDictionary<string, BinaryData> settings = default, IDictionary<string, BinaryData> protectedSettings = default, bool? suppressFailures = default, KeyVaultSecretReference protectedSettingsFromKeyVault = default, IEnumerable<string> provisionAfterExtensions = default)
+        /// <returns> A new <see cref="Models.BulkActionVmExtensionProperties"/> instance for mocking. </returns>
+        public static BulkActionVmExtensionProperties BulkActionVmExtensionProperties(string forceUpdateTag = default, string publisher = default, string @type = default, string typeHandlerVersion = default, bool? autoUpgradeMinorVersion = default, bool? enableAutomaticUpgrade = default, IDictionary<string, BinaryData> settings = default, IDictionary<string, BinaryData> protectedSettings = default, bool? suppressFailures = default, KeyVaultSecretReference protectedSettingsFromKeyVault = default, IEnumerable<string> provisionAfterExtensions = default)
         {
             settings ??= new ChangeTrackingDictionary<string, BinaryData>();
             protectedSettings ??= new ChangeTrackingDictionary<string, BinaryData>();
             provisionAfterExtensions ??= new ChangeTrackingList<string>();
 
-            return new BulkActionVirtualMachineExtensionProperties(
+            return new BulkActionVmExtensionProperties(
                 forceUpdateTag,
                 publisher,
                 @type,
@@ -1034,66 +1020,65 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="osType"> The operating system type for the VMs. </param>
         /// <param name="priorityProfile"> The priority profile for VM allocation. </param>
         /// <param name="zoneAllocationPolicy"> The zone allocation policy for distributing VMs across availability zones. </param>
-        /// <returns> A new <see cref="Models.ComputeScheduleFlexProperties"/> instance for mocking. </returns>
-        public static ComputeScheduleFlexProperties ComputeScheduleFlexProperties(IEnumerable<ComputeScheduleVmSizeProfile> vmSizeProfiles = default, ComputeScheduleOSType osType = default, ComputeSchedulePriorityProfile priorityProfile = default, ComputeScheduleZoneAllocationPolicy zoneAllocationPolicy = default)
+        /// <returns> A new <see cref="Models.FlexProperties"/> instance for mocking. </returns>
+        public static FlexProperties FlexProperties(IEnumerable<VmSizeProfile> vmSizeProfiles = default, OSType osType = default, PriorityProfile priorityProfile = default, ZoneAllocationPolicy zoneAllocationPolicy = default)
         {
-            vmSizeProfiles ??= new ChangeTrackingList<ComputeScheduleVmSizeProfile>();
+            vmSizeProfiles ??= new ChangeTrackingList<VmSizeProfile>();
 
-            return new ComputeScheduleFlexProperties((vmSizeProfiles ?? new ChangeTrackingList<ComputeScheduleVmSizeProfile>()).ToList(), osType, priorityProfile, zoneAllocationPolicy, default);
+            return new FlexProperties((vmSizeProfiles ?? new ChangeTrackingList<VmSizeProfile>()).ToList(), osType, priorityProfile, zoneAllocationPolicy, default);
         }
 
         /// <summary> A VM size profile with a name and rank for flex VM creation. </summary>
         /// <param name="name"> The name of the VM size, eg Standard_D2ads_v5. </param>
         /// <param name="rank"> The rank of this VM size in the priority order. </param>
-        /// <returns> A new <see cref="Models.ComputeScheduleVmSizeProfile"/> instance for mocking. </returns>
-        public static ComputeScheduleVmSizeProfile ComputeScheduleVmSizeProfile(string name = default, int? rank = default)
+        /// <returns> A new <see cref="Models.VmSizeProfile"/> instance for mocking. </returns>
+        public static VmSizeProfile VmSizeProfile(string name = default, int? rank = default)
         {
-            return new ComputeScheduleVmSizeProfile(name, rank, default);
+            return new VmSizeProfile(name, rank, default);
         }
 
         /// <summary> The priority profile for flex VM creation. </summary>
         /// <param name="type"> The priority type for VM allocation. </param>
         /// <param name="allocationStrategy"> The allocation strategy for VM size selection. </param>
-        /// <returns> A new <see cref="Models.ComputeSchedulePriorityProfile"/> instance for mocking. </returns>
-        public static ComputeSchedulePriorityProfile ComputeSchedulePriorityProfile(ComputeSchedulePriorityType? @type = default, ComputeScheduleAllocationStrategy? allocationStrategy = default)
+        /// <returns> A new <see cref="Models.PriorityProfile"/> instance for mocking. </returns>
+        public static PriorityProfile PriorityProfile(PriorityType? @type = default, AllocationStrategy? allocationStrategy = default)
         {
-            return new ComputeSchedulePriorityProfile(@type, allocationStrategy, default);
+            return new PriorityProfile(@type, allocationStrategy, default);
         }
 
         /// <summary> The zone allocation policy for distributing VMs across availability zones. </summary>
         /// <param name="distributionStrategy"> The distribution strategy for zone allocation. </param>
         /// <param name="zonePreferences"> The zone preferences for allocation priority. </param>
-        /// <returns> A new <see cref="Models.ComputeScheduleZoneAllocationPolicy"/> instance for mocking. </returns>
-        public static ComputeScheduleZoneAllocationPolicy ComputeScheduleZoneAllocationPolicy(ComputeScheduleDistributionStrategy distributionStrategy = default, IEnumerable<ComputeScheduleZonePreference> zonePreferences = default)
+        /// <returns> A new <see cref="Models.ZoneAllocationPolicy"/> instance for mocking. </returns>
+        public static ZoneAllocationPolicy ZoneAllocationPolicy(DistributionStrategy distributionStrategy = default, IEnumerable<ZonePreference> zonePreferences = default)
         {
-            zonePreferences ??= new ChangeTrackingList<ComputeScheduleZonePreference>();
+            zonePreferences ??= new ChangeTrackingList<ZonePreference>();
 
-            return new ComputeScheduleZoneAllocationPolicy(distributionStrategy, (zonePreferences ?? new ChangeTrackingList<ComputeScheduleZonePreference>()).ToList(), default);
+            return new ZoneAllocationPolicy(distributionStrategy, (zonePreferences ?? new ChangeTrackingList<ZonePreference>()).ToList(), default);
         }
 
         /// <summary> A zone preference with a zone identifier and rank. </summary>
         /// <param name="zone"> The zone identifier. </param>
         /// <param name="rank"> The rank of this zone in the priority order. </param>
-        /// <returns> A new <see cref="Models.ComputeScheduleZonePreference"/> instance for mocking. </returns>
-        public static ComputeScheduleZonePreference ComputeScheduleZonePreference(string zone = default, int? rank = default)
+        /// <returns> A new <see cref="Models.ZonePreference"/> instance for mocking. </returns>
+        public static ZonePreference ZonePreference(string zone = default, int? rank = default)
         {
-            return new ComputeScheduleZonePreference(zone, rank, default);
+            return new ZonePreference(zone, rank, default);
         }
 
         /// <summary> The response from a create flex request. </summary>
         /// <param name="description"> The description of the operation response. </param>
-        /// <param name="resourceType"> The type of resources used in the create flex request eg virtual machines. </param>
+        /// <param name="type"> The type of resources used in the create flex request eg virtual machines. </param>
         /// <param name="location"> The location of the create flex request eg westus. </param>
         /// <param name="results"> The results from the create flex request if no errors exist. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionCreateFlexResult"/> instance for mocking. </returns>
-        public static ScheduledActionCreateFlexResult ScheduledActionCreateFlexResult(string description = default, string resourceType = default, AzureLocation location = default, IEnumerable<ResourceOperationResult> results = default)
+        /// <returns> A new <see cref="Models.CreateFlexResourceOperationResult"/> instance for mocking. </returns>
+        public static CreateFlexResourceOperationResult CreateFlexResourceOperationResult(string description = default, string @type = default, AzureLocation location = default, IEnumerable<ResourceOperation> results = default)
         {
-            results ??= new ChangeTrackingList<ResourceOperationResult>();
+            results ??= new ChangeTrackingList<ResourceOperation>();
 
-            return new ScheduledActionCreateFlexResult(description, resourceType, location, (results ?? new ChangeTrackingList<ResourceOperationResult>()).ToList(), default);
+            return new CreateFlexResourceOperationResult(description, @type, location, (results ?? new ChangeTrackingList<ResourceOperation>()).ToList(), default);
         }
 
-        /// <summary> The ExecuteCreateRequest request for create operations. </summary>
         /// <param name="resourceConfigParameters"> resource creation payload. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="correlationId"> CorrelationId item. </param>
@@ -1109,11 +1094,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourceCount"> Number of VMs to be created. </param>
         /// <param name="resourcePrefix"> if resourceOverrides doesn't contain "name", service will create name based of prefix and ResourceCount e.g. resourceprefix-0,resourceprefix-1.. </param>
         /// <returns> A new <see cref="Models.ResourceProvisionPayload"/> instance for mocking. </returns>
-        public static ResourceProvisionPayload ResourceProvisionPayload(BulkVmConfiguration virtualMachineBaseProfile = default, IEnumerable<BulkVmConfiguration> virtualMachineOverrides = default, int resourceCount = default, string resourcePrefix = default)
+        public static ResourceProvisionPayload ResourceProvisionPayload(BulkVMConfiguration virtualMachineBaseProfile = default, IEnumerable<BulkVMConfiguration> virtualMachineOverrides = default, int resourceCount = default, string resourcePrefix = default)
         {
-            virtualMachineOverrides ??= new ChangeTrackingList<BulkVmConfiguration>();
+            virtualMachineOverrides ??= new ChangeTrackingList<BulkVMConfiguration>();
 
-            return new ResourceProvisionPayload(virtualMachineBaseProfile, (virtualMachineOverrides ?? new ChangeTrackingList<BulkVmConfiguration>()).ToList(), resourceCount, resourcePrefix, default);
+            return new ResourceProvisionPayload(virtualMachineBaseProfile, (virtualMachineOverrides ?? new ChangeTrackingList<BulkVMConfiguration>()).ToList(), resourceCount, resourcePrefix, default);
         }
 
         /// <summary> The response from a create request. </summary>
@@ -1133,10 +1118,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourcesIds"> The resource ids used for the request. </param>
         /// <param name="correlationId"> CorrelationId item. </param>
         /// <param name="isForceDeletion"> Forced delete resource item. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourcesIds"/> is null. </exception>
         /// <returns> A new <see cref="Models.ExecuteDeleteContent"/> instance for mocking. </returns>
         public static ExecuteDeleteContent ExecuteDeleteContent(ScheduledActionExecutionParameterDetail executionParameters = default, IEnumerable<ResourceIdentifier> resourcesIds = default, string correlationId = default, bool? isForceDeletion = default)
         {
-            return new ExecuteDeleteContent(executionParameters, resourcesIds is null ? default : new UserRequestResources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, isForceDeletion, default);
+            return new ExecuteDeleteContent(executionParameters, resourcesIds is null ? default : new Resources((resourcesIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default), correlationId, default, default);
         }
 
         /// <summary> The response from a delete request. </summary>
@@ -1154,13 +1140,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
 
         /// <summary> This is the request to get operation status using operationids. </summary>
         /// <param name="operationIds"> The list of operation ids to get the status of. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.GetOperationStatusContent"/> instance for mocking. </returns>
-        public static GetOperationStatusContent GetOperationStatusContent(IEnumerable<string> operationIds = default, string correlationId = default)
+        public static GetOperationStatusContent GetOperationStatusContent(IEnumerable<string> operationIds = default, string correlationid = default)
         {
             operationIds ??= new ChangeTrackingList<string>();
 
-            return new GetOperationStatusContent((operationIds ?? new ChangeTrackingList<string>()).ToList(), correlationId, default);
+            return new GetOperationStatusContent((operationIds ?? new ChangeTrackingList<string>()).ToList(), correlationid, default);
         }
 
         /// <summary> This is the response from a get operations status request. </summary>
@@ -1175,13 +1161,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
 
         /// <summary> This is the request to cancel running operations in scheduled actions using the operation ids. </summary>
         /// <param name="operationIds"> The list of operation ids to cancel operations on. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <returns> A new <see cref="Models.CancelOperationsContent"/> instance for mocking. </returns>
-        public static CancelOperationsContent CancelOperationsContent(IEnumerable<string> operationIds = default, string correlationId = default)
+        public static CancelOperationsContent CancelOperationsContent(IEnumerable<string> operationIds = default, string correlationid = default)
         {
             operationIds ??= new ChangeTrackingList<string>();
 
-            return new CancelOperationsContent((operationIds ?? new ChangeTrackingList<string>()).ToList(), correlationId, default);
+            return new CancelOperationsContent((operationIds ?? new ChangeTrackingList<string>()).ToList(), correlationid, default);
         }
 
         /// <summary> This is the response from a cancel operations request. </summary>
@@ -1238,7 +1224,6 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 default);
         }
 
-        /// <summary> This defines a list of operation errors associated with a unique operationId. </summary>
         /// <param name="errorCode"> The error code of the operation. </param>
         /// <param name="errorDetails"> The error details of the operation. </param>
         /// <param name="timestamp"> The timestamp of the error occurence. </param>
@@ -1252,7 +1237,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 errorCode,
                 errorDetails,
                 timestamp,
-                errorDetailsTimestamp,
+                timestamp,
                 azureOperationName,
                 crpOperationId,
                 default);
@@ -1267,7 +1252,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="ComputeSchedule.ScheduledActionData"/> instance for mocking. </returns>
-        public static ScheduledActionData ScheduledActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ScheduledActionProperties properties = default)
+        public static ScheduledActionData ScheduledActionData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ScheduledActionProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1292,9 +1277,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="disabled"> Tell if the scheduled action is disabled or not. </param>
         /// <param name="provisioningState"> The status of the last provisioning operation performed on the resource. </param>
         /// <returns> A new <see cref="Models.ScheduledActionProperties"/> instance for mocking. </returns>
-        public static ScheduledActionProperties ScheduledActionProperties(ScheduledActionResourceType resourceType = default, ScheduledActionType actionType = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, ScheduledActionsSchedule schedule = default, IEnumerable<NotificationSettings> notificationSettings = default, bool? disabled = default, ScheduledActionResourceProvisioningState? provisioningState = default)
+        public static ScheduledActionProperties ScheduledActionProperties(ResourceType resourceType = default, ActionType actionType = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, ScheduledActionsSchedule schedule = default, IEnumerable<NotificationProperties> notificationSettings = default, bool? disabled = default, ProvisioningState? provisioningState = default)
         {
-            notificationSettings ??= new ChangeTrackingList<NotificationSettings>();
+            notificationSettings ??= new ChangeTrackingList<NotificationProperties>();
 
             return new ScheduledActionProperties(
                 resourceType,
@@ -1302,7 +1287,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 startsOn,
                 endsOn,
                 schedule,
-                (notificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (notificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 disabled,
                 provisioningState,
                 default);
@@ -1317,17 +1302,17 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="executionParameters"> The execution parameters the scheduled action is supposed to follow. </param>
         /// <param name="deadlineType"> The type of deadline the scheduled action is supposed to follow for the schedule. If no value is passed, it will default to InitiateAt. </param>
         /// <returns> A new <see cref="Models.ScheduledActionsSchedule"/> instance for mocking. </returns>
-        public static ScheduledActionsSchedule ScheduledActionsSchedule(TimeSpan scheduledTime = default, string timeZone = default, IEnumerable<ScheduledActionsScheduleWeekDay> requestedWeekDays = default, IEnumerable<ScheduledActionsScheduleMonth> requestedMonths = default, IEnumerable<int> requestedDaysOfTheMonth = default, ScheduledActionExecutionParameterDetail executionParameters = default, ScheduledActionDeadlineType? deadlineType = default)
+        public static ScheduledActionsSchedule ScheduledActionsSchedule(TimeSpan scheduledTime = default, string timeZone = default, IEnumerable<WeekDay> requestedWeekDays = default, IEnumerable<Month> requestedMonths = default, IEnumerable<int> requestedDaysOfTheMonth = default, ExecutionParameters executionParameters = default, DeadlineType? deadlineType = default)
         {
-            requestedWeekDays ??= new ChangeTrackingList<ScheduledActionsScheduleWeekDay>();
-            requestedMonths ??= new ChangeTrackingList<ScheduledActionsScheduleMonth>();
+            requestedWeekDays ??= new ChangeTrackingList<WeekDay>();
+            requestedMonths ??= new ChangeTrackingList<Month>();
             requestedDaysOfTheMonth ??= new ChangeTrackingList<int>();
 
             return new ScheduledActionsSchedule(
                 scheduledTime,
                 timeZone,
-                (requestedWeekDays ?? new ChangeTrackingList<ScheduledActionsScheduleWeekDay>()).ToList(),
-                (requestedMonths ?? new ChangeTrackingList<ScheduledActionsScheduleMonth>()).ToList(),
+                (requestedWeekDays ?? new ChangeTrackingList<WeekDay>()).ToList(),
+                (requestedMonths ?? new ChangeTrackingList<Month>()).ToList(),
                 (requestedDaysOfTheMonth ?? new ChangeTrackingList<int>()).ToList(),
                 executionParameters,
                 deadlineType,
@@ -1338,11 +1323,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="destination"> Where the notification should be sent. For email, it should follow email format. </param>
         /// <param name="type"> Type of notification to be sent. </param>
         /// <param name="language"> The language the notification should be sent on. </param>
-        /// <param name="isDisabled"> Tells if the notification is enabled or not. </param>
-        /// <returns> A new <see cref="Models.NotificationSettings"/> instance for mocking. </returns>
-        public static NotificationSettings NotificationSettings(string destination = default, NotificationType @type = default, NotificationLanguage language = default, bool? isDisabled = default)
+        /// <param name="disabled"> Tells if the notification is enabled or not. </param>
+        /// <returns> A new <see cref="Models.NotificationProperties"/> instance for mocking. </returns>
+        public static NotificationProperties NotificationProperties(string destination = default, NotificationType @type = default, Language language = default, bool? disabled = default)
         {
-            return new NotificationSettings(destination, @type, language, isDisabled, default);
+            return new NotificationProperties(destination, @type, language, disabled, default);
         }
 
         /// <summary> The type used for update operations of the ScheduledAction. </summary>
@@ -1365,9 +1350,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="notificationSettings"> The notification settings for the scheduled action. </param>
         /// <param name="disabled"> Tell if the scheduled action is disabled or not. </param>
         /// <returns> A new <see cref="Models.ScheduledActionPatchProperties"/> instance for mocking. </returns>
-        public static ScheduledActionPatchProperties ScheduledActionPatchProperties(ScheduledActionResourceType? resourceType = default, ScheduledActionType? actionType = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ScheduledActionsSchedule schedule = default, IEnumerable<NotificationSettings> notificationSettings = default, bool? disabled = default)
+        public static ScheduledActionPatchProperties ScheduledActionPatchProperties(ResourceType? resourceType = default, ActionType? actionType = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ScheduledActionsSchedule schedule = default, IEnumerable<NotificationProperties> notificationSettings = default, bool? disabled = default)
         {
-            notificationSettings ??= new ChangeTrackingList<NotificationSettings>();
+            notificationSettings ??= new ChangeTrackingList<NotificationProperties>();
 
             return new ScheduledActionPatchProperties(
                 resourceType,
@@ -1375,7 +1360,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 startsOn,
                 endsOn,
                 schedule,
-                (notificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (notificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 disabled,
                 default);
         }
@@ -1389,79 +1374,79 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// "subscriptions/{subId}/resourceGroups/{rgName}/providers/Microsoft.Compute/virtualMachines/{vmName}"
         /// </param>
         /// <param name="notificationSettings"> The desired notification settings for the specified resource. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionResourceDetails"/> instance for mocking. </returns>
-        public static ScheduledActionResourceDetails ScheduledActionResourceDetails(string name = default, ResourceIdentifier id = default, string @type = default, ResourceIdentifier resourceId = default, IEnumerable<NotificationSettings> notificationSettings = default)
+        /// <returns> A new <see cref="Models.ScheduledActionResource"/> instance for mocking. </returns>
+        public static ScheduledActionResource ScheduledActionResource(string name = default, ResourceIdentifier id = default, string @type = default, ResourceIdentifier resourceId = default, IEnumerable<NotificationProperties> notificationSettings = default)
         {
-            notificationSettings ??= new ChangeTrackingList<NotificationSettings>();
+            notificationSettings ??= new ChangeTrackingList<NotificationProperties>();
 
-            return new ScheduledActionResourceDetails(
+            return new ScheduledActionResource(
                 name,
                 id,
                 @type,
                 resourceId,
-                (notificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (notificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 default);
         }
 
         /// <summary> Request model to attach a list of scheduled action resources. </summary>
         /// <param name="resources"> List of resources to be attached/patched. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionResourceAttachContent"/> instance for mocking. </returns>
-        public static ScheduledActionResourceAttachContent ScheduledActionResourceAttachContent(IEnumerable<ScheduledActionResourceDetails> resources = default)
+        /// <returns> A new <see cref="Models.ResourceAttachContent"/> instance for mocking. </returns>
+        public static ResourceAttachContent ResourceAttachContent(IEnumerable<ScheduledActionResource> resources = default)
         {
-            resources ??= new ChangeTrackingList<ScheduledActionResourceDetails>();
+            resources ??= new ChangeTrackingList<ScheduledActionResource>();
 
-            return new ScheduledActionResourceAttachContent((resources ?? new ChangeTrackingList<ScheduledActionResourceDetails>()).ToList(), default);
+            return new ResourceAttachContent((resources ?? new ChangeTrackingList<ScheduledActionResource>()).ToList(), default);
         }
 
         /// <summary> The response from scheduled action resource requests, which contains the status of each resource. </summary>
         /// <param name="totalResources"> The total number of resources operated on. </param>
         /// <param name="resourcesStatuses"> The resource status of for each resource. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionResourceOperationResult"/> instance for mocking. </returns>
-        public static ScheduledActionResourceOperationResult ScheduledActionResourceOperationResult(int totalResources = default, IEnumerable<ScheduledActionResourceStatus> resourcesStatuses = default)
+        /// <returns> A new <see cref="Models.ResourceOperationResult"/> instance for mocking. </returns>
+        public static ResourceOperationResult ResourceOperationResult(int totalResources = default, IEnumerable<ResourceStatus> resourcesStatuses = default)
         {
-            resourcesStatuses ??= new ChangeTrackingList<ScheduledActionResourceStatus>();
+            resourcesStatuses ??= new ChangeTrackingList<ResourceStatus>();
 
-            return new ScheduledActionResourceOperationResult(totalResources, (resourcesStatuses ?? new ChangeTrackingList<ScheduledActionResourceStatus>()).ToList(), default);
+            return new ResourceOperationResult(totalResources, (resourcesStatuses ?? new ChangeTrackingList<ResourceStatus>()).ToList(), default);
         }
 
         /// <summary> The status of a resource after a resource level operation was performed. </summary>
         /// <param name="resourceId"> The arm identifier of the resource. </param>
         /// <param name="status"> The state the resource is currently on. </param>
         /// <param name="error"> Errors encountered while trying to perform. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionResourceStatus"/> instance for mocking. </returns>
-        public static ScheduledActionResourceStatus ScheduledActionResourceStatus(ResourceIdentifier resourceId = default, ScheduledActionResourceOperationStatus status = default, ResponseError error = default)
+        /// <returns> A new <see cref="Models.ResourceStatus"/> instance for mocking. </returns>
+        public static ResourceStatus ResourceStatus(ResourceIdentifier resourceId = default, ResourceOperationStatus status = default, ResponseError error = default)
         {
-            return new ScheduledActionResourceStatus(resourceId, status, error, default);
+            return new ResourceStatus(resourceId, status, error, default);
         }
 
         /// <summary> Request model to detach a list of scheduled action resources. </summary>
         /// <param name="resources"> List of resources to be detached. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionResourceDetachContent"/> instance for mocking. </returns>
-        public static ScheduledActionResourceDetachContent ScheduledActionResourceDetachContent(IEnumerable<ResourceIdentifier> resources = default)
+        /// <returns> A new <see cref="Models.ResourceDetachContent"/> instance for mocking. </returns>
+        public static ResourceDetachContent ResourceDetachContent(IEnumerable<ResourceIdentifier> resources = default)
         {
             resources ??= new ChangeTrackingList<ResourceIdentifier>();
 
-            return new ScheduledActionResourceDetachContent((resources ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+            return new ResourceDetachContent((resources ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
         }
 
         /// <summary> Request model perform a resource operation in a list of resources. </summary>
         /// <param name="resources"> The list of resources we watch to patch. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionResourcePatch"/> instance for mocking. </returns>
-        public static ScheduledActionResourcePatch ScheduledActionResourcePatch(IEnumerable<ScheduledActionResourceDetails> resources = default)
+        /// <returns> A new <see cref="Models.ResourcePatchContent"/> instance for mocking. </returns>
+        public static ResourcePatchContent ResourcePatchContent(IEnumerable<ScheduledActionResource> resources = default)
         {
-            resources ??= new ChangeTrackingList<ScheduledActionResourceDetails>();
+            resources ??= new ChangeTrackingList<ScheduledActionResource>();
 
-            return new ScheduledActionResourcePatch((resources ?? new ChangeTrackingList<ScheduledActionResourceDetails>()).ToList(), default);
+            return new ResourcePatchContent((resources ?? new ChangeTrackingList<ScheduledActionResource>()).ToList(), default);
         }
 
         /// <summary> The request to cancel an occurrence. </summary>
         /// <param name="resourceIds"> The resources the cancellation should act on. If no resource is passed in the list, Scheduled Action will cancel the occurrence for all resources. </param>
-        /// <returns> A new <see cref="Models.OccurrenceCancelContent"/> instance for mocking. </returns>
-        public static OccurrenceCancelContent OccurrenceCancelContent(IEnumerable<ResourceIdentifier> resourceIds = default)
+        /// <returns> A new <see cref="Models.CancelOccurrenceContent"/> instance for mocking. </returns>
+        public static CancelOccurrenceContent CancelOccurrenceContent(IEnumerable<ResourceIdentifier> resourceIds = default)
         {
             resourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
-            return new OccurrenceCancelContent((resourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+            return new CancelOccurrenceContent((resourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
         }
 
         /// <summary> Concrete proxy resource types can be created by aliasing this type using a specific property type. </summary>
@@ -1470,10 +1455,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="ComputeSchedule.ScheduledActionOccurrenceData"/> instance for mocking. </returns>
-        public static ScheduledActionOccurrenceData ScheduledActionOccurrenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduledActionOccurrenceProperties properties = default)
+        /// <returns> A new <see cref="ComputeSchedule.OccurrenceData"/> instance for mocking. </returns>
+        public static OccurrenceData OccurrenceData(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, OccurrenceProperties properties = default)
         {
-            return new ScheduledActionOccurrenceData(
+            return new OccurrenceData(
                 id,
                 name,
                 resourceType,
@@ -1486,10 +1471,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="scheduledOn"> The time the occurrence is scheduled for. This value can be changed by calling the delay API. </param>
         /// <param name="resultSummary"> The result for occurrences that achieved a terminal state. </param>
         /// <param name="provisioningState"> The aggregated provisioning state of the occurrence. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionOccurrenceProperties"/> instance for mocking. </returns>
-        public static ScheduledActionOccurrenceProperties ScheduledActionOccurrenceProperties(DateTimeOffset scheduledOn = default, OccurrenceResultSummary resultSummary = default, ScheduledActionOccurrenceState? provisioningState = default)
+        /// <returns> A new <see cref="Models.OccurrenceProperties"/> instance for mocking. </returns>
+        public static OccurrenceProperties OccurrenceProperties(DateTimeOffset scheduledOn = default, OccurrenceResultSummary resultSummary = default, OccurrenceState? provisioningState = default)
         {
-            return new ScheduledActionOccurrenceProperties(scheduledOn, resultSummary, provisioningState, default);
+            return new OccurrenceProperties(scheduledOn, resultSummary, provisioningState, default);
         }
 
         /// <summary> The summarized provisioning result of an occurrence. </summary>
@@ -1520,7 +1505,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.ScheduledActionResources"/> instance for mocking. </returns>
-        public static ScheduledActionResources ScheduledActionResources(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduledActionsExtensionProperties properties = default)
+        public static ScheduledActionResources ScheduledActionResources(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, ScheduledActionsExtensionProperties properties = default)
         {
             return new ScheduledActionResources(
                 id,
@@ -1542,10 +1527,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="provisioningState"> The status of the last provisioning operation performed on the resource. </param>
         /// <param name="resourceNotificationSettings"> The notification settings for the scheduled action at a resource level. Resource level notification settings are scope to specific resources only and submitted through attach requests. </param>
         /// <returns> A new <see cref="Models.ScheduledActionsExtensionProperties"/> instance for mocking. </returns>
-        public static ScheduledActionsExtensionProperties ScheduledActionsExtensionProperties(ScheduledActionResourceType resourceType = default, ScheduledActionType actionType = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, ScheduledActionsSchedule schedule = default, IEnumerable<NotificationSettings> notificationSettings = default, bool? disabled = default, ScheduledActionResourceProvisioningState? provisioningState = default, IEnumerable<NotificationSettings> resourceNotificationSettings = default)
+        public static ScheduledActionsExtensionProperties ScheduledActionsExtensionProperties(ResourceType resourceType = default, ActionType actionType = default, DateTimeOffset startsOn = default, DateTimeOffset? endsOn = default, ScheduledActionsSchedule schedule = default, IEnumerable<NotificationProperties> notificationSettings = default, bool? disabled = default, ProvisioningState? provisioningState = default, IEnumerable<NotificationProperties> resourceNotificationSettings = default)
         {
-            notificationSettings ??= new ChangeTrackingList<NotificationSettings>();
-            resourceNotificationSettings ??= new ChangeTrackingList<NotificationSettings>();
+            notificationSettings ??= new ChangeTrackingList<NotificationProperties>();
+            resourceNotificationSettings ??= new ChangeTrackingList<NotificationProperties>();
 
             return new ScheduledActionsExtensionProperties(
                 resourceType,
@@ -1553,10 +1538,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 startsOn,
                 endsOn,
                 schedule,
-                (notificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (notificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 disabled,
                 provisioningState,
-                (resourceNotificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (resourceNotificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 default);
         }
 
@@ -1572,17 +1557,17 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="scheduledOn"> The time the occurrence is scheduled for the resource. </param>
         /// <param name="provisioningState"> The current state of the resource. </param>
         /// <param name="errorDetails"> Error details for the resource. Only populated if resource is in failed state. </param>
-        /// <returns> A new <see cref="Models.OccurrenceDetails"/> instance for mocking. </returns>
-        public static OccurrenceDetails OccurrenceDetails(string name = default, ResourceIdentifier id = default, string @type = default, ResourceIdentifier resourceId = default, IEnumerable<NotificationSettings> notificationSettings = default, DateTimeOffset scheduledOn = default, OccurrenceResourceProvisioningState? provisioningState = default, ResponseError errorDetails = default)
+        /// <returns> A new <see cref="Models.OccurrenceResource"/> instance for mocking. </returns>
+        public static OccurrenceResource OccurrenceResource(string name = default, ResourceIdentifier id = default, string @type = default, ResourceIdentifier resourceId = default, IEnumerable<NotificationProperties> notificationSettings = default, DateTimeOffset scheduledOn = default, ResourceProvisioningState? provisioningState = default, ResponseError errorDetails = default)
         {
-            notificationSettings ??= new ChangeTrackingList<NotificationSettings>();
+            notificationSettings ??= new ChangeTrackingList<NotificationProperties>();
 
-            return new OccurrenceDetails(
+            return new OccurrenceResource(
                 name,
                 id,
                 @type,
                 resourceId,
-                (notificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (notificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 scheduledOn,
                 provisioningState,
                 errorDetails,
@@ -1590,14 +1575,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> Request to ask for a delay in an occurrence, delay should be set to client local time eg (ACST) 2025-05-30T22:03:00+09:30, (PST) 2025-05-30T06:35:00-07:00. </summary>
-        /// <param name="delayOn"> The exact time to delay the operations to. </param>
+        /// <param name="delay"> The exact time to delay the operations to. </param>
         /// <param name="resourceIds"> The resources that should be delayed. If empty, the delay will apply to the all resources in the occurrence. </param>
-        /// <returns> A new <see cref="Models.OccurrenceDelayContent"/> instance for mocking. </returns>
-        public static OccurrenceDelayContent OccurrenceDelayContent(DateTimeOffset delayOn = default, IEnumerable<ResourceIdentifier> resourceIds = default)
+        /// <returns> A new <see cref="Models.DelayContent"/> instance for mocking. </returns>
+        public static DelayContent DelayContent(DateTimeOffset delay = default, IEnumerable<ResourceIdentifier> resourceIds = default)
         {
             resourceIds ??= new ChangeTrackingList<ResourceIdentifier>();
 
-            return new OccurrenceDelayContent(delayOn, (resourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
+            return new DelayContent(delay, (resourceIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), default);
         }
 
         /// <summary> The scheduled action extension. </summary>
@@ -1606,10 +1591,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.OccurrenceExtensionData"/> instance for mocking. </returns>
-        public static OccurrenceExtensionData OccurrenceExtensionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScheduledActionOccurrenceExtensionProperties properties = default)
+        /// <returns> A new <see cref="Models.OccurrenceExtensionResource"/> instance for mocking. </returns>
+        public static OccurrenceExtensionResource OccurrenceExtensionResource(ResourceIdentifier id = default, string name = default, Core.ResourceType resourceType = default, SystemData systemData = default, OccurrenceExtensionProperties properties = default)
         {
-            return new OccurrenceExtensionData(
+            return new OccurrenceExtensionResource(
                 id,
                 name,
                 resourceType,
@@ -1628,14 +1613,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="provisioningState"> The current state of the resource. </param>
         /// <param name="errorDetails"> Error details for the resource. Only populated if resource is in failed state. </param>
         /// <param name="scheduledActionId"> The arm identifier of the scheduled action the occurrence belongs to. </param>
-        /// <returns> A new <see cref="Models.ScheduledActionOccurrenceExtensionProperties"/> instance for mocking. </returns>
-        public static ScheduledActionOccurrenceExtensionProperties ScheduledActionOccurrenceExtensionProperties(ResourceIdentifier resourceId = default, IEnumerable<NotificationSettings> notificationSettings = default, DateTimeOffset scheduledOn = default, OccurrenceResourceProvisioningState? provisioningState = default, ResponseError errorDetails = default, ResourceIdentifier scheduledActionId = default)
+        /// <returns> A new <see cref="Models.OccurrenceExtensionProperties"/> instance for mocking. </returns>
+        public static OccurrenceExtensionProperties OccurrenceExtensionProperties(ResourceIdentifier resourceId = default, IEnumerable<NotificationProperties> notificationSettings = default, DateTimeOffset scheduledOn = default, ResourceProvisioningState? provisioningState = default, ResponseError errorDetails = default, ResourceIdentifier scheduledActionId = default)
         {
-            notificationSettings ??= new ChangeTrackingList<NotificationSettings>();
+            notificationSettings ??= new ChangeTrackingList<NotificationProperties>();
 
-            return new ScheduledActionOccurrenceExtensionProperties(
+            return new OccurrenceExtensionProperties(
                 resourceId,
-                (notificationSettings ?? new ChangeTrackingList<NotificationSettings>()).ToList(),
+                (notificationSettings ?? new ChangeTrackingList<NotificationProperties>()).ToList(),
                 scheduledOn,
                 provisioningState,
                 errorDetails,

@@ -84,10 +84,10 @@ namespace Azure.ResourceManager.SignalR.Models
                 writer.WritePropertyName("groupId"u8);
                 writer.WriteStringValue(GroupId);
             }
-            if (Optional.IsDefined(ShareablePrivateLinkResourcePropertiesType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(ShareablePrivateLinkResourcePropertiesType);
+                writer.WriteStringValue(Type);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.SignalR.Models
             }
             string description = default;
             string groupId = default;
-            string shareablePrivateLinkResourcePropertiesType = default;
+            string @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.SignalR.Models
                 }
                 if (prop.NameEquals("type"u8))
                 {
-                    shareablePrivateLinkResourcePropertiesType = prop.Value.GetString();
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ShareablePrivateLinkResourceProperties(description, groupId, shareablePrivateLinkResourcePropertiesType, additionalBinaryDataProperties);
+            return new ShareablePrivateLinkResourceProperties(description, groupId, @type, additionalBinaryDataProperties);
         }
     }
 }

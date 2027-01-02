@@ -176,8 +176,8 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            ExportRunExecutionType? executionType = default;
-            ExportRunExecutionStatus? status = default;
+            ExecutionType? executionType = default;
+            ExecutionStatus? status = default;
             string submittedBy = default;
             DateTimeOffset? submittedOn = default;
             DateTimeOffset? processingStartsOn = default;
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             string fileName = default;
             string manifestFile = default;
             CommonExportProperties runSettings = default;
-            ExportRunErrorDetails error = default;
+            ErrorDetails error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    executionType = new ExportRunExecutionType(prop.Value.GetString());
+                    executionType = new ExecutionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    status = new ExportRunExecutionStatus(prop.Value.GetString());
+                    status = new ExecutionStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("submittedBy"u8))
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    error = ExportRunErrorDetails.DeserializeExportRunErrorDetails(prop.Value, options);
+                    error = ErrorDetails.DeserializeErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

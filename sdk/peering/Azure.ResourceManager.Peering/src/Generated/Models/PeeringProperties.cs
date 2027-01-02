@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <summary> Initializes a new instance of <see cref="PeeringProperties"/>. </summary>
         public PeeringProperties()
         {
-            ConnectivityProbes = new ChangeTrackingList<PeeringConnectivityProbe>();
+            ConnectivityProbes = new ChangeTrackingList<ConnectivityProbe>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PeeringProperties"/>. </summary>
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <param name="peeringLocation"> The location of the peering. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PeeringProperties(DirectPeeringProperties direct, ExchangePeeringProperties exchange, IList<PeeringConnectivityProbe> connectivityProbes, string peeringLocation, PeeringProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PeeringProperties(PeeringPropertiesDirect direct, PeeringPropertiesExchange exchange, IList<ConnectivityProbe> connectivityProbes, string peeringLocation, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Direct = direct;
             Exchange = exchange;
@@ -41,18 +41,18 @@ namespace Azure.ResourceManager.Peering.Models
         }
 
         /// <summary> The properties that define a direct peering. </summary>
-        public DirectPeeringProperties Direct { get; set; }
+        public PeeringPropertiesDirect Direct { get; set; }
 
         /// <summary> The properties that define an exchange peering. </summary>
-        public ExchangePeeringProperties Exchange { get; set; }
+        public PeeringPropertiesExchange Exchange { get; set; }
 
         /// <summary> The connectivity probes associated with the peering. </summary>
-        public IList<PeeringConnectivityProbe> ConnectivityProbes { get; } = new ChangeTrackingList<PeeringConnectivityProbe>();
+        public IList<ConnectivityProbe> ConnectivityProbes { get; } = new ChangeTrackingList<ConnectivityProbe>();
 
         /// <summary> The location of the peering. </summary>
         public string PeeringLocation { get; set; }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public PeeringProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

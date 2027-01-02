@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.CarbonOptimization;
 
 namespace Azure.ResourceManager.CarbonOptimization.Models
@@ -24,7 +23,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override CarbonEmissionQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual TopItemsSummaryReportQueryFilter PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TopItemsSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -40,7 +39,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TopItemsSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -57,7 +56,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TopItemsSummaryReportQueryFilter IPersistableModel<TopItemsSummaryReportQueryFilter>.Create(BinaryData data, ModelReaderWriterOptions options) => (TopItemsSummaryReportQueryFilter)PersistableModelCreateCore(data, options);
+        TopItemsSummaryReportQueryFilter IPersistableModel<TopItemsSummaryReportQueryFilter>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<TopItemsSummaryReportQueryFilter>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -73,27 +72,43 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TopItemsSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
                 throw new FormatException($"The model {nameof(TopItemsSummaryReportQueryFilter)} does not support writing '{format}' format.");
             }
-            base.JsonModelWriteCore(writer, options);
+            writer.WritePropertyName("reportType"u8);
+            writer.WriteStringValue(ReportType.ToString());
             writer.WritePropertyName("categoryType"u8);
             writer.WriteStringValue(CategoryType.ToString());
             writer.WritePropertyName("topItems"u8);
             writer.WriteNumberValue(TopItems);
+            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            {
+                foreach (var item in _additionalBinaryDataProperties)
+                {
+                    writer.WritePropertyName(item.Key);
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(item.Value);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(item.Value))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
+#endif
+                }
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        TopItemsSummaryReportQueryFilter IJsonModel<TopItemsSummaryReportQueryFilter>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (TopItemsSummaryReportQueryFilter)JsonModelCreateCore(ref reader, options);
+        TopItemsSummaryReportQueryFilter IJsonModel<TopItemsSummaryReportQueryFilter>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override CarbonEmissionQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual TopItemsSummaryReportQueryFilter JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TopItemsSummaryReportQueryFilter>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -112,93 +127,15 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
             {
                 return null;
             }
-            CarbonEmissionQueryReportType reportType = default;
-            CarbonEmissionQueryDateRange dateRange = default;
-            IList<string> subscriptionList = default;
-            IList<string> resourceGroupUrlList = default;
-            IList<ResourceType> resourceTypeList = default;
-            IList<AzureLocation> locationList = default;
-            IList<CarbonEmissionScope> carbonScopeList = default;
-            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
+            ReportTypeEnum reportType = default;
             CarbonEmissionCategoryType categoryType = default;
             int topItems = default;
+            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("reportType"u8))
                 {
-                    reportType = new CarbonEmissionQueryReportType(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("dateRange"u8))
-                {
-                    dateRange = CarbonEmissionQueryDateRange.DeserializeCarbonEmissionQueryDateRange(prop.Value, options);
-                    continue;
-                }
-                if (prop.NameEquals("subscriptionList"u8))
-                {
-                    List<string> array = new List<string>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
-                    }
-                    subscriptionList = array;
-                    continue;
-                }
-                if (prop.NameEquals("resourceGroupUrlList"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<string> array = new List<string>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        if (item.ValueKind == JsonValueKind.Null)
-                        {
-                            array.Add(null);
-                        }
-                        else
-                        {
-                            array.Add(item.GetString());
-                        }
-                    }
-                    resourceGroupUrlList = array;
-                    continue;
-                }
-                if (prop.NameEquals("resourceTypeList"u8))
-                {
-                    DeserializeResourceTypeList(prop, ref resourceTypeList);
-                    continue;
-                }
-                if (prop.NameEquals("locationList"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    List<AzureLocation> array = new List<AzureLocation>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(new AzureLocation(item.GetString()));
-                    }
-                    locationList = array;
-                    continue;
-                }
-                if (prop.NameEquals("carbonScopeList"u8))
-                {
-                    List<CarbonEmissionScope> array = new List<CarbonEmissionScope>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(new CarbonEmissionScope(item.GetString()));
-                    }
-                    carbonScopeList = array;
+                    reportType = new ReportTypeEnum(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("categoryType"u8))
@@ -216,17 +153,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TopItemsSummaryReportQueryFilter(
-                reportType,
-                dateRange,
-                subscriptionList ?? new ChangeTrackingList<string>(),
-                resourceGroupUrlList ?? new ChangeTrackingList<string>(),
-                resourceTypeList ?? new ChangeTrackingList<ResourceType>(),
-                locationList ?? new ChangeTrackingList<AzureLocation>(),
-                carbonScopeList ?? new ChangeTrackingList<CarbonEmissionScope>(),
-                additionalBinaryDataProperties,
-                categoryType,
-                topItems);
+            return new TopItemsSummaryReportQueryFilter(reportType, categoryType, topItems, additionalBinaryDataProperties);
         }
     }
 }

@@ -96,7 +96,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(RedactedText);
             writer.WritePropertyName("entities"u8);
             writer.WriteStartArray();
-            foreach (PiiEntity item in Entities)
+            foreach (PiiEntityWithTags item in Entities)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -152,7 +152,7 @@ namespace Azure.AI.Language.Text
             IList<DocumentWarning> warnings = default;
             DocumentStatistics statistics = default;
             string redactedText = default;
-            IList<PiiEntity> entities = default;
+            IList<PiiEntityWithTags> entities = default;
             DetectedLanguage detectedLanguage = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -188,10 +188,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("entities"u8))
                 {
-                    List<PiiEntity> array = new List<PiiEntity>();
+                    List<PiiEntityWithTags> array = new List<PiiEntityWithTags>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PiiEntity.DeserializePiiEntity(item, options));
+                        array.Add(PiiEntityWithTags.DeserializePiiEntityWithTags(item, options));
                     }
                     entities = array;
                     continue;
@@ -215,7 +215,7 @@ namespace Azure.AI.Language.Text
                 warnings ?? new ChangeTrackingList<DocumentWarning>(),
                 statistics,
                 redactedText,
-                entities ?? new ChangeTrackingList<PiiEntity>(),
+                entities ?? new ChangeTrackingList<PiiEntityWithTags>(),
                 detectedLanguage,
                 additionalBinaryDataProperties);
         }

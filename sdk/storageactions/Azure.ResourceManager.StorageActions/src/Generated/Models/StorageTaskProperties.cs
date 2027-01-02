@@ -27,23 +27,23 @@ namespace Azure.ResourceManager.StorageActions.Models
             Argument.AssertNotNull(description, nameof(description));
             Argument.AssertNotNull(action, nameof(action));
 
-            IsEnabled = isEnabled;
+            Enabled = isEnabled;
             Description = description;
             Action = action;
         }
 
         /// <summary> Initializes a new instance of <see cref="StorageTaskProperties"/>. </summary>
         /// <param name="taskVersion"> Storage task version. </param>
-        /// <param name="isEnabled"> Storage Task is enabled when set to true and disabled when set to false. </param>
+        /// <param name="enabled"> Storage Task is enabled when set to true and disabled when set to false. </param>
         /// <param name="description"> Text that describes the purpose of the storage task. </param>
         /// <param name="action"> The storage task action that is executed. </param>
         /// <param name="provisioningState"> Represents the provisioning state of the storage task. </param>
         /// <param name="creationTimeInUtc"> The creation date and time of the storage task in UTC. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageTaskProperties(long? taskVersion, bool isEnabled, string description, StorageTaskAction action, StorageTaskProvisioningState? provisioningState, DateTimeOffset? creationTimeInUtc, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StorageTaskProperties(long? taskVersion, bool enabled, string description, StorageTaskAction action, StorageTaskProvisioningState? provisioningState, DateTimeOffset? creationTimeInUtc, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TaskVersion = taskVersion;
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             Description = description;
             Action = action;
             ProvisioningState = provisioningState;
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.StorageActions.Models
         public long? TaskVersion { get; }
 
         /// <summary> Storage Task is enabled when set to true and disabled when set to false. </summary>
-        public bool IsEnabled { get; set; }
+        public bool Enabled { get; set; }
 
         /// <summary> Text that describes the purpose of the storage task. </summary>
         public string Description { get; set; }

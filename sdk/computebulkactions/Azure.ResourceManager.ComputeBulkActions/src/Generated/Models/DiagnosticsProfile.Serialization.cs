@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            ComputeBulkActionsBootDiagnostics bootDiagnostics = default;
+            BootDiagnostics bootDiagnostics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    bootDiagnostics = ComputeBulkActionsBootDiagnostics.DeserializeComputeBulkActionsBootDiagnostics(prop.Value, options);
+                    bootDiagnostics = BootDiagnostics.DeserializeBootDiagnostics(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

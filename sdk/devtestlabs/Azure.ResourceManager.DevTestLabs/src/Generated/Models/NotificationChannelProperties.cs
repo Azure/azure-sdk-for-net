@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="NotificationChannelProperties"/>. </summary>
         public NotificationChannelProperties()
         {
-            Events = new ChangeTrackingList<DevTestLabNotificationChannelEvent>();
+            Events = new ChangeTrackingList<Event>();
         }
 
         /// <summary> Initializes a new instance of <see cref="NotificationChannelProperties"/>. </summary>
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NotificationChannelProperties(Uri webHookUri, string emailRecipient, string notificationLocale, string description, IList<DevTestLabNotificationChannelEvent> events, DateTimeOffset? createdOn, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NotificationChannelProperties(string webHookUri, string emailRecipient, string notificationLocale, string description, IList<Event> events, DateTimeOffset? createdOn, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WebHookUri = webHookUri;
             EmailRecipient = emailRecipient;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The webhook URL to send notifications to. </summary>
-        public Uri WebHookUri { get; set; }
+        public string WebHookUri { get; set; }
 
         /// <summary> The email recipient to send notifications to (can be a list of semi-colon separated email addresses). </summary>
         public string EmailRecipient { get; set; }
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string Description { get; set; }
 
         /// <summary> The list of event for which this notification is enabled. </summary>
-        public IList<DevTestLabNotificationChannelEvent> Events { get; } = new ChangeTrackingList<DevTestLabNotificationChannelEvent>();
+        public IList<Event> Events { get; } = new ChangeTrackingList<Event>();
 
         /// <summary> The creation date of the notification channel. </summary>
         public DateTimeOffset? CreatedOn { get; }
@@ -68,6 +68,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

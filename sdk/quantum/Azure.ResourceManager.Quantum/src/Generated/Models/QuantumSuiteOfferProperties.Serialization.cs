@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.Quantum;
 
 namespace Azure.ResourceManager.Quantum.Models
@@ -93,7 +92,7 @@ namespace Azure.ResourceManager.Quantum.Models
             if (Optional.IsDefined(Quotas))
             {
                 writer.WritePropertyName("quotas"u8);
-                writer.WriteStringValue(Quotas.Value);
+                writer.WriteObjectValue(Quotas, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -142,7 +141,7 @@ namespace Azure.ResourceManager.Quantum.Models
             string companyName = default;
             string location = default;
             string description = default;
-            AzureLocation? quotas = default;
+            QuotaAllocations quotas = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -177,7 +176,7 @@ namespace Azure.ResourceManager.Quantum.Models
                     {
                         continue;
                     }
-                    quotas = new AzureLocation(prop.Value.GetString());
+                    quotas = QuotaAllocations.DeserializeQuotaAllocations(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

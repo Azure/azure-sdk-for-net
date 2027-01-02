@@ -94,16 +94,16 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("insights"u8);
                 writer.WriteStartArray();
-                foreach (SelfHelpDiagnosticInvocation item in Insights)
+                foreach (DiagnosticInvocation item in Insights)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(AcceptedOn))
+            if (options.Format != "W" && Optional.IsDefined(AcceptedAt))
             {
                 writer.WritePropertyName("acceptedAt"u8);
-                writer.WriteStringValue(AcceptedOn.Value, "O");
+                writer.WriteStringValue(AcceptedAt);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("diagnostics"u8);
                 writer.WriteStartArray();
-                foreach (SelfHelpDiagnosticInfo item in Diagnostics)
+                foreach (Diagnostic item in Diagnostics)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -163,10 +163,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 return null;
             }
             IDictionary<string, string> globalParameters = default;
-            IList<SelfHelpDiagnosticInvocation> insights = default;
-            DateTimeOffset? acceptedOn = default;
-            SelfHelpProvisioningState? provisioningState = default;
-            IReadOnlyList<SelfHelpDiagnosticInfo> diagnostics = default;
+            IList<DiagnosticInvocation> insights = default;
+            string acceptedAt = default;
+            DiagnosticProvisioningState? provisioningState = default;
+            IReadOnlyList<Diagnostic> diagnostics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,21 +197,17 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SelfHelpDiagnosticInvocation> array = new List<SelfHelpDiagnosticInvocation>();
+                    List<DiagnosticInvocation> array = new List<DiagnosticInvocation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SelfHelpDiagnosticInvocation.DeserializeSelfHelpDiagnosticInvocation(item, options));
+                        array.Add(DiagnosticInvocation.DeserializeDiagnosticInvocation(item, options));
                     }
                     insights = array;
                     continue;
                 }
                 if (prop.NameEquals("acceptedAt"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    acceptedOn = prop.Value.GetDateTimeOffset("O");
+                    acceptedAt = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -220,7 +216,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    provisioningState = new SelfHelpProvisioningState(prop.Value.GetString());
+                    provisioningState = new DiagnosticProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("diagnostics"u8))
@@ -229,10 +225,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SelfHelpDiagnosticInfo> array = new List<SelfHelpDiagnosticInfo>();
+                    List<Diagnostic> array = new List<Diagnostic>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SelfHelpDiagnosticInfo.DeserializeSelfHelpDiagnosticInfo(item, options));
+                        array.Add(Diagnostic.DeserializeDiagnostic(item, options));
                     }
                     diagnostics = array;
                     continue;
@@ -244,10 +240,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
             }
             return new DiagnosticResourceProperties(
                 globalParameters ?? new ChangeTrackingDictionary<string, string>(),
-                insights ?? new ChangeTrackingList<SelfHelpDiagnosticInvocation>(),
-                acceptedOn,
+                insights ?? new ChangeTrackingList<DiagnosticInvocation>(),
+                acceptedAt,
                 provisioningState,
-                diagnostics ?? new ChangeTrackingList<SelfHelpDiagnosticInfo>(),
+                diagnostics ?? new ChangeTrackingList<Diagnostic>(),
                 additionalBinaryDataProperties);
         }
     }

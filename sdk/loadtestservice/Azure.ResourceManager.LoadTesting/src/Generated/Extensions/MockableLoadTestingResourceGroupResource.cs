@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         {
         }
 
-        /// <summary> Gets a collection of LoadTestingResources in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of LoadTestingResources and their operations over a LoadTestingResource. </returns>
-        public virtual LoadTestingResourceCollection GetLoadTestingResources()
+        /// <summary> Gets a collection of LoadTestResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of LoadTestResources and their operations over a LoadTestResource. </returns>
+        public virtual LoadTestResourceCollection GetLoadTestResources()
         {
-            return GetCachedClient(client => new LoadTestingResourceCollection(client, Id));
+            return GetCachedClient(client => new LoadTestResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="loadTestName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="loadTestName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<LoadTestingResource>> GetLoadTestingResourceAsync(string loadTestName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LoadTestResource>> GetLoadTestResourceAsync(string loadTestName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(loadTestName, nameof(loadTestName));
 
-            return await GetLoadTestingResources().GetAsync(loadTestName, cancellationToken).ConfigureAwait(false);
+            return await GetLoadTestResources().GetAsync(loadTestName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="loadTestName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="loadTestName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<LoadTestingResource> GetLoadTestingResource(string loadTestName, CancellationToken cancellationToken = default)
+        public virtual Response<LoadTestResource> GetLoadTestResource(string loadTestName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(loadTestName, nameof(loadTestName));
 
-            return GetLoadTestingResources().Get(loadTestName, cancellationToken);
+            return GetLoadTestResources().Get(loadTestName, cancellationToken);
         }
     }
 }

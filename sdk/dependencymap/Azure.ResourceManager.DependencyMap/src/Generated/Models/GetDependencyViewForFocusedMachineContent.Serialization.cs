@@ -139,14 +139,14 @@ namespace Azure.ResourceManager.DependencyMap.Models
             {
                 return null;
             }
-            ResourceIdentifier focusedMachineId = default;
+            string focusedMachineId = default;
             DependencyMapVisualizationFilter filters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("focusedMachineId"u8))
                 {
-                    focusedMachineId = new ResourceIdentifier(prop.Value.GetString());
+                    focusedMachineId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("filters"u8))

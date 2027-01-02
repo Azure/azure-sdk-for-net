@@ -11,11 +11,11 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> Request to validate create order limit for current subscription. </summary>
-    public partial class CreateOrderLimitForSubscriptionValidationContent : DataBoxValidationInputContent
+    public partial class CreateOrderLimitForSubscriptionValidationContent : ValidationInputContent
     {
         /// <summary> Initializes a new instance of <see cref="CreateOrderLimitForSubscriptionValidationContent"/>. </summary>
         /// <param name="deviceType"> Device type to be used for the job. </param>
-        public CreateOrderLimitForSubscriptionValidationContent(DataBoxSkuName deviceType) : base(DataBoxValidationInputDiscriminator.ValidateCreateOrderLimit)
+        public CreateOrderLimitForSubscriptionValidationContent(DataBoxSkuName deviceType) : base(ValidationInputDiscriminator.ValidateCreateOrderLimit)
         {
             DeviceType = deviceType;
         }
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="deviceType"> Device type to be used for the job. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
-        internal CreateOrderLimitForSubscriptionValidationContent(DataBoxValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, DataBoxSkuName deviceType, DeviceModelName? model) : base(validationType, additionalBinaryDataProperties)
+        internal CreateOrderLimitForSubscriptionValidationContent(ValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, DataBoxSkuName deviceType, DeviceModelName? model) : base(validationType, additionalBinaryDataProperties)
         {
             DeviceType = deviceType;
             Model = model;

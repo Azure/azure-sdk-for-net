@@ -445,13 +445,13 @@ namespace Azure.ResourceManager.StorageActions
         /// <param name="filter"> Optional. When specified, it can be used to query using reporting properties. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="StorageTaskReportInstance"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<StorageTaskReportInstance> GetStorageTasksReportsAsync(int? maxpagesize = default, string filter = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<StorageTaskReportInstance> GetAllAsync(int? maxpagesize = default, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageTasksReport.GetStorageTasksReportsAsyncCollectionResultOfT(
+            return new StorageTasksReport.GetAllAsyncCollectionResultOfT(
                 _storageTasksReportRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -459,7 +459,7 @@ namespace Azure.ResourceManager.StorageActions
                 maxpagesize,
                 filter,
                 context,
-                "StorageTaskResource.GetStorageTasksReports");
+                "StorageTaskResource.GetAll");
         }
 
         /// <summary>
@@ -487,13 +487,13 @@ namespace Azure.ResourceManager.StorageActions
         /// <param name="filter"> Optional. When specified, it can be used to query using reporting properties. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="StorageTaskReportInstance"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<StorageTaskReportInstance> GetStorageTasksReports(int? maxpagesize = default, string filter = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<StorageTaskReportInstance> GetAll(int? maxpagesize = default, string filter = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageTasksReport.GetStorageTasksReportsCollectionResultOfT(
+            return new StorageTasksReport.GetAllCollectionResultOfT(
                 _storageTasksReportRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -501,7 +501,7 @@ namespace Azure.ResourceManager.StorageActions
                 maxpagesize,
                 filter,
                 context,
-                "StorageTaskResource.GetStorageTasksReports");
+                "StorageTaskResource.GetAll");
         }
 
         /// <summary>
@@ -527,21 +527,21 @@ namespace Azure.ResourceManager.StorageActions
         /// </summary>
         /// <param name="maxpagesize"> Optional, specifies the maximum number of Storage Task Assignment Resource IDs to be included in the list response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SubResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SubResource> GetStorageTaskAssignmentsAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Models.StorageTaskAssignment"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Models.StorageTaskAssignment> GetAllAsync(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageTaskAssignment.GetStorageTaskAssignmentsAsyncCollectionResultOfT(
+            return new StorageTaskAssignment.GetAllAsyncCollectionResultOfT(
                 _storageTaskAssignmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 maxpagesize,
                 context,
-                "StorageTaskResource.GetStorageTaskAssignments");
+                "StorageTaskResource.GetAll");
         }
 
         /// <summary>
@@ -567,21 +567,21 @@ namespace Azure.ResourceManager.StorageActions
         /// </summary>
         /// <param name="maxpagesize"> Optional, specifies the maximum number of Storage Task Assignment Resource IDs to be included in the list response. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SubResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SubResource> GetStorageTaskAssignments(int? maxpagesize = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Models.StorageTaskAssignment"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Models.StorageTaskAssignment> GetAll(int? maxpagesize = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new StorageTaskAssignment.GetStorageTaskAssignmentsCollectionResultOfT(
+            return new StorageTaskAssignment.GetAllCollectionResultOfT(
                 _storageTaskAssignmentRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 maxpagesize,
                 context,
-                "StorageTaskResource.GetStorageTaskAssignments");
+                "StorageTaskResource.GetAll");
         }
 
         /// <summary> Add a tag to the current resource. </summary>

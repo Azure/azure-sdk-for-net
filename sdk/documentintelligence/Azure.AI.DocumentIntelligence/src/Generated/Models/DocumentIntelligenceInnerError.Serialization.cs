@@ -83,10 +83,10 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("message"u8);
                 writer.WriteStringValue(Message);
             }
-            if (Optional.IsDefined(InnerError))
+            if (Optional.IsDefined(Innererror))
             {
                 writer.WritePropertyName("innererror"u8);
-                writer.WriteObjectValue(InnerError, options);
+                writer.WriteObjectValue(Innererror, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -132,7 +132,7 @@ namespace Azure.AI.DocumentIntelligence
             }
             string code = default;
             string message = default;
-            DocumentIntelligenceInnerError innerError = default;
+            DocumentIntelligenceInnerError innererror = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -152,7 +152,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    innerError = DeserializeDocumentIntelligenceInnerError(prop.Value, options);
+                    innererror = DeserializeDocumentIntelligenceInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -160,7 +160,7 @@ namespace Azure.AI.DocumentIntelligence
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DocumentIntelligenceInnerError(code, message, innerError, additionalBinaryDataProperties);
+            return new DocumentIntelligenceInnerError(code, message, innererror, additionalBinaryDataProperties);
         }
     }
 }

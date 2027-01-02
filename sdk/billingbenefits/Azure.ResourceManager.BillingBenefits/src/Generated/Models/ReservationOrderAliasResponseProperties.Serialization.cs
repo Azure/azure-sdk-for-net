@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.BillingBenefits;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
@@ -120,10 +119,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("quantity"u8);
                 writer.WriteNumberValue(Quantity.Value);
             }
-            if (Optional.IsDefined(IsRenewed))
+            if (Optional.IsDefined(Renew))
             {
                 writer.WritePropertyName("renew"u8);
-                writer.WriteBooleanValue(IsRenewed.Value);
+                writer.WriteBooleanValue(Renew.Value);
             }
             if (Optional.IsDefined(ReservedResourceType))
             {
@@ -183,16 +182,16 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string displayName = default;
-            ResourceIdentifier reservationOrderId = default;
-            BillingBenefitsProvisioningState? provisioningState = default;
-            ResourceIdentifier billingScopeId = default;
-            BillingBenefitsTerm? term = default;
-            BillingBenefitsBillingPlan? billingPlan = default;
-            BillingBenefitsAppliedScopeType? appliedScopeType = default;
-            BillingBenefitsAppliedScopeProperties appliedScopeProperties = default;
+            string reservationOrderId = default;
+            ProvisioningState? provisioningState = default;
+            string billingScopeId = default;
+            Term? term = default;
+            BillingPlan? billingPlan = default;
+            AppliedScopeType? appliedScopeType = default;
+            AppliedScopeProperties appliedScopeProperties = default;
             int? quantity = default;
-            bool? isRenewed = default;
-            BillingBenefitsReservedResourceType? reservedResourceType = default;
+            bool? renew = default;
+            ReservedResourceType? reservedResourceType = default;
             DateTimeOffset? reviewOn = default;
             ReservationOrderAliasResponsePropertiesReservedResourceProperties reservedResourceProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -205,11 +204,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 }
                 if (prop.NameEquals("reservationOrderId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    reservationOrderId = new ResourceIdentifier(prop.Value.GetString());
+                    reservationOrderId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -218,16 +213,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    provisioningState = new BillingBenefitsProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingScopeId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    billingScopeId = new ResourceIdentifier(prop.Value.GetString());
+                    billingScopeId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("term"u8))
@@ -236,7 +227,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    term = new BillingBenefitsTerm(prop.Value.GetString());
+                    term = new Term(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingPlan"u8))
@@ -245,7 +236,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    billingPlan = new BillingBenefitsBillingPlan(prop.Value.GetString());
+                    billingPlan = new BillingPlan(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("appliedScopeType"u8))
@@ -254,7 +245,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    appliedScopeType = new BillingBenefitsAppliedScopeType(prop.Value.GetString());
+                    appliedScopeType = new AppliedScopeType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("appliedScopeProperties"u8))
@@ -263,7 +254,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    appliedScopeProperties = BillingBenefitsAppliedScopeProperties.DeserializeBillingBenefitsAppliedScopeProperties(prop.Value, options);
+                    appliedScopeProperties = AppliedScopeProperties.DeserializeAppliedScopeProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("quantity"u8))
@@ -281,7 +272,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    isRenewed = prop.Value.GetBoolean();
+                    renew = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("reservedResourceType"u8))
@@ -290,7 +281,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    reservedResourceType = new BillingBenefitsReservedResourceType(prop.Value.GetString());
+                    reservedResourceType = new ReservedResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("reviewDateTime"u8))
@@ -326,7 +317,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 appliedScopeType,
                 appliedScopeProperties,
                 quantity,
-                isRenewed,
+                renew,
                 reservedResourceType,
                 reviewOn,
                 reservedResourceProperties,

@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> FileShareSnapshot properties. </summary>
     public partial class FileShareSnapshotProperties

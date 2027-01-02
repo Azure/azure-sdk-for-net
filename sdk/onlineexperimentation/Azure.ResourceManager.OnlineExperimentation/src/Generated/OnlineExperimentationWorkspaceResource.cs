@@ -677,11 +677,11 @@ namespace Azure.ResourceManager.OnlineExperimentation
             }
         }
 
-        /// <summary> Gets a collection of OnlineExperimentationPrivateEndpointConnections in the <see cref="OnlineExperimentationWorkspaceResource"/>. </summary>
-        /// <returns> An object representing collection of OnlineExperimentationPrivateEndpointConnections and their operations over a OnlineExperimentationPrivateEndpointConnectionResource. </returns>
-        public virtual OnlineExperimentationPrivateEndpointConnectionCollection GetOnlineExperimentationPrivateEndpointConnections()
+        /// <summary> Gets a collection of PrivateEndpointConnections in the <see cref="OnlineExperimentationWorkspaceResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateEndpointConnections and their operations over a PrivateEndpointConnectionResource. </returns>
+        public virtual PrivateEndpointConnectionCollection GetPrivateEndpointConnections()
         {
-            return GetCachedClient(client => new OnlineExperimentationPrivateEndpointConnectionCollection(client, Id));
+            return GetCachedClient(client => new PrivateEndpointConnectionCollection(client, Id));
         }
 
         /// <summary> Gets the private endpoint connection details for an online experimentation workspace resource. </summary>
@@ -690,11 +690,11 @@ namespace Azure.ResourceManager.OnlineExperimentation
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<OnlineExperimentationPrivateEndpointConnectionResource>> GetOnlineExperimentationPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetOnlineExperimentationPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets the private endpoint connection details for an online experimentation workspace resource. </summary>
@@ -703,31 +703,18 @@ namespace Azure.ResourceManager.OnlineExperimentation
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<OnlineExperimentationPrivateEndpointConnectionResource> GetOnlineExperimentationPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<PrivateEndpointConnectionResource> GetPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetOnlineExperimentationPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
+            return GetPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of OnlineExperimentationPrivateLinks in the <see cref="OnlineExperimentationWorkspaceResource"/>. </summary>
-        /// <returns> An object representing collection of OnlineExperimentationPrivateLinks and their operations over a OnlineExperimentationPrivateLinkResource. </returns>
-        public virtual OnlineExperimentationPrivateLinkCollection GetOnlineExperimentationPrivateLinks()
+        /// <summary> Gets a collection of PrivateLinkResources in the <see cref="OnlineExperimentationWorkspaceResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateLinkResources and their operations over a PrivateLinkResource. </returns>
+        public virtual PrivateLinkResourceCollection GetPrivateLinkResources()
         {
-            return GetCachedClient(client => new OnlineExperimentationPrivateLinkCollection(client, Id));
-        }
-
-        /// <summary> Gets a private link resource for an online experimentation workspace resource. </summary>
-        /// <param name="privateLinkResourceName"> The name of the PrivateLinkResource. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<OnlineExperimentationPrivateLinkResource>> GetOnlineExperimentationPrivateLinkAsync(string privateLinkResourceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
-
-            return await GetOnlineExperimentationPrivateLinks().GetAsync(privateLinkResourceName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new PrivateLinkResourceCollection(client, Id));
         }
 
         /// <summary> Gets a private link resource for an online experimentation workspace resource. </summary>
@@ -736,11 +723,24 @@ namespace Azure.ResourceManager.OnlineExperimentation
         /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<OnlineExperimentationPrivateLinkResource> GetOnlineExperimentationPrivateLink(string privateLinkResourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateLinkResource>> GetPrivateLinkResourceAsync(string privateLinkResourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
 
-            return GetOnlineExperimentationPrivateLinks().Get(privateLinkResourceName, cancellationToken);
+            return await GetPrivateLinkResources().GetAsync(privateLinkResourceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets a private link resource for an online experimentation workspace resource. </summary>
+        /// <param name="privateLinkResourceName"> The name of the PrivateLinkResource. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="privateLinkResourceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="privateLinkResourceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<PrivateLinkResource> GetPrivateLinkResource(string privateLinkResourceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(privateLinkResourceName, nameof(privateLinkResourceName));
+
+            return GetPrivateLinkResources().Get(privateLinkResourceName, cancellationToken);
         }
     }
 }

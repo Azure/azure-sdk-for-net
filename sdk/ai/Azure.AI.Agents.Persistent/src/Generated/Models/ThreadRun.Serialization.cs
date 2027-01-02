@@ -377,7 +377,7 @@ namespace Azure.AI.Agents.Persistent
             float? topP = default;
             int? maxPromptTokens = default;
             int? maxCompletionTokens = default;
-            Truncation truncationStrategy = default;
+            TruncationObject truncationStrategy = default;
             BinaryData toolChoice = default;
             BinaryData responseFormat = default;
             IReadOnlyDictionary<string, string> metadata = default;
@@ -552,7 +552,7 @@ namespace Azure.AI.Agents.Persistent
                         truncationStrategy = null;
                         continue;
                     }
-                    truncationStrategy = Truncation.DeserializeTruncation(prop.Value, options);
+                    truncationStrategy = TruncationObject.DeserializeTruncationObject(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tool_choice"u8))

@@ -24,19 +24,19 @@ namespace Azure.ResourceManager.DataBox.Models
         {
             Argument.AssertNotNull(deliverToDataCenterPackageDetails, nameof(deliverToDataCenterPackageDetails));
 
-            DeliverToDataCenterPackageDetails = deliverToDataCenterPackageDetails;
+            DeliverToDcPackageDetails = deliverToDataCenterPackageDetails;
         }
 
         /// <summary> Initializes a new instance of <see cref="MarkDevicesShippedContent"/>. </summary>
-        /// <param name="deliverToDataCenterPackageDetails"> Delivery package details. </param>
+        /// <param name="deliverToDcPackageDetails"> Delivery package details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MarkDevicesShippedContent(PackageCarrierInfo deliverToDataCenterPackageDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MarkDevicesShippedContent(PackageCarrierInfo deliverToDcPackageDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            DeliverToDataCenterPackageDetails = deliverToDataCenterPackageDetails;
+            DeliverToDcPackageDetails = deliverToDcPackageDetails;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Delivery package details. </summary>
-        public PackageCarrierInfo DeliverToDataCenterPackageDetails { get; }
+        public PackageCarrierInfo DeliverToDcPackageDetails { get; }
     }
 }

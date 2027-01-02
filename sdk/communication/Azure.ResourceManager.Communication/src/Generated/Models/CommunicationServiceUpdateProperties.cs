@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="publicNetworkAccess"> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </param>
         /// <param name="disableLocalAuth"> Disable local authentication for the CommunicationService. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CommunicationServiceUpdateProperties(IList<string> linkedDomains, CommunicationPublicNetworkAccess? publicNetworkAccess, bool? disableLocalAuth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CommunicationServiceUpdateProperties(IList<string> linkedDomains, PublicNetworkAccess? publicNetworkAccess, bool? disableLocalAuth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             LinkedDomains = linkedDomains;
             PublicNetworkAccess = publicNetworkAccess;
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </summary>
         [WirePath("publicNetworkAccess")]
-        public CommunicationPublicNetworkAccess? PublicNetworkAccess { get; set; }
+        public PublicNetworkAccess? PublicNetworkAccess { get; set; }
 
         /// <summary> Disable local authentication for the CommunicationService. </summary>
         [WirePath("disableLocalAuth")]

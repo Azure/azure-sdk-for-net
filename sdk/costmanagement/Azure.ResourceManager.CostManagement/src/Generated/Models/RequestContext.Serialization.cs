@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 return null;
             }
             string requestScope = default;
-            GenerateCostDetailsReportContent requestBody = default;
+            GenerateCostDetailsReportRequestDefinition requestBody = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    requestBody = GenerateCostDetailsReportContent.DeserializeGenerateCostDetailsReportContent(prop.Value, options);
+                    requestBody = GenerateCostDetailsReportRequestDefinition.DeserializeGenerateCostDetailsReportRequestDefinition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

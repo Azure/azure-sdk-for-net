@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 throw new FormatException($"The model {nameof(SignalRTlsSettings)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsClientCertEnabled))
+            if (Optional.IsDefined(ClientCertEnabled))
             {
                 writer.WritePropertyName("clientCertEnabled"u8);
-                writer.WriteBooleanValue(IsClientCertEnabled.Value);
+                writer.WriteBooleanValue(ClientCertEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            bool? isClientCertEnabled = default;
+            bool? clientCertEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    isClientCertEnabled = prop.Value.GetBoolean();
+                    clientCertEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SignalRTlsSettings(isClientCertEnabled, additionalBinaryDataProperties);
+            return new SignalRTlsSettings(clientCertEnabled, additionalBinaryDataProperties);
         }
     }
 }

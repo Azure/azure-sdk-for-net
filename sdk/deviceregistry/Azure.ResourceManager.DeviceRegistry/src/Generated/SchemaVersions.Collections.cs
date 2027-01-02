@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DeviceRegistry
 {
     internal partial class SchemaVersions
     {
-        internal partial class GetBySchemaCollectionResultOfT : Pageable<DeviceRegistrySchemaVersionData>
+        internal partial class GetBySchemaCollectionResultOfT : Pageable<SchemaVersionData>
         {
             private readonly SchemaVersions _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySchemaCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DeviceRegistrySchemaVersionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SchemaVersionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -62,9 +62,9 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    DeviceRegistrySchemaVersionListResult result = DeviceRegistrySchemaVersionListResult.FromResponse(response);
+                    SchemaVersionListResult result = SchemaVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DeviceRegistrySchemaVersionData>.FromValues((IReadOnlyList<DeviceRegistrySchemaVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SchemaVersionData>.FromValues((IReadOnlyList<SchemaVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             }
         }
 
-        internal partial class GetBySchemaAsyncCollectionResultOfT : AsyncPageable<DeviceRegistrySchemaVersionData>
+        internal partial class GetBySchemaAsyncCollectionResultOfT : AsyncPageable<SchemaVersionData>
         {
             private readonly SchemaVersions _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySchemaAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DeviceRegistrySchemaVersionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SchemaVersionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DeviceRegistrySchemaVersionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SchemaVersionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    DeviceRegistrySchemaVersionListResult result = DeviceRegistrySchemaVersionListResult.FromResponse(response);
+                    SchemaVersionListResult result = SchemaVersionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DeviceRegistrySchemaVersionData>.FromValues((IReadOnlyList<DeviceRegistrySchemaVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SchemaVersionData>.FromValues((IReadOnlyList<SchemaVersionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

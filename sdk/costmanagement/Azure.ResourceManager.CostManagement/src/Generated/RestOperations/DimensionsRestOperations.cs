@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetDimensionsRequest(string scope, string filter, string expand, string skiptoken, int? top, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(string scope, string filter, string expand, string skiptoken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextGetDimensionsRequest(Uri nextPage, string scope, string filter, string expand, string skiptoken, int? top, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, string scope, string filter, string expand, string skiptoken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateByExternalCloudProviderTypeDimensionsRequest(string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context)
+        internal HttpMessage CreateByExternalCloudProviderTypeRequest(string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextByExternalCloudProviderTypeDimensionsRequest(Uri nextPage, string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context)
+        internal HttpMessage CreateNextByExternalCloudProviderTypeRequest(Uri nextPage, string externalCloudProviderType, string externalCloudProviderId, string filter, string expand, string skiptoken, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> The private endpoint connection status. </summary>
     public readonly partial struct MapsPrivateEndpointServiceConnectionStatus : IEquatable<MapsPrivateEndpointServiceConnectionStatus>

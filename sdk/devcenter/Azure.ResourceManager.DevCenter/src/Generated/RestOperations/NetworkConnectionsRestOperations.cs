@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.DevCenter
             return message;
         }
 
-        internal HttpMessage CreateGetOutboundEnvironmentEndpointsRequest(Guid subscriptionId, string resourceGroupName, string networkConnectionName, int? top, RequestContext context)
+        internal HttpMessage CreateGetOutboundNetworkDependenciesEndpointsRequest(Guid subscriptionId, string resourceGroupName, string networkConnectionName, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -258,7 +258,7 @@ namespace Azure.ResourceManager.DevCenter
             return message;
         }
 
-        internal HttpMessage CreateNextGetOutboundEnvironmentEndpointsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string networkConnectionName, int? top, RequestContext context)
+        internal HttpMessage CreateNextGetOutboundNetworkDependenciesEndpointsRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string networkConnectionName, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

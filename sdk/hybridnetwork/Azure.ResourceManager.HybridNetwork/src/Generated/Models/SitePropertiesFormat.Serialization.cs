@@ -83,17 +83,17 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 writer.WritePropertyName("nfvis"u8);
                 writer.WriteStartArray();
-                foreach (NfviDetails item in Nfvis)
+                foreach (NFVIs item in Nfvis)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(ReferencedSiteNetworkServices))
+            if (options.Format != "W" && Optional.IsCollectionDefined(SiteNetworkServiceReferences))
             {
                 writer.WritePropertyName("siteNetworkServiceReferences"u8);
                 writer.WriteStartArray();
-                foreach (ReferencedResourceById item in ReferencedSiteNetworkServices)
+                foreach (ReferencedResource item in SiteNetworkServiceReferences)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -142,8 +142,8 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 return null;
             }
             ProvisioningState? provisioningState = default;
-            IList<NfviDetails> nfvis = default;
-            IReadOnlyList<ReferencedResourceById> referencedSiteNetworkServices = default;
+            IList<NFVIs> nfvis = default;
+            IReadOnlyList<ReferencedResource> siteNetworkServiceReferences = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -162,10 +162,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    List<NfviDetails> array = new List<NfviDetails>();
+                    List<NFVIs> array = new List<NFVIs>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NfviDetails.DeserializeNfviDetails(item, options));
+                        array.Add(NFVIs.DeserializeNFVIs(item, options));
                     }
                     nfvis = array;
                     continue;
@@ -176,12 +176,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    List<ReferencedResourceById> array = new List<ReferencedResourceById>();
+                    List<ReferencedResource> array = new List<ReferencedResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReferencedResourceById.DeserializeReferencedResourceById(item, options));
+                        array.Add(ReferencedResource.DeserializeReferencedResource(item, options));
                     }
-                    referencedSiteNetworkServices = array;
+                    siteNetworkServiceReferences = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SitePropertiesFormat(provisioningState, nfvis ?? new ChangeTrackingList<NfviDetails>(), referencedSiteNetworkServices ?? new ChangeTrackingList<ReferencedResourceById>(), additionalBinaryDataProperties);
+            return new SitePropertiesFormat(provisioningState, nfvis ?? new ChangeTrackingList<NFVIs>(), siteNetworkServiceReferences ?? new ChangeTrackingList<ReferencedResource>(), additionalBinaryDataProperties);
         }
     }
 }

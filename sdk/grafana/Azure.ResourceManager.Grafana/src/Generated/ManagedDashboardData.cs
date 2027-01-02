@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.Grafana
         internal ManagedDashboardProperties Properties { get; set; }
 
         /// <summary> Provisioning state of the resource. </summary>
-        public GrafanaProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

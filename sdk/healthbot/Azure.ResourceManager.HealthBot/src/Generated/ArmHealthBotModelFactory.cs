@@ -57,17 +57,6 @@ namespace Azure.ResourceManager.HealthBot.Models
             return new HealthBotProperties(provisioningState, botManagementPortalLink, keyVaultProperties, accessControlMethod, default);
         }
 
-        /// <summary> Properties of the key vault. </summary>
-        /// <param name="keyName"> The name of the key vault key. </param>
-        /// <param name="keyVersion"> The version of the key vault key. </param>
-        /// <param name="keyVaultUri"> The Uri of the key vault. </param>
-        /// <param name="userIdentity"> The user assigned identity (ARM resource id) that has access to the key. </param>
-        /// <returns> A new <see cref="Models.HealthBotKeyVaultProperties"/> instance for mocking. </returns>
-        public static HealthBotKeyVaultProperties HealthBotKeyVaultProperties(string keyName = default, string keyVersion = default, Uri keyVaultUri = default, string userIdentity = default)
-        {
-            return new HealthBotKeyVaultProperties(keyName, keyVersion, keyVaultUri, userIdentity, default);
-        }
-
         /// <summary> The resource model definition representing SKU. </summary>
         /// <param name="name"> The name of the Azure Health Bot SKU. </param>
         /// <returns> A new <see cref="Models.HealthBotSku"/> instance for mocking. </returns>

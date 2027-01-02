@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.Purview.Models
                 writer.WritePropertyName("privateEndpoint"u8);
                 writer.WriteObjectValue(PrivateEndpoint, options);
             }
-            if (Optional.IsDefined(ConnectionState))
+            if (Optional.IsDefined(PrivateLinkServiceConnectionState))
             {
                 writer.WritePropertyName("privateLinkServiceConnectionState"u8);
-                writer.WriteObjectValue(ConnectionState, options);
+                writer.WriteObjectValue(PrivateLinkServiceConnectionState, options);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Purview.Models
                 return null;
             }
             PrivateEndpoint privateEndpoint = default;
-            PurviewPrivateLinkServiceConnectionState connectionState = default;
+            PurviewPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default;
             string provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.Purview.Models
                     {
                         continue;
                     }
-                    connectionState = PurviewPrivateLinkServiceConnectionState.DeserializePurviewPrivateLinkServiceConnectionState(prop.Value, options);
+                    privateLinkServiceConnectionState = PurviewPrivateLinkServiceConnectionState.DeserializePurviewPrivateLinkServiceConnectionState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Purview.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PrivateEndpointConnectionProperties(privateEndpoint, connectionState, provisioningState, additionalBinaryDataProperties);
+            return new PrivateEndpointConnectionProperties(privateEndpoint, privateLinkServiceConnectionState, provisioningState, additionalBinaryDataProperties);
         }
     }
 }

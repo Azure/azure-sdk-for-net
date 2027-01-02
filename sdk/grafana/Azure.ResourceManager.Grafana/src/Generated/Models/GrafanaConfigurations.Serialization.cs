@@ -141,10 +141,10 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            GrafanaSmtpSettings smtp = default;
-            GrafanaSnapshotsSettings snapshots = default;
-            GrafanaUserSettings users = default;
-            GrafanaSecuritySettings security = default;
+            Smtp smtp = default;
+            Snapshots snapshots = default;
+            Users users = default;
+            Security security = default;
             UnifiedAlertingScreenshots unifiedAlertingScreenshots = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    smtp = GrafanaSmtpSettings.DeserializeGrafanaSmtpSettings(prop.Value, options);
+                    smtp = Smtp.DeserializeSmtp(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("snapshots"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    snapshots = GrafanaSnapshotsSettings.DeserializeGrafanaSnapshotsSettings(prop.Value, options);
+                    snapshots = Snapshots.DeserializeSnapshots(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("users"u8))
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    users = GrafanaUserSettings.DeserializeGrafanaUserSettings(prop.Value, options);
+                    users = Users.DeserializeUsers(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("security"u8))
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    security = GrafanaSecuritySettings.DeserializeGrafanaSecuritySettings(prop.Value, options);
+                    security = Security.DeserializeSecurity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("unifiedAlertingScreenshots"u8))

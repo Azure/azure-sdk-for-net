@@ -13,7 +13,7 @@ namespace Azure.Provisioning.MySql
     /// <summary> Maintenance policy of a server. </summary>
     internal partial class MaintenancePolicy : ProvisionableConstruct
     {
-        private BicepValue<MySqlFlexibleServerPatchStrategy> _patchStrategy;
+        private BicepValue<PatchStrategy> _patchStrategy;
 
         /// <summary> Creates a new MaintenancePolicy. </summary>
         public MaintenancePolicy()
@@ -21,7 +21,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the PatchStrategy. </summary>
-        public BicepValue<MySqlFlexibleServerPatchStrategy> PatchStrategy
+        public BicepValue<PatchStrategy> PatchStrategy
         {
             get
             {
@@ -39,7 +39,7 @@ namespace Azure.Provisioning.MySql
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _patchStrategy = DefineProperty<MySqlFlexibleServerPatchStrategy>(nameof(PatchStrategy), new string[] { "patchStrategy" });
+            _patchStrategy = DefineProperty<PatchStrategy>(nameof(PatchStrategy), new string[] { "patchStrategy" });
             DefineAdditionalProperties();
         }
 

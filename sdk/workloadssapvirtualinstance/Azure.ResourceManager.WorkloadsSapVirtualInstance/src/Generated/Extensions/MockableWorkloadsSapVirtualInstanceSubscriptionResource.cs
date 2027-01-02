@@ -22,7 +22,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
     public partial class MockableWorkloadsSapVirtualInstanceSubscriptionResource : ArmResource
     {
         private ClientDiagnostics _sapVirtualInstancesClientDiagnostics;
-        private SapVirtualInstances _sapVirtualInstancesRestClient;
+        private SAPVirtualInstances _sapVirtualInstancesRestClient;
 
         /// <summary> Initializes a new instance of MockableWorkloadsSapVirtualInstanceSubscriptionResource for mocking. </summary>
         protected MockableWorkloadsSapVirtualInstanceSubscriptionResource()
@@ -36,10 +36,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         {
         }
 
-        private ClientDiagnostics SapVirtualInstancesClientDiagnostics => _sapVirtualInstancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics SAPVirtualInstancesClientDiagnostics => _sapVirtualInstancesClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private SapVirtualInstances SapVirtualInstancesRestClient => _sapVirtualInstancesRestClient ??= new SapVirtualInstances(
-            SapVirtualInstancesClientDiagnostics,
+        private SAPVirtualInstances SAPVirtualInstancesRestClient => _sapVirtualInstancesRestClient ??= new SAPVirtualInstances(
+            SAPVirtualInstancesClientDiagnostics,
             Pipeline,
             Diagnostics.ApplicationId,
             Endpoint,
@@ -64,14 +64,14 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SapVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SapVirtualInstanceResource> GetSapVirtualInstancesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SAPVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SAPVirtualInstanceResource> GetSAPVirtualInstancesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstances.GetBySubscriptionAsyncCollectionResultOfT(SapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances"), data => new SapVirtualInstanceResource(Client, data));
+            return new AsyncPageableWrapper<SAPVirtualInstanceData, SAPVirtualInstanceResource>(new SAPVirtualInstances.GetBySubscriptionAsyncCollectionResultOfT(SAPVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSAPVirtualInstances"), data => new SAPVirtualInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -92,14 +92,14 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SapVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SapVirtualInstanceResource> GetSapVirtualInstances(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SAPVirtualInstanceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SAPVirtualInstanceResource> GetSAPVirtualInstances(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<SapVirtualInstanceData, SapVirtualInstanceResource>(new SapVirtualInstances.GetBySubscriptionCollectionResultOfT(SapVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapVirtualInstances"), data => new SapVirtualInstanceResource(Client, data));
+            return new PageableWrapper<SAPVirtualInstanceData, SAPVirtualInstanceResource>(new SAPVirtualInstances.GetBySubscriptionCollectionResultOfT(SAPVirtualInstancesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSAPVirtualInstances"), data => new SAPVirtualInstanceResource(Client, data));
         }
 
         /// <summary>
@@ -123,11 +123,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SapSizingRecommendationResult>> GetSizingRecommendationsSapVirtualInstanceAsync(AzureLocation location, SapSizingRecommendationContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SAPSizingRecommendationResult>> GetSizingRecommendationsAsync(AzureLocation location, SAPSizingRecommendationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendationsSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendations");
             scope.Start();
             try
             {
@@ -135,9 +135,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetSizingRecommendationsSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapSizingRecommendationContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetSizingRecommendationsRequest(Guid.Parse(Id.SubscriptionId), location, SAPSizingRecommendationContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SapSizingRecommendationResult> response = Response.FromValue(SapSizingRecommendationResult.FromResponse(result), result);
+                Response<SAPSizingRecommendationResult> response = Response.FromValue(SAPSizingRecommendationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -172,11 +172,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SapSizingRecommendationResult> GetSizingRecommendationsSapVirtualInstance(AzureLocation location, SapSizingRecommendationContent content, CancellationToken cancellationToken = default)
+        public virtual Response<SAPSizingRecommendationResult> GetSizingRecommendations(AzureLocation location, SAPSizingRecommendationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendationsSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSizingRecommendations");
             scope.Start();
             try
             {
@@ -184,9 +184,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetSizingRecommendationsSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapSizingRecommendationContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetSizingRecommendationsRequest(Guid.Parse(Id.SubscriptionId), location, SAPSizingRecommendationContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SapSizingRecommendationResult> response = Response.FromValue(SapSizingRecommendationResult.FromResponse(result), result);
+                Response<SAPSizingRecommendationResult> response = Response.FromValue(SAPSizingRecommendationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -221,11 +221,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SapSupportedResourceSkusResult>> GetSapSupportedSkuSapVirtualInstanceAsync(AzureLocation location, SapSupportedSkusContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SAPSupportedResourceSkusResult>> GetSapSupportedSkuAsync(AzureLocation location, SAPSupportedSkusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSkuSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSku");
             scope.Start();
             try
             {
@@ -233,9 +233,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetSapSupportedSkuSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapSupportedSkusContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetSapSupportedSkuRequest(Guid.Parse(Id.SubscriptionId), location, SAPSupportedSkusContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SapSupportedResourceSkusResult> response = Response.FromValue(SapSupportedResourceSkusResult.FromResponse(result), result);
+                Response<SAPSupportedResourceSkusResult> response = Response.FromValue(SAPSupportedResourceSkusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -270,11 +270,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SapSupportedResourceSkusResult> GetSapSupportedSkuSapVirtualInstance(AzureLocation location, SapSupportedSkusContent content, CancellationToken cancellationToken = default)
+        public virtual Response<SAPSupportedResourceSkusResult> GetSapSupportedSku(AzureLocation location, SAPSupportedSkusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSkuSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetSapSupportedSku");
             scope.Start();
             try
             {
@@ -282,9 +282,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetSapSupportedSkuSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapSupportedSkusContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetSapSupportedSkuRequest(Guid.Parse(Id.SubscriptionId), location, SAPSupportedSkusContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SapSupportedResourceSkusResult> response = Response.FromValue(SapSupportedResourceSkusResult.FromResponse(result), result);
+                Response<SAPSupportedResourceSkusResult> response = Response.FromValue(SAPSupportedResourceSkusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -319,11 +319,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SapDiskConfigurationsResult>> GetDiskConfigurationsSapVirtualInstanceAsync(AzureLocation location, SapDiskConfigurationsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SAPDiskConfigurationsResult>> GetDiskConfigurationsAsync(AzureLocation location, SAPDiskConfigurationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurationsSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurations");
             scope.Start();
             try
             {
@@ -331,9 +331,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetDiskConfigurationsSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapDiskConfigurationsContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetDiskConfigurationsRequest(Guid.Parse(Id.SubscriptionId), location, SAPDiskConfigurationsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SapDiskConfigurationsResult> response = Response.FromValue(SapDiskConfigurationsResult.FromResponse(result), result);
+                Response<SAPDiskConfigurationsResult> response = Response.FromValue(SAPDiskConfigurationsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -368,11 +368,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SapDiskConfigurationsResult> GetDiskConfigurationsSapVirtualInstance(AzureLocation location, SapDiskConfigurationsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<SAPDiskConfigurationsResult> GetDiskConfigurations(AzureLocation location, SAPDiskConfigurationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurationsSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetDiskConfigurations");
             scope.Start();
             try
             {
@@ -380,9 +380,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetDiskConfigurationsSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapDiskConfigurationsContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetDiskConfigurationsRequest(Guid.Parse(Id.SubscriptionId), location, SAPDiskConfigurationsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SapDiskConfigurationsResult> response = Response.FromValue(SapDiskConfigurationsResult.FromResponse(result), result);
+                Response<SAPDiskConfigurationsResult> response = Response.FromValue(SAPDiskConfigurationsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -417,11 +417,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<SapAvailabilityZoneDetailsResult>> GetAvailabilityZoneDetailsSapVirtualInstanceAsync(AzureLocation location, SapAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SAPAvailabilityZoneDetailsResult>> GetAvailabilityZoneDetailsAsync(AzureLocation location, SAPAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetailsSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetails");
             scope.Start();
             try
             {
@@ -429,9 +429,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapAvailabilityZoneDetailsContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsRequest(Guid.Parse(Id.SubscriptionId), location, SAPAvailabilityZoneDetailsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<SapAvailabilityZoneDetailsResult> response = Response.FromValue(SapAvailabilityZoneDetailsResult.FromResponse(result), result);
+                Response<SAPAvailabilityZoneDetailsResult> response = Response.FromValue(SAPAvailabilityZoneDetailsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -466,11 +466,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<SapAvailabilityZoneDetailsResult> GetAvailabilityZoneDetailsSapVirtualInstance(AzureLocation location, SapAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<SAPAvailabilityZoneDetailsResult> GetAvailabilityZoneDetails(AzureLocation location, SAPAvailabilityZoneDetailsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = SapVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetailsSapVirtualInstance");
+            using DiagnosticScope scope = SAPVirtualInstancesClientDiagnostics.CreateScope("MockableWorkloadsSapVirtualInstanceSubscriptionResource.GetAvailabilityZoneDetails");
             scope.Start();
             try
             {
@@ -478,9 +478,9 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = SapVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsSapVirtualInstanceRequest(Guid.Parse(Id.SubscriptionId), location, SapAvailabilityZoneDetailsContent.ToRequestContent(content), context);
+                HttpMessage message = SAPVirtualInstancesRestClient.CreateGetAvailabilityZoneDetailsRequest(Guid.Parse(Id.SubscriptionId), location, SAPAvailabilityZoneDetailsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<SapAvailabilityZoneDetailsResult> response = Response.FromValue(SapAvailabilityZoneDetailsResult.FromResponse(result), result);
+                Response<SAPAvailabilityZoneDetailsResult> response = Response.FromValue(SAPAvailabilityZoneDetailsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

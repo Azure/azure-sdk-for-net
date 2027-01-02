@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a project. </summary>
-    internal partial class ProjectProperties : ProjectUpdateProperties
+    public partial class ProjectProperties : ProjectUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="ProjectProperties"/>. </summary>
         public ProjectProperties()
@@ -34,16 +33,16 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="devCenterUri"> The URI of the Dev Center resource this project is associated with. </param>
-        internal ProjectProperties(ResourceIdentifier devCenterId, string description, int? maxDevBoxesPerUser, string displayName, ProjectCatalogSettings catalogSettings, DevCenterProjectCustomizationSettings customizationSettings, DevCenterDevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings, AzureAiServicesSettings azureAiServicesSettings, DevCenterServerlessGpuSessionsSettings serverlessGpuSessionsSettings, WorkspaceStorageSettings workspaceStorageSettings, IList<DevCenterAssignedGroup> assignedGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState, Uri devCenterUri) : base(devCenterId, description, maxDevBoxesPerUser, displayName, catalogSettings, customizationSettings, devBoxScheduleDeleteSettings, azureAiServicesSettings, serverlessGpuSessionsSettings, workspaceStorageSettings, assignedGroups, additionalBinaryDataProperties)
+        internal ProjectProperties(string devCenterId, string description, int? maxDevBoxesPerUser, string displayName, ProjectCatalogSettings catalogSettings, ProjectCustomizationSettings customizationSettings, DevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings, AzureAiServicesSettings azureAiServicesSettings, ServerlessGpuSessionsSettings serverlessGpuSessionsSettings, WorkspaceStorageSettings workspaceStorageSettings, IList<AssignedGroup> assignedGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState, string devCenterUri) : base(devCenterId, description, maxDevBoxesPerUser, displayName, catalogSettings, customizationSettings, devBoxScheduleDeleteSettings, azureAiServicesSettings, serverlessGpuSessionsSettings, workspaceStorageSettings, assignedGroups, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DevCenterUri = devCenterUri;
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The URI of the Dev Center resource this project is associated with. </summary>
-        public Uri DevCenterUri { get; }
+        public string DevCenterUri { get; }
     }
 }

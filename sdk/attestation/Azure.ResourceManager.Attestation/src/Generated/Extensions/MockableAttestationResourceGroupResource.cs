@@ -10,8 +10,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Attestation;
+using Azure.ResourceManager.Attestation.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Attestation.Mocking
@@ -19,6 +21,9 @@ namespace Azure.ResourceManager.Attestation.Mocking
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableAttestationResourceGroupResource : ArmResource
     {
+        private ClientDiagnostics _attestationProvidersClientDiagnostics;
+        private AttestationProviders _attestationProvidersRestClient;
+
         /// <summary> Initializes a new instance of MockableAttestationResourceGroupResource for mocking. </summary>
         protected MockableAttestationResourceGroupResource()
         {
@@ -30,6 +35,10 @@ namespace Azure.ResourceManager.Attestation.Mocking
         internal MockableAttestationResourceGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics AttestationProvidersClientDiagnostics => _attestationProvidersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Attestation.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private AttestationProviders AttestationProvidersRestClient => _attestationProvidersRestClient ??= new AttestationProviders(AttestationProvidersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2021-06-01");
 
         /// <summary> Gets a collection of AttestationProviders in the <see cref="ResourceGroupResource"/>. </summary>
         /// <returns> An object representing collection of AttestationProviders and their operations over a AttestationProviderResource. </returns>
@@ -94,6 +103,94 @@ namespace Azure.ResourceManager.Attestation.Mocking
             Argument.AssertNotNullOrEmpty(providerName, nameof(providerName));
 
             return GetAttestationProviders().Get(providerName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Returns attestation providers list in a resource group.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Attestation/attestationProviders. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AttestationProviders_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-06-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        public virtual async Task<Response<AttestationProviderListResult>> GetByResourceGroupAsync(CancellationToken cancellationToken = default)
+        {
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationResourceGroupResource.GetByResourceGroup");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AttestationProvidersRestClient.CreateGetByResourceGroupRequest(Id.SubscriptionId, Id.ResourceGroupName, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<AttestationProviderListResult> response = Response.FromValue(AttestationProviderListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Returns attestation providers list in a resource group.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Attestation/attestationProviders. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AttestationProviders_ListByResourceGroup. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2021-06-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        public virtual Response<AttestationProviderListResult> GetByResourceGroup(CancellationToken cancellationToken = default)
+        {
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationResourceGroupResource.GetByResourceGroup");
+            scope.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AttestationProvidersRestClient.CreateGetByResourceGroupRequest(Id.SubscriptionId, Id.ResourceGroupName, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<AttestationProviderListResult> response = Response.FromValue(AttestationProviderListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
     }
 }

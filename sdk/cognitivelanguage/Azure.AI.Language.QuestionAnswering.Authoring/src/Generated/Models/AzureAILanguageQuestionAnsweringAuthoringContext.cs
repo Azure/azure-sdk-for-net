@@ -31,7 +31,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
     [ModelReaderWriterBuildable(typeof(QuestionAnsweringAuthoringProjectDeploymentJobState))]
     [ModelReaderWriterBuildable(typeof(QuestionAnsweringAuthoringUpdateQnasJobState))]
     [ModelReaderWriterBuildable(typeof(QuestionAnsweringAuthoringUpdateSourcesJobState))]
-    [ModelReaderWriterBuildable(typeof(QuestionAnsweringProject))]
+    [ModelReaderWriterBuildable(typeof(QuestionAnsweringProjectMetadata))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(RetrieveQnaRecord))]
     [ModelReaderWriterBuildable(typeof(SuggestedQuestion))]

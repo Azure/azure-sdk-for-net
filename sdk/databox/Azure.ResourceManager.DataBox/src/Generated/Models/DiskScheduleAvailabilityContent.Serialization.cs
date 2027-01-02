@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.DataBox.Models
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("expectedDataSizeInTeraBytes"u8);
-            writer.WriteNumberValue(ExpectedDataSizeInTerabytes);
+            writer.WriteNumberValue(ExpectedDataSizeInTeraBytes);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.DataBox.Models
             string country = default;
             DeviceModelName? model = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            int expectedDataSizeInTerabytes = default;
+            int expectedDataSizeInTeraBytes = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("storageLocation"u8))
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
                 if (prop.NameEquals("expectedDataSizeInTeraBytes"u8))
                 {
-                    expectedDataSizeInTerabytes = prop.Value.GetInt32();
+                    expectedDataSizeInTeraBytes = prop.Value.GetInt32();
                     continue;
                 }
                 if (options.Format != "W")
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 country,
                 model,
                 additionalBinaryDataProperties,
-                expectedDataSizeInTerabytes);
+                expectedDataSizeInTeraBytes);
         }
     }
 }

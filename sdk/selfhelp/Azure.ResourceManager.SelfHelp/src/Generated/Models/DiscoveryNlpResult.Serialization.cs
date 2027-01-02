@@ -15,7 +15,7 @@ using Azure.ResourceManager.SelfHelp;
 namespace Azure.ResourceManager.SelfHelp.Models
 {
     /// <summary> Successfully fetched list of solution metadata. </summary>
-    internal partial class DiscoveryNlpResult : IJsonModel<DiscoveryNlpResult>
+    public partial class DiscoveryNlpResult : IJsonModel<DiscoveryNlpResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (SolutionNlpMetadata item in Value)
+                foreach (SolutionNlpMetadataResource item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 return null;
             }
-            IList<SolutionNlpMetadata> value = default;
+            IList<SolutionNlpMetadataResource> value = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,10 +144,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SolutionNlpMetadata> array = new List<SolutionNlpMetadata>();
+                    List<SolutionNlpMetadataResource> array = new List<SolutionNlpMetadataResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SolutionNlpMetadata.DeserializeSolutionNlpMetadata(item, options));
+                        array.Add(SolutionNlpMetadataResource.DeserializeSolutionNlpMetadataResource(item, options));
                     }
                     value = array;
                     continue;
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DiscoveryNlpResult(value ?? new ChangeTrackingList<SolutionNlpMetadata>(), additionalBinaryDataProperties);
+            return new DiscoveryNlpResult(value ?? new ChangeTrackingList<SolutionNlpMetadataResource>(), additionalBinaryDataProperties);
         }
     }
 }

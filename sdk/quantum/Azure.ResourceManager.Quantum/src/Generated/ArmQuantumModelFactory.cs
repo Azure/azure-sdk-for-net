@@ -20,21 +20,21 @@ namespace Azure.ResourceManager.Quantum.Models
 
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.WorkspaceNameAvailabilityContent"/> instance for mocking. </returns>
-        public static WorkspaceNameAvailabilityContent WorkspaceNameAvailabilityContent(string name = default, ResourceType? resourceType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new WorkspaceNameAvailabilityContent(name, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.WorkspaceNameAvailabilityResult"/> instance for mocking. </returns>
-        public static WorkspaceNameAvailabilityResult WorkspaceNameAvailabilityResult(bool? isNameAvailable = default, WorkspaceNameUnavailableReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new WorkspaceNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <summary> The resource proxy definition object for Quantum Workspace. </summary>
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="properties"> Gets or sets the properties. Define quantum workspace's specific properties. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Quantum.QuantumWorkspaceData"/> instance for mocking. </returns>
-        public static QuantumWorkspaceData QuantumWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, QuantumWorkspaceProperties properties = default, ManagedServiceIdentity identity = default)
+        public static QuantumWorkspaceData QuantumWorkspaceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WorkspaceResourceProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -69,23 +69,23 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="storageAccount"> ARM Resource Id of the storage account associated with this workspace. </param>
         /// <param name="workspaceKind"> Whether this workspace is V1 or V2. </param>
         /// <param name="endpointUri"> The URI of the workspace endpoint. </param>
-        /// <param name="isApiKeyEnabled"> Indicator of enablement of the Quantum workspace Api keys. </param>
+        /// <param name="apiKeyEnabled"> Indicator of enablement of the Quantum workspace Api keys. </param>
         /// <param name="managedOnBehalfOfMoboBrokerResources"> Managed-On-Behalf-Of broker resources. </param>
         /// <param name="managedStorageAccount"> ARM Resource Id of the managed storage account associated with this workspace. </param>
-        /// <returns> A new <see cref="Models.QuantumWorkspaceProperties"/> instance for mocking. </returns>
-        public static QuantumWorkspaceProperties QuantumWorkspaceProperties(IEnumerable<QuantumProvider> providers = default, WorkspaceUsableStatus? usable = default, ProviderProvisioningStatus? provisioningState = default, ResourceIdentifier storageAccount = default, QuantumWorkspaceKind? workspaceKind = default, Uri endpointUri = default, bool? isApiKeyEnabled = default, IEnumerable<MoboBrokerInfo> managedOnBehalfOfMoboBrokerResources = default, ResourceIdentifier managedStorageAccount = default)
+        /// <returns> A new <see cref="Models.WorkspaceResourceProperties"/> instance for mocking. </returns>
+        public static WorkspaceResourceProperties WorkspaceResourceProperties(IEnumerable<Provider> providers = default, UsableStatus? usable = default, WorkspaceProvisioningStatus? provisioningState = default, ResourceIdentifier storageAccount = default, WorkspaceKind? workspaceKind = default, string endpointUri = default, bool? apiKeyEnabled = default, IEnumerable<MoboBrokerResource> managedOnBehalfOfMoboBrokerResources = default, ResourceIdentifier managedStorageAccount = default)
         {
-            providers ??= new ChangeTrackingList<QuantumProvider>();
+            providers ??= new ChangeTrackingList<Provider>();
 
-            return new QuantumWorkspaceProperties(
-                (providers ?? new ChangeTrackingList<QuantumProvider>()).ToList(),
+            return new WorkspaceResourceProperties(
+                (providers ?? new ChangeTrackingList<Provider>()).ToList(),
                 usable,
                 provisioningState,
                 storageAccount,
                 workspaceKind,
                 endpointUri,
-                isApiKeyEnabled,
-                managedOnBehalfOfMoboBrokerResources is null ? default : new ManagedOnBehalfOfConfiguration((managedOnBehalfOfMoboBrokerResources ?? new ChangeTrackingList<MoboBrokerInfo>()).ToList(), default),
+                apiKeyEnabled,
+                managedOnBehalfOfMoboBrokerResources is null ? default : new ManagedOnBehalfOfConfiguration((managedOnBehalfOfMoboBrokerResources ?? new ChangeTrackingList<MoboBrokerResource>()).ToList(), default),
                 managedStorageAccount,
                 default);
         }
@@ -98,10 +98,10 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="provisioningState"> Provisioning status field. </param>
         /// <param name="resourceUsageId"> Id to track resource usage for the provider. </param>
         /// <param name="quotas"> Quota allocations associated with this provider. Available only for special providers. </param>
-        /// <returns> A new <see cref="Models.QuantumProvider"/> instance for mocking. </returns>
-        public static QuantumProvider QuantumProvider(string providerId = default, string providerSku = default, Uri instanceUri = default, string applicationName = default, QuantumProvisioningStatus? provisioningState = default, string resourceUsageId = default, QuantumQuotaAllocations quotas = default)
+        /// <returns> A new <see cref="Models.Provider"/> instance for mocking. </returns>
+        public static Provider Provider(string providerId = default, string providerSku = default, string instanceUri = default, string applicationName = default, ProviderStatus? provisioningState = default, string resourceUsageId = default, QuotaAllocations quotas = default)
         {
-            return new QuantumProvider(
+            return new Provider(
                 providerId,
                 providerSku,
                 instanceUri,
@@ -115,18 +115,18 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <summary> Quota allocations with each field representing different quota type. </summary>
         /// <param name="standardMinutesLifetime"> Lifetime limit for standard priority jobs execution in minutes. </param>
         /// <param name="highMinutesLifetime"> Lifetime limit for high priority jobs execution in minutes. </param>
-        /// <returns> A new <see cref="Models.QuantumQuotaAllocations"/> instance for mocking. </returns>
-        public static QuantumQuotaAllocations QuantumQuotaAllocations(int standardMinutesLifetime = default, int? highMinutesLifetime = default)
+        /// <returns> A new <see cref="Models.QuotaAllocations"/> instance for mocking. </returns>
+        public static QuotaAllocations QuotaAllocations(int standardMinutesLifetime = default, int? highMinutesLifetime = default)
         {
-            return new QuantumQuotaAllocations(standardMinutesLifetime, highMinutesLifetime, default);
+            return new QuotaAllocations(standardMinutesLifetime, highMinutesLifetime, default);
         }
 
         /// <summary> Managed-On-Behalf-Of broker resource. This resource is created by the Resource Provider to manage some resources on behalf of the user. </summary>
         /// <param name="id"> Resource identifier of a Managed-On-Behalf-Of broker resource. </param>
-        /// <returns> A new <see cref="Models.MoboBrokerInfo"/> instance for mocking. </returns>
-        public static MoboBrokerInfo MoboBrokerInfo(ResourceIdentifier id = default)
+        /// <returns> A new <see cref="Models.MoboBrokerResource"/> instance for mocking. </returns>
+        public static MoboBrokerResource MoboBrokerResource(ResourceIdentifier id = default)
         {
-            return new MoboBrokerInfo(id, default);
+            return new MoboBrokerResource(id, default);
         }
 
         /// <summary> The type used for updating tags in QuantumWorkspace resources. </summary>
@@ -140,16 +140,16 @@ namespace Azure.ResourceManager.Quantum.Models
         }
 
         /// <summary> Result of list Api keys and connection strings. </summary>
-        /// <param name="isApiKeyEnabled"> Indicator of enablement of the Quantum workspace Api keys. </param>
+        /// <param name="apiKeyEnabled"> Indicator of enablement of the Quantum workspace Api keys. </param>
         /// <param name="primaryKey"> The quantum workspace primary api key. </param>
         /// <param name="secondaryKey"> The quantum workspace secondary api key. </param>
         /// <param name="primaryConnectionString"> The connection string of the primary api key. </param>
         /// <param name="secondaryConnectionString"> The connection string of the secondary api key. </param>
-        /// <returns> A new <see cref="Models.WorkspaceKeyListResult"/> instance for mocking. </returns>
-        public static WorkspaceKeyListResult WorkspaceKeyListResult(bool? isApiKeyEnabled = default, WorkspaceApiKey primaryKey = default, WorkspaceApiKey secondaryKey = default, string primaryConnectionString = default, string secondaryConnectionString = default)
+        /// <returns> A new <see cref="Models.ListKeysResult"/> instance for mocking. </returns>
+        public static ListKeysResult ListKeysResult(bool? apiKeyEnabled = default, ApiKey primaryKey = default, ApiKey secondaryKey = default, string primaryConnectionString = default, string secondaryConnectionString = default)
         {
-            return new WorkspaceKeyListResult(
-                isApiKeyEnabled,
+            return new ListKeysResult(
+                apiKeyEnabled,
                 primaryKey,
                 secondaryKey,
                 primaryConnectionString,
@@ -160,20 +160,20 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <summary> Azure quantum workspace Api key details. </summary>
         /// <param name="createdOn"> The creation time of the api key. </param>
         /// <param name="key"> The Api key. </param>
-        /// <returns> A new <see cref="Models.WorkspaceApiKey"/> instance for mocking. </returns>
-        public static WorkspaceApiKey WorkspaceApiKey(DateTimeOffset? createdOn = default, string key = default)
+        /// <returns> A new <see cref="Models.ApiKey"/> instance for mocking. </returns>
+        public static ApiKey ApiKey(DateTimeOffset? createdOn = default, string key = default)
         {
-            return new WorkspaceApiKey(createdOn, key, default);
+            return new ApiKey(createdOn, key, default);
         }
 
         /// <summary> List of api keys to be generated. </summary>
         /// <param name="keys"> A list of api key names. </param>
-        /// <returns> A new <see cref="Models.WorkspaceApiKeys"/> instance for mocking. </returns>
-        public static WorkspaceApiKeys WorkspaceApiKeys(IEnumerable<WorkspaceKeyType> keys = default)
+        /// <returns> A new <see cref="Models.ApiKeys"/> instance for mocking. </returns>
+        public static ApiKeys ApiKeys(IEnumerable<KeyType> keys = default)
         {
-            keys ??= new ChangeTrackingList<WorkspaceKeyType>();
+            keys ??= new ChangeTrackingList<KeyType>();
 
-            return new WorkspaceApiKeys((keys ?? new ChangeTrackingList<WorkspaceKeyType>()).ToList(), default);
+            return new ApiKeys((keys ?? new ChangeTrackingList<KeyType>()).ToList(), default);
         }
 
         /// <summary> A Quantum Suite Offer that is available to a subscription. </summary>
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="description"> Description of the offer. </param>
         /// <param name="quotas"> Quota allocations associated with this offer. </param>
         /// <returns> A new <see cref="Models.QuantumSuiteOfferProperties"/> instance for mocking. </returns>
-        public static QuantumSuiteOfferProperties QuantumSuiteOfferProperties(string providerId = default, string providerName = default, string companyName = default, string location = default, string description = default, AzureLocation? quotas = default)
+        public static QuantumSuiteOfferProperties QuantumSuiteOfferProperties(string providerId = default, string providerName = default, string companyName = default, string location = default, string description = default, QuotaAllocations quotas = default)
         {
             return new QuantumSuiteOfferProperties(
                 providerId,
@@ -218,10 +218,10 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="id"> Unique provider's id. </param>
         /// <param name="name"> Provider's display name. </param>
         /// <param name="properties"> Provider properties. </param>
-        /// <returns> A new <see cref="Models.QuantumProviderOffer"/> instance for mocking. </returns>
-        public static QuantumProviderOffer QuantumProviderOffer(string id = default, string name = default, QuantumProviderOfferProperties properties = default)
+        /// <returns> A new <see cref="Models.ProviderDescription"/> instance for mocking. </returns>
+        public static ProviderDescription ProviderDescription(string id = default, string name = default, ProviderProperties properties = default)
         {
-            return new QuantumProviderOffer(id, name, properties, default);
+            return new ProviderDescription(id, name, properties, default);
         }
 
         /// <summary> Provider properties. </summary>
@@ -235,44 +235,44 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="skus"> The list of skus available from this provider. </param>
         /// <param name="quotaDimensions"> The list of quota dimensions from the provider. </param>
         /// <param name="pricingDimensions"> The list of pricing dimensions from the provider. </param>
-        /// <returns> A new <see cref="Models.QuantumProviderOfferProperties"/> instance for mocking. </returns>
-        public static QuantumProviderOfferProperties QuantumProviderOfferProperties(string description = default, string providerType = default, string company = default, string defaultEndpoint = default, ProviderAadInfo aad = default, ProviderApplicationInfo managedApplication = default, IEnumerable<ProviderTargetDescription> targets = default, IEnumerable<ProviderSkuDescription> skus = default, IEnumerable<QuantumQuotaDimension> quotaDimensions = default, IEnumerable<ProviderPricingDimension> pricingDimensions = default)
+        /// <returns> A new <see cref="Models.ProviderProperties"/> instance for mocking. </returns>
+        public static ProviderProperties ProviderProperties(string description = default, string providerType = default, string company = default, string defaultEndpoint = default, ProviderPropertiesAad aad = default, ProviderPropertiesManagedApplication managedApplication = default, IEnumerable<TargetDescription> targets = default, IEnumerable<SkuDescription> skus = default, IEnumerable<QuotaDimension> quotaDimensions = default, IEnumerable<PricingDimension> pricingDimensions = default)
         {
-            targets ??= new ChangeTrackingList<ProviderTargetDescription>();
-            skus ??= new ChangeTrackingList<ProviderSkuDescription>();
-            quotaDimensions ??= new ChangeTrackingList<QuantumQuotaDimension>();
-            pricingDimensions ??= new ChangeTrackingList<ProviderPricingDimension>();
+            targets ??= new ChangeTrackingList<TargetDescription>();
+            skus ??= new ChangeTrackingList<SkuDescription>();
+            quotaDimensions ??= new ChangeTrackingList<QuotaDimension>();
+            pricingDimensions ??= new ChangeTrackingList<PricingDimension>();
 
-            return new QuantumProviderOfferProperties(
+            return new ProviderProperties(
                 description,
                 providerType,
                 company,
                 defaultEndpoint,
                 aad,
                 managedApplication,
-                (targets ?? new ChangeTrackingList<ProviderTargetDescription>()).ToList(),
-                (skus ?? new ChangeTrackingList<ProviderSkuDescription>()).ToList(),
-                (quotaDimensions ?? new ChangeTrackingList<QuantumQuotaDimension>()).ToList(),
-                (pricingDimensions ?? new ChangeTrackingList<ProviderPricingDimension>()).ToList(),
+                (targets ?? new ChangeTrackingList<TargetDescription>()).ToList(),
+                (skus ?? new ChangeTrackingList<SkuDescription>()).ToList(),
+                (quotaDimensions ?? new ChangeTrackingList<QuotaDimension>()).ToList(),
+                (pricingDimensions ?? new ChangeTrackingList<PricingDimension>()).ToList(),
                 default);
         }
 
         /// <summary> Azure Active Directory info. </summary>
         /// <param name="applicationId"> Provider's application id. </param>
         /// <param name="tenantId"> Provider's tenant id. </param>
-        /// <returns> A new <see cref="Models.ProviderAadInfo"/> instance for mocking. </returns>
-        public static ProviderAadInfo ProviderAadInfo(string applicationId = default, Guid? tenantId = default)
+        /// <returns> A new <see cref="Models.ProviderPropertiesAad"/> instance for mocking. </returns>
+        public static ProviderPropertiesAad ProviderPropertiesAad(string applicationId = default, string tenantId = default)
         {
-            return new ProviderAadInfo(applicationId, tenantId, default);
+            return new ProviderPropertiesAad(applicationId, tenantId, default);
         }
 
         /// <summary> Provider's Managed-Application info. </summary>
         /// <param name="publisherId"> Provider's publisher id. </param>
         /// <param name="offerId"> Provider's offer id. </param>
-        /// <returns> A new <see cref="Models.ProviderApplicationInfo"/> instance for mocking. </returns>
-        public static ProviderApplicationInfo ProviderApplicationInfo(string publisherId = default, string offerId = default)
+        /// <returns> A new <see cref="Models.ProviderPropertiesManagedApplication"/> instance for mocking. </returns>
+        public static ProviderPropertiesManagedApplication ProviderPropertiesManagedApplication(string publisherId = default, string offerId = default)
         {
-            return new ProviderApplicationInfo(publisherId, offerId, default);
+            return new ProviderPropertiesManagedApplication(publisherId, offerId, default);
         }
 
         /// <summary> Information about a Target. A target is the component that can process a specific type of Job. </summary>
@@ -284,14 +284,14 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="numQubits"> The qubit number. </param>
         /// <param name="targetProfile"> Target QIR profile. </param>
         /// <param name="metadata"> The metadata of this target. </param>
-        /// <returns> A new <see cref="Models.ProviderTargetDescription"/> instance for mocking. </returns>
-        public static ProviderTargetDescription ProviderTargetDescription(string id = default, string name = default, string description = default, IEnumerable<string> acceptedDataFormats = default, IEnumerable<string> acceptedContentEncodings = default, int? numQubits = default, string targetProfile = default, IReadOnlyDictionary<string, BinaryData> metadata = default)
+        /// <returns> A new <see cref="Models.TargetDescription"/> instance for mocking. </returns>
+        public static TargetDescription TargetDescription(string id = default, string name = default, string description = default, IEnumerable<string> acceptedDataFormats = default, IEnumerable<string> acceptedContentEncodings = default, int? numQubits = default, string targetProfile = default, IReadOnlyDictionary<string, BinaryData> metadata = default)
         {
             acceptedDataFormats ??= new ChangeTrackingList<string>();
             acceptedContentEncodings ??= new ChangeTrackingList<string>();
             metadata ??= new ChangeTrackingDictionary<string, BinaryData>();
 
-            return new ProviderTargetDescription(
+            return new TargetDescription(
                 id,
                 name,
                 description,
@@ -313,14 +313,14 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="targets"> The list of targets available for this sku. </param>
         /// <param name="quotaDimensions"> The list of quota dimensions for this sku. </param>
         /// <param name="pricingDetails"> The list of pricing details for the sku. </param>
-        /// <returns> A new <see cref="Models.ProviderSkuDescription"/> instance for mocking. </returns>
-        public static ProviderSkuDescription ProviderSkuDescription(string id = default, string name = default, string version = default, string description = default, Uri restrictedAccessUri = default, bool? autoAdd = default, IEnumerable<string> targets = default, IEnumerable<QuantumQuotaDimension> quotaDimensions = default, IEnumerable<QuantumPricingDetail> pricingDetails = default)
+        /// <returns> A new <see cref="Models.SkuDescription"/> instance for mocking. </returns>
+        public static SkuDescription SkuDescription(string id = default, string name = default, string version = default, string description = default, string restrictedAccessUri = default, bool? autoAdd = default, IEnumerable<string> targets = default, IEnumerable<QuotaDimension> quotaDimensions = default, IEnumerable<PricingDetail> pricingDetails = default)
         {
             targets ??= new ChangeTrackingList<string>();
-            quotaDimensions ??= new ChangeTrackingList<QuantumQuotaDimension>();
-            pricingDetails ??= new ChangeTrackingList<QuantumPricingDetail>();
+            quotaDimensions ??= new ChangeTrackingList<QuotaDimension>();
+            pricingDetails ??= new ChangeTrackingList<PricingDetail>();
 
-            return new ProviderSkuDescription(
+            return new SkuDescription(
                 id,
                 name,
                 version,
@@ -328,8 +328,8 @@ namespace Azure.ResourceManager.Quantum.Models
                 restrictedAccessUri,
                 autoAdd,
                 (targets ?? new ChangeTrackingList<string>()).ToList(),
-                (quotaDimensions ?? new ChangeTrackingList<QuantumQuotaDimension>()).ToList(),
-                (pricingDetails ?? new ChangeTrackingList<QuantumPricingDetail>()).ToList(),
+                (quotaDimensions ?? new ChangeTrackingList<QuotaDimension>()).ToList(),
+                (pricingDetails ?? new ChangeTrackingList<PricingDetail>()).ToList(),
                 default);
         }
 
@@ -342,10 +342,10 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="description"> A description about this quota dimension. </param>
         /// <param name="unit"> The standard unit of measurement used for this quota dimension. </param>
         /// <param name="unitPlural"> The standard unit of measurement used for this quota dimension in plural form. </param>
-        /// <returns> A new <see cref="Models.QuantumQuotaDimension"/> instance for mocking. </returns>
-        public static QuantumQuotaDimension QuantumQuotaDimension(string id = default, string scope = default, string period = default, float? quota = default, string name = default, string description = default, string unit = default, string unitPlural = default)
+        /// <returns> A new <see cref="Models.QuotaDimension"/> instance for mocking. </returns>
+        public static QuotaDimension QuotaDimension(string id = default, string scope = default, string period = default, float? quota = default, string name = default, string description = default, string unit = default, string unitPlural = default)
         {
-            return new QuantumQuotaDimension(
+            return new QuotaDimension(
                 id,
                 scope,
                 period,
@@ -360,19 +360,19 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <summary> Detailed pricing information for an sku. </summary>
         /// <param name="id"> Unique id for this pricing information. </param>
         /// <param name="value"> The unit cost of this sku. </param>
-        /// <returns> A new <see cref="Models.QuantumPricingDetail"/> instance for mocking. </returns>
-        public static QuantumPricingDetail QuantumPricingDetail(string id = default, string value = default)
+        /// <returns> A new <see cref="Models.PricingDetail"/> instance for mocking. </returns>
+        public static PricingDetail PricingDetail(string id = default, string value = default)
         {
-            return new QuantumPricingDetail(id, value, default);
+            return new PricingDetail(id, value, default);
         }
 
         /// <summary> Information about pricing dimension. </summary>
         /// <param name="id"> Unique id of this pricing dimension. </param>
         /// <param name="name"> The display name of this pricing dimension. </param>
-        /// <returns> A new <see cref="Models.ProviderPricingDimension"/> instance for mocking. </returns>
-        public static ProviderPricingDimension ProviderPricingDimension(string id = default, string name = default)
+        /// <returns> A new <see cref="Models.PricingDimension"/> instance for mocking. </returns>
+        public static PricingDimension PricingDimension(string id = default, string name = default)
         {
-            return new ProviderPricingDimension(id, name, default);
+            return new PricingDimension(id, name, default);
         }
     }
 }

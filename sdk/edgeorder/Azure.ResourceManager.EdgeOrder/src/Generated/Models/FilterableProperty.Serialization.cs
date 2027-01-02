@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 throw new FormatException($"The model {nameof(FilterableProperty)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(SupportedFilterType.ToString());
+            writer.WriteStringValue(Type.ToString());
             writer.WritePropertyName("supportedValues"u8);
             writer.WriteStartArray();
             foreach (string item in SupportedValues)
@@ -135,14 +135,14 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            SupportedFilterType supportedFilterType = default;
+            SupportedFilterTypes @type = default;
             IList<string> supportedValues = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    supportedFilterType = new SupportedFilterType(prop.Value.GetString());
+                    @type = new SupportedFilterTypes(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("supportedValues"u8))
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FilterableProperty(supportedFilterType, supportedValues ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new FilterableProperty(@type, supportedValues ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -38,21 +38,21 @@ namespace Azure.ResourceManager.Nginx
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="NginxDeploymentApiKeyResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="NginxDeploymentApiKeyResponseResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNginxArmClient.GetNginxDeploymentApiKeyResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNginxArmClient.GetNginxDeploymentApiKeyResponseResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="NginxDeploymentApiKeyResource"/> object. </returns>
-        public static NginxDeploymentApiKeyResource GetNginxDeploymentApiKeyResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NginxDeploymentApiKeyResponseResource"/> object. </returns>
+        public static NginxDeploymentApiKeyResponseResource GetNginxDeploymentApiKeyResponseResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableNginxArmClient(client).GetNginxDeploymentApiKeyResource(id);
+            return GetMockableNginxArmClient(client).GetNginxDeploymentApiKeyResponseResource(id);
         }
 
         /// <summary>
@@ -92,21 +92,21 @@ namespace Azure.ResourceManager.Nginx
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="NginxConfigurationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="NginxConfigurationResponseResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableNginxArmClient.GetNginxConfigurationResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableNginxArmClient.GetNginxConfigurationResponseResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="NginxConfigurationResource"/> object. </returns>
-        public static NginxConfigurationResource GetNginxConfigurationResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NginxConfigurationResponseResource"/> object. </returns>
+        public static NginxConfigurationResponseResource GetNginxConfigurationResponseResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableNginxArmClient(client).GetNginxConfigurationResource(id);
+            return GetMockableNginxArmClient(client).GetNginxConfigurationResponseResource(id);
         }
 
         /// <summary>

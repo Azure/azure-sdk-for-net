@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
 
         /// <summary> Initializes a new instance of <see cref="MonitoredResourceListResult"/>. </summary>
         /// <param name="value"> The MonitoredResource items on this page. </param>
-        internal MonitoredResourceListResult(IEnumerable<DynatraceMonitoredResourceDetails> value)
+        internal MonitoredResourceListResult(IEnumerable<MonitoredResource> value)
         {
             Value = value.ToList();
         }
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <param name="value"> The MonitoredResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitoredResourceListResult(IList<DynatraceMonitoredResourceDetails> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MonitoredResourceListResult(IList<MonitoredResource> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
         }
 
         /// <summary> The MonitoredResource items on this page. </summary>
-        public IList<DynatraceMonitoredResourceDetails> Value { get; }
+        public IList<MonitoredResource> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

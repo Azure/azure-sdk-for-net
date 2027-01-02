@@ -49,14 +49,14 @@ namespace Azure.AI.Agents.Persistent
         /// <summary> Creates a new run for an agent thread. </summary>
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="assistantId"> The ID of the agent that should run the thread. </param>
-        /// <param name="overrideModelName"> The overridden model name that the agent should use to run the thread. </param>
-        /// <param name="overrideInstructions"> The overridden system instructions that the agent should use to run the thread. </param>
+        /// <param name="model"> The overridden model name that the agent should use to run the thread. </param>
+        /// <param name="instructions"> The overridden system instructions that the agent should use to run the thread. </param>
         /// <param name="additionalInstructions">
         /// Additional instructions to append at the end of the instructions for the run. This is useful for modifying the behavior
         /// on a per-run basis without overriding other instructions.
         /// </param>
         /// <param name="additionalMessages"> Adds additional messages to the thread before creating the run. </param>
-        /// <param name="overrideTools"> The overridden list of enabled tools that the agent should use to run the thread. </param>
+        /// <param name="tools"> The overridden list of enabled tools that the agent should use to run the thread. </param>
         /// <param name="toolResources"> The overridden enabled tool resources that the agent should use to run the thread. </param>
         /// <param name="stream">
         /// If `true`, returns a stream of events that happen during the Run as server-sent events,
@@ -93,16 +93,21 @@ namespace Azure.AI.Agents.Persistent
         /// to fetch the file search result content.
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="assistantId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="assistantId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<ThreadRun> InternalCreateRun(string threadId, string assistantId, string overrideModelName = default, string overrideInstructions = default, string additionalInstructions = default, IEnumerable<ThreadMessageOptions> additionalMessages = default, IEnumerable<ToolDefinition> overrideTools = default, ToolResources toolResources = default, bool? stream = default, float? temperature = default, float? topP = default, int? maxPromptTokens = default, int? maxCompletionTokens = default, Truncation truncationStrategy = default, BinaryData toolChoice = default, BinaryData responseFormat = default, bool? parallelToolCalls = default, IDictionary<string, string> metadata = default, IEnumerable<RunAdditionalFieldList> include = default, CancellationToken cancellationToken = default)
+        public virtual Response<ThreadRun> CreateRun(string threadId, string assistantId, string model = default, string instructions = default, string additionalInstructions = default, IEnumerable<ThreadMessageOptions> additionalMessages = default, IEnumerable<ToolDefinition> tools = default, ToolResources toolResources = default, bool? stream = default, float? temperature = default, float? topP = default, int? maxPromptTokens = default, int? maxCompletionTokens = default, TruncationObject truncationStrategy = default, BinaryData toolChoice = default, BinaryData responseFormat = default, bool? parallelToolCalls = default, IDictionary<string, string> metadata = default, IEnumerable<RunAdditionalFieldList> include = default, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+            Argument.AssertNotNullOrEmpty(assistantId, nameof(assistantId));
+
             CreateRunContent spreadModel = new CreateRunContent(
                 assistantId,
-                overrideModelName,
-                overrideInstructions,
+                model,
+                instructions,
                 additionalInstructions,
                 additionalMessages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(),
-                overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
                 toolResources,
                 stream,
                 temperature,
@@ -115,21 +120,21 @@ namespace Azure.AI.Agents.Persistent
                 parallelToolCalls,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = InternalCreateRun(threadId, spreadModel, include, cancellationToken.ToRequestContext());
+            Response result = CreateRun(threadId, spreadModel, include, cancellationToken.ToRequestContext());
             return Response.FromValue((ThreadRun)result, result);
         }
 
         /// <summary> Creates a new run for an agent thread. </summary>
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="assistantId"> The ID of the agent that should run the thread. </param>
-        /// <param name="overrideModelName"> The overridden model name that the agent should use to run the thread. </param>
-        /// <param name="overrideInstructions"> The overridden system instructions that the agent should use to run the thread. </param>
+        /// <param name="model"> The overridden model name that the agent should use to run the thread. </param>
+        /// <param name="instructions"> The overridden system instructions that the agent should use to run the thread. </param>
         /// <param name="additionalInstructions">
         /// Additional instructions to append at the end of the instructions for the run. This is useful for modifying the behavior
         /// on a per-run basis without overriding other instructions.
         /// </param>
         /// <param name="additionalMessages"> Adds additional messages to the thread before creating the run. </param>
-        /// <param name="overrideTools"> The overridden list of enabled tools that the agent should use to run the thread. </param>
+        /// <param name="tools"> The overridden list of enabled tools that the agent should use to run the thread. </param>
         /// <param name="toolResources"> The overridden enabled tool resources that the agent should use to run the thread. </param>
         /// <param name="stream">
         /// If `true`, returns a stream of events that happen during the Run as server-sent events,
@@ -166,16 +171,21 @@ namespace Azure.AI.Agents.Persistent
         /// to fetch the file search result content.
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> or <paramref name="assistantId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> or <paramref name="assistantId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<ThreadRun>> InternalCreateRunAsync(string threadId, string assistantId, string overrideModelName = default, string overrideInstructions = default, string additionalInstructions = default, IEnumerable<ThreadMessageOptions> additionalMessages = default, IEnumerable<ToolDefinition> overrideTools = default, ToolResources toolResources = default, bool? stream = default, float? temperature = default, float? topP = default, int? maxPromptTokens = default, int? maxCompletionTokens = default, Truncation truncationStrategy = default, BinaryData toolChoice = default, BinaryData responseFormat = default, bool? parallelToolCalls = default, IDictionary<string, string> metadata = default, IEnumerable<RunAdditionalFieldList> include = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ThreadRun>> CreateRunAsync(string threadId, string assistantId, string model = default, string instructions = default, string additionalInstructions = default, IEnumerable<ThreadMessageOptions> additionalMessages = default, IEnumerable<ToolDefinition> tools = default, ToolResources toolResources = default, bool? stream = default, float? temperature = default, float? topP = default, int? maxPromptTokens = default, int? maxCompletionTokens = default, TruncationObject truncationStrategy = default, BinaryData toolChoice = default, BinaryData responseFormat = default, bool? parallelToolCalls = default, IDictionary<string, string> metadata = default, IEnumerable<RunAdditionalFieldList> include = default, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+            Argument.AssertNotNullOrEmpty(assistantId, nameof(assistantId));
+
             CreateRunContent spreadModel = new CreateRunContent(
                 assistantId,
-                overrideModelName,
-                overrideInstructions,
+                model,
+                instructions,
                 additionalInstructions,
                 additionalMessages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(),
-                overrideTools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
+                tools?.ToList() as IList<ToolDefinition> ?? new ChangeTrackingList<ToolDefinition>(),
                 toolResources,
                 stream,
                 temperature,
@@ -188,7 +198,7 @@ namespace Azure.AI.Agents.Persistent
                 parallelToolCalls,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-            Response result = await InternalCreateRunAsync(threadId, spreadModel, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            Response result = await CreateRunAsync(threadId, spreadModel, include, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((ThreadRun)result, result);
         }
 

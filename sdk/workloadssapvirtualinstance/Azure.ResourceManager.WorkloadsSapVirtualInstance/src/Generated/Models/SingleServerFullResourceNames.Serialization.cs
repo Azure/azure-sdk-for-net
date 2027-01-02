@@ -107,14 +107,14 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapNamingPatternType namingPatternType = default;
+            NamingPatternType namingPatternType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             VirtualMachineResourceNames virtualMachine = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("namingPatternType"u8))
                 {
-                    namingPatternType = new SapNamingPatternType(prop.Value.GetString());
+                    namingPatternType = new NamingPatternType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("virtualMachine"u8))

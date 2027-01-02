@@ -62,8 +62,8 @@ namespace Azure.ResourceManager.ExtendedLocations.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CustomLocationOperationInfo"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CustomLocationOperationInfo> GetOperationsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CustomLocationOperation"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<CustomLocationOperation> GetOperationsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -90,8 +90,8 @@ namespace Azure.ResourceManager.ExtendedLocations.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CustomLocationOperationInfo"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CustomLocationOperationInfo> GetOperations(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="CustomLocationOperation"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<CustomLocationOperation> GetOperations(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {

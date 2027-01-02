@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         {
         }
 
-        /// <summary> Gets a collection of SapVirtualInstances in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of SapVirtualInstances and their operations over a SapVirtualInstanceResource. </returns>
-        public virtual SapVirtualInstanceCollection GetSapVirtualInstances()
+        /// <summary> Gets a collection of SAPVirtualInstances in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of SAPVirtualInstances and their operations over a SAPVirtualInstanceResource. </returns>
+        public virtual SAPVirtualInstanceCollection GetSAPVirtualInstances()
         {
-            return GetCachedClient(client => new SapVirtualInstanceCollection(client, Id));
+            return GetCachedClient(client => new SAPVirtualInstanceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="sapVirtualInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sapVirtualInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SapVirtualInstanceResource>> GetSapVirtualInstanceAsync(string sapVirtualInstanceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SAPVirtualInstanceResource>> GetSAPVirtualInstanceAsync(string sapVirtualInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sapVirtualInstanceName, nameof(sapVirtualInstanceName));
 
-            return await GetSapVirtualInstances().GetAsync(sapVirtualInstanceName, cancellationToken).ConfigureAwait(false);
+            return await GetSAPVirtualInstances().GetAsync(sapVirtualInstanceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="sapVirtualInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="sapVirtualInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SapVirtualInstanceResource> GetSapVirtualInstance(string sapVirtualInstanceName, CancellationToken cancellationToken = default)
+        public virtual Response<SAPVirtualInstanceResource> GetSAPVirtualInstance(string sapVirtualInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(sapVirtualInstanceName, nameof(sapVirtualInstanceName));
 
-            return GetSapVirtualInstances().Get(sapVirtualInstanceName, cancellationToken);
+            return GetSAPVirtualInstances().Get(sapVirtualInstanceName, cancellationToken);
         }
     }
 }

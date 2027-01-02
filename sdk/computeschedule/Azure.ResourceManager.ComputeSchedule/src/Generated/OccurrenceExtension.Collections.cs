@@ -19,19 +19,19 @@ namespace Azure.ResourceManager.ComputeSchedule
 {
     internal partial class OccurrenceExtension
     {
-        internal partial class GetAssociatedOccurrencesCollectionResultOfT : Pageable<OccurrenceExtensionData>
+        internal partial class GetOccurrenceByVmsCollectionResultOfT : Pageable<OccurrenceExtensionResource>
         {
             private readonly OccurrenceExtension _client;
             private readonly string _resourceUri;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAssociatedOccurrencesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetOccurrenceByVmsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The OccurrenceExtension client used to send requests. </param>
             /// <param name="resourceUri"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssociatedOccurrencesCollectionResultOfT(OccurrenceExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOccurrenceByVmsCollectionResultOfT(OccurrenceExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _resourceUri = resourceUri;
@@ -39,11 +39,11 @@ namespace Azure.ResourceManager.ComputeSchedule
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAssociatedOccurrencesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetOccurrenceByVmsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAssociatedOccurrencesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<OccurrenceExtensionData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetOccurrenceByVmsCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<OccurrenceExtensionResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                     {
                         yield break;
                     }
-                    OccurrenceExtensionDataListResult result = OccurrenceExtensionDataListResult.FromResponse(response);
+                    OccurrenceExtensionResourceListResult result = OccurrenceExtensionResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<OccurrenceExtensionData>.FromValues((IReadOnlyList<OccurrenceExtensionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<OccurrenceExtensionResource>.FromValues((IReadOnlyList<OccurrenceExtensionResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssociatedOccurrencesRequest(nextLink, _resourceUri, _context) : _client.CreateGetAssociatedOccurrencesRequest(_resourceUri, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetOccurrenceByVmsRequest(nextLink, _resourceUri, _context) : _client.CreateGetOccurrenceByVmsRequest(_resourceUri, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -83,19 +83,19 @@ namespace Azure.ResourceManager.ComputeSchedule
             }
         }
 
-        internal partial class GetAssociatedOccurrencesAsyncCollectionResultOfT : AsyncPageable<OccurrenceExtensionData>
+        internal partial class GetOccurrenceByVmsAsyncCollectionResultOfT : AsyncPageable<OccurrenceExtensionResource>
         {
             private readonly OccurrenceExtension _client;
             private readonly string _resourceUri;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAssociatedOccurrencesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetOccurrenceByVmsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The OccurrenceExtension client used to send requests. </param>
             /// <param name="resourceUri"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssociatedOccurrencesAsyncCollectionResultOfT(OccurrenceExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetOccurrenceByVmsAsyncCollectionResultOfT(OccurrenceExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _resourceUri = resourceUri;
@@ -103,11 +103,11 @@ namespace Azure.ResourceManager.ComputeSchedule
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAssociatedOccurrencesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetOccurrenceByVmsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAssociatedOccurrencesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<OccurrenceExtensionData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetOccurrenceByVmsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<OccurrenceExtensionResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<OccurrenceExtensionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<OccurrenceExtensionResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -125,9 +125,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                     {
                         yield break;
                     }
-                    OccurrenceExtensionDataListResult result = OccurrenceExtensionDataListResult.FromResponse(response);
+                    OccurrenceExtensionResourceListResult result = OccurrenceExtensionResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<OccurrenceExtensionData>.FromValues((IReadOnlyList<OccurrenceExtensionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<OccurrenceExtensionResource>.FromValues((IReadOnlyList<OccurrenceExtensionResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssociatedOccurrencesRequest(nextLink, _resourceUri, _context) : _client.CreateGetAssociatedOccurrencesRequest(_resourceUri, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetOccurrenceByVmsRequest(nextLink, _resourceUri, _context) : _client.CreateGetOccurrenceByVmsRequest(_resourceUri, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

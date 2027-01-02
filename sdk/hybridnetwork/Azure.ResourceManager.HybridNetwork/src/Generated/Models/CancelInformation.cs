@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
@@ -27,7 +26,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="siteNetworkServiceReference"> The ARM id of the siteNetworkService resource. </param>
         /// <param name="longRunningOperation"> The type of long-running operation the user wants to cancel, such as 'Put'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CancelInformation(ReferencedResourceById siteNetworkServiceReference, CancelableLongRunningOperationType? longRunningOperation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CancelInformation(ReferencedResource siteNetworkServiceReference, LongRunningOperation? longRunningOperation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SiteNetworkServiceReference = siteNetworkServiceReference;
             LongRunningOperation = longRunningOperation;
@@ -35,13 +34,13 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> The ARM id of the siteNetworkService resource. </summary>
-        internal ReferencedResourceById SiteNetworkServiceReference { get; }
+        internal ReferencedResource SiteNetworkServiceReference { get; }
 
         /// <summary> The type of long-running operation the user wants to cancel, such as 'Put'. </summary>
-        public CancelableLongRunningOperationType? LongRunningOperation { get; set; }
+        public LongRunningOperation? LongRunningOperation { get; set; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier SiteNetworkServiceReferenceId
+        public string SiteNetworkServiceReferenceId
         {
             get
             {

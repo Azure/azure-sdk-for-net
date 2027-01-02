@@ -22,15 +22,19 @@ namespace Azure.Monitor.Query.Logs.Models
         /// The Analytics query. Learn more about the
         /// [Analytics query syntax](https://azure.microsoft.com/documentation/articles/app-insights-analytics-reference/)
         /// </param>
+        /// <param name="path"> The query path of a single request in a batch. </param>
+        /// <param name="method"> The method of a single request in a batch, defaults to GET. </param>
         /// <param name="workspace">
         /// Primary Workspace ID of the query. This is the Workspace ID from the Properties
         /// blade in the Azure portal.
         /// </param>
-        public BatchQueryRequest(string id, QueryBody body, string workspace)
+        public BatchQueryRequest(string id, QueryBody body, string path, string @method, string workspace)
         {
             Id = id;
             Headers = new ChangeTrackingDictionary<string, string>();
             Body = body;
+            Path = path;
+            Method = @method;
             Workspace = workspace;
         }
 
@@ -44,8 +48,8 @@ namespace Azure.Monitor.Query.Logs.Models
         /// The Analytics query. Learn more about the
         /// [Analytics query syntax](https://azure.microsoft.com/documentation/articles/app-insights-analytics-reference/)
         /// </param>
-        /// <param name="path"> The path for the batch query request. </param>
-        /// <param name="method"> The method of a single request in a batch. </param>
+        /// <param name="path"> The query path of a single request in a batch. </param>
+        /// <param name="method"> The method of a single request in a batch, defaults to GET. </param>
         /// <param name="workspace">
         /// Primary Workspace ID of the query. This is the Workspace ID from the Properties
         /// blade in the Azure portal.
@@ -77,11 +81,11 @@ namespace Azure.Monitor.Query.Logs.Models
         /// </summary>
         public QueryBody Body { get; }
 
-        /// <summary> The path for the batch query request. </summary>
-        internal string Path { get; } = "/query";
+        /// <summary> The query path of a single request in a batch. </summary>
+        public string Path { get; }
 
-        /// <summary> The method of a single request in a batch. </summary>
-        internal string Method { get; } = "POST";
+        /// <summary> The method of a single request in a batch, defaults to GET. </summary>
+        public string Method { get; }
 
         /// <summary>
         /// Primary Workspace ID of the query. This is the Workspace ID from the Properties

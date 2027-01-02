@@ -14,21 +14,38 @@ namespace Azure.AI.Agents.Persistent
     public partial class MessageTextFileCitationAnnotation : MessageTextAnnotation
     {
         /// <summary> Initializes a new instance of <see cref="MessageTextFileCitationAnnotation"/>. </summary>
+        /// <param name="text"> The textual content associated with this text annotation item. </param>
+        /// <param name="fileCitation">
+        /// A citation within the message that points to a specific quote from a specific file.
+        /// Generated when the agent uses the "file_search" tool to search files.
+        /// </param>
+        internal MessageTextFileCitationAnnotation(string text, MessageTextFileCitationDetails fileCitation) : base("file_citation", text)
+        {
+            FileCitation = fileCitation;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="MessageTextFileCitationAnnotation"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="text"> The textual content associated with this text annotation item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalDetails">
+        /// <param name="fileCitation">
         /// A citation within the message that points to a specific quote from a specific file.
         /// Generated when the agent uses the "file_search" tool to search files.
         /// </param>
         /// <param name="startIndex"> The first text index associated with this text annotation. </param>
         /// <param name="endIndex"> The last text index associated with this text annotation. </param>
-        internal MessageTextFileCitationAnnotation(string @type, string text, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalMessageTextFileCitationDetails internalDetails, int? startIndex, int? endIndex) : base(@type, text, additionalBinaryDataProperties)
+        internal MessageTextFileCitationAnnotation(string @type, string text, IDictionary<string, BinaryData> additionalBinaryDataProperties, MessageTextFileCitationDetails fileCitation, int? startIndex, int? endIndex) : base(@type, text, additionalBinaryDataProperties)
         {
-            InternalDetails = internalDetails;
+            FileCitation = fileCitation;
             StartIndex = startIndex;
             EndIndex = endIndex;
         }
+
+        /// <summary>
+        /// A citation within the message that points to a specific quote from a specific file.
+        /// Generated when the agent uses the "file_search" tool to search files.
+        /// </summary>
+        public MessageTextFileCitationDetails FileCitation { get; }
 
         /// <summary> The first text index associated with this text annotation. </summary>
         public int? StartIndex { get; }

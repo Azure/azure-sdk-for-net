@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <param name="sku"> SKU of the artifact signing account. </param>
         /// <param name="provisioningState"> Status of the current operation on artifact signing account. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CodeSigningAccountProperties(Uri accountUri, ArtifactSigningAccountSku sku, ArtifactSigningProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CodeSigningAccountProperties(string accountUri, AccountSku sku, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AccountUri = accountUri;
             Sku = sku;
@@ -35,13 +35,13 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         }
 
         /// <summary> The URI of the artifact signing account which is used during signing files. </summary>
-        public Uri AccountUri { get; }
+        public string AccountUri { get; }
 
         /// <summary> SKU of the artifact signing account. </summary>
-        internal ArtifactSigningAccountSku Sku { get; set; }
+        internal AccountSku Sku { get; set; }
 
         /// <summary> Status of the current operation on artifact signing account. </summary>
-        public ArtifactSigningProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Name of the SKU. </summary>
         public ArtifactSigningSkuName? SkuName
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             }
             set
             {
-                Sku = value.HasValue ? new ArtifactSigningAccountSku(value.Value) : default;
+                Sku = value.HasValue ? new AccountSku(value.Value) : default;
             }
         }
     }

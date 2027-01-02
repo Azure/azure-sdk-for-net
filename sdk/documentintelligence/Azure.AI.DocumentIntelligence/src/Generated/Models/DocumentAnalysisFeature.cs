@@ -25,9 +25,10 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Enable the detection of general key value pairs (form fields) in the document. </summary>
         private const string KeyValuePairsValue = "keyValuePairs";
         /// <summary> Enable the recognition of various font styles. </summary>
-        private const string FontStylingValue = "styleFont";
+        private const string StyleFontValue = "styleFont";
         /// <summary> Enable the extraction of additional fields via the queryFields query parameter. </summary>
         private const string QueryFieldsValue = "queryFields";
+        private const string FontStylingValue = "styleFont";
 
         /// <summary> Initializes a new instance of <see cref="DocumentAnalysisFeature"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -55,10 +56,13 @@ namespace Azure.AI.DocumentIntelligence
         public static DocumentAnalysisFeature KeyValuePairs { get; } = new DocumentAnalysisFeature(KeyValuePairsValue);
 
         /// <summary> Enable the recognition of various font styles. </summary>
-        public static DocumentAnalysisFeature FontStyling { get; } = new DocumentAnalysisFeature(FontStylingValue);
+        public static DocumentAnalysisFeature StyleFont { get; } = new DocumentAnalysisFeature(StyleFontValue);
 
         /// <summary> Enable the extraction of additional fields via the queryFields query parameter. </summary>
         public static DocumentAnalysisFeature QueryFields { get; } = new DocumentAnalysisFeature(QueryFieldsValue);
+
+        /// <summary> Gets the FontStyling. </summary>
+        public static DocumentAnalysisFeature FontStyling { get; } = new DocumentAnalysisFeature(FontStylingValue);
 
         /// <summary> Determines if two <see cref="DocumentAnalysisFeature"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

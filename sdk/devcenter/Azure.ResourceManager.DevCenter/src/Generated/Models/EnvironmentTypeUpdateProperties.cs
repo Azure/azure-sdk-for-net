@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an environment type. These properties can be updated after the resource has been created. </summary>
-    internal partial class EnvironmentTypeUpdateProperties
+    public partial class EnvironmentTypeUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

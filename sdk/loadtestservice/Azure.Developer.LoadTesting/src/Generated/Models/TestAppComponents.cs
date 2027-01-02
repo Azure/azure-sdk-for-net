@@ -19,7 +19,7 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Initializes a new instance of <see cref="TestAppComponents"/>. </summary>
         public TestAppComponents()
         {
-            Components = new ChangeTrackingDictionary<string, LoadTestingAppComponent>();
+            Components = new ChangeTrackingDictionary<string, AppComponent>();
         }
 
         /// <summary> Initializes a new instance of <see cref="TestAppComponents"/>. </summary>
@@ -34,7 +34,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
         /// <param name="lastModifiedBy"> The user that last modified. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TestAppComponents(IDictionary<string, LoadTestingAppComponent> components, string testId, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TestAppComponents(IDictionary<string, AppComponent> components, string testId, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Components = components;
             TestId = testId;
@@ -50,7 +50,7 @@ namespace Azure.Developer.LoadTesting
         /// subscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName})
         /// : resource object } 
         /// </summary>
-        public IDictionary<string, LoadTestingAppComponent> Components { get; }
+        public IDictionary<string, AppComponent> Components { get; }
 
         /// <summary> Test identifier. </summary>
         public string TestId { get; }

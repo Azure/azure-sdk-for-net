@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         internal CreditPatchProperties Properties { get; set; }
 
         /// <summary> The entire investment amount for the credit contract, including currency and amount. Only amount can be modified. </summary>
-        public BillingBenefitsCommitment Credit
+        public Commitment Credit
         {
             get
             {

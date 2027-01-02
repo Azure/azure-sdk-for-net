@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an environment type. </summary>
-    internal partial class EnvironmentTypeProperties : EnvironmentTypeUpdateProperties
+    public partial class EnvironmentTypeProperties : EnvironmentTypeUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="EnvironmentTypeProperties"/>. </summary>
         public EnvironmentTypeProperties()
@@ -22,12 +22,12 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="displayName"> The display name of the environment type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
-        internal EnvironmentTypeProperties(string displayName, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState) : base(displayName, additionalBinaryDataProperties)
+        internal EnvironmentTypeProperties(string displayName, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState) : base(displayName, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

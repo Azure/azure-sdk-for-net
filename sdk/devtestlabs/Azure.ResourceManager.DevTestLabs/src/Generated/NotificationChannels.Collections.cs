@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevTestLabs
 {
     internal partial class NotificationChannels
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<DevTestLabNotificationChannelData>
+        internal partial class GetAllCollectionResultOfT : Pageable<NotificationChannelData>
         {
             private readonly NotificationChannels _client;
             private readonly string _subscriptionId;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevTestLabNotificationChannelData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<NotificationChannelData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -73,7 +73,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     NotificationChannelList result = NotificationChannelList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabNotificationChannelData>.FromValues((IReadOnlyList<DevTestLabNotificationChannelData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NotificationChannelData>.FromValues((IReadOnlyList<NotificationChannelData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.DevTestLabs
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<DevTestLabNotificationChannelData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<NotificationChannelData>
         {
             private readonly NotificationChannels _client;
             private readonly string _subscriptionId;
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevTestLabNotificationChannelData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<NotificationChannelData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DevTestLabs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevTestLabNotificationChannelData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NotificationChannelData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.DevTestLabs
                     }
                     NotificationChannelList result = NotificationChannelList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevTestLabNotificationChannelData>.FromValues((IReadOnlyList<DevTestLabNotificationChannelData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NotificationChannelData>.FromValues((IReadOnlyList<NotificationChannelData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

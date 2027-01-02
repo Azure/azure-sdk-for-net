@@ -23,22 +23,24 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="actionOnUnmanage"> Defines the behavior of resources that are no longer managed after the Deployment stack is updated or deleted. </param>
         /// <param name="denySettings"> Defines how resources deployed by the stack are locked. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="actionOnUnmanage"/> or <paramref name="denySettings"/> is null. </exception>
-        public DeploymentStackProperties(ActionOnUnmanage actionOnUnmanage, DeploymentStackDenySettings denySettings)
+        public DeploymentStackProperties(ActionOnUnmanage actionOnUnmanage, DenySettings denySettings)
         {
             Argument.AssertNotNull(actionOnUnmanage, nameof(actionOnUnmanage));
             Argument.AssertNotNull(denySettings, nameof(denySettings));
 
-            Parameters = new ChangeTrackingDictionary<string, DeploymentParameterItem>();
+            Template = new ChangeTrackingDictionary<string, BinaryData>();
+            Parameters = new ChangeTrackingDictionary<string, DeploymentParameter>();
             ExtensionConfigs = new ChangeTrackingDictionary<string, DeploymentExtensionConfig>();
             ExternalInputs = new ChangeTrackingDictionary<string, DeploymentExternalInput>();
             ExternalInputDefinitions = new ChangeTrackingDictionary<string, DeploymentExternalInputDefinition>();
             ActionOnUnmanage = actionOnUnmanage;
             DenySettings = denySettings;
-            DetachedResources = new ChangeTrackingList<DeploymentStackResourceReference>();
-            DeletedResources = new ChangeTrackingList<DeploymentStackResourceReference>();
-            FailedResources = new ChangeTrackingList<DeploymentStackResourceReferenceExtended>();
-            Resources = new ChangeTrackingList<DeploymentStackManagedResourceReference>();
+            DetachedResources = new ChangeTrackingList<ResourceReference>();
+            DeletedResources = new ChangeTrackingList<ResourceReference>();
+            FailedResources = new ChangeTrackingList<ResourceReferenceExtended>();
+            Resources = new ChangeTrackingList<ManagedResourceReference>();
             DeploymentExtensions = new ChangeTrackingList<DeploymentExtension>();
+            Outputs = new ChangeTrackingDictionary<string, BinaryData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DeploymentStackProperties"/>. </summary>
@@ -68,7 +70,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="outputs"> The outputs of the deployment resource created by the deployment stack. </param>
         /// <param name="duration"> The duration of the last successful Deployment stack update. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DeploymentStackProperties(ResponseError error, BinaryData template, DeploymentStacksTemplateLink templateLink, IDictionary<string, DeploymentParameterItem> parameters, DeploymentStacksParametersLink parametersLink, IDictionary<string, DeploymentExtensionConfig> extensionConfigs, IDictionary<string, DeploymentExternalInput> externalInputs, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions, ActionOnUnmanage actionOnUnmanage, DeploymentStacksDebugSetting debugSetting, string deploymentScope, string description, DeploymentStackDenySettings denySettings, DeploymentStackProvisioningState? provisioningState, string correlationId, DeploymentStackValidationLevel? validationLevel, bool? bypassStackOutOfSyncError, IReadOnlyList<DeploymentStackResourceReference> detachedResources, IReadOnlyList<DeploymentStackResourceReference> deletedResources, IReadOnlyList<DeploymentStackResourceReferenceExtended> failedResources, IReadOnlyList<DeploymentStackManagedResourceReference> resources, IReadOnlyList<DeploymentExtension> deploymentExtensions, string deploymentId, BinaryData outputs, TimeSpan? duration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DeploymentStackProperties(ResponseError error, IDictionary<string, BinaryData> template, DeploymentStacksTemplateLink templateLink, IDictionary<string, DeploymentParameter> parameters, DeploymentStacksParametersLink parametersLink, IDictionary<string, DeploymentExtensionConfig> extensionConfigs, IDictionary<string, DeploymentExternalInput> externalInputs, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions, ActionOnUnmanage actionOnUnmanage, DeploymentStacksDebugSetting debugSetting, string deploymentScope, string description, DenySettings denySettings, DeploymentStackProvisioningState? provisioningState, string correlationId, ValidationLevel? validationLevel, bool? bypassStackOutOfSyncError, IReadOnlyList<ResourceReference> detachedResources, IReadOnlyList<ResourceReference> deletedResources, IReadOnlyList<ResourceReferenceExtended> failedResources, IReadOnlyList<ManagedResourceReference> resources, IReadOnlyList<DeploymentExtension> deploymentExtensions, string deploymentId, IReadOnlyDictionary<string, BinaryData> outputs, string duration, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Error = error;
             Template = template;
@@ -103,7 +105,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
 
         /// <summary>
         /// The template content. You use this element when you want to pass the template syntax directly in the request rather than link to an existing template. It can be a JObject or well-formed JSON string. Use either the templateLink property or the template property, but not both.
-        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an object to the value of this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
         /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
         /// <para>
         /// Examples:
@@ -127,13 +129,13 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// </list>
         /// </para>
         /// </summary>
-        public BinaryData Template { get; set; }
+        public IDictionary<string, BinaryData> Template { get; } = new ChangeTrackingDictionary<string, BinaryData>();
 
         /// <summary> The URI of the template. Use either the templateLink property or the template property, but not both. </summary>
         public DeploymentStacksTemplateLink TemplateLink { get; set; }
 
         /// <summary> Name and value pairs that define the deployment parameters for the template. Use this element when providing the parameter values directly in the request, rather than linking to an existing parameter file. Use either the parametersLink property or the parameters property, but not both. </summary>
-        public IDictionary<string, DeploymentParameterItem> Parameters { get; } = new ChangeTrackingDictionary<string, DeploymentParameterItem>();
+        public IDictionary<string, DeploymentParameter> Parameters { get; } = new ChangeTrackingDictionary<string, DeploymentParameter>();
 
         /// <summary> The URI of parameters file. Use this element to link to an existing parameters file. Use either the parametersLink property or the parameters property, but not both. </summary>
         public DeploymentStacksParametersLink ParametersLink { get; set; }
@@ -160,7 +162,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         public string Description { get; set; }
 
         /// <summary> Defines how resources deployed by the stack are locked. </summary>
-        public DeploymentStackDenySettings DenySettings { get; set; }
+        public DenySettings DenySettings { get; set; }
 
         /// <summary> State of the deployment stack. </summary>
         public DeploymentStackProvisioningState? ProvisioningState { get; }
@@ -169,22 +171,22 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         public string CorrelationId { get; }
 
         /// <summary> The validation level of the deployment stack. </summary>
-        public DeploymentStackValidationLevel? ValidationLevel { get; set; }
+        public ValidationLevel? ValidationLevel { get; set; }
 
         /// <summary> Flag to bypass service errors that indicate the stack resource list is not correctly synchronized. </summary>
         public bool? BypassStackOutOfSyncError { get; set; }
 
         /// <summary> An array of resources that were detached during the most recent Deployment stack update. Detached means that the resource was removed from the template, but no relevant deletion operations were specified. So, the resource still exists while no longer being associated with the stack. </summary>
-        public IReadOnlyList<DeploymentStackResourceReference> DetachedResources { get; } = new ChangeTrackingList<DeploymentStackResourceReference>();
+        public IReadOnlyList<ResourceReference> DetachedResources { get; } = new ChangeTrackingList<ResourceReference>();
 
         /// <summary> An array of resources that were deleted during the most recent Deployment stack update. Deleted means that the resource was removed from the template and relevant deletion operations were specified. </summary>
-        public IReadOnlyList<DeploymentStackResourceReference> DeletedResources { get; } = new ChangeTrackingList<DeploymentStackResourceReference>();
+        public IReadOnlyList<ResourceReference> DeletedResources { get; } = new ChangeTrackingList<ResourceReference>();
 
         /// <summary> An array of resources that failed to reach goal state during the most recent update. Each resourceId is accompanied by an error message. </summary>
-        public IReadOnlyList<DeploymentStackResourceReferenceExtended> FailedResources { get; } = new ChangeTrackingList<DeploymentStackResourceReferenceExtended>();
+        public IReadOnlyList<ResourceReferenceExtended> FailedResources { get; } = new ChangeTrackingList<ResourceReferenceExtended>();
 
         /// <summary> An array of resources currently managed by the deployment stack. </summary>
-        public IReadOnlyList<DeploymentStackManagedResourceReference> Resources { get; } = new ChangeTrackingList<DeploymentStackManagedResourceReference>();
+        public IReadOnlyList<ManagedResourceReference> Resources { get; } = new ChangeTrackingList<ManagedResourceReference>();
 
         /// <summary> The extensions used during deployment. Contains extension data for all extensible resources managed by the stack. </summary>
         public IReadOnlyList<DeploymentExtension> DeploymentExtensions { get; } = new ChangeTrackingList<DeploymentExtension>();
@@ -194,7 +196,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
 
         /// <summary>
         /// The outputs of the deployment resource created by the deployment stack.
-        /// <para> To assign an object to this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
+        /// <para> To assign an object to the value of this property use <see cref="BinaryData.FromObjectAsJson{T}(T, JsonSerializerOptions?)"/>. </para>
         /// <para> To assign an already formatted json string to this property use <see cref="BinaryData.FromString(string)"/>. </para>
         /// <para>
         /// Examples:
@@ -218,10 +220,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// </list>
         /// </para>
         /// </summary>
-        public BinaryData Outputs { get; }
+        public IReadOnlyDictionary<string, BinaryData> Outputs { get; } = new ChangeTrackingDictionary<string, BinaryData>();
 
         /// <summary> The duration of the last successful Deployment stack update. </summary>
-        public TimeSpan? Duration { get; }
+        public string Duration { get; }
 
         /// <summary> Specifies the type of information to log for debugging. The permitted values are none, requestContent, responseContent, or both requestContent and responseContent separated by a comma. The default is none. When setting this value, carefully consider the type of information that is being passed in during deployment. By logging information about the request or response, sensitive data that is retrieved through the deployment operations could potentially be exposed. </summary>
         public string DebugSettingDetailLevel

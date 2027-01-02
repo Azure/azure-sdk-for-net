@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 throw new FormatException($"The model {nameof(DeployerVmPackages)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(PackageUri))
+            if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(PackageUri.AbsoluteUri);
+                writer.WriteStringValue(Uri);
             }
             if (Optional.IsDefined(StorageAccountId))
             {
@@ -126,18 +126,14 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            Uri packageUri = default;
+            string uri = default;
             string storageAccountId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("url"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    packageUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("storageAccountId"u8))
@@ -150,7 +146,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DeployerVmPackages(packageUri, storageAccountId, additionalBinaryDataProperties);
+            return new DeployerVmPackages(uri, storageAccountId, additionalBinaryDataProperties);
         }
     }
 }

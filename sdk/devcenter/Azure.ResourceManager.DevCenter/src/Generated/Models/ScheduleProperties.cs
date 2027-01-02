@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> The Schedule properties defining when and what to execute. </summary>
-    internal partial class ScheduleProperties : ScheduleUpdateProperties
+    public partial class ScheduleProperties : ScheduleUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="ScheduleProperties"/>. </summary>
         public ScheduleProperties()
@@ -22,19 +21,19 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ScheduleProperties"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="scheduledType"> Supported type this scheduled task represents. </param>
+        /// <param name="type"> Supported type this scheduled task represents. </param>
         /// <param name="frequency"> The frequency of this scheduled task. </param>
         /// <param name="time"> The target time to trigger the action. The format is HH:MM. </param>
         /// <param name="timeZone"> The IANA timezone id at which the schedule should execute. </param>
         /// <param name="state"> Indicates whether or not this scheduled task is enabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
-        internal ScheduleProperties(IDictionary<string, string> tags, AzureLocation? location, DevCenterScheduledType? scheduledType, DevCenterScheduledFrequency? frequency, string time, string timeZone, DevCenterScheduleEnableStatus? state, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState) : base(tags, location, scheduledType, frequency, time, timeZone, state, additionalBinaryDataProperties)
+        internal ScheduleProperties(IDictionary<string, string> tags, string location, ScheduledType? @type, ScheduledFrequency? frequency, string time, string timeZone, ScheduleEnableStatus? state, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState) : base(tags, location, @type, frequency, time, timeZone, state, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

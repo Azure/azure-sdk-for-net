@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> ScheduleTestsTrigger model. </summary>
-    public partial class ScheduleTestsTrigger : LoadTestingTrigger
+    public partial class ScheduleTestsTrigger : Trigger
     {
         /// <summary> Initializes a new instance of <see cref="ScheduleTestsTrigger"/>. </summary>
         public ScheduleTestsTrigger() : base(TriggerType.ScheduleTestsTrigger)
@@ -35,7 +35,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="startsOn"> Start date time of the trigger in UTC timezone. (RFC 3339 literal format). </param>
         /// <param name="recurrenceStatus"></param>
         /// <param name="recurrence"> Recurrence details of the trigger. Null if schedule is not recurring. </param>
-        internal ScheduleTestsTrigger(string triggerId, string displayName, string description, TriggerType kind, TriggerState? state, StateDetails stateDetails, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> testIds, DateTimeOffset? startsOn, RecurrenceStatus recurrenceStatus, LoadTestingRecurrence recurrence) : base(triggerId, displayName, description, kind, state, stateDetails, createdOn, createdBy, lastModifiedOn, lastModifiedBy, additionalBinaryDataProperties)
+        internal ScheduleTestsTrigger(string triggerId, string displayName, string description, TriggerType kind, TriggerState? state, StateDetails stateDetails, DateTimeOffset? createdOn, string createdBy, DateTimeOffset? lastModifiedOn, string lastModifiedBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<string> testIds, DateTimeOffset? startsOn, RecurrenceStatus recurrenceStatus, Recurrence recurrence) : base(triggerId, displayName, description, kind, state, stateDetails, createdOn, createdBy, lastModifiedOn, lastModifiedBy, additionalBinaryDataProperties)
         {
             TestIds = testIds;
             StartsOn = startsOn;
@@ -53,6 +53,6 @@ namespace Azure.Developer.LoadTesting
         public RecurrenceStatus RecurrenceStatus { get; }
 
         /// <summary> Recurrence details of the trigger. Null if schedule is not recurring. </summary>
-        public LoadTestingRecurrence Recurrence { get; set; }
+        public Recurrence Recurrence { get; set; }
     }
 }

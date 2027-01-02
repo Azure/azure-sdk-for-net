@@ -27,35 +27,35 @@ namespace Azure.ResourceManager.Dynatrace.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DynatraceMonitoredSubscriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="MonitoredSubscriptionPropertiesResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        /// <returns> Returns a <see cref="DynatraceMonitoredSubscriptionResource"/> object. </returns>
-        public virtual DynatraceMonitoredSubscriptionResource GetDynatraceMonitoredSubscriptionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MonitoredSubscriptionPropertiesResource"/> object. </returns>
+        public virtual MonitoredSubscriptionPropertiesResource GetMonitoredSubscriptionPropertiesResource(ResourceIdentifier id)
         {
             Argument.AssertNotNull(id, nameof(id));
 
-            if (id.ResourceType == DynatraceMonitoredSubscriptionResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            if (id.ResourceType == MonitoredSubscriptionPropertiesResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
             }
-            return new DynatraceMonitoredSubscriptionResource(Client, id);
+            return new MonitoredSubscriptionPropertiesResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DynatraceTagRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="TagRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DynatraceTagRuleResource"/> object. </returns>
-        public virtual DynatraceTagRuleResource GetDynatraceTagRuleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="TagRuleResource"/> object. </returns>
+        public virtual TagRuleResource GetTagRuleResource(ResourceIdentifier id)
         {
-            return new DynatraceTagRuleResource(Client, id);
+            return new TagRuleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DynatraceMonitorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="MonitorResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DynatraceMonitorResource"/> object. </returns>
-        public virtual DynatraceMonitorResource GetDynatraceMonitorResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MonitorResource"/> object. </returns>
+        public virtual MonitorResource GetMonitorResource(ResourceIdentifier id)
         {
-            return new DynatraceMonitorResource(Client, id);
+            return new MonitorResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DynatraceSingleSignOnResource"/> along with the instance operations that can be performed on it but with no data. </summary>

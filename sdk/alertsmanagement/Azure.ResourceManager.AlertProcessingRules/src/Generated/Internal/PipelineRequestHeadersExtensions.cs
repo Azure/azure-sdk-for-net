@@ -9,7 +9,7 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     internal static partial class PipelineRequestHeadersExtensions
     {

@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Collection policy properties. </summary>
     internal partial class CollectorPolicyPropertiesFormat : IJsonModel<CollectorPolicyPropertiesFormat>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerNetworkFunctionContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_NetworkFunctionContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(CollectorPolicyPropertiesFormat)} does not support writing '{options.Format}' format.");
             }
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
             }
             IngestionPolicyPropertiesFormat ingestionPolicy = default;
             IList<EmissionPoliciesPropertiesFormat> emissionPolicies = default;
-            CollectorProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
                     {
                         continue;
                     }
-                    provisioningState = new CollectorProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

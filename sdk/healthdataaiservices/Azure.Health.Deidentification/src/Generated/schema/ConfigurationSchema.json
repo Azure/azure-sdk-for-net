@@ -4,9 +4,9 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "DeidentificationClient": {
+        "DeidServicesClient": {
           "type": "object",
-          "description": "Configuration for DeidentificationClient.",
+          "description": "Configuration for DeidServicesClient.",
           "properties": {
             "Endpoint": {
               "type": "string",
@@ -17,7 +17,7 @@
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/deidentificationClientOptions"
+              "$ref": "#/definitions/deidServicesClientOptions"
             }
           }
         }
@@ -29,7 +29,7 @@
     }
   },
   "definitions": {
-    "deidentificationClientOptions": {
+    "deidServicesClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"

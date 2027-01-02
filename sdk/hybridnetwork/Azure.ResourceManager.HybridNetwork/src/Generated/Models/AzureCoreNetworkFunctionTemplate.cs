@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
     public partial class AzureCoreNetworkFunctionTemplate : VirtualNetworkFunctionTemplate
     {
         /// <summary> Initializes a new instance of <see cref="AzureCoreNetworkFunctionTemplate"/>. </summary>
-        public AzureCoreNetworkFunctionTemplate() : base(VirtualNetworkFunctionNfviType.AzureCore)
+        public AzureCoreNetworkFunctionTemplate() : base(VirtualNetworkFunctionNFVIType.AzureCore)
         {
             NetworkFunctionApplications = new ChangeTrackingList<AzureCoreNetworkFunctionApplication>();
         }
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="nfviType"> The network function type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="networkFunctionApplications"> Network function applications. </param>
-        internal AzureCoreNetworkFunctionTemplate(VirtualNetworkFunctionNfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AzureCoreNetworkFunctionApplication> networkFunctionApplications) : base(nfviType, additionalBinaryDataProperties)
+        internal AzureCoreNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AzureCoreNetworkFunctionApplication> networkFunctionApplications) : base(nfviType, additionalBinaryDataProperties)
         {
             NetworkFunctionApplications = networkFunctionApplications;
         }

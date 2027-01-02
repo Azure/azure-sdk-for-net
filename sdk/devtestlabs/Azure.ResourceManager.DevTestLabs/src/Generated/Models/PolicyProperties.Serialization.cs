@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -162,14 +162,14 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 return null;
             }
             string description = default;
-            DevTestLabPolicyStatus? status = default;
-            DevTestLabPolicyFactName? factName = default;
+            PolicyStatus? status = default;
+            PolicyFactName? factName = default;
             string factData = default;
             string threshold = default;
-            DevTestLabPolicyEvaluatorType? evaluatorType = default;
+            PolicyEvaluatorType? evaluatorType = default;
             DateTimeOffset? createdOn = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    status = new DevTestLabPolicyStatus(prop.Value.GetString());
+                    status = new PolicyStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("factName"u8))
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    factName = new DevTestLabPolicyFactName(prop.Value.GetString());
+                    factName = new PolicyFactName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("factData"u8))
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    evaluatorType = new DevTestLabPolicyEvaluatorType(prop.Value.GetString());
+                    evaluatorType = new PolicyEvaluatorType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("createdDate"u8))
@@ -231,11 +231,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

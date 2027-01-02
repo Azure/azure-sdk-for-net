@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.Nginx
         /// <param name="identity"> Identity Properties. </param>
         /// <param name="sku"> Resource Sku. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NginxDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NginxDeploymentProperties properties, ManagedServiceIdentity identity, NginxResourceSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal NginxDeploymentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, NginxDeploymentProperties properties, ManagedServiceIdentity identity, ResourceSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             Identity = identity;
@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Nginx
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> Resource Sku. </summary>
-        internal NginxResourceSku Sku { get; set; }
+        internal ResourceSku Sku { get; set; }
 
         /// <summary> Name of the SKU. </summary>
         public string SkuName
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Nginx
             }
             set
             {
-                Sku = new NginxResourceSku(value);
+                Sku = new ResourceSku(value);
             }
         }
     }

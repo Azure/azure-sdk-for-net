@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.SignalR
             return message;
         }
 
-        internal HttpMessage CreateGetSignalRPrivateLinkResourcesRequest(Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.SignalR
             return message;
         }
 
-        internal HttpMessage CreateNextGetSignalRPrivateLinkResourcesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

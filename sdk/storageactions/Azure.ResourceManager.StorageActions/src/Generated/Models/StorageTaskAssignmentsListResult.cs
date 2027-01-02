@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Resources.Models;
 using Azure.ResourceManager.StorageActions;
 
 namespace Azure.ResourceManager.StorageActions.Models
@@ -21,14 +20,14 @@ namespace Azure.ResourceManager.StorageActions.Models
         /// <summary> Initializes a new instance of <see cref="StorageTaskAssignmentsListResult"/>. </summary>
         internal StorageTaskAssignmentsListResult()
         {
-            Value = new ChangeTrackingList<SubResource>();
+            Value = new ChangeTrackingList<StorageTaskAssignment>();
         }
 
         /// <summary> Initializes a new instance of <see cref="StorageTaskAssignmentsListResult"/>. </summary>
         /// <param name="value"> List of Storage Task Assignment Resource IDs associated with this Storage Task. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal StorageTaskAssignmentsListResult(IReadOnlyList<SubResource> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal StorageTaskAssignmentsListResult(IReadOnlyList<StorageTaskAssignment> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -36,7 +35,7 @@ namespace Azure.ResourceManager.StorageActions.Models
         }
 
         /// <summary> List of Storage Task Assignment Resource IDs associated with this Storage Task. </summary>
-        public IReadOnlyList<SubResource> Value { get; }
+        public IReadOnlyList<StorageTaskAssignment> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

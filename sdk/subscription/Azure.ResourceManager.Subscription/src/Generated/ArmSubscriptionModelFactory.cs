@@ -24,10 +24,10 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Subscription Alias response properties. </param>
-        /// <returns> A new <see cref="Subscription.SubscriptionAliasData"/> instance for mocking. </returns>
-        public static SubscriptionAliasData SubscriptionAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionAliasProperties properties = default)
+        /// <returns> A new <see cref="Subscription.SubscriptionAliasResultData"/> instance for mocking. </returns>
+        public static SubscriptionAliasResultData SubscriptionAliasResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SubscriptionAliasResponseProperties properties = default)
         {
-            return new SubscriptionAliasData(
+            return new SubscriptionAliasResultData(
                 id,
                 name,
                 resourceType,
@@ -52,14 +52,14 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="resellerId"> Reseller Id. </param>
         /// <param name="subscriptionOwnerId"> Owner Id of the subscription. </param>
         /// <param name="managementGroupId"> The Management Group Id. </param>
-        /// <param name="createdOn"> Created Time. </param>
+        /// <param name="createdTime"> Created Time. </param>
         /// <param name="tags"> Tags for the subscription. </param>
-        /// <returns> A new <see cref="Models.SubscriptionAliasProperties"/> instance for mocking. </returns>
-        public static SubscriptionAliasProperties SubscriptionAliasProperties(string subscriptionId = default, string displayName = default, SubscriptionProvisioningState? provisioningState = default, Uri acceptOwnershipUri = default, AcceptOwnershipState? acceptOwnershipState = default, string billingScope = default, SubscriptionWorkload? workload = default, string resellerId = default, string subscriptionOwnerId = default, string managementGroupId = default, DateTimeOffset? createdOn = default, IReadOnlyDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.SubscriptionAliasResponseProperties"/> instance for mocking. </returns>
+        public static SubscriptionAliasResponseProperties SubscriptionAliasResponseProperties(string subscriptionId = default, string displayName = default, ProvisioningState? provisioningState = default, string acceptOwnershipUri = default, AcceptOwnership? acceptOwnershipState = default, string billingScope = default, Workload? workload = default, string resellerId = default, string subscriptionOwnerId = default, string managementGroupId = default, string createdTime = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SubscriptionAliasProperties(
+            return new SubscriptionAliasResponseProperties(
                 subscriptionId,
                 displayName,
                 provisioningState,
@@ -70,11 +70,20 @@ namespace Azure.ResourceManager.Subscription.Models
                 resellerId,
                 subscriptionOwnerId,
                 managementGroupId,
-                createdOn,
+                createdTime,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
         }
 
+        /// <summary> The parameters required to create a new subscription. </summary>
+        /// <param name="properties"> Put alias request properties. </param>
+        /// <returns> A new <see cref="Models.PutAliasContent"/> instance for mocking. </returns>
+        public static PutAliasContent PutAliasContent(PutAliasRequestProperties properties = default)
+        {
+            return new PutAliasContent(properties, default);
+        }
+
+        /// <summary> Put subscription properties. </summary>
         /// <param name="displayName"> The friendly name of the subscription. </param>
         /// <param name="workload"> The workload type of the subscription. It can be either Production or DevTest. </param>
         /// <param name="billingScope">
@@ -86,17 +95,17 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="subscriptionId"> This parameter can be used to create alias for existing subscription Id. </param>
         /// <param name="resellerId"> Reseller Id. </param>
         /// <param name="additionalProperties"> Put alias request additional properties. </param>
-        /// <returns> A new <see cref="Models.SubscriptionAliasCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static SubscriptionAliasCreateOrUpdateContent SubscriptionAliasCreateOrUpdateContent(string displayName = default, SubscriptionWorkload? workload = default, string billingScope = default, string subscriptionId = default, string resellerId = default, SubscriptionAliasAdditionalProperties additionalProperties = default)
+        /// <returns> A new <see cref="Models.PutAliasRequestProperties"/> instance for mocking. </returns>
+        public static PutAliasRequestProperties PutAliasRequestProperties(string displayName = default, Workload? workload = default, string billingScope = default, string subscriptionId = default, string resellerId = default, PutAliasRequestAdditionalProperties additionalProperties = default)
         {
-            return new SubscriptionAliasCreateOrUpdateContent(displayName is null && workload is null && billingScope is null && subscriptionId is null && resellerId is null && additionalProperties is null ? default : new PutAliasRequestProperties(
+            return new PutAliasRequestProperties(
                 displayName,
                 workload,
                 billingScope,
                 subscriptionId,
                 resellerId,
                 additionalProperties,
-                default), default);
+                default);
         }
 
         /// <summary> Put subscription additional properties. </summary>
@@ -104,12 +113,12 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="subscriptionTenantId"> Tenant Id of the subscription. </param>
         /// <param name="subscriptionOwnerId"> Owner Id of the subscription. </param>
         /// <param name="tags"> Tags for the subscription. </param>
-        /// <returns> A new <see cref="Models.SubscriptionAliasAdditionalProperties"/> instance for mocking. </returns>
-        public static SubscriptionAliasAdditionalProperties SubscriptionAliasAdditionalProperties(string managementGroupId = default, Guid? subscriptionTenantId = default, string subscriptionOwnerId = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.PutAliasRequestAdditionalProperties"/> instance for mocking. </returns>
+        public static PutAliasRequestAdditionalProperties PutAliasRequestAdditionalProperties(string managementGroupId = default, string subscriptionTenantId = default, string subscriptionOwnerId = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SubscriptionAliasAdditionalProperties(managementGroupId, subscriptionTenantId, subscriptionOwnerId, tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new PutAliasRequestAdditionalProperties(managementGroupId, subscriptionTenantId, subscriptionOwnerId, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Tenant policy Information. </summary>
@@ -118,10 +127,10 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Tenant policy properties. </param>
-        /// <returns> A new <see cref="Subscription.TenantPolicyData"/> instance for mocking. </returns>
-        public static TenantPolicyData TenantPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TenantPolicyProperties properties = default)
+        /// <returns> A new <see cref="Subscription.GetTenantPolicyResultData"/> instance for mocking. </returns>
+        public static GetTenantPolicyResultData GetTenantPolicyResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TenantPolicy properties = default)
         {
-            return new TenantPolicyData(
+            return new GetTenantPolicyResultData(
                 id,
                 name,
                 resourceType,
@@ -135,24 +144,24 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="blockSubscriptionsLeavingTenant"> Blocks the leaving of subscriptions from user's tenant. </param>
         /// <param name="blockSubscriptionsIntoTenant"> Blocks the entering of subscriptions into user's tenant. </param>
         /// <param name="exemptedPrincipals"> List of user objectIds that are exempted from the set subscription tenant policies for the user's tenant. </param>
-        /// <returns> A new <see cref="Models.TenantPolicyProperties"/> instance for mocking. </returns>
-        public static TenantPolicyProperties TenantPolicyProperties(string policyId = default, bool? blockSubscriptionsLeavingTenant = default, bool? blockSubscriptionsIntoTenant = default, IEnumerable<Guid> exemptedPrincipals = default)
+        /// <returns> A new <see cref="Models.TenantPolicy"/> instance for mocking. </returns>
+        public static TenantPolicy TenantPolicy(string policyId = default, bool? blockSubscriptionsLeavingTenant = default, bool? blockSubscriptionsIntoTenant = default, IEnumerable<Guid> exemptedPrincipals = default)
         {
             exemptedPrincipals ??= new ChangeTrackingList<Guid>();
 
-            return new TenantPolicyProperties(policyId, blockSubscriptionsLeavingTenant, blockSubscriptionsIntoTenant, (exemptedPrincipals ?? new ChangeTrackingList<Guid>()).ToList(), default);
+            return new TenantPolicy(policyId, blockSubscriptionsLeavingTenant, blockSubscriptionsIntoTenant, (exemptedPrincipals ?? new ChangeTrackingList<Guid>()).ToList(), default);
         }
 
         /// <summary> Put tenant policy request properties. </summary>
         /// <param name="blockSubscriptionsLeavingTenant"> Blocks the leaving of subscriptions from user's tenant. </param>
         /// <param name="blockSubscriptionsIntoTenant"> Blocks the entering of subscriptions into user's tenant. </param>
         /// <param name="exemptedPrincipals"> List of user objectIds that are exempted from the set subscription tenant policies for the user's tenant. </param>
-        /// <returns> A new <see cref="Models.TenantPolicyCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static TenantPolicyCreateOrUpdateContent TenantPolicyCreateOrUpdateContent(bool? blockSubscriptionsLeavingTenant = default, bool? blockSubscriptionsIntoTenant = default, IEnumerable<Guid> exemptedPrincipals = default)
+        /// <returns> A new <see cref="Models.PutTenantPolicyRequestProperties"/> instance for mocking. </returns>
+        public static PutTenantPolicyRequestProperties PutTenantPolicyRequestProperties(bool? blockSubscriptionsLeavingTenant = default, bool? blockSubscriptionsIntoTenant = default, IEnumerable<Guid> exemptedPrincipals = default)
         {
             exemptedPrincipals ??= new ChangeTrackingList<Guid>();
 
-            return new TenantPolicyCreateOrUpdateContent(blockSubscriptionsLeavingTenant, blockSubscriptionsIntoTenant, (exemptedPrincipals ?? new ChangeTrackingList<Guid>()).ToList(), default);
+            return new PutTenantPolicyRequestProperties(blockSubscriptionsLeavingTenant, blockSubscriptionsIntoTenant, (exemptedPrincipals ?? new ChangeTrackingList<Guid>()).ToList(), default);
         }
 
         /// <summary> Billing account policies information. </summary>
@@ -161,10 +170,10 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Billing account policies response properties. </param>
-        /// <returns> A new <see cref="Subscription.BillingAccountPolicyData"/> instance for mocking. </returns>
-        public static BillingAccountPolicyData BillingAccountPolicyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountPolicyProperties properties = default)
+        /// <returns> A new <see cref="Subscription.BillingAccountPoliciesResultData"/> instance for mocking. </returns>
+        public static BillingAccountPoliciesResultData BillingAccountPoliciesResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountPoliciesResponseProperties properties = default)
         {
-            return new BillingAccountPolicyData(
+            return new BillingAccountPoliciesResultData(
                 id,
                 name,
                 resourceType,
@@ -176,21 +185,21 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <summary> Put billing account policies response properties. </summary>
         /// <param name="serviceTenants"> Service tenant for the billing account. </param>
         /// <param name="allowTransfers"> Determine if the transfers are allowed for the billing account. </param>
-        /// <returns> A new <see cref="Models.BillingAccountPolicyProperties"/> instance for mocking. </returns>
-        public static BillingAccountPolicyProperties BillingAccountPolicyProperties(IEnumerable<ServiceTenant> serviceTenants = default, bool? allowTransfers = default)
+        /// <returns> A new <see cref="Models.BillingAccountPoliciesResponseProperties"/> instance for mocking. </returns>
+        public static BillingAccountPoliciesResponseProperties BillingAccountPoliciesResponseProperties(IEnumerable<ServiceTenantResult> serviceTenants = default, bool? allowTransfers = default)
         {
-            serviceTenants ??= new ChangeTrackingList<ServiceTenant>();
+            serviceTenants ??= new ChangeTrackingList<ServiceTenantResult>();
 
-            return new BillingAccountPolicyProperties((serviceTenants ?? new ChangeTrackingList<ServiceTenant>()).ToList(), allowTransfers, default);
+            return new BillingAccountPoliciesResponseProperties((serviceTenants ?? new ChangeTrackingList<ServiceTenantResult>()).ToList(), allowTransfers, default);
         }
 
         /// <summary> Billing account service tenant. </summary>
         /// <param name="tenantId"> Service tenant id. </param>
         /// <param name="tenantName"> Service tenant name. </param>
-        /// <returns> A new <see cref="Models.ServiceTenant"/> instance for mocking. </returns>
-        public static ServiceTenant ServiceTenant(Guid? tenantId = default, string tenantName = default)
+        /// <returns> A new <see cref="Models.ServiceTenantResult"/> instance for mocking. </returns>
+        public static ServiceTenantResult ServiceTenantResult(string tenantId = default, string tenantName = default)
         {
-            return new ServiceTenant(tenantId, tenantName, default);
+            return new ServiceTenantResult(tenantId, tenantName, default);
         }
 
         /// <summary> Subscription Response for Changed Target Directory. </summary>
@@ -223,7 +232,7 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="status"> Status of the subscription transfer operation. </param>
         /// <param name="expiresOn"> Subscription Initiate Request Expiry time. </param>
         /// <returns> A new <see cref="Models.TargetDirectoryResultProperties"/> instance for mocking. </returns>
-        public static TargetDirectoryResultProperties TargetDirectoryResultProperties(Guid? destinationTenantId = default, Guid? destinationOwnerId = default, string subscriptionId = default, DateTimeOffset? createdOn = default, DateTimeOffset? acceptedOn = default, string sourceOwnerEmail = default, Guid? sourceOwnerId = default, Guid? sourceTenantId = default, ChangeDirectoryOperationStatus? status = default, DateTimeOffset? expiresOn = default)
+        public static TargetDirectoryResultProperties TargetDirectoryResultProperties(string destinationTenantId = default, string destinationOwnerId = default, string subscriptionId = default, DateTimeOffset? createdOn = default, DateTimeOffset? acceptedOn = default, string sourceOwnerEmail = default, string sourceOwnerId = default, string sourceTenantId = default, ChangeDirectoryOperationStatus? status = default, DateTimeOffset? expiresOn = default)
         {
             return new TargetDirectoryResultProperties(
                 destinationTenantId,
@@ -242,7 +251,7 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <summary> Subscription Request for Changed Target Directory. </summary>
         /// <param name="properties"> Target Directory request properties. </param>
         /// <returns> A new <see cref="Models.TargetDirectoryContent"/> instance for mocking. </returns>
-        public static TargetDirectoryContent TargetDirectoryContent(TargetDirectoryProperties properties = default)
+        public static TargetDirectoryContent TargetDirectoryContent(TargetDirectoryRequestProperties properties = default)
         {
             return new TargetDirectoryContent(properties, default);
         }
@@ -250,10 +259,10 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <summary> Properties of subscription Request for Changed Target Directory. </summary>
         /// <param name="destinationOwnerId"> The destination OwnerId, can be object id or email address. </param>
         /// <param name="destinationTenantId"> The destination Tenant id where subscription needs to be accepted. </param>
-        /// <returns> A new <see cref="Models.TargetDirectoryProperties"/> instance for mocking. </returns>
-        public static TargetDirectoryProperties TargetDirectoryProperties(Guid? destinationOwnerId = default, Guid? destinationTenantId = default)
+        /// <returns> A new <see cref="Models.TargetDirectoryRequestProperties"/> instance for mocking. </returns>
+        public static TargetDirectoryRequestProperties TargetDirectoryRequestProperties(string destinationOwnerId = default, string destinationTenantId = default)
         {
-            return new TargetDirectoryProperties(destinationOwnerId, destinationTenantId, default);
+            return new TargetDirectoryRequestProperties(destinationOwnerId, destinationTenantId, default);
         }
 
         /// <summary> The ID of the canceled subscription. </summary>
@@ -265,11 +274,11 @@ namespace Azure.ResourceManager.Subscription.Models
         }
 
         /// <summary> The new name of the subscription. </summary>
-        /// <param name="subscriptionNameValue"> New subscription name. </param>
+        /// <param name="subscriptionNameProperty"> New subscription name. </param>
         /// <returns> A new <see cref="Models.SubscriptionName"/> instance for mocking. </returns>
-        public static SubscriptionName SubscriptionName(string subscriptionNameValue = default)
+        public static SubscriptionName SubscriptionName(string subscriptionNameProperty = default)
         {
-            return new SubscriptionName(subscriptionNameValue, default);
+            return new SubscriptionName(subscriptionNameProperty, default);
         }
 
         /// <summary> The ID of the subscriptions that is being renamed. </summary>
@@ -316,12 +325,12 @@ namespace Azure.ResourceManager.Subscription.Models
         /// <param name="subscriptionTenantId"> Tenant Id of the subscription. </param>
         /// <param name="displayName"> The display name of the subscription. </param>
         /// <param name="tags"> Tags for the subscription. </param>
-        /// <returns> A new <see cref="Models.AcceptOwnershipStatus"/> instance for mocking. </returns>
-        public static AcceptOwnershipStatus AcceptOwnershipStatus(string subscriptionId = default, AcceptOwnershipState? acceptOwnershipState = default, AcceptOwnershipProvisioningState? provisioningState = default, string billingOwner = default, Guid? subscriptionTenantId = default, string displayName = default, IReadOnlyDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.AcceptOwnershipStatusResult"/> instance for mocking. </returns>
+        public static AcceptOwnershipStatusResult AcceptOwnershipStatusResult(string subscriptionId = default, AcceptOwnership? acceptOwnershipState = default, Provisioning? provisioningState = default, string billingOwner = default, string subscriptionTenantId = default, string displayName = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new AcceptOwnershipStatus(
+            return new AcceptOwnershipStatusResult(
                 subscriptionId,
                 acceptOwnershipState,
                 provisioningState,
@@ -330,6 +339,14 @@ namespace Azure.ResourceManager.Subscription.Models
                 displayName,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
+        }
+
+        /// <summary> The created subscription object. </summary>
+        /// <param name="subscriptionLink"> The link to the new subscription. Use this link to check the status of subscription creation operation. </param>
+        /// <returns> A new <see cref="Models.SubscriptionCreationResult"/> instance for mocking. </returns>
+        public static SubscriptionCreationResult SubscriptionCreationResult(string subscriptionLink = default)
+        {
+            return new SubscriptionCreationResult(subscriptionLink, default);
         }
     }
 }

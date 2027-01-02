@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.StandbyPool
 {
     /// <summary></summary>
-    public partial class StandbyVirtualMachinePoolResource : IJsonModel<StandbyVirtualMachinePoolData>
+    public partial class StandbyVirtualMachinePoolResource : IJsonModel<StandbyVirtualMachinePoolResourceData>
     {
-        private static IJsonModel<StandbyVirtualMachinePoolData> s_dataDeserializationInstance;
+        private static IJsonModel<StandbyVirtualMachinePoolResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<StandbyVirtualMachinePoolData> DataDeserializationInstance => s_dataDeserializationInstance ??= new StandbyVirtualMachinePoolData();
+        private static IJsonModel<StandbyVirtualMachinePoolResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new StandbyVirtualMachinePoolResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<StandbyVirtualMachinePoolData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<StandbyVirtualMachinePoolData>)Data).Write(writer, options);
+        void IJsonModel<StandbyVirtualMachinePoolResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<StandbyVirtualMachinePoolResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StandbyVirtualMachinePoolData IJsonModel<StandbyVirtualMachinePoolData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        StandbyVirtualMachinePoolResourceData IJsonModel<StandbyVirtualMachinePoolResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<StandbyVirtualMachinePoolData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<StandbyVirtualMachinePoolData>(Data, options, AzureResourceManagerStandbyPoolContext.Default);
+        BinaryData IPersistableModel<StandbyVirtualMachinePoolResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<StandbyVirtualMachinePoolResourceData>(Data, options, AzureResourceManagerStandbyPoolContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        StandbyVirtualMachinePoolData IPersistableModel<StandbyVirtualMachinePoolData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<StandbyVirtualMachinePoolData>(data, options, AzureResourceManagerStandbyPoolContext.Default);
+        StandbyVirtualMachinePoolResourceData IPersistableModel<StandbyVirtualMachinePoolResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<StandbyVirtualMachinePoolResourceData>(data, options, AzureResourceManagerStandbyPoolContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<StandbyVirtualMachinePoolData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<StandbyVirtualMachinePoolResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

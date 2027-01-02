@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="role"> Role of the participant. </param>
         /// <param name="text"> The text input. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TextConversationItem(string id, string participantId, string language, InputModality? modality, ParticipantRole? role, string text, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TextConversationItem(string id, string participantId, string language, InputModality? modality, Role? role, string text, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             ParticipantId = participantId;
@@ -65,7 +65,7 @@ namespace Azure.AI.Language.Conversations.Models
         public InputModality? Modality { get; set; }
 
         /// <summary> Role of the participant. </summary>
-        public ParticipantRole? Role { get; set; }
+        public Role? Role { get; set; }
 
         /// <summary> The text input. </summary>
         public string Text { get; }

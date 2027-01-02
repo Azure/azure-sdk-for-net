@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.Communication
 
         /// <summary> Resource ID of an Azure Notification Hub linked to this resource. </summary>
         [WirePath("properties.notificationHubId")]
-        public ResourceIdentifier NotificationHubId
+        public string NotificationHubId
         {
             get
             {
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.Communication
 
         /// <summary> The immutable resource Id of the communication service. </summary>
         [WirePath("properties.immutableResourceId")]
-        public Guid? ImmutableResourceId
+        public string ImmutableResourceId
         {
             get
             {
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.Communication
 
         /// <summary> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </summary>
         [WirePath("properties.publicNetworkAccess")]
-        public CommunicationPublicNetworkAccess? PublicNetworkAccess
+        public PublicNetworkAccess? PublicNetworkAccess
         {
             get
             {
@@ -152,11 +152,11 @@ namespace Azure.ResourceManager.Communication
 
         /// <summary> Disable local authentication for the CommunicationService. </summary>
         [WirePath("properties.disableLocalAuth")]
-        public bool? IsLocalAuthDisabled
+        public bool? DisableLocalAuth
         {
             get
             {
-                return Properties is null ? default : Properties.IsLocalAuthDisabled;
+                return Properties is null ? default : Properties.DisableLocalAuth;
             }
             set
             {
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Communication
                 {
                     Properties = new CommunicationServiceProperties();
                 }
-                Properties.IsLocalAuthDisabled = value;
+                Properties.DisableLocalAuth = value;
             }
         }
     }

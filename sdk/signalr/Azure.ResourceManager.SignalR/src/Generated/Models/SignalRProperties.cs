@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.SignalR.Models
         public SignalRProperties()
         {
             PrivateEndpointConnections = new ChangeTrackingList<SignalRPrivateEndpointConnectionData>();
-            SharedPrivateLinkResources = new ChangeTrackingList<SignalRSharedPrivateLinkResourceData>();
+            SharedPrivateLinkResources = new ChangeTrackingList<SharedPrivateLinkResourceData>();
             Features = new ChangeTrackingList<SignalRFeature>();
         }
 
@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.SignalR.Models
         /// </param>
         /// <param name="routeSettings"> Route settings for the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SignalRProperties(SignalRProvisioningState? provisioningState, string externalIP, string hostName, int? publicPort, int? serverPort, string version, IReadOnlyList<SignalRPrivateEndpointConnectionData> privateEndpointConnections, IReadOnlyList<SignalRSharedPrivateLinkResourceData> sharedPrivateLinkResources, SignalRTlsSettings tls, string hostNamePrefix, IList<SignalRFeature> features, SignalRLiveTraceConfiguration liveTraceConfiguration, SignalRResourceLogConfiguration resourceLogConfiguration, SignalRCorsSettings cors, SignalRServerlessSettings serverless, ServerlessUpstreamSettings upstream, SignalRNetworkAcls networkACLs, SignalRApplicationFirewallSettings applicationFirewall, string publicNetworkAccess, bool? disableLocalAuth, bool? disableAadAuth, string regionEndpointEnabled, string resourceStopped, SignalRRouteSettings routeSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SignalRProperties(ProvisioningState? provisioningState, string externalIP, string hostName, int? publicPort, int? serverPort, string version, IReadOnlyList<SignalRPrivateEndpointConnectionData> privateEndpointConnections, IReadOnlyList<SharedPrivateLinkResourceData> sharedPrivateLinkResources, SignalRTlsSettings tls, string hostNamePrefix, IList<SignalRFeature> features, LiveTraceConfiguration liveTraceConfiguration, ResourceLogConfiguration resourceLogConfiguration, SignalRCorsSettings cors, ServerlessSettings serverless, ServerlessUpstreamSettings upstream, SignalRNetworkACLs networkACLs, ApplicationFirewallSettings applicationFirewall, string publicNetworkAccess, bool? disableLocalAuth, bool? disableAadAuth, string regionEndpointEnabled, string resourceStopped, RouteSettings routeSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ExternalIP = externalIP;
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Provisioning state of the resource. </summary>
         [WirePath("provisioningState")]
-        public SignalRProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The publicly accessible IP of the resource. </summary>
         [WirePath("externalIP")]
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> The list of shared private link resources. </summary>
         [WirePath("sharedPrivateLinkResources")]
-        public IReadOnlyList<SignalRSharedPrivateLinkResourceData> SharedPrivateLinkResources { get; } = new ChangeTrackingList<SignalRSharedPrivateLinkResourceData>();
+        public IReadOnlyList<SharedPrivateLinkResourceData> SharedPrivateLinkResources { get; } = new ChangeTrackingList<SharedPrivateLinkResourceData>();
 
         /// <summary> TLS settings for the resource. </summary>
         [WirePath("tls")]
@@ -158,11 +158,11 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Live trace configuration of a Microsoft.SignalRService resource. </summary>
         [WirePath("liveTraceConfiguration")]
-        public SignalRLiveTraceConfiguration LiveTraceConfiguration { get; set; }
+        public LiveTraceConfiguration LiveTraceConfiguration { get; set; }
 
         /// <summary> Resource log configuration of a Microsoft.SignalRService resource. </summary>
         [WirePath("resourceLogConfiguration")]
-        internal SignalRResourceLogConfiguration ResourceLogConfiguration { get; set; }
+        internal ResourceLogConfiguration ResourceLogConfiguration { get; set; }
 
         /// <summary> Cross-Origin Resource Sharing (CORS) settings. </summary>
         [WirePath("cors")]
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Serverless settings. </summary>
         [WirePath("serverless")]
-        public SignalRServerlessSettings Serverless { get; set; }
+        public ServerlessSettings Serverless { get; set; }
 
         /// <summary> The settings for the Upstream when the service is in server-less mode. </summary>
         [WirePath("upstream")]
@@ -178,11 +178,11 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Network ACLs for the resource. </summary>
         [WirePath("networkACLs")]
-        public SignalRNetworkAcls NetworkACLs { get; set; }
+        public SignalRNetworkACLs NetworkACLs { get; set; }
 
         /// <summary> Application firewall settings for the resource. </summary>
         [WirePath("applicationFirewall")]
-        public SignalRApplicationFirewallSettings ApplicationFirewall { get; set; }
+        public ApplicationFirewallSettings ApplicationFirewall { get; set; }
 
         /// <summary>
         /// Enable or disable public network access. Default to "Enabled".
@@ -226,15 +226,15 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Route settings for the resource. </summary>
         [WirePath("routeSettings")]
-        public SignalRRouteSettings RouteSettings { get; set; }
+        public RouteSettings RouteSettings { get; set; }
 
         /// <summary> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </summary>
         [WirePath("tls.clientCertEnabled")]
-        public bool? IsClientCertEnabled
+        public bool? ClientCertEnabled
         {
             get
             {
-                return Tls is null ? default : Tls.IsClientCertEnabled;
+                return Tls is null ? default : Tls.ClientCertEnabled;
             }
             set
             {
@@ -242,19 +242,19 @@ namespace Azure.ResourceManager.SignalR.Models
                 {
                     Tls = new SignalRTlsSettings();
                 }
-                Tls.IsClientCertEnabled = value;
+                Tls.ClientCertEnabled = value;
             }
         }
 
         /// <summary> Gets or sets the list of category configurations. </summary>
         [WirePath("resourceLogConfiguration.categories")]
-        public IList<SignalRResourceLogCategory> ResourceLogCategories
+        public IList<ResourceLogCategory> ResourceLogCategories
         {
             get
             {
                 if (ResourceLogConfiguration is null)
                 {
-                    ResourceLogConfiguration = new SignalRResourceLogConfiguration();
+                    ResourceLogConfiguration = new ResourceLogConfiguration();
                 }
                 return ResourceLogConfiguration.Categories;
             }
@@ -276,7 +276,7 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Gets or sets the list of Upstream URL templates. Order matters, and the first matching template takes effects. </summary>
         [WirePath("upstream.templates")]
-        public IList<SignalRUpstreamTemplate> UpstreamTemplates
+        public IList<UpstreamTemplate> UpstreamTemplates
         {
             get
             {

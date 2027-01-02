@@ -5,7 +5,7 @@
 
 #nullable disable
 
-namespace Azure.Developer.DevCenter
+namespace Azure.Developer._DevCenter
 {
     internal enum SerializationFormat
     {

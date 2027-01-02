@@ -86,17 +86,28 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 writer.WritePropertyName("error"u8);
                 ((IJsonModel<ResponseError>)Error).Write(writer, options);
             }
-            if (Optional.IsDefined(Template))
+            if (Optional.IsCollectionDefined(Template))
             {
                 writer.WritePropertyName("template"u8);
-#if NET6_0_OR_GREATER
-                writer.WriteRawValue(Template);
-#else
-                using (JsonDocument document = JsonDocument.Parse(Template))
+                writer.WriteStartObject();
+                foreach (var item in Template)
                 {
-                    JsonSerializer.Serialize(writer, document.RootElement);
-                }
+                    writer.WritePropertyName(item.Key);
+                    if (item.Value == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(item.Value);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(item.Value))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
 #endif
+                }
+                writer.WriteEndObject();
             }
             if (Optional.IsDefined(TemplateLink))
             {
@@ -195,7 +206,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             {
                 writer.WritePropertyName("detachedResources"u8);
                 writer.WriteStartArray();
-                foreach (DeploymentStackResourceReference item in DetachedResources)
+                foreach (ResourceReference item in DetachedResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -205,7 +216,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             {
                 writer.WritePropertyName("deletedResources"u8);
                 writer.WriteStartArray();
-                foreach (DeploymentStackResourceReference item in DeletedResources)
+                foreach (ResourceReference item in DeletedResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -215,7 +226,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             {
                 writer.WritePropertyName("failedResources"u8);
                 writer.WriteStartArray();
-                foreach (DeploymentStackResourceReferenceExtended item in FailedResources)
+                foreach (ResourceReferenceExtended item in FailedResources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -225,7 +236,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             {
                 writer.WritePropertyName("resources"u8);
                 writer.WriteStartArray();
-                foreach (DeploymentStackManagedResourceReference item in Resources)
+                foreach (ManagedResourceReference item in Resources)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -246,22 +257,33 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 writer.WritePropertyName("deploymentId"u8);
                 writer.WriteStringValue(DeploymentId);
             }
-            if (options.Format != "W" && Optional.IsDefined(Outputs))
+            if (options.Format != "W" && Optional.IsCollectionDefined(Outputs))
             {
                 writer.WritePropertyName("outputs"u8);
-#if NET6_0_OR_GREATER
-                writer.WriteRawValue(Outputs);
-#else
-                using (JsonDocument document = JsonDocument.Parse(Outputs))
+                writer.WriteStartObject();
+                foreach (var item in Outputs)
                 {
-                    JsonSerializer.Serialize(writer, document.RootElement);
-                }
+                    writer.WritePropertyName(item.Key);
+                    if (item.Value == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(item.Value);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(item.Value))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
 #endif
+                }
+                writer.WriteEndObject();
             }
             if (options.Format != "W" && Optional.IsDefined(Duration))
             {
                 writer.WritePropertyName("duration"u8);
-                writer.WriteStringValue(Duration.Value, "P");
+                writer.WriteStringValue(Duration);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -306,9 +328,9 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 return null;
             }
             ResponseError error = default;
-            BinaryData template = default;
+            IDictionary<string, BinaryData> template = default;
             DeploymentStacksTemplateLink templateLink = default;
-            IDictionary<string, DeploymentParameterItem> parameters = default;
+            IDictionary<string, DeploymentParameter> parameters = default;
             DeploymentStacksParametersLink parametersLink = default;
             IDictionary<string, DeploymentExtensionConfig> extensionConfigs = default;
             IDictionary<string, DeploymentExternalInput> externalInputs = default;
@@ -317,19 +339,19 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             DeploymentStacksDebugSetting debugSetting = default;
             string deploymentScope = default;
             string description = default;
-            DeploymentStackDenySettings denySettings = default;
+            DenySettings denySettings = default;
             DeploymentStackProvisioningState? provisioningState = default;
             string correlationId = default;
-            DeploymentStackValidationLevel? validationLevel = default;
+            ValidationLevel? validationLevel = default;
             bool? bypassStackOutOfSyncError = default;
-            IReadOnlyList<DeploymentStackResourceReference> detachedResources = default;
-            IReadOnlyList<DeploymentStackResourceReference> deletedResources = default;
-            IReadOnlyList<DeploymentStackResourceReferenceExtended> failedResources = default;
-            IReadOnlyList<DeploymentStackManagedResourceReference> resources = default;
+            IReadOnlyList<ResourceReference> detachedResources = default;
+            IReadOnlyList<ResourceReference> deletedResources = default;
+            IReadOnlyList<ResourceReferenceExtended> failedResources = default;
+            IReadOnlyList<ManagedResourceReference> resources = default;
             IReadOnlyList<DeploymentExtension> deploymentExtensions = default;
             string deploymentId = default;
-            BinaryData outputs = default;
-            TimeSpan? duration = default;
+            IReadOnlyDictionary<string, BinaryData> outputs = default;
+            string duration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -348,7 +370,19 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    template = prop.Value.GetUtf8Bytes();
+                    Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetUtf8Bytes());
+                        }
+                    }
+                    template = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("templateLink"u8))
@@ -366,10 +400,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    Dictionary<string, DeploymentParameterItem> dictionary = new Dictionary<string, DeploymentParameterItem>();
+                    Dictionary<string, DeploymentParameter> dictionary = new Dictionary<string, DeploymentParameter>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DeploymentParameterItem.DeserializeDeploymentParameterItem(prop0.Value, options));
+                        dictionary.Add(prop0.Name, DeploymentParameter.DeserializeDeploymentParameter(prop0.Value, options));
                     }
                     parameters = dictionary;
                     continue;
@@ -451,7 +485,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 }
                 if (prop.NameEquals("denySettings"u8))
                 {
-                    denySettings = DeploymentStackDenySettings.DeserializeDeploymentStackDenySettings(prop.Value, options);
+                    denySettings = DenySettings.DeserializeDenySettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -474,7 +508,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    validationLevel = new DeploymentStackValidationLevel(prop.Value.GetString());
+                    validationLevel = new ValidationLevel(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("bypassStackOutOfSyncError"u8))
@@ -492,10 +526,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    List<DeploymentStackResourceReference> array = new List<DeploymentStackResourceReference>();
+                    List<ResourceReference> array = new List<ResourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeploymentStackResourceReference.DeserializeDeploymentStackResourceReference(item, options));
+                        array.Add(ResourceReference.DeserializeResourceReference(item, options));
                     }
                     detachedResources = array;
                     continue;
@@ -506,10 +540,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    List<DeploymentStackResourceReference> array = new List<DeploymentStackResourceReference>();
+                    List<ResourceReference> array = new List<ResourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeploymentStackResourceReference.DeserializeDeploymentStackResourceReference(item, options));
+                        array.Add(ResourceReference.DeserializeResourceReference(item, options));
                     }
                     deletedResources = array;
                     continue;
@@ -520,10 +554,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    List<DeploymentStackResourceReferenceExtended> array = new List<DeploymentStackResourceReferenceExtended>();
+                    List<ResourceReferenceExtended> array = new List<ResourceReferenceExtended>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeploymentStackResourceReferenceExtended.DeserializeDeploymentStackResourceReferenceExtended(item, options));
+                        array.Add(ResourceReferenceExtended.DeserializeResourceReferenceExtended(item, options));
                     }
                     failedResources = array;
                     continue;
@@ -534,10 +568,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    List<DeploymentStackManagedResourceReference> array = new List<DeploymentStackManagedResourceReference>();
+                    List<ManagedResourceReference> array = new List<ManagedResourceReference>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DeploymentStackManagedResourceReference.DeserializeDeploymentStackManagedResourceReference(item, options));
+                        array.Add(ManagedResourceReference.DeserializeManagedResourceReference(item, options));
                     }
                     resources = array;
                     continue;
@@ -567,16 +601,24 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     {
                         continue;
                     }
-                    outputs = prop.Value.GetUtf8Bytes();
+                    Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetUtf8Bytes());
+                        }
+                    }
+                    outputs = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("duration"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    duration = prop.Value.GetTimeSpan("P");
+                    duration = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -586,9 +628,9 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             }
             return new DeploymentStackProperties(
                 error,
-                template,
+                template ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 templateLink,
-                parameters ?? new ChangeTrackingDictionary<string, DeploymentParameterItem>(),
+                parameters ?? new ChangeTrackingDictionary<string, DeploymentParameter>(),
                 parametersLink,
                 extensionConfigs ?? new ChangeTrackingDictionary<string, DeploymentExtensionConfig>(),
                 externalInputs ?? new ChangeTrackingDictionary<string, DeploymentExternalInput>(),
@@ -602,13 +644,13 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 correlationId,
                 validationLevel,
                 bypassStackOutOfSyncError,
-                detachedResources ?? new ChangeTrackingList<DeploymentStackResourceReference>(),
-                deletedResources ?? new ChangeTrackingList<DeploymentStackResourceReference>(),
-                failedResources ?? new ChangeTrackingList<DeploymentStackResourceReferenceExtended>(),
-                resources ?? new ChangeTrackingList<DeploymentStackManagedResourceReference>(),
+                detachedResources ?? new ChangeTrackingList<ResourceReference>(),
+                deletedResources ?? new ChangeTrackingList<ResourceReference>(),
+                failedResources ?? new ChangeTrackingList<ResourceReferenceExtended>(),
+                resources ?? new ChangeTrackingList<ManagedResourceReference>(),
                 deploymentExtensions ?? new ChangeTrackingList<DeploymentExtension>(),
                 deploymentId,
-                outputs,
+                outputs ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 duration,
                 additionalBinaryDataProperties);
         }

@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="ProductProperties"/>. </summary>
         internal ProductProperties()
         {
-            Configurations = new ChangeTrackingList<ProductConfiguration>();
+            Configurations = new ChangeTrackingList<Configuration>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProductProperties"/>. </summary>
@@ -31,12 +31,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="configurations"> List of configurations for the product. </param>
-        internal ProductProperties(string displayName, ProductDescription description, IReadOnlyList<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<FilterableProperty> filterableProperties, IReadOnlyList<ProductConfiguration> configurations) : base(displayName, description, imageInformation, costInformation, availabilityInformation, hierarchyInformation, fulfilledBy, additionalBinaryDataProperties, filterableProperties)
+        internal ProductProperties(string displayName, Description description, IReadOnlyList<ImageInformation> imageInformation, CostInformation costInformation, AvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, FulfillmentType? fulfilledBy, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<FilterableProperty> filterableProperties, IReadOnlyList<Configuration> configurations) : base(displayName, description, imageInformation, costInformation, availabilityInformation, hierarchyInformation, fulfilledBy, additionalBinaryDataProperties, filterableProperties)
         {
             Configurations = configurations;
         }
 
         /// <summary> List of configurations for the product. </summary>
-        public IReadOnlyList<ProductConfiguration> Configurations { get; } = new ChangeTrackingList<ProductConfiguration>();
+        public IReadOnlyList<Configuration> Configurations { get; } = new ChangeTrackingList<Configuration>();
     }
 }

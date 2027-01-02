@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
             writer.WriteStartArray();
             foreach (DynatraceManageAgentDetails item in ManageAgentInstallationList)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<DynatraceManageAgentDetails>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("action"u8);

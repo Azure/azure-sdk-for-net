@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.NetworkFunction.Mocking;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._NetworkFunction.Mocking;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.NetworkFunction. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager._NetworkFunction. </summary>
     public static partial class NetworkFunctionExtensions
     {
         /// <param name="client"></param>

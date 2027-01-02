@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="newQuota"> New quota limit of the quota bucket. </param>
         /// <param name="dimensions"> Dimensions for new quota request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuotaBucketRequestProperties(int? currentUsage, int? currentQuota, int? newQuota, LoadTestingQuotaBucketDimensions dimensions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuotaBucketRequestProperties(int? currentUsage, int? currentQuota, int? newQuota, QuotaBucketRequestPropertiesDimensions dimensions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CurrentUsage = currentUsage;
             CurrentQuota = currentQuota;
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.LoadTesting.Models
         public int? NewQuota { get; set; }
 
         /// <summary> Dimensions for new quota request. </summary>
-        public LoadTestingQuotaBucketDimensions Dimensions { get; set; }
+        public QuotaBucketRequestPropertiesDimensions Dimensions { get; set; }
     }
 }

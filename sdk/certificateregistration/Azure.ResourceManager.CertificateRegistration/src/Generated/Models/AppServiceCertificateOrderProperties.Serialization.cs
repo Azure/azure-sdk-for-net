@@ -111,11 +111,11 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 writer.WriteNumberValue(KeySize.Value);
             }
             writer.WritePropertyName("productType"u8);
-            writer.WriteStringValue(CertificateProductType.ToSerialString());
-            if (Optional.IsDefined(IsAutoRenew))
+            writer.WriteStringValue(ProductType.ToSerialString());
+            if (Optional.IsDefined(AutoRenew))
             {
                 writer.WritePropertyName("autoRenew"u8);
-                writer.WriteBooleanValue(IsAutoRenew.Value);
+                writer.WriteBooleanValue(AutoRenew.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -152,10 +152,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 writer.WritePropertyName("serialNumber"u8);
                 writer.WriteStringValue(SerialNumber);
             }
-            if (options.Format != "W" && Optional.IsDefined(LastCertificateIssuedOn))
+            if (options.Format != "W" && Optional.IsDefined(LastCertificateIssuanceOn))
             {
                 writer.WritePropertyName("lastCertificateIssuanceTime"u8);
-                writer.WriteStringValue(LastCertificateIssuedOn.Value, "O");
+                writer.WriteStringValue(LastCertificateIssuanceOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(ExpiresOn))
             {
@@ -171,16 +171,16 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             {
                 writer.WritePropertyName("appServiceCertificateNotRenewableReasons"u8);
                 writer.WriteStartArray();
-                foreach (AppServiceCertificateNotRenewableReason item in AppServiceCertificateNotRenewableReasons)
+                foreach (ResourceNotRenewableReason item in AppServiceCertificateNotRenewableReasons)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(NextAutoRenewOn))
+            if (options.Format != "W" && Optional.IsDefined(NextAutoRenewalOn))
             {
                 writer.WritePropertyName("nextAutoRenewalTimeStamp"u8);
-                writer.WriteStringValue(NextAutoRenewOn.Value, "O");
+                writer.WriteStringValue(NextAutoRenewalOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(Contact))
             {
@@ -229,25 +229,25 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             {
                 return null;
             }
-            IDictionary<string, AppServiceCertificateProperties> certificates = default;
+            IDictionary<string, AppServiceCertificate> certificates = default;
             string distinguishedName = default;
             string domainVerificationToken = default;
             int? validityInYears = default;
             int? keySize = default;
-            CertificateProductType certificateProductType = default;
-            bool? isAutoRenew = default;
-            CertificateRegistrationProvisioningState? provisioningState = default;
+            CertificateProductType productType = default;
+            bool? autoRenew = default;
+            ProvisioningState? provisioningState = default;
             CertificateOrderStatus? status = default;
-            AppServiceCertificateDetails signedCertificate = default;
+            CertificateDetails signedCertificate = default;
             string csr = default;
-            AppServiceCertificateDetails intermediate = default;
-            AppServiceCertificateDetails root = default;
+            CertificateDetails intermediate = default;
+            CertificateDetails root = default;
             string serialNumber = default;
-            DateTimeOffset? lastCertificateIssuedOn = default;
+            DateTimeOffset? lastCertificateIssuanceOn = default;
             DateTimeOffset? expiresOn = default;
             bool? isPrivateKeyExternal = default;
-            IReadOnlyList<AppServiceCertificateNotRenewableReason> appServiceCertificateNotRenewableReasons = default;
-            DateTimeOffset? nextAutoRenewOn = default;
+            IReadOnlyList<ResourceNotRenewableReason> appServiceCertificateNotRenewableReasons = default;
+            DateTimeOffset? nextAutoRenewalOn = default;
             CertificateOrderContact contact = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -258,10 +258,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    Dictionary<string, AppServiceCertificateProperties> dictionary = new Dictionary<string, AppServiceCertificateProperties>();
+                    Dictionary<string, AppServiceCertificate> dictionary = new Dictionary<string, AppServiceCertificate>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, AppServiceCertificateProperties.DeserializeAppServiceCertificateProperties(prop0.Value, options));
+                        dictionary.Add(prop0.Name, AppServiceCertificate.DeserializeAppServiceCertificate(prop0.Value, options));
                     }
                     certificates = dictionary;
                     continue;
@@ -296,7 +296,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 }
                 if (prop.NameEquals("productType"u8))
                 {
-                    certificateProductType = prop.Value.GetString().ToCertificateProductType();
+                    productType = prop.Value.GetString().ToCertificateProductType();
                     continue;
                 }
                 if (prop.NameEquals("autoRenew"u8))
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    isAutoRenew = prop.Value.GetBoolean();
+                    autoRenew = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    provisioningState = prop.Value.GetString().ToCertificateRegistrationProvisioningState();
+                    provisioningState = prop.Value.GetString().ToProvisioningState();
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -332,7 +332,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    signedCertificate = AppServiceCertificateDetails.DeserializeAppServiceCertificateDetails(prop.Value, options);
+                    signedCertificate = CertificateDetails.DeserializeCertificateDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("csr"u8))
@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    intermediate = AppServiceCertificateDetails.DeserializeAppServiceCertificateDetails(prop.Value, options);
+                    intermediate = CertificateDetails.DeserializeCertificateDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("root"u8))
@@ -355,7 +355,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    root = AppServiceCertificateDetails.DeserializeAppServiceCertificateDetails(prop.Value, options);
+                    root = CertificateDetails.DeserializeCertificateDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("serialNumber"u8))
@@ -369,7 +369,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    lastCertificateIssuedOn = prop.Value.GetDateTimeOffset("O");
+                    lastCertificateIssuanceOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("expirationTime"u8))
@@ -396,10 +396,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    List<AppServiceCertificateNotRenewableReason> array = new List<AppServiceCertificateNotRenewableReason>();
+                    List<ResourceNotRenewableReason> array = new List<ResourceNotRenewableReason>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AppServiceCertificateNotRenewableReason(item.GetString()));
+                        array.Add(new ResourceNotRenewableReason(item.GetString()));
                     }
                     appServiceCertificateNotRenewableReasons = array;
                     continue;
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    nextAutoRenewOn = prop.Value.GetDateTimeOffset("O");
+                    nextAutoRenewalOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("contact"u8))
@@ -428,13 +428,13 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 }
             }
             return new AppServiceCertificateOrderProperties(
-                certificates ?? new ChangeTrackingDictionary<string, AppServiceCertificateProperties>(),
+                certificates ?? new ChangeTrackingDictionary<string, AppServiceCertificate>(),
                 distinguishedName,
                 domainVerificationToken,
                 validityInYears,
                 keySize,
-                certificateProductType,
-                isAutoRenew,
+                productType,
+                autoRenew,
                 provisioningState,
                 status,
                 signedCertificate,
@@ -442,11 +442,11 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 intermediate,
                 root,
                 serialNumber,
-                lastCertificateIssuedOn,
+                lastCertificateIssuanceOn,
                 expiresOn,
                 isPrivateKeyExternal,
-                appServiceCertificateNotRenewableReasons ?? new ChangeTrackingList<AppServiceCertificateNotRenewableReason>(),
-                nextAutoRenewOn,
+                appServiceCertificateNotRenewableReasons ?? new ChangeTrackingList<ResourceNotRenewableReason>(),
+                nextAutoRenewalOn,
                 contact,
                 additionalBinaryDataProperties);
         }

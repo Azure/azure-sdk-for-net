@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="displayName"> The display name for the senderUsername. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. Unknown is the default state for Communication Services. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SenderUsernameProperties(string dataLocation, string username, string displayName, CommunicationServiceProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SenderUsernameProperties(string dataLocation, string username, string displayName, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DataLocation = dataLocation;
             Username = username;
@@ -56,6 +56,6 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Provisioning state of the resource. Unknown is the default state for Communication Services. </summary>
         [WirePath("provisioningState")]
-        public CommunicationServiceProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

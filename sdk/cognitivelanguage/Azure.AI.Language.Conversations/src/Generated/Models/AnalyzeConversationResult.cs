@@ -19,7 +19,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Initializes a new instance of <see cref="AnalyzeConversationResult"/>. </summary>
         /// <param name="query"> The conversation utterance given by the caller. </param>
         /// <param name="prediction"> The prediction result of a conversation project. </param>
-        internal AnalyzeConversationResult(string query, PredictionBase prediction)
+        internal AnalyzeConversationResult(string query, BasePrediction prediction)
         {
             Query = query;
             Prediction = prediction;
@@ -30,7 +30,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="detectedLanguage"> The system detected language for the query in BCP 47 language representation.. </param>
         /// <param name="prediction"> The prediction result of a conversation project. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnalyzeConversationResult(string query, string detectedLanguage, PredictionBase prediction, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnalyzeConversationResult(string query, string detectedLanguage, BasePrediction prediction, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Query = query;
             DetectedLanguage = detectedLanguage;
@@ -45,6 +45,6 @@ namespace Azure.AI.Language.Conversations.Models
         public string DetectedLanguage { get; }
 
         /// <summary> The prediction result of a conversation project. </summary>
-        public PredictionBase Prediction { get; }
+        public BasePrediction Prediction { get; }
     }
 }

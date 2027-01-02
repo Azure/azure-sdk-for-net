@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 writer.WritePropertyName("peerContactDetail"u8);
                 writer.WriteStartArray();
-                foreach (PeerAsnContactDetail item in PeerContactDetail)
+                foreach (ContactDetail item in PeerContactDetail)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.Peering.Models
                 return null;
             }
             int? peerAsn = default;
-            IList<PeerAsnContactDetail> peerContactDetail = default;
+            IList<ContactDetail> peerContactDetail = default;
             string peerName = default;
-            PeerAsnValidationState? validationState = default;
+            ValidationState? validationState = default;
             string errorMessage = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -169,10 +169,10 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    List<PeerAsnContactDetail> array = new List<PeerAsnContactDetail>();
+                    List<ContactDetail> array = new List<ContactDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PeerAsnContactDetail.DeserializePeerAsnContactDetail(item, options));
+                        array.Add(ContactDetail.DeserializeContactDetail(item, options));
                     }
                     peerContactDetail = array;
                     continue;
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    validationState = new PeerAsnValidationState(prop.Value.GetString());
+                    validationState = new ValidationState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("errorMessage"u8))
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Peering.Models
             }
             return new PeerAsnProperties(
                 peerAsn,
-                peerContactDetail ?? new ChangeTrackingList<PeerAsnContactDetail>(),
+                peerContactDetail ?? new ChangeTrackingList<ContactDetail>(),
                 peerName,
                 validationState,
                 errorMessage,

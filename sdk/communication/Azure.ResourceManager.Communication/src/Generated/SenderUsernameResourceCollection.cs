@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.Communication
 {
     /// <summary>
     /// A class representing a collection of <see cref="SenderUsernameResource"/> and their operations.
-    /// Each <see cref="SenderUsernameResource"/> in the collection will belong to the same instance of <see cref="CommunicationDomainResource"/>.
-    /// To get a <see cref="SenderUsernameResourceCollection"/> instance call the GetSenderUsernameResources method from an instance of <see cref="CommunicationDomainResource"/>.
+    /// Each <see cref="SenderUsernameResource"/> in the collection will belong to the same instance of <see cref="DomainResource"/>.
+    /// To get a <see cref="SenderUsernameResourceCollection"/> instance call the GetSenderUsernameResources method from an instance of <see cref="DomainResource"/>.
     /// </summary>
     public partial class SenderUsernameResourceCollection : ArmCollection, IEnumerable<SenderUsernameResource>, IAsyncEnumerable<SenderUsernameResource>
     {
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.Communication
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != CommunicationDomainResource.ResourceType)
+            if (id.ResourceType != DomainResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, CommunicationDomainResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, DomainResource.ResourceType), nameof(id));
             }
         }
 

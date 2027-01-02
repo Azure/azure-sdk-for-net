@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary></summary>
     public partial class CollectorPolicyResource : IJsonModel<CollectorPolicyData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.NetworkFunction
         CollectorPolicyData IJsonModel<CollectorPolicyData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CollectorPolicyData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CollectorPolicyData>(Data, options, AzureResourceManagerNetworkFunctionContext.Default);
+        BinaryData IPersistableModel<CollectorPolicyData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CollectorPolicyData>(Data, options, AzureResourceManager_NetworkFunctionContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CollectorPolicyData IPersistableModel<CollectorPolicyData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CollectorPolicyData>(data, options, AzureResourceManagerNetworkFunctionContext.Default);
+        CollectorPolicyData IPersistableModel<CollectorPolicyData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CollectorPolicyData>(data, options, AzureResourceManager_NetworkFunctionContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<CollectorPolicyData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

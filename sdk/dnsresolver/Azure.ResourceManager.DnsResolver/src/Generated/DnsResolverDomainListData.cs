@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The URL for bulk upload or download for domain lists containing larger set of domains. This will be populated if domains is empty or null. </summary>
-        public Uri DomainsUri
+        public string DomainsUri
         {
             get
             {
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The current provisioning state of the DNS resolver domain list. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The resourceGuid property of the DNS resolver domain list resource. </summary>
-        public Guid? ResourceGuid
+        public string ResourceGuid
         {
             get
             {

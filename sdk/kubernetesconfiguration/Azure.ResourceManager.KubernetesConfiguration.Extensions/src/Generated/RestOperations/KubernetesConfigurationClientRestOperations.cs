@@ -9,7 +9,7 @@ using System;
 using Azure.Core;
 using Azure.Core.Pipeline;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal partial class KubernetesConfigurationClient
     {

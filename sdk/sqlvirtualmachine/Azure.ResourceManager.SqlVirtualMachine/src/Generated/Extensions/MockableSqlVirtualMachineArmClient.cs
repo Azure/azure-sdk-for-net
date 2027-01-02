@@ -34,20 +34,20 @@ namespace Azure.ResourceManager.SqlVirtualMachine.Mocking
             return new AvailabilityGroupListenerResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SqlVmResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SqlVirtualMachineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SqlVmResource"/> object. </returns>
-        public virtual SqlVmResource GetSqlVmResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SqlVirtualMachineResource"/> object. </returns>
+        public virtual SqlVirtualMachineResource GetSqlVirtualMachineResource(ResourceIdentifier id)
         {
-            return new SqlVmResource(Client, id);
+            return new SqlVirtualMachineResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="SqlVmGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SqlVirtualMachineGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SqlVmGroupResource"/> object. </returns>
-        public virtual SqlVmGroupResource GetSqlVmGroupResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SqlVirtualMachineGroupResource"/> object. </returns>
+        public virtual SqlVirtualMachineGroupResource GetSqlVirtualMachineGroupResource(ResourceIdentifier id)
         {
-            return new SqlVmGroupResource(Client, id);
+            return new SqlVirtualMachineGroupResource(Client, id);
         }
     }
 }

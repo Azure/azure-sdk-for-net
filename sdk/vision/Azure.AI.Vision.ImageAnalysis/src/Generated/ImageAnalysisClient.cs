@@ -137,14 +137,18 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response AnalyzeFromImageData(IEnumerable<VisualFeaturesImpl> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
+        public virtual Response AnalyzeFromImageData(IEnumerable<VisualFeatures> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ImageAnalysisClient.AnalyzeFromImageData");
             scope.Start();
             try
             {
+                Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+                Argument.AssertNotNull(content, nameof(content));
+
                 using HttpMessage message = CreateAnalyzeFromImageDataRequest(visualFeatures, content, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -193,14 +197,18 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> AnalyzeFromImageDataAsync(IEnumerable<VisualFeaturesImpl> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
+        public virtual async Task<Response> AnalyzeFromImageDataAsync(IEnumerable<VisualFeatures> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ImageAnalysisClient.AnalyzeFromImageData");
             scope.Start();
             try
             {
+                Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+                Argument.AssertNotNull(content, nameof(content));
+
                 using HttpMessage message = CreateAnalyzeFromImageDataRequest(visualFeatures, content, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -242,9 +250,13 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="imageData"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<ImageAnalysisResult> AnalyzeFromImageData(IEnumerable<VisualFeaturesImpl> visualFeatures, BinaryData imageData, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
+        public virtual Response<ImageAnalysisResult> AnalyzeFromImageData(IEnumerable<VisualFeatures> visualFeatures, BinaryData imageData, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+            Argument.AssertNotNull(imageData, nameof(imageData));
+
             Response result = AnalyzeFromImageData(visualFeatures, RequestContent.Create(imageData), language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext());
             return Response.FromValue((ImageAnalysisResult)result, result);
         }
@@ -280,9 +292,13 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="imageData"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<ImageAnalysisResult>> AnalyzeFromImageDataAsync(IEnumerable<VisualFeaturesImpl> visualFeatures, BinaryData imageData, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ImageAnalysisResult>> AnalyzeFromImageDataAsync(IEnumerable<VisualFeatures> visualFeatures, BinaryData imageData, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+            Argument.AssertNotNull(imageData, nameof(imageData));
+
             Response result = await AnalyzeFromImageDataAsync(visualFeatures, RequestContent.Create(imageData), language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((ImageAnalysisResult)result, result);
         }
@@ -325,14 +341,18 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response AnalyzeFromUri(IEnumerable<VisualFeaturesImpl> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
+        public virtual Response AnalyzeFromUri(IEnumerable<VisualFeatures> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ImageAnalysisClient.AnalyzeFromUri");
             scope.Start();
             try
             {
+                Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+                Argument.AssertNotNull(content, nameof(content));
+
                 using HttpMessage message = CreateAnalyzeFromUrlRequest(visualFeatures, content, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -381,14 +401,18 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> AnalyzeFromUriAsync(IEnumerable<VisualFeaturesImpl> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
+        public virtual async Task<Response> AnalyzeFromUriAsync(IEnumerable<VisualFeatures> visualFeatures, RequestContent content, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("ImageAnalysisClient.AnalyzeFromUri");
             scope.Start();
             try
             {
+                Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+                Argument.AssertNotNull(content, nameof(content));
+
                 using HttpMessage message = CreateAnalyzeFromUrlRequest(visualFeatures, content, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -430,9 +454,13 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="imageUrl"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<ImageAnalysisResult> AnalyzeFromUri(IEnumerable<VisualFeaturesImpl> visualFeatures, ImageUrl imageUrl, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
+        public virtual Response<ImageAnalysisResult> AnalyzeFromUri(IEnumerable<VisualFeatures> visualFeatures, ImageUrl imageUrl, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+            Argument.AssertNotNull(imageUrl, nameof(imageUrl));
+
             Response result = AnalyzeFromUri(visualFeatures, imageUrl, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext());
             return Response.FromValue((ImageAnalysisResult)result, result);
         }
@@ -468,9 +496,13 @@ namespace Azure.AI.Vision.ImageAnalysis
         /// If however you would like to make sure analysis results do not change over time, set this value to a specific model version.
         /// </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="visualFeatures"/> or <paramref name="imageUrl"/> is null. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<ImageAnalysisResult>> AnalyzeFromUriAsync(IEnumerable<VisualFeaturesImpl> visualFeatures, ImageUrl imageUrl, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ImageAnalysisResult>> AnalyzeFromUriAsync(IEnumerable<VisualFeatures> visualFeatures, ImageUrl imageUrl, string language = default, bool? genderNeutralCaption = default, IEnumerable<float> smartCropsAspectRatios = default, string modelVersion = default, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNull(visualFeatures, nameof(visualFeatures));
+            Argument.AssertNotNull(imageUrl, nameof(imageUrl));
+
             Response result = await AnalyzeFromUriAsync(visualFeatures, imageUrl, language, genderNeutralCaption, smartCropsAspectRatios, modelVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue((ImageAnalysisResult)result, result);
         }

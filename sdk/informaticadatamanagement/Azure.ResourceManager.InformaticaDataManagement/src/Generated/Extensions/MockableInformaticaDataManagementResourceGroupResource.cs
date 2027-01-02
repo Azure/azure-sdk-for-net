@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Mocking
         {
         }
 
-        /// <summary> Gets a collection of InformaticaOrganizations in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of InformaticaOrganizations and their operations over a InformaticaOrganizationResource. </returns>
-        public virtual InformaticaOrganizationCollection GetInformaticaOrganizations()
+        /// <summary> Gets a collection of InformaticaOrganizationResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of InformaticaOrganizationResources and their operations over a InformaticaOrganizationResource. </returns>
+        public virtual InformaticaOrganizationResourceCollection GetInformaticaOrganizationResources()
         {
-            return GetCachedClient(client => new InformaticaOrganizationCollection(client, Id));
+            return GetCachedClient(client => new InformaticaOrganizationResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="organizationName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="organizationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<InformaticaOrganizationResource>> GetInformaticaOrganizationAsync(string organizationName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InformaticaOrganizationResource>> GetInformaticaOrganizationResourceAsync(string organizationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(organizationName, nameof(organizationName));
 
-            return await GetInformaticaOrganizations().GetAsync(organizationName, cancellationToken).ConfigureAwait(false);
+            return await GetInformaticaOrganizationResources().GetAsync(organizationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="organizationName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="organizationName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<InformaticaOrganizationResource> GetInformaticaOrganization(string organizationName, CancellationToken cancellationToken = default)
+        public virtual Response<InformaticaOrganizationResource> GetInformaticaOrganizationResource(string organizationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(organizationName, nameof(organizationName));
 
-            return GetInformaticaOrganizations().Get(organizationName, cancellationToken);
+            return GetInformaticaOrganizationResources().Get(organizationName, cancellationToken);
         }
     }
 }

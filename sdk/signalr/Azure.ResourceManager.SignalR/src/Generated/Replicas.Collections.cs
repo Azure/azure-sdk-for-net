@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.SignalR
 {
     internal partial class Replicas
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<SignalRReplicaData>
+        internal partial class GetAllCollectionResultOfT : Pageable<ReplicaData>
         {
             private readonly Replicas _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SignalRReplicaData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ReplicaData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.SignalR
                     }
                     ReplicaList result = ReplicaList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SignalRReplicaData>.FromValues((IReadOnlyList<SignalRReplicaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ReplicaData>.FromValues((IReadOnlyList<ReplicaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.SignalR
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SignalRReplicaData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<ReplicaData>
         {
             private readonly Replicas _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SignalRReplicaData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ReplicaData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SignalRReplicaData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ReplicaData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.SignalR
                     }
                     ReplicaList result = ReplicaList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SignalRReplicaData>.FromValues((IReadOnlyList<SignalRReplicaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ReplicaData>.FromValues((IReadOnlyList<ReplicaData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -154,143 +154,6 @@ namespace Azure.ResourceManager.SignalR
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
                 HttpMessage message = nextLink != null ? _client.CreateNextGetAllRequest(nextLink, _subscriptionId, _resourceGroupName, _resourceName, _context) : _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _resourceName, _context);
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-                scope.Start();
-                try
-                {
-                    ErrorOptions errorOptions = _context?.ErrorOptions ?? ErrorOptions.Default;
-                    await _client.Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);
-
-                    if (message.Response.IsError && (errorOptions & ErrorOptions.NoThrow) != ErrorOptions.NoThrow)
-                    {
-                        throw new RequestFailedException(message.Response);
-                    }
-
-                    return message.Response;
-                }
-                catch (Exception e)
-                {
-                    scope.Failed(e);
-                    throw;
-                }
-            }
-        }
-
-        internal partial class GetReplicaSkusCollectionResultOfT : Pageable<SignalRSku>
-        {
-            private readonly Replicas _client;
-            private readonly Guid _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly string _resourceName;
-            private readonly string _replicaName;
-            private readonly RequestContext _context;
-            private readonly string _diagnosticScope;
-
-            /// <summary> Initializes a new instance of GetReplicaSkusCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The Replicas client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="resourceName"> The name of the resource. </param>
-            /// <param name="replicaName"> The name of the replica. </param>
-            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetReplicaSkusCollectionResultOfT(Replicas client, Guid subscriptionId, string resourceGroupName, string resourceName, string replicaName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
-            {
-                _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _resourceName = resourceName;
-                _replicaName = replicaName;
-                _context = context;
-                _diagnosticScope = diagnosticScope;
-            }
-
-            /// <summary> Gets the pages of GetReplicaSkusCollectionResultOfT as an enumerable collection. </summary>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetReplicaSkusCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SignalRSku>> AsPages(string continuationToken, int? pageSizeHint)
-            {
-                Response response = GetNextResponse(pageSizeHint, null);
-                SignalRSkuListResult result = SignalRSkuListResult.FromResponse(response);
-                yield return Page<SignalRSku>.FromValues(result.Value, null, response);
-            }
-
-            /// <summary> Get next page. </summary>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            private Response GetNextResponse(int? pageSizeHint, string continuationToken)
-            {
-                HttpMessage message = _client.CreateGetReplicaSkusRequest(_subscriptionId, _resourceGroupName, _resourceName, _replicaName, _context);
-                using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
-                scope.Start();
-                try
-                {
-                    return _client.Pipeline.ProcessMessage(message, _context);
-                }
-                catch (Exception e)
-                {
-                    scope.Failed(e);
-                    throw;
-                }
-            }
-        }
-
-        internal partial class GetReplicaSkusAsyncCollectionResultOfT : AsyncPageable<SignalRSku>
-        {
-            private readonly Replicas _client;
-            private readonly Guid _subscriptionId;
-            private readonly string _resourceGroupName;
-            private readonly string _resourceName;
-            private readonly string _replicaName;
-            private readonly RequestContext _context;
-            private readonly string _diagnosticScope;
-
-            /// <summary> Initializes a new instance of GetReplicaSkusAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
-            /// <param name="client"> The Replicas client used to send requests. </param>
-            /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
-            /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
-            /// <param name="resourceName"> The name of the resource. </param>
-            /// <param name="replicaName"> The name of the replica. </param>
-            /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-            /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetReplicaSkusAsyncCollectionResultOfT(Replicas client, Guid subscriptionId, string resourceGroupName, string resourceName, string replicaName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
-            {
-                _client = client;
-                _subscriptionId = subscriptionId;
-                _resourceGroupName = resourceGroupName;
-                _resourceName = resourceName;
-                _replicaName = replicaName;
-                _context = context;
-                _diagnosticScope = diagnosticScope;
-            }
-
-            /// <summary> Gets the pages of GetReplicaSkusAsyncCollectionResultOfT as an enumerable collection. </summary>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetReplicaSkusAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SignalRSku>> AsPages(string continuationToken, int? pageSizeHint)
-            {
-                return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
-            }
-
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SignalRSku>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
-            {
-                Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
-                SignalRSkuListResult result = SignalRSkuListResult.FromResponse(response);
-                yield return Page<SignalRSku>.FromValues(result.Value, null, response);
-            }
-
-            /// <summary> Get next page. </summary>
-            /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
-            /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken, CancellationToken cancellationToken)
-            {
-                HttpMessage message = _client.CreateGetReplicaSkusRequest(_subscriptionId, _resourceGroupName, _resourceName, _replicaName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

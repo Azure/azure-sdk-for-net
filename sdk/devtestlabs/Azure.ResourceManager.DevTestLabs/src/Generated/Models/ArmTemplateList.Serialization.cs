@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevTestLabArmTemplateData item in Value)
+            foreach (ArmTemplateData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabArmTemplateData> value = default;
+            IList<ArmTemplateData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevTestLabArmTemplateData> array = new List<DevTestLabArmTemplateData>();
+                    List<ArmTemplateData> array = new List<ArmTemplateData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabArmTemplateData.DeserializeDevTestLabArmTemplateData(item, options));
+                        array.Add(ArmTemplateData.DeserializeArmTemplateData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ArmTemplateList(value ?? new ChangeTrackingList<DevTestLabArmTemplateData>(), nextLink, additionalBinaryDataProperties);
+            return new ArmTemplateList(value ?? new ChangeTrackingList<ArmTemplateData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

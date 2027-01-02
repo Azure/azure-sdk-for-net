@@ -34,20 +34,20 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             return new DnsResolverResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DnsResolverInboundEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="InboundEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DnsResolverInboundEndpointResource"/> object. </returns>
-        public virtual DnsResolverInboundEndpointResource GetDnsResolverInboundEndpointResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="InboundEndpointResource"/> object. </returns>
+        public virtual InboundEndpointResource GetInboundEndpointResource(ResourceIdentifier id)
         {
-            return new DnsResolverInboundEndpointResource(Client, id);
+            return new InboundEndpointResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DnsResolverOutboundEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="OutboundEndpointResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DnsResolverOutboundEndpointResource"/> object. </returns>
-        public virtual DnsResolverOutboundEndpointResource GetDnsResolverOutboundEndpointResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OutboundEndpointResource"/> object. </returns>
+        public virtual OutboundEndpointResource GetOutboundEndpointResource(ResourceIdentifier id)
         {
-            return new DnsResolverOutboundEndpointResource(Client, id);
+            return new OutboundEndpointResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DnsForwardingRulesetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -58,20 +58,20 @@ namespace Azure.ResourceManager.DnsResolver.Mocking
             return new DnsForwardingRulesetResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DnsForwardingRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ForwardingRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DnsForwardingRuleResource"/> object. </returns>
-        public virtual DnsForwardingRuleResource GetDnsForwardingRuleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ForwardingRuleResource"/> object. </returns>
+        public virtual ForwardingRuleResource GetForwardingRuleResource(ResourceIdentifier id)
         {
-            return new DnsForwardingRuleResource(Client, id);
+            return new ForwardingRuleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DnsForwardingRulesetVirtualNetworkLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="VirtualNetworkLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DnsForwardingRulesetVirtualNetworkLinkResource"/> object. </returns>
-        public virtual DnsForwardingRulesetVirtualNetworkLinkResource GetDnsForwardingRulesetVirtualNetworkLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="VirtualNetworkLinkResource"/> object. </returns>
+        public virtual VirtualNetworkLinkResource GetVirtualNetworkLinkResource(ResourceIdentifier id)
         {
-            return new DnsForwardingRulesetVirtualNetworkLinkResource(Client, id);
+            return new VirtualNetworkLinkResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DnsResolverPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>

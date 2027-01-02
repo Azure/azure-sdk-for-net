@@ -12,10 +12,10 @@ using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.DisconnectedOperations.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._DisconnectedOperations.Models;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     /// <summary> Disconnected operation resource. </summary>
     public partial class DisconnectedOperationData : TrackedResourceData, IJsonModel<DisconnectedOperationData>
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_DisconnectedOperationsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DisconnectedOperationData)} does not support writing '{options.Format}' format.");
             }
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.DisconnectedOperations
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDisconnectedOperationsContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManager_DisconnectedOperationsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

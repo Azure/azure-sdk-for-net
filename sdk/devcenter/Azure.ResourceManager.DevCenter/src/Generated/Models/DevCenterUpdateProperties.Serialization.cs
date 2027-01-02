@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of the devcenter. These properties can be updated after the resource has been created. </summary>
-    internal partial class DevCenterUpdateProperties : IJsonModel<DevCenterUpdateProperties>
+    public partial class DevCenterUpdateProperties : IJsonModel<DevCenterUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

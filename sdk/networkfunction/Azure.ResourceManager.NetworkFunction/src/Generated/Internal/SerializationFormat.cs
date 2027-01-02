@@ -5,7 +5,7 @@
 
 #nullable disable
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal enum SerializationFormat
     {

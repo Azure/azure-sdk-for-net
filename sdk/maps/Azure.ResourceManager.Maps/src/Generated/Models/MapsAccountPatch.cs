@@ -7,10 +7,10 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.Maps;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Parameters used to update an existing Maps Account. </summary>
     public partial class MapsAccountPatch
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
         /// <param name="properties"> The map account properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MapsAccountPatch(IDictionary<string, string> tags, MapsAccountKind? kind, MapsSku sku, ManagedServiceIdentity identity, MapsAccountProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MapsAccountPatch(IDictionary<string, string> tags, MapsKind? kind, MapsSku sku, ManagedServiceIdentity identity, MapsAccountProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Kind = kind;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Maps.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Get or Set Kind property. </summary>
-        public MapsAccountKind? Kind { get; set; }
+        public MapsKind? Kind { get; set; }
 
         /// <summary> The SKU of this account. </summary>
         public MapsSku Sku { get; set; }
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.Maps.Models
         internal MapsAccountProperties Properties { get; set; }
 
         /// <summary> A unique identifier for the Maps Account. </summary>
-        public Guid? UniqueId
+        public string UniqueId
         {
             get
             {
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </summary>
-        public IList<MapsLinkedResource> LinkedResources
+        public IList<LinkedResource> LinkedResources
         {
             get
             {
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> All encryption configuration for a resource. </summary>
-        public MapsEncryption Encryption
+        public Encryption Encryption
         {
             get
             {
@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). </summary>
-        public IList<MapsLocationItem> Locations
+        public IList<LocationsItem> Locations
         {
             get
             {
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </summary>
-        public MapsPublicNetworkAccess? PublicNetworkAccess
+        public PublicNetworkAccess? PublicNetworkAccess
         {
             get
             {
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> The list of CORS rules. You can include up to five CorsRule elements in the request. </summary>
-        public IList<MapsCorsRule> CorsRules
+        public IList<CorsRule> CorsRulesProperty
         {
             get
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Maps.Models
                 {
                     Properties = new MapsAccountProperties();
                 }
-                return Properties.CorsRules;
+                return Properties.CorsRulesProperty;
             }
         }
     }

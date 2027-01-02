@@ -38,51 +38,6 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Image Definition Build properties. </summary>
-        internal ImageDefinitionBuildProperties Properties { get; }
-
-        /// <summary> The specific image version used by the build. </summary>
-        public DevCenterImageReference ImageReference
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ImageReference;
-            }
-        }
-
-        /// <summary> The status of the build. </summary>
-        public DevCenterImageDefinitionBuildStatus? Status
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Status;
-            }
-        }
-
-        /// <summary> Start time of the task group. </summary>
-        public DateTimeOffset? StartsOn
-        {
-            get
-            {
-                return Properties is null ? default : Properties.StartsOn;
-            }
-        }
-
-        /// <summary> End time of the task group. </summary>
-        public DateTimeOffset? EndsOn
-        {
-            get
-            {
-                return Properties is null ? default : Properties.EndsOn;
-            }
-        }
-
-        /// <summary> Details for image creation error. Populated when the image creation is not successful. </summary>
-        public DevCenterImageCreationErrorDetails ErrorDetails
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ErrorDetails;
-            }
-        }
+        public ImageDefinitionBuildProperties Properties { get; }
     }
 }

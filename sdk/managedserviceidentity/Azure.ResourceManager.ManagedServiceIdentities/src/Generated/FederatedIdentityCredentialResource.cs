@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities
     /// <summary>
     /// A class representing a FederatedIdentityCredential along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="FederatedIdentityCredentialResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="UserAssignedIdentityResource"/> using the GetFederatedIdentityCredentials method.
+    /// Otherwise you can get one from its parent resource <see cref="IdentityResource"/> using the GetFederatedIdentityCredentials method.
     /// </summary>
     public partial class FederatedIdentityCredentialResource : ArmResource
     {

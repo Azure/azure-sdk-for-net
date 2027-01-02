@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.SignalR.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (SignalRReplicaData item in Value)
+            foreach (ReplicaData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            IList<SignalRReplicaData> value = default;
+            IList<ReplicaData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<SignalRReplicaData> array = new List<SignalRReplicaData>();
+                    List<ReplicaData> array = new List<ReplicaData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SignalRReplicaData.DeserializeSignalRReplicaData(item, options));
+                        array.Add(ReplicaData.DeserializeReplicaData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ReplicaList(value ?? new ChangeTrackingList<SignalRReplicaData>(), nextLink, additionalBinaryDataProperties);
+            return new ReplicaList(value ?? new ChangeTrackingList<ReplicaData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

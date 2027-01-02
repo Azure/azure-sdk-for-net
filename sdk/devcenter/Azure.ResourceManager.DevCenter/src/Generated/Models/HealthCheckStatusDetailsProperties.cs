@@ -12,15 +12,15 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Health Check properties. </summary>
-    internal partial class HealthCheckStatusDetailsProperties
+    public partial class HealthCheckStatusDetailsProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="HealthCheckStatusDetailsProperties"/>. </summary>
-        public HealthCheckStatusDetailsProperties()
+        internal HealthCheckStatusDetailsProperties()
         {
-            HealthChecks = new ChangeTrackingList<DevCenterHealthCheck>();
+            HealthChecks = new ChangeTrackingList<HealthCheck>();
         }
 
         /// <summary> Initializes a new instance of <see cref="HealthCheckStatusDetailsProperties"/>. </summary>
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="endsOn"> End time of last execution of the health checks. </param>
         /// <param name="healthChecks"> Details for each health check item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthCheckStatusDetailsProperties(DateTimeOffset? startsOn, DateTimeOffset? endsOn, IReadOnlyList<DevCenterHealthCheck> healthChecks, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthCheckStatusDetailsProperties(DateTimeOffset? startsOn, DateTimeOffset? endsOn, IReadOnlyList<HealthCheck> healthChecks, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             StartsOn = startsOn;
             EndsOn = endsOn;
@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public DateTimeOffset? EndsOn { get; }
 
         /// <summary> Details for each health check item. </summary>
-        public IReadOnlyList<DevCenterHealthCheck> HealthChecks { get; } = new ChangeTrackingList<DevCenterHealthCheck>();
+        public IReadOnlyList<HealthCheck> HealthChecks { get; }
     }
 }

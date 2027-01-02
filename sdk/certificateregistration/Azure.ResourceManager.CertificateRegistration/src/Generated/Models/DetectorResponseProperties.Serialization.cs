@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             {
                 writer.WritePropertyName("dataset"u8);
                 writer.WriteStartArray();
-                foreach (DiagnosticDataset item in Dataset)
+                foreach (DiagnosticData item in Dataset)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -151,9 +151,9 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             {
                 return null;
             }
-            AppServiceDetectorInfo metadata = default;
-            IList<DiagnosticDataset> dataset = default;
-            DetectorStatusInfo status = default;
+            DetectorInfo metadata = default;
+            IList<DiagnosticData> dataset = default;
+            Status status = default;
             IList<DataProviderMetadata> dataProvidersMetadata = default;
             QueryUtterancesResults suggestedUtterances = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    metadata = AppServiceDetectorInfo.DeserializeAppServiceDetectorInfo(prop.Value, options);
+                    metadata = DetectorInfo.DeserializeDetectorInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataset"u8))
@@ -174,10 +174,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    List<DiagnosticDataset> array = new List<DiagnosticDataset>();
+                    List<DiagnosticData> array = new List<DiagnosticData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DiagnosticDataset.DeserializeDiagnosticDataset(item, options));
+                        array.Add(DiagnosticData.DeserializeDiagnosticData(item, options));
                     }
                     dataset = array;
                     continue;
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    status = DetectorStatusInfo.DeserializeDetectorStatusInfo(prop.Value, options);
+                    status = Status.DeserializeStatus(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dataProvidersMetadata"u8))
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
             return new DetectorResponseProperties(
                 metadata,
-                dataset ?? new ChangeTrackingList<DiagnosticDataset>(),
+                dataset ?? new ChangeTrackingList<DiagnosticData>(),
                 status,
                 dataProvidersMetadata ?? new ChangeTrackingList<DataProviderMetadata>(),
                 suggestedUtterances,

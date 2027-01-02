@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterNetworkConnectionData item in Value)
+                foreach (NetworkConnectionData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterNetworkConnectionData> value = default;
+            IReadOnlyList<NetworkConnectionData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterNetworkConnectionData> array = new List<DevCenterNetworkConnectionData>();
+                    List<NetworkConnectionData> array = new List<NetworkConnectionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterNetworkConnectionData.DeserializeDevCenterNetworkConnectionData(item, options));
+                        array.Add(NetworkConnectionData.DeserializeNetworkConnectionData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NetworkConnectionListResult(value ?? new ChangeTrackingList<DevCenterNetworkConnectionData>(), nextLink, additionalBinaryDataProperties);
+            return new NetworkConnectionListResult(value ?? new ChangeTrackingList<NetworkConnectionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("id"u8);
-            writer.WriteStringValue(FileShareId);
+            writer.WriteStringValue(Id);
             writer.WritePropertyName("privateEndpointId"u8);
             writer.WriteStringValue(PrivateEndpointId);
         }
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             }
             FileShareConfigurationType configurationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            ResourceIdentifier fileShareId = default;
+            string id = default;
             ResourceIdentifier privateEndpointId = default;
             foreach (var prop in element.EnumerateObject())
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 }
                 if (prop.NameEquals("id"u8))
                 {
-                    fileShareId = new ResourceIdentifier(prop.Value.GetString());
+                    id = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("privateEndpointId"u8))
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MountFileShareConfiguration(configurationType, additionalBinaryDataProperties, fileShareId, privateEndpointId);
+            return new MountFileShareConfiguration(configurationType, additionalBinaryDataProperties, id, privateEndpointId);
         }
     }
 }

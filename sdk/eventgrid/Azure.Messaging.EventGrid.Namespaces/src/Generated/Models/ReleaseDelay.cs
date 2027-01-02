@@ -15,14 +15,19 @@ namespace Azure.Messaging.EventGrid.Namespaces
     {
         private readonly string _value;
         /// <summary> Release the event after 0 seconds. </summary>
-        private const string NoDelayValue = "0";
+        private const string By0SecondsValue = "0";
         /// <summary> Release the event after 10 seconds. </summary>
-        private const string TenSecondsValue = "10";
+        private const string By10SecondsValue = "10";
         /// <summary> Release the event after 60 seconds. </summary>
-        private const string OneMinuteValue = "60";
+        private const string By60SecondsValue = "60";
         /// <summary> Release the event after 600 seconds. </summary>
-        private const string TenMinutesValue = "600";
+        private const string By600SecondsValue = "600";
         /// <summary> Release the event after 3600 seconds. </summary>
+        private const string By3600SecondsValue = "3600";
+        private const string NoDelayValue = "0";
+        private const string TenSecondsValue = "10";
+        private const string OneMinuteValue = "60";
+        private const string TenMinutesValue = "600";
         private const string OneHourValue = "3600";
 
         /// <summary> Initializes a new instance of <see cref="ReleaseDelay"/>. </summary>
@@ -36,18 +41,33 @@ namespace Azure.Messaging.EventGrid.Namespaces
         }
 
         /// <summary> Release the event after 0 seconds. </summary>
-        public static ReleaseDelay NoDelay { get; } = new ReleaseDelay(NoDelayValue);
+        public static ReleaseDelay By0Seconds { get; } = new ReleaseDelay(By0SecondsValue);
 
         /// <summary> Release the event after 10 seconds. </summary>
-        public static ReleaseDelay TenSeconds { get; } = new ReleaseDelay(TenSecondsValue);
+        public static ReleaseDelay By10Seconds { get; } = new ReleaseDelay(By10SecondsValue);
 
         /// <summary> Release the event after 60 seconds. </summary>
-        public static ReleaseDelay OneMinute { get; } = new ReleaseDelay(OneMinuteValue);
+        public static ReleaseDelay By60Seconds { get; } = new ReleaseDelay(By60SecondsValue);
 
         /// <summary> Release the event after 600 seconds. </summary>
-        public static ReleaseDelay TenMinutes { get; } = new ReleaseDelay(TenMinutesValue);
+        public static ReleaseDelay By600Seconds { get; } = new ReleaseDelay(By600SecondsValue);
 
         /// <summary> Release the event after 3600 seconds. </summary>
+        public static ReleaseDelay By3600Seconds { get; } = new ReleaseDelay(By3600SecondsValue);
+
+        /// <summary> Gets the NoDelay. </summary>
+        public static ReleaseDelay NoDelay { get; } = new ReleaseDelay(NoDelayValue);
+
+        /// <summary> Gets the TenSeconds. </summary>
+        public static ReleaseDelay TenSeconds { get; } = new ReleaseDelay(TenSecondsValue);
+
+        /// <summary> Gets the OneMinute. </summary>
+        public static ReleaseDelay OneMinute { get; } = new ReleaseDelay(OneMinuteValue);
+
+        /// <summary> Gets the TenMinutes. </summary>
+        public static ReleaseDelay TenMinutes { get; } = new ReleaseDelay(TenMinutesValue);
+
+        /// <summary> Gets the OneHour. </summary>
         public static ReleaseDelay OneHour { get; } = new ReleaseDelay(OneHourValue);
 
         /// <summary> Determines if two <see cref="ReleaseDelay"/> values are the same. </summary>

@@ -76,9 +76,9 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             writer.WritePropertyName("rights"u8);
             writer.WriteStartArray();
-            foreach (AuthorizationRuleAccessRightExt item in AccessRights)
+            foreach (AuthorizationRuleAccessRight item in Rights)
             {
-                writer.WriteStringValue(item.ToString());
+                writer.WriteStringValue(item.ToSerialString());
             }
             writer.WriteEndArray();
             if (Optional.IsDefined(PrimaryKey))
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            IList<AuthorizationRuleAccessRightExt> accessRights = default;
+            IList<AuthorizationRuleAccessRight> rights = default;
             string primaryKey = default;
             string secondaryKey = default;
             string keyName = default;
@@ -177,12 +177,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 if (prop.NameEquals("rights"u8))
                 {
-                    List<AuthorizationRuleAccessRightExt> array = new List<AuthorizationRuleAccessRightExt>();
+                    List<AuthorizationRuleAccessRight> array = new List<AuthorizationRuleAccessRight>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new AuthorizationRuleAccessRightExt(item.GetString()));
+                        array.Add(item.GetString().ToAuthorizationRuleAccessRight());
                     }
-                    accessRights = array;
+                    rights = array;
                     continue;
                 }
                 if (prop.NameEquals("primaryKey"u8))
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
             }
             return new SharedAccessAuthorizationRuleProperties(
-                accessRights ?? new ChangeTrackingList<AuthorizationRuleAccessRightExt>(),
+                rights ?? new ChangeTrackingList<AuthorizationRuleAccessRight>(),
                 primaryKey,
                 secondaryKey,
                 keyName,

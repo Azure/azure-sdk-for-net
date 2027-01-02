@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     internal partial class ErrorResult<T> : Response<T>
     {

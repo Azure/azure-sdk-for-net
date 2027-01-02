@@ -19,17 +19,17 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="MaccModelProperties"/>. </summary>
-        /// <param name="maccEntityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
-        public MaccModelProperties(MaccEntityType maccEntityType)
+        /// <param name="entityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        public MaccModelProperties(MaccEntityType entityType)
         {
-            MaccEntityType = maccEntityType;
+            EntityType = entityType;
             Milestones = new ChangeTrackingList<MaccMilestone>();
         }
 
         /// <summary> Initializes a new instance of <see cref="MaccModelProperties"/>. </summary>
         /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
         /// <param name="status"> Represents the current status of the MACC. </param>
-        /// <param name="maccEntityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="entityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="productCode"> Represents catalog UPN. </param>
         /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
@@ -42,15 +42,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="shortfall"> MACC shortfall. </param>
         /// <param name="milestones"> List of milestones associated with this MACC. </param>
         /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
-        /// <param name="isAllowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="allowContributors"> Setting this to true means multi-entity. </param>
         /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
         /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MaccModelProperties(string provisioningState, MaccStatus? status, MaccEntityType maccEntityType, string displayName, string productCode, ResourceIdentifier billingAccountResourceId, BillingBenefitsCommitment commitment, DateTimeOffset? startsOn, DateTimeOffset? endsOn, string systemId, EnablementMode? automaticShortfall, AutomaticShortfallSuppressReason automaticShortfallSuppressReason, Shortfall shortfall, IList<MaccMilestone> milestones, ResourceIdentifier resourceId, bool? isAllowContributors, ResourceIdentifier primaryResourceId, ResourceIdentifier primaryBillingAccountResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MaccModelProperties(string provisioningState, MaccStatus? status, MaccEntityType entityType, string displayName, string productCode, ResourceIdentifier billingAccountResourceId, Commitment commitment, DateTimeOffset? startsOn, DateTimeOffset? endsOn, string systemId, EnablementMode? automaticShortfall, AutomaticShortfallSuppressReason automaticShortfallSuppressReason, Shortfall shortfall, IList<MaccMilestone> milestones, ResourceIdentifier resourceId, bool? allowContributors, ResourceIdentifier primaryResourceId, ResourceIdentifier primaryBillingAccountResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             Status = status;
-            MaccEntityType = maccEntityType;
+            EntityType = entityType;
             DisplayName = displayName;
             ProductCode = productCode;
             BillingAccountResourceId = billingAccountResourceId;
@@ -63,7 +63,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             Shortfall = shortfall;
             Milestones = milestones;
             ResourceId = resourceId;
-            IsAllowContributors = isAllowContributors;
+            AllowContributors = allowContributors;
             PrimaryResourceId = primaryResourceId;
             PrimaryBillingAccountResourceId = primaryBillingAccountResourceId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public MaccStatus? Status { get; set; }
 
         /// <summary> Represents type of the object being operated on. Possible values are primary or contributor. </summary>
-        public MaccEntityType MaccEntityType { get; set; }
+        public MaccEntityType EntityType { get; set; }
 
         /// <summary> Display name. </summary>
         public string DisplayName { get; set; }
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public ResourceIdentifier BillingAccountResourceId { get; set; }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment { get; set; }
+        public Commitment Commitment { get; set; }
 
         /// <summary> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </summary>
         public DateTimeOffset? StartsOn { get; set; }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public ResourceIdentifier ResourceId { get; set; }
 
         /// <summary> Setting this to true means multi-entity. </summary>
-        public bool? IsAllowContributors { get; set; }
+        public bool? AllowContributors { get; set; }
 
         /// <summary> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </summary>
         public ResourceIdentifier PrimaryResourceId { get; set; }

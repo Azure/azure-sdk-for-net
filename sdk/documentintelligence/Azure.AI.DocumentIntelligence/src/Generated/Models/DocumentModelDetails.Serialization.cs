@@ -134,15 +134,15 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("buildMode"u8);
                 writer.WriteStringValue(BuildMode.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(BlobSource))
+            if (options.Format != "W" && Optional.IsDefined(AzureBlobSource))
             {
                 writer.WritePropertyName("azureBlobSource"u8);
-                writer.WriteObjectValue(BlobSource, options);
+                writer.WriteObjectValue(AzureBlobSource, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(BlobFileListSource))
+            if (options.Format != "W" && Optional.IsDefined(AzureBlobFileListSource))
             {
                 writer.WritePropertyName("azureBlobFileListSource"u8);
-                writer.WriteObjectValue(BlobFileListSource, options);
+                writer.WriteObjectValue(AzureBlobFileListSource, options);
             }
             if (Optional.IsDefined(ClassifierId))
             {
@@ -154,11 +154,11 @@ namespace Azure.AI.DocumentIntelligence
                 writer.WritePropertyName("split"u8);
                 writer.WriteStringValue(Split.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsCollectionDefined(DocumentTypes))
+            if (options.Format != "W" && Optional.IsCollectionDefined(DocTypes))
             {
                 writer.WritePropertyName("docTypes"u8);
                 writer.WriteStartObject();
-                foreach (var item in DocumentTypes)
+                foreach (var item in DocTypes)
                 {
                     writer.WritePropertyName(item.Key);
                     writer.WriteObjectValue(item.Value, options);
@@ -230,11 +230,11 @@ namespace Azure.AI.DocumentIntelligence
             string apiVersion = default;
             IReadOnlyDictionary<string, string> tags = default;
             DocumentBuildMode? buildMode = default;
-            BlobContentSource blobSource = default;
-            BlobFileListContentSource blobFileListSource = default;
+            AzureBlobContentSource azureBlobSource = default;
+            AzureBlobFileListContentSource azureBlobFileListSource = default;
             string classifierId = default;
             SplitMode? split = default;
-            IReadOnlyDictionary<string, DocumentTypeDetails> documentTypes = default;
+            IReadOnlyDictionary<string, DocumentTypeDetails> docTypes = default;
             IReadOnlyList<DocumentIntelligenceWarning> warnings = default;
             float? trainingHours = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -314,7 +314,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobSource = BlobContentSource.DeserializeBlobContentSource(prop.Value, options);
+                    azureBlobSource = AzureBlobContentSource.DeserializeAzureBlobContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureBlobFileListSource"u8))
@@ -323,7 +323,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    blobFileListSource = BlobFileListContentSource.DeserializeBlobFileListContentSource(prop.Value, options);
+                    azureBlobFileListSource = AzureBlobFileListContentSource.DeserializeAzureBlobFileListContentSource(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("classifierId"u8))
@@ -351,7 +351,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         dictionary.Add(prop0.Name, DocumentTypeDetails.DeserializeDocumentTypeDetails(prop0.Value, options));
                     }
-                    documentTypes = dictionary;
+                    docTypes = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("warnings"u8))
@@ -391,11 +391,11 @@ namespace Azure.AI.DocumentIntelligence
                 apiVersion,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 buildMode,
-                blobSource,
-                blobFileListSource,
+                azureBlobSource,
+                azureBlobFileListSource,
                 classifierId,
                 split,
-                documentTypes ?? new ChangeTrackingDictionary<string, DocumentTypeDetails>(),
+                docTypes ?? new ChangeTrackingDictionary<string, DocumentTypeDetails>(),
                 warnings ?? new ChangeTrackingList<DocumentIntelligenceWarning>(),
                 trainingHours,
                 additionalBinaryDataProperties);

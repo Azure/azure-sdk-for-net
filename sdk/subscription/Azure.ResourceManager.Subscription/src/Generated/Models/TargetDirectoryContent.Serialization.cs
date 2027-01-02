@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.Subscription.Models
             {
                 return null;
             }
-            TargetDirectoryProperties properties = default;
+            TargetDirectoryRequestProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.Subscription.Models
                     {
                         continue;
                     }
-                    properties = TargetDirectoryProperties.DeserializeTargetDirectoryProperties(prop.Value, options);
+                    properties = TargetDirectoryRequestProperties.DeserializeTargetDirectoryRequestProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

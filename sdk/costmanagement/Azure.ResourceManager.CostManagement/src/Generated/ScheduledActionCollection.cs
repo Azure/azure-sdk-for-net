@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.CostManagement
     /// </summary>
     public partial class ScheduledActionCollection : ArmCollection, IEnumerable<ScheduledActionResource>, IAsyncEnumerable<ScheduledActionResource>
     {
-        private readonly ClientDiagnostics _scheduledActionOperationGroupClientDiagnostics;
-        private readonly ScheduledActionOperationGroup _scheduledActionOperationGroupRestClient;
+        private readonly ClientDiagnostics _scheduledActionsClientDiagnostics;
+        private readonly ScheduledActions _scheduledActionsRestClient;
 
         /// <summary> Initializes a new instance of ScheduledActionCollection for mocking. </summary>
         protected ScheduledActionCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.CostManagement
         internal ScheduledActionCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ScheduledActionResource.ResourceType, out string scheduledActionApiVersion);
-            _scheduledActionOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.CostManagement", ScheduledActionResource.ResourceType.Namespace, Diagnostics);
-            _scheduledActionOperationGroupRestClient = new ScheduledActionOperationGroup(_scheduledActionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, scheduledActionApiVersion ?? "2025-03-01");
+            _scheduledActionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.CostManagement", ScheduledActionResource.ResourceType.Namespace, Diagnostics);
+            _scheduledActionsRestClient = new ScheduledActions(_scheduledActionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, scheduledActionApiVersion ?? "2025-03-01");
         }
 
         /// <summary>
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.CostManagement
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateCreateOrUpdateByScopeRequest(Id.ToString(), name, ScheduledActionData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateCreateOrUpdateByScopeRequest(Id.ToString(), name, ScheduledActionData.ToRequestContent(data), ifMatch, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ScheduledActionData> response = Response.FromValue(ScheduledActionData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.CostManagement
             Argument.AssertNotNullOrEmpty(name, nameof(name));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateCreateOrUpdateByScopeRequest(Id.ToString(), name, ScheduledActionData.ToRequestContent(data), ifMatch, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateCreateOrUpdateByScopeRequest(Id.ToString(), name, ScheduledActionData.ToRequestContent(data), ifMatch, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ScheduledActionData> response = Response.FromValue(ScheduledActionData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.CostManagement
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.Get");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.Get");
             scope.Start();
             try
             {
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ScheduledActionData> response = Response.FromValue(ScheduledActionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.CostManagement
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.Get");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.Get");
             scope.Start();
             try
             {
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ScheduledActionData> response = Response.FromValue(ScheduledActionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -279,7 +279,7 @@ namespace Azure.ResourceManager.CostManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ScheduledActionData, ScheduledActionResource>(new ScheduledActionOperationGroup.GetAllByScopeAsyncCollectionResultOfT(_scheduledActionOperationGroupRestClient, Id.ToString(), filter, context, "ScheduledActionCollection.GetAll"), data => new ScheduledActionResource(Client, data));
+            return new AsyncPageableWrapper<ScheduledActionData, ScheduledActionResource>(new ScheduledActions.ListByScopeAsyncCollectionResultOfT(_scheduledActionsRestClient, Id.ToString(), filter, context, "ScheduledActionCollection.GetAll"), data => new ScheduledActionResource(Client, data));
         }
 
         /// <summary>
@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.CostManagement
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ScheduledActionData, ScheduledActionResource>(new ScheduledActionOperationGroup.GetAllByScopeCollectionResultOfT(_scheduledActionOperationGroupRestClient, Id.ToString(), filter, context, "ScheduledActionCollection.GetAll"), data => new ScheduledActionResource(Client, data));
+            return new PageableWrapper<ScheduledActionData, ScheduledActionResource>(new ScheduledActions.ListByScopeCollectionResultOfT(_scheduledActionsRestClient, Id.ToString(), filter, context, "ScheduledActionCollection.GetAll"), data => new ScheduledActionResource(Client, data));
         }
 
         /// <summary>
@@ -336,7 +336,7 @@ namespace Azure.ResourceManager.CostManagement
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.Exists");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.Exists");
             scope.Start();
             try
             {
@@ -344,7 +344,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ScheduledActionData> response = default;
@@ -393,7 +393,7 @@ namespace Azure.ResourceManager.CostManagement
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.Exists");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.Exists");
             scope.Start();
             try
             {
@@ -401,7 +401,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ScheduledActionData> response = default;
@@ -450,7 +450,7 @@ namespace Azure.ResourceManager.CostManagement
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.GetIfExists");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<ScheduledActionData> response = default;
@@ -511,7 +511,7 @@ namespace Azure.ResourceManager.CostManagement
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            using DiagnosticScope scope = _scheduledActionOperationGroupClientDiagnostics.CreateScope("ScheduledActionCollection.GetIfExists");
+            using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -519,7 +519,7 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionOperationGroupRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
+                HttpMessage message = _scheduledActionsRestClient.CreateGetByScopeRequest(Id.ToString(), name, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<ScheduledActionData> response = default;

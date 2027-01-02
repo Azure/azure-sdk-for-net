@@ -18,12 +18,12 @@ namespace Azure.AI.DocumentIntelligence
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AnalyzedDocument"/>. </summary>
-        /// <param name="documentType"> Document type. </param>
+        /// <param name="docType"> Document type. </param>
         /// <param name="spans"> Location of the document in the reading order concatenated content. </param>
         /// <param name="confidence"> Confidence of correctly extracting the document. </param>
-        internal AnalyzedDocument(string documentType, IEnumerable<DocumentSpan> spans, float confidence)
+        internal AnalyzedDocument(string docType, IEnumerable<DocumentSpan> spans, float confidence)
         {
-            DocumentType = documentType;
+            DocType = docType;
             BoundingRegions = new ChangeTrackingList<BoundingRegion>();
             Spans = spans.ToList();
             FieldsPrivate = new ChangeTrackingDictionary<string, DocumentField>();
@@ -31,15 +31,15 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> Initializes a new instance of <see cref="AnalyzedDocument"/>. </summary>
-        /// <param name="documentType"> Document type. </param>
+        /// <param name="docType"> Document type. </param>
         /// <param name="boundingRegions"> Bounding regions covering the document. </param>
         /// <param name="spans"> Location of the document in the reading order concatenated content. </param>
         /// <param name="fieldsPrivate"> Dictionary of named field values. </param>
         /// <param name="confidence"> Confidence of correctly extracting the document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnalyzedDocument(string documentType, IReadOnlyList<BoundingRegion> boundingRegions, IReadOnlyList<DocumentSpan> spans, IReadOnlyDictionary<string, DocumentField> fieldsPrivate, float confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnalyzedDocument(string docType, IReadOnlyList<BoundingRegion> boundingRegions, IReadOnlyList<DocumentSpan> spans, IReadOnlyDictionary<string, DocumentField> fieldsPrivate, float confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            DocumentType = documentType;
+            DocType = docType;
             BoundingRegions = boundingRegions;
             Spans = spans;
             FieldsPrivate = fieldsPrivate;
@@ -48,7 +48,7 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> Document type. </summary>
-        public string DocumentType { get; }
+        public string DocType { get; }
 
         /// <summary> Bounding regions covering the document. </summary>
         public IReadOnlyList<BoundingRegion> BoundingRegions { get; }

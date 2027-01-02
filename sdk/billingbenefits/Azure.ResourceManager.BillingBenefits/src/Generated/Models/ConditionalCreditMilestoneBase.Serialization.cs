@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             string name = default;
             MilestoneStatus? status = default;
             DateTimeOffset? endsOn = default;
-            BillingBenefitsPrice spendTarget = default;
+            Price spendTarget = default;
             Award award = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    spendTarget = BillingBenefitsPrice.DeserializeBillingBenefitsPrice(prop.Value, options);
+                    spendTarget = Price.DeserializePrice(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("award"u8))

@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (Optional.IsDefined(Uri))
             {
                 writer.WritePropertyName("uri"u8);
-                writer.WriteStringValue(Uri.AbsoluteUri);
+                writer.WriteStringValue(Uri);
             }
             if (Optional.IsDefined(SourceType))
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -172,16 +172,16 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 return null;
             }
             string displayName = default;
-            Uri uri = default;
-            DevTestLabSourceControlType? sourceType = default;
+            string uri = default;
+            SourceControlType? sourceType = default;
             string folderPath = default;
             string armTemplateFolderPath = default;
             string branchRef = default;
             string securityToken = default;
-            DevTestLabEnableStatus? status = default;
+            EnableStatus? status = default;
             DateTimeOffset? createdOn = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -192,11 +192,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    uri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sourceType"u8))
@@ -205,7 +201,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    sourceType = new DevTestLabSourceControlType(prop.Value.GetString());
+                    sourceType = new SourceControlType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("folderPath"u8))
@@ -234,7 +230,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    status = new DevTestLabEnableStatus(prop.Value.GetString());
+                    status = new EnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("createdDate"u8))
@@ -253,11 +249,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

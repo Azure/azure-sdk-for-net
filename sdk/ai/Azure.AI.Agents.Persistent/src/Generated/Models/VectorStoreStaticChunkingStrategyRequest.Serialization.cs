@@ -13,7 +13,7 @@ using System.Text.Json;
 namespace Azure.AI.Agents.Persistent
 {
     /// <summary> A statically configured chunking strategy. </summary>
-    public partial class VectorStoreStaticChunkingStrategyRequest : VectorStoreChunkingStrategy, IJsonModel<VectorStoreStaticChunkingStrategyRequest>
+    public partial class VectorStoreStaticChunkingStrategyRequest : VectorStoreChunkingStrategyContent, IJsonModel<VectorStoreStaticChunkingStrategyRequest>
     {
         /// <summary> Initializes a new instance of <see cref="VectorStoreStaticChunkingStrategyRequest"/> for deserialization. </summary>
         internal VectorStoreStaticChunkingStrategyRequest()
@@ -22,7 +22,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override VectorStoreChunkingStrategy PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override VectorStoreChunkingStrategyContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VectorStoreStaticChunkingStrategyRequest>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -89,7 +89,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override VectorStoreChunkingStrategy JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override VectorStoreChunkingStrategyContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<VectorStoreStaticChunkingStrategyRequest>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 throw new FormatException($"The model {nameof(AlertPropertiesDefinition)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(AlertType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(AlertType.Value.ToString());
+                writer.WriteStringValue(Type.Value.ToString());
             }
             if (Optional.IsDefined(Category))
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            CostManagementAlertType? alertType = default;
+            AlertType? @type = default;
             CostManagementAlertCategory? category = default;
             AlertCriterion? criteria = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    alertType = new CostManagementAlertType(prop.Value.GetString());
+                    @type = new AlertType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("category"u8))
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AlertPropertiesDefinition(alertType, category, criteria, additionalBinaryDataProperties);
+            return new AlertPropertiesDefinition(@type, category, criteria, additionalBinaryDataProperties);
         }
     }
 }

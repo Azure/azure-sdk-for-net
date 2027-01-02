@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> A resolution for boolean expressions. </summary>
-    public partial class BooleanResolution : ResolutionBase, IJsonModel<BooleanResolution>
+    public partial class BooleanResolution : BaseResolution, IJsonModel<BooleanResolution>
     {
         /// <summary> Initializes a new instance of <see cref="BooleanResolution"/> for deserialization. </summary>
         internal BooleanResolution()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BaseResolution PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<BooleanResolution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -90,7 +90,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BaseResolution JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<BooleanResolution>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

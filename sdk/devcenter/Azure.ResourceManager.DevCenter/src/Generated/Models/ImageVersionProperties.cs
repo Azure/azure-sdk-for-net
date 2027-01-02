@@ -11,46 +11,46 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an image version. </summary>
-    internal partial class ImageVersionProperties
+    public partial class ImageVersionProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImageVersionProperties"/>. </summary>
-        public ImageVersionProperties()
+        internal ImageVersionProperties()
         {
         }
 
         /// <summary> Initializes a new instance of <see cref="ImageVersionProperties"/>. </summary>
-        /// <param name="namePropertiesName"> The semantic version string. </param>
+        /// <param name="name"> The semantic version string. </param>
         /// <param name="publishedOn"> The datetime that the backing image version was published. </param>
-        /// <param name="isExcludedFromLatest"> If the version should be excluded from being treated as the latest version. </param>
-        /// <param name="osDiskImageSizeInGB"> The size of the OS disk image, in GB. </param>
+        /// <param name="excludeFromLatest"> If the version should be excluded from being treated as the latest version. </param>
+        /// <param name="osDiskImageSizeInGb"> The size of the OS disk image, in GB. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageVersionProperties(string namePropertiesName, DateTimeOffset? publishedOn, bool? isExcludedFromLatest, int? osDiskImageSizeInGB, DevCenterProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageVersionProperties(string name, DateTimeOffset? publishedOn, bool? excludeFromLatest, int? osDiskImageSizeInGb, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            NamePropertiesName = namePropertiesName;
+            Name = name;
             PublishedOn = publishedOn;
-            IsExcludedFromLatest = isExcludedFromLatest;
-            OSDiskImageSizeInGB = osDiskImageSizeInGB;
+            ExcludeFromLatest = excludeFromLatest;
+            OSDiskImageSizeInGb = osDiskImageSizeInGb;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The semantic version string. </summary>
-        public string NamePropertiesName { get; }
+        public string Name { get; }
 
         /// <summary> The datetime that the backing image version was published. </summary>
         public DateTimeOffset? PublishedOn { get; }
 
         /// <summary> If the version should be excluded from being treated as the latest version. </summary>
-        public bool? IsExcludedFromLatest { get; }
+        public bool? ExcludeFromLatest { get; }
 
         /// <summary> The size of the OS disk image, in GB. </summary>
-        public int? OSDiskImageSizeInGB { get; }
+        public int? OSDiskImageSizeInGb { get; }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

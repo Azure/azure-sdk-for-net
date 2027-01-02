@@ -27,10 +27,10 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Nginx Deployment Api Key Response Properties. </param>
-        /// <returns> A new <see cref="Nginx.NginxDeploymentApiKeyData"/> instance for mocking. </returns>
-        public static NginxDeploymentApiKeyData NginxDeploymentApiKeyData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxDeploymentApiKeyProperties properties = default)
+        /// <returns> A new <see cref="Nginx.NginxDeploymentApiKeyResultData"/> instance for mocking. </returns>
+        public static NginxDeploymentApiKeyResultData NginxDeploymentApiKeyResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxDeploymentApiKeyResponseProperties properties = default)
         {
-            return new NginxDeploymentApiKeyData(
+            return new NginxDeploymentApiKeyResultData(
                 id,
                 name,
                 resourceType,
@@ -41,26 +41,26 @@ namespace Azure.ResourceManager.Nginx.Models
 
         /// <summary> Nginx Deployment Api Key Response Properties. </summary>
         /// <param name="hint"> The first three characters of the secret text to help identify it in use. This property is read-only. </param>
-        /// <param name="endOn"> The time after which this Dataplane API Key is no longer valid. </param>
-        /// <returns> A new <see cref="Models.NginxDeploymentApiKeyProperties"/> instance for mocking. </returns>
-        public static NginxDeploymentApiKeyProperties NginxDeploymentApiKeyProperties(string hint = default, DateTimeOffset? endOn = default)
+        /// <param name="endsOn"> The time after which this Dataplane API Key is no longer valid. </param>
+        /// <returns> A new <see cref="Models.NginxDeploymentApiKeyResponseProperties"/> instance for mocking. </returns>
+        public static NginxDeploymentApiKeyResponseProperties NginxDeploymentApiKeyResponseProperties(string hint = default, DateTimeOffset? endsOn = default)
         {
-            return new NginxDeploymentApiKeyProperties(hint, endOn, default);
+            return new NginxDeploymentApiKeyResponseProperties(hint, endsOn, default);
         }
 
         /// <summary> Nginx Deployment Api Key Request. </summary>
         /// <param name="id"></param>
         /// <param name="name"></param>
-        /// <param name="resourceType"></param>
+        /// <param name="type"></param>
         /// <param name="properties"> Nginx Deployment Api Key Request Properties. </param>
         /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
-        /// <returns> A new <see cref="Models.NginxDeploymentApiKeyCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static NginxDeploymentApiKeyCreateOrUpdateContent NginxDeploymentApiKeyCreateOrUpdateContent(string id = default, string name = default, string resourceType = default, NginxDeploymentApiKeyRequestProperties properties = default, SystemData systemData = default)
+        /// <returns> A new <see cref="Models.NginxDeploymentApiKeyContent"/> instance for mocking. </returns>
+        public static NginxDeploymentApiKeyContent NginxDeploymentApiKeyContent(string id = default, string name = default, string @type = default, NginxDeploymentApiKeyRequestProperties properties = default, SystemData systemData = default)
         {
-            return new NginxDeploymentApiKeyCreateOrUpdateContent(
+            return new NginxDeploymentApiKeyContent(
                 id,
                 name,
-                resourceType,
+                @type,
                 properties,
                 systemData,
                 default);
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.Nginx.Models
                 location,
                 properties,
                 identity,
-                skuName is null ? default : new NginxResourceSku(skuName, default),
+                skuName is null ? default : new ResourceSku(skuName, default),
                 default);
         }
 
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="frontEndIPConfiguration"> Nginx Frontend IP Configuration. </param>
         /// <param name="networkInterfaceSubnetId"> Gets or sets the SubnetId. </param>
         /// <returns> A new <see cref="Models.NginxNetworkProfile"/> instance for mocking. </returns>
-        public static NginxNetworkProfile NginxNetworkProfile(NginxFrontendIPConfiguration frontEndIPConfiguration = default, ResourceIdentifier networkInterfaceSubnetId = default)
+        public static NginxNetworkProfile NginxNetworkProfile(NginxFrontendIPConfiguration frontEndIPConfiguration = default, string networkInterfaceSubnetId = default)
         {
             return new NginxNetworkProfile(frontEndIPConfiguration, networkInterfaceSubnetId is null ? default : new NginxNetworkInterfaceConfiguration(networkInterfaceSubnetId, default), default);
         }
@@ -173,33 +173,33 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="capacity"></param>
         /// <param name="profiles"> Gets the Profiles. </param>
         /// <returns> A new <see cref="Models.NginxDeploymentScalingProperties"/> instance for mocking. </returns>
-        public static NginxDeploymentScalingProperties NginxDeploymentScalingProperties(int? capacity = default, IEnumerable<NginxScaleProfile> profiles = default)
+        public static NginxDeploymentScalingProperties NginxDeploymentScalingProperties(int? capacity = default, IEnumerable<ScaleProfile> profiles = default)
         {
-            return new NginxDeploymentScalingProperties(capacity, profiles is null ? default : new NginxDeploymentAutoScaleSettings((profiles ?? new ChangeTrackingList<NginxScaleProfile>()).ToList(), default), default);
+            return new NginxDeploymentScalingProperties(capacity, profiles is null ? default : new NginxDeploymentScalingPropertiesAutoScaleSettings((profiles ?? new ChangeTrackingList<ScaleProfile>()).ToList(), default), default);
         }
 
         /// <summary> The autoscale profile. </summary>
         /// <param name="name"></param>
         /// <param name="capacity"> The capacity parameters of the profile. </param>
-        /// <returns> A new <see cref="Models.NginxScaleProfile"/> instance for mocking. </returns>
-        public static NginxScaleProfile NginxScaleProfile(string name = default, NginxScaleProfileCapacity capacity = default)
+        /// <returns> A new <see cref="Models.ScaleProfile"/> instance for mocking. </returns>
+        public static ScaleProfile ScaleProfile(string name = default, ScaleProfileCapacity capacity = default)
         {
-            return new NginxScaleProfile(name, capacity, default);
+            return new ScaleProfile(name, capacity, default);
         }
 
         /// <summary> The capacity parameters of the profile. </summary>
         /// <param name="min"> The minimum number of NCUs the deployment can be autoscaled to. </param>
         /// <param name="max"> The maximum number of NCUs the deployment can be autoscaled to. </param>
-        /// <returns> A new <see cref="Models.NginxScaleProfileCapacity"/> instance for mocking. </returns>
-        public static NginxScaleProfileCapacity NginxScaleProfileCapacity(int min = default, int max = default)
+        /// <returns> A new <see cref="Models.ScaleProfileCapacity"/> instance for mocking. </returns>
+        public static ScaleProfileCapacity ScaleProfileCapacity(int min = default, int max = default)
         {
-            return new NginxScaleProfileCapacity(min, max, default);
+            return new ScaleProfileCapacity(min, max, default);
         }
 
         /// <param name="webApplicationFirewallActivationState"> The activation state of the WAF. Use 'Enabled' to enable the WAF and 'Disabled' to disable it. </param>
         /// <param name="webApplicationFirewallStatus"> The status of the NGINX App Protect Web Application Firewall. </param>
         /// <returns> A new <see cref="Models.NginxDeploymentPropertiesNginxAppProtect"/> instance for mocking. </returns>
-        public static NginxDeploymentPropertiesNginxAppProtect NginxDeploymentPropertiesNginxAppProtect(WebApplicationFirewallActivationState? webApplicationFirewallActivationState = default, WebApplicationFirewallStatus webApplicationFirewallStatus = default)
+        public static NginxDeploymentPropertiesNginxAppProtect NginxDeploymentPropertiesNginxAppProtect(ActivationState? webApplicationFirewallActivationState = default, WebApplicationFirewallStatus webApplicationFirewallStatus = default)
         {
             return new NginxDeploymentPropertiesNginxAppProtect(webApplicationFirewallActivationState is null ? default : new WebApplicationFirewallSettings(webApplicationFirewallActivationState, default), webApplicationFirewallStatus, default);
         }
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.Nginx.Models
             return new NginxDeploymentPatch(
                 identity,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
-                skuName is null ? default : new NginxResourceSku(skuName, default),
+                skuName is null ? default : new ResourceSku(skuName, default),
                 location,
                 properties,
                 default);
@@ -267,7 +267,7 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="upgradeChannel"> Channel used for autoupgrade. </param>
         /// <param name="webApplicationFirewallActivationState"> The activation state of the WAF. Use 'Enabled' to enable the WAF and 'Disabled' to disable it. </param>
         /// <returns> A new <see cref="Models.NginxDeploymentUpdateProperties"/> instance for mocking. </returns>
-        public static NginxDeploymentUpdateProperties NginxDeploymentUpdateProperties(bool? enableDiagnosticsSupport = default, NginxStorageAccount loggingStorageAccount = default, NginxDeploymentScalingProperties scalingProperties = default, string userPreferredEmail = default, NginxNetworkProfile networkProfile = default, string upgradeChannel = default, WebApplicationFirewallActivationState? webApplicationFirewallActivationState = default)
+        public static NginxDeploymentUpdateProperties NginxDeploymentUpdateProperties(bool? enableDiagnosticsSupport = default, NginxStorageAccount loggingStorageAccount = default, NginxDeploymentScalingProperties scalingProperties = default, string userPreferredEmail = default, NginxNetworkProfile networkProfile = default, string upgradeChannel = default, ActivationState? webApplicationFirewallActivationState = default)
         {
             return new NginxDeploymentUpdateProperties(
                 enableDiagnosticsSupport,
@@ -393,25 +393,16 @@ namespace Azure.ResourceManager.Nginx.Models
                 default);
         }
 
-        /// <summary> Nginx Certificate Error Response Body. </summary>
-        /// <param name="code"></param>
-        /// <param name="message"></param>
-        /// <returns> A new <see cref="Models.NginxCertificateError"/> instance for mocking. </returns>
-        public static NginxCertificateError NginxCertificateError(string code = default, string message = default)
-        {
-            return new NginxCertificateError(code, message, default);
-        }
-
         /// <summary> Nginx Configuration Response. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Nginx Configuration Response Properties. </param>
-        /// <returns> A new <see cref="Nginx.NginxConfigurationData"/> instance for mocking. </returns>
-        public static NginxConfigurationData NginxConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxConfigurationProperties properties = default)
+        /// <returns> A new <see cref="Nginx.NginxConfigurationResultData"/> instance for mocking. </returns>
+        public static NginxConfigurationResultData NginxConfigurationResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, NginxConfigurationResponseProperties properties = default)
         {
-            return new NginxConfigurationData(
+            return new NginxConfigurationResultData(
                 id,
                 name,
                 resourceType,
@@ -426,16 +417,16 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="protectedFiles"></param>
         /// <param name="package"> Nginx Configuration Package. </param>
         /// <param name="rootFile"></param>
-        /// <returns> A new <see cref="Models.NginxConfigurationProperties"/> instance for mocking. </returns>
-        public static NginxConfigurationProperties NginxConfigurationProperties(NginxProvisioningState? provisioningState = default, IEnumerable<NginxConfigurationFile> files = default, IEnumerable<NginxConfigurationFile> protectedFiles = default, NginxConfigurationPackage package = default, string rootFile = default)
+        /// <returns> A new <see cref="Models.NginxConfigurationResponseProperties"/> instance for mocking. </returns>
+        public static NginxConfigurationResponseProperties NginxConfigurationResponseProperties(ProvisioningState? provisioningState = default, IEnumerable<NginxConfigurationFile> files = default, IEnumerable<NginxConfigurationProtectedFileResult> protectedFiles = default, NginxConfigurationPackage package = default, string rootFile = default)
         {
             files ??= new ChangeTrackingList<NginxConfigurationFile>();
-            protectedFiles ??= new ChangeTrackingList<NginxConfigurationFile>();
+            protectedFiles ??= new ChangeTrackingList<NginxConfigurationProtectedFileResult>();
 
-            return new NginxConfigurationProperties(
+            return new NginxConfigurationResponseProperties(
                 provisioningState,
                 (files ?? new ChangeTrackingList<NginxConfigurationFile>()).ToList(),
-                (protectedFiles ?? new ChangeTrackingList<NginxConfigurationFile>()).ToList(),
+                (protectedFiles ?? new ChangeTrackingList<NginxConfigurationProtectedFileResult>()).ToList(),
                 package,
                 rootFile,
                 default);
@@ -449,6 +440,15 @@ namespace Azure.ResourceManager.Nginx.Models
         public static NginxConfigurationFile NginxConfigurationFile(string content = default, string virtualPath = default, string contentHash = default)
         {
             return new NginxConfigurationFile(content, virtualPath, contentHash, default);
+        }
+
+        /// <summary> Nginx Configuration Protected File Response. </summary>
+        /// <param name="virtualPath"> The virtual path of the protected file. </param>
+        /// <param name="contentHash"> The hash of the content of the file. This value is used to determine if the file has changed. </param>
+        /// <returns> A new <see cref="Models.NginxConfigurationProtectedFileResult"/> instance for mocking. </returns>
+        public static NginxConfigurationProtectedFileResult NginxConfigurationProtectedFileResult(string virtualPath = default, string contentHash = default)
+        {
+            return new NginxConfigurationProtectedFileResult(virtualPath, contentHash, default);
         }
 
         /// <summary> Nginx Configuration Package. </summary>
@@ -465,16 +465,16 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <summary> Nginx Configuration Request. </summary>
         /// <param name="id"></param>
         /// <param name="name"></param>
-        /// <param name="resourceType"></param>
+        /// <param name="type"></param>
         /// <param name="properties"> Nginx Configuration Request Properties. </param>
         /// <param name="systemData"> Metadata pertaining to creation and last modification of the resource. </param>
-        /// <returns> A new <see cref="Models.NginxConfigurationCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static NginxConfigurationCreateOrUpdateContent NginxConfigurationCreateOrUpdateContent(string id = default, string name = default, string resourceType = default, NginxConfigurationCreateOrUpdateProperties properties = default, SystemData systemData = default)
+        /// <returns> A new <see cref="Models.NginxConfigurationContent"/> instance for mocking. </returns>
+        public static NginxConfigurationContent NginxConfigurationContent(string id = default, string name = default, string @type = default, NginxConfigurationRequestProperties properties = default, SystemData systemData = default)
         {
-            return new NginxConfigurationCreateOrUpdateContent(
+            return new NginxConfigurationContent(
                 id,
                 name,
-                resourceType,
+                @type,
                 properties,
                 systemData,
                 default);
@@ -486,16 +486,16 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="protectedFiles"></param>
         /// <param name="package"> Nginx Configuration Package. </param>
         /// <param name="rootFile"></param>
-        /// <returns> A new <see cref="Models.NginxConfigurationCreateOrUpdateProperties"/> instance for mocking. </returns>
-        public static NginxConfigurationCreateOrUpdateProperties NginxConfigurationCreateOrUpdateProperties(NginxProvisioningState? provisioningState = default, IEnumerable<NginxConfigurationFile> files = default, IEnumerable<NginxConfigurationContentProtectedFile> protectedFiles = default, NginxConfigurationPackage package = default, string rootFile = default)
+        /// <returns> A new <see cref="Models.NginxConfigurationRequestProperties"/> instance for mocking. </returns>
+        public static NginxConfigurationRequestProperties NginxConfigurationRequestProperties(ProvisioningState? provisioningState = default, IEnumerable<NginxConfigurationFile> files = default, IEnumerable<NginxConfigurationProtectedFileContent> protectedFiles = default, NginxConfigurationPackage package = default, string rootFile = default)
         {
             files ??= new ChangeTrackingList<NginxConfigurationFile>();
-            protectedFiles ??= new ChangeTrackingList<NginxConfigurationContentProtectedFile>();
+            protectedFiles ??= new ChangeTrackingList<NginxConfigurationProtectedFileContent>();
 
-            return new NginxConfigurationCreateOrUpdateProperties(
+            return new NginxConfigurationRequestProperties(
                 provisioningState,
                 (files ?? new ChangeTrackingList<NginxConfigurationFile>()).ToList(),
-                (protectedFiles ?? new ChangeTrackingList<NginxConfigurationContentProtectedFile>()).ToList(),
+                (protectedFiles ?? new ChangeTrackingList<NginxConfigurationProtectedFileContent>()).ToList(),
                 package,
                 rootFile,
                 default);
@@ -505,53 +505,53 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="content"> The content of the protected file. This value is a PUT only value. If you perform a GET request on this value, it will be empty because it is a protected file. </param>
         /// <param name="virtualPath"> The virtual path of the protected file. </param>
         /// <param name="contentHash"> The hash of the content of the file. This value is used to determine if the file has changed. </param>
-        /// <returns> A new <see cref="Models.NginxConfigurationContentProtectedFile"/> instance for mocking. </returns>
-        public static NginxConfigurationContentProtectedFile NginxConfigurationContentProtectedFile(string content = default, string virtualPath = default, string contentHash = default)
+        /// <returns> A new <see cref="Models.NginxConfigurationProtectedFileContent"/> instance for mocking. </returns>
+        public static NginxConfigurationProtectedFileContent NginxConfigurationProtectedFileContent(string content = default, string virtualPath = default, string contentHash = default)
         {
-            return new NginxConfigurationContentProtectedFile(content, virtualPath, contentHash, default);
+            return new NginxConfigurationProtectedFileContent(content, virtualPath, contentHash, default);
         }
 
         /// <summary> The request body for creating an analysis for an NGINX configuration. </summary>
         /// <param name="config"></param>
-        /// <returns> A new <see cref="Models.NginxAnalysisContent"/> instance for mocking. </returns>
-        public static NginxAnalysisContent NginxAnalysisContent(NginxAnalysisConfig config = default)
+        /// <returns> A new <see cref="Models.AnalysisCreate"/> instance for mocking. </returns>
+        public static AnalysisCreate AnalysisCreate(AnalysisCreateConfig config = default)
         {
-            return new NginxAnalysisContent(config, default);
+            return new AnalysisCreate(config, default);
         }
 
-        /// <summary> The NginxAnalysisConfig. </summary>
+        /// <summary> The AnalysisCreateConfig. </summary>
         /// <param name="rootFile"> The root file of the NGINX config file(s). It must match one of the files' filepath. </param>
         /// <param name="files"></param>
         /// <param name="protectedFiles"></param>
         /// <param name="package"> Nginx Configuration Package. </param>
-        /// <returns> A new <see cref="Models.NginxAnalysisConfig"/> instance for mocking. </returns>
-        public static NginxAnalysisConfig NginxAnalysisConfig(string rootFile = default, IEnumerable<NginxConfigurationFile> files = default, IEnumerable<NginxConfigurationContentProtectedFile> protectedFiles = default, NginxConfigurationPackage package = default)
+        /// <returns> A new <see cref="Models.AnalysisCreateConfig"/> instance for mocking. </returns>
+        public static AnalysisCreateConfig AnalysisCreateConfig(string rootFile = default, IEnumerable<NginxConfigurationFile> files = default, IEnumerable<NginxConfigurationProtectedFileContent> protectedFiles = default, NginxConfigurationPackage package = default)
         {
             files ??= new ChangeTrackingList<NginxConfigurationFile>();
-            protectedFiles ??= new ChangeTrackingList<NginxConfigurationContentProtectedFile>();
+            protectedFiles ??= new ChangeTrackingList<NginxConfigurationProtectedFileContent>();
 
-            return new NginxAnalysisConfig(rootFile, (files ?? new ChangeTrackingList<NginxConfigurationFile>()).ToList(), (protectedFiles ?? new ChangeTrackingList<NginxConfigurationContentProtectedFile>()).ToList(), package, default);
+            return new AnalysisCreateConfig(rootFile, (files ?? new ChangeTrackingList<NginxConfigurationFile>()).ToList(), (protectedFiles ?? new ChangeTrackingList<NginxConfigurationProtectedFileContent>()).ToList(), package, default);
         }
 
         /// <summary> The response body for an analysis request. Contains the status of the analysis and any errors. </summary>
         /// <param name="status"> The status of the analysis. </param>
         /// <param name="data"></param>
-        /// <returns> A new <see cref="Models.NginxAnalysisResult"/> instance for mocking. </returns>
-        public static NginxAnalysisResult NginxAnalysisResult(string status = default, NginxAnalysisResultDetails data = default)
+        /// <returns> A new <see cref="Models.AnalysisResult"/> instance for mocking. </returns>
+        public static AnalysisResult AnalysisResult(string status = default, AnalysisResultData data = default)
         {
-            return new NginxAnalysisResult(status, data, default);
+            return new AnalysisResult(status, data, default);
         }
 
-        /// <summary> The NginxAnalysisResultDetails. </summary>
+        /// <summary> The AnalysisResultData. </summary>
         /// <param name="errors"></param>
         /// <param name="diagnostics"></param>
-        /// <returns> A new <see cref="Models.NginxAnalysisResultDetails"/> instance for mocking. </returns>
-        public static NginxAnalysisResultDetails NginxAnalysisResultDetails(IEnumerable<NginxAnalysisDiagnostic> errors = default, IEnumerable<NginxDiagnosticItem> diagnostics = default)
+        /// <returns> A new <see cref="Models.AnalysisResultData"/> instance for mocking. </returns>
+        public static AnalysisResultData AnalysisResultData(IEnumerable<AnalysisDiagnostic> errors = default, IEnumerable<DiagnosticItem> diagnostics = default)
         {
-            errors ??= new ChangeTrackingList<NginxAnalysisDiagnostic>();
-            diagnostics ??= new ChangeTrackingList<NginxDiagnosticItem>();
+            errors ??= new ChangeTrackingList<AnalysisDiagnostic>();
+            diagnostics ??= new ChangeTrackingList<DiagnosticItem>();
 
-            return new NginxAnalysisResultDetails((errors ?? new ChangeTrackingList<NginxAnalysisDiagnostic>()).ToList(), (diagnostics ?? new ChangeTrackingList<NginxDiagnosticItem>()).ToList(), default);
+            return new AnalysisResultData((errors ?? new ChangeTrackingList<AnalysisDiagnostic>()).ToList(), (diagnostics ?? new ChangeTrackingList<DiagnosticItem>()).ToList(), default);
         }
 
         /// <summary> An error object found during the analysis of an NGINX configuration. </summary>
@@ -562,10 +562,10 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="line"></param>
         /// <param name="message"></param>
         /// <param name="rule"></param>
-        /// <returns> A new <see cref="Models.NginxAnalysisDiagnostic"/> instance for mocking. </returns>
-        public static NginxAnalysisDiagnostic NginxAnalysisDiagnostic(string id = default, string directive = default, string description = default, string @file = default, float line = default, string message = default, string rule = default)
+        /// <returns> A new <see cref="Models.AnalysisDiagnostic"/> instance for mocking. </returns>
+        public static AnalysisDiagnostic AnalysisDiagnostic(string id = default, string directive = default, string description = default, string @file = default, float line = default, string message = default, string rule = default)
         {
-            return new NginxAnalysisDiagnostic(
+            return new AnalysisDiagnostic(
                 id,
                 directive,
                 description,
@@ -586,10 +586,10 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="rule"></param>
         /// <param name="level"> Warning or Info. </param>
         /// <param name="category"> Category of warning like Best-practices, Recommendation, Security etc. </param>
-        /// <returns> A new <see cref="Models.NginxDiagnosticItem"/> instance for mocking. </returns>
-        public static NginxDiagnosticItem NginxDiagnosticItem(string id = default, string directive = default, string description = default, string @file = default, float line = default, string message = default, string rule = default, NginxDiagnosticLevel level = default, string category = default)
+        /// <returns> A new <see cref="Models.DiagnosticItem"/> instance for mocking. </returns>
+        public static DiagnosticItem DiagnosticItem(string id = default, string directive = default, string description = default, string @file = default, float line = default, string message = default, string rule = default, Level level = default, string category = default)
         {
-            return new NginxDiagnosticItem(
+            return new DiagnosticItem(
                 id,
                 directive,
                 description,
@@ -665,26 +665,6 @@ namespace Azure.ResourceManager.Nginx.Models
             return new NginxDeploymentWafPolicyError(code, @field, message, default);
         }
 
-        /// <summary> Nginx Configuration Response. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> Nginx Configuration Response Properties. </param>
-        /// <param name="location"></param>
-        /// <returns> A new <see cref="Nginx.NginxConfigurationData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static NginxConfigurationData NginxConfigurationData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, NginxConfigurationProperties properties, AzureLocation? location)
-        {
-            return new NginxConfigurationData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                properties,
-                default);
-        }
-
         /// <summary> Nginx Deployment. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -708,7 +688,7 @@ namespace Azure.ResourceManager.Nginx.Models
                 location,
                 properties,
                 identity,
-                skuName is null ? default : new NginxResourceSku(skuName, default),
+                skuName is null ? default : new ResourceSku(skuName, default),
                 default);
         }
 
@@ -729,7 +709,7 @@ namespace Azure.ResourceManager.Nginx.Models
                 default,
                 default,
                 default,
-                default,
+                (NginxCertificateError)default,
                 default);
         }
 
@@ -760,6 +740,16 @@ namespace Azure.ResourceManager.Nginx.Models
                 default,
                 default,
                 default);
+        }
+
+        /// <summary> Settings for NGINX App Protect (NAP). </summary>
+        /// <param name="webApplicationFirewallActivationState"></param>
+        /// <param name="webApplicationFirewallStatus"> The status of the NGINX App Protect Web Application Firewall. </param>
+        /// <returns> A new <see cref="Models.NginxDeploymentPropertiesNginxAppProtect"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NginxDeploymentPropertiesNginxAppProtect NginxDeploymentPropertiesNginxAppProtect(WebApplicationFirewallActivationState? webApplicationFirewallActivationState, WebApplicationFirewallStatus webApplicationFirewallStatus)
+        {
+            return new NginxDeploymentPropertiesNginxAppProtect(default, webApplicationFirewallStatus, default);
         }
     }
 }

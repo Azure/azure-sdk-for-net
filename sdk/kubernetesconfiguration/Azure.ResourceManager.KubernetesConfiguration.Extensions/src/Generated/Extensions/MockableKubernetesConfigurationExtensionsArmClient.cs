@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.KubernetesConfiguration.Extensions;
+using Azure.ResourceManager.KubernetesConfiguration._Extensions;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Mocking
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableKubernetesConfigurationExtensionsArmClient : ArmResource
@@ -30,34 +30,20 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="KubernetesClusterExtensionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ExtensionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="KubernetesClusterExtensionResource"/> object. </returns>
-        public virtual KubernetesClusterExtensionResource GetKubernetesClusterExtensionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ExtensionResource"/> object. </returns>
+        public virtual ExtensionResource GetExtensionResource(ResourceIdentifier id)
         {
-            return new KubernetesClusterExtensionResource(Client, id);
+            return new ExtensionResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="KubernetesClusterExtensionCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="ExtensionCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="KubernetesClusterExtensionResource"/> objects. </returns>
-        public virtual KubernetesClusterExtensionCollection GetKubernetesClusterExtensions(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ExtensionResource"/> objects. </returns>
+        public virtual ExtensionCollection GetExtensions(ResourceIdentifier scope)
         {
-            return new KubernetesClusterExtensionCollection(Client, scope);
-        }
-
-        /// <summary> Gets Kubernetes Cluster Extension. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="extensionName"> Name of the Extension. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="extensionName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="extensionName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<KubernetesClusterExtensionResource> GetKubernetesClusterExtension(ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
-
-            return GetKubernetesClusterExtensions(scope).Get(extensionName, cancellationToken);
+            return new ExtensionCollection(Client, scope);
         }
 
         /// <summary> Gets Kubernetes Cluster Extension. </summary>
@@ -67,11 +53,25 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="extensionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="extensionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<KubernetesClusterExtensionResource>> GetKubernetesClusterExtensionAsync(ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
+        public virtual Response<ExtensionResource> GetExtension(ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
 
-            return await GetKubernetesClusterExtensions(scope).GetAsync(extensionName, cancellationToken).ConfigureAwait(false);
+            return GetExtensions(scope).Get(extensionName, cancellationToken);
+        }
+
+        /// <summary> Gets Kubernetes Cluster Extension. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="extensionName"> Name of the Extension. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="extensionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="extensionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ExtensionResource>> GetExtensionAsync(ResourceIdentifier scope, string extensionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(extensionName, nameof(extensionName));
+
+            return await GetExtensions(scope).GetAsync(extensionName, cancellationToken).ConfigureAwait(false);
         }
     }
 }

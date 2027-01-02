@@ -13,7 +13,7 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.Communication.Models
 {
     /// <summary> A class representing update parameters for CommunicationService resource. </summary>
-    public partial class CommunicationServiceResourcePatch : CommunicationAcceptTags
+    public partial class CommunicationServiceResourcePatch : TaggedResource
     {
         /// <summary> Initializes a new instance of <see cref="CommunicationServiceResourcePatch"/>. </summary>
         public CommunicationServiceResourcePatch()
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </summary>
         [WirePath("properties.publicNetworkAccess")]
-        public CommunicationPublicNetworkAccess? PublicNetworkAccess
+        public PublicNetworkAccess? PublicNetworkAccess
         {
             get
             {

@@ -22,16 +22,16 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="text"> The predicted entity text. </param>
         /// <param name="offset"> The starting index of this entity in the query. </param>
         /// <param name="length"> The length of the text. </param>
-        /// <param name="confidence"> The entity confidence score. </param>
-        internal ConversationEntity(string category, string text, int offset, int length, float confidence)
+        /// <param name="confidenceScore"> The entity confidence score. </param>
+        internal ConversationEntity(string category, string text, int offset, int length, float confidenceScore)
         {
             Category = category;
             Text = text;
             Offset = offset;
             Length = length;
-            Confidence = confidence;
-            Resolutions = new ChangeTrackingList<ResolutionBase>();
-            ExtraInformation = new ChangeTrackingList<ConversationEntityExtraInformation>();
+            ConfidenceScore = confidenceScore;
+            Resolutions = new ChangeTrackingList<BaseResolution>();
+            ExtraInformation = new ChangeTrackingList<BaseExtraInformation>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ConversationEntity"/>. </summary>
@@ -39,17 +39,17 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="text"> The predicted entity text. </param>
         /// <param name="offset"> The starting index of this entity in the query. </param>
         /// <param name="length"> The length of the text. </param>
-        /// <param name="confidence"> The entity confidence score. </param>
+        /// <param name="confidenceScore"> The entity confidence score. </param>
         /// <param name="resolutions"> The collection of entity resolution objects. </param>
         /// <param name="extraInformation"> The collection of entity extra information objects. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConversationEntity(string category, string text, int offset, int length, float confidence, IList<ResolutionBase> resolutions, IList<ConversationEntityExtraInformation> extraInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConversationEntity(string category, string text, int offset, int length, float confidenceScore, IList<BaseResolution> resolutions, IList<BaseExtraInformation> extraInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Category = category;
             Text = text;
             Offset = offset;
             Length = length;
-            Confidence = confidence;
+            ConfidenceScore = confidenceScore;
             Resolutions = resolutions;
             ExtraInformation = extraInformation;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -68,12 +68,12 @@ namespace Azure.AI.Language.Conversations.Models
         public int Length { get; }
 
         /// <summary> The entity confidence score. </summary>
-        public float Confidence { get; }
+        public float ConfidenceScore { get; }
 
         /// <summary> The collection of entity resolution objects. </summary>
-        public IList<ResolutionBase> Resolutions { get; }
+        public IList<BaseResolution> Resolutions { get; }
 
         /// <summary> The collection of entity extra information objects. </summary>
-        public IList<ConversationEntityExtraInformation> ExtraInformation { get; }
+        public IList<BaseExtraInformation> ExtraInformation { get; }
     }
 }

@@ -15,7 +15,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Entity type for primary discounts. </summary>
-    public partial class EntityTypePrimaryDiscount : BillingBenefitsDiscountProperties, IJsonModel<EntityTypePrimaryDiscount>
+    public partial class EntityTypePrimaryDiscount : DiscountProperties, IJsonModel<EntityTypePrimaryDiscount>
     {
         /// <summary> Initializes a new instance of <see cref="EntityTypePrimaryDiscount"/> for deserialization. </summary>
         internal EntityTypePrimaryDiscount()
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingBenefitsDiscountProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override DiscountProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<EntityTypePrimaryDiscount>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingBenefitsDiscountProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override DiscountProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<EntityTypePrimaryDiscount>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

@@ -13,7 +13,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     internal partial class AlertProcessingRulesArmOperation : ArmOperation
     {

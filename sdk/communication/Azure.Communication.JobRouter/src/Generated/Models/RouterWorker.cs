@@ -18,7 +18,7 @@ namespace Azure.Communication.JobRouter
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="RouterWorker"/>. </summary>
-        internal RouterWorker()
+        public RouterWorker()
         {
             Queues = new ChangeTrackingList<string>();
             _labels = new ChangeTrackingDictionary<string, BinaryData>();

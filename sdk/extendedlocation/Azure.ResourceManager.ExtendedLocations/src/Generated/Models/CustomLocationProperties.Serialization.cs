@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.ExtendedLocations;
 
 namespace Azure.ResourceManager.ExtendedLocations.Models
@@ -84,7 +83,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             {
                 writer.WritePropertyName("clusterExtensionIds"u8);
                 writer.WriteStartArray();
-                foreach (ResourceIdentifier item in ClusterExtensionIds)
+                foreach (string item in ClusterExtensionIds)
                 {
                     if (item == null)
                     {
@@ -162,11 +161,11 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             {
                 return null;
             }
-            CustomLocationAuthentication authentication = default;
-            IList<ResourceIdentifier> clusterExtensionIds = default;
+            CustomLocationPropertiesAuthentication authentication = default;
+            IList<string> clusterExtensionIds = default;
             string displayName = default;
-            ResourceIdentifier hostResourceId = default;
-            CustomLocationHostType? hostType = default;
+            string hostResourceId = default;
+            HostType? hostType = default;
             string @namespace = default;
             string provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -178,7 +177,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     {
                         continue;
                     }
-                    authentication = CustomLocationAuthentication.DeserializeCustomLocationAuthentication(prop.Value, options);
+                    authentication = CustomLocationPropertiesAuthentication.DeserializeCustomLocationPropertiesAuthentication(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("clusterExtensionIds"u8))
@@ -187,7 +186,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     {
                         continue;
                     }
-                    List<ResourceIdentifier> array = new List<ResourceIdentifier>();
+                    List<string> array = new List<string>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
                         if (item.ValueKind == JsonValueKind.Null)
@@ -196,7 +195,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                         }
                         else
                         {
-                            array.Add(new ResourceIdentifier(item.GetString()));
+                            array.Add(item.GetString());
                         }
                     }
                     clusterExtensionIds = array;
@@ -209,11 +208,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                 }
                 if (prop.NameEquals("hostResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    hostResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    hostResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("hostType"u8))
@@ -222,7 +217,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     {
                         continue;
                     }
-                    hostType = new CustomLocationHostType(prop.Value.GetString());
+                    hostType = new HostType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("namespace"u8))
@@ -242,7 +237,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             }
             return new CustomLocationProperties(
                 authentication,
-                clusterExtensionIds ?? new ChangeTrackingList<ResourceIdentifier>(),
+                clusterExtensionIds ?? new ChangeTrackingList<string>(),
                 displayName,
                 hostResourceId,
                 hostType,

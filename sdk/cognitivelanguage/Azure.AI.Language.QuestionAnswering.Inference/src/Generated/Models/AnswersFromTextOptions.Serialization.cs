@@ -93,7 +93,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             writer.WriteStringValue(Question);
             writer.WritePropertyName("records"u8);
             writer.WriteStartArray();
-            foreach (TextDocument item in TextDocuments)
+            foreach (TextDocument item in Records)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -151,7 +151,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 return null;
             }
             string question = default;
-            IList<TextDocument> textDocuments = default;
+            IList<TextDocument> records = default;
             string language = default;
             StringIndexType? stringIndexType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -169,7 +169,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         array.Add(TextDocument.DeserializeTextDocument(item, options));
                     }
-                    textDocuments = array;
+                    records = array;
                     continue;
                 }
                 if (prop.NameEquals("language"u8))
@@ -191,7 +191,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AnswersFromTextOptions(question, textDocuments ?? new ChangeTrackingList<TextDocument>(), language, stringIndexType, additionalBinaryDataProperties);
+            return new AnswersFromTextOptions(question, records ?? new ChangeTrackingList<TextDocument>(), language, stringIndexType, additionalBinaryDataProperties);
         }
     }
 }

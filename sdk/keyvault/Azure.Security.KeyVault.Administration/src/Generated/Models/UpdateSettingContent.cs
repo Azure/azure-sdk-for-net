@@ -7,9 +7,11 @@
 
 using System;
 using System.Collections.Generic;
+using Azure.Security.KeyVault.Administration;
 
 namespace Azure.Security.KeyVault.Administration.Models
 {
+    /// <summary> The update settings request object. </summary>
     internal partial class UpdateSettingContent
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
@@ -17,8 +19,11 @@ namespace Azure.Security.KeyVault.Administration.Models
 
         /// <summary> Initializes a new instance of <see cref="UpdateSettingContent"/>. </summary>
         /// <param name="value"> The value of the pool setting. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="value"/> is null. </exception>
         public UpdateSettingContent(string value)
         {
+            Argument.AssertNotNull(value, nameof(value));
+
             Value = value;
         }
 

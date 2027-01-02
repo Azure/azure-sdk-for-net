@@ -86,7 +86,7 @@ namespace Azure.AI.Translation.Text
             writer.WritePropertyName("nativeName"u8);
             writer.WriteStringValue(NativeName);
             writer.WritePropertyName("dir"u8);
-            writer.WriteStringValue(Directionality.ToSerialString());
+            writer.WriteStringValue(Dir.ToSerialString());
             if (options.Format != "W")
             {
                 writer.WritePropertyName("models"u8);
@@ -146,7 +146,7 @@ namespace Azure.AI.Translation.Text
             }
             string name = default;
             string nativeName = default;
-            LanguageDirectionality directionality = default;
+            LanguageDirectionality dir = default;
             IReadOnlyList<string> models = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -163,7 +163,7 @@ namespace Azure.AI.Translation.Text
                 }
                 if (prop.NameEquals("dir"u8))
                 {
-                    directionality = prop.Value.GetString().ToLanguageDirectionality();
+                    dir = prop.Value.GetString().ToLanguageDirectionality();
                     continue;
                 }
                 if (prop.NameEquals("models"u8))
@@ -188,7 +188,7 @@ namespace Azure.AI.Translation.Text
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TranslationLanguage(name, nativeName, directionality, models ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
+            return new TranslationLanguage(name, nativeName, dir, models ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);
         }
     }
 }

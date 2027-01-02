@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
@@ -21,8 +20,8 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="SiteNetworkServicePropertiesFormat"/>. </summary>
         public SiteNetworkServicePropertiesFormat()
         {
-            DesiredStateConfigurationGroupValueReferencedResources = new ChangeTrackingDictionary<string, ReferencedResourceById>();
-            LastStateConfigurationGroupValueReferencedResources = new ChangeTrackingDictionary<string, ReferencedResourceById>();
+            DesiredStateConfigurationGroupValueReferences = new ChangeTrackingDictionary<string, ReferencedResource>();
+            LastStateConfigurationGroupValueReferences = new ChangeTrackingDictionary<string, ReferencedResource>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SiteNetworkServicePropertiesFormat"/>. </summary>
@@ -35,11 +34,11 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="networkServiceDesignVersionName"> The network service design version for the site network service. </param>
         /// <param name="networkServiceDesignVersionOfferingLocation"> The location of the network service design offering. </param>
         /// <param name="networkServiceDesignVersionResourceReference"> The network service design version resource reference. </param>
-        /// <param name="desiredStateConfigurationGroupValueReferencedResources"> The goal state of the site network service resource. This has references to the configuration group value objects that describe the desired state of the site network service. </param>
+        /// <param name="desiredStateConfigurationGroupValueReferences"> The goal state of the site network service resource. This has references to the configuration group value objects that describe the desired state of the site network service. </param>
         /// <param name="lastStateNetworkServiceDesignVersionName"> The network service design version for the site network service. </param>
-        /// <param name="lastStateConfigurationGroupValueReferencedResources"> The last state of the site network service resource. </param>
+        /// <param name="lastStateConfigurationGroupValueReferences"> The last state of the site network service resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteNetworkServicePropertiesFormat(ProvisioningState? provisioningState, ManagedResourceGroupConfiguration managedResourceGroupConfiguration, ReferencedResourceById siteReference, string publisherName, PublisherScope? publisherScope, string networkServiceDesignGroupName, string networkServiceDesignVersionName, AzureLocation? networkServiceDesignVersionOfferingLocation, DeploymentResourceIdReference networkServiceDesignVersionResourceReference, IDictionary<string, ReferencedResourceById> desiredStateConfigurationGroupValueReferencedResources, string lastStateNetworkServiceDesignVersionName, IReadOnlyDictionary<string, ReferencedResourceById> lastStateConfigurationGroupValueReferencedResources, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteNetworkServicePropertiesFormat(ProvisioningState? provisioningState, ManagedResourceGroupConfiguration managedResourceGroupConfiguration, ReferencedResource siteReference, string publisherName, PublisherScope? publisherScope, string networkServiceDesignGroupName, string networkServiceDesignVersionName, string networkServiceDesignVersionOfferingLocation, DeploymentResourceIdReference networkServiceDesignVersionResourceReference, IDictionary<string, ReferencedResource> desiredStateConfigurationGroupValueReferences, string lastStateNetworkServiceDesignVersionName, IReadOnlyDictionary<string, ReferencedResource> lastStateConfigurationGroupValueReferences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ManagedResourceGroupConfiguration = managedResourceGroupConfiguration;
@@ -50,9 +49,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             NetworkServiceDesignVersionName = networkServiceDesignVersionName;
             NetworkServiceDesignVersionOfferingLocation = networkServiceDesignVersionOfferingLocation;
             NetworkServiceDesignVersionResourceReference = networkServiceDesignVersionResourceReference;
-            DesiredStateConfigurationGroupValueReferencedResources = desiredStateConfigurationGroupValueReferencedResources;
+            DesiredStateConfigurationGroupValueReferences = desiredStateConfigurationGroupValueReferences;
             LastStateNetworkServiceDesignVersionName = lastStateNetworkServiceDesignVersionName;
-            LastStateConfigurationGroupValueReferencedResources = lastStateConfigurationGroupValueReferencedResources;
+            LastStateConfigurationGroupValueReferences = lastStateConfigurationGroupValueReferences;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -63,7 +62,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public ManagedResourceGroupConfiguration ManagedResourceGroupConfiguration { get; set; }
 
         /// <summary> The site details. </summary>
-        internal ReferencedResourceById SiteReference { get; set; }
+        internal ReferencedResource SiteReference { get; set; }
 
         /// <summary> The publisher name for the site network service. </summary>
         public string PublisherName { get; }
@@ -78,22 +77,22 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string NetworkServiceDesignVersionName { get; }
 
         /// <summary> The location of the network service design offering. </summary>
-        public AzureLocation? NetworkServiceDesignVersionOfferingLocation { get; }
+        public string NetworkServiceDesignVersionOfferingLocation { get; }
 
         /// <summary> The network service design version resource reference. </summary>
         public DeploymentResourceIdReference NetworkServiceDesignVersionResourceReference { get; set; }
 
         /// <summary> The goal state of the site network service resource. This has references to the configuration group value objects that describe the desired state of the site network service. </summary>
-        public IDictionary<string, ReferencedResourceById> DesiredStateConfigurationGroupValueReferencedResources { get; }
+        public IDictionary<string, ReferencedResource> DesiredStateConfigurationGroupValueReferences { get; }
 
         /// <summary> The network service design version for the site network service. </summary>
         public string LastStateNetworkServiceDesignVersionName { get; }
 
         /// <summary> The last state of the site network service resource. </summary>
-        public IReadOnlyDictionary<string, ReferencedResourceById> LastStateConfigurationGroupValueReferencedResources { get; }
+        public IReadOnlyDictionary<string, ReferencedResource> LastStateConfigurationGroupValueReferences { get; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier SiteReferenceId
+        public string SiteReferenceId
         {
             get
             {
@@ -103,7 +102,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 if (SiteReference is null)
                 {
-                    SiteReference = new ReferencedResourceById();
+                    SiteReference = new ReferencedResource();
                 }
                 SiteReference.Id = value;
             }

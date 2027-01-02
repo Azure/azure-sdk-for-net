@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> The current provisioning state. </summary>
     public readonly partial struct MapsPrivateEndpointConnectionProvisioningState : IEquatable<MapsPrivateEndpointConnectionProvisioningState>

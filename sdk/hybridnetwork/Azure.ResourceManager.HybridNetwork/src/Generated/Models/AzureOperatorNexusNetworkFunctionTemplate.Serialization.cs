@@ -112,14 +112,14 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            VirtualNetworkFunctionNfviType nfviType = default;
+            VirtualNetworkFunctionNFVIType nfviType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IList<AzureOperatorNexusNetworkFunctionApplication> networkFunctionApplications = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("nfviType"u8))
                 {
-                    nfviType = new VirtualNetworkFunctionNfviType(prop.Value.GetString());
+                    nfviType = new VirtualNetworkFunctionNFVIType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkFunctionApplications"u8))

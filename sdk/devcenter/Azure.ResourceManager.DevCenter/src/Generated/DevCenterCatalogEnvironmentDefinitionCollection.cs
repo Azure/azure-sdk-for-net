@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.DevCenter
     /// </summary>
     public partial class DevCenterCatalogEnvironmentDefinitionCollection : ArmCollection, IEnumerable<DevCenterCatalogEnvironmentDefinitionResource>, IAsyncEnumerable<DevCenterCatalogEnvironmentDefinitionResource>
     {
-        private readonly ClientDiagnostics _environmentDefinitionOperationGroupClientDiagnostics;
-        private readonly EnvironmentDefinitionOperationGroup _environmentDefinitionOperationGroupRestClient;
+        private readonly ClientDiagnostics _environmentDefinitionsClientDiagnostics;
+        private readonly EnvironmentDefinitions _environmentDefinitionsRestClient;
 
         /// <summary> Initializes a new instance of DevCenterCatalogEnvironmentDefinitionCollection for mocking. </summary>
         protected DevCenterCatalogEnvironmentDefinitionCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.DevCenter
         internal DevCenterCatalogEnvironmentDefinitionCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(DevCenterCatalogEnvironmentDefinitionResource.ResourceType, out string devCenterCatalogEnvironmentDefinitionApiVersion);
-            _environmentDefinitionOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", DevCenterCatalogEnvironmentDefinitionResource.ResourceType.Namespace, Diagnostics);
-            _environmentDefinitionOperationGroupRestClient = new EnvironmentDefinitionOperationGroup(_environmentDefinitionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, devCenterCatalogEnvironmentDefinitionApiVersion ?? "2026-01-01-preview");
+            _environmentDefinitionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", DevCenterCatalogEnvironmentDefinitionResource.ResourceType.Namespace, Diagnostics);
+            _environmentDefinitionsRestClient = new EnvironmentDefinitions(_environmentDefinitionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, devCenterCatalogEnvironmentDefinitionApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(environmentDefinitionName, nameof(environmentDefinitionName));
 
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Get");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Get");
             scope.Start();
             try
             {
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<EnvironmentDefinitionData> response = Response.FromValue(EnvironmentDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(environmentDefinitionName, nameof(environmentDefinitionName));
 
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Get");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Get");
             scope.Start();
             try
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<EnvironmentDefinitionData> response = Response.FromValue(EnvironmentDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -178,8 +178,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<EnvironmentDefinitionData, DevCenterCatalogEnvironmentDefinitionResource>(new EnvironmentDefinitionOperationGroup.GetByCatalogAsyncCollectionResultOfT(
-                _environmentDefinitionOperationGroupRestClient,
+            return new AsyncPageableWrapper<EnvironmentDefinitionData, DevCenterCatalogEnvironmentDefinitionResource>(new EnvironmentDefinitions.GetByCatalogAsyncCollectionResultOfT(
+                _environmentDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
@@ -215,8 +215,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<EnvironmentDefinitionData, DevCenterCatalogEnvironmentDefinitionResource>(new EnvironmentDefinitionOperationGroup.GetByCatalogCollectionResultOfT(
-                _environmentDefinitionOperationGroupRestClient,
+            return new PageableWrapper<EnvironmentDefinitionData, DevCenterCatalogEnvironmentDefinitionResource>(new EnvironmentDefinitions.GetByCatalogCollectionResultOfT(
+                _environmentDefinitionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Parent.Name,
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(environmentDefinitionName, nameof(environmentDefinitionName));
 
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Exists");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Exists");
             scope.Start();
             try
             {
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<EnvironmentDefinitionData> response = default;
@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(environmentDefinitionName, nameof(environmentDefinitionName));
 
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Exists");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.Exists");
             scope.Start();
             try
             {
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<EnvironmentDefinitionData> response = default;
@@ -365,7 +365,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(environmentDefinitionName, nameof(environmentDefinitionName));
 
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.GetIfExists");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<EnvironmentDefinitionData> response = default;
@@ -426,7 +426,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(environmentDefinitionName, nameof(environmentDefinitionName));
 
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.GetIfExists");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -434,7 +434,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, environmentDefinitionName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<EnvironmentDefinitionData> response = default;

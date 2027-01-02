@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (Optional.IsCollectionDefined(ReferencedConfigurationGroupSchemas))
+            if (Optional.IsCollectionDefined(ConfigurationGroupSchemaReferences))
             {
                 writer.WritePropertyName("configurationGroupSchemaReferences"u8);
                 writer.WriteStartObject();
-                foreach (var item in ReferencedConfigurationGroupSchemas)
+                foreach (var item in ConfigurationGroupSchemaReferences)
                 {
                     writer.WritePropertyName(item.Key);
                     writer.WriteObjectValue(item.Value, options);
@@ -166,8 +166,8 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             ProvisioningState? provisioningState = default;
             VersionState? versionState = default;
             string description = default;
-            IDictionary<string, ReferencedResourceById> referencedConfigurationGroupSchemas = default;
-            IDictionary<string, NfviSiteDetails> nfvisFromSite = default;
+            IDictionary<string, ReferencedResource> configurationGroupSchemaReferences = default;
+            IDictionary<string, NfviDetails> nfvisFromSite = default;
             IList<ResourceElementTemplate> resourceElementTemplates = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -201,12 +201,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    Dictionary<string, ReferencedResourceById> dictionary = new Dictionary<string, ReferencedResourceById>();
+                    Dictionary<string, ReferencedResource> dictionary = new Dictionary<string, ReferencedResource>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, ReferencedResourceById.DeserializeReferencedResourceById(prop0.Value, options));
+                        dictionary.Add(prop0.Name, ReferencedResource.DeserializeReferencedResource(prop0.Value, options));
                     }
-                    referencedConfigurationGroupSchemas = dictionary;
+                    configurationGroupSchemaReferences = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("nfvisFromSite"u8))
@@ -215,10 +215,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    Dictionary<string, NfviSiteDetails> dictionary = new Dictionary<string, NfviSiteDetails>();
+                    Dictionary<string, NfviDetails> dictionary = new Dictionary<string, NfviDetails>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, NfviSiteDetails.DeserializeNfviSiteDetails(prop0.Value, options));
+                        dictionary.Add(prop0.Name, NfviDetails.DeserializeNfviDetails(prop0.Value, options));
                     }
                     nfvisFromSite = dictionary;
                     continue;
@@ -246,8 +246,8 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 provisioningState,
                 versionState,
                 description,
-                referencedConfigurationGroupSchemas ?? new ChangeTrackingDictionary<string, ReferencedResourceById>(),
-                nfvisFromSite ?? new ChangeTrackingDictionary<string, NfviSiteDetails>(),
+                configurationGroupSchemaReferences ?? new ChangeTrackingDictionary<string, ReferencedResource>(),
+                nfvisFromSite ?? new ChangeTrackingDictionary<string, NfviDetails>(),
                 resourceElementTemplates ?? new ChangeTrackingList<ResourceElementTemplate>(),
                 additionalBinaryDataProperties);
         }

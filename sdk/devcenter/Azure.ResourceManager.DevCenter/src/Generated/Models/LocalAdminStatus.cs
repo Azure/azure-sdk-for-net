@@ -16,8 +16,10 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         private readonly string _value;
         /// <summary> Local administrator is disabled. </summary>
-        private const string IsDisabledValue = "Disabled";
+        private const string DisabledValue = "Disabled";
         /// <summary> Local administrator is enabled. </summary>
+        private const string EnabledValue = "Enabled";
+        private const string IsDisabledValue = "Disabled";
         private const string IsEnabledValue = "Enabled";
 
         /// <summary> Initializes a new instance of <see cref="LocalAdminStatus"/>. </summary>
@@ -31,9 +33,15 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Local administrator is disabled. </summary>
-        public static LocalAdminStatus IsDisabled { get; } = new LocalAdminStatus(IsDisabledValue);
+        public static LocalAdminStatus Disabled { get; } = new LocalAdminStatus(DisabledValue);
 
         /// <summary> Local administrator is enabled. </summary>
+        public static LocalAdminStatus Enabled { get; } = new LocalAdminStatus(EnabledValue);
+
+        /// <summary> Gets the IsDisabled. </summary>
+        public static LocalAdminStatus IsDisabled { get; } = new LocalAdminStatus(IsDisabledValue);
+
+        /// <summary> Gets the IsEnabled. </summary>
         public static LocalAdminStatus IsEnabled { get; } = new LocalAdminStatus(IsEnabledValue);
 
         /// <summary> Determines if two <see cref="LocalAdminStatus"/> values are the same. </summary>

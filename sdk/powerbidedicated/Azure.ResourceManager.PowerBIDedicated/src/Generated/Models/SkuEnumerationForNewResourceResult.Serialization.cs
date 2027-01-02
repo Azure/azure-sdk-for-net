@@ -15,7 +15,7 @@ using Azure.ResourceManager.PowerBIDedicated;
 namespace Azure.ResourceManager.PowerBIDedicated.Models
 {
     /// <summary> An object that represents enumerating SKUs for new resources. </summary>
-    internal partial class SkuEnumerationForNewResourceResult : IJsonModel<SkuEnumerationForNewResourceResult>
+    public partial class SkuEnumerationForNewResourceResult : IJsonModel<SkuEnumerationForNewResourceResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

@@ -13,6 +13,7 @@ using Azure.Security.KeyVault.Administration;
 
 namespace Azure.Security.KeyVault.Administration.Models
 {
+    /// <summary> The update settings request object. </summary>
     internal partial class UpdateSettingContent : IJsonModel<UpdateSettingContent>
     {
         /// <summary> Initializes a new instance of <see cref="UpdateSettingContent"/> for deserialization. </summary>

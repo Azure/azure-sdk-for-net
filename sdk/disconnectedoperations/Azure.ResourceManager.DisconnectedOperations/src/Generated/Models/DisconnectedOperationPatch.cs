@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The type used for update operations of the DisconnectedOperation. </summary>
     public partial class DisconnectedOperationPatch

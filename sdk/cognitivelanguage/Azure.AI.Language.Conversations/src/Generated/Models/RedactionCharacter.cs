@@ -22,7 +22,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Dollar sign character. </summary>
         private const string DollarValue = "$";
         /// <summary> Percent sign character. </summary>
-        private const string PercentValue = "%";
+        private const string PerCentValue = "%";
         /// <summary> Ampersand character. </summary>
         private const string AmpersandValue = "&";
         /// <summary> Asterisk character. </summary>
@@ -64,7 +64,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static RedactionCharacter Dollar { get; } = new RedactionCharacter(DollarValue);
 
         /// <summary> Percent sign character. </summary>
-        public static RedactionCharacter Percent { get; } = new RedactionCharacter(PercentValue);
+        public static RedactionCharacter PerCent { get; } = new RedactionCharacter(PerCentValue);
 
         /// <summary> Ampersand character. </summary>
         public static RedactionCharacter Ampersand { get; } = new RedactionCharacter(AmpersandValue);

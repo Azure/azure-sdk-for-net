@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.NotificationHubs
 {
     internal partial class SharedAccessAuthorizationRuleResources
     {
-        internal partial class GetAuthorizationRulesCollectionResultOfT : Pageable<NotificationHubAuthorizationRuleData>
+        internal partial class GetAuthorizationRulesCollectionResultOfT : Pageable<SharedAccessAuthorizationRuleResourceData>
         {
             private readonly SharedAccessAuthorizationRuleResources _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAuthorizationRulesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<NotificationHubAuthorizationRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SharedAccessAuthorizationRuleResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.NotificationHubs
                     }
                     SharedAccessAuthorizationRuleListResult result = SharedAccessAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubAuthorizationRuleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SharedAccessAuthorizationRuleResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.NotificationHubs
             }
         }
 
-        internal partial class GetAuthorizationRulesAsyncCollectionResultOfT : AsyncPageable<NotificationHubAuthorizationRuleData>
+        internal partial class GetAuthorizationRulesAsyncCollectionResultOfT : AsyncPageable<SharedAccessAuthorizationRuleResourceData>
         {
             private readonly SharedAccessAuthorizationRuleResources _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAuthorizationRulesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<NotificationHubAuthorizationRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SharedAccessAuthorizationRuleResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.NotificationHubs
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<NotificationHubAuthorizationRuleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SharedAccessAuthorizationRuleResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.NotificationHubs
                     }
                     SharedAccessAuthorizationRuleListResult result = SharedAccessAuthorizationRuleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<NotificationHubAuthorizationRuleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SharedAccessAuthorizationRuleResourceData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

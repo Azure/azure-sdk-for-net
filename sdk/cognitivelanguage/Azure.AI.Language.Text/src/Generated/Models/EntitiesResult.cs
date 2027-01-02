@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Text
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
-        internal EntitiesResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<EntityActionResultWithMetadata> documents)
+        internal EntitiesResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<EntitiesDocumentResultWithMetadata> documents)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EntitiesResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<EntityActionResultWithMetadata> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EntitiesResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<EntitiesDocumentResultWithMetadata> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Text
         public string ModelVersion { get; }
 
         /// <summary> Response by document. </summary>
-        public IList<EntityActionResultWithMetadata> Documents { get; }
+        public IList<EntitiesDocumentResultWithMetadata> Documents { get; }
     }
 }

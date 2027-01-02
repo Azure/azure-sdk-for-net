@@ -5,7 +5,6 @@
 
 #nullable disable
 
-using System;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -15,7 +14,7 @@ namespace Azure.Provisioning.MySql
     public partial class ImportSourceProperties : ProvisionableConstruct
     {
         private BicepValue<ImportSourceStorageType> _storageType;
-        private BicepValue<Uri> _storageUri;
+        private BicepValue<string> _storageUri;
         private BicepValue<string> _sasToken;
         private BicepValue<string> _dataDirPath;
 
@@ -40,7 +39,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the StorageUri. </summary>
-        public BicepValue<Uri> StorageUri
+        public BicepValue<string> StorageUri
         {
             get
             {
@@ -89,7 +88,7 @@ namespace Azure.Provisioning.MySql
         {
             base.DefineProvisionableProperties();
             _storageType = DefineProperty<ImportSourceStorageType>(nameof(StorageType), new string[] { "storageType" });
-            _storageUri = DefineProperty<Uri>(nameof(StorageUri), new string[] { "storageUrl" });
+            _storageUri = DefineProperty<string>(nameof(StorageUri), new string[] { "storageUrl" });
             _sasToken = DefineProperty<string>(nameof(SasToken), new string[] { "sasToken" });
             _dataDirPath = DefineProperty<string>(nameof(DataDirPath), new string[] { "dataDirPath" });
             DefineAdditionalProperties();

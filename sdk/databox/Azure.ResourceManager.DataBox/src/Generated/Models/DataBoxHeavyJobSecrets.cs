@@ -16,18 +16,18 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class DataBoxHeavyJobSecrets : JobSecrets
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxHeavyJobSecrets"/>. </summary>
-        internal DataBoxHeavyJobSecrets() : base(DataBoxOrderType.DataBoxHeavy)
+        internal DataBoxHeavyJobSecrets() : base(ClassDiscriminator.DataBoxHeavy)
         {
             CabinetPodSecrets = new ChangeTrackingList<DataBoxHeavySecret>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DataBoxHeavyJobSecrets"/>. </summary>
         /// <param name="jobSecretsType"> Used to indicate what type of job secrets object. </param>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="cabinetPodSecrets"> Contains the list of secret objects for a databox heavy job. </param>
-        internal DataBoxHeavyJobSecrets(DataBoxOrderType jobSecretsType, DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<DataBoxHeavySecret> cabinetPodSecrets) : base(jobSecretsType, dataCenterAccessSecurityCode, error, additionalBinaryDataProperties)
+        internal DataBoxHeavyJobSecrets(ClassDiscriminator jobSecretsType, DcAccessSecurityCode dcAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<DataBoxHeavySecret> cabinetPodSecrets) : base(jobSecretsType, dcAccessSecurityCode, error, additionalBinaryDataProperties)
         {
             CabinetPodSecrets = cabinetPodSecrets;
         }

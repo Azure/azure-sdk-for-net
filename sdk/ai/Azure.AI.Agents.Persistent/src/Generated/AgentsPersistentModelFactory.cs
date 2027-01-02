@@ -17,7 +17,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// An abstract representation of an input tool definition that an agent can use.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.AzureAISearchToolDefinition"/>, <see cref="AzureFunctionToolDefinition"/>, <see cref="Persistent.BingCustomSearchToolDefinition"/>, <see cref="Persistent.BingGroundingToolDefinition"/>, <see cref="Persistent.BrowserAutomationToolDefinition"/>, <see cref="Persistent.CodeInterpreterToolDefinition"/>, <see cref="Persistent.ComputerUseToolDefinition"/>, <see cref="Persistent.ConnectedAgentToolDefinition"/>, <see cref="Persistent.DeepResearchToolDefinition"/>, <see cref="Persistent.FileSearchToolDefinition"/>, <see cref="FunctionToolDefinition"/>, <see cref="Persistent.MCPToolDefinition"/>, <see cref="Persistent.MicrosoftFabricToolDefinition"/>, <see cref="Persistent.OpenApiToolDefinition"/>, and <see cref="Persistent.SharepointToolDefinition"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.AzureAISearchToolDefinition"/>, <see cref="Persistent.AzureFunctionToolDefinition"/>, <see cref="Persistent.BingCustomSearchToolDefinition"/>, <see cref="Persistent.BingGroundingToolDefinition"/>, <see cref="Persistent.BrowserAutomationToolDefinition"/>, <see cref="Persistent.CodeInterpreterToolDefinition"/>, <see cref="Persistent.ComputerUseToolDefinition"/>, <see cref="Persistent.ConnectedAgentToolDefinition"/>, <see cref="Persistent.DeepResearchToolDefinition"/>, <see cref="Persistent.FileSearchToolDefinition"/>, <see cref="Persistent.FunctionToolDefinition"/>, <see cref="Persistent.MCPToolDefinition"/>, <see cref="Persistent.MicrosoftFabricToolDefinition"/>, <see cref="Persistent.OpenApiToolDefinition"/>, and <see cref="Persistent.SharepointToolDefinition"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
         /// <returns> A new <see cref="Persistent.ToolDefinition"/> instance for mocking. </returns>
@@ -60,6 +60,24 @@ namespace Azure.AI.Agents.Persistent
         public static FileSearchRankingOptions FileSearchRankingOptions(string ranker = default, float scoreThreshold = default)
         {
             return new FileSearchRankingOptions(ranker, scoreThreshold, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The input definition information for a function tool as used to configure an agent. </summary>
+        /// <param name="function"> The definition of the concrete function that the function tool should call. </param>
+        /// <returns> A new <see cref="Persistent.FunctionToolDefinition"/> instance for mocking. </returns>
+        public static FunctionToolDefinition FunctionToolDefinition(FunctionDefinition function = default)
+        {
+            return new FunctionToolDefinition("function", additionalBinaryDataProperties: null, function);
+        }
+
+        /// <summary> The input definition information for a function. </summary>
+        /// <param name="name"> The name of the function to be called. </param>
+        /// <param name="description"> A description of what the function does, used by the model to choose when and how to call the function. </param>
+        /// <param name="parameters"> The parameters the functions accepts, described as a JSON Schema object. </param>
+        /// <returns> A new <see cref="Persistent.FunctionDefinition"/> instance for mocking. </returns>
+        public static FunctionDefinition FunctionDefinition(string name = default, string description = default, BinaryData parameters = default)
+        {
+            return new FunctionDefinition(name, description, parameters, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The input definition information for a bing grounding search tool as used to configure an agent. </summary>
@@ -178,6 +196,29 @@ namespace Azure.AI.Agents.Persistent
         public static OpenApiToolDefinition OpenApiToolDefinition(OpenApiFunctionDefinition openapi = default)
         {
             return new OpenApiToolDefinition("openapi", additionalBinaryDataProperties: null, openapi);
+        }
+
+        /// <summary> The input definition information for an openapi function. </summary>
+        /// <param name="name"> The name of the function to be called. </param>
+        /// <param name="description"> A description of what the function does, used by the model to choose when and how to call the function. </param>
+        /// <param name="spec"> The openapi function shape, described as a JSON Schema object. </param>
+        /// <param name="auth"> Open API authentication details. </param>
+        /// <param name="defaultParams"> List of OpenAPI spec parameters that will use user-provided defaults. </param>
+        /// <param name="functions"> List of function definitions used by OpenApi tool. </param>
+        /// <returns> A new <see cref="Persistent.OpenApiFunctionDefinition"/> instance for mocking. </returns>
+        public static OpenApiFunctionDefinition OpenApiFunctionDefinition(string name = default, string description = default, BinaryData spec = default, OpenApiAuthDetails auth = default, IEnumerable<string> defaultParams = default, IEnumerable<FunctionDefinition> functions = default)
+        {
+            defaultParams ??= new ChangeTrackingList<string>();
+            functions ??= new ChangeTrackingList<FunctionDefinition>();
+
+            return new OpenApiFunctionDefinition(
+                name,
+                description,
+                spec,
+                auth,
+                defaultParams.ToList(),
+                functions.ToList(),
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -358,6 +399,24 @@ namespace Azure.AI.Agents.Persistent
         public static ComputerUseToolParameters ComputerUseToolParameters(int displayWidth = default, int displayHeight = default, ComputerUseEnvironment environment = default)
         {
             return new ComputerUseToolParameters(displayWidth, displayHeight, environment, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The input definition information for a azure function tool as used to configure an agent. </summary>
+        /// <param name="azureFunction"> The definition of the concrete function that the function tool should call. </param>
+        /// <returns> A new <see cref="Persistent.AzureFunctionToolDefinition"/> instance for mocking. </returns>
+        public static AzureFunctionToolDefinition AzureFunctionToolDefinition(AzureFunctionDefinition azureFunction = default)
+        {
+            return new AzureFunctionToolDefinition("azure_function", additionalBinaryDataProperties: null, azureFunction);
+        }
+
+        /// <summary> The definition of Azure function. </summary>
+        /// <param name="function"> The definition of azure function and its parameters. </param>
+        /// <param name="inputBinding"> Input storage queue. The queue storage trigger runs a function as messages are added to it. </param>
+        /// <param name="outputBinding"> Output storage queue. The function writes output to this queue when the input items are processed. </param>
+        /// <returns> A new <see cref="Persistent.AzureFunctionDefinition"/> instance for mocking. </returns>
+        public static AzureFunctionDefinition AzureFunctionDefinition(FunctionDefinition function = default, AzureFunctionBinding inputBinding = default, AzureFunctionBinding outputBinding = default)
+        {
+            return new AzureFunctionDefinition(function, inputBinding, outputBinding, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The structure for keeping storage queue name and URI. </summary>
@@ -550,6 +609,17 @@ namespace Azure.AI.Agents.Persistent
             return new MCPToolList(toolNames.ToList(), additionalBinaryDataProperties: null);
         }
 
+        /// <summary>
+        /// An object describing the expected output of the model. If `json_object` only `function` type `tools` are allowed to be passed to the Run.
+        /// If `text` the model can return text or any value needed.
+        /// </summary>
+        /// <param name="type"> Must be one of `text` or `json_object`. </param>
+        /// <returns> A new <see cref="Persistent.AgentsResponseFormat"/> instance for mocking. </returns>
+        public static AgentsResponseFormat AgentsResponseFormat(ResponseFormat? @type = default)
+        {
+            return new AgentsResponseFormat(@type, additionalBinaryDataProperties: null);
+        }
+
         /// <summary> The type of response format being defined: `json_schema`. </summary>
         /// <param name="jsonSchema"> The JSON schema, describing response format. </param>
         /// <returns> A new <see cref="Persistent.ResponseFormatJsonSchemaType"/> instance for mocking. </returns>
@@ -570,7 +640,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Represents an agent that can call the model and use tools. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
-        /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
+        /// <param name="createdOn"> The Unix timestamp, in seconds, representing when this object was created. </param>
         /// <param name="name"> The name of the agent. </param>
         /// <param name="description"> The description of the agent. </param>
         /// <param name="model"> The ID of the model to use. </param>
@@ -591,16 +661,16 @@ namespace Azure.AI.Agents.Persistent
         /// </param>
         /// <param name="responseFormat"> The response format of the tool calls used by this agent. </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgent"/> instance for mocking. </returns>
-        public static PersistentAgent PersistentAgent(string id = default, DateTimeOffset createdAt = default, string name = default, string description = default, string model = default, string instructions = default, IEnumerable<ToolDefinition> tools = default, ToolResources toolResources = default, float? temperature = default, float? topP = default, BinaryData responseFormat = default, IReadOnlyDictionary<string, string> metadata = default)
+        /// <returns> A new <see cref="Persistent.Agent"/> instance for mocking. </returns>
+        public static Agent Agent(string id = default, DateTimeOffset createdOn = default, string name = default, string description = default, string model = default, string instructions = default, IEnumerable<ToolDefinition> tools = default, ToolResources toolResources = default, float? temperature = default, float? topP = default, BinaryData responseFormat = default, IDictionary<string, string> metadata = default)
         {
             tools ??= new ChangeTrackingList<ToolDefinition>();
             metadata ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PersistentAgent(
+            return new Agent(
                 id,
-                default,
-                createdAt,
+                "assistant",
+                createdOn,
                 name,
                 description,
                 model,
@@ -614,6 +684,15 @@ namespace Azure.AI.Agents.Persistent
                 additionalBinaryDataProperties: null);
         }
 
+        /// <summary> The status of an agent deletion operation. </summary>
+        /// <param name="id"> The ID of the resource specified for deletion. </param>
+        /// <param name="deleted"> A value indicating whether deletion was successful. </param>
+        /// <returns> A new <see cref="Persistent.AgentDeletionStatus"/> instance for mocking. </returns>
+        public static AgentDeletionStatus AgentDeletionStatus(string id = default, bool deleted = default)
+        {
+            return new AgentDeletionStatus(id, deleted, "assistant.deleted", additionalBinaryDataProperties: null);
+        }
+
         /// <summary> The details used to create a new agent thread. </summary>
         /// <param name="messages"> The initial messages to associate with the new thread. </param>
         /// <param name="toolResources">
@@ -622,13 +701,13 @@ namespace Azure.AI.Agents.Persistent
         /// a list of vector store IDs.
         /// </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgentThreadCreationOptions"/> instance for mocking. </returns>
-        public static PersistentAgentThreadCreationOptions PersistentAgentThreadCreationOptions(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default)
+        /// <returns> A new <see cref="Persistent.AgentThreadCreationOptions"/> instance for mocking. </returns>
+        public static AgentThreadCreationOptions AgentThreadCreationOptions(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default)
         {
             messages ??= new ChangeTrackingList<ThreadMessageOptions>();
             metadata ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PersistentAgentThreadCreationOptions(messages.ToList(), toolResources, metadata, additionalBinaryDataProperties: null);
+            return new AgentThreadCreationOptions(messages.ToList(), toolResources, metadata, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -660,7 +739,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// Defines a single content block when creating a message. The 'type' field determines whether it is text, an image file, or an external image URL, etc.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.MessageInputImageFileBlock"/>, <see cref="Persistent.MessageInputImageUriBlock"/>, and <see cref="Persistent.MessageInputTextBlock"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.MessageInputImageFileBlock"/>, <see cref="Persistent.MessageInputImageUrlBlock"/>, and <see cref="Persistent.MessageInputTextBlock"/>.
         /// </summary>
         /// <param name="type"> Specifies which kind of content block this is (text, image_file, image_url, etc.). </param>
         /// <returns> A new <see cref="Persistent.MessageInputContentBlock"/> instance for mocking. </returns>
@@ -696,19 +775,19 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> An image-URL block in a new message, referencing an external image by URL. </summary>
         /// <param name="imageUrl"> Information about the external image URL, including the URL and optional detail level. </param>
-        /// <returns> A new <see cref="Persistent.MessageInputImageUriBlock"/> instance for mocking. </returns>
-        public static MessageInputImageUriBlock MessageInputImageUriBlock(MessageImageUriParam imageUrl = default)
+        /// <returns> A new <see cref="Persistent.MessageInputImageUrlBlock"/> instance for mocking. </returns>
+        public static MessageInputImageUrlBlock MessageInputImageUrlBlock(MessageImageUrlParam imageUrl = default)
         {
-            return new MessageInputImageUriBlock(MessageBlockType.ImageUri, additionalBinaryDataProperties: null, imageUrl);
+            return new MessageInputImageUrlBlock(MessageBlockType.ImageUri, additionalBinaryDataProperties: null, imageUrl);
         }
 
         /// <summary> Defines how an external image URL is referenced when creating an image-URL block. </summary>
-        /// <param name="uri"> The publicly accessible URL of the external image. </param>
+        /// <param name="url"> The publicly accessible URL of the external image. </param>
         /// <param name="detail"> Optional detail level for the image (auto, low, or high). Defaults to 'auto' if not specified. </param>
-        /// <returns> A new <see cref="Persistent.MessageImageUriParam"/> instance for mocking. </returns>
-        public static MessageImageUriParam MessageImageUriParam(string uri = default, ImageDetailLevel? detail = default)
+        /// <returns> A new <see cref="Persistent.MessageImageUrlParam"/> instance for mocking. </returns>
+        public static MessageImageUrlParam MessageImageUrlParam(string url = default, ImageDetailLevel? detail = default)
         {
-            return new MessageImageUriParam(uri, detail, additionalBinaryDataProperties: null);
+            return new MessageImageUrlParam(url, detail, additionalBinaryDataProperties: null);
         }
 
         /// <summary> This describes to which tools a file has been attached. </summary>
@@ -733,27 +812,27 @@ namespace Azure.AI.Agents.Persistent
         /// will be dropped to fit the context length of the model, `max_prompt_tokens`.
         /// </param>
         /// <param name="lastMessages"> The number of most recent messages from the thread when constructing the context for the run. </param>
-        /// <returns> A new <see cref="Persistent.Truncation"/> instance for mocking. </returns>
-        public static Truncation Truncation(TruncationStrategy @type = default, int? lastMessages = default)
+        /// <returns> A new <see cref="Persistent.TruncationObject"/> instance for mocking. </returns>
+        public static TruncationObject TruncationObject(TruncationStrategy @type = default, int? lastMessages = default)
         {
-            return new Truncation(@type, lastMessages, additionalBinaryDataProperties: null);
+            return new TruncationObject(@type, lastMessages, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Specifies a tool the model should use. Use to force the model to call a specific tool. </summary>
         /// <param name="type"> the type of tool. If type is `function`, the function name must be set. </param>
         /// <param name="function"> The name of the function to call. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgentsNamedToolChoice"/> instance for mocking. </returns>
-        public static PersistentAgentsNamedToolChoice PersistentAgentsNamedToolChoice(PersistentAgentsNamedToolChoiceType @type = default, PersistentAgentsFunctionName function = default)
+        /// <returns> A new <see cref="Persistent.AgentsNamedToolChoice"/> instance for mocking. </returns>
+        public static AgentsNamedToolChoice AgentsNamedToolChoice(AgentsNamedToolChoiceType @type = default, FunctionName function = default)
         {
-            return new PersistentAgentsNamedToolChoice(@type, function, additionalBinaryDataProperties: null);
+            return new AgentsNamedToolChoice(@type, function, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The function name that will be used, if using the `function` tool. </summary>
         /// <param name="name"> The name of the function to call. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgentsFunctionName"/> instance for mocking. </returns>
-        public static PersistentAgentsFunctionName PersistentAgentsFunctionName(string name = default)
+        /// <returns> A new <see cref="Persistent.FunctionName"/> instance for mocking. </returns>
+        public static FunctionName FunctionName(string name = default)
         {
-            return new PersistentAgentsFunctionName(name, additionalBinaryDataProperties: null);
+            return new FunctionName(name, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Data representing a single evaluation run of an agent thread. </summary>
@@ -785,7 +864,7 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="toolResources"> Override the tools the agent can use for this run. This is useful for modifying the behavior on a per-run basis. </param>
         /// <param name="parallelToolCalls"> Determines if tools can be executed in parallel within the run. </param>
         /// <returns> A new <see cref="Persistent.ThreadRun"/> instance for mocking. </returns>
-        public static ThreadRun ThreadRun(string id = default, string threadId = default, string assistantId = default, RunStatus status = default, RequiredAction requiredAction = default, RunError lastError = default, string model = default, string instructions = default, IEnumerable<ToolDefinition> tools = default, DateTimeOffset createdAt = default, DateTimeOffset? expiresAt = default, DateTimeOffset? startedAt = default, DateTimeOffset? completedAt = default, DateTimeOffset? cancelledAt = default, DateTimeOffset? failedAt = default, IncompleteRunDetails incompleteDetails = default, RunCompletionUsage usage = default, float? temperature = default, float? topP = default, int? maxPromptTokens = default, int? maxCompletionTokens = default, Truncation truncationStrategy = default, BinaryData toolChoice = default, BinaryData responseFormat = default, IReadOnlyDictionary<string, string> metadata = default, ToolResources toolResources = default, bool parallelToolCalls = default)
+        public static ThreadRun ThreadRun(string id = default, string threadId = default, string assistantId = default, RunStatus status = default, RequiredAction requiredAction = default, RunError lastError = default, string model = default, string instructions = default, IEnumerable<ToolDefinition> tools = default, DateTimeOffset createdAt = default, DateTimeOffset? expiresAt = default, DateTimeOffset? startedAt = default, DateTimeOffset? completedAt = default, DateTimeOffset? cancelledAt = default, DateTimeOffset? failedAt = default, IncompleteRunDetails incompleteDetails = default, RunCompletionUsage usage = default, float? temperature = default, float? topP = default, int? maxPromptTokens = default, int? maxCompletionTokens = default, TruncationObject truncationStrategy = default, BinaryData toolChoice = default, BinaryData responseFormat = default, IReadOnlyDictionary<string, string> metadata = default, ToolResources toolResources = default, bool parallelToolCalls = default)
         {
             tools ??= new ChangeTrackingList<ToolDefinition>();
             metadata ??= new ChangeTrackingDictionary<string, string>();
@@ -824,7 +903,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// An abstract representation of a required action for an agent thread run to continue.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.SubmitToolApprovalAction"/> and <see cref="SubmitToolOutputsAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.SubmitToolApprovalAction"/> and <see cref="Persistent.SubmitToolOutputsAction"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
         /// <returns> A new <see cref="Persistent.RequiredAction"/> instance for mocking. </returns>
@@ -833,9 +912,27 @@ namespace Azure.AI.Agents.Persistent
             return new UnknownRequiredAction(@type, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> The details for required tool calls that must be submitted for an agent thread run to continue. </summary>
+        /// <param name="submitToolOutputs"> The details describing tools that should be called to submit tool outputs. </param>
+        /// <returns> A new <see cref="Persistent.SubmitToolOutputsAction"/> instance for mocking. </returns>
+        public static SubmitToolOutputsAction SubmitToolOutputsAction(SubmitToolOutputsDetails submitToolOutputs = default)
+        {
+            return new SubmitToolOutputsAction("submit_tool_outputs", additionalBinaryDataProperties: null, submitToolOutputs);
+        }
+
+        /// <summary> The details describing tools that should be called to submit tool outputs. </summary>
+        /// <param name="toolCalls"> The list of tool calls that must be resolved for the agent thread run to continue. </param>
+        /// <returns> A new <see cref="Persistent.SubmitToolOutputsDetails"/> instance for mocking. </returns>
+        public static SubmitToolOutputsDetails SubmitToolOutputsDetails(IEnumerable<RequiredToolCall> toolCalls = default)
+        {
+            toolCalls ??= new ChangeTrackingList<RequiredToolCall>();
+
+            return new SubmitToolOutputsDetails(toolCalls.ToList(), additionalBinaryDataProperties: null);
+        }
+
         /// <summary>
         /// An abstract representation of a tool invocation needed by the model to continue a run.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RequiredComputerUseToolCall"/>, <see cref="RequiredFunctionToolCall"/>, and <see cref="Persistent.RequiredMcpToolCall"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RequiredComputerUseToolCall"/>, <see cref="Persistent.RequiredFunctionToolCall"/>, and <see cref="Persistent.RequiredMcpToolCall"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when submitting tool outputs. </param>
@@ -843,6 +940,24 @@ namespace Azure.AI.Agents.Persistent
         public static RequiredToolCall RequiredToolCall(string @type = default, string id = default)
         {
             return new UnknownRequiredToolCall(@type, additionalBinaryDataProperties: null, id);
+        }
+
+        /// <summary> A representation of a requested call to a function tool, needed by the model to continue evaluation of a run. </summary>
+        /// <param name="id"> The ID of the tool call. This ID must be referenced when submitting tool outputs. </param>
+        /// <param name="function"> Detailed information about the function to be executed by the tool that includes name and arguments. </param>
+        /// <returns> A new <see cref="Persistent.RequiredFunctionToolCall"/> instance for mocking. </returns>
+        public static RequiredFunctionToolCall RequiredFunctionToolCall(string id = default, RequiredFunctionToolCallDetails function = default)
+        {
+            return new RequiredFunctionToolCall(default, additionalBinaryDataProperties: null, id, function);
+        }
+
+        /// <summary> The detailed information for a function invocation, as provided by a required action invoking a function tool, that includes the name of and arguments to the function. </summary>
+        /// <param name="name"> The name of the function. </param>
+        /// <param name="arguments"> The arguments to use when invoking the named function, as provided by the model. Arguments are presented as a JSON document that should be validated and parsed for evaluation. </param>
+        /// <returns> A new <see cref="Persistent.RequiredFunctionToolCallDetails"/> instance for mocking. </returns>
+        public static RequiredFunctionToolCallDetails RequiredFunctionToolCallDetails(string name = default, string arguments = default)
+        {
+            return new RequiredFunctionToolCallDetails(name, arguments, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A representation of a requested call to a MCP tool, needed by the model to continue evaluation of a run. </summary>
@@ -1046,22 +1161,22 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Information about a single thread associated with an agent. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
-        /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
+        /// <param name="createdOn"> The Unix timestamp, in seconds, representing when this object was created. </param>
         /// <param name="toolResources">
         /// A set of resources that are made available to the agent's tools in this thread. The resources are specific to the type
         /// of tool. For example, the `code_interpreter` tool requires a list of file IDs, while the `file_search` tool requires a list
         /// of vector store IDs.
         /// </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgentThread"/> instance for mocking. </returns>
-        public static PersistentAgentThread PersistentAgentThread(string id = default, DateTimeOffset createdAt = default, ToolResources toolResources = default, IReadOnlyDictionary<string, string> metadata = default)
+        /// <returns> A new <see cref="Persistent.AgentThread"/> instance for mocking. </returns>
+        public static AgentThread AgentThread(string id = default, DateTimeOffset createdOn = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PersistentAgentThread(
+            return new AgentThread(
                 id,
-                default,
-                createdAt,
+                "thread",
+                createdOn,
                 toolResources,
                 metadata,
                 additionalBinaryDataProperties: null);
@@ -1069,36 +1184,36 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> A single, existing message within an agent thread. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
-        /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
+        /// <param name="createdOn"> The Unix timestamp, in seconds, representing when this object was created. </param>
         /// <param name="threadId"> The ID of the thread that this message belongs to. </param>
         /// <param name="status"> The status of the message. </param>
         /// <param name="incompleteDetails"> On an incomplete message, details about why the message is incomplete. </param>
-        /// <param name="completedAt"> The Unix timestamp (in seconds) for when the message was completed. </param>
-        /// <param name="incompleteAt"> The Unix timestamp (in seconds) for when the message was marked as incomplete. </param>
+        /// <param name="completedOn"> The Unix timestamp (in seconds) for when the message was completed. </param>
+        /// <param name="incompleteOn"> The Unix timestamp (in seconds) for when the message was marked as incomplete. </param>
         /// <param name="role"> The role associated with the agent thread message. </param>
-        /// <param name="contentItems"> The list of content items associated with the agent thread message. </param>
+        /// <param name="content"> The list of content items associated with the agent thread message. </param>
         /// <param name="assistantId"> If applicable, the ID of the agent that authored this message. </param>
         /// <param name="runId"> If applicable, the ID of the run associated with the authoring of this message. </param>
         /// <param name="attachments"> A list of files attached to the message, and the tools they were added to. </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
-        /// <returns> A new <see cref="Persistent.PersistentThreadMessage"/> instance for mocking. </returns>
-        public static PersistentThreadMessage PersistentThreadMessage(string id = default, DateTimeOffset createdAt = default, string threadId = default, MessageStatus status = default, MessageIncompleteDetails incompleteDetails = default, DateTimeOffset? completedAt = default, DateTimeOffset? incompleteAt = default, MessageRole role = default, IEnumerable<MessageContent> contentItems = default, string assistantId = default, string runId = default, IEnumerable<MessageAttachment> attachments = default, IReadOnlyDictionary<string, string> metadata = default)
+        /// <returns> A new <see cref="Persistent.ThreadMessage"/> instance for mocking. </returns>
+        public static ThreadMessage ThreadMessage(string id = default, DateTimeOffset createdOn = default, string threadId = default, MessageStatus status = default, MessageIncompleteDetails incompleteDetails = default, DateTimeOffset? completedOn = default, DateTimeOffset? incompleteOn = default, MessageRole role = default, IEnumerable<MessageContent> content = default, string assistantId = default, string runId = default, IEnumerable<MessageAttachment> attachments = default, IDictionary<string, string> metadata = default)
         {
-            contentItems ??= new ChangeTrackingList<MessageContent>();
+            content ??= new ChangeTrackingList<MessageContent>();
             attachments ??= new ChangeTrackingList<MessageAttachment>();
             metadata ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PersistentThreadMessage(
+            return new ThreadMessage(
                 id,
-                default,
-                createdAt,
+                "thread.message",
+                createdOn,
                 threadId,
                 status,
                 incompleteDetails,
-                completedAt,
-                incompleteAt,
+                completedOn,
+                incompleteOn,
                 role,
-                contentItems.ToList(),
+                content.ToList(),
                 assistantId,
                 runId,
                 attachments.ToList(),
@@ -1116,7 +1231,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// An abstract representation of a single item of thread message content.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageImageFileContent"/> and <see cref="MessageTextContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.MessageImageFileContent"/> and <see cref="Persistent.MessageTextContent"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
         /// <returns> A new <see cref="Persistent.MessageContent"/> instance for mocking. </returns>
@@ -1125,9 +1240,17 @@ namespace Azure.AI.Agents.Persistent
             return new UnknownMessageContent(@type, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> A representation of a textual item of thread message content. </summary>
+        /// <param name="text"> The text and associated annotations for this thread message content item. </param>
+        /// <returns> A new <see cref="Persistent.MessageTextContent"/> instance for mocking. </returns>
+        public static MessageTextContent MessageTextContent(string text = default)
+        {
+            return new MessageTextContent("text", additionalBinaryDataProperties: null, text);
+        }
+
         /// <summary>
         /// An abstract representation of an annotation to text thread message content.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageTextFileCitationAnnotation"/>, <see cref="MessageTextFilePathAnnotation"/>, and <see cref="Persistent.MessageTextUriCitationAnnotation"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.MessageTextFileCitationAnnotation"/>, <see cref="Persistent.MessageTextFilePathAnnotation"/>, and <see cref="Persistent.MessageTextUrlCitationAnnotation"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="text"> The textual content associated with this text annotation item. </param>
@@ -1139,28 +1262,107 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> A citation within the message that points to a specific URL associated with the message. Generated when the agent uses tools such as 'bing_grounding' to search the Internet. </summary>
         /// <param name="text"> The textual content associated with this text annotation item. </param>
-        /// <param name="uriCitation"> The details of the URL citation. </param>
+        /// <param name="urlCitation"> The details of the URL citation. </param>
         /// <param name="startIndex"> The first text index associated with this text annotation. </param>
         /// <param name="endIndex"> The last text index associated with this text annotation. </param>
-        /// <returns> A new <see cref="Persistent.MessageTextUriCitationAnnotation"/> instance for mocking. </returns>
-        public static MessageTextUriCitationAnnotation MessageTextUriCitationAnnotation(string text = default, MessageTextUriCitationDetails uriCitation = default, int? startIndex = default, int? endIndex = default)
+        /// <returns> A new <see cref="Persistent.MessageTextUrlCitationAnnotation"/> instance for mocking. </returns>
+        public static MessageTextUrlCitationAnnotation MessageTextUrlCitationAnnotation(string text = default, MessageTextUrlCitationDetails urlCitation = default, int? startIndex = default, int? endIndex = default)
         {
-            return new MessageTextUriCitationAnnotation(
+            return new MessageTextUrlCitationAnnotation(
                 "url_citation",
                 text,
                 additionalBinaryDataProperties: null,
-                uriCitation,
+                urlCitation,
                 startIndex,
                 endIndex);
         }
 
         /// <summary> A representation of a URL citation, as used in text thread message content. </summary>
-        /// <param name="uri"> The URL associated with this citation. </param>
+        /// <param name="url"> The URL associated with this citation. </param>
         /// <param name="title"> The title of the URL. </param>
-        /// <returns> A new <see cref="Persistent.MessageTextUriCitationDetails"/> instance for mocking. </returns>
-        public static MessageTextUriCitationDetails MessageTextUriCitationDetails(string uri = default, string title = default)
+        /// <returns> A new <see cref="Persistent.MessageTextUrlCitationDetails"/> instance for mocking. </returns>
+        public static MessageTextUrlCitationDetails MessageTextUrlCitationDetails(string url = default, string title = default)
         {
-            return new MessageTextUriCitationDetails(uri, title, additionalBinaryDataProperties: null);
+            return new MessageTextUrlCitationDetails(url, title, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A citation within the message that points to a specific quote from a specific File associated with the agent or the message. Generated when the agent uses the 'file_search' tool to search files. </summary>
+        /// <param name="text"> The textual content associated with this text annotation item. </param>
+        /// <param name="fileCitation">
+        /// A citation within the message that points to a specific quote from a specific file.
+        /// Generated when the agent uses the "file_search" tool to search files.
+        /// </param>
+        /// <param name="startIndex"> The first text index associated with this text annotation. </param>
+        /// <param name="endIndex"> The last text index associated with this text annotation. </param>
+        /// <returns> A new <see cref="Persistent.MessageTextFileCitationAnnotation"/> instance for mocking. </returns>
+        public static MessageTextFileCitationAnnotation MessageTextFileCitationAnnotation(string text = default, MessageTextFileCitationDetails fileCitation = default, int? startIndex = default, int? endIndex = default)
+        {
+            return new MessageTextFileCitationAnnotation(
+                "file_citation",
+                text,
+                additionalBinaryDataProperties: null,
+                fileCitation,
+                startIndex,
+                endIndex);
+        }
+
+        /// <summary> A representation of a file-based text citation, as used in a file-based annotation of text thread message content. </summary>
+        /// <param name="fileId"> The ID of the file associated with this citation. </param>
+        /// <param name="quote"> The specific quote cited in the associated file. </param>
+        /// <returns> A new <see cref="Persistent.MessageTextFileCitationDetails"/> instance for mocking. </returns>
+        public static MessageTextFileCitationDetails MessageTextFileCitationDetails(string fileId = default, string quote = default)
+        {
+            return new MessageTextFileCitationDetails(fileId, quote, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A citation within the message that points to a file located at a specific path. </summary>
+        /// <param name="text"> The textual content associated with this text annotation item. </param>
+        /// <param name="filePath"> A URL for the file that's generated when the agent used the code_interpreter tool to generate a file. </param>
+        /// <param name="startIndex"> The first text index associated with this text annotation. </param>
+        /// <param name="endIndex"> The last text index associated with this text annotation. </param>
+        /// <returns> A new <see cref="Persistent.MessageTextFilePathAnnotation"/> instance for mocking. </returns>
+        public static MessageTextFilePathAnnotation MessageTextFilePathAnnotation(string text = default, MessageTextFilePathDetails filePath = default, int? startIndex = default, int? endIndex = default)
+        {
+            return new MessageTextFilePathAnnotation(
+                "file_path",
+                text,
+                additionalBinaryDataProperties: null,
+                filePath,
+                startIndex,
+                endIndex);
+        }
+
+        /// <summary> An encapsulation of an image file ID, as used by message image content. </summary>
+        /// <param name="fileId"> The ID of the specific file that the citation is from. </param>
+        /// <returns> A new <see cref="Persistent.MessageTextFilePathDetails"/> instance for mocking. </returns>
+        public static MessageTextFilePathDetails MessageTextFilePathDetails(string fileId = default)
+        {
+            return new MessageTextFilePathDetails(fileId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A representation of image file content in a thread message. </summary>
+        /// <param name="imageFile"> The image file for this thread message content item. </param>
+        /// <returns> A new <see cref="Persistent.MessageImageFileContent"/> instance for mocking. </returns>
+        public static MessageImageFileContent MessageImageFileContent(MessageImageFileDetails imageFile = default)
+        {
+            return new MessageImageFileContent("image_file", additionalBinaryDataProperties: null, imageFile);
+        }
+
+        /// <summary> An image reference, as represented in thread message content. </summary>
+        /// <param name="fileId"> The ID for the file associated with this image. </param>
+        /// <returns> A new <see cref="Persistent.MessageImageFileDetails"/> instance for mocking. </returns>
+        public static MessageImageFileDetails MessageImageFileDetails(string fileId = default)
+        {
+            return new MessageImageFileDetails(fileId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The status of a thread message deletion operation. </summary>
+        /// <param name="id"> The ID of the resource specified for deletion. </param>
+        /// <param name="deleted"> A value indicating whether deletion was successful. </param>
+        /// <returns> A new <see cref="Persistent.MessageDeletionStatus"/> instance for mocking. </returns>
+        public static MessageDeletionStatus MessageDeletionStatus(string id = default, bool deleted = default)
+        {
+            return new MessageDeletionStatus(id, deleted, "thread.message.deleted", additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -1297,7 +1499,7 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// An abstract representation of a detailed tool call as recorded within a run step for an existing run.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepAzureAISearchToolCall"/>, <see cref="Persistent.RunStepAzureFunctionToolCall"/>, <see cref="Persistent.RunStepBingCustomSearchToolCall"/>, <see cref="Persistent.RunStepBingGroundingToolCall"/>, <see cref="Persistent.RunStepBrowserAutomationToolCall"/>, <see cref="RunStepCodeInterpreterToolCall"/>, <see cref="Persistent.RunStepComputerUseToolCall"/>, <see cref="Persistent.RunStepConnectedAgentToolCall"/>, <see cref="Persistent.RunStepDeepResearchToolCall"/>, <see cref="Persistent.RunStepFileSearchToolCall"/>, <see cref="RunStepFunctionToolCall"/>, <see cref="Persistent.RunStepMcpToolCall"/>, <see cref="Persistent.RunStepMicrosoftFabricToolCall"/>, <see cref="Persistent.RunStepOpenAPIToolCall"/>, and <see cref="Persistent.RunStepSharepointToolCall"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepAzureAISearchToolCall"/>, <see cref="Persistent.RunStepAzureFunctionToolCall"/>, <see cref="Persistent.RunStepBingCustomSearchToolCall"/>, <see cref="Persistent.RunStepBingGroundingToolCall"/>, <see cref="Persistent.RunStepBrowserAutomationToolCall"/>, <see cref="Persistent.RunStepCodeInterpreterToolCall"/>, <see cref="Persistent.RunStepComputerUseToolCall"/>, <see cref="Persistent.RunStepConnectedAgentToolCall"/>, <see cref="Persistent.RunStepDeepResearchToolCall"/>, <see cref="Persistent.RunStepFileSearchToolCall"/>, <see cref="Persistent.RunStepFunctionToolCall"/>, <see cref="Persistent.RunStepMcpToolCall"/>, <see cref="Persistent.RunStepMicrosoftFabricToolCall"/>, <see cref="Persistent.RunStepOpenAPIToolCall"/>, and <see cref="Persistent.RunStepSharepointToolCall"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
@@ -1305,6 +1507,29 @@ namespace Azure.AI.Agents.Persistent
         public static RunStepToolCall RunStepToolCall(string @type = default, string id = default)
         {
             return new UnknownRunStepToolCall(@type, id, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// A record of a call to a code interpreter tool, issued by the model in evaluation of a defined tool, that
+        /// represents inputs and outputs consumed and emitted by the code interpreter.
+        /// </summary>
+        /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
+        /// <param name="codeInterpreter"> The details of the tool call to the code interpreter tool. </param>
+        /// <returns> A new <see cref="Persistent.RunStepCodeInterpreterToolCall"/> instance for mocking. </returns>
+        public static RunStepCodeInterpreterToolCall RunStepCodeInterpreterToolCall(string id = default, RunStepCodeInterpreterToolCallDetails codeInterpreter = default)
+        {
+            return new RunStepCodeInterpreterToolCall("code_interpreter", id, additionalBinaryDataProperties: null, codeInterpreter);
+        }
+
+        /// <summary> The detailed information about a code interpreter invocation by the model. </summary>
+        /// <param name="input"> The input provided by the model to the code interpreter tool. </param>
+        /// <param name="outputs"> The outputs produced by the code interpreter tool back to the model in response to the tool call. </param>
+        /// <returns> A new <see cref="Persistent.RunStepCodeInterpreterToolCallDetails"/> instance for mocking. </returns>
+        public static RunStepCodeInterpreterToolCallDetails RunStepCodeInterpreterToolCallDetails(string input = default, IEnumerable<RunStepCodeInterpreterToolCallOutput> outputs = default)
+        {
+            outputs ??= new ChangeTrackingList<RunStepCodeInterpreterToolCallOutput>();
+
+            return new RunStepCodeInterpreterToolCallDetails(input, outputs.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary>
@@ -1558,6 +1783,27 @@ namespace Azure.AI.Agents.Persistent
         }
 
         /// <summary>
+        /// A record of a call to a function tool, issued by the model in evaluation of a defined tool, that represents the inputs
+        /// and output consumed and emitted by the specified function.
+        /// </summary>
+        /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
+        /// <param name="function"> The detailed information about the function called by the model. </param>
+        /// <returns> A new <see cref="Persistent.RunStepFunctionToolCall"/> instance for mocking. </returns>
+        public static RunStepFunctionToolCall RunStepFunctionToolCall(string id = default, RunStepFunctionToolCallDetails function = default)
+        {
+            return new RunStepFunctionToolCall("function", id, additionalBinaryDataProperties: null, function);
+        }
+
+        /// <summary> The detailed information about the function called by the model. </summary>
+        /// <param name="name"> The name of the function. </param>
+        /// <param name="arguments"> The arguments that the model requires are provided to the named function. </param>
+        /// <returns> A new <see cref="Persistent.RunStepFunctionToolCallDetails"/> instance for mocking. </returns>
+        public static RunStepFunctionToolCallDetails RunStepFunctionToolCallDetails(string name = default, string arguments = default)
+        {
+            return new RunStepFunctionToolCallDetails(name, arguments, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
         /// A record of a call to an OpenAPI tool, issued by the model in evaluation of a defined tool, that represents
         /// executed OpenAPI operations.
         /// </summary>
@@ -1695,21 +1941,21 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> Represents an agent that can call the model and use tools. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
-        /// <param name="size"> The size of the file, in bytes. </param>
+        /// <param name="bytes"> The size of the file, in bytes. </param>
         /// <param name="filename"> The name of the file. </param>
-        /// <param name="createdAt"> The Unix timestamp, in seconds, representing when this object was created. </param>
+        /// <param name="createdOn"> The Unix timestamp, in seconds, representing when this object was created. </param>
         /// <param name="purpose"> The intended purpose of a file. </param>
         /// <param name="status"> The state of the file. This field is available in Azure OpenAI only. </param>
         /// <param name="statusDetails"> The error message with details in case processing of this file failed. This field is available in Azure OpenAI only. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgentFileInfo"/> instance for mocking. </returns>
-        public static PersistentAgentFileInfo PersistentAgentFileInfo(string id = default, int size = default, string filename = default, DateTimeOffset createdAt = default, PersistentAgentFilePurpose purpose = default, FileState? status = default, string statusDetails = default)
+        /// <returns> A new <see cref="Persistent.FileInfo"/> instance for mocking. </returns>
+        public static FileInfo FileInfo(string id = default, int bytes = default, string filename = default, DateTimeOffset createdOn = default, PersistentAgentFilePurpose purpose = default, FileState? status = default, string statusDetails = default)
         {
-            return new PersistentAgentFileInfo(
-                default,
+            return new FileInfo(
+                "file",
                 id,
-                size,
+                bytes,
                 filename,
-                createdAt,
+                createdOn,
                 purpose,
                 status,
                 statusDetails,
@@ -1718,31 +1964,31 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary> A vector store is a collection of processed files can be used by the `file_search` tool. </summary>
         /// <param name="id"> The identifier, which can be referenced in API endpoints. </param>
-        /// <param name="createdAt"> The Unix timestamp (in seconds) for when the vector store was created. </param>
+        /// <param name="createdOn"> The Unix timestamp (in seconds) for when the vector store was created. </param>
         /// <param name="name"> The name of the vector store. </param>
         /// <param name="usageBytes"> The total number of bytes used by the files in the vector store. </param>
         /// <param name="fileCounts"> Files count grouped by status processed or being processed by this vector store. </param>
         /// <param name="status"> The status of the vector store, which can be either `expired`, `in_progress`, or `completed`. A status of `completed` indicates that the vector store is ready for use. </param>
         /// <param name="expiresAfter"> Details on when this vector store expires. </param>
-        /// <param name="expiresAt"> The Unix timestamp (in seconds) for when the vector store will expire. </param>
-        /// <param name="lastActiveAt"> The Unix timestamp (in seconds) for when the vector store was last active. </param>
+        /// <param name="expiresOn"> The Unix timestamp (in seconds) for when the vector store will expire. </param>
+        /// <param name="lastActiveOn"> The Unix timestamp (in seconds) for when the vector store was last active. </param>
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
-        /// <returns> A new <see cref="Persistent.PersistentAgentsVectorStore"/> instance for mocking. </returns>
-        public static PersistentAgentsVectorStore PersistentAgentsVectorStore(string id = default, DateTimeOffset createdAt = default, string name = default, int usageBytes = default, VectorStoreFileCount fileCounts = default, VectorStoreStatus status = default, VectorStoreExpirationPolicy expiresAfter = default, DateTimeOffset? expiresAt = default, DateTimeOffset? lastActiveAt = default, IReadOnlyDictionary<string, string> metadata = default)
+        /// <returns> A new <see cref="Persistent.VectorStore"/> instance for mocking. </returns>
+        public static VectorStore VectorStore(string id = default, DateTimeOffset createdOn = default, string name = default, int usageBytes = default, VectorStoreFileCount fileCounts = default, VectorStoreStatus status = default, VectorStoreExpirationPolicy expiresAfter = default, DateTimeOffset? expiresOn = default, DateTimeOffset? lastActiveOn = default, IDictionary<string, string> metadata = default)
         {
             metadata ??= new ChangeTrackingDictionary<string, string>();
 
-            return new PersistentAgentsVectorStore(
+            return new VectorStore(
                 id,
-                "PersistentAgentsVectorStoreObject.VectorStore",
-                createdAt,
+                "vector_store",
+                createdOn,
                 name,
                 usageBytes,
                 fileCounts,
                 status,
                 expiresAfter,
-                expiresAt,
-                lastActiveAt,
+                expiresOn,
+                lastActiveOn,
                 metadata,
                 additionalBinaryDataProperties: null);
         }
@@ -1776,20 +2022,20 @@ namespace Azure.AI.Agents.Persistent
 
         /// <summary>
         /// An abstract representation of a vector store chunking strategy configuration.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.VectorStoreAutoChunkingStrategy"/> and <see cref="Persistent.VectorStoreStaticChunkingStrategyRequest"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.VectorStoreAutoChunkingStrategyContent"/> and <see cref="Persistent.VectorStoreStaticChunkingStrategyRequest"/>.
         /// </summary>
         /// <param name="type"> The object type. </param>
-        /// <returns> A new <see cref="Persistent.VectorStoreChunkingStrategy"/> instance for mocking. </returns>
-        public static VectorStoreChunkingStrategy VectorStoreChunkingStrategy(string @type = default)
+        /// <returns> A new <see cref="Persistent.VectorStoreChunkingStrategyContent"/> instance for mocking. </returns>
+        public static VectorStoreChunkingStrategyContent VectorStoreChunkingStrategyContent(string @type = default)
         {
-            return new UnknownVectorStoreChunkingStrategy(new VectorStoreChunkingStrategyRequestType(@type), additionalBinaryDataProperties: null);
+            return new UnknownVectorStoreChunkingStrategyContent(new VectorStoreChunkingStrategyRequestType(@type), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The default strategy. This strategy currently uses a max_chunk_size_tokens of 800 and chunk_overlap_tokens of 400. </summary>
-        /// <returns> A new <see cref="Persistent.VectorStoreAutoChunkingStrategy"/> instance for mocking. </returns>
-        public static VectorStoreAutoChunkingStrategy VectorStoreAutoChunkingStrategy()
+        /// <returns> A new <see cref="Persistent.VectorStoreAutoChunkingStrategyContent"/> instance for mocking. </returns>
+        public static VectorStoreAutoChunkingStrategyContent VectorStoreAutoChunkingStrategyContent()
         {
-            return new VectorStoreAutoChunkingStrategy(VectorStoreChunkingStrategyRequestType.Auto, additionalBinaryDataProperties: null);
+            return new VectorStoreAutoChunkingStrategyContent(VectorStoreChunkingStrategyRequestType.Auto, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A statically configured chunking strategy. </summary>
@@ -1890,484 +2136,6 @@ namespace Azure.AI.Agents.Persistent
                 status,
                 fileCounts,
                 additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the 'image_file' payload within streaming image file content. </summary>
-        /// <param name="fileId"> The file ID of the image in the message content. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaImageFileContentObject"/> instance for mocking. </returns>
-        public static MessageDeltaImageFileContentObject MessageDeltaImageFileContentObject(string fileId = default)
-        {
-            return new MessageDeltaImageFileContentObject(fileId, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a streamed image file content part within a streaming message delta chunk. </summary>
-        /// <param name="index"> The index of the content part of the message. </param>
-        /// <param name="imageFile"> The image_file data. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaImageFileContent"/> instance for mocking. </returns>
-        public static MessageDeltaImageFileContent MessageDeltaImageFileContent(int index = default, MessageDeltaImageFileContentObject imageFile = default)
-        {
-            return new MessageDeltaImageFileContent(index, "image_file", additionalBinaryDataProperties: null, imageFile);
-        }
-
-        /// <summary>
-        /// The abstract base representation of a partial streamed message content payload.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.MessageDeltaImageFileContent"/> and <see cref="Persistent.MessageDeltaTextContent"/>.
-        /// </summary>
-        /// <param name="index"> The index of the content part of the message. </param>
-        /// <param name="type"> The type of content for this content part. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaContent"/> instance for mocking. </returns>
-        public static MessageDeltaContent MessageDeltaContent(int index = default, string @type = default)
-        {
-            return new UnknownMessageDeltaContent(index, @type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a streamed text content part within a streaming message delta chunk. </summary>
-        /// <param name="index"> The index of the content part of the message. </param>
-        /// <param name="text"> The text content details. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextContent"/> instance for mocking. </returns>
-        public static MessageDeltaTextContent MessageDeltaTextContent(int index = default, MessageDeltaTextContentObject text = default)
-        {
-            return new MessageDeltaTextContent(index, "text", additionalBinaryDataProperties: null, text);
-        }
-
-        /// <summary> Represents the data of a streamed text content part within a streaming message delta chunk. </summary>
-        /// <param name="value"> The data that makes up the text. </param>
-        /// <param name="annotations"> Annotations for the text. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextContentObject"/> instance for mocking. </returns>
-        public static MessageDeltaTextContentObject MessageDeltaTextContentObject(string value = default, IEnumerable<MessageDeltaTextAnnotation> annotations = default)
-        {
-            annotations ??= new ChangeTrackingList<MessageDeltaTextAnnotation>();
-
-            return new MessageDeltaTextContentObject(value, annotations.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary>
-        /// The abstract base representation of a streamed text content part's text annotation.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.MessageDeltaTextFileCitationAnnotation"/>, <see cref="Persistent.MessageDeltaTextFilePathAnnotation"/>, and <see cref="Persistent.MessageDeltaTextUriCitationAnnotation"/>.
-        /// </summary>
-        /// <param name="index"> The index of the annotation within a text content part. </param>
-        /// <param name="type"> The type of the text content annotation. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextAnnotation"/> instance for mocking. </returns>
-        public static MessageDeltaTextAnnotation MessageDeltaTextAnnotation(int index = default, string @type = default)
-        {
-            return new UnknownMessageDeltaTextAnnotation(index, @type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> A citation within the message that points to a specific URL associated with the message. Generated when the agent uses tools such as 'bing_grounding' to search the Internet. </summary>
-        /// <param name="index"> The index of the annotation within a text content part. </param>
-        /// <param name="uriCitation"> The details of the URL citation. </param>
-        /// <param name="startIndex"> The first text index associated with this text annotation. </param>
-        /// <param name="endIndex"> The last text index associated with this text annotation. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextUriCitationAnnotation"/> instance for mocking. </returns>
-        public static MessageDeltaTextUriCitationAnnotation MessageDeltaTextUriCitationAnnotation(int index = default, MessageDeltaTextUriCitationDetails uriCitation = default, int? startIndex = default, int? endIndex = default)
-        {
-            return new MessageDeltaTextUriCitationAnnotation(
-                index,
-                "url_citation",
-                additionalBinaryDataProperties: null,
-                uriCitation,
-                startIndex,
-                endIndex);
-        }
-
-        /// <summary> A representation of a URL citation, as used in text thread message content. </summary>
-        /// <param name="uri"> The URL associated with this citation. </param>
-        /// <param name="title"> The title of the URL. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextUriCitationDetails"/> instance for mocking. </returns>
-        public static MessageDeltaTextUriCitationDetails MessageDeltaTextUriCitationDetails(string uri = default, string title = default)
-        {
-            return new MessageDeltaTextUriCitationDetails(uri, title, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a streamed file citation applied to a streaming text content part. </summary>
-        /// <param name="index"> The index of the annotation within a text content part. </param>
-        /// <param name="fileCitation"> The file citation information. </param>
-        /// <param name="text"> The text in the message content that needs to be replaced. </param>
-        /// <param name="startIndex"> The start index of this annotation in the content text. </param>
-        /// <param name="endIndex"> The end index of this annotation in the content text. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextFileCitationAnnotation"/> instance for mocking. </returns>
-        public static MessageDeltaTextFileCitationAnnotation MessageDeltaTextFileCitationAnnotation(int index = default, MessageDeltaTextFileCitationAnnotationObject fileCitation = default, string text = default, int? startIndex = default, int? endIndex = default)
-        {
-            return new MessageDeltaTextFileCitationAnnotation(
-                index,
-                "file_citation",
-                additionalBinaryDataProperties: null,
-                fileCitation,
-                text,
-                startIndex,
-                endIndex);
-        }
-
-        /// <summary> Represents the data of a streamed file citation as applied to a streaming text content part. </summary>
-        /// <param name="fileId"> The ID of the specific file the citation is from. </param>
-        /// <param name="quote"> The specific quote in the cited file. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextFileCitationAnnotationObject"/> instance for mocking. </returns>
-        public static MessageDeltaTextFileCitationAnnotationObject MessageDeltaTextFileCitationAnnotationObject(string fileId = default, string quote = default)
-        {
-            return new MessageDeltaTextFileCitationAnnotationObject(fileId, quote, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a streamed file path annotation applied to a streaming text content part. </summary>
-        /// <param name="index"> The index of the annotation within a text content part. </param>
-        /// <param name="filePath"> The file path information. </param>
-        /// <param name="startIndex"> The start index of this annotation in the content text. </param>
-        /// <param name="endIndex"> The end index of this annotation in the content text. </param>
-        /// <param name="text"> The text in the message content that needs to be replaced. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextFilePathAnnotation"/> instance for mocking. </returns>
-        public static MessageDeltaTextFilePathAnnotation MessageDeltaTextFilePathAnnotation(int index = default, MessageDeltaTextFilePathAnnotationObject filePath = default, int? startIndex = default, int? endIndex = default, string text = default)
-        {
-            return new MessageDeltaTextFilePathAnnotation(
-                index,
-                "file_path",
-                additionalBinaryDataProperties: null,
-                filePath,
-                startIndex,
-                endIndex,
-                text);
-        }
-
-        /// <summary> Represents the data of a streamed file path annotation as applied to a streaming text content part. </summary>
-        /// <param name="fileId"> The file ID for the annotation. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaTextFilePathAnnotationObject"/> instance for mocking. </returns>
-        public static MessageDeltaTextFilePathAnnotationObject MessageDeltaTextFilePathAnnotationObject(string fileId = default)
-        {
-            return new MessageDeltaTextFilePathAnnotationObject(fileId, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the typed 'delta' payload within a streaming message delta chunk. </summary>
-        /// <param name="role"> The entity that produced the message. </param>
-        /// <param name="content"> The content of the message as an array of text and/or images. </param>
-        /// <returns> A new <see cref="Persistent.MessageDelta"/> instance for mocking. </returns>
-        public static MessageDelta MessageDelta(MessageRole role = default, IEnumerable<MessageDeltaContent> content = default)
-        {
-            content ??= new ChangeTrackingList<MessageDeltaContent>();
-
-            return new MessageDelta(role, content.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a message delta i.e. any changed fields on a message during streaming. </summary>
-        /// <param name="id"> The identifier of the message, which can be referenced in API endpoints. </param>
-        /// <param name="delta"> The delta containing the fields that have changed on the Message. </param>
-        /// <returns> A new <see cref="Persistent.MessageDeltaChunk"/> instance for mocking. </returns>
-        public static MessageDeltaChunk MessageDeltaChunk(string id = default, MessageDelta delta = default)
-        {
-            return new MessageDeltaChunk(id, "MessageDeltaChunkObject.ThreadMessageDelta", delta, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the data within a streaming run step message creation response object. </summary>
-        /// <param name="messageId"> The ID of the newly-created message. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaMessageCreationObject"/> instance for mocking. </returns>
-        public static RunStepDeltaMessageCreationObject RunStepDeltaMessageCreationObject(string messageId = default)
-        {
-            return new RunStepDeltaMessageCreationObject(messageId, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the function data in a streaming run step delta's function tool call. </summary>
-        /// <param name="name"> The name of the function. </param>
-        /// <param name="arguments"> The arguments passed to the function as input. </param>
-        /// <param name="output"> The output of the function, null if outputs have not yet been submitted. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaFunction"/> instance for mocking. </returns>
-        public static RunStepDeltaFunction RunStepDeltaFunction(string name = default, string arguments = default, string output = default)
-        {
-            return new RunStepDeltaFunction(name, arguments, output, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a log output as produced by the Code Interpreter tool and as represented in a streaming run step's delta tool calls collection. </summary>
-        /// <param name="index"> The index of the output in the streaming run step tool call's Code Interpreter outputs array. </param>
-        /// <param name="logs"> The text output from the Code Interpreter tool call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCodeInterpreterLogOutput"/> instance for mocking. </returns>
-        public static RunStepDeltaCodeInterpreterLogOutput RunStepDeltaCodeInterpreterLogOutput(int index = default, string logs = default)
-        {
-            return new RunStepDeltaCodeInterpreterLogOutput(index, "logs", additionalBinaryDataProperties: null, logs);
-        }
-
-        /// <summary>
-        /// The abstract base representation of a streaming run step tool call's Code Interpreter tool output.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaCodeInterpreterImageOutput"/> and <see cref="Persistent.RunStepDeltaCodeInterpreterLogOutput"/>.
-        /// </summary>
-        /// <param name="index"> The index of the output in the streaming run step tool call's Code Interpreter outputs array. </param>
-        /// <param name="type"> The type of the streaming run step tool call's Code Interpreter output. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCodeInterpreterOutput"/> instance for mocking. </returns>
-        public static RunStepDeltaCodeInterpreterOutput RunStepDeltaCodeInterpreterOutput(int index = default, string @type = default)
-        {
-            return new UnknownRunStepDeltaCodeInterpreterOutput(index, @type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents an image output as produced the Code interpreter tool and as represented in a streaming run step's delta tool calls collection. </summary>
-        /// <param name="index"> The index of the output in the streaming run step tool call's Code Interpreter outputs array. </param>
-        /// <param name="image"> The image data for the Code Interpreter tool call output. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCodeInterpreterImageOutput"/> instance for mocking. </returns>
-        public static RunStepDeltaCodeInterpreterImageOutput RunStepDeltaCodeInterpreterImageOutput(int index = default, RunStepDeltaCodeInterpreterImageOutputObject image = default)
-        {
-            return new RunStepDeltaCodeInterpreterImageOutput(index, "image", additionalBinaryDataProperties: null, image);
-        }
-
-        /// <summary> Represents the data for a streaming run step's Code Interpreter tool call image output. </summary>
-        /// <param name="fileId"> The file ID for the image. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCodeInterpreterImageOutputObject"/> instance for mocking. </returns>
-        public static RunStepDeltaCodeInterpreterImageOutputObject RunStepDeltaCodeInterpreterImageOutputObject(string fileId = default)
-        {
-            return new RunStepDeltaCodeInterpreterImageOutputObject(fileId, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a run step delta i.e. any changed fields on a run step during streaming. </summary>
-        /// <param name="id"> The identifier of the run step, which can be referenced in API endpoints. </param>
-        /// <param name="delta"> The delta containing the fields that have changed on the run step. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaChunk"/> instance for mocking. </returns>
-        public static RunStepDeltaChunk RunStepDeltaChunk(string id = default, RunStepDelta delta = default)
-        {
-            return new RunStepDeltaChunk(id, "RunStepDeltaChunkObject.ThreadRunStepDelta", delta, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the delta payload in a streaming run step delta chunk. </summary>
-        /// <param name="stepDetails"> The details of the run step. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDelta"/> instance for mocking. </returns>
-        public static RunStepDelta RunStepDelta(RunStepDeltaDetail stepDetails = default)
-        {
-            return new RunStepDelta(stepDetails, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary>
-        /// Represents a single run step detail item in a streaming run step's delta payload.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaMCPObject"/>, <see cref="Persistent.RunStepDeltaMessageCreation"/>, <see cref="Persistent.RunStepDeltaOpenAPIObject"/>, and <see cref="Persistent.RunStepDeltaToolCallObject"/>.
-        /// </summary>
-        /// <param name="type"> The object type for the run step detail object. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaDetail"/> instance for mocking. </returns>
-        public static RunStepDeltaDetail RunStepDeltaDetail(string @type = default)
-        {
-            return new UnknownRunStepDeltaDetail(@type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a message creation within a streaming run step delta. </summary>
-        /// <param name="messageCreation"> The message creation data. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaMessageCreation"/> instance for mocking. </returns>
-        public static RunStepDeltaMessageCreation RunStepDeltaMessageCreation(RunStepDeltaMessageCreationObject messageCreation = default)
-        {
-            return new RunStepDeltaMessageCreation("message_creation", additionalBinaryDataProperties: null, messageCreation);
-        }
-
-        /// <summary> Represents an invocation of tool calls as part of a streaming run step. </summary>
-        /// <param name="toolCalls"> The collection of tool calls for the tool call detail item. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaToolCallObject"/> instance for mocking. </returns>
-        public static RunStepDeltaToolCallObject RunStepDeltaToolCallObject(IEnumerable<RunStepDeltaToolCall> toolCalls = default)
-        {
-            toolCalls ??= new ChangeTrackingList<RunStepDeltaToolCall>();
-
-            return new RunStepDeltaToolCallObject("tool_calls", additionalBinaryDataProperties: null, toolCalls.ToList());
-        }
-
-        /// <summary>
-        /// The abstract base representation of a single tool call within a streaming run step's delta tool call details.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Persistent.RunStepDeltaAzureAISearchToolCall"/>, <see cref="Persistent.RunStepDeltaAzureFunctionToolCall"/>, <see cref="Persistent.RunStepDeltaBingGroundingToolCall"/>, <see cref="Persistent.RunStepDeltaCodeInterpreterToolCall"/>, <see cref="Persistent.RunStepDeltaComputerUseToolCall"/>, <see cref="Persistent.RunStepDeltaConnectedAgentToolCall"/>, <see cref="Persistent.RunStepDeltaCustomBingGroundingToolCall"/>, <see cref="Persistent.RunStepDeltaDeepResearchToolCall"/>, <see cref="Persistent.RunStepDeltaFileSearchToolCall"/>, <see cref="Persistent.RunStepDeltaFunctionToolCall"/>, <see cref="Persistent.RunStepDeltaMcpToolCall"/>, <see cref="Persistent.RunStepDeltaMicrosoftFabricToolCall"/>, <see cref="Persistent.RunStepDeltaOpenAPIToolCall"/>, and <see cref="Persistent.RunStepDeltaSharepointToolCall"/>.
-        /// </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="type"> The type of the tool call detail item in a streaming run step's details. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaToolCall RunStepDeltaToolCall(int index = default, string id = default, string @type = default)
-        {
-            return new UnknownRunStepDeltaToolCall(index, id, @type, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the function data in a streaming run step MCP call. </summary>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="index"> The index of a response. </param>
-        /// <param name="arguments"> The arguments for MCP call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaMcpToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaMcpToolCall RunStepDeltaMcpToolCall(string id = default, int index = default, string arguments = default)
-        {
-            return new RunStepDeltaMcpToolCall(id, "mcp", additionalBinaryDataProperties: null, index, arguments);
-        }
-
-        /// <summary> Represents the openapi tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="openAPI"> Reserved for future use. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaOpenAPIToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaOpenAPIToolCall RunStepDeltaOpenAPIToolCall(int index = default, string id = default, IDictionary<string, string> openAPI = default)
-        {
-            openAPI ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RunStepDeltaOpenAPIToolCall(index, id, "openapi", additionalBinaryDataProperties: null, openAPI);
-        }
-
-        /// <summary> Represents the invocation of connected agent as a part of a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="connectedAgent"> The collection of tool calls for the tool call detail item. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaConnectedAgentToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaConnectedAgentToolCall RunStepDeltaConnectedAgentToolCall(int index = default, string id = default, RunStepConnectedAgent connectedAgent = default)
-        {
-            return new RunStepDeltaConnectedAgentToolCall(index, id, "connected_agent", additionalBinaryDataProperties: null, connectedAgent);
-        }
-
-        /// <summary> Represents a function tool call within a streaming run step's tool call details. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="function"> The function data for the tool call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaFunctionToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaFunctionToolCall RunStepDeltaFunctionToolCall(int index = default, string id = default, RunStepDeltaFunction function = default)
-        {
-            return new RunStepDeltaFunctionToolCall(index, id, "function", additionalBinaryDataProperties: null, function);
-        }
-
-        /// <summary> Represents a file search tool call within a streaming run step's tool call details. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="fileSearch"> Reserved for future use. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaFileSearchToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaFileSearchToolCall RunStepDeltaFileSearchToolCall(int index = default, string id = default, RunStepFileSearchToolCallResults fileSearch = default)
-        {
-            return new RunStepDeltaFileSearchToolCall(index, id, "file_search", additionalBinaryDataProperties: null, fileSearch);
-        }
-
-        /// <summary> Represents a Code Interpreter tool call within a streaming run step's tool call details. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="codeInterpreter"> The Code Interpreter data for the tool call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCodeInterpreterToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaCodeInterpreterToolCall RunStepDeltaCodeInterpreterToolCall(int index = default, string id = default, RunStepDeltaCodeInterpreterDetailItemObject codeInterpreter = default)
-        {
-            return new RunStepDeltaCodeInterpreterToolCall(index, id, "code_interpreter", additionalBinaryDataProperties: null, codeInterpreter);
-        }
-
-        /// <summary> Represents the Code Interpreter tool call data in a streaming run step's tool calls. </summary>
-        /// <param name="input"> The input into the Code Interpreter tool call. </param>
-        /// <param name="outputs">
-        /// The outputs from the Code Interpreter tool call. Code Interpreter can output one or more
-        /// items, including text (`logs`) or images (`image`). Each of these are represented by a
-        /// different object type.
-        /// </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCodeInterpreterDetailItemObject"/> instance for mocking. </returns>
-        public static RunStepDeltaCodeInterpreterDetailItemObject RunStepDeltaCodeInterpreterDetailItemObject(string input = default, IEnumerable<RunStepDeltaCodeInterpreterOutput> outputs = default)
-        {
-            outputs ??= new ChangeTrackingList<RunStepDeltaCodeInterpreterOutput>();
-
-            return new RunStepDeltaCodeInterpreterDetailItemObject(input, outputs.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the bing grounding tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="bingGrounding"> The dictionary with request and response from Bing Grounding search tool. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaBingGroundingToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaBingGroundingToolCall RunStepDeltaBingGroundingToolCall(int index = default, string id = default, IDictionary<string, string> bingGrounding = default)
-        {
-            bingGrounding ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RunStepDeltaBingGroundingToolCall(index, id, "bing_grounding", additionalBinaryDataProperties: null, bingGrounding);
-        }
-
-        /// <summary> Represents the Bing Custom Search tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="bingCustomSearch"> The dictionary with request and response from Bing Custom Search tool. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaCustomBingGroundingToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaCustomBingGroundingToolCall RunStepDeltaCustomBingGroundingToolCall(int index = default, string id = default, IDictionary<string, string> bingCustomSearch = default)
-        {
-            bingCustomSearch ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RunStepDeltaCustomBingGroundingToolCall(index, id, "bing_custom_search", additionalBinaryDataProperties: null, bingCustomSearch);
-        }
-
-        /// <summary> Represents the Azure Function tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="azureFunction"> Partial description of an Azure function call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaAzureFunctionToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaAzureFunctionToolCall RunStepDeltaAzureFunctionToolCall(int index = default, string id = default, AzureFunctionToolCallDetails azureFunction = default)
-        {
-            return new RunStepDeltaAzureFunctionToolCall(index, id, "azure_function", additionalBinaryDataProperties: null, azureFunction);
-        }
-
-        /// <summary> Represents the Deep research in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="deepResearch"> The details of DeepResearch tool call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaDeepResearchToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaDeepResearchToolCall RunStepDeltaDeepResearchToolCall(int index = default, string id = default, RunStepDeepResearchToolCallDetails deepResearch = default)
-        {
-            return new RunStepDeltaDeepResearchToolCall(index, id, "deep_research", additionalBinaryDataProperties: null, deepResearch);
-        }
-
-        /// <summary> Represents the Azure AI Search in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="azureAISearch"> Reserved for future use. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaAzureAISearchToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaAzureAISearchToolCall RunStepDeltaAzureAISearchToolCall(int index = default, string id = default, IDictionary<string, string> azureAISearch = default)
-        {
-            azureAISearch ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RunStepDeltaAzureAISearchToolCall(index, id, "azure_ai_search", additionalBinaryDataProperties: null, azureAISearch);
-        }
-
-        /// <summary> Represents the Computer Use tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="computerUsePreview"> The computer use data for the tool call. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaComputerUseToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaComputerUseToolCall RunStepDeltaComputerUseToolCall(int index = default, string id = default, RunStepDeltaComputerUseDetails computerUsePreview = default)
-        {
-            return new RunStepDeltaComputerUseToolCall(index, id, "computer_use_preview", additionalBinaryDataProperties: null, computerUsePreview);
-        }
-
-        /// <summary> Represents the Computer Use tool call details in a streaming run step. </summary>
-        /// <param name="action"> The action to be performed by the computer use tool. </param>
-        /// <param name="pendingSafetyChecks"> Safety checks that are pending acknowledgment by the developer. </param>
-        /// <param name="output"> The output from the computer use tool, null if outputs have not yet been submitted. </param>
-        /// <param name="acknowledgedSafetyChecks"> Safety checks that have been acknowledged by the developer, null if outputs have not yet been submitted. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaComputerUseDetails"/> instance for mocking. </returns>
-        public static RunStepDeltaComputerUseDetails RunStepDeltaComputerUseDetails(ComputerUseAction action = default, IEnumerable<SafetyCheck> pendingSafetyChecks = default, ComputerScreenshot output = default, IEnumerable<SafetyCheck> acknowledgedSafetyChecks = default)
-        {
-            pendingSafetyChecks ??= new ChangeTrackingList<SafetyCheck>();
-            acknowledgedSafetyChecks ??= new ChangeTrackingList<SafetyCheck>();
-
-            return new RunStepDeltaComputerUseDetails(action, pendingSafetyChecks.ToList(), output, acknowledgedSafetyChecks.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the Microsoft Fabric tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="microsoftFabric"> Fabric input and output. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaMicrosoftFabricToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaMicrosoftFabricToolCall RunStepDeltaMicrosoftFabricToolCall(int index = default, string id = default, IDictionary<string, string> microsoftFabric = default)
-        {
-            microsoftFabric ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RunStepDeltaMicrosoftFabricToolCall(index, id, "fabric_dataagent", additionalBinaryDataProperties: null, microsoftFabric);
-        }
-
-        /// <summary> Represents the SharePoint tool call in a streaming run step. </summary>
-        /// <param name="index"> The index of the tool call detail in the run step's tool_calls array. </param>
-        /// <param name="id"> The ID of the tool call, used when submitting outputs to the run. </param>
-        /// <param name="sharepointGrounding"> SharePoint tool input and output. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaSharepointToolCall"/> instance for mocking. </returns>
-        public static RunStepDeltaSharepointToolCall RunStepDeltaSharepointToolCall(int index = default, string id = default, IDictionary<string, string> sharepointGrounding = default)
-        {
-            sharepointGrounding ??= new ChangeTrackingDictionary<string, string>();
-
-            return new RunStepDeltaSharepointToolCall(index, id, "sharepoint_grounding", additionalBinaryDataProperties: null, sharepointGrounding);
-        }
-
-        /// <summary> Represents an invocation of mcp as part of a streaming run step. </summary>
-        /// <param name="toolCalls"> The collection of tool calls for the tool call detail item. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaMCPObject"/> instance for mocking. </returns>
-        public static RunStepDeltaMCPObject RunStepDeltaMCPObject(IEnumerable<RunStepDeltaMcpToolCall> toolCalls = default)
-        {
-            toolCalls ??= new ChangeTrackingList<RunStepDeltaMcpToolCall>();
-
-            return new RunStepDeltaMCPObject("mcp", additionalBinaryDataProperties: null, toolCalls.ToList());
-        }
-
-        /// <summary> Represents an invocation of openapi as part of a streaming run step. </summary>
-        /// <param name="toolCalls"> The collection of tool calls for the tool call detail item. </param>
-        /// <returns> A new <see cref="Persistent.RunStepDeltaOpenAPIObject"/> instance for mocking. </returns>
-        public static RunStepDeltaOpenAPIObject RunStepDeltaOpenAPIObject(IEnumerable<RunStepDeltaOpenAPIToolCall> toolCalls = default)
-        {
-            toolCalls ??= new ChangeTrackingList<RunStepDeltaOpenAPIToolCall>();
-
-            return new RunStepDeltaOpenAPIObject("openapi", additionalBinaryDataProperties: null, toolCalls.ToList());
         }
     }
 }

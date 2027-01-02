@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             writer.WritePropertyName("stageName"u8);
             writer.WriteStringValue(StageName.ToString());
             writer.WritePropertyName("sendNotification"u8);
-            writer.WriteBooleanValue(IsNotificationRequired);
+            writer.WriteBooleanValue(SendNotification);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 return null;
             }
             NotificationStageName stageName = default;
-            bool isNotificationRequired = default;
+            bool sendNotification = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 }
                 if (prop.NameEquals("sendNotification"u8))
                 {
-                    isNotificationRequired = prop.Value.GetBoolean();
+                    sendNotification = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NotificationPreference(stageName, isNotificationRequired, additionalBinaryDataProperties);
+            return new NotificationPreference(stageName, sendNotification, additionalBinaryDataProperties);
         }
     }
 }

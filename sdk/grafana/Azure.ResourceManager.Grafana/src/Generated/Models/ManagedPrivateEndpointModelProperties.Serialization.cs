@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            GrafanaProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             ResourceIdentifier privateLinkResourceId = default;
             string privateLinkResourceRegion = default;
             IList<string> groupIds = default;
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    provisioningState = new GrafanaProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("privateLinkResourceId"u8))

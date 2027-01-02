@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("insights"u8);
                 writer.WriteStartArray();
-                foreach (SelfHelpDiagnosticInsight item in Insights)
+                foreach (Insight item in Insights)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -167,12 +167,12 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 return null;
             }
             string solutionId = default;
-            SelfHelpDiagnosticStatus? status = default;
+            Status? status = default;
             string statusDetails = default;
             string replacementKey = default;
             string estimatedCompletionTime = default;
             IList<string> requiredParameters = default;
-            IList<SelfHelpDiagnosticInsight> insights = default;
+            IList<Insight> insights = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    status = new SelfHelpDiagnosticStatus(prop.Value.GetString());
+                    status = new Status(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("statusDetails"u8))
@@ -232,10 +232,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SelfHelpDiagnosticInsight> array = new List<SelfHelpDiagnosticInsight>();
+                    List<Insight> array = new List<Insight>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SelfHelpDiagnosticInsight.DeserializeSelfHelpDiagnosticInsight(item, options));
+                        array.Add(Insight.DeserializeInsight(item, options));
                     }
                     insights = array;
                     continue;
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 replacementKey,
                 estimatedCompletionTime,
                 requiredParameters ?? new ChangeTrackingList<string>(),
-                insights ?? new ChangeTrackingList<SelfHelpDiagnosticInsight>(),
+                insights ?? new ChangeTrackingList<Insight>(),
                 additionalBinaryDataProperties);
         }
     }

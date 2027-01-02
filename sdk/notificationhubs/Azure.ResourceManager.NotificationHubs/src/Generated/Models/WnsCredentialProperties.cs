@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="certificateKey"> Ges or sets the WNS Certificate Key. </param>
         /// <param name="wnsCertificate"> Gets or sets the WNS Certificate. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal WnsCredentialProperties(string packageSid, string secretKey, Uri windowsLiveEndpoint, string certificateKey, string wnsCertificate, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal WnsCredentialProperties(string packageSid, string secretKey, string windowsLiveEndpoint, string certificateKey, string wnsCertificate, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PackageSid = packageSid;
             SecretKey = secretKey;
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public string SecretKey { get; set; }
 
         /// <summary> Gets or sets the Windows Live endpoint. </summary>
-        public Uri WindowsLiveEndpoint { get; set; }
+        public string WindowsLiveEndpoint { get; set; }
 
         /// <summary> Ges or sets the WNS Certificate Key. </summary>
         public string CertificateKey { get; set; }

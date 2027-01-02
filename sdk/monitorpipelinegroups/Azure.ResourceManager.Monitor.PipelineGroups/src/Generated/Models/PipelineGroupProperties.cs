@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Properties that need to be specified to create a new pipeline group instance. </summary>
     public partial class PipelineGroupProperties
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="exporters"> The exporters specified for a pipeline group instance. </param>
         /// <param name="service"> The service section for a given pipeline group instance. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="receivers"/>, <paramref name="processors"/>, <paramref name="exporters"/> or <paramref name="service"/> is null. </exception>
-        public PipelineGroupProperties(IEnumerable<PipelineGroupReceiver> receivers, IEnumerable<PipelineGroupProcessor> processors, IEnumerable<PipelineGroupExporter> exporters, PipelineGroupService service)
+        public PipelineGroupProperties(IEnumerable<Receiver> receivers, IEnumerable<Processor> processors, IEnumerable<Exporter> exporters, Service service)
         {
             Argument.AssertNotNull(receivers, nameof(receivers));
             Argument.AssertNotNull(processors, nameof(processors));
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             Processors = processors.ToList();
             Exporters = exporters.ToList();
             Service = service;
-            TlsConfigurations = new ChangeTrackingList<PipelineGroupTlsConfiguration>();
+            TlsConfigurations = new ChangeTrackingList<TlsConfiguration>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PipelineGroupProperties"/>. </summary>
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         /// <param name="tlsConfigurations"> TLS configurations for the pipeline group instance. </param>
         /// <param name="provisioningState"> The provisioning state of a pipeline group instance. Set to Succeeded if everything is healthy. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PipelineGroupProperties(int? replicas, IList<PipelineGroupReceiver> receivers, IList<PipelineGroupProcessor> processors, IList<PipelineGroupExporter> exporters, PipelineGroupService service, PipelineGroupExecutionPlacement executionPlacement, IList<PipelineGroupTlsConfiguration> tlsConfigurations, MonitorPipelineGroupProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PipelineGroupProperties(int? replicas, IList<Receiver> receivers, IList<Processor> processors, IList<Exporter> exporters, Service service, ExecutionPlacement executionPlacement, IList<TlsConfiguration> tlsConfigurations, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Replicas = replicas;
             Receivers = receivers;
@@ -65,24 +65,24 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
         public int? Replicas { get; set; }
 
         /// <summary> The receivers specified for a pipeline group instance. </summary>
-        public IList<PipelineGroupReceiver> Receivers { get; }
+        public IList<Receiver> Receivers { get; }
 
         /// <summary> The processors specified for a pipeline group instance. </summary>
-        public IList<PipelineGroupProcessor> Processors { get; }
+        public IList<Processor> Processors { get; }
 
         /// <summary> The exporters specified for a pipeline group instance. </summary>
-        public IList<PipelineGroupExporter> Exporters { get; }
+        public IList<Exporter> Exporters { get; }
 
         /// <summary> The service section for a given pipeline group instance. </summary>
-        public PipelineGroupService Service { get; set; }
+        public Service Service { get; set; }
 
         /// <summary> Constraints for guiding the execution environment of the pipeline group. </summary>
-        public PipelineGroupExecutionPlacement ExecutionPlacement { get; set; }
+        public ExecutionPlacement ExecutionPlacement { get; set; }
 
         /// <summary> TLS configurations for the pipeline group instance. </summary>
-        public IList<PipelineGroupTlsConfiguration> TlsConfigurations { get; }
+        public IList<TlsConfiguration> TlsConfigurations { get; }
 
         /// <summary> The provisioning state of a pipeline group instance. Set to Succeeded if everything is healthy. </summary>
-        public MonitorPipelineGroupProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

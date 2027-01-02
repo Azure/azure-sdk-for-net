@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 writer.WriteStartArray();
                 foreach (DevCenterEndpointDetail item in EndpointDetails)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DevCenterEndpointDetail>(item, options);
                 }
                 writer.WriteEndArray();
             }

@@ -12,10 +12,10 @@ using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.FileShares.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._FileShares.Models;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     /// <summary> FileShareSnapshot resource. </summary>
     public partial class FileShareSnapshotData : ResourceData, IJsonModel<FileShareSnapshotData>
@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.FileShares
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileShareSnapshotData)} does not support writing '{options.Format}' format.");
             }
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.FileShares
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerFileSharesContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManager_FileSharesContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))

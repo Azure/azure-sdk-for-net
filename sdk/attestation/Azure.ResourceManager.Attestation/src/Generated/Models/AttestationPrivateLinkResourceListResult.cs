@@ -12,7 +12,7 @@ using System.Linq;
 namespace Azure.ResourceManager.Attestation.Models
 {
     /// <summary> The response of a PrivateLinkResource list operation. </summary>
-    internal partial class AttestationPrivateLinkResourceListResult
+    public partial class AttestationPrivateLinkResourceListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

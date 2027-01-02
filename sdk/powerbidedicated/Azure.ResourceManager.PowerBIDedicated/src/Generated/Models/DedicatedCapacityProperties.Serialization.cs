@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             }
             DedicatedCapacityAdministrators administration = default;
             Mode? mode = default;
-            Guid? tenantId = default;
+            string tenantId = default;
             string friendlyName = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             State? state = default;
@@ -141,11 +141,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
                 }
                 if (prop.NameEquals("tenantId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    tenantId = new Guid(prop.Value.GetString());
+                    tenantId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("friendlyName"u8))

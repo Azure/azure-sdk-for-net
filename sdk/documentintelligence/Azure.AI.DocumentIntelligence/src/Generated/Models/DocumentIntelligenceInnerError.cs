@@ -24,13 +24,13 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Initializes a new instance of <see cref="DocumentIntelligenceInnerError"/>. </summary>
         /// <param name="code"> One of a server-defined set of error codes. </param>
         /// <param name="message"> A human-readable representation of the error. </param>
-        /// <param name="innerError"> Inner error. </param>
+        /// <param name="innererror"> Inner error. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentIntelligenceInnerError(string code, string message, DocumentIntelligenceInnerError innerError, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentIntelligenceInnerError(string code, string message, DocumentIntelligenceInnerError innererror, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Code = code;
             Message = message;
-            InnerError = innerError;
+            Innererror = innererror;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -41,6 +41,6 @@ namespace Azure.AI.DocumentIntelligence
         public string Message { get; }
 
         /// <summary> Inner error. </summary>
-        public DocumentIntelligenceInnerError InnerError { get; }
+        public DocumentIntelligenceInnerError Innererror { get; }
     }
 }

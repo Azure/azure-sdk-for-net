@@ -27,7 +27,7 @@ namespace Azure.AI.Language.Text
         /// <param name="association"> Describes if the entity is the subject of the text or if it describes someone else. </param>
         /// <param name="temporality"> Describes temporal information regarding the entity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HealthcareAssertion(HealthcareAssertionConditionality? conditionality, HealthcareAssertionCertainty? certainty, HealthcareAssertionAssociation? association, HealthcareAssertionTemporality? temporality, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HealthcareAssertion(Conditionality? conditionality, Certainty? certainty, Association? association, Temporality? temporality, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Conditionality = conditionality;
             Certainty = certainty;
@@ -37,15 +37,15 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> Describes any conditionality on the entity. </summary>
-        public HealthcareAssertionConditionality? Conditionality { get; }
+        public Conditionality? Conditionality { get; }
 
         /// <summary> Describes the entities certainty and polarity. </summary>
-        public HealthcareAssertionCertainty? Certainty { get; }
+        public Certainty? Certainty { get; }
 
         /// <summary> Describes if the entity is the subject of the text or if it describes someone else. </summary>
-        public HealthcareAssertionAssociation? Association { get; }
+        public Association? Association { get; }
 
         /// <summary> Describes temporal information regarding the entity. </summary>
-        public HealthcareAssertionTemporality? Temporality { get; }
+        public Temporality? Temporality { get; }
     }
 }

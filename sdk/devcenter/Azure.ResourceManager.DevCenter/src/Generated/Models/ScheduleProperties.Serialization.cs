@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> The Schedule properties defining when and what to execute. </summary>
-    internal partial class ScheduleProperties : ScheduleUpdateProperties, IJsonModel<ScheduleProperties>
+    public partial class ScheduleProperties : ScheduleUpdateProperties, IJsonModel<ScheduleProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -109,14 +108,14 @@ namespace Azure.ResourceManager.DevCenter.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            AzureLocation? location = default;
-            DevCenterScheduledType? scheduledType = default;
-            DevCenterScheduledFrequency? frequency = default;
+            string location = default;
+            ScheduledType? @type = default;
+            ScheduledFrequency? frequency = default;
             string time = default;
             string timeZone = default;
-            DevCenterScheduleEnableStatus? state = default;
+            ScheduleEnableStatus? state = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("tags"u8))
@@ -142,11 +141,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    location = new AzureLocation(prop.Value.GetString());
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("type"u8))
@@ -155,7 +150,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    scheduledType = new DevCenterScheduledType(prop.Value.GetString());
+                    @type = new ScheduledType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("frequency"u8))
@@ -164,7 +159,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    frequency = new DevCenterScheduledFrequency(prop.Value.GetString());
+                    frequency = new ScheduledFrequency(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("time"u8))
@@ -183,7 +178,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    state = new DevCenterScheduleEnableStatus(prop.Value.GetString());
+                    state = new ScheduleEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -192,7 +187,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -203,7 +198,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new ScheduleProperties(
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                scheduledType,
+                @type,
                 frequency,
                 time,
                 timeZone,

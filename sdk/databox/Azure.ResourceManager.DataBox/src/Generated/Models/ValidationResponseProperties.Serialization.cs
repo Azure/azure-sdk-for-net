@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 writer.WritePropertyName("individualResponseDetails"u8);
                 writer.WriteStartArray();
-                foreach (DataBoxValidationInputResult item in IndividualResponseDetails)
+                foreach (ValidationInputResult item in IndividualResponseDetails)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 return null;
             }
             OverallValidationStatus? status = default;
-            IReadOnlyList<DataBoxValidationInputResult> individualResponseDetails = default;
+            IReadOnlyList<ValidationInputResult> individualResponseDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -151,10 +151,10 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    List<DataBoxValidationInputResult> array = new List<DataBoxValidationInputResult>();
+                    List<ValidationInputResult> array = new List<ValidationInputResult>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataBoxValidationInputResult.DeserializeDataBoxValidationInputResult(item, options));
+                        array.Add(ValidationInputResult.DeserializeValidationInputResult(item, options));
                     }
                     individualResponseDetails = array;
                     continue;
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ValidationResponseProperties(status, individualResponseDetails ?? new ChangeTrackingList<DataBoxValidationInputResult>(), additionalBinaryDataProperties);
+            return new ValidationResponseProperties(status, individualResponseDetails ?? new ChangeTrackingList<ValidationInputResult>(), additionalBinaryDataProperties);
         }
     }
 }

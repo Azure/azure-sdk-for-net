@@ -33,13 +33,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="deadlineType"> Type of deadline of the operation. </param>
         /// <param name="state"> Current state of the operation. </param>
         /// <param name="timezone"> Timezone for the operation. </param>
-        /// <param name="operationTimezone"> Timezone for the operation. </param>
+        /// <param name="timeZone"> Timezone for the operation. </param>
         /// <param name="resourceOperationError"> Operation level errors if they exist. </param>
         /// <param name="fallbackOperationInfo"> Fallback operation details if a fallback was performed. </param>
         /// <param name="completedOn"> Time the operation was complete if errors are null. </param>
         /// <param name="retryPolicy"> Retry policy the user can pass. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceOperationDetails(string operationId, ResourceIdentifier resourceId, ResourceOperationType? opType, string subscriptionId, DateTimeOffset? deadline, ScheduledActionDeadlineType? deadlineType, ScheduledActionOperationState? state, string timezone, string operationTimezone, ResourceOperationError resourceOperationError, ScheduledActionFallbackInfo fallbackOperationInfo, DateTimeOffset? completedOn, UserRequestRetryPolicy retryPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceOperationDetails(string operationId, ResourceIdentifier resourceId, ResourceOperationType? opType, string subscriptionId, DateTimeOffset? deadline, ScheduledActionDeadlineType? deadlineType, ScheduledActionOperationState? state, string timezone, string timeZone, ResourceOperationError resourceOperationError, FallbackOperationInfo fallbackOperationInfo, DateTimeOffset? completedOn, UserRequestRetryPolicy retryPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OperationId = operationId;
             ResourceId = resourceId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             DeadlineType = deadlineType;
             State = state;
             Timezone = timezone;
-            OperationTimezone = operationTimezone;
+            TimeZone = timeZone;
             ResourceOperationError = resourceOperationError;
             FallbackOperationInfo = fallbackOperationInfo;
             CompletedOn = completedOn;
@@ -82,13 +82,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public string Timezone { get; }
 
         /// <summary> Timezone for the operation. </summary>
-        public string OperationTimezone { get; }
+        public string TimeZone { get; }
 
         /// <summary> Operation level errors if they exist. </summary>
         public ResourceOperationError ResourceOperationError { get; }
 
         /// <summary> Fallback operation details if a fallback was performed. </summary>
-        public ScheduledActionFallbackInfo FallbackOperationInfo { get; }
+        public FallbackOperationInfo FallbackOperationInfo { get; }
 
         /// <summary> Time the operation was complete if errors are null. </summary>
         public DateTimeOffset? CompletedOn { get; }

@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.Attestation
 
         /// <summary> Initializes a new instance of <see cref="AttestationProviderData"/>. </summary>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        public AttestationProviderData(AzureLocation location) : base(location)
+        internal AttestationProviderData(AzureLocation location) : base(location)
         {
         }
 
@@ -34,14 +34,14 @@ namespace Azure.ResourceManager.Attestation
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Describes Attestation service status. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AttestationProviderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, StatusResult properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal AttestationProviderData(string id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, StatusResult properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Describes Attestation service status. </summary>
-        internal StatusResult Properties { get; set; }
+        internal StatusResult Properties { get; }
 
         /// <summary> Trust model for the attestation provider. </summary>
         public string TrustModel
@@ -49,14 +49,6 @@ namespace Azure.ResourceManager.Attestation
             get
             {
                 return Properties is null ? default : Properties.TrustModel;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new StatusResult();
-                }
-                Properties.TrustModel = value;
             }
         }
 
@@ -67,47 +59,23 @@ namespace Azure.ResourceManager.Attestation
             {
                 return Properties is null ? default : Properties.Status;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new StatusResult();
-                }
-                Properties.Status = value;
-            }
         }
 
         /// <summary> Gets the uri of attestation service. </summary>
-        public Uri AttestUri
+        public string AttestUri
         {
             get
             {
                 return Properties is null ? default : Properties.AttestUri;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new StatusResult();
-                }
-                Properties.AttestUri = value;
-            }
         }
 
         /// <summary> Controls whether traffic from the public network is allowed to access the Attestation Provider APIs. </summary>
-        public AttestationPublicNetworkAccessType? PublicNetworkAccess
+        public PublicNetworkAccessType? PublicNetworkAccess
         {
             get
             {
                 return Properties is null ? default : Properties.PublicNetworkAccess;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new StatusResult();
-                }
-                Properties.PublicNetworkAccess = value;
             }
         }
 
@@ -116,11 +84,7 @@ namespace Azure.ResourceManager.Attestation
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new StatusResult();
-                }
-                return Properties.PrivateEndpointConnections;
+                return Properties is null ? default : Properties.PrivateEndpointConnections;
             }
         }
 
@@ -130,14 +94,6 @@ namespace Azure.ResourceManager.Attestation
             get
             {
                 return Properties is null ? default : Properties.TpmAttestationAuthentication;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new StatusResult();
-                }
-                Properties.TpmAttestationAuthentication = value;
             }
         }
     }

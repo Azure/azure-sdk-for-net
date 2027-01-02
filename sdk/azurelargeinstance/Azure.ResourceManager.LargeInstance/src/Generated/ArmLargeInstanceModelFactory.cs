@@ -29,12 +29,12 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="LargeInstance.LargeInstanceData"/> instance for mocking. </returns>
-        public static LargeInstanceData LargeInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, LargeInstanceProperties properties = default)
+        /// <returns> A new <see cref="LargeInstance.AzureLargeInstanceData"/> instance for mocking. </returns>
+        public static AzureLargeInstanceData AzureLargeInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AzureLargeInstanceProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LargeInstanceData(
+            return new AzureLargeInstanceData(
                 id,
                 name,
                 resourceType,
@@ -50,62 +50,62 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <param name="storageProfile"> Specifies the storage settings for the Azure Large Instance disks. </param>
         /// <param name="osProfile"> Specifies the operating system settings for the Azure Large Instance. </param>
         /// <param name="networkProfile"> Specifies the network settings for the Azure Large Instance. </param>
-        /// <param name="largeInstanceId"> Specifies the Azure Large Instance unique ID. </param>
+        /// <param name="azureLargeInstanceId"> Specifies the Azure Large Instance unique ID. </param>
         /// <param name="powerState"> Resource power state. </param>
         /// <param name="proximityPlacementGroup"> Resource proximity placement group. </param>
-        /// <param name="hardwareRevision"> Hardware revision of an Azure Large Instance. </param>
+        /// <param name="hwRevision"> Hardware revision of an Azure Large Instance. </param>
         /// <param name="provisioningState"> State of provisioning of the AzureLargeInstance. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceProperties"/> instance for mocking. </returns>
-        public static LargeInstanceProperties LargeInstanceProperties(LargeInstanceHardwareProfile hardwareProfile = default, LargeInstanceStorageProfile storageProfile = default, LargeInstanceOSProfile osProfile = default, LargeInstanceNetworkProfile networkProfile = default, string largeInstanceId = default, LargeInstancePowerState? powerState = default, string proximityPlacementGroup = default, string hardwareRevision = default, LargeInstanceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AzureLargeInstanceProperties"/> instance for mocking. </returns>
+        public static AzureLargeInstanceProperties AzureLargeInstanceProperties(HardwareProfile hardwareProfile = default, StorageProfile storageProfile = default, OSProfile osProfile = default, NetworkProfile networkProfile = default, string azureLargeInstanceId = default, AzureLargeInstancePowerStateEnum? powerState = default, string proximityPlacementGroup = default, string hwRevision = default, AzureLargeInstanceProvisioningStatesEnum? provisioningState = default)
         {
-            return new LargeInstanceProperties(
+            return new AzureLargeInstanceProperties(
                 hardwareProfile,
                 storageProfile,
                 osProfile,
                 networkProfile,
-                largeInstanceId,
+                azureLargeInstanceId,
                 powerState,
                 proximityPlacementGroup,
-                hardwareRevision,
+                hwRevision,
                 provisioningState,
                 default);
         }
 
         /// <summary> Specifies the hardware settings for the Azure Large Instance. </summary>
         /// <param name="hardwareType"> Name of the hardware type (vendor and/or their product name). </param>
-        /// <param name="largeInstanceSize"> Specifies the Azure Large Instance SKU. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceHardwareProfile"/> instance for mocking. </returns>
-        public static LargeInstanceHardwareProfile LargeInstanceHardwareProfile(LargeInstanceHardwareTypeName? hardwareType = default, LargeInstanceSizeName? largeInstanceSize = default)
+        /// <param name="azureLargeInstanceSize"> Specifies the Azure Large Instance SKU. </param>
+        /// <returns> A new <see cref="Models.HardwareProfile"/> instance for mocking. </returns>
+        public static HardwareProfile HardwareProfile(AzureLargeInstanceHardwareTypeNamesEnum? hardwareType = default, AzureLargeInstanceSizeNamesEnum? azureLargeInstanceSize = default)
         {
-            return new LargeInstanceHardwareProfile(hardwareType, largeInstanceSize, default);
+            return new HardwareProfile(hardwareType, azureLargeInstanceSize, default);
         }
 
         /// <summary> Specifies the storage settings for the Azure Large Instance disks. </summary>
         /// <param name="nfsIPAddress"> IP Address to connect to storage. </param>
-        /// <param name="osDisk">
+        /// <param name="osDisks">
         /// Specifies information about the operating system disk used by Azure Large
         /// Instance.
         /// </param>
-        /// <returns> A new <see cref="Models.LargeInstanceStorageProfile"/> instance for mocking. </returns>
-        public static LargeInstanceStorageProfile LargeInstanceStorageProfile(string nfsIPAddress = default, IEnumerable<LargeInstanceDisk> osDisk = default)
+        /// <returns> A new <see cref="Models.StorageProfile"/> instance for mocking. </returns>
+        public static StorageProfile StorageProfile(string nfsIPAddress = default, IEnumerable<Disk> osDisks = default)
         {
-            osDisk ??= new ChangeTrackingList<LargeInstanceDisk>();
+            osDisks ??= new ChangeTrackingList<Disk>();
 
-            return new LargeInstanceStorageProfile(nfsIPAddress, (osDisk ?? new ChangeTrackingList<LargeInstanceDisk>()).ToList(), default);
+            return new StorageProfile(nfsIPAddress, (osDisks ?? new ChangeTrackingList<Disk>()).ToList(), default);
         }
 
         /// <summary> Specifies the disk information fo the Azure Large Instance. </summary>
         /// <param name="name"> The disk name. </param>
-        /// <param name="diskSizeInGB"> Specifies the size of an empty data disk in gigabytes. </param>
+        /// <param name="diskSizeGB"> Specifies the size of an empty data disk in gigabytes. </param>
         /// <param name="lun">
         /// Specifies the logical unit number of the data disk. This value is used to
         /// identify data disks within the VM and therefore must be unique for each data
         /// disk attached to a VM.
         /// </param>
-        /// <returns> A new <see cref="Models.LargeInstanceDisk"/> instance for mocking. </returns>
-        public static LargeInstanceDisk LargeInstanceDisk(string name = default, int? diskSizeInGB = default, int? lun = default)
+        /// <returns> A new <see cref="Models.Disk"/> instance for mocking. </returns>
+        public static Disk Disk(string name = default, int? diskSizeGB = default, int? lun = default)
         {
-            return new LargeInstanceDisk(name, diskSizeInGB, lun, default);
+            return new Disk(name, diskSizeGB, lun, default);
         }
 
         /// <summary> Specifies the operating system settings for the Azure Large Instance. </summary>
@@ -113,50 +113,50 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <param name="osType"> This property allows you to specify the type of the OS. </param>
         /// <param name="version"> Specifies version of operating system. </param>
         /// <param name="sshPublicKey"> Specifies the SSH public key used to access the operating system. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceOSProfile"/> instance for mocking. </returns>
-        public static LargeInstanceOSProfile LargeInstanceOSProfile(string computerName = default, string osType = default, string version = default, string sshPublicKey = default)
+        /// <returns> A new <see cref="Models.OSProfile"/> instance for mocking. </returns>
+        public static OSProfile OSProfile(string computerName = default, string osType = default, string version = default, string sshPublicKey = default)
         {
-            return new LargeInstanceOSProfile(computerName, osType, version, sshPublicKey, default);
+            return new OSProfile(computerName, osType, version, sshPublicKey, default);
         }
 
         /// <summary> Specifies the network settings for the Azure Large Instance disks. </summary>
         /// <param name="networkInterfaces"> Specifies the network interfaces for the Azure Large Instance. </param>
         /// <param name="circuitId"> Specifies the circuit id for connecting to express route. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceNetworkProfile"/> instance for mocking. </returns>
-        public static LargeInstanceNetworkProfile LargeInstanceNetworkProfile(IEnumerable<LargeInstanceIPAddress> networkInterfaces = default, string circuitId = default)
+        /// <returns> A new <see cref="Models.NetworkProfile"/> instance for mocking. </returns>
+        public static NetworkProfile NetworkProfile(IEnumerable<IPAddress> networkInterfaces = default, string circuitId = default)
         {
-            networkInterfaces ??= new ChangeTrackingList<LargeInstanceIPAddress>();
+            networkInterfaces ??= new ChangeTrackingList<IPAddress>();
 
-            return new LargeInstanceNetworkProfile((networkInterfaces ?? new ChangeTrackingList<LargeInstanceIPAddress>()).ToList(), circuitId, default);
+            return new NetworkProfile((networkInterfaces ?? new ChangeTrackingList<IPAddress>()).ToList(), circuitId, default);
         }
 
         /// <summary> Specifies the IP address of the network interface. </summary>
-        /// <param name="ipAddress"> Specifies the IP address of the network interface. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceIPAddress"/> instance for mocking. </returns>
-        public static LargeInstanceIPAddress LargeInstanceIPAddress(string ipAddress = default)
+        /// <param name="ipAddressProperty"> Specifies the IP address of the network interface. </param>
+        /// <returns> A new <see cref="Models.IPAddress"/> instance for mocking. </returns>
+        public static IPAddress IPAddress(string ipAddressProperty = default)
         {
-            return new LargeInstanceIPAddress(ipAddress, default);
+            return new IPAddress(ipAddressProperty, default);
         }
 
         /// <summary> The type used for updating tags in AzureLargeInstance resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.LargeInstancePatch"/> instance for mocking. </returns>
-        public static LargeInstancePatch LargeInstancePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.AzureLargeInstancePatch"/> instance for mocking. </returns>
+        public static AzureLargeInstancePatch AzureLargeInstancePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LargeInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new AzureLargeInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary>
         /// The active state empowers the server with the ability to forcefully terminate
         /// and halt any existing processes that may be running on the server
         /// </summary>
-        /// <param name="forceState"> Whether to force restart by shutting all processes. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceForceState"/> instance for mocking. </returns>
-        public static LargeInstanceForceState LargeInstanceForceState(LargeInstanceForcePowerState? forceState = default)
+        /// <param name="forceStateProperty"> Whether to force restart by shutting all processes. </param>
+        /// <returns> A new <see cref="Models.ForceState"/> instance for mocking. </returns>
+        public static ForceState ForceState(AzureLargeInstanceForcePowerState? forceStateProperty = default)
         {
-            return new LargeInstanceForceState(forceState, default);
+            return new ForceState(forceStateProperty, default);
         }
 
         /// <summary>
@@ -171,12 +171,12 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="LargeInstance.LargeStorageInstanceData"/> instance for mocking. </returns>
-        public static LargeStorageInstanceData LargeStorageInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, LargeStorageInstanceProperties properties = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="LargeInstance.AzureLargeStorageInstanceData"/> instance for mocking. </returns>
+        public static AzureLargeStorageInstanceData AzureLargeStorageInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AzureLargeStorageInstanceProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LargeStorageInstanceData(
+            return new AzureLargeStorageInstanceData(
                 id,
                 name,
                 resourceType,
@@ -191,10 +191,10 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <summary> Describes the properties of an AzureLargeStorageInstance. </summary>
         /// <param name="azureLargeStorageInstanceUniqueIdentifier"> Specifies the AzureLargeStorageInstance unique ID. </param>
         /// <param name="storageProperties"> Specifies the storage properties for the AzureLargeStorage instance. </param>
-        /// <returns> A new <see cref="Models.LargeStorageInstanceProperties"/> instance for mocking. </returns>
-        public static LargeStorageInstanceProperties LargeStorageInstanceProperties(string azureLargeStorageInstanceUniqueIdentifier = default, LargeInstanceStorageProperties storageProperties = default)
+        /// <returns> A new <see cref="Models.AzureLargeStorageInstanceProperties"/> instance for mocking. </returns>
+        public static AzureLargeStorageInstanceProperties AzureLargeStorageInstanceProperties(string azureLargeStorageInstanceUniqueIdentifier = default, StorageProperties storageProperties = default)
         {
-            return new LargeStorageInstanceProperties(azureLargeStorageInstanceUniqueIdentifier, storageProperties, default);
+            return new AzureLargeStorageInstanceProperties(azureLargeStorageInstanceUniqueIdentifier, storageProperties, default);
         }
 
         /// <summary> described the storage properties of the azure large storage instance. </summary>
@@ -205,10 +205,10 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <param name="hardwareType"> the hardware type of the storage instance. </param>
         /// <param name="workloadType"> the workload for which the resource is getting provisioned. </param>
         /// <param name="storageBillingProperties"> the billing related information for the resource. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceStorageProperties"/> instance for mocking. </returns>
-        public static LargeInstanceStorageProperties LargeInstanceStorageProperties(LargeStorageInstanceProvisioningState? provisioningState = default, string offeringType = default, string storageType = default, string generation = default, LargeInstanceHardwareTypeName? hardwareType = default, string workloadType = default, LargeInstanceStorageBillingProperties storageBillingProperties = default)
+        /// <returns> A new <see cref="Models.StorageProperties"/> instance for mocking. </returns>
+        public static StorageProperties StorageProperties(ProvisioningState? provisioningState = default, string offeringType = default, string storageType = default, string generation = default, AzureLargeInstanceHardwareTypeNamesEnum? hardwareType = default, string workloadType = default, StorageBillingProperties storageBillingProperties = default)
         {
-            return new LargeInstanceStorageProperties(
+            return new StorageProperties(
                 provisioningState,
                 offeringType,
                 storageType,
@@ -222,21 +222,21 @@ namespace Azure.ResourceManager.LargeInstance.Models
         /// <summary> Describes the billing related details of the AzureLargeStorageInstance. </summary>
         /// <param name="billingMode"> the billing mode for the storage instance. </param>
         /// <param name="sku"> the SKU type that is provisioned. </param>
-        /// <returns> A new <see cref="Models.LargeInstanceStorageBillingProperties"/> instance for mocking. </returns>
-        public static LargeInstanceStorageBillingProperties LargeInstanceStorageBillingProperties(string billingMode = default, string sku = default)
+        /// <returns> A new <see cref="Models.StorageBillingProperties"/> instance for mocking. </returns>
+        public static StorageBillingProperties StorageBillingProperties(string billingMode = default, string sku = default)
         {
-            return new LargeInstanceStorageBillingProperties(billingMode, sku, default);
+            return new StorageBillingProperties(billingMode, sku, default);
         }
 
         /// <summary> The type used for updating tags in AzureLargeStorageInstance resources. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="Models.LargeStorageInstancePatch"/> instance for mocking. </returns>
-        public static LargeStorageInstancePatch LargeStorageInstancePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="Models.AzureLargeStorageInstancePatch"/> instance for mocking. </returns>
+        public static AzureLargeStorageInstancePatch AzureLargeStorageInstancePatch(IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new LargeStorageInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
+            return new AzureLargeStorageInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
     }
 }

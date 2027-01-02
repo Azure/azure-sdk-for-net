@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.Playwright.Models
             if (options.Format != "W" && Optional.IsDefined(FreeTrial))
             {
                 writer.WritePropertyName("freeTrial"u8);
-                writer.WriteObjectValue(FreeTrial, options);
+                writer.WriteObjectValue<PlaywrightFreeTrialProperties>(FreeTrial, options);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {

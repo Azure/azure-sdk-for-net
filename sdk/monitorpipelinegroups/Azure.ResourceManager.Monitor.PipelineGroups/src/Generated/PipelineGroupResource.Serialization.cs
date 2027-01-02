@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     /// <summary></summary>
     public partial class PipelineGroupResource : IJsonModel<PipelineGroupData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         PipelineGroupData IJsonModel<PipelineGroupData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<PipelineGroupData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<PipelineGroupData>(Data, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+        BinaryData IPersistableModel<PipelineGroupData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<PipelineGroupData>(Data, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        PipelineGroupData IPersistableModel<PipelineGroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<PipelineGroupData>(data, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+        PipelineGroupData IPersistableModel<PipelineGroupData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<PipelineGroupData>(data, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<PipelineGroupData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Properties of an Environment Definition parameter. </summary>
     public partial class EnvironmentDefinitionParameter : IJsonModel<EnvironmentDefinitionParameter>
@@ -45,7 +45,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(EnvironmentDefinitionParameter)} does not support writing '{options.Format}' format.");
             }
@@ -91,13 +91,13 @@ namespace Azure.Developer.DevCenter.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (Optional.IsDefined(DefaultValue))
+            if (Optional.IsDefined(Default))
             {
                 writer.WritePropertyName("default"u8);
-                writer.WriteStringValue(DefaultValue);
+                writer.WriteStringValue(Default);
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(ParameterType.ToString());
+            writer.WriteStringValue(Type.ToString());
             if (Optional.IsDefined(ReadOnly))
             {
                 writer.WritePropertyName("readOnly"u8);
@@ -165,11 +165,11 @@ namespace Azure.Developer.DevCenter.Models
             string id = default;
             string name = default;
             string description = default;
-            string defaultValue = default;
-            EnvironmentDefinitionParameterType parameterType = default;
+            string @default = default;
+            ParameterType @type = default;
             bool? readOnly = default;
             bool @required = default;
-            IReadOnlyList<string> allowed = default;
+            IList<string> allowed = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -190,12 +190,12 @@ namespace Azure.Developer.DevCenter.Models
                 }
                 if (prop.NameEquals("default"u8))
                 {
-                    defaultValue = prop.Value.GetString();
+                    @default = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("type"u8))
                 {
-                    parameterType = new EnvironmentDefinitionParameterType(prop.Value.GetString());
+                    @type = new ParameterType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("readOnly"u8))
@@ -242,8 +242,8 @@ namespace Azure.Developer.DevCenter.Models
                 id,
                 name,
                 description,
-                defaultValue,
-                parameterType,
+                @default,
+                @type,
                 readOnly,
                 @required,
                 allowed ?? new ChangeTrackingList<string>(),

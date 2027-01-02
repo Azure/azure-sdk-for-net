@@ -9,10 +9,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
-using Azure.ResourceManager.DisconnectedOperations;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmDisconnectedOperationsModelFactory
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="_DisconnectedOperations.DisconnectedOperationData"/> instance for mocking. </returns>
         public static DisconnectedOperationData DisconnectedOperationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DisconnectedOperationProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="billingConfiguration"> The billing configuration. </param>
         /// <param name="benefitPlans"> The benefit plans. </param>
         /// <returns> A new <see cref="Models.DisconnectedOperationProperties"/> instance for mocking. </returns>
-        public static DisconnectedOperationProperties DisconnectedOperationProperties(DisconnectedOperationsResourceProvisioningState? provisioningState = default, string stampId = default, DisconnectedOperationsBillingModel billingModel = default, DisconnectedOperationsConnectionIntent connectionIntent = default, DisconnectedOperationsConnectionStatus? connectionStatus = default, DisconnectedOperationsRegistrationStatus? registrationStatus = default, string deviceVersion = default, DisconnectedOperationsBillingConfiguration billingConfiguration = default, DisconnectedOperationsBenefitPlans benefitPlans = default)
+        public static DisconnectedOperationProperties DisconnectedOperationProperties(ResourceProvisioningState? provisioningState = default, string stampId = default, BillingModel billingModel = default, ConnectionIntent connectionIntent = default, ConnectionStatus? connectionStatus = default, RegistrationStatus? registrationStatus = default, string deviceVersion = default, BillingConfiguration billingConfiguration = default, BenefitPlans benefitPlans = default)
         {
             return new DisconnectedOperationProperties(
                 provisioningState,
@@ -72,30 +72,30 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="billingStatus"> The billing status. </param>
         /// <param name="current"> The current billing configuration. </param>
         /// <param name="upcoming"> The upcoming billing configuration. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsBillingConfiguration"/> instance for mocking. </returns>
-        public static DisconnectedOperationsBillingConfiguration DisconnectedOperationsBillingConfiguration(DisconnectedOperationsAutoRenew autoRenew = default, DisconnectedOperationsBillingStatus billingStatus = default, DisconnectedOperationsBillingPeriod current = default, DisconnectedOperationsBillingPeriod upcoming = default)
+        /// <returns> A new <see cref="Models.BillingConfiguration"/> instance for mocking. </returns>
+        public static BillingConfiguration BillingConfiguration(AutoRenew autoRenew = default, BillingStatus billingStatus = default, BillingPeriod current = default, BillingPeriod upcoming = default)
         {
-            return new DisconnectedOperationsBillingConfiguration(autoRenew, billingStatus, current, upcoming, default);
+            return new BillingConfiguration(autoRenew, billingStatus, current, upcoming, default);
         }
 
         /// <summary> The billing period. </summary>
         /// <param name="cores"> The number of cores. </param>
         /// <param name="pricingModel"> The pricing model. </param>
-        /// <param name="startOn"> The billing start date. </param>
-        /// <param name="endOn"> The billing end date. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsBillingPeriod"/> instance for mocking. </returns>
-        public static DisconnectedOperationsBillingPeriod DisconnectedOperationsBillingPeriod(int cores = default, DisconnectedOperationsPricingModel pricingModel = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default)
+        /// <param name="startsOn"> The billing start date. </param>
+        /// <param name="endsOn"> The billing end date. </param>
+        /// <returns> A new <see cref="Models.BillingPeriod"/> instance for mocking. </returns>
+        public static BillingPeriod BillingPeriod(int cores = default, PricingModel pricingModel = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default)
         {
-            return new DisconnectedOperationsBillingPeriod(cores, pricingModel, startOn, endOn, default);
+            return new BillingPeriod(cores, pricingModel, startsOn, endsOn, default);
         }
 
         /// <summary> The benefit plans. </summary>
         /// <param name="azureHybridWindowsServerBenefit"> Azure Hybrid Windows Server Benefit plan. </param>
         /// <param name="windowsServerVmCount"> Number of Windows Server VMs to license under the Azure Hybrid Benefit plan. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsBenefitPlans"/> instance for mocking. </returns>
-        public static DisconnectedOperationsBenefitPlans DisconnectedOperationsBenefitPlans(DisconnectedOperationsBenefitPlanStatus? azureHybridWindowsServerBenefit = default, int? windowsServerVmCount = default)
+        /// <returns> A new <see cref="Models.BenefitPlans"/> instance for mocking. </returns>
+        public static BenefitPlans BenefitPlans(BenefitPlanStatus? azureHybridWindowsServerBenefit = default, int? windowsServerVmCount = default)
         {
-            return new DisconnectedOperationsBenefitPlans(azureHybridWindowsServerBenefit, windowsServerVmCount, default);
+            return new BenefitPlans(azureHybridWindowsServerBenefit, windowsServerVmCount, default);
         }
 
         /// <summary> The type used for update operations of the DisconnectedOperation. </summary>
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="billingConfiguration"> The billing configuration. </param>
         /// <param name="benefitPlans"> The benefit plans. </param>
         /// <returns> A new <see cref="Models.DisconnectedOperationUpdateProperties"/> instance for mocking. </returns>
-        public static DisconnectedOperationUpdateProperties DisconnectedOperationUpdateProperties(DisconnectedOperationsConnectionIntent? connectionIntent = default, DisconnectedOperationsRegistrationStatus? registrationStatus = default, string deviceVersion = default, DisconnectedOperationsBillingConfiguration billingConfiguration = default, DisconnectedOperationsBenefitPlans benefitPlans = default)
+        public static DisconnectedOperationUpdateProperties DisconnectedOperationUpdateProperties(ConnectionIntent? connectionIntent = default, RegistrationStatus? registrationStatus = default, string deviceVersion = default, BillingConfiguration billingConfiguration = default, BenefitPlans benefitPlans = default)
         {
             return new DisconnectedOperationUpdateProperties(
                 connectionIntent,
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="billingConfiguration"> The billing configuration. </param>
         /// <param name="benefitPlans"> The benefit plans. </param>
         /// <returns> A new <see cref="Models.DisconnectedOperationDeploymentManifest"/> instance for mocking. </returns>
-        public static DisconnectedOperationDeploymentManifest DisconnectedOperationDeploymentManifest(ResourceIdentifier resourceId = default, string resourceName = default, string stampId = default, AzureLocation location = default, DisconnectedOperationsBillingModel billingModel = default, DisconnectedOperationsConnectionIntent connectionIntent = default, string cloud = default, DisconnectedOperationsBillingConfiguration billingConfiguration = default, DisconnectedOperationsBenefitPlans benefitPlans = default)
+        public static DisconnectedOperationDeploymentManifest DisconnectedOperationDeploymentManifest(ResourceIdentifier resourceId = default, string resourceName = default, string stampId = default, string location = default, BillingModel billingModel = default, ConnectionIntent connectionIntent = default, string cloud = default, BillingConfiguration billingConfiguration = default, BenefitPlans benefitPlans = default)
         {
             return new DisconnectedOperationDeploymentManifest(
                 resourceId,
@@ -159,10 +159,10 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsImageData"/> instance for mocking. </returns>
-        public static DisconnectedOperationsImageData DisconnectedOperationsImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DisconnectedOperationsImageProperties properties = default)
+        /// <returns> A new <see cref="_DisconnectedOperations.ImageData"/> instance for mocking. </returns>
+        public static ImageData ImageData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ImageProperties properties = default)
         {
-            return new DisconnectedOperationsImageData(
+            return new ImageData(
                 id,
                 name,
                 resourceType,
@@ -180,12 +180,12 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="releaseType"> The release type. </param>
         /// <param name="compatibleVersions"> The versions that are compatible for this update package. </param>
         /// <param name="updateProperties"> Image update properties for update release type image. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsImageProperties"/> instance for mocking. </returns>
-        public static DisconnectedOperationsImageProperties DisconnectedOperationsImageProperties(DisconnectedOperationsResourceProvisioningState? provisioningState = default, string releaseVersion = default, string releaseDisplayName = default, string releaseNotes = default, DateTimeOffset releaseOn = default, DisconnectedOperationsReleaseType releaseType = default, IEnumerable<string> compatibleVersions = default, DisconnectedOperationsImageUpdateProperties updateProperties = default)
+        /// <returns> A new <see cref="Models.ImageProperties"/> instance for mocking. </returns>
+        public static ImageProperties ImageProperties(ResourceProvisioningState? provisioningState = default, string releaseVersion = default, string releaseDisplayName = default, string releaseNotes = default, DateTimeOffset releaseOn = default, ReleaseType releaseType = default, IEnumerable<string> compatibleVersions = default, ImageUpdateProperties updateProperties = default)
         {
             compatibleVersions ??= new ChangeTrackingList<string>();
 
-            return new DisconnectedOperationsImageProperties(
+            return new ImageProperties(
                 provisioningState,
                 releaseVersion,
                 releaseDisplayName,
@@ -203,10 +203,10 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="osVersion"> The operating system version provided by this image update. </param>
         /// <param name="agentVersion"> The version(s) of the agent software included in this image update. </param>
         /// <param name="featureUpdates"> Details of feature updates included in this image release. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsImageUpdateProperties"/> instance for mocking. </returns>
-        public static DisconnectedOperationsImageUpdateProperties DisconnectedOperationsImageUpdateProperties(DisconnectedOperationsSystemReboot systemReboot = default, string securityUpdates = default, string osVersion = default, string agentVersion = default, string featureUpdates = default)
+        /// <returns> A new <see cref="Models.ImageUpdateProperties"/> instance for mocking. </returns>
+        public static ImageUpdateProperties ImageUpdateProperties(SystemReboot systemReboot = default, string securityUpdates = default, string osVersion = default, string agentVersion = default, string featureUpdates = default)
         {
-            return new DisconnectedOperationsImageUpdateProperties(
+            return new ImageUpdateProperties(
                 systemReboot,
                 securityUpdates,
                 osVersion,
@@ -226,13 +226,13 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="updateProperties"> Image update properties for update release type image. </param>
         /// <param name="transactionId"> The unique identifier of the download. </param>
         /// <param name="downloadLink"> The download URI. </param>
-        /// <param name="linkExpiresOn"> The download link expiry time. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsImageDownloadResult"/> instance for mocking. </returns>
-        public static DisconnectedOperationsImageDownloadResult DisconnectedOperationsImageDownloadResult(DisconnectedOperationsResourceProvisioningState? provisioningState = default, string releaseVersion = default, string releaseDisplayName = default, string releaseNotes = default, DateTimeOffset releaseOn = default, DisconnectedOperationsReleaseType releaseType = default, IEnumerable<string> compatibleVersions = default, DisconnectedOperationsImageUpdateProperties updateProperties = default, string transactionId = default, Uri downloadLink = default, DateTimeOffset linkExpiresOn = default)
+        /// <param name="linkExpiry"> The download link expiry time. </param>
+        /// <returns> A new <see cref="Models.ImageDownloadResult"/> instance for mocking. </returns>
+        public static ImageDownloadResult ImageDownloadResult(ResourceProvisioningState? provisioningState = default, string releaseVersion = default, string releaseDisplayName = default, string releaseNotes = default, DateTimeOffset releaseOn = default, ReleaseType releaseType = default, IEnumerable<string> compatibleVersions = default, ImageUpdateProperties updateProperties = default, string transactionId = default, Uri downloadLink = default, DateTimeOffset linkExpiry = default)
         {
             compatibleVersions ??= new ChangeTrackingList<string>();
 
-            return new DisconnectedOperationsImageDownloadResult(
+            return new ImageDownloadResult(
                 provisioningState,
                 releaseVersion,
                 releaseDisplayName,
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                 updateProperties,
                 transactionId,
                 downloadLink,
-                linkExpiresOn,
+                linkExpiry,
                 default);
         }
 
@@ -253,10 +253,10 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsArtifactData"/> instance for mocking. </returns>
-        public static DisconnectedOperationsArtifactData DisconnectedOperationsArtifactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DisconnectedOperationsArtifactProperties properties = default)
+        /// <returns> A new <see cref="_DisconnectedOperations.ArtifactData"/> instance for mocking. </returns>
+        public static ArtifactData ArtifactData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ArtifactProperties properties = default)
         {
-            return new DisconnectedOperationsArtifactData(
+            return new ArtifactData(
                 id,
                 name,
                 resourceType,
@@ -271,10 +271,10 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="title"> The artifact title. </param>
         /// <param name="description"> The artifact description. </param>
         /// <param name="size"> The artifact size in MB. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsArtifactProperties"/> instance for mocking. </returns>
-        public static DisconnectedOperationsArtifactProperties DisconnectedOperationsArtifactProperties(DisconnectedOperationsResourceProvisioningState? provisioningState = default, int artifactOrder = default, string title = default, string description = default, long? size = default)
+        /// <returns> A new <see cref="Models.ArtifactProperties"/> instance for mocking. </returns>
+        public static ArtifactProperties ArtifactProperties(ResourceProvisioningState? provisioningState = default, int artifactOrder = default, string title = default, string description = default, long? size = default)
         {
-            return new DisconnectedOperationsArtifactProperties(
+            return new ArtifactProperties(
                 provisioningState,
                 artifactOrder,
                 title,
@@ -290,18 +290,18 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="description"> The artifact description. </param>
         /// <param name="size"> The artifact size in MB. </param>
         /// <param name="downloadLink"> The download URI. </param>
-        /// <param name="linkExpiresOn"> The download link expiry time. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsArtifactDownloadResult"/> instance for mocking. </returns>
-        public static DisconnectedOperationsArtifactDownloadResult DisconnectedOperationsArtifactDownloadResult(DisconnectedOperationsResourceProvisioningState? provisioningState = default, int artifactOrder = default, string title = default, string description = default, long? size = default, Uri downloadLink = default, DateTimeOffset linkExpiresOn = default)
+        /// <param name="linkExpiry"> The download link expiry time. </param>
+        /// <returns> A new <see cref="Models.ArtifactDownloadResult"/> instance for mocking. </returns>
+        public static ArtifactDownloadResult ArtifactDownloadResult(ResourceProvisioningState? provisioningState = default, int artifactOrder = default, string title = default, string description = default, long? size = default, Uri downloadLink = default, DateTimeOffset linkExpiry = default)
         {
-            return new DisconnectedOperationsArtifactDownloadResult(
+            return new ArtifactDownloadResult(
                 provisioningState,
                 artifactOrder,
                 title,
                 description,
                 size,
                 downloadLink,
-                linkExpiresOn,
+                linkExpiry,
                 default);
         }
 
@@ -311,10 +311,10 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DisconnectedOperations.DisconnectedOperationsHardwareSettingData"/> instance for mocking. </returns>
-        public static DisconnectedOperationsHardwareSettingData DisconnectedOperationsHardwareSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DisconnectedOperationsHardwareSettingProperties properties = default)
+        /// <returns> A new <see cref="_DisconnectedOperations.HardwareSettingData"/> instance for mocking. </returns>
+        public static HardwareSettingData HardwareSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HardwareSettingProperties properties = default)
         {
-            return new DisconnectedOperationsHardwareSettingData(
+            return new HardwareSettingData(
                 id,
                 name,
                 resourceType,
@@ -334,10 +334,10 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="versionAtRegistration"> The active version at registration. </param>
         /// <param name="solutionBuilderExtension"> The solution builder extension at registration. </param>
         /// <param name="deviceId"> The unique Id of the device. </param>
-        /// <returns> A new <see cref="Models.DisconnectedOperationsHardwareSettingProperties"/> instance for mocking. </returns>
-        public static DisconnectedOperationsHardwareSettingProperties DisconnectedOperationsHardwareSettingProperties(DisconnectedOperationsResourceProvisioningState? provisioningState = default, int totalCores = default, int diskSpaceInGb = default, int memoryInGb = default, string oem = default, string hardwareSku = default, int nodes = default, string versionAtRegistration = default, string solutionBuilderExtension = default, Guid deviceId = default)
+        /// <returns> A new <see cref="Models.HardwareSettingProperties"/> instance for mocking. </returns>
+        public static HardwareSettingProperties HardwareSettingProperties(ResourceProvisioningState? provisioningState = default, int totalCores = default, int diskSpaceInGb = default, int memoryInGb = default, string oem = default, string hardwareSku = default, int nodes = default, string versionAtRegistration = default, string solutionBuilderExtension = default, string deviceId = default)
         {
-            return new DisconnectedOperationsHardwareSettingProperties(
+            return new HardwareSettingProperties(
                 provisioningState,
                 totalCores,
                 diskSpaceInGb,

@@ -159,10 +159,10 @@ namespace Azure.AI.Agents.Persistent
         /// <description> <see cref="string"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="PersistentAgentsResponseFormatMode"/>. </description>
+        /// <description> <see cref="AgentsResponseFormatMode"/>. </description>
         /// </item>
         /// <item>
-        /// <description> <see cref="InternalPersistentAgentsResponseFormat"/>. </description>
+        /// <description> <see cref="AgentsResponseFormat"/>. </description>
         /// </item>
         /// <item>
         /// <description> <see cref="ResponseFormatJsonSchemaType"/>. </description>

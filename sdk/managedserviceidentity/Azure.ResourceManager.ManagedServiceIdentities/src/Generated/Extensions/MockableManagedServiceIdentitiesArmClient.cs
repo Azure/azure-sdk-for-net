@@ -58,12 +58,12 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
             return new FederatedIdentityCredentialResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="UserAssignedIdentityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="IdentityResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="UserAssignedIdentityResource"/> object. </returns>
-        public virtual UserAssignedIdentityResource GetUserAssignedIdentityResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="IdentityResource"/> object. </returns>
+        public virtual IdentityResource GetIdentityResource(ResourceIdentifier id)
         {
-            return new UserAssignedIdentityResource(Client, id);
+            return new IdentityResource(Client, id);
         }
     }
 }

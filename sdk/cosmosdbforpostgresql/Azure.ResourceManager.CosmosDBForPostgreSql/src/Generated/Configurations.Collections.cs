@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
 {
     internal partial class Configurations
     {
-        internal partial class GetByClusterCollectionResultOfT : Pageable<CosmosDBForPostgreSqlConfigurationData>
+        internal partial class GetByClusterCollectionResultOfT : Pageable<ConfigurationData>
         {
             private readonly Configurations _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClusterCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CosmosDBForPostgreSqlConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,10 +59,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlClusterConfigurationListResult result = CosmosDBForPostgreSqlClusterConfigurationListResult.FromResponse(response);
+                    ClusterConfigurationListResult result = ClusterConfigurationListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CosmosDBForPostgreSqlConfigurationData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConfigurationData>.FromValues((IReadOnlyList<ConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
         }
 
-        internal partial class GetByClusterAsyncCollectionResultOfT : AsyncPageable<CosmosDBForPostgreSqlConfigurationData>
+        internal partial class GetByClusterAsyncCollectionResultOfT : AsyncPageable<ConfigurationData>
         {
             private readonly Configurations _client;
             private readonly Guid _subscriptionId;
@@ -120,7 +120,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByClusterAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CosmosDBForPostgreSqlConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CosmosDBForPostgreSqlConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -138,10 +138,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlClusterConfigurationListResult result = CosmosDBForPostgreSqlClusterConfigurationListResult.FromResponse(response);
+                    ClusterConfigurationListResult result = ClusterConfigurationListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CosmosDBForPostgreSqlConfigurationData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ConfigurationData>.FromValues((IReadOnlyList<ConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
         }
 
-        internal partial class GetConfigurationsCollectionResultOfT : Pageable<CosmosDBForPostgreSqlServerConfigurationData>
+        internal partial class GetByServerCollectionResultOfT : Pageable<ServerConfigurationData>
         {
             private readonly Configurations _client;
             private readonly Guid _subscriptionId;
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetConfigurationsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByServerCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Configurations client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="serverName"> The name of the server. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConfigurationsCollectionResultOfT(Configurations client, Guid subscriptionId, string resourceGroupName, string clusterName, string serverName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByServerCollectionResultOfT(Configurations client, Guid subscriptionId, string resourceGroupName, string clusterName, string serverName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -207,11 +207,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetConfigurationsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByServerCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetConfigurationsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CosmosDBForPostgreSqlServerConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetByServerCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<ServerConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -221,9 +221,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlServerConfigurationListResult result = CosmosDBForPostgreSqlServerConfigurationListResult.FromResponse(response);
+                    ServerConfigurationListResult result = ServerConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CosmosDBForPostgreSqlServerConfigurationData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlServerConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ServerConfigurationData>.FromValues((IReadOnlyList<ServerConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -236,7 +236,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConfigurationsRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _serverName, _context) : _client.CreateGetConfigurationsRequest(_subscriptionId, _resourceGroupName, _clusterName, _serverName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByServerRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _serverName, _context) : _client.CreateGetByServerRequest(_subscriptionId, _resourceGroupName, _clusterName, _serverName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             }
         }
 
-        internal partial class GetConfigurationsAsyncCollectionResultOfT : AsyncPageable<CosmosDBForPostgreSqlServerConfigurationData>
+        internal partial class GetByServerAsyncCollectionResultOfT : AsyncPageable<ServerConfigurationData>
         {
             private readonly Configurations _client;
             private readonly Guid _subscriptionId;
@@ -261,7 +261,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetConfigurationsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByServerAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Configurations client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="serverName"> The name of the server. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConfigurationsAsyncCollectionResultOfT(Configurations client, Guid subscriptionId, string resourceGroupName, string clusterName, string serverName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByServerAsyncCollectionResultOfT(Configurations client, Guid subscriptionId, string resourceGroupName, string clusterName, string serverName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -280,11 +280,11 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetConfigurationsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByServerAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetConfigurationsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CosmosDBForPostgreSqlServerConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetByServerAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<ServerConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -292,7 +292,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CosmosDBForPostgreSqlServerConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ServerConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -302,9 +302,9 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
                     {
                         yield break;
                     }
-                    CosmosDBForPostgreSqlServerConfigurationListResult result = CosmosDBForPostgreSqlServerConfigurationListResult.FromResponse(response);
+                    ServerConfigurationListResult result = ServerConfigurationListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CosmosDBForPostgreSqlServerConfigurationData>.FromValues((IReadOnlyList<CosmosDBForPostgreSqlServerConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ServerConfigurationData>.FromValues((IReadOnlyList<ServerConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -318,7 +318,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConfigurationsRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _serverName, _context) : _client.CreateGetConfigurationsRequest(_subscriptionId, _resourceGroupName, _clusterName, _serverName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByServerRequest(nextLink, _subscriptionId, _resourceGroupName, _clusterName, _serverName, _context) : _client.CreateGetByServerRequest(_subscriptionId, _resourceGroupName, _clusterName, _serverName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

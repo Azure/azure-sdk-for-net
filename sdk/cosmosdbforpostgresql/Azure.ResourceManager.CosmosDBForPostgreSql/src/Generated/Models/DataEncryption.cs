@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="primaryUserAssignedIdentityId"> Resource Id for the User assigned identity to be used for data encryption of the primary server. </param>
         /// <param name="type"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataEncryption(Uri primaryKeyUri, string primaryUserAssignedIdentityId, DataEncryptionType? @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DataEncryption(string primaryKeyUri, string primaryUserAssignedIdentityId, DataEncryptionType? @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrimaryKeyUri = primaryKeyUri;
             PrimaryUserAssignedIdentityId = primaryUserAssignedIdentityId;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         }
 
         /// <summary> URI for the key in keyvault for data encryption of the primary server. </summary>
-        public Uri PrimaryKeyUri { get; set; }
+        public string PrimaryKeyUri { get; set; }
 
         /// <summary> Resource Id for the User assigned identity to be used for data encryption of the primary server. </summary>
         public string PrimaryUserAssignedIdentityId { get; set; }

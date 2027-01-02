@@ -94,7 +94,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(ModelVersion);
             writer.WritePropertyName("documents"u8);
             writer.WriteStartArray();
-            foreach (ExtractedSummaryActionResult item in Documents)
+            foreach (ExtractedSummaryDocumentResultWithDetectedLanguage item in Documents)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Text
             IList<DocumentError> errors = default;
             RequestStatistics statistics = default;
             string modelVersion = default;
-            IList<ExtractedSummaryActionResult> documents = default;
+            IList<ExtractedSummaryDocumentResultWithDetectedLanguage> documents = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -174,10 +174,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    List<ExtractedSummaryActionResult> array = new List<ExtractedSummaryActionResult>();
+                    List<ExtractedSummaryDocumentResultWithDetectedLanguage> array = new List<ExtractedSummaryDocumentResultWithDetectedLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ExtractedSummaryActionResult.DeserializeExtractedSummaryActionResult(item, options));
+                        array.Add(ExtractedSummaryDocumentResultWithDetectedLanguage.DeserializeExtractedSummaryDocumentResultWithDetectedLanguage(item, options));
                     }
                     documents = array;
                     continue;
@@ -187,7 +187,7 @@ namespace Azure.AI.Language.Text
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExtractiveSummarizationResult(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, documents ?? new ChangeTrackingList<ExtractedSummaryActionResult>(), additionalBinaryDataProperties);
+            return new ExtractiveSummarizationResult(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, documents ?? new ChangeTrackingList<ExtractedSummaryDocumentResultWithDetectedLanguage>(), additionalBinaryDataProperties);
         }
     }
 }

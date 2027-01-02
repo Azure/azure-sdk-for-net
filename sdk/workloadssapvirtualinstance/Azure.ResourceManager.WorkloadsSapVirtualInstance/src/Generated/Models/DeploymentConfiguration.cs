@@ -12,10 +12,10 @@ using Azure.Core;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> Deployment Configuration. </summary>
-    public partial class DeploymentConfiguration : SapConfiguration
+    public partial class DeploymentConfiguration : SAPConfiguration
     {
         /// <summary> Initializes a new instance of <see cref="DeploymentConfiguration"/>. </summary>
-        public DeploymentConfiguration() : base(SapConfigurationType.Deployment)
+        public DeploymentConfiguration() : base(SAPConfigurationType.Deployment)
         {
         }
 
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="appLocation"> The geo-location where the SAP system is to be created. </param>
         /// <param name="infrastructureConfiguration"> The infrastructure configuration. </param>
         /// <param name="softwareConfiguration"> The software configuration. </param>
-        internal DeploymentConfiguration(SapConfigurationType configurationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureLocation? appLocation, InfrastructureConfiguration infrastructureConfiguration, SapSoftwareConfiguration softwareConfiguration) : base(configurationType, additionalBinaryDataProperties)
+        internal DeploymentConfiguration(SAPConfigurationType configurationType, IDictionary<string, BinaryData> additionalBinaryDataProperties, AzureLocation? appLocation, InfrastructureConfiguration infrastructureConfiguration, SapSoftwareConfiguration softwareConfiguration) : base(configurationType, additionalBinaryDataProperties)
         {
             AppLocation = appLocation;
             InfrastructureConfiguration = infrastructureConfiguration;

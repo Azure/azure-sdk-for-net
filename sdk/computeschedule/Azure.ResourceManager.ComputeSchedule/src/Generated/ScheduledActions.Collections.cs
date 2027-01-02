@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             }
         }
 
-        internal partial class GetAttachedResourcesCollectionResultOfT : Pageable<ScheduledActionResourceDetails>
+        internal partial class GetResourcesCollectionResultOfT : Pageable<Models.ScheduledActionResource>
         {
             private readonly ScheduledActions _client;
             private readonly Guid _subscriptionId;
@@ -324,14 +324,14 @@ namespace Azure.ResourceManager.ComputeSchedule
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAttachedResourcesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetResourcesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ScheduledActions client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="scheduledActionName"> The name of the ScheduledAction. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAttachedResourcesCollectionResultOfT(ScheduledActions client, Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetResourcesCollectionResultOfT(ScheduledActions client, Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -341,11 +341,11 @@ namespace Azure.ResourceManager.ComputeSchedule
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAttachedResourcesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetResourcesCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAttachedResourcesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ScheduledActionResourceDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetResourcesCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<Models.ScheduledActionResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.ComputeSchedule
                     }
                     ResourceListResult result = ResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ScheduledActionResourceDetails>.FromValues((IReadOnlyList<ScheduledActionResourceDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Models.ScheduledActionResource>.FromValues((IReadOnlyList<Models.ScheduledActionResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAttachedResourcesRequest(nextLink, _subscriptionId, _resourceGroupName, _scheduledActionName, _context) : _client.CreateGetAttachedResourcesRequest(_subscriptionId, _resourceGroupName, _scheduledActionName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetResourcesRequest(nextLink, _subscriptionId, _resourceGroupName, _scheduledActionName, _context) : _client.CreateGetResourcesRequest(_subscriptionId, _resourceGroupName, _scheduledActionName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -385,7 +385,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             }
         }
 
-        internal partial class GetAttachedResourcesAsyncCollectionResultOfT : AsyncPageable<ScheduledActionResourceDetails>
+        internal partial class GetResourcesAsyncCollectionResultOfT : AsyncPageable<Models.ScheduledActionResource>
         {
             private readonly ScheduledActions _client;
             private readonly Guid _subscriptionId;
@@ -394,14 +394,14 @@ namespace Azure.ResourceManager.ComputeSchedule
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAttachedResourcesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetResourcesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ScheduledActions client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="scheduledActionName"> The name of the ScheduledAction. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAttachedResourcesAsyncCollectionResultOfT(ScheduledActions client, Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetResourcesAsyncCollectionResultOfT(ScheduledActions client, Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -411,11 +411,11 @@ namespace Azure.ResourceManager.ComputeSchedule
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAttachedResourcesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetResourcesAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAttachedResourcesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ScheduledActionResourceDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetResourcesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<Models.ScheduledActionResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -423,7 +423,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ScheduledActionResourceDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<Models.ScheduledActionResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -435,7 +435,7 @@ namespace Azure.ResourceManager.ComputeSchedule
                     }
                     ResourceListResult result = ResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ScheduledActionResourceDetails>.FromValues((IReadOnlyList<ScheduledActionResourceDetails>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Models.ScheduledActionResource>.FromValues((IReadOnlyList<Models.ScheduledActionResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -449,7 +449,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAttachedResourcesRequest(nextLink, _subscriptionId, _resourceGroupName, _scheduledActionName, _context) : _client.CreateGetAttachedResourcesRequest(_subscriptionId, _resourceGroupName, _scheduledActionName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetResourcesRequest(nextLink, _subscriptionId, _resourceGroupName, _scheduledActionName, _context) : _client.CreateGetResourcesRequest(_subscriptionId, _resourceGroupName, _scheduledActionName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

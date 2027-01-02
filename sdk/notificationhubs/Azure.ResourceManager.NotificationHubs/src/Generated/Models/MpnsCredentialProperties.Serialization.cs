@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             writer.WritePropertyName("certificateKey"u8);
             writer.WriteStringValue(CertificateKey);
             writer.WritePropertyName("thumbprint"u8);
-            writer.WriteStringValue(ThumbprintString);
+            writer.WriteStringValue(Thumbprint);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             string mpnsCertificate = default;
             string certificateKey = default;
-            string thumbprintString = default;
+            string thumbprint = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
                 if (prop.NameEquals("thumbprint"u8))
                 {
-                    thumbprintString = prop.Value.GetString();
+                    thumbprint = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MpnsCredentialProperties(mpnsCertificate, certificateKey, thumbprintString, additionalBinaryDataProperties);
+            return new MpnsCredentialProperties(mpnsCertificate, certificateKey, thumbprint, additionalBinaryDataProperties);
         }
     }
 }

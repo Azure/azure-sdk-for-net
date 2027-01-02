@@ -94,17 +94,28 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 writer.WritePropertyName("icon"u8);
                 writer.WriteStringValue(Icon);
             }
-            if (options.Format != "W" && Optional.IsDefined(Contents))
+            if (options.Format != "W" && Optional.IsCollectionDefined(Contents))
             {
                 writer.WritePropertyName("contents"u8);
-#if NET6_0_OR_GREATER
-                writer.WriteRawValue(Contents);
-#else
-                using (JsonDocument document = JsonDocument.Parse(Contents))
+                writer.WriteStartObject();
+                foreach (var item in Contents)
                 {
-                    JsonSerializer.Serialize(writer, document.RootElement);
-                }
+                    writer.WritePropertyName(item.Key);
+                    if (item.Value == null)
+                    {
+                        writer.WriteNullValue();
+                        continue;
+                    }
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(item.Value);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(item.Value))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
 #endif
+                }
+                writer.WriteEndObject();
             }
             if (options.Format != "W" && Optional.IsDefined(CreatedOn))
             {
@@ -115,16 +126,16 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("parametersValueFilesInfo"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabParametersValueFileInfo item in ParametersValueFilesInfo)
+                foreach (ParametersValueFileInfo item in ParametersValueFilesInfo)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(IsEnabled))
+            if (options.Format != "W" && Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -172,10 +183,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             string description = default;
             string publisher = default;
             string icon = default;
-            BinaryData contents = default;
+            IReadOnlyDictionary<string, BinaryData> contents = default;
             DateTimeOffset? createdOn = default;
-            IReadOnlyList<DevTestLabParametersValueFileInfo> parametersValueFilesInfo = default;
-            bool? isEnabled = default;
+            IReadOnlyList<ParametersValueFileInfo> parametersValueFilesInfo = default;
+            bool? enabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -205,7 +216,19 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    contents = prop.Value.GetUtf8Bytes();
+                    Dictionary<string, BinaryData> dictionary = new Dictionary<string, BinaryData>();
+                    foreach (var prop0 in prop.Value.EnumerateObject())
+                    {
+                        if (prop0.Value.ValueKind == JsonValueKind.Null)
+                        {
+                            dictionary.Add(prop0.Name, null);
+                        }
+                        else
+                        {
+                            dictionary.Add(prop0.Name, prop0.Value.GetUtf8Bytes());
+                        }
+                    }
+                    contents = dictionary;
                     continue;
                 }
                 if (prop.NameEquals("createdDate"u8))
@@ -223,10 +246,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabParametersValueFileInfo> array = new List<DevTestLabParametersValueFileInfo>();
+                    List<ParametersValueFileInfo> array = new List<ParametersValueFileInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabParametersValueFileInfo.DeserializeDevTestLabParametersValueFileInfo(item, options));
+                        array.Add(ParametersValueFileInfo.DeserializeParametersValueFileInfo(item, options));
                     }
                     parametersValueFilesInfo = array;
                     continue;
@@ -237,7 +260,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -250,10 +273,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 description,
                 publisher,
                 icon,
-                contents,
+                contents ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 createdOn,
-                parametersValueFilesInfo ?? new ChangeTrackingList<DevTestLabParametersValueFileInfo>(),
-                isEnabled,
+                parametersValueFilesInfo ?? new ChangeTrackingList<ParametersValueFileInfo>(),
+                enabled,
                 additionalBinaryDataProperties);
         }
     }

@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             if (Optional.IsDefined(Name))
             {
                 writer.WritePropertyName("name"u8);
-                writer.WriteObjectValue(Name, options);
+                writer.WriteObjectValue<DevCenterUsageName>(Name, options);
             }
             if (Optional.IsDefined(Id))
             {

@@ -17,7 +17,7 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.Attestation.Models
 {
     /// <summary> Attestation Providers List. </summary>
-    internal partial class AttestationProviderListResult : IJsonModel<AttestationProviderListResult>
+    public partial class AttestationProviderListResult : IJsonModel<AttestationProviderListResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

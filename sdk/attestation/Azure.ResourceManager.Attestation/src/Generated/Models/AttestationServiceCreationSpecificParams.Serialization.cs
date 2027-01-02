@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Attestation.Models
             {
                 return null;
             }
-            AttestationPublicNetworkAccessType? publicNetworkAccess = default;
+            PublicNetworkAccessType? publicNetworkAccess = default;
             JsonWebKeySet policySigningCertificates = default;
             TpmAttestationAuthenticationType? tpmAttestationAuthentication = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Attestation.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = new AttestationPublicNetworkAccessType(prop.Value.GetString());
+                    publicNetworkAccess = new PublicNetworkAccessType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("policySigningCertificates"u8))

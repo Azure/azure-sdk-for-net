@@ -12,12 +12,12 @@ using Microsoft.Extensions.Configuration;
 
 namespace Azure.AI.Language.Conversations
 {
-    /// <summary> Client options for <see cref="ConversationAnalysisClient"/>. </summary>
+    /// <summary> Client options for <see cref="ConversationsClient"/>. </summary>
     public partial class ConversationsClientOptions : ClientOptions
     {
         private const ServiceVersion LatestVersion = ServiceVersion.V2025_11_15_Preview;
 
-        /// <summary> Initializes a new instance of ConversationAnalysisClientOptions. </summary>
+        /// <summary> Initializes a new instance of ConversationsClientOptions. </summary>
         /// <param name="version"> The service version. </param>
         public ConversationsClientOptions(ServiceVersion version = LatestVersion)
         {
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Conversations
             ConfigureLogging();
         }
 
-        /// <summary> Initializes a new instance of ConversationAnalysisClientOptions from configuration. </summary>
+        /// <summary> Initializes a new instance of ConversationsClientOptions from configuration. </summary>
         /// <param name="section"> The configuration section. </param>
         [Experimental("SCME0002")]
         internal ConversationsClientOptions(IConfigurationSection section) : base(section, null)

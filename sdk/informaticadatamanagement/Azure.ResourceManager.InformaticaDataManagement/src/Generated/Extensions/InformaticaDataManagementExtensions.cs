@@ -74,27 +74,27 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         }
 
         /// <summary>
-        /// Gets a collection of InformaticaOrganizations in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of InformaticaOrganizationResources in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementResourceGroupResource.GetInformaticaOrganizations()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementResourceGroupResource.GetInformaticaOrganizationResources()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of InformaticaOrganizations and their operations over a InformaticaOrganizationResource. </returns>
-        public static InformaticaOrganizationCollection GetInformaticaOrganizations(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of InformaticaOrganizationResources and their operations over a InformaticaOrganizationResource. </returns>
+        public static InformaticaOrganizationResourceCollection GetInformaticaOrganizationResources(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableInformaticaDataManagementResourceGroupResource(resourceGroupResource).GetInformaticaOrganizations();
+            return GetMockableInformaticaDataManagementResourceGroupResource(resourceGroupResource).GetInformaticaOrganizationResources();
         }
 
         /// <summary>
         /// Get a InformaticaOrganizationResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementResourceGroupResource.GetInformaticaOrganizationAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementResourceGroupResource.GetInformaticaOrganizationResourceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -102,18 +102,18 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<InformaticaOrganizationResource>> GetInformaticaOrganizationAsync(this ResourceGroupResource resourceGroupResource, string organizationName, CancellationToken cancellationToken = default)
+        public static async Task<Response<InformaticaOrganizationResource>> GetInformaticaOrganizationResourceAsync(this ResourceGroupResource resourceGroupResource, string organizationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableInformaticaDataManagementResourceGroupResource(resourceGroupResource).GetInformaticaOrganizationAsync(organizationName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableInformaticaDataManagementResourceGroupResource(resourceGroupResource).GetInformaticaOrganizationResourceAsync(organizationName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a InformaticaOrganizationResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementResourceGroupResource.GetInformaticaOrganization(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementResourceGroupResource.GetInformaticaOrganizationResource(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -121,47 +121,47 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<InformaticaOrganizationResource> GetInformaticaOrganization(this ResourceGroupResource resourceGroupResource, string organizationName, CancellationToken cancellationToken = default)
+        public static Response<InformaticaOrganizationResource> GetInformaticaOrganizationResource(this ResourceGroupResource resourceGroupResource, string organizationName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableInformaticaDataManagementResourceGroupResource(resourceGroupResource).GetInformaticaOrganization(organizationName, cancellationToken);
+            return GetMockableInformaticaDataManagementResourceGroupResource(resourceGroupResource).GetInformaticaOrganizationResource(organizationName, cancellationToken);
         }
 
         /// <summary>
         /// List InformaticaOrganizationResource resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizationsAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizationResourcesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         /// <returns> A collection of <see cref="InformaticaOrganizationResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<InformaticaOrganizationResource> GetInformaticaOrganizationsAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        public static AsyncPageable<InformaticaOrganizationResource> GetInformaticaOrganizationResourcesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableInformaticaDataManagementSubscriptionResource(subscriptionResource).GetInformaticaOrganizationsAsync(cancellationToken);
+            return GetMockableInformaticaDataManagementSubscriptionResource(subscriptionResource).GetInformaticaOrganizationResourcesAsync(cancellationToken);
         }
 
         /// <summary>
         /// List InformaticaOrganizationResource resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizations(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableInformaticaDataManagementSubscriptionResource.GetInformaticaOrganizationResources(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         /// <returns> A collection of <see cref="InformaticaOrganizationResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<InformaticaOrganizationResource> GetInformaticaOrganizations(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        public static Pageable<InformaticaOrganizationResource> GetInformaticaOrganizationResources(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableInformaticaDataManagementSubscriptionResource(subscriptionResource).GetInformaticaOrganizations(cancellationToken);
+            return GetMockableInformaticaDataManagementSubscriptionResource(subscriptionResource).GetInformaticaOrganizationResources(cancellationToken);
         }
     }
 }

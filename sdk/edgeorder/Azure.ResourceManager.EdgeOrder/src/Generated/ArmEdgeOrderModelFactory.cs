@@ -12,7 +12,6 @@ using System.Linq;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.EdgeOrder;
-using Azure.ResourceManager.EdgeOrder.Custom.Models;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
@@ -32,19 +31,19 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="contactDetails"> Contact details for the address. </param>
         /// <param name="addressValidationStatus"> Status of address validation. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
-        /// <returns> A new <see cref="EdgeOrder.EdgeOrderAddressData"/> instance for mocking. </returns>
-        public static EdgeOrderAddressData EdgeOrderAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeOrderAddressClassification? addressClassification = default, EdgeOrderShippingAddress shippingAddress = default, EdgeOrderAddressContactDetails contactDetails = default, EdgeOrderAddressValidationStatus? addressValidationStatus = default, EdgeOrderProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="EdgeOrder.AddressResourceData"/> instance for mocking. </returns>
+        public static AddressResourceData AddressResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AddressClassification? addressClassification = default, ShippingAddress shippingAddress = default, ContactDetails contactDetails = default, AddressValidationStatus? addressValidationStatus = default, ProvisioningState? provisioningState = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeOrderAddressData(
+            return new AddressResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                addressClassification is null && shippingAddress is null && contactDetails is null && addressValidationStatus is null && provisioningState is null ? default : new EdgeOrderItemAddressProperties(
+                addressClassification is null && shippingAddress is null && contactDetails is null && addressValidationStatus is null && provisioningState is null ? default : new AddressProperties(
                     addressClassification,
                     shippingAddress,
                     contactDetails,
@@ -60,10 +59,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="contactDetails"> Contact details for the address. </param>
         /// <param name="addressValidationStatus"> Status of address validation. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemAddressProperties"/> instance for mocking. </returns>
-        public static EdgeOrderItemAddressProperties EdgeOrderItemAddressProperties(EdgeOrderAddressClassification? addressClassification = default, EdgeOrderShippingAddress shippingAddress = default, EdgeOrderAddressContactDetails contactDetails = default, EdgeOrderAddressValidationStatus? addressValidationStatus = default, EdgeOrderProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.AddressProperties"/> instance for mocking. </returns>
+        public static AddressProperties AddressProperties(AddressClassification? addressClassification = default, ShippingAddress shippingAddress = default, ContactDetails contactDetails = default, AddressValidationStatus? addressValidationStatus = default, ProvisioningState? provisioningState = default)
         {
-            return new EdgeOrderItemAddressProperties(
+            return new AddressProperties(
                 addressClassification,
                 shippingAddress,
                 contactDetails,
@@ -83,10 +82,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="zipExtendedCode"> Extended Zip Code. </param>
         /// <param name="companyName"> Name of the company. </param>
         /// <param name="addressType"> Type of address. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderShippingAddress"/> instance for mocking. </returns>
-        public static EdgeOrderShippingAddress EdgeOrderShippingAddress(string streetAddress1 = default, string streetAddress2 = default, string streetAddress3 = default, string city = default, string stateOrProvince = default, string country = default, string postalCode = default, string zipExtendedCode = default, string companyName = default, EdgeOrderAddressType? addressType = default)
+        /// <returns> A new <see cref="Models.ShippingAddress"/> instance for mocking. </returns>
+        public static ShippingAddress ShippingAddress(string streetAddress1 = default, string streetAddress2 = default, string streetAddress3 = default, string city = default, string stateOrProvince = default, string country = default, string postalCode = default, string zipExtendedCode = default, string companyName = default, AddressType? addressType = default)
         {
-            return new EdgeOrderShippingAddress(
+            return new ShippingAddress(
                 streetAddress1,
                 streetAddress2,
                 streetAddress3,
@@ -106,12 +105,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="phoneExtension"> Phone extension number of the contact person. </param>
         /// <param name="mobile"> Mobile number of the contact person. </param>
         /// <param name="emailList"> List of Email-ids to be notified about job progress. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderAddressContactDetails"/> instance for mocking. </returns>
-        public static EdgeOrderAddressContactDetails EdgeOrderAddressContactDetails(string contactName = default, string phone = default, string phoneExtension = default, string mobile = default, IEnumerable<string> emailList = default)
+        /// <returns> A new <see cref="Models.ContactDetails"/> instance for mocking. </returns>
+        public static ContactDetails ContactDetails(string contactName = default, string phone = default, string phoneExtension = default, string mobile = default, IEnumerable<string> emailList = default)
         {
             emailList ??= new ChangeTrackingList<string>();
 
-            return new EdgeOrderAddressContactDetails(
+            return new ContactDetails(
                 contactName,
                 phone,
                 phoneExtension,
@@ -123,12 +122,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="shippingAddress"> Shipping details for the address. </param>
         /// <param name="contactDetails"> Contact details for the address. </param>
         /// <param name="tags"> The list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). </param>
-        /// <returns> A new <see cref="Models.EdgeOrderAddressPatch"/> instance for mocking. </returns>
-        public static EdgeOrderAddressPatch EdgeOrderAddressPatch(EdgeOrderShippingAddress shippingAddress = default, EdgeOrderAddressContactDetails contactDetails = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.AddressResourcePatch"/> instance for mocking. </returns>
+        public static AddressResourcePatch AddressResourcePatch(ShippingAddress shippingAddress = default, ContactDetails contactDetails = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeOrderAddressPatch(shippingAddress is null && contactDetails is null ? default : new AddressUpdateProperties(shippingAddress, contactDetails, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new AddressResourcePatch(shippingAddress is null && contactDetails is null ? default : new AddressUpdateProperties(shippingAddress, contactDetails, default), tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -139,26 +138,26 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="orderItemDetails"> Represents order item details. </param>
         /// <param name="addressDetails"> Represents shipping and return address for order item. </param>
-        /// <param name="startOn"> Start time of order item. </param>
+        /// <param name="startsOn"> Start time of order item. </param>
         /// <param name="orderId"> Id of the order to which order item belongs to. </param>
         /// <param name="provisioningState"> Provisioning state. </param>
         /// <param name="identity"> Msi identity of the resource. </param>
-        /// <returns> A new <see cref="EdgeOrder.EdgeOrderItemData"/> instance for mocking. </returns>
-        public static EdgeOrderItemData EdgeOrderItemData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, EdgeOrderItemDetails orderItemDetails = default, EdgeOrderItemAddressDetails addressDetails = default, DateTimeOffset? startOn = default, ResourceIdentifier orderId = default, EdgeOrderProvisioningState? provisioningState = default, EdgeOrderResourceIdentity identity = default)
+        /// <returns> A new <see cref="EdgeOrder.OrderItemResourceData"/> instance for mocking. </returns>
+        public static OrderItemResourceData OrderItemResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OrderItemDetails orderItemDetails = default, AddressDetails addressDetails = default, DateTimeOffset? startsOn = default, string orderId = default, ProvisioningState? provisioningState = default, ResourceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeOrderItemData(
+            return new OrderItemResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                orderItemDetails is null && addressDetails is null && startOn is null && orderId is null && provisioningState is null ? default : new OrderItemProperties(
+                orderItemDetails is null && addressDetails is null && startsOn is null && orderId is null && provisioningState is null ? default : new OrderItemProperties(
                     orderItemDetails,
                     addressDetails,
-                    startOn,
+                    startsOn,
                     orderId,
                     provisioningState,
                     default),
@@ -181,22 +180,22 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="deletionStatus"> Describes whether the order item is deletable or not. </param>
         /// <param name="returnReason"> Return reason. </param>
         /// <param name="returnStatus"> Describes whether the order item is returnable or not. </param>
-        /// <param name="managementRPDetailsList"> List of parent RP details supported for configuration. </param>
+        /// <param name="managementRpDetailsList"> List of parent RP details supported for configuration. </param>
         /// <param name="error"> Top level error for the job. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemDetails"/> instance for mocking. </returns>
-        public static EdgeOrderItemDetails EdgeOrderItemDetails(ProductDetails productDetails = default, OrderItemType orderItemType = default, EdgeOrderOrderMode? orderItemMode = default, Guid? siteId = default, EdgeOrderStageDetails currentStage = default, IEnumerable<EdgeOrderStageDetails> orderItemStageHistory = default, OrderItemPreferences preferences = default, ForwardShippingDetails forwardShippingDetails = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<string> notificationEmailList = default, string cancellationReason = default, OrderItemCancellationStatus? cancellationStatus = default, EdgeOrderActionStatus? deletionStatus = default, string returnReason = default, OrderItemReturnStatus? returnStatus = default, IEnumerable<ResourceProviderDetails> managementRPDetailsList = default, ResponseError error = default)
+        /// <returns> A new <see cref="Models.OrderItemDetails"/> instance for mocking. </returns>
+        public static OrderItemDetails OrderItemDetails(ProductDetails productDetails = default, OrderItemType orderItemType = default, OrderMode? orderItemMode = default, string siteId = default, StageDetails currentStage = default, IEnumerable<StageDetails> orderItemStageHistory = default, Preferences preferences = default, ForwardShippingDetails forwardShippingDetails = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<string> notificationEmailList = default, string cancellationReason = default, OrderItemCancellationEnum? cancellationStatus = default, ActionStatusEnum? deletionStatus = default, string returnReason = default, OrderItemReturnEnum? returnStatus = default, IEnumerable<ResourceProviderDetails> managementRpDetailsList = default, ResponseError error = default)
         {
-            orderItemStageHistory ??= new ChangeTrackingList<EdgeOrderStageDetails>();
+            orderItemStageHistory ??= new ChangeTrackingList<StageDetails>();
             notificationEmailList ??= new ChangeTrackingList<string>();
-            managementRPDetailsList ??= new ChangeTrackingList<ResourceProviderDetails>();
+            managementRpDetailsList ??= new ChangeTrackingList<ResourceProviderDetails>();
 
-            return new EdgeOrderItemDetails(
+            return new OrderItemDetails(
                 productDetails,
                 orderItemType,
                 orderItemMode,
-                siteId is null ? default : new SiteDetails(siteId.GetValueOrDefault(), default),
+                siteId is null ? default : new SiteDetails(siteId, default),
                 currentStage,
-                (orderItemStageHistory ?? new ChangeTrackingList<EdgeOrderStageDetails>()).ToList(),
+                (orderItemStageHistory ?? new ChangeTrackingList<StageDetails>()).ToList(),
                 preferences,
                 forwardShippingDetails,
                 reverseShippingDetails,
@@ -206,7 +205,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 deletionStatus,
                 returnReason,
                 returnStatus,
-                (managementRPDetailsList ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList(),
+                (managementRpDetailsList ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList(),
                 error,
                 default);
         }
@@ -242,15 +241,6 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 default);
         }
 
-        /// <summary> Describes product display information. </summary>
-        /// <param name="productFamilyDisplayName"> Product family display name. </param>
-        /// <param name="configurationDisplayName"> Configuration display name. </param>
-        /// <returns> A new <see cref="Models.ProductDisplayInfo"/> instance for mocking. </returns>
-        public static ProductDisplayInfo ProductDisplayInfo(string productFamilyDisplayName = default, string configurationDisplayName = default)
-        {
-            return new ProductDisplayInfo(productFamilyDisplayName, configurationDisplayName, default);
-        }
-
         /// <summary> Holds details about product hierarchy information. </summary>
         /// <param name="productFamilyName"> Represents product family name that uniquely identifies product family. </param>
         /// <param name="productLineName"> Represents product line name that uniquely identifies product line. </param>
@@ -269,26 +259,6 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 default);
         }
 
-        /// <summary> Device details. </summary>
-        /// <param name="serialNumber"> Device serial number. </param>
-        /// <param name="displaySerialNumber"> Device serial number to be displayed. </param>
-        /// <param name="managementResourceId"> Management Resource Id. </param>
-        /// <param name="managementResourceTenantId"> Management Resource Tenant ID. </param>
-        /// <param name="provisioningSupport"> Determining nature of provisioning that the configuration supports. </param>
-        /// <param name="provisioningDetails"> Provisioning Details for the device. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductDeviceDetails"/> instance for mocking. </returns>
-        public static EdgeOrderProductDeviceDetails EdgeOrderProductDeviceDetails(string serialNumber = default, string displaySerialNumber = default, string managementResourceId = default, string managementResourceTenantId = default, EdgeOrderProvisioningSupport? provisioningSupport = default, EdgeOrderProvisioningDetails provisioningDetails = default)
-        {
-            return new EdgeOrderProductDeviceDetails(
-                serialNumber,
-                displaySerialNumber,
-                managementResourceId,
-                managementResourceTenantId,
-                provisioningSupport,
-                provisioningDetails,
-                default);
-        }
-
         /// <summary> Details Related To Provision Resource. </summary>
         /// <param name="quantity"> Quantity of the devices. </param>
         /// <param name="provisioningArmId"> Provisioning Resource Arm ID. </param>
@@ -300,10 +270,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="uniqueDeviceIdentifier"> Unique Identity for a Device. </param>
         /// <param name="autoProvisioningStatus"> Auto Provisioning Details. </param>
         /// <param name="devicePresenceVerification"> Proof of possession details. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProvisioningDetails"/> instance for mocking. </returns>
-        public static EdgeOrderProvisioningDetails EdgeOrderProvisioningDetails(int? quantity = default, ResourceIdentifier provisioningArmId = default, string provisioningEndPoint = default, string serialNumber = default, string vendorName = default, ResourceIdentifier readyToConnectArmId = default, ResourceIdentifier managementResourceArmId = default, Guid? uniqueDeviceIdentifier = default, EdgeOrderAutoProvisioningStatus? autoProvisioningStatus = default, DevicePresenceVerificationDetails devicePresenceVerification = default)
+        /// <returns> A new <see cref="Models.ProvisioningDetails"/> instance for mocking. </returns>
+        public static ProvisioningDetails ProvisioningDetails(int? quantity = default, ResourceIdentifier provisioningArmId = default, string provisioningEndPoint = default, string serialNumber = default, string vendorName = default, ResourceIdentifier readyToConnectArmId = default, ResourceIdentifier managementResourceArmId = default, string uniqueDeviceIdentifier = default, AutoProvisioningStatus? autoProvisioningStatus = default, DevicePresenceVerificationDetails devicePresenceVerification = default)
         {
-            return new EdgeOrderProvisioningDetails(
+            return new ProvisioningDetails(
                 quantity,
                 provisioningArmId,
                 provisioningEndPoint,
@@ -326,59 +296,15 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             return new DevicePresenceVerificationDetails(status, message, default);
         }
 
-        /// <summary> Additional Configuration details. </summary>
-        /// <param name="hierarchyInformation"> Hierarchy of the product which uniquely identifies the configuration. </param>
-        /// <param name="quantity"> Quantity of the product. </param>
-        /// <param name="provisioningDetails"> List Provisioning Details for Devices in Additional Config. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderAdditionalConfiguration"/> instance for mocking. </returns>
-        public static EdgeOrderAdditionalConfiguration EdgeOrderAdditionalConfiguration(HierarchyInformation hierarchyInformation = default, int quantity = default, IEnumerable<EdgeOrderProvisioningDetails> provisioningDetails = default)
-        {
-            provisioningDetails ??= new ChangeTrackingList<EdgeOrderProvisioningDetails>();
-
-            return new EdgeOrderAdditionalConfiguration(hierarchyInformation, quantity, (provisioningDetails ?? new ChangeTrackingList<EdgeOrderProvisioningDetails>()).ToList(), default);
-        }
-
-        /// <summary> Device details for configuration. </summary>
-        /// <param name="displayInfo"> Display details of the product. </param>
-        /// <param name="hierarchyInformation"> Hierarchy of the product which uniquely identifies the configuration. </param>
-        /// <param name="quantity"> Quantity of the product. </param>
-        /// <param name="identificationType"> Identification type of the configuration. </param>
-        /// <param name="deviceDetails"> List of device details. </param>
-        /// <param name="termCommitmentInformation"> Term Commitment Information of the Device. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderConfigurationDeviceDetails"/> instance for mocking. </returns>
-        public static EdgeOrderConfigurationDeviceDetails EdgeOrderConfigurationDeviceDetails(ProductDisplayInfo displayInfo = default, HierarchyInformation hierarchyInformation = default, int? quantity = default, EdgeOrderIdentificationType? identificationType = default, IEnumerable<EdgeOrderProductDeviceDetails> deviceDetails = default, EdgeOrderTermCommitmentInformation termCommitmentInformation = default)
-        {
-            deviceDetails ??= new ChangeTrackingList<EdgeOrderProductDeviceDetails>();
-
-            return new EdgeOrderConfigurationDeviceDetails(
-                displayInfo,
-                hierarchyInformation,
-                quantity,
-                identificationType,
-                (deviceDetails ?? new ChangeTrackingList<EdgeOrderProductDeviceDetails>()).ToList(),
-                termCommitmentInformation,
-                default);
-        }
-
-        /// <summary> Term Commitment Information. </summary>
-        /// <param name="termCommitmentType"> Term Commitment Type. </param>
-        /// <param name="termCommitmentTypeDuration"> Term Commitment Duration. Currently Supporting P365D, P1095D. </param>
-        /// <param name="pendingDaysForTerm"> Number of Days Pending for Term Commitment. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderTermCommitmentInformation"/> instance for mocking. </returns>
-        public static EdgeOrderTermCommitmentInformation EdgeOrderTermCommitmentInformation(EdgeOrderTermCommitmentType termCommitmentType = default, TimeSpan? termCommitmentTypeDuration = default, int? pendingDaysForTerm = default)
-        {
-            return new EdgeOrderTermCommitmentInformation(termCommitmentType, termCommitmentTypeDuration, pendingDaysForTerm, default);
-        }
-
         /// <summary> Resource stage details. </summary>
         /// <param name="stageStatus"> Stage status. </param>
         /// <param name="stageName"> Stage name. </param>
         /// <param name="displayName"> Display name of the resource stage. </param>
-        /// <param name="startOn"> Stage start time. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderStageDetails"/> instance for mocking. </returns>
-        public static EdgeOrderStageDetails EdgeOrderStageDetails(EdgeOrderStageStatus? stageStatus = default, EdgeOrderStageName? stageName = default, string displayName = default, DateTimeOffset? startOn = default)
+        /// <param name="startsOn"> Stage start time. </param>
+        /// <returns> A new <see cref="Models.StageDetails"/> instance for mocking. </returns>
+        public static StageDetails StageDetails(StageStatus? stageStatus = default, StageName? stageName = default, string displayName = default, DateTimeOffset? startsOn = default)
         {
-            return new EdgeOrderStageDetails(stageStatus, stageName, displayName, startOn, default);
+            return new StageDetails(stageStatus, stageName, displayName, startsOn, default);
         }
 
         /// <param name="notificationPreferences"> Notification preferences. </param>
@@ -386,12 +312,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="doubleEncryptionStatus"> Double encryption status as entered by the customer. It is compulsory to give this parameter if the 'Deny' or 'Disabled' policy is configured. </param>
         /// <param name="preferredManagementResourceId"> Customer preferred Management resource ARM ID. </param>
         /// <param name="termCommitmentPreferences"> Preferences related to the Term commitment. </param>
-        /// <returns> A new <see cref="Models.OrderItemPreferences"/> instance for mocking. </returns>
-        public static OrderItemPreferences OrderItemPreferences(IEnumerable<NotificationPreference> notificationPreferences = default, TransportShipmentType? transportPreferencesPreferredShipmentType = default, DoubleEncryptionStatus? doubleEncryptionStatus = default, string preferredManagementResourceId = default, EdgeOrderTermCommitmentPreferences termCommitmentPreferences = default)
+        /// <returns> A new <see cref="Models.Preferences"/> instance for mocking. </returns>
+        public static Preferences Preferences(IEnumerable<NotificationPreference> notificationPreferences = default, TransportShipmentTypes? transportPreferencesPreferredShipmentType = default, DoubleEncryptionStatus? doubleEncryptionStatus = default, string preferredManagementResourceId = default, TermCommitmentPreferences termCommitmentPreferences = default)
         {
             notificationPreferences ??= new ChangeTrackingList<NotificationPreference>();
 
-            return new OrderItemPreferences(
+            return new Preferences(
                 (notificationPreferences ?? new ChangeTrackingList<NotificationPreference>()).ToList(),
                 transportPreferencesPreferredShipmentType is null ? default : new TransportPreferences(transportPreferencesPreferredShipmentType.GetValueOrDefault(), default),
                 doubleEncryptionStatus is null ? default : new EncryptionPreferences(doubleEncryptionStatus, default),
@@ -402,20 +328,20 @@ namespace Azure.ResourceManager.EdgeOrder.Models
 
         /// <summary> Notification preference for a job stage. </summary>
         /// <param name="stageName"> Name of the stage. </param>
-        /// <param name="isNotificationRequired"> Notification is required or not. </param>
+        /// <param name="sendNotification"> Notification is required or not. </param>
         /// <returns> A new <see cref="Models.NotificationPreference"/> instance for mocking. </returns>
-        public static NotificationPreference NotificationPreference(NotificationStageName stageName = default, bool isNotificationRequired = default)
+        public static NotificationPreference NotificationPreference(NotificationStageName stageName = default, bool sendNotification = default)
         {
-            return new NotificationPreference(stageName, isNotificationRequired, default);
+            return new NotificationPreference(stageName, sendNotification, default);
         }
 
         /// <summary> Term Commitment preference received from customer. </summary>
         /// <param name="preferredTermCommitmentType"> Term Commitment Type. </param>
         /// <param name="preferredTermCommitmentDuration"> Customer preferred Term Duration. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderTermCommitmentPreferences"/> instance for mocking. </returns>
-        public static EdgeOrderTermCommitmentPreferences EdgeOrderTermCommitmentPreferences(EdgeOrderTermCommitmentType preferredTermCommitmentType = default, TimeSpan? preferredTermCommitmentDuration = default)
+        /// <returns> A new <see cref="Models.TermCommitmentPreferences"/> instance for mocking. </returns>
+        public static TermCommitmentPreferences TermCommitmentPreferences(TermCommitmentType preferredTermCommitmentType = default, TimeSpan? preferredTermCommitmentDuration = default)
         {
-            return new EdgeOrderTermCommitmentPreferences(preferredTermCommitmentType, preferredTermCommitmentDuration, default);
+            return new TermCommitmentPreferences(preferredTermCommitmentType, preferredTermCommitmentDuration, default);
         }
 
         /// <summary> Forward shipment details. </summary>
@@ -458,10 +384,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Address details for an order item. </summary>
         /// <param name="forwardAddress"> Customer address and contact details. </param>
         /// <param name="returnAddress"> Return shipping address. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemAddressDetails"/> instance for mocking. </returns>
-        public static EdgeOrderItemAddressDetails EdgeOrderItemAddressDetails(EdgeOrderItemAddressProperties forwardAddress = default, EdgeOrderItemAddressProperties returnAddress = default)
+        /// <returns> A new <see cref="Models.AddressDetails"/> instance for mocking. </returns>
+        public static AddressDetails AddressDetails(AddressProperties forwardAddress = default, AddressProperties returnAddress = default)
         {
-            return new EdgeOrderItemAddressDetails(forwardAddress, returnAddress, default);
+            return new AddressDetails(forwardAddress, returnAddress, default);
         }
 
         /// <summary> Msi identity details of the resource. </summary>
@@ -469,12 +395,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="principalId"> Service Principal Id backing the Msi. </param>
         /// <param name="tenantId"> Home Tenant Id. </param>
         /// <param name="userAssignedIdentities"> User Assigned Identities. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderResourceIdentity"/> instance for mocking. </returns>
-        public static EdgeOrderResourceIdentity EdgeOrderResourceIdentity(string @type = default, string principalId = default, string tenantId = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        /// <returns> A new <see cref="Models.ResourceIdentity"/> instance for mocking. </returns>
+        public static ResourceIdentity ResourceIdentity(string @type = default, string principalId = default, string tenantId = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
         {
             userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
 
-            return new EdgeOrderResourceIdentity(@type, principalId, tenantId, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
+            return new ResourceIdentity(@type, principalId, tenantId, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
         }
 
         /// <param name="forwardAddress"> Updates forward shipping address and contact details. </param>
@@ -483,39 +409,39 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="orderItemDetails"> Represents order item details. </param>
         /// <param name="tags"> The list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). </param>
         /// <param name="identity"> Msi identity of the resource. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemPatch"/> instance for mocking. </returns>
-        public static EdgeOrderItemPatch EdgeOrderItemPatch(EdgeOrderItemAddressProperties forwardAddress = default, OrderItemPreferences preferences = default, IEnumerable<string> notificationEmailList = default, EdgeOrderItemDetailsPatch orderItemDetails = default, IDictionary<string, string> tags = default, EdgeOrderResourceIdentity identity = default)
+        /// <returns> A new <see cref="Models.OrderItemResourcePatch"/> instance for mocking. </returns>
+        public static OrderItemResourcePatch OrderItemResourcePatch(AddressProperties forwardAddress = default, Preferences preferences = default, IEnumerable<string> notificationEmailList = default, OrderItemDetailsUpdateParameter orderItemDetails = default, IDictionary<string, string> tags = default, ResourceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeOrderItemPatch(forwardAddress is null && preferences is null && notificationEmailList is null && orderItemDetails is null ? default : new OrderItemUpdateProperties(forwardAddress, preferences, (notificationEmailList ?? new ChangeTrackingList<string>()).ToList(), orderItemDetails, default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
+            return new OrderItemResourcePatch(forwardAddress is null && preferences is null && notificationEmailList is null && orderItemDetails is null ? default : new OrderItemUpdateProperties(forwardAddress, preferences, (notificationEmailList ?? new ChangeTrackingList<string>()).ToList(), orderItemDetails, default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
         /// <param name="parentProvisioningDetails"> Device Provisioning Details for Parent. </param>
         /// <param name="siteId"> Unique Id, Identifying A Site. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemDetailsPatch"/> instance for mocking. </returns>
-        public static EdgeOrderItemDetailsPatch EdgeOrderItemDetailsPatch(EdgeOrderProvisioningDetails parentProvisioningDetails = default, Guid? siteId = default)
+        /// <returns> A new <see cref="Models.OrderItemDetailsUpdateParameter"/> instance for mocking. </returns>
+        public static OrderItemDetailsUpdateParameter OrderItemDetailsUpdateParameter(ProvisioningDetails parentProvisioningDetails = default, string siteId = default)
         {
-            return new EdgeOrderItemDetailsPatch(parentProvisioningDetails is null ? default : new ProductDetailsUpdateParameter(parentProvisioningDetails, default), siteId is null ? default : new SiteDetails(siteId.GetValueOrDefault(), default), default);
+            return new OrderItemDetailsUpdateParameter(parentProvisioningDetails is null ? default : new ProductDetailsUpdateParameter(parentProvisioningDetails, default), siteId is null ? default : new SiteDetails(siteId, default), default);
         }
 
         /// <summary> Reason for cancellation. </summary>
         /// <param name="reason"> Reason for cancellation. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemCancellationReason"/> instance for mocking. </returns>
-        public static EdgeOrderItemCancellationReason EdgeOrderItemCancellationReason(string reason = default)
+        /// <returns> A new <see cref="Models.CancellationReason"/> instance for mocking. </returns>
+        public static CancellationReason CancellationReason(string reason = default)
         {
-            return new EdgeOrderItemCancellationReason(reason, default);
+            return new CancellationReason(reason, default);
         }
 
         /// <summary> Return order item request body. </summary>
         /// <param name="returnAddress"> Customer return address. </param>
         /// <param name="returnReason"> Return Reason. </param>
         /// <param name="serviceTag"> Service tag (located on the bottom-right corner of the device). </param>
-        /// <param name="isShippingBoxRequired"> Shipping Box required. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemReturnContent"/> instance for mocking. </returns>
-        public static EdgeOrderItemReturnContent EdgeOrderItemReturnContent(EdgeOrderItemAddressProperties returnAddress = default, string returnReason = default, string serviceTag = default, bool? isShippingBoxRequired = default)
+        /// <param name="shippingBoxRequired"> Shipping Box required. </param>
+        /// <returns> A new <see cref="Models.ReturnOrderItemDetails"/> instance for mocking. </returns>
+        public static ReturnOrderItemDetails ReturnOrderItemDetails(AddressProperties returnAddress = default, string returnReason = default, string serviceTag = default, bool? shippingBoxRequired = default)
         {
-            return new EdgeOrderItemReturnContent(returnAddress, returnReason, serviceTag, isShippingBoxRequired, default);
+            return new ReturnOrderItemDetails(returnAddress, returnReason, serviceTag, shippingBoxRequired, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -526,15 +452,15 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="currentStage"> Order current status. </param>
         /// <param name="orderStageHistory"> Order status history. </param>
         /// <param name="orderMode"> Order mode. </param>
-        /// <returns> A new <see cref="EdgeOrder.EdgeOrderData"/> instance for mocking. </returns>
-        public static EdgeOrderData EdgeOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<ResourceIdentifier> orderItemIds = default, EdgeOrderStageDetails currentStage = default, IEnumerable<EdgeOrderStageDetails> orderStageHistory = default, EdgeOrderOrderMode? orderMode = default)
+        /// <returns> A new <see cref="EdgeOrder.OrderResourceData"/> instance for mocking. </returns>
+        public static OrderResourceData OrderResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> orderItemIds = default, StageDetails currentStage = default, IEnumerable<StageDetails> orderStageHistory = default, OrderMode? orderMode = default)
         {
-            return new EdgeOrderData(
+            return new OrderResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                orderItemIds is null && currentStage is null && orderStageHistory is null && orderMode is null ? default : new OrderProperties((orderItemIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), currentStage, (orderStageHistory ?? new ChangeTrackingList<EdgeOrderStageDetails>()).ToList(), orderMode, default),
+                orderItemIds is null && currentStage is null && orderStageHistory is null && orderMode is null ? default : new OrderProperties((orderItemIds ?? new ChangeTrackingList<string>()).ToList(), currentStage, (orderStageHistory ?? new ChangeTrackingList<StageDetails>()).ToList(), orderMode, default),
                 default);
         }
 
@@ -547,39 +473,15 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             return new ConfigurationsContent(configurationFilter, customerSubscriptionDetails, default);
         }
 
-        /// <summary> Configuration filters. </summary>
-        /// <param name="hierarchyInformation"> Product hierarchy information. </param>
-        /// <param name="filterableProperty"> Filters specific to product. </param>
-        /// <param name="childConfigurationFilter"> Filter to fetch specific child configurations that exist in the configuration. This must be passed to either fetch a list of specific child configurations, or all child configurations of specific types of child configurations. </param>
-        /// <returns> A new <see cref="Models.ConfigurationFilters"/> instance for mocking. </returns>
-        public static ConfigurationFilters ConfigurationFilters(HierarchyInformation hierarchyInformation = default, IEnumerable<FilterableProperty> filterableProperty = default, EdgeOrderChildConfigurationFilter childConfigurationFilter = default)
-        {
-            filterableProperty ??= new ChangeTrackingList<FilterableProperty>();
-
-            return new ConfigurationFilters(hierarchyInformation, (filterableProperty ?? new ChangeTrackingList<FilterableProperty>()).ToList(), childConfigurationFilter, default);
-        }
-
         /// <summary> Different types of filters supported and its values. </summary>
-        /// <param name="supportedFilterType"> Type of product filter. </param>
+        /// <param name="type"> Type of product filter. </param>
         /// <param name="supportedValues"> Values to be filtered. </param>
         /// <returns> A new <see cref="Models.FilterableProperty"/> instance for mocking. </returns>
-        public static FilterableProperty FilterableProperty(SupportedFilterType supportedFilterType = default, IEnumerable<string> supportedValues = default)
+        public static FilterableProperty FilterableProperty(SupportedFilterTypes @type = default, IEnumerable<string> supportedValues = default)
         {
             supportedValues ??= new ChangeTrackingList<string>();
 
-            return new FilterableProperty(supportedFilterType, (supportedValues ?? new ChangeTrackingList<string>()).ToList(), default);
-        }
-
-        /// <summary> Child configuration filter. </summary>
-        /// <param name="hierarchyInformations"> The list of child configuration hierarchy customer wants to filter for the given configuration. </param>
-        /// <param name="childConfigurationTypes"> Filter to fetch all child configurations belonging to the given list of configuration types. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderChildConfigurationFilter"/> instance for mocking. </returns>
-        public static EdgeOrderChildConfigurationFilter EdgeOrderChildConfigurationFilter(IEnumerable<HierarchyInformation> hierarchyInformations = default, IEnumerable<EdgeOrderChildConfigurationType> childConfigurationTypes = default)
-        {
-            hierarchyInformations ??= new ChangeTrackingList<HierarchyInformation>();
-            childConfigurationTypes ??= new ChangeTrackingList<EdgeOrderChildConfigurationType>();
-
-            return new EdgeOrderChildConfigurationFilter((hierarchyInformations ?? new ChangeTrackingList<HierarchyInformation>()).ToList(), (childConfigurationTypes ?? new ChangeTrackingList<EdgeOrderChildConfigurationType>()).ToList(), default);
+            return new FilterableProperty(@type, (supportedValues ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Holds Customer subscription details. Clients can display available products to unregistered customers by explicitly passing subscription details. </summary>
@@ -617,34 +519,34 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="childConfigurationTypes"> Different types of child configurations which exist for this configuration, these can be used to populate the child configuration filter. </param>
         /// <param name="groupedChildConfigurations"> Child configurations present for the configuration after applying child configuration filter, grouped by the category name of the child configuration. </param>
         /// <param name="supportedTermCommitmentDurations"> The Term Commitment Durations that are supported for a configuration. </param>
-        /// <returns> A new <see cref="Models.ProductConfiguration"/> instance for mocking. </returns>
-        public static ProductConfiguration ProductConfiguration(string displayName = default, ProductDescription description = default, IEnumerable<EdgeOrderProductImageInformation> imageInformation = default, EdgeOrderProductCostInformation costInformation = default, ProductAvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, EdgeOrderFulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<ProductSpecification> specifications = default, ProductDimensions dimensions = default, EdgeOrderProvisioningSupport? provisioningSupport = default, IEnumerable<EdgeOrderChildConfigurationType> childConfigurationTypes = default, IEnumerable<EdgeOrderGroupedChildConfigurations> groupedChildConfigurations = default, IEnumerable<TimeSpan> supportedTermCommitmentDurations = default)
+        /// <returns> A new <see cref="Models.Configuration"/> instance for mocking. </returns>
+        public static Configuration Configuration(string displayName = default, Description description = default, IEnumerable<ImageInformation> imageInformation = default, CostInformation costInformation = default, AvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, FulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<Specification> specifications = default, Dimensions dimensions = default, ProvisioningSupport? provisioningSupport = default, IEnumerable<ChildConfigurationType> childConfigurationTypes = default, IEnumerable<GroupedChildConfigurations> groupedChildConfigurations = default, IEnumerable<TimeSpan> supportedTermCommitmentDurations = default)
         {
-            return new ProductConfiguration(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && specifications is null && dimensions is null && provisioningSupport is null && childConfigurationTypes is null && groupedChildConfigurations is null && supportedTermCommitmentDurations is null ? default : new ConfigurationProperties(
+            return new Configuration(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && specifications is null && dimensions is null && provisioningSupport is null && childConfigurationTypes is null && groupedChildConfigurations is null && supportedTermCommitmentDurations is null ? default : new ConfigurationProperties(
                 displayName,
                 description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
+                (imageInformation ?? new ChangeTrackingList<ImageInformation>()).ToList(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
                 fulfilledBy,
                 default,
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (specifications ?? new ChangeTrackingList<ProductSpecification>()).ToList(),
+                (specifications ?? new ChangeTrackingList<Specification>()).ToList(),
                 dimensions,
                 provisioningSupport,
-                (childConfigurationTypes ?? new ChangeTrackingList<EdgeOrderChildConfigurationType>()).ToList(),
-                (groupedChildConfigurations ?? new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>()).ToList(),
+                (childConfigurationTypes ?? new ChangeTrackingList<ChildConfigurationType>()).ToList(),
+                (groupedChildConfigurations ?? new ChangeTrackingList<GroupedChildConfigurations>()).ToList(),
                 (supportedTermCommitmentDurations ?? new ChangeTrackingList<TimeSpan>()).ToList()), default);
         }
 
         /// <summary> Specification of the configurations. </summary>
         /// <param name="name"> Name of the specification. </param>
         /// <param name="value"> Value of the specification. </param>
-        /// <returns> A new <see cref="Models.ProductSpecification"/> instance for mocking. </returns>
-        public static ProductSpecification ProductSpecification(string name = default, string value = default)
+        /// <returns> A new <see cref="Models.Specification"/> instance for mocking. </returns>
+        public static Specification Specification(string name = default, string value = default)
         {
-            return new ProductSpecification(name, value, default);
+            return new Specification(name, value, default);
         }
 
         /// <summary> Dimensions of a configuration. </summary>
@@ -655,10 +557,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="weight"> Weight of the device. </param>
         /// <param name="depth"> Depth of the device. </param>
         /// <param name="weightUnit"> Unit for the dimensions of weight. </param>
-        /// <returns> A new <see cref="Models.ProductDimensions"/> instance for mocking. </returns>
-        public static ProductDimensions ProductDimensions(double? length = default, double? height = default, double? width = default, ProductLengthHeightWidthUnit? lengthHeightUnit = default, double? weight = default, double? depth = default, ProductWeightMeasurementUnit? weightUnit = default)
+        /// <returns> A new <see cref="Models.Dimensions"/> instance for mocking. </returns>
+        public static Dimensions Dimensions(double? length = default, double? height = default, double? width = default, LengthHeightUnit? lengthHeightUnit = default, double? weight = default, double? depth = default, WeightMeasurementUnit? weightUnit = default)
         {
-            return new ProductDimensions(
+            return new Dimensions(
                 length,
                 height,
                 width,
@@ -672,12 +574,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Grouped child configuration object. </summary>
         /// <param name="categoryInformation"> Category information. </param>
         /// <param name="childConfigurations"> List of child configurations. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderGroupedChildConfigurations"/> instance for mocking. </returns>
-        public static EdgeOrderGroupedChildConfigurations EdgeOrderGroupedChildConfigurations(EdgeOrderCategoryInformation categoryInformation = default, IEnumerable<EdgeOrderChildConfiguration> childConfigurations = default)
+        /// <returns> A new <see cref="Models.GroupedChildConfigurations"/> instance for mocking. </returns>
+        public static GroupedChildConfigurations GroupedChildConfigurations(CategoryInformation categoryInformation = default, IEnumerable<ChildConfiguration> childConfigurations = default)
         {
-            childConfigurations ??= new ChangeTrackingList<EdgeOrderChildConfiguration>();
+            childConfigurations ??= new ChangeTrackingList<ChildConfiguration>();
 
-            return new EdgeOrderGroupedChildConfigurations(categoryInformation, (childConfigurations ?? new ChangeTrackingList<EdgeOrderChildConfiguration>()).ToList(), default);
+            return new GroupedChildConfigurations(categoryInformation, (childConfigurations ?? new ChangeTrackingList<ChildConfiguration>()).ToList(), default);
         }
 
         /// <summary> Category related properties of a child configuration. </summary>
@@ -685,21 +587,21 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="categoryDisplayName"> Category display name of the child configuration. </param>
         /// <param name="description"> Description text for the category. </param>
         /// <param name="links"> Links for the category. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderCategoryInformation"/> instance for mocking. </returns>
-        public static EdgeOrderCategoryInformation EdgeOrderCategoryInformation(string categoryName = default, string categoryDisplayName = default, string description = default, IEnumerable<ProductLink> links = default)
+        /// <returns> A new <see cref="Models.CategoryInformation"/> instance for mocking. </returns>
+        public static CategoryInformation CategoryInformation(string categoryName = default, string categoryDisplayName = default, string description = default, IEnumerable<Link> links = default)
         {
-            links ??= new ChangeTrackingList<ProductLink>();
+            links ??= new ChangeTrackingList<Link>();
 
-            return new EdgeOrderCategoryInformation(categoryName, categoryDisplayName, description, (links ?? new ChangeTrackingList<ProductLink>()).ToList(), default);
+            return new CategoryInformation(categoryName, categoryDisplayName, description, (links ?? new ChangeTrackingList<Link>()).ToList(), default);
         }
 
         /// <summary> Returns link related to the product. </summary>
         /// <param name="linkType"> Type of link. </param>
         /// <param name="linkUri"> Url of the link. </param>
-        /// <returns> A new <see cref="Models.ProductLink"/> instance for mocking. </returns>
-        public static ProductLink ProductLink(ProductLinkType? linkType = default, Uri linkUri = default)
+        /// <returns> A new <see cref="Models.Link"/> instance for mocking. </returns>
+        public static Link Link(LinkType? linkType = default, string linkUri = default)
         {
-            return new ProductLink(linkType, linkUri, default);
+            return new Link(linkType, linkUri, default);
         }
 
         /// <param name="childConfigurationType"> Child configuration type. </param>
@@ -720,24 +622,24 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="availabilityInformation"> Availability information of the product system. </param>
         /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
         /// <param name="fulfilledBy"> The entity responsible for fulfillment of the item at the given hierarchy level. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderChildConfiguration"/> instance for mocking. </returns>
-        public static EdgeOrderChildConfiguration EdgeOrderChildConfiguration(EdgeOrderChildConfigurationType? childConfigurationType = default, bool? isPartOfBaseConfiguration = default, int? minimumQuantity = default, int? maximumQuantity = default, IEnumerable<ProductSpecification> specifications = default, ProductDimensions dimensions = default, EdgeOrderProvisioningSupport? provisioningSupport = default, IEnumerable<EdgeOrderChildConfigurationType> childConfigurationTypes = default, IEnumerable<EdgeOrderGroupedChildConfigurations> groupedChildConfigurations = default, IEnumerable<TimeSpan> supportedTermCommitmentDurations = default, IEnumerable<FilterableProperty> filterableProperties = default, string displayName = default, ProductDescription description = default, IEnumerable<EdgeOrderProductImageInformation> imageInformation = default, EdgeOrderProductCostInformation costInformation = default, ProductAvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, EdgeOrderFulfillmentType? fulfilledBy = default)
+        /// <returns> A new <see cref="Models.ChildConfiguration"/> instance for mocking. </returns>
+        public static ChildConfiguration ChildConfiguration(ChildConfigurationType? childConfigurationType = default, bool? isPartOfBaseConfiguration = default, int? minimumQuantity = default, int? maximumQuantity = default, IEnumerable<Specification> specifications = default, Dimensions dimensions = default, ProvisioningSupport? provisioningSupport = default, IEnumerable<ChildConfigurationType> childConfigurationTypes = default, IEnumerable<GroupedChildConfigurations> groupedChildConfigurations = default, IEnumerable<TimeSpan> supportedTermCommitmentDurations = default, IEnumerable<FilterableProperty> filterableProperties = default, string displayName = default, Description description = default, IEnumerable<ImageInformation> imageInformation = default, CostInformation costInformation = default, AvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, FulfillmentType? fulfilledBy = default)
         {
-            return new EdgeOrderChildConfiguration(childConfigurationType is null && isPartOfBaseConfiguration is null && minimumQuantity is null && maximumQuantity is null && specifications is null && dimensions is null && provisioningSupport is null && childConfigurationTypes is null && groupedChildConfigurations is null && supportedTermCommitmentDurations is null && filterableProperties is null && displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null ? default : new ChildConfigurationProperties(
+            return new ChildConfiguration(childConfigurationType is null && isPartOfBaseConfiguration is null && minimumQuantity is null && maximumQuantity is null && specifications is null && dimensions is null && provisioningSupport is null && childConfigurationTypes is null && groupedChildConfigurations is null && supportedTermCommitmentDurations is null && filterableProperties is null && displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null ? default : new ChildConfigurationProperties(
                 childConfigurationType,
                 isPartOfBaseConfiguration,
                 minimumQuantity,
                 maximumQuantity,
-                (specifications ?? new ChangeTrackingList<ProductSpecification>()).ToList(),
+                (specifications ?? new ChangeTrackingList<Specification>()).ToList(),
                 dimensions,
                 provisioningSupport,
-                (childConfigurationTypes ?? new ChangeTrackingList<EdgeOrderChildConfigurationType>()).ToList(),
-                (groupedChildConfigurations ?? new ChangeTrackingList<EdgeOrderGroupedChildConfigurations>()).ToList(),
+                (childConfigurationTypes ?? new ChangeTrackingList<ChildConfigurationType>()).ToList(),
+                (groupedChildConfigurations ?? new ChangeTrackingList<GroupedChildConfigurations>()).ToList(),
                 (supportedTermCommitmentDurations ?? new ChangeTrackingList<TimeSpan>()).ToList(),
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
                 displayName,
                 description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
+                (imageInformation ?? new ChangeTrackingList<ImageInformation>()).ToList(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
@@ -752,41 +654,41 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="keywords"> Keywords for the product system. </param>
         /// <param name="attributes"> Attributes for the product system. </param>
         /// <param name="links"> Links for the product system. </param>
-        /// <returns> A new <see cref="Models.ProductDescription"/> instance for mocking. </returns>
-        public static ProductDescription ProductDescription(ProductDescriptionType? descriptionType = default, string shortDescription = default, string longDescription = default, IEnumerable<string> keywords = default, IEnumerable<string> attributes = default, IEnumerable<ProductLink> links = default)
+        /// <returns> A new <see cref="Models.Description"/> instance for mocking. </returns>
+        public static Description Description(DescriptionType? descriptionType = default, string shortDescription = default, string longDescription = default, IEnumerable<string> keywords = default, IEnumerable<string> attributes = default, IEnumerable<Link> links = default)
         {
             keywords ??= new ChangeTrackingList<string>();
             attributes ??= new ChangeTrackingList<string>();
-            links ??= new ChangeTrackingList<ProductLink>();
+            links ??= new ChangeTrackingList<Link>();
 
-            return new ProductDescription(
+            return new Description(
                 descriptionType,
                 shortDescription,
                 longDescription,
                 (keywords ?? new ChangeTrackingList<string>()).ToList(),
                 (attributes ?? new ChangeTrackingList<string>()).ToList(),
-                (links ?? new ChangeTrackingList<ProductLink>()).ToList(),
+                (links ?? new ChangeTrackingList<Link>()).ToList(),
                 default);
         }
 
         /// <summary> Image for the product. </summary>
         /// <param name="imageType"> Type of the image. </param>
         /// <param name="imageUri"> Url of the image. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductImageInformation"/> instance for mocking. </returns>
-        public static EdgeOrderProductImageInformation EdgeOrderProductImageInformation(EdgeOrderProductImageType? imageType = default, Uri imageUri = default)
+        /// <returns> A new <see cref="Models.ImageInformation"/> instance for mocking. </returns>
+        public static ImageInformation ImageInformation(ImageType? imageType = default, string imageUri = default)
         {
-            return new EdgeOrderProductImageInformation(imageType, imageUri, default);
+            return new ImageInformation(imageType, imageUri, default);
         }
 
         /// <summary> Cost information for the product system. </summary>
         /// <param name="billingMeterDetails"> Details on the various billing aspects for the product system. </param>
         /// <param name="billingInfoUri"> Default url to display billing information. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductCostInformation"/> instance for mocking. </returns>
-        public static EdgeOrderProductCostInformation EdgeOrderProductCostInformation(IEnumerable<EdgeOrderProductBillingMeterDetails> billingMeterDetails = default, Uri billingInfoUri = default)
+        /// <returns> A new <see cref="Models.CostInformation"/> instance for mocking. </returns>
+        public static CostInformation CostInformation(IEnumerable<BillingMeterDetails> billingMeterDetails = default, string billingInfoUri = default)
         {
-            billingMeterDetails ??= new ChangeTrackingList<EdgeOrderProductBillingMeterDetails>();
+            billingMeterDetails ??= new ChangeTrackingList<BillingMeterDetails>();
 
-            return new EdgeOrderProductCostInformation((billingMeterDetails ?? new ChangeTrackingList<EdgeOrderProductBillingMeterDetails>()).ToList(), billingInfoUri, default);
+            return new CostInformation((billingMeterDetails ?? new ChangeTrackingList<BillingMeterDetails>()).ToList(), billingInfoUri, default);
         }
 
         /// <summary> Holds billing meter details for each type of billing. </summary>
@@ -795,10 +697,10 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="meteringType"> Represents Metering type (eg one-time or recurrent). </param>
         /// <param name="frequency"> Frequency of recurrence. </param>
         /// <param name="termTypeDetails"> Represent Term Type details. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductBillingMeterDetails"/> instance for mocking. </returns>
-        public static EdgeOrderProductBillingMeterDetails EdgeOrderProductBillingMeterDetails(string name = default, EdgeOrderProductMeterDetails meterDetails = default, EdgeOrderProductMeteringType? meteringType = default, string frequency = default, EdgeOrderTermTypeDetails termTypeDetails = default)
+        /// <returns> A new <see cref="Models.BillingMeterDetails"/> instance for mocking. </returns>
+        public static BillingMeterDetails BillingMeterDetails(string name = default, MeterDetails meterDetails = default, MeteringType? meteringType = default, string frequency = default, TermTypeDetails termTypeDetails = default)
         {
-            return new EdgeOrderProductBillingMeterDetails(
+            return new BillingMeterDetails(
                 name,
                 meterDetails,
                 meteringType,
@@ -814,8 +716,8 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="billingType"> Represents billing type. </param>
         /// <param name="multiplier"> Billing unit applicable for Pav2 billing. </param>
         /// <param name="chargingType"> Charging type. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductMeterDetails"/> instance for mocking. </returns>
-        public static EdgeOrderProductMeterDetails EdgeOrderProductMeterDetails(string billingType = default, double? multiplier = default, EdgeOrderProductChargingType? chargingType = default)
+        /// <returns> A new <see cref="Models.MeterDetails"/> instance for mocking. </returns>
+        public static MeterDetails MeterDetails(string billingType = default, double? multiplier = default, ChargingType? chargingType = default)
         {
             return new UnknownMeterDetails(billingType is null ? default : new BillingType(billingType), multiplier, chargingType, default);
         }
@@ -825,7 +727,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="chargingType"> Charging type. </param>
         /// <param name="meterGuid"> Validation status of requested data center and transport. </param>
         /// <returns> A new <see cref="Models.Pav2MeterDetails"/> instance for mocking. </returns>
-        public static Pav2MeterDetails Pav2MeterDetails(double? multiplier = default, EdgeOrderProductChargingType? chargingType = default, Guid? meterGuid = default)
+        public static Pav2MeterDetails Pav2MeterDetails(double? multiplier = default, ChargingType? chargingType = default, Guid? meterGuid = default)
         {
             return new Pav2MeterDetails(BillingType.Pav2, multiplier, chargingType, default, meterGuid);
         }
@@ -837,7 +739,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="skuId"> Sku Id. </param>
         /// <param name="termId"> Term Id. </param>
         /// <returns> A new <see cref="Models.PurchaseMeterDetails"/> instance for mocking. </returns>
-        public static PurchaseMeterDetails PurchaseMeterDetails(double? multiplier = default, EdgeOrderProductChargingType? chargingType = default, string productId = default, string skuId = default, string termId = default)
+        public static PurchaseMeterDetails PurchaseMeterDetails(double? multiplier = default, ChargingType? chargingType = default, string productId = default, string skuId = default, string termId = default)
         {
             return new PurchaseMeterDetails(
                 BillingType.Purchase,
@@ -852,20 +754,20 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Holds details about term type and duration. </summary>
         /// <param name="termType"> Term Commitment Type. </param>
         /// <param name="termTypeDuration"> Duration for the term type. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderTermTypeDetails"/> instance for mocking. </returns>
-        public static EdgeOrderTermTypeDetails EdgeOrderTermTypeDetails(EdgeOrderTermCommitmentType termType = default, TimeSpan termTypeDuration = default)
+        /// <returns> A new <see cref="Models.TermTypeDetails"/> instance for mocking. </returns>
+        public static TermTypeDetails TermTypeDetails(TermCommitmentType termType = default, TimeSpan termTypeDuration = default)
         {
-            return new EdgeOrderTermTypeDetails(termType, termTypeDuration, default);
+            return new TermTypeDetails(termType, termTypeDuration, default);
         }
 
         /// <summary> Availability information of a product system. </summary>
         /// <param name="availabilityStage"> Current availability stage of the product. </param>
         /// <param name="disabledReason"> Reason why the product is disabled. </param>
         /// <param name="disabledReasonMessage"> Message for why the product is disabled. </param>
-        /// <returns> A new <see cref="Models.ProductAvailabilityInformation"/> instance for mocking. </returns>
-        public static ProductAvailabilityInformation ProductAvailabilityInformation(ProductAvailabilityStage? availabilityStage = default, ProductDisabledReason? disabledReason = default, string disabledReasonMessage = default)
+        /// <returns> A new <see cref="Models.AvailabilityInformation"/> instance for mocking. </returns>
+        public static AvailabilityInformation AvailabilityInformation(AvailabilityStage? availabilityStage = default, DisabledReason? disabledReason = default, string disabledReasonMessage = default)
         {
-            return new ProductAvailabilityInformation(availabilityStage, disabledReason, disabledReasonMessage, default);
+            return new AvailabilityInformation(availabilityStage, disabledReason, disabledReasonMessage, default);
         }
 
         /// <summary> The filters for showing the product families. </summary>
@@ -888,14 +790,14 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="fulfilledBy"> The entity responsible for fulfillment of the item at the given hierarchy level. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="productLines"> List of product lines supported in the product family. </param>
-        /// <param name="resourceProviderDetailsList"> Contains details related to resource provider. </param>
+        /// <param name="resourceProviderDetails"> Contains details related to resource provider. </param>
         /// <returns> A new <see cref="Models.ProductFamily"/> instance for mocking. </returns>
-        public static ProductFamily ProductFamily(string displayName = default, ProductDescription description = default, IEnumerable<EdgeOrderProductImageInformation> imageInformation = default, EdgeOrderProductCostInformation costInformation = default, ProductAvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, EdgeOrderFulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<ProductLine> productLines = default, IEnumerable<ResourceProviderDetails> resourceProviderDetailsList = default)
+        public static ProductFamily ProductFamily(string displayName = default, Description description = default, IEnumerable<ImageInformation> imageInformation = default, CostInformation costInformation = default, AvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, FulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<ProductLine> productLines = default, IEnumerable<ResourceProviderDetails> resourceProviderDetails = default)
         {
-            return new ProductFamily(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && productLines is null && resourceProviderDetailsList is null ? default : new ProductFamilyProperties(
+            return new ProductFamily(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && productLines is null && resourceProviderDetails is null ? default : new ProductFamilyProperties(
                 displayName,
                 description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
+                (imageInformation ?? new ChangeTrackingList<ImageInformation>()).ToList(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
@@ -903,7 +805,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 default,
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
                 (productLines ?? new ChangeTrackingList<ProductLine>()).ToList(),
-                (resourceProviderDetailsList ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList()), default);
+                (resourceProviderDetails ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList()), default);
         }
 
         /// <param name="displayName"> Display Name for the product system. </param>
@@ -916,19 +818,19 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="products"> List of products in the product line. </param>
         /// <returns> A new <see cref="Models.ProductLine"/> instance for mocking. </returns>
-        public static ProductLine ProductLine(string displayName = default, ProductDescription description = default, IEnumerable<EdgeOrderProductImageInformation> imageInformation = default, EdgeOrderProductCostInformation costInformation = default, ProductAvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, EdgeOrderFulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<EdgeOrderProduct> products = default)
+        public static ProductLine ProductLine(string displayName = default, Description description = default, IEnumerable<ImageInformation> imageInformation = default, CostInformation costInformation = default, AvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, FulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<Product> products = default)
         {
             return new ProductLine(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && products is null ? default : new ProductLineProperties(
                 displayName,
                 description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
+                (imageInformation ?? new ChangeTrackingList<ImageInformation>()).ToList(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
                 fulfilledBy,
                 default,
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (products ?? new ChangeTrackingList<EdgeOrderProduct>()).ToList()), default);
+                (products ?? new ChangeTrackingList<Product>()).ToList()), default);
         }
 
         /// <param name="displayName"> Display Name for the product system. </param>
@@ -940,20 +842,31 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="fulfilledBy"> The entity responsible for fulfillment of the item at the given hierarchy level. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="configurations"> List of configurations for the product. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProduct"/> instance for mocking. </returns>
-        public static EdgeOrderProduct EdgeOrderProduct(string displayName = default, ProductDescription description = default, IEnumerable<EdgeOrderProductImageInformation> imageInformation = default, EdgeOrderProductCostInformation costInformation = default, ProductAvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, EdgeOrderFulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<ProductConfiguration> configurations = default)
+        /// <returns> A new <see cref="Models.Product"/> instance for mocking. </returns>
+        public static Product Product(string displayName = default, Description description = default, IEnumerable<ImageInformation> imageInformation = default, CostInformation costInformation = default, AvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, FulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<Configuration> configurations = default)
         {
-            return new EdgeOrderProduct(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && configurations is null ? default : new ProductProperties(
+            return new Product(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && configurations is null ? default : new ProductProperties(
                 displayName,
                 description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
+                (imageInformation ?? new ChangeTrackingList<ImageInformation>()).ToList(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
                 fulfilledBy,
                 default,
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (configurations ?? new ChangeTrackingList<ProductConfiguration>()).ToList()), default);
+                (configurations ?? new ChangeTrackingList<Configuration>()).ToList()), default);
+        }
+
+        /// <summary> Holds details about product family metadata. </summary>
+        /// <param name="value"> The ProductFamiliesMetadataDetails items on this page. </param>
+        /// <param name="nextLink"> The link to the next page of items. </param>
+        /// <returns> A new <see cref="Models.ProductFamiliesMetadata"/> instance for mocking. </returns>
+        public static ProductFamiliesMetadata ProductFamiliesMetadata(IEnumerable<ProductFamiliesMetadataDetails> value = default, Uri nextLink = default)
+        {
+            value ??= new ChangeTrackingList<ProductFamiliesMetadataDetails>();
+
+            return new ProductFamiliesMetadata((value ?? new ChangeTrackingList<ProductFamiliesMetadataDetails>()).ToList(), nextLink, default);
         }
 
         /// <param name="displayName"> Display Name for the product system. </param>
@@ -965,14 +878,14 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <param name="fulfilledBy"> The entity responsible for fulfillment of the item at the given hierarchy level. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="productLines"> List of product lines supported in the product family. </param>
-        /// <param name="resourceProviderDetailsList"> Contains details related to resource provider. </param>
-        /// <returns> A new <see cref="Models.ProductFamiliesMetadata"/> instance for mocking. </returns>
-        public static ProductFamiliesMetadata ProductFamiliesMetadata(string displayName = default, ProductDescription description = default, IEnumerable<EdgeOrderProductImageInformation> imageInformation = default, EdgeOrderProductCostInformation costInformation = default, ProductAvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, EdgeOrderFulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<ProductLine> productLines = default, IEnumerable<ResourceProviderDetails> resourceProviderDetailsList = default)
+        /// <param name="resourceProviderDetails"> Contains details related to resource provider. </param>
+        /// <returns> A new <see cref="Models.ProductFamiliesMetadataDetails"/> instance for mocking. </returns>
+        public static ProductFamiliesMetadataDetails ProductFamiliesMetadataDetails(string displayName = default, Description description = default, IEnumerable<ImageInformation> imageInformation = default, CostInformation costInformation = default, AvailabilityInformation availabilityInformation = default, HierarchyInformation hierarchyInformation = default, FulfillmentType? fulfilledBy = default, IEnumerable<FilterableProperty> filterableProperties = default, IEnumerable<ProductLine> productLines = default, IEnumerable<ResourceProviderDetails> resourceProviderDetails = default)
         {
-            return new ProductFamiliesMetadata(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && productLines is null && resourceProviderDetailsList is null ? default : new ProductFamilyProperties(
+            return new ProductFamiliesMetadataDetails(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && fulfilledBy is null && filterableProperties is null && productLines is null && resourceProviderDetails is null ? default : new ProductFamilyProperties(
                 displayName,
                 description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
+                (imageInformation ?? new ChangeTrackingList<ImageInformation>()).ToList(),
                 costInformation,
                 availabilityInformation,
                 hierarchyInformation,
@@ -980,63 +893,130 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 default,
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
                 (productLines ?? new ChangeTrackingList<ProductLine>()).ToList(),
-                (resourceProviderDetailsList ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList()), default);
+                (resourceProviderDetails ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList()), default);
         }
 
-        /// <summary> Address Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="shippingAddress"> Shipping details for the address. </param>
-        /// <param name="contactDetails"> Contact details for the address. </param>
-        /// <param name="addressValidationStatus"> Status of address validation. </param>
-        /// <returns> A new <see cref="EdgeOrder.EdgeOrderAddressData"/> instance for mocking. </returns>
+        /// <summary> Different types of filters supported and its values. </summary>
+        /// <param name="supportedFilterType"></param>
+        /// <param name="supportedValues"> Values to be filtered. </param>
+        /// <returns> A new <see cref="Models.FilterableProperty"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderAddressData EdgeOrderAddressData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeOrderShippingAddress shippingAddress, EdgeOrderAddressContactDetails contactDetails, EdgeOrderAddressValidationStatus? addressValidationStatus)
+        public static FilterableProperty FilterableProperty(SupportedFilterType supportedFilterType, IEnumerable<string> supportedValues)
         {
-            return new EdgeOrderAddressData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                shippingAddress is null && contactDetails is null && addressValidationStatus is null ? default : new EdgeOrderItemAddressProperties(
-                    default,
-                    shippingAddress,
-                    contactDetails,
-                    addressValidationStatus,
-                    default,
-                    default),
-                default);
+            return new FilterableProperty(default, (supportedValues ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <summary> Address Properties. </summary>
-        /// <param name="shippingAddress"> Shipping details for the address. </param>
-        /// <param name="contactDetails"> Contact details for the address. </param>
-        /// <param name="addressValidationStatus"> Status of address validation. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemAddressProperties"/> instance for mocking. </returns>
+        /// <summary> Billing type PAV2 meter details. </summary>
+        /// <param name="multiplier"> Billing unit applicable for Pav2 billing. </param>
+        /// <param name="chargingType"></param>
+        /// <param name="meterGuid"> Validation status of requested data center and transport. </param>
+        /// <returns> A new <see cref="Models.Pav2MeterDetails"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderItemAddressProperties EdgeOrderItemAddressProperties(EdgeOrderShippingAddress shippingAddress, EdgeOrderAddressContactDetails contactDetails, EdgeOrderAddressValidationStatus? addressValidationStatus)
+        public static Pav2MeterDetails Pav2MeterDetails(double? multiplier, EdgeOrderProductChargingType? chargingType, Guid? meterGuid)
         {
-            return new EdgeOrderItemAddressProperties(
+            return new Pav2MeterDetails(BillingType.Pav2, multiplier, default, default, meterGuid);
+        }
+
+        /// <summary> Billing type Purchase meter details. </summary>
+        /// <param name="multiplier"> Billing unit applicable for Pav2 billing. </param>
+        /// <param name="chargingType"></param>
+        /// <param name="productId"> Product Id. </param>
+        /// <param name="skuId"> Sku Id. </param>
+        /// <param name="termId"> Term Id. </param>
+        /// <returns> A new <see cref="Models.PurchaseMeterDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static PurchaseMeterDetails PurchaseMeterDetails(double? multiplier, EdgeOrderProductChargingType? chargingType, string productId, string skuId, string termId)
+        {
+            return new PurchaseMeterDetails(
+                BillingType.Purchase,
+                multiplier,
                 default,
-                shippingAddress,
-                contactDetails,
-                addressValidationStatus,
                 default,
-                default);
+                productId,
+                skuId,
+                termId);
         }
 
         /// <summary> Product Family. </summary>
         /// <param name="displayName"> Display Name for the product system. </param>
-        /// <param name="description"> Description related to the product system. </param>
-        /// <param name="imageInformation"> Image information for the product system. </param>
-        /// <param name="costInformation"> Cost information for the product system. </param>
-        /// <param name="availabilityInformation"> Availability information of the product system. </param>
+        /// <param name="description"></param>
+        /// <param name="imageInformation"></param>
+        /// <param name="costInformation"></param>
+        /// <param name="availabilityInformation"></param>
+        /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
+        /// <param name="fulfilledBy"></param>
+        /// <param name="filterableProperties"> List of filters supported for a product. </param>
+        /// <param name="productLines"> List of product lines supported in the product family. </param>
+        /// <param name="resourceProviderDetailsList"></param>
+        /// <returns> A new <see cref="Models.ProductFamily"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProductFamily ProductFamily(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<ProductLine> productLines, IEnumerable<ResourceProviderDetails> resourceProviderDetailsList)
+        {
+            return new ProductFamily(displayName is null && hierarchyInformation is null && filterableProperties is null && productLines is null ? default : new ProductFamilyProperties(
+                displayName,
+                default,
+                default,
+                default,
+                default,
+                hierarchyInformation,
+                default,
+                default,
+                (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
+                (productLines ?? new ChangeTrackingList<ProductLine>()).ToList(),
+                default), default);
+        }
+
+        /// <summary> Product line. </summary>
+        /// <param name="displayName"> Display Name for the product system. </param>
+        /// <param name="description"></param>
+        /// <param name="imageInformation"></param>
+        /// <param name="costInformation"></param>
+        /// <param name="availabilityInformation"></param>
+        /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
+        /// <param name="fulfilledBy"></param>
+        /// <param name="filterableProperties"> List of filters supported for a product. </param>
+        /// <param name="products"></param>
+        /// <returns> A new <see cref="Models.ProductLine"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProductLine ProductLine(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<EdgeOrderProduct> products)
+        {
+            return new ProductLine(displayName is null && hierarchyInformation is null && filterableProperties is null ? default : new ProductLineProperties(
+                displayName,
+                default,
+                default,
+                default,
+                default,
+                hierarchyInformation,
+                default,
+                default,
+                (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
+                default), default);
+        }
+
+        /// <summary> Holds details about product family metadata. </summary>
+        /// <param name="displayName"></param>
+        /// <param name="description"></param>
+        /// <param name="imageInformation"></param>
+        /// <param name="costInformation"></param>
+        /// <param name="availabilityInformation"></param>
+        /// <param name="hierarchyInformation"></param>
+        /// <param name="fulfilledBy"></param>
+        /// <param name="filterableProperties"></param>
+        /// <param name="productLines"></param>
+        /// <param name="resourceProviderDetailsList"></param>
+        /// <returns> A new <see cref="Models.ProductFamiliesMetadata"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ProductFamiliesMetadata ProductFamiliesMetadata(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, EdgeOrderFulfillmentType? fulfilledBy, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<ProductLine> productLines, IEnumerable<ResourceProviderDetails> resourceProviderDetailsList)
+        {
+            return new ProductFamiliesMetadata(default, default, default);
+        }
+
+        /// <summary> Product Family. </summary>
+        /// <param name="displayName"> Display Name for the product system. </param>
+        /// <param name="description"></param>
+        /// <param name="imageInformation"></param>
+        /// <param name="costInformation"></param>
+        /// <param name="availabilityInformation"></param>
         /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
         /// <param name="productLines"> List of product lines supported in the product family. </param>
@@ -1045,12 +1025,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ProductFamily ProductFamily(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<ProductLine> productLines, IEnumerable<ResourceProviderDetails> resourceProviderDetails)
         {
-            return new ProductFamily(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && filterableProperties is null && productLines is null && resourceProviderDetails is null ? default : new ProductFamilyProperties(
+            return new ProductFamily(displayName is null && hierarchyInformation is null && filterableProperties is null && productLines is null && resourceProviderDetails is null ? default : new ProductFamilyProperties(
                 displayName,
-                description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
-                costInformation,
-                availabilityInformation,
+                default,
+                default,
+                default,
+                default,
                 hierarchyInformation,
                 default,
                 default,
@@ -1061,238 +1041,45 @@ namespace Azure.ResourceManager.EdgeOrder.Models
 
         /// <summary> Product line. </summary>
         /// <param name="displayName"> Display Name for the product system. </param>
-        /// <param name="description"> Description related to the product system. </param>
-        /// <param name="imageInformation"> Image information for the product system. </param>
-        /// <param name="costInformation"> Cost information for the product system. </param>
-        /// <param name="availabilityInformation"> Availability information of the product system. </param>
+        /// <param name="description"></param>
+        /// <param name="imageInformation"></param>
+        /// <param name="costInformation"></param>
+        /// <param name="availabilityInformation"></param>
         /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
         /// <param name="filterableProperties"> List of filters supported for a product. </param>
-        /// <param name="products"> List of products in the product line. </param>
+        /// <param name="products"></param>
         /// <returns> A new <see cref="Models.ProductLine"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ProductLine ProductLine(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<EdgeOrderProduct> products)
         {
-            return new ProductLine(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && filterableProperties is null && products is null ? default : new ProductLineProperties(
+            return new ProductLine(displayName is null && hierarchyInformation is null && filterableProperties is null ? default : new ProductLineProperties(
                 displayName,
-                description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
-                costInformation,
-                availabilityInformation,
+                default,
+                default,
+                default,
+                default,
                 hierarchyInformation,
                 default,
                 default,
                 (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (products ?? new ChangeTrackingList<EdgeOrderProduct>()).ToList()), default);
-        }
-
-        /// <summary> Represents a product. </summary>
-        /// <param name="displayName"> Display Name for the product system. </param>
-        /// <param name="description"> Description related to the product system. </param>
-        /// <param name="imageInformation"> Image information for the product system. </param>
-        /// <param name="costInformation"> Cost information for the product system. </param>
-        /// <param name="availabilityInformation"> Availability information of the product system. </param>
-        /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
-        /// <param name="filterableProperties"> List of filters supported for a product. </param>
-        /// <param name="configurations"> List of configurations for the product. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProduct"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderProduct EdgeOrderProduct(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<ProductConfiguration> configurations)
-        {
-            return new EdgeOrderProduct(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && filterableProperties is null && configurations is null ? default : new ProductProperties(
-                displayName,
-                description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
-                costInformation,
-                availabilityInformation,
-                hierarchyInformation,
-                default,
-                default,
-                (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (configurations ?? new ChangeTrackingList<ProductConfiguration>()).ToList()), default);
-        }
-
-        /// <summary> Configuration object. </summary>
-        /// <param name="displayName"> Display Name for the product system. </param>
-        /// <param name="description"> Description related to the product system. </param>
-        /// <param name="imageInformation"> Image information for the product system. </param>
-        /// <param name="costInformation"> Cost information for the product system. </param>
-        /// <param name="availabilityInformation"> Availability information of the product system. </param>
-        /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
-        /// <param name="filterableProperties"> List of filters supported for a product. </param>
-        /// <param name="specifications"> Specifications of the configuration. </param>
-        /// <param name="dimensions"> Dimensions of the configuration. </param>
-        /// <returns> A new <see cref="Models.ProductConfiguration"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ProductConfiguration ProductConfiguration(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<ProductSpecification> specifications, ProductDimensions dimensions)
-        {
-            return new ProductConfiguration(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && filterableProperties is null && specifications is null && dimensions is null ? default : new ConfigurationProperties(
-                displayName,
-                description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
-                costInformation,
-                availabilityInformation,
-                hierarchyInformation,
-                default,
-                default,
-                (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (specifications ?? new ChangeTrackingList<ProductSpecification>()).ToList(),
-                dimensions,
-                default,
-                default,
-                default,
                 default), default);
         }
 
-        /// <summary> Holds billing meter details for each type of billing. </summary>
-        /// <param name="name"> Represents Billing type name. </param>
-        /// <param name="meterDetails"> Represents MeterDetails. </param>
-        /// <param name="meteringType"> Represents Metering type (eg one-time or recurrent). </param>
-        /// <param name="frequency"> Frequency of recurrence. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductBillingMeterDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderProductBillingMeterDetails EdgeOrderProductBillingMeterDetails(string name, EdgeOrderProductMeterDetails meterDetails, EdgeOrderProductMeteringType? meteringType, string frequency)
-        {
-            return new EdgeOrderProductBillingMeterDetails(
-                name,
-                meterDetails,
-                meteringType,
-                frequency,
-                default,
-                default);
-        }
-
-        /// <summary> Configuration filters. </summary>
-        /// <param name="hierarchyInformation"> Product hierarchy information. </param>
-        /// <param name="filterableProperty"> Filters specific to product. </param>
-        /// <returns> A new <see cref="Models.ConfigurationFilters"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static ConfigurationFilters ConfigurationFilters(HierarchyInformation hierarchyInformation, IEnumerable<FilterableProperty> filterableProperty)
-        {
-            return new ConfigurationFilters(hierarchyInformation, (filterableProperty ?? new ChangeTrackingList<FilterableProperty>()).ToList(), default, default);
-        }
-
-        /// <summary> Product families metadata details. </summary>
-        /// <param name="displayName"> Display Name for the product system. </param>
-        /// <param name="description"> Description related to the product system. </param>
-        /// <param name="imageInformation"> Image information for the product system. </param>
-        /// <param name="costInformation"> Cost information for the product system. </param>
-        /// <param name="availabilityInformation"> Availability information of the product system. </param>
-        /// <param name="hierarchyInformation"> Hierarchy information of a product. </param>
-        /// <param name="filterableProperties"> List of filters supported for a product. </param>
-        /// <param name="productLines"> List of product lines supported in the product family. </param>
-        /// <param name="resourceProviderDetails"> Contains details related to resource provider. </param>
+        /// <summary> Holds details about product family metadata. </summary>
+        /// <param name="displayName"></param>
+        /// <param name="description"></param>
+        /// <param name="imageInformation"></param>
+        /// <param name="costInformation"></param>
+        /// <param name="availabilityInformation"></param>
+        /// <param name="hierarchyInformation"></param>
+        /// <param name="filterableProperties"></param>
+        /// <param name="productLines"></param>
+        /// <param name="resourceProviderDetails"></param>
         /// <returns> A new <see cref="Models.ProductFamiliesMetadata"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ProductFamiliesMetadata ProductFamiliesMetadata(string displayName, ProductDescription description, IEnumerable<EdgeOrderProductImageInformation> imageInformation, EdgeOrderProductCostInformation costInformation, ProductAvailabilityInformation availabilityInformation, HierarchyInformation hierarchyInformation, IEnumerable<FilterableProperty> filterableProperties, IEnumerable<ProductLine> productLines, IEnumerable<ResourceProviderDetails> resourceProviderDetails)
         {
-            return new ProductFamiliesMetadata(displayName is null && description is null && imageInformation is null && costInformation is null && availabilityInformation is null && hierarchyInformation is null && filterableProperties is null && productLines is null && resourceProviderDetails is null ? default : new ProductFamilyProperties(
-                displayName,
-                description,
-                (imageInformation ?? new ChangeTrackingList<EdgeOrderProductImageInformation>()).ToList(),
-                costInformation,
-                availabilityInformation,
-                hierarchyInformation,
-                default,
-                default,
-                (filterableProperties ?? new ChangeTrackingList<FilterableProperty>()).ToList(),
-                (productLines ?? new ChangeTrackingList<ProductLine>()).ToList(),
-                (resourceProviderDetails ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList()), default);
-        }
-
-        /// <summary> Specifies the properties or parameters for an order. Order is a grouping of one or more order items. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="orderItemIds"> List of order item ARM Ids which are part of an order. </param>
-        /// <param name="currentStage"> Order current status. </param>
-        /// <param name="orderStageHistory"> Order status history. </param>
-        /// <returns> A new <see cref="EdgeOrder.EdgeOrderData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderData EdgeOrderData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IEnumerable<ResourceIdentifier> orderItemIds, EdgeOrderStageDetails currentStage, IEnumerable<EdgeOrderStageDetails> orderStageHistory)
-        {
-            return new EdgeOrderData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                orderItemIds is null && currentStage is null && orderStageHistory is null ? default : new OrderProperties((orderItemIds ?? new ChangeTrackingList<ResourceIdentifier>()).ToList(), currentStage, (orderStageHistory ?? new ChangeTrackingList<EdgeOrderStageDetails>()).ToList(), default, default),
-                default);
-        }
-
-        /// <summary> Represents order item resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="orderItemDetails"> Represents order item details. </param>
-        /// <param name="addressDetails"> Represents shipping and return address for order item. </param>
-        /// <param name="startOn"></param>
-        /// <param name="orderId"> Id of the order to which order item belongs to. </param>
-        /// <returns> A new <see cref="EdgeOrder.EdgeOrderItemData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderItemData EdgeOrderItemData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, EdgeOrderItemDetails orderItemDetails, EdgeOrderItemAddressDetails addressDetails, DateTimeOffset? startOn, ResourceIdentifier orderId)
-        {
-            return new EdgeOrderItemData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                orderItemDetails is null && addressDetails is null && orderId is null ? default : new OrderItemProperties(
-                    orderItemDetails,
-                    addressDetails,
-                    default,
-                    orderId,
-                    default,
-                    default),
-                default,
-                default);
-        }
-
-        /// <summary> Order item details. </summary>
-        /// <param name="productDetails"> Represents product details. </param>
-        /// <param name="orderItemType"> Order item type. </param>
-        /// <param name="currentStage"> Current Order item Status. </param>
-        /// <param name="orderItemStageHistory"> Order item status history. </param>
-        /// <param name="preferences"> Customer notification Preferences. </param>
-        /// <param name="forwardShippingDetails"> Forward Package Shipping details. </param>
-        /// <param name="reverseShippingDetails"> Reverse Package Shipping details. </param>
-        /// <param name="notificationEmailList"> Additional notification email list. </param>
-        /// <param name="cancellationReason"> Cancellation reason. </param>
-        /// <param name="cancellationStatus"> Describes whether the order item is cancellable or not. </param>
-        /// <param name="deletionStatus"> Describes whether the order item is deletable or not. </param>
-        /// <param name="returnReason"> Return reason. </param>
-        /// <param name="returnStatus"> Describes whether the order item is returnable or not. </param>
-        /// <param name="firstOrDefaultManagementResourceProviderNamespace"></param>
-        /// <param name="managementRPDetailsList"> List of parent RP details supported for configuration. </param>
-        /// <param name="error"> Top level error for the job. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderItemDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderItemDetails EdgeOrderItemDetails(ProductDetails productDetails, OrderItemType orderItemType, EdgeOrderStageDetails currentStage, IEnumerable<EdgeOrderStageDetails> orderItemStageHistory, OrderItemPreferences preferences, ForwardShippingDetails forwardShippingDetails, ReverseShippingDetails reverseShippingDetails, IEnumerable<string> notificationEmailList, string cancellationReason, OrderItemCancellationStatus? cancellationStatus, EdgeOrderActionStatus? deletionStatus, string returnReason, OrderItemReturnStatus? returnStatus, string firstOrDefaultManagementResourceProviderNamespace, IEnumerable<ResourceProviderDetails> managementRPDetailsList, ResponseError error)
-        {
-            return new EdgeOrderItemDetails(
-                productDetails,
-                orderItemType,
-                default,
-                default,
-                currentStage,
-                (orderItemStageHistory ?? new ChangeTrackingList<EdgeOrderStageDetails>()).ToList(),
-                preferences,
-                forwardShippingDetails,
-                reverseShippingDetails,
-                (notificationEmailList ?? new ChangeTrackingList<string>()).ToList(),
-                cancellationReason,
-                cancellationStatus,
-                deletionStatus,
-                returnReason,
-                returnStatus,
-                (managementRPDetailsList ?? new ChangeTrackingList<ResourceProviderDetails>()).ToList(),
-                error,
-                default);
+            return new ProductFamiliesMetadata(default, default, default);
         }
 
         /// <summary> Represents product details. </summary>
@@ -1310,30 +1097,12 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 hierarchyInformation,
                 productDoubleEncryptionStatus,
                 default,
+                (EdgeOrderProductDeviceDetails)default,
+                (EdgeOrderProvisioningDetails)default,
                 default,
                 default,
-                default,
-                default,
-                default,
+                (EdgeOrderTermCommitmentInformation)default,
                 count,
-                default);
-        }
-
-        /// <summary> Device details. </summary>
-        /// <param name="serialNumber"> Device serial number. </param>
-        /// <param name="managementResourceId"> Management Resource Id. </param>
-        /// <param name="managementResourceTenantId"> Management Resource Tenant ID. </param>
-        /// <returns> A new <see cref="Models.EdgeOrderProductDeviceDetails"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static EdgeOrderProductDeviceDetails EdgeOrderProductDeviceDetails(string serialNumber, string managementResourceId, string managementResourceTenantId)
-        {
-            return new EdgeOrderProductDeviceDetails(
-                serialNumber,
-                default,
-                managementResourceId,
-                managementResourceTenantId,
-                default,
-                default,
                 default);
         }
     }

@@ -13,7 +13,8 @@ using Azure;
 
 namespace Azure.Communication.JobRouter
 {
-    internal partial class CloseJobResult : IJsonModel<CloseJobResult>
+    /// <summary> Response payload from closing a job. </summary>
+    public partial class CloseJobResult : IJsonModel<CloseJobResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

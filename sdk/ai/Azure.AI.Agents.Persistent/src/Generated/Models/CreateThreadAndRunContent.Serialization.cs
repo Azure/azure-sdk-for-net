@@ -323,7 +323,7 @@ namespace Azure.AI.Agents.Persistent
                 return null;
             }
             string assistantId = default;
-            PersistentAgentThreadCreationOptions thread = default;
+            AgentThreadCreationOptions thread = default;
             bool overrideModelNameIsDefined = false;
             string overrideModelName = default;
             bool overrideInstructionsIsDefined = false;
@@ -341,7 +341,7 @@ namespace Azure.AI.Agents.Persistent
             bool maxCompletionTokensIsDefined = false;
             int? maxCompletionTokens = default;
             bool truncationStrategyIsDefined = false;
-            Truncation truncationStrategy = default;
+            TruncationObject truncationStrategy = default;
             bool toolChoiceIsDefined = false;
             BinaryData toolChoice = default;
             bool responseFormatIsDefined = false;
@@ -362,7 +362,7 @@ namespace Azure.AI.Agents.Persistent
                     {
                         continue;
                     }
-                    thread = PersistentAgentThreadCreationOptions.DeserializePersistentAgentThreadCreationOptions(prop.Value, options);
+                    thread = AgentThreadCreationOptions.DeserializeAgentThreadCreationOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("model"u8))
@@ -474,7 +474,7 @@ namespace Azure.AI.Agents.Persistent
                         truncationStrategy = null;
                         continue;
                     }
-                    truncationStrategy = Truncation.DeserializeTruncation(prop.Value, options);
+                    truncationStrategy = TruncationObject.DeserializeTruncationObject(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tool_choice"u8))

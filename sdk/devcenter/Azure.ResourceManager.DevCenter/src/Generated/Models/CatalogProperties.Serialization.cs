@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a catalog. </summary>
-    internal partial class CatalogProperties : CatalogUpdateProperties, IJsonModel<CatalogProperties>
+    public partial class CatalogProperties : CatalogUpdateProperties, IJsonModel<CatalogProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -132,16 +132,16 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterGitCatalog gitHub = default;
-            DevCenterGitCatalog adoGit = default;
-            DevCenterCatalogSyncType? syncType = default;
-            DevCenterCatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus = default;
+            GitCatalog gitHub = default;
+            GitCatalog adoGit = default;
+            CatalogSyncType? syncType = default;
+            CatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus = default;
             IDictionary<string, string> tags = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
-            DevCenterCatalogSyncState? syncState = default;
-            DevCenterSyncStats lastSyncStats = default;
-            DevCenterCatalogConnectionState? connectionState = default;
+            ProvisioningState? provisioningState = default;
+            CatalogSyncState? syncState = default;
+            SyncStats lastSyncStats = default;
+            CatalogConnectionState? connectionState = default;
             DateTimeOffset? lastConnectionOn = default;
             DateTimeOffset? lastSyncOn = default;
             foreach (var prop in element.EnumerateObject())
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    gitHub = DevCenterGitCatalog.DeserializeDevCenterGitCatalog(prop.Value, options);
+                    gitHub = GitCatalog.DeserializeGitCatalog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("adoGit"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    adoGit = DevCenterGitCatalog.DeserializeDevCenterGitCatalog(prop.Value, options);
+                    adoGit = GitCatalog.DeserializeGitCatalog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("syncType"u8))
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    syncType = new DevCenterCatalogSyncType(prop.Value.GetString());
+                    syncType = new CatalogSyncType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("autoImageBuildEnableStatus"u8))
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    autoImageBuildEnableStatus = new DevCenterCatalogAutoImageBuildEnableStatus(prop.Value.GetString());
+                    autoImageBuildEnableStatus = new CatalogAutoImageBuildEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("syncState"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    syncState = new DevCenterCatalogSyncState(prop.Value.GetString());
+                    syncState = new CatalogSyncState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("lastSyncStats"u8))
@@ -227,7 +227,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    lastSyncStats = DevCenterSyncStats.DeserializeDevCenterSyncStats(prop.Value, options);
+                    lastSyncStats = SyncStats.DeserializeSyncStats(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connectionState"u8))
@@ -236,7 +236,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    connectionState = new DevCenterCatalogConnectionState(prop.Value.GetString());
+                    connectionState = new CatalogConnectionState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("lastConnectionTime"u8))

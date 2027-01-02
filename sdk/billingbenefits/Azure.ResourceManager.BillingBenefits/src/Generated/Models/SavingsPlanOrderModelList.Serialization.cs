@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (BillingBenefitsSavingsPlanOrderData item in Value)
+            foreach (SavingsPlanOrderModelData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            IList<BillingBenefitsSavingsPlanOrderData> value = default;
+            IList<SavingsPlanOrderModelData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<BillingBenefitsSavingsPlanOrderData> array = new List<BillingBenefitsSavingsPlanOrderData>();
+                    List<SavingsPlanOrderModelData> array = new List<SavingsPlanOrderModelData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BillingBenefitsSavingsPlanOrderData.DeserializeBillingBenefitsSavingsPlanOrderData(item, options));
+                        array.Add(SavingsPlanOrderModelData.DeserializeSavingsPlanOrderModelData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SavingsPlanOrderModelList(value ?? new ChangeTrackingList<BillingBenefitsSavingsPlanOrderData>(), nextLink, additionalBinaryDataProperties);
+            return new SavingsPlanOrderModelList(value ?? new ChangeTrackingList<SavingsPlanOrderModelData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

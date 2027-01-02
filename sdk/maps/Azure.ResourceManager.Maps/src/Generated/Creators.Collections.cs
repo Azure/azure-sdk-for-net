@@ -13,13 +13,13 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
-using Azure.ResourceManager.Maps.Models;
+using Azure.ResourceManager._Maps.Models;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     internal partial class Creators
     {
-        internal partial class GetByAccountCollectionResultOfT : Pageable<MapsCreatorData>
+        internal partial class GetByAccountCollectionResultOfT : Pageable<CreatorData>
         {
             private readonly Creators _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Maps
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByAccountCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<MapsCreatorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CreatorData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.Maps
                     {
                         yield break;
                     }
-                    MapsCreatorListResult result = MapsCreatorListResult.FromResponse(response);
+                    CreatorList result = CreatorList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<MapsCreatorData>.FromValues((IReadOnlyList<MapsCreatorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CreatorData>.FromValues((IReadOnlyList<CreatorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Maps
             }
         }
 
-        internal partial class GetByAccountAsyncCollectionResultOfT : AsyncPageable<MapsCreatorData>
+        internal partial class GetByAccountAsyncCollectionResultOfT : AsyncPageable<CreatorData>
         {
             private readonly Creators _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Maps
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByAccountAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<MapsCreatorData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CreatorData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Maps
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<MapsCreatorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CreatorData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.Maps
                     {
                         yield break;
                     }
-                    MapsCreatorListResult result = MapsCreatorListResult.FromResponse(response);
+                    CreatorList result = CreatorList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<MapsCreatorData>.FromValues((IReadOnlyList<MapsCreatorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CreatorData>.FromValues((IReadOnlyList<CreatorData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

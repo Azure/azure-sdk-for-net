@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> List of alert processing rules. </summary>
     internal partial class AlertProcessingRulesList : IJsonModel<AlertProcessingRulesList>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_AlertProcessingRulesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AlertProcessingRulesList)} does not support writing '{options.Format}' format.");
             }

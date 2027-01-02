@@ -13,11 +13,11 @@ namespace Azure.Provisioning.ContainerInstance
     /// <summary> Describes the properties of the NGroups resource. </summary>
     internal partial class NGroupProperties : ProvisionableConstruct
     {
-        private ContainerGroupElasticProfile _elasticProfile;
+        private ElasticProfile _elasticProfile;
         private PlacementProfile _placementProfile;
         private BicepList<ContainerGroupProfileStub> _containerGroupProfiles;
         private BicepValue<NGroupProvisioningState> _provisioningState;
-        private NGroupUpdateProfile _updateProfile;
+        private UpdateProfile _updateProfile;
 
         /// <summary> Creates a new NGroupProperties. </summary>
         public NGroupProperties()
@@ -25,7 +25,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the ElasticProfile. </summary>
-        public ContainerGroupElasticProfile ElasticProfile
+        public ElasticProfile ElasticProfile
         {
             get
             {
@@ -80,7 +80,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the UpdateProfile. </summary>
-        public NGroupUpdateProfile UpdateProfile
+        public UpdateProfile UpdateProfile
         {
             get
             {
@@ -115,11 +115,11 @@ namespace Azure.Provisioning.ContainerInstance
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _elasticProfile = DefineModelProperty<ContainerGroupElasticProfile>(nameof(ElasticProfile), new string[] { "elasticProfile" });
+            _elasticProfile = DefineModelProperty<ElasticProfile>(nameof(ElasticProfile), new string[] { "elasticProfile" });
             _placementProfile = DefineModelProperty<PlacementProfile>(nameof(PlacementProfile), new string[] { "placementProfile" });
             _containerGroupProfiles = DefineListProperty<ContainerGroupProfileStub>(nameof(ContainerGroupProfiles), new string[] { "containerGroupProfiles" });
             _provisioningState = DefineProperty<NGroupProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
-            _updateProfile = DefineModelProperty<NGroupUpdateProfile>(nameof(UpdateProfile), new string[] { "updateProfile" });
+            _updateProfile = DefineModelProperty<UpdateProfile>(nameof(UpdateProfile), new string[] { "updateProfile" });
             DefineAdditionalProperties();
         }
 

@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.AppComplianceAutomation;
@@ -23,10 +24,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Report property. </param>
-        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportData"/> instance for mocking. </returns>
-        public static AppComplianceReportData AppComplianceReportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportProperties properties = default)
+        /// <returns> A new <see cref="AppComplianceAutomation.ReportResourceData"/> instance for mocking. </returns>
+        public static ReportResourceData ReportResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ReportProperties properties = default)
         {
-            return new AppComplianceReportData(
+            return new ReportResourceData(
                 id,
                 name,
                 resourceType,
@@ -52,18 +53,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="storageInfo"> The information of 'bring your own storage' binding to the report. </param>
         /// <param name="certRecords"> List of synchronized certification records. </param>
         /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportProperties"/> instance for mocking. </returns>
-        public static AppComplianceReportProperties AppComplianceReportProperties(DateTimeOffset triggerOn = default, string timeZone = default, IEnumerable<ReportResourceMetadata> resources = default, AppComplianceReportStatus? status = default, IEnumerable<string> errors = default, Guid? tenantId = default, string offerGuid = default, DateTimeOffset? nextTriggerOn = default, DateTimeOffset? lastTriggerOn = default, IEnumerable<string> subscriptions = default, ReportOverviewStatus complianceStatusM365 = default, ReportStorageInfo storageInfo = default, IEnumerable<CertSyncRecord> certRecords = default, AppComplianceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.ReportProperties"/> instance for mocking. </returns>
+        public static ReportProperties ReportProperties(DateTimeOffset triggerOn = default, string timeZone = default, IEnumerable<ResourceMetadata> resources = default, ReportStatus? status = default, IEnumerable<string> errors = default, string tenantId = default, string offerGuid = default, DateTimeOffset? nextTriggerOn = default, DateTimeOffset? lastTriggerOn = default, IEnumerable<string> subscriptions = default, OverviewStatus complianceStatusM365 = default, StorageInfo storageInfo = default, IEnumerable<CertSyncRecord> certRecords = default, ProvisioningState? provisioningState = default)
         {
-            resources ??= new ChangeTrackingList<ReportResourceMetadata>();
+            resources ??= new ChangeTrackingList<ResourceMetadata>();
             errors ??= new ChangeTrackingList<string>();
             subscriptions ??= new ChangeTrackingList<string>();
             certRecords ??= new ChangeTrackingList<CertSyncRecord>();
 
-            return new AppComplianceReportProperties(
+            return new ReportProperties(
                 triggerOn,
                 timeZone,
-                (resources ?? new ChangeTrackingList<ReportResourceMetadata>()).ToList(),
+                (resources ?? new ChangeTrackingList<ResourceMetadata>()).ToList(),
                 status,
                 (errors ?? new ChangeTrackingList<string>()).ToList(),
                 tenantId,
@@ -84,10 +85,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceKind"> Resource kind. </param>
         /// <param name="resourceOrigin"> Resource Origin. </param>
         /// <param name="accountId"> Account Id. For example - the AWS account id. </param>
-        /// <returns> A new <see cref="Models.ReportResourceMetadata"/> instance for mocking. </returns>
-        public static ReportResourceMetadata ReportResourceMetadata(ResourceIdentifier resourceId = default, ResourceType? resourceType = default, string resourceKind = default, ReportResourceOrigin? resourceOrigin = default, string accountId = default)
+        /// <returns> A new <see cref="Models.ResourceMetadata"/> instance for mocking. </returns>
+        public static ResourceMetadata ResourceMetadata(string resourceId = default, string resourceType = default, string resourceKind = default, ResourceOrigin? resourceOrigin = default, string accountId = default)
         {
-            return new ReportResourceMetadata(
+            return new ResourceMetadata(
                 resourceId,
                 resourceType,
                 resourceKind,
@@ -102,10 +103,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="manualCount"> The count of all manual control. </param>
         /// <param name="notApplicableCount"> The count of all not applicable control. </param>
         /// <param name="pendingCount"> The count of all pending for approval control. </param>
-        /// <returns> A new <see cref="Models.ReportOverviewStatus"/> instance for mocking. </returns>
-        public static ReportOverviewStatus ReportOverviewStatus(int? passedCount = default, int? failedCount = default, int? manualCount = default, int? notApplicableCount = default, int? pendingCount = default)
+        /// <returns> A new <see cref="Models.OverviewStatus"/> instance for mocking. </returns>
+        public static OverviewStatus OverviewStatus(int? passedCount = default, int? failedCount = default, int? manualCount = default, int? notApplicableCount = default, int? pendingCount = default)
         {
-            return new ReportOverviewStatus(
+            return new OverviewStatus(
                 passedCount,
                 failedCount,
                 manualCount,
@@ -119,10 +120,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceGroup"> The resourceGroup which 'bring your own storage' account belongs to. </param>
         /// <param name="accountName"> 'bring your own storage' account name. </param>
         /// <param name="location"> The region of 'bring your own storage' account. </param>
-        /// <returns> A new <see cref="Models.ReportStorageInfo"/> instance for mocking. </returns>
-        public static ReportStorageInfo ReportStorageInfo(string subscriptionId = default, string resourceGroup = default, string accountName = default, AzureLocation? location = default)
+        /// <returns> A new <see cref="Models.StorageInfo"/> instance for mocking. </returns>
+        public static StorageInfo StorageInfo(string subscriptionId = default, string resourceGroup = default, string accountName = default, string location = default)
         {
-            return new ReportStorageInfo(subscriptionId, resourceGroup, accountName, location, default);
+            return new StorageInfo(subscriptionId, resourceGroup, accountName, location, default);
         }
 
         /// <summary> A class represent the certification record synchronized from app compliance. </summary>
@@ -149,10 +150,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
 
         /// <summary> A class represent a AppComplianceAutomation report resource update properties. </summary>
         /// <param name="properties"> Report property. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportPatch"/> instance for mocking. </returns>
-        public static AppComplianceReportPatch AppComplianceReportPatch(AppComplianceReportPatchProperties properties = default)
+        /// <returns> A new <see cref="Models.ReportResourcePatch"/> instance for mocking. </returns>
+        public static ReportResourcePatch ReportResourcePatch(ReportPatchProperties properties = default)
         {
-            return new AppComplianceReportPatch(properties, default);
+            return new ReportResourcePatch(properties, default);
         }
 
         /// <param name="triggerOn"> Report collection trigger time. </param>
@@ -172,18 +173,18 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="storageInfo"> The information of 'bring your own storage' binding to the report. </param>
         /// <param name="certRecords"> List of synchronized certification records. </param>
         /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportPatchProperties"/> instance for mocking. </returns>
-        public static AppComplianceReportPatchProperties AppComplianceReportPatchProperties(DateTimeOffset? triggerOn = default, string timeZone = default, IEnumerable<ReportResourceMetadata> resources = default, AppComplianceReportStatus? status = default, IEnumerable<string> errors = default, Guid? tenantId = default, string offerGuid = default, DateTimeOffset? nextTriggerOn = default, DateTimeOffset? lastTriggerOn = default, IEnumerable<string> subscriptions = default, ReportOverviewStatus complianceStatusM365 = default, ReportStorageInfo storageInfo = default, IEnumerable<CertSyncRecord> certRecords = default, AppComplianceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.ReportPatchProperties"/> instance for mocking. </returns>
+        public static ReportPatchProperties ReportPatchProperties(DateTimeOffset? triggerOn = default, string timeZone = default, IEnumerable<ResourceMetadata> resources = default, ReportStatus? status = default, IEnumerable<string> errors = default, string tenantId = default, string offerGuid = default, DateTimeOffset? nextTriggerOn = default, DateTimeOffset? lastTriggerOn = default, IEnumerable<string> subscriptions = default, OverviewStatus complianceStatusM365 = default, StorageInfo storageInfo = default, IEnumerable<CertSyncRecord> certRecords = default, ProvisioningState? provisioningState = default)
         {
-            resources ??= new ChangeTrackingList<ReportResourceMetadata>();
+            resources ??= new ChangeTrackingList<ResourceMetadata>();
             errors ??= new ChangeTrackingList<string>();
             subscriptions ??= new ChangeTrackingList<string>();
             certRecords ??= new ChangeTrackingList<CertSyncRecord>();
 
-            return new AppComplianceReportPatchProperties(
+            return new ReportPatchProperties(
                 triggerOn,
                 timeZone,
-                (resources ?? new ChangeTrackingList<ReportResourceMetadata>()).ToList(),
+                (resources ?? new ChangeTrackingList<ResourceMetadata>()).ToList(),
                 status,
                 (errors ?? new ChangeTrackingList<string>()).ToList(),
                 tenantId,
@@ -216,21 +217,21 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
 
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportNameAvailabilityContent"/> instance for mocking. </returns>
-        public static AppComplianceReportNameAvailabilityContent AppComplianceReportNameAvailabilityContent(string name = default, ResourceType? resourceType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new AppComplianceReportNameAvailabilityContent(name, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportNameAvailabilityResult"/> instance for mocking. </returns>
-        public static AppComplianceReportNameAvailabilityResult AppComplianceReportNameAvailabilityResult(bool? isNameAvailable = default, AppComplianceReportNameUnavailabilityReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new AppComplianceReportNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <summary> Report fix result. </summary>
@@ -290,10 +291,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Webhook property. </param>
-        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportWebhookData"/> instance for mocking. </returns>
-        public static AppComplianceReportWebhookData AppComplianceReportWebhookData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportWebhookProperties properties = default)
+        /// <returns> A new <see cref="AppComplianceAutomation.WebhookResourceData"/> instance for mocking. </returns>
+        public static WebhookResourceData WebhookResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, WebhookProperties properties = default)
         {
-            return new AppComplianceReportWebhookData(
+            return new WebhookResourceData(
                 id,
                 name,
                 resourceType,
@@ -316,17 +317,17 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="enableSslVerification"> whether to enable ssl verification. </param>
         /// <param name="deliveryStatus"> webhook deliveryStatus. </param>
         /// <param name="provisioningState"> Azure Resource Provisioning State. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportWebhookProperties"/> instance for mocking. </returns>
-        public static AppComplianceReportWebhookProperties AppComplianceReportWebhookProperties(string webhookId = default, WebhookStatus? status = default, Guid? tenantId = default, SendAllEvent? sendAllEvents = default, IEnumerable<WebhookNotificationEvent> events = default, Uri payloadUri = default, WebhookContentType? contentType = default, string webhookKey = default, UpdateWebhookKey? updateWebhookKey = default, WebhookKeyEnabled? webhookKeyEnabled = default, EnableSslVerification? enableSslVerification = default, WebhookDeliveryStatus? deliveryStatus = default, AppComplianceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.WebhookProperties"/> instance for mocking. </returns>
+        public static WebhookProperties WebhookProperties(string webhookId = default, WebhookStatus? status = default, string tenantId = default, SendAllEvents? sendAllEvents = default, IEnumerable<NotificationEvent> events = default, string payloadUri = default, ContentType? contentType = default, string webhookKey = default, UpdateWebhookKey? updateWebhookKey = default, WebhookKeyEnabled? webhookKeyEnabled = default, EnableSslVerification? enableSslVerification = default, DeliveryStatus? deliveryStatus = default, ProvisioningState? provisioningState = default)
         {
-            events ??= new ChangeTrackingList<WebhookNotificationEvent>();
+            events ??= new ChangeTrackingList<NotificationEvent>();
 
-            return new AppComplianceReportWebhookProperties(
+            return new WebhookProperties(
                 webhookId,
                 status,
                 tenantId,
                 sendAllEvents,
-                (events ?? new ChangeTrackingList<WebhookNotificationEvent>()).ToList(),
+                (events ?? new ChangeTrackingList<NotificationEvent>()).ToList(),
                 payloadUri,
                 contentType,
                 webhookKey,
@@ -340,10 +341,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
 
         /// <summary> A class represent a AppComplianceAutomation webhook resource update properties. </summary>
         /// <param name="properties"> Webhook property. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportWebhookPatch"/> instance for mocking. </returns>
-        public static AppComplianceReportWebhookPatch AppComplianceReportWebhookPatch(AppComplianceReportWebhookProperties properties = default)
+        /// <returns> A new <see cref="Models.WebhookResourcePatch"/> instance for mocking. </returns>
+        public static WebhookResourcePatch WebhookResourcePatch(WebhookProperties properties = default)
         {
-            return new AppComplianceReportWebhookPatch(properties, default);
+            return new WebhookResourcePatch(properties, default);
         }
 
         /// <summary> A class represent a AppComplianceAutomation snapshot resource. </summary>
@@ -352,10 +353,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Snapshot's property. </param>
-        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportSnapshotData"/> instance for mocking. </returns>
-        public static AppComplianceReportSnapshotData AppComplianceReportSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportSnapshotProperties properties = default)
+        /// <returns> A new <see cref="AppComplianceAutomation.SnapshotResourceData"/> instance for mocking. </returns>
+        public static SnapshotResourceData SnapshotResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SnapshotProperties properties = default)
         {
-            return new AppComplianceReportSnapshotData(
+            return new SnapshotResourceData(
                 id,
                 name,
                 resourceType,
@@ -371,54 +372,54 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="reportProperties"> The report essential info. </param>
         /// <param name="reportSystemData"> Metadata pertaining to creation and last modification of the resource. </param>
         /// <param name="complianceResults"> List of compliance results. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportSnapshotProperties"/> instance for mocking. </returns>
-        public static AppComplianceReportSnapshotProperties AppComplianceReportSnapshotProperties(string snapshotName = default, DateTimeOffset? createdOn = default, AppComplianceProvisioningState? provisioningState = default, AppComplianceReportProperties reportProperties = default, SystemData reportSystemData = default, IEnumerable<AppComplianceResult> complianceResults = default)
+        /// <returns> A new <see cref="Models.SnapshotProperties"/> instance for mocking. </returns>
+        public static SnapshotProperties SnapshotProperties(string snapshotName = default, DateTimeOffset? createdOn = default, ProvisioningState? provisioningState = default, ReportProperties reportProperties = default, SystemData reportSystemData = default, IEnumerable<ComplianceResult> complianceResults = default)
         {
-            complianceResults ??= new ChangeTrackingList<AppComplianceResult>();
+            complianceResults ??= new ChangeTrackingList<ComplianceResult>();
 
-            return new AppComplianceReportSnapshotProperties(
+            return new SnapshotProperties(
                 snapshotName,
                 createdOn,
                 provisioningState,
                 reportProperties,
                 reportSystemData,
-                (complianceResults ?? new ChangeTrackingList<AppComplianceResult>()).ToList(),
+                (complianceResults ?? new ChangeTrackingList<ComplianceResult>()).ToList(),
                 default);
         }
 
         /// <summary> A class represent the compliance result. </summary>
         /// <param name="complianceName"> The name of the compliance. e.g. "M365". </param>
         /// <param name="categories"> List of categories. </param>
-        /// <returns> A new <see cref="Models.AppComplianceResult"/> instance for mocking. </returns>
-        public static AppComplianceResult AppComplianceResult(string complianceName = default, IEnumerable<AppComplianceCategory> categories = default)
+        /// <returns> A new <see cref="Models.ComplianceResult"/> instance for mocking. </returns>
+        public static ComplianceResult ComplianceResult(string complianceName = default, IEnumerable<Category> categories = default)
         {
-            categories ??= new ChangeTrackingList<AppComplianceCategory>();
+            categories ??= new ChangeTrackingList<Category>();
 
-            return new AppComplianceResult(complianceName, (categories ?? new ChangeTrackingList<AppComplianceCategory>()).ToList(), default);
+            return new ComplianceResult(complianceName, (categories ?? new ChangeTrackingList<Category>()).ToList(), default);
         }
 
         /// <summary> A class represent the compliance category. </summary>
         /// <param name="categoryName"> The name of the compliance category. e.g. "Operational Security". </param>
         /// <param name="categoryStatus"> Category status. </param>
         /// <param name="controlFamilies"> List of control families. </param>
-        /// <returns> A new <see cref="Models.AppComplianceCategory"/> instance for mocking. </returns>
-        public static AppComplianceCategory AppComplianceCategory(string categoryName = default, AppComplianceCategoryStatus? categoryStatus = default, IEnumerable<AppComplianceControlFamily> controlFamilies = default)
+        /// <returns> A new <see cref="Models.Category"/> instance for mocking. </returns>
+        public static Category Category(string categoryName = default, CategoryStatus? categoryStatus = default, IEnumerable<ControlFamily> controlFamilies = default)
         {
-            controlFamilies ??= new ChangeTrackingList<AppComplianceControlFamily>();
+            controlFamilies ??= new ChangeTrackingList<ControlFamily>();
 
-            return new AppComplianceCategory(categoryName, categoryStatus, (controlFamilies ?? new ChangeTrackingList<AppComplianceControlFamily>()).ToList(), default);
+            return new Category(categoryName, categoryStatus, (controlFamilies ?? new ChangeTrackingList<ControlFamily>()).ToList(), default);
         }
 
         /// <summary> A class represent the control family. </summary>
         /// <param name="controlFamilyName"> The name of the control family. e.g. "Malware Protection - Anti-Virus". </param>
         /// <param name="controlFamilyStatus"> The control family status. </param>
         /// <param name="controls"> List of controls. </param>
-        /// <returns> A new <see cref="Models.AppComplianceControlFamily"/> instance for mocking. </returns>
-        public static AppComplianceControlFamily AppComplianceControlFamily(string controlFamilyName = default, ControlFamilyStatus? controlFamilyStatus = default, IEnumerable<AppComplianceControl> controls = default)
+        /// <returns> A new <see cref="Models.ControlFamily"/> instance for mocking. </returns>
+        public static ControlFamily ControlFamily(string controlFamilyName = default, ControlFamilyStatus? controlFamilyStatus = default, IEnumerable<Control> controls = default)
         {
-            controls ??= new ChangeTrackingList<AppComplianceControl>();
+            controls ??= new ChangeTrackingList<Control>();
 
-            return new AppComplianceControlFamily(controlFamilyName, controlFamilyStatus, (controls ?? new ChangeTrackingList<AppComplianceControl>()).ToList(), default);
+            return new ControlFamily(controlFamilyName, controlFamilyStatus, (controls ?? new ChangeTrackingList<Control>()).ToList(), default);
         }
 
         /// <summary> A class represent the control. </summary>
@@ -429,19 +430,19 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="controlDescriptionHyperLink"> The hyper link to the control's description'. </param>
         /// <param name="controlStatus"> Control status. </param>
         /// <param name="responsibilities"> List of customer responsibility. </param>
-        /// <returns> A new <see cref="Models.AppComplianceControl"/> instance for mocking. </returns>
-        public static AppComplianceControl AppComplianceControl(string controlId = default, string controlName = default, string controlFullName = default, string controlDescription = default, Uri controlDescriptionHyperLink = default, AppComplianceControlStatus? controlStatus = default, IEnumerable<CustomerResponsibility> responsibilities = default)
+        /// <returns> A new <see cref="Models.Control"/> instance for mocking. </returns>
+        public static Control Control(string controlId = default, string controlName = default, string controlFullName = default, string controlDescription = default, string controlDescriptionHyperLink = default, ControlStatus? controlStatus = default, IEnumerable<Responsibility> responsibilities = default)
         {
-            responsibilities ??= new ChangeTrackingList<CustomerResponsibility>();
+            responsibilities ??= new ChangeTrackingList<Responsibility>();
 
-            return new AppComplianceControl(
+            return new Control(
                 controlId,
                 controlName,
                 controlFullName,
                 controlDescription,
                 controlDescriptionHyperLink,
                 controlStatus,
-                (responsibilities ?? new ChangeTrackingList<CustomerResponsibility>()).ToList(),
+                (responsibilities ?? new ChangeTrackingList<Responsibility>()).ToList(),
                 default);
         }
 
@@ -460,14 +461,14 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="guidance"> The evidence upload guidance description. </param>
         /// <param name="justification"> The justification given by the user to clarify the reason. </param>
         /// <param name="evidenceFiles"> List of evidence file url. </param>
-        /// <returns> A new <see cref="Models.CustomerResponsibility"/> instance for mocking. </returns>
-        public static CustomerResponsibility CustomerResponsibility(string responsibilityId = default, string responsibilityTitle = default, string responsibilityDescription = default, ResponsibilityType? responsibilityType = default, ResponsibilitySeverity? responsibilitySeverity = default, ResponsibilityStatus? responsibilityStatus = default, ResponsibilityEnvironment? responsibilityEnvironment = default, int? failedResourceCount = default, int? totalResourceCount = default, IEnumerable<ResponsibilityResourceItem> resourceList = default, IEnumerable<RecommendationDetails> recommendationList = default, string guidance = default, string justification = default, IEnumerable<string> evidenceFiles = default)
+        /// <returns> A new <see cref="Models.Responsibility"/> instance for mocking. </returns>
+        public static Responsibility Responsibility(string responsibilityId = default, string responsibilityTitle = default, string responsibilityDescription = default, ResponsibilityType? responsibilityType = default, ResponsibilitySeverity? responsibilitySeverity = default, ResponsibilityStatus? responsibilityStatus = default, ResponsibilityEnvironment? responsibilityEnvironment = default, int? failedResourceCount = default, int? totalResourceCount = default, IEnumerable<ResponsibilityResource> resourceList = default, IEnumerable<Recommendation> recommendationList = default, string guidance = default, string justification = default, IEnumerable<string> evidenceFiles = default)
         {
-            resourceList ??= new ChangeTrackingList<ResponsibilityResourceItem>();
-            recommendationList ??= new ChangeTrackingList<RecommendationDetails>();
+            resourceList ??= new ChangeTrackingList<ResponsibilityResource>();
+            recommendationList ??= new ChangeTrackingList<Recommendation>();
             evidenceFiles ??= new ChangeTrackingList<string>();
 
-            return new CustomerResponsibility(
+            return new Responsibility(
                 responsibilityId,
                 responsibilityTitle,
                 responsibilityDescription,
@@ -477,8 +478,8 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
                 responsibilityEnvironment,
                 failedResourceCount,
                 totalResourceCount,
-                (resourceList ?? new ChangeTrackingList<ResponsibilityResourceItem>()).ToList(),
-                (recommendationList ?? new ChangeTrackingList<RecommendationDetails>()).ToList(),
+                (resourceList ?? new ChangeTrackingList<ResponsibilityResource>()).ToList(),
+                (recommendationList ?? new ChangeTrackingList<Recommendation>()).ToList(),
                 guidance,
                 justification,
                 (evidenceFiles ?? new ChangeTrackingList<string>()).ToList(),
@@ -493,12 +494,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceStatus"> Resource status. </param>
         /// <param name="resourceStatusChangedOn"> The status change date for the resource. </param>
         /// <param name="recommendationIds"> List of recommendation id. </param>
-        /// <returns> A new <see cref="Models.ResponsibilityResourceItem"/> instance for mocking. </returns>
-        public static ResponsibilityResourceItem ResponsibilityResourceItem(ResourceIdentifier resourceId = default, string accountId = default, ResourceType? resourceType = default, ReportResourceOrigin? resourceOrigin = default, ReportResourceStatus? resourceStatus = default, DateTimeOffset? resourceStatusChangedOn = default, IEnumerable<string> recommendationIds = default)
+        /// <returns> A new <see cref="Models.ResponsibilityResource"/> instance for mocking. </returns>
+        public static ResponsibilityResource ResponsibilityResource(string resourceId = default, string accountId = default, string resourceType = default, ResourceOrigin? resourceOrigin = default, ResourceStatus? resourceStatus = default, DateTimeOffset? resourceStatusChangedOn = default, IEnumerable<string> recommendationIds = default)
         {
             recommendationIds ??= new ChangeTrackingList<string>();
 
-            return new ResponsibilityResourceItem(
+            return new ResponsibilityResource(
                 resourceId,
                 accountId,
                 resourceType,
@@ -513,12 +514,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="recommendationId"> The Id of the recommendation. </param>
         /// <param name="recommendationShortName"> The short name of the recommendation. e.g. "Invalid TLS config". </param>
         /// <param name="recommendationSolutions"> List of recommendation solutions. </param>
-        /// <returns> A new <see cref="Models.RecommendationDetails"/> instance for mocking. </returns>
-        public static RecommendationDetails RecommendationDetails(string recommendationId = default, string recommendationShortName = default, IEnumerable<RecommendationSolution> recommendationSolutions = default)
+        /// <returns> A new <see cref="Models.Recommendation"/> instance for mocking. </returns>
+        public static Recommendation Recommendation(string recommendationId = default, string recommendationShortName = default, IEnumerable<RecommendationSolution> recommendationSolutions = default)
         {
             recommendationSolutions ??= new ChangeTrackingList<RecommendationSolution>();
 
-            return new RecommendationDetails(recommendationId, recommendationShortName, (recommendationSolutions ?? new ChangeTrackingList<RecommendationSolution>()).ToList(), default);
+            return new Recommendation(recommendationId, recommendationShortName, (recommendationSolutions ?? new ChangeTrackingList<RecommendationSolution>()).ToList(), default);
         }
 
         /// <summary> A class represent the recommendation solution. </summary>
@@ -535,23 +536,23 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="reportCreatorTenantId"> Tenant id. </param>
         /// <param name="downloadType"> Indicates the download type. </param>
         /// <param name="offerGuid"> The offerGuid which mapping to the reports. </param>
-        /// <returns> A new <see cref="Models.SnapshotDownloadRequestContent"/> instance for mocking. </returns>
-        public static SnapshotDownloadRequestContent SnapshotDownloadRequestContent(Guid? reportCreatorTenantId = default, AppComplianceDownloadType downloadType = default, string offerGuid = default)
+        /// <returns> A new <see cref="Models.SnapshotDownloadContent"/> instance for mocking. </returns>
+        public static SnapshotDownloadContent SnapshotDownloadContent(string reportCreatorTenantId = default, DownloadType downloadType = default, string offerGuid = default)
         {
-            return new SnapshotDownloadRequestContent(reportCreatorTenantId, downloadType, offerGuid, default);
+            return new SnapshotDownloadContent(reportCreatorTenantId, downloadType, offerGuid, default);
         }
 
         /// <param name="resourceList"> Resource list of the report. </param>
         /// <param name="complianceReport"> List of the compliance result. </param>
         /// <param name="compliancePdfReportSasUri"> The uri of compliance pdf report. </param>
         /// <param name="complianceDetailedPdfReportSasUri"> The uri of detailed compliance pdf report. </param>
-        /// <returns> A new <see cref="Models.AppComplianceDownloadResult"/> instance for mocking. </returns>
-        public static AppComplianceDownloadResult AppComplianceDownloadResult(IEnumerable<ReportResourceItem> resourceList = default, IEnumerable<AppComplianceReportItem> complianceReport = default, Uri compliancePdfReportSasUri = default, Uri complianceDetailedPdfReportSasUri = default)
+        /// <returns> A new <see cref="Models.DownloadResult"/> instance for mocking. </returns>
+        public static DownloadResult DownloadResult(IEnumerable<ResourceItem> resourceList = default, IEnumerable<ComplianceReportItem> complianceReport = default, string compliancePdfReportSasUri = default, string complianceDetailedPdfReportSasUri = default)
         {
-            resourceList ??= new ChangeTrackingList<ReportResourceItem>();
-            complianceReport ??= new ChangeTrackingList<AppComplianceReportItem>();
+            resourceList ??= new ChangeTrackingList<ResourceItem>();
+            complianceReport ??= new ChangeTrackingList<ComplianceReportItem>();
 
-            return new AppComplianceDownloadResult((resourceList ?? new ChangeTrackingList<ReportResourceItem>()).ToList(), (complianceReport ?? new ChangeTrackingList<AppComplianceReportItem>()).ToList(), compliancePdfReportSasUri is null ? default : new AppCompliancePdfReport(compliancePdfReportSasUri, default), complianceDetailedPdfReportSasUri is null ? default : new AppComplianceDetailedPdfReport(complianceDetailedPdfReportSasUri, default), default);
+            return new DownloadResult((resourceList ?? new ChangeTrackingList<ResourceItem>()).ToList(), (complianceReport ?? new ChangeTrackingList<ComplianceReportItem>()).ToList(), compliancePdfReportSasUri is null ? default : new DownloadResponseCompliancePdfReport(compliancePdfReportSasUri, default), complianceDetailedPdfReportSasUri is null ? default : new DownloadResponseComplianceDetailedPdfReport(complianceDetailedPdfReportSasUri, default), default);
         }
 
         /// <summary> Resource Id. </summary>
@@ -559,10 +560,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceGroup"> The resource group name of this resource. </param>
         /// <param name="resourceType"> The resource type of this resource. e.g. "Microsoft.SignalRService/SignalR". </param>
         /// <param name="resourceId"> The resource Id - e.g. "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Compute/virtualMachines/vm1". </param>
-        /// <returns> A new <see cref="Models.ReportResourceItem"/> instance for mocking. </returns>
-        public static ReportResourceItem ReportResourceItem(string subscriptionId = default, string resourceGroup = default, ResourceType? resourceType = default, ResourceIdentifier resourceId = default)
+        /// <returns> A new <see cref="Models.ResourceItem"/> instance for mocking. </returns>
+        public static ResourceItem ResourceItem(string subscriptionId = default, string resourceGroup = default, string resourceType = default, string resourceId = default)
         {
-            return new ReportResourceItem(subscriptionId, resourceGroup, resourceType, resourceId, default);
+            return new ResourceItem(subscriptionId, resourceGroup, resourceType, resourceId, default);
         }
 
         /// <summary> Object that includes all the content for single compliance result. </summary>
@@ -578,10 +579,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceOrigin"> Resource origin. </param>
         /// <param name="resourceStatus"> Resource status. </param>
         /// <param name="resourceStatusChangedOn"> The status change date for the resource. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportItem"/> instance for mocking. </returns>
-        public static AppComplianceReportItem AppComplianceReportItem(string categoryName = default, string controlFamilyName = default, string controlId = default, string controlName = default, AppComplianceControlStatus? controlStatus = default, string responsibilityTitle = default, string responsibilityDescription = default, ResourceIdentifier resourceId = default, ResourceType? resourceType = default, ReportResourceOrigin? resourceOrigin = default, ReportResourceStatus? resourceStatus = default, DateTimeOffset? resourceStatusChangedOn = default)
+        /// <returns> A new <see cref="Models.ComplianceReportItem"/> instance for mocking. </returns>
+        public static ComplianceReportItem ComplianceReportItem(string categoryName = default, string controlFamilyName = default, string controlId = default, string controlName = default, ControlStatus? controlStatus = default, string responsibilityTitle = default, string responsibilityDescription = default, string resourceId = default, string resourceType = default, ResourceOrigin? resourceOrigin = default, ResourceStatus? resourceStatus = default, DateTimeOffset? resourceStatusChangedOn = default)
         {
-            return new AppComplianceReportItem(
+            return new ComplianceReportItem(
                 categoryName,
                 controlFamilyName,
                 controlId,
@@ -603,10 +604,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> ScopingConfiguration property. </param>
-        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportScopingConfigurationData"/> instance for mocking. </returns>
-        public static AppComplianceReportScopingConfigurationData AppComplianceReportScopingConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportScopingConfigurationProperties properties = default)
+        /// <returns> A new <see cref="AppComplianceAutomation.ScopingConfigurationResourceData"/> instance for mocking. </returns>
+        public static ScopingConfigurationResourceData ScopingConfigurationResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ScopingConfigurationProperties properties = default)
         {
-            return new AppComplianceReportScopingConfigurationData(
+            return new ScopingConfigurationResourceData(
                 id,
                 name,
                 resourceType,
@@ -618,12 +619,12 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <summary> ScopingConfiguration's properties. </summary>
         /// <param name="answers"> List of scoping question answers. </param>
         /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportScopingConfigurationProperties"/> instance for mocking. </returns>
-        public static AppComplianceReportScopingConfigurationProperties AppComplianceReportScopingConfigurationProperties(IEnumerable<ScopingAnswer> answers = default, AppComplianceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.ScopingConfigurationProperties"/> instance for mocking. </returns>
+        public static ScopingConfigurationProperties ScopingConfigurationProperties(IEnumerable<ScopingAnswer> answers = default, ProvisioningState? provisioningState = default)
         {
             answers ??= new ChangeTrackingList<ScopingAnswer>();
 
-            return new AppComplianceReportScopingConfigurationProperties((answers ?? new ChangeTrackingList<ScopingAnswer>()).ToList(), provisioningState, default);
+            return new ScopingConfigurationProperties((answers ?? new ChangeTrackingList<ScopingAnswer>()).ToList(), provisioningState, default);
         }
 
         /// <summary> Scoping answer. </summary>
@@ -643,10 +644,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Evidence property. </param>
-        /// <returns> A new <see cref="AppComplianceAutomation.AppComplianceReportEvidenceData"/> instance for mocking. </returns>
-        public static AppComplianceReportEvidenceData AppComplianceReportEvidenceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AppComplianceReportEvidenceProperties properties = default)
+        /// <returns> A new <see cref="AppComplianceAutomation.EvidenceResourceData"/> instance for mocking. </returns>
+        public static EvidenceResourceData EvidenceResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EvidenceProperties properties = default)
         {
-            return new AppComplianceReportEvidenceData(
+            return new EvidenceResourceData(
                 id,
                 name,
                 resourceType,
@@ -662,10 +663,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <param name="controlId"> Control id. </param>
         /// <param name="responsibilityId"> Responsibility id. </param>
         /// <param name="provisioningState"> Azure lifecycle management. </param>
-        /// <returns> A new <see cref="Models.AppComplianceReportEvidenceProperties"/> instance for mocking. </returns>
-        public static AppComplianceReportEvidenceProperties AppComplianceReportEvidenceProperties(AppComplianceReportEvidenceType? evidenceType = default, string filePath = default, string extraData = default, string controlId = default, string responsibilityId = default, AppComplianceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.EvidenceProperties"/> instance for mocking. </returns>
+        public static EvidenceProperties EvidenceProperties(EvidenceType? evidenceType = default, string filePath = default, string extraData = default, string controlId = default, string responsibilityId = default, ProvisioningState? provisioningState = default)
         {
-            return new AppComplianceReportEvidenceProperties(
+            return new EvidenceProperties(
                 evidenceType,
                 filePath,
                 extraData,
@@ -678,80 +679,80 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
         /// <summary> Evidence file's download request. </summary>
         /// <param name="reportCreatorTenantId"> Tenant id. </param>
         /// <param name="offerGuid"> The offerGuid which mapping to the reports. </param>
-        /// <returns> A new <see cref="Models.EvidenceFileDownloadRequestContent"/> instance for mocking. </returns>
-        public static EvidenceFileDownloadRequestContent EvidenceFileDownloadRequestContent(Guid? reportCreatorTenantId = default, string offerGuid = default)
+        /// <returns> A new <see cref="Models.EvidenceFileDownloadContent"/> instance for mocking. </returns>
+        public static EvidenceFileDownloadContent EvidenceFileDownloadContent(string reportCreatorTenantId = default, string offerGuid = default)
         {
-            return new EvidenceFileDownloadRequestContent(reportCreatorTenantId, offerGuid, default);
+            return new EvidenceFileDownloadContent(reportCreatorTenantId, offerGuid, default);
         }
 
         /// <param name="evidenceFileUri"> The url of evidence file. </param>
         /// <returns> A new <see cref="Models.EvidenceFileDownloadResult"/> instance for mocking. </returns>
-        public static EvidenceFileDownloadResult EvidenceFileDownloadResult(Uri evidenceFileUri = default)
+        public static EvidenceFileDownloadResult EvidenceFileDownloadResult(string evidenceFileUri = default)
         {
-            return new EvidenceFileDownloadResult(evidenceFileUri is null ? default : new EvidenceFileUrlInfo(evidenceFileUri, default), default);
+            return new EvidenceFileDownloadResult(evidenceFileUri is null ? default : new EvidenceFileDownloadResponseEvidenceFile(evidenceFileUri, default), default);
         }
 
         /// <summary> Get collection count's request object. </summary>
-        /// <param name="getCollectionCountRequestType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.ReportCollectionGetCountContent"/> instance for mocking. </returns>
-        public static ReportCollectionGetCountContent ReportCollectionGetCountContent(string getCollectionCountRequestType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.GetCollectionCountContent"/> instance for mocking. </returns>
+        public static GetCollectionCountContent GetCollectionCountContent(string @type = default)
         {
-            return new ReportCollectionGetCountContent(getCollectionCountRequestType, default);
+            return new GetCollectionCountContent(@type, default);
         }
 
         /// <summary> The get collection count response. </summary>
         /// <param name="count"> The count of the specified resource. </param>
-        /// <returns> A new <see cref="Models.ReportCollectionGetCountResult"/> instance for mocking. </returns>
-        public static ReportCollectionGetCountResult ReportCollectionGetCountResult(int? count = default)
+        /// <returns> A new <see cref="Models.GetCollectionCountResult"/> instance for mocking. </returns>
+        public static GetCollectionCountResult GetCollectionCountResult(int? count = default)
         {
-            return new ReportCollectionGetCountResult(count, default);
+            return new GetCollectionCountResult(count, default);
         }
 
         /// <summary> Get overview status request object. </summary>
-        /// <param name="getOverviewStatusRequestType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.AppComplianceGetOverviewStatusContent"/> instance for mocking. </returns>
-        public static AppComplianceGetOverviewStatusContent AppComplianceGetOverviewStatusContent(string getOverviewStatusRequestType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.GetOverviewStatusContent"/> instance for mocking. </returns>
+        public static GetOverviewStatusContent GetOverviewStatusContent(string @type = default)
         {
-            return new AppComplianceGetOverviewStatusContent(getOverviewStatusRequestType, default);
+            return new GetOverviewStatusContent(@type, default);
         }
 
         /// <summary> The get overview status response. </summary>
         /// <param name="statusList"> List of different status items. </param>
-        /// <returns> A new <see cref="Models.AppComplianceGetOverviewStatusResult"/> instance for mocking. </returns>
-        public static AppComplianceGetOverviewStatusResult AppComplianceGetOverviewStatusResult(IEnumerable<OverviewStatusItem> statusList = default)
+        /// <returns> A new <see cref="Models.GetOverviewStatusResult"/> instance for mocking. </returns>
+        public static GetOverviewStatusResult GetOverviewStatusResult(IEnumerable<StatusItem> statusList = default)
         {
-            statusList ??= new ChangeTrackingList<OverviewStatusItem>();
+            statusList ??= new ChangeTrackingList<StatusItem>();
 
-            return new AppComplianceGetOverviewStatusResult((statusList ?? new ChangeTrackingList<OverviewStatusItem>()).ToList(), default);
+            return new GetOverviewStatusResult((statusList ?? new ChangeTrackingList<StatusItem>()).ToList(), default);
         }
 
         /// <summary> Single status. </summary>
         /// <param name="statusName"> Status name - e.g. "Active", "Failed". </param>
         /// <param name="statusValue"> Status value. e.g. "100", or "100%". </param>
-        /// <returns> A new <see cref="Models.OverviewStatusItem"/> instance for mocking. </returns>
-        public static OverviewStatusItem OverviewStatusItem(string statusName = default, string statusValue = default)
+        /// <returns> A new <see cref="Models.StatusItem"/> instance for mocking. </returns>
+        public static StatusItem StatusItem(string statusName = default, string statusValue = default)
         {
-            return new OverviewStatusItem(statusName, statusValue, default);
+            return new StatusItem(statusName, statusValue, default);
         }
 
         /// <summary> Parameters for onboard operation. </summary>
         /// <param name="subscriptionIds"> List of subscription ids to be onboarded. </param>
-        /// <returns> A new <see cref="Models.AppComplianceOnboardContent"/> instance for mocking. </returns>
-        public static AppComplianceOnboardContent AppComplianceOnboardContent(IEnumerable<string> subscriptionIds = default)
+        /// <returns> A new <see cref="Models.OnboardContent"/> instance for mocking. </returns>
+        public static OnboardContent OnboardContent(IEnumerable<string> subscriptionIds = default)
         {
             subscriptionIds ??= new ChangeTrackingList<string>();
 
-            return new AppComplianceOnboardContent((subscriptionIds ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new OnboardContent((subscriptionIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Success. The response indicates given subscriptions has been onboarded. </summary>
         /// <param name="subscriptionIds"> List of subscription ids that are onboarded. </param>
-        /// <returns> A new <see cref="Models.AppComplianceOnboardResult"/> instance for mocking. </returns>
-        public static AppComplianceOnboardResult AppComplianceOnboardResult(IEnumerable<string> subscriptionIds = default)
+        /// <returns> A new <see cref="Models.OnboardResult"/> instance for mocking. </returns>
+        public static OnboardResult OnboardResult(IEnumerable<string> subscriptionIds = default)
         {
             subscriptionIds ??= new ChangeTrackingList<string>();
 
-            return new AppComplianceOnboardResult((subscriptionIds ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new OnboardResult((subscriptionIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Trigger evaluation request. </summary>
@@ -786,7 +787,6 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             return new TriggerEvaluationProperty(triggerOn, evaluationEndOn, (resourceIds ?? new ChangeTrackingList<string>()).ToList(), (quickAssessments ?? new ChangeTrackingList<QuickAssessment>()).ToList(), default);
         }
 
-        /// <summary> A class represent the quick assessment. </summary>
         /// <param name="resourceId"> Resource id. </param>
         /// <param name="responsibilityId"> Responsibility id. </param>
         /// <param name="createdOn"> The timestamp of resource creation (UTC). </param>
@@ -800,7 +800,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             return new QuickAssessment(
                 resourceId,
                 responsibilityId,
-                createdOn,
+                default,
                 resourceStatus,
                 displayName,
                 description,
@@ -810,22 +810,31 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
 
         /// <summary> Parameters for listing in use storage accounts operation. If subscription list is null, it will check the user's all subscriptions. </summary>
         /// <param name="subscriptionIds"> List of subscription ids to be query. If the list is null or empty, the API will query all the subscriptions of the user. </param>
-        /// <returns> A new <see cref="Models.ReportListInUseStorageAccountsContent"/> instance for mocking. </returns>
-        public static ReportListInUseStorageAccountsContent ReportListInUseStorageAccountsContent(IEnumerable<string> subscriptionIds = default)
+        /// <returns> A new <see cref="Models.ListInUseStorageAccountsContent"/> instance for mocking. </returns>
+        public static ListInUseStorageAccountsContent ListInUseStorageAccountsContent(IEnumerable<string> subscriptionIds = default)
         {
             subscriptionIds ??= new ChangeTrackingList<string>();
 
-            return new ReportListInUseStorageAccountsContent((subscriptionIds ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new ListInUseStorageAccountsContent((subscriptionIds ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> Parameters for listing in use storage accounts operation. If subscription list is null, it will check the user's all subscriptions. </summary>
         /// <param name="storageAccountList"> The storage account list which in use in related reports. </param>
-        /// <returns> A new <see cref="Models.ReportListInUseStorageAccountsResult"/> instance for mocking. </returns>
-        public static ReportListInUseStorageAccountsResult ReportListInUseStorageAccountsResult(IEnumerable<ReportStorageInfo> storageAccountList = default)
+        /// <returns> A new <see cref="Models.ListInUseStorageAccountsResult"/> instance for mocking. </returns>
+        public static ListInUseStorageAccountsResult ListInUseStorageAccountsResult(IEnumerable<StorageInfo> storageAccountList = default)
         {
-            storageAccountList ??= new ChangeTrackingList<ReportStorageInfo>();
+            storageAccountList ??= new ChangeTrackingList<StorageInfo>();
 
-            return new ReportListInUseStorageAccountsResult((storageAccountList ?? new ChangeTrackingList<ReportStorageInfo>()).ToList(), default);
+            return new ListInUseStorageAccountsResult((storageAccountList ?? new ChangeTrackingList<StorageInfo>()).ToList(), default);
+        }
+
+        /// <summary> Object that includes all the possible response for the evidence file download operation. </summary>
+        /// <param name="evidenceFileUri"></param>
+        /// <returns> A new <see cref="Models.EvidenceFileDownloadResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static EvidenceFileDownloadResult EvidenceFileDownloadResult(Uri evidenceFileUri)
+        {
+            return new EvidenceFileDownloadResult(default, default);
         }
     }
 }

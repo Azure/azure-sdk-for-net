@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             if (Optional.IsDefined(PrimaryKeyUri))
             {
                 writer.WritePropertyName("primaryKeyUri"u8);
-                writer.WriteStringValue(PrimaryKeyUri.AbsoluteUri);
+                writer.WriteStringValue(PrimaryKeyUri);
             }
             if (Optional.IsDefined(PrimaryUserAssignedIdentityId))
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             {
                 return null;
             }
-            Uri primaryKeyUri = default;
+            string primaryKeyUri = default;
             string primaryUserAssignedIdentityId = default;
             DataEncryptionType? @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -139,11 +139,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             {
                 if (prop.NameEquals("primaryKeyUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    primaryKeyUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    primaryKeyUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("primaryUserAssignedIdentityId"u8))

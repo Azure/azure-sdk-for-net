@@ -16,7 +16,7 @@ namespace Azure.Provisioning.ServiceNetworking
     /// <summary> Concrete tracked resource types can be created by aliasing this type using a specific property type. </summary>
     public partial class TrafficController : ProvisionableResource
     {
-        private BicepValue<ResourceIdentifier> _id;
+        private BicepValue<string> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
         private BicepDictionary<string> _tags;
@@ -31,7 +31,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> Id
+        public BicepValue<string> Id
         {
             get
             {
@@ -96,7 +96,7 @@ namespace Azure.Provisioning.ServiceNetworking
         }
 
         /// <summary> Gets or sets the Properties. </summary>
-        internal TrafficControllerProperties Properties
+        public TrafficControllerProperties Properties
         {
             get
             {
@@ -110,93 +110,11 @@ namespace Azure.Provisioning.ServiceNetworking
             }
         }
 
-        /// <summary> Gets the ConfigurationEndpoints. </summary>
-        public BicepList<string> ConfigurationEndpoints
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.ConfigurationEndpoints;
-            }
-        }
-
-        /// <summary> Gets the Frontends. </summary>
-        public BicepList<SubResource> Frontends
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.Frontends;
-            }
-        }
-
-        /// <summary> Gets the Associations. </summary>
-        public BicepList<SubResource> Associations
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.Associations;
-            }
-        }
-
-        /// <summary> Gets the SecurityPolicies. </summary>
-        public BicepList<SubResource> SecurityPolicies
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.SecurityPolicies;
-            }
-        }
-
-        /// <summary> Gets the TrafficControllerProvisioningState. </summary>
-        public BicepValue<ServiceNetworkingProvisioningState> TrafficControllerProvisioningState
-        {
-            get
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                return Properties.TrafficControllerProvisioningState;
-            }
-        }
-
-        /// <summary> Gets or sets the Id. </summary>
-        public BicepValue<ResourceIdentifier> WafSecurityPolicyId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.WafSecurityPolicyId;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new TrafficControllerProperties();
-                }
-                Properties.WafSecurityPolicyId = value;
-            }
-        }
-
         /// <summary> Define all the provisionable properties for TrafficController. </summary>
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
+            _id = DefineProperty<string>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });

@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         internal DependencyProcessFilter Filters { get; set; }
 
         /// <summary> Process name filter. </summary>
-        public DependencyMapProcessNameFilter ProcessNameFilter
+        public ProcessNameFilter ProcessNameFilter
         {
             get
             {

@@ -13,7 +13,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Properties for primary conditional credit. </summary>
-    public partial class PrimaryConditionalCreditProperties : BillingBenefitsConditionalCreditProperties
+    public partial class PrimaryConditionalCreditProperties : ConditionalCreditProperties
     {
         /// <summary> Initializes a new instance of <see cref="PrimaryConditionalCreditProperties"/>. </summary>
         public PrimaryConditionalCreditProperties() : base(ConditionalCreditEntityType.Primary)

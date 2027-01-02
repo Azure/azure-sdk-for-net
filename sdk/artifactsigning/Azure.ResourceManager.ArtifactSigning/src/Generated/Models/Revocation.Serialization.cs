@@ -94,10 +94,10 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                 writer.WritePropertyName("remarks"u8);
                 writer.WriteStringValue(Remarks);
             }
-            if (Optional.IsDefined(RevocationStatus))
+            if (Optional.IsDefined(Status))
             {
                 writer.WritePropertyName("status"u8);
-                writer.WriteStringValue(RevocationStatus.Value.ToString());
+                writer.WriteStringValue(Status.Value.ToString());
             }
             if (Optional.IsDefined(FailureReason))
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             DateTimeOffset? effectiveOn = default;
             string reason = default;
             string remarks = default;
-            CertificateRevocationStatus? revocationStatus = default;
+            RevocationStatus? status = default;
             string failureReason = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                     {
                         continue;
                     }
-                    revocationStatus = new CertificateRevocationStatus(prop.Value.GetString());
+                    status = new RevocationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("failureReason"u8))
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                 effectiveOn,
                 reason,
                 remarks,
-                revocationStatus,
+                status,
                 failureReason,
                 additionalBinaryDataProperties);
         }

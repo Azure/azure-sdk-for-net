@@ -82,10 +82,10 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             {
                 throw new FormatException($"The model {nameof(ServerlessMetadataResponse)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(RuntimeType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(RuntimeType.Value.ToString());
+                writer.WriteStringValue(Type.Value.ToString());
             }
             if (Optional.IsDefined(ServerlessConfigProperties))
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
             {
                 return null;
             }
-            InformaticaRuntimeType? runtimeType = default;
+            RuntimeType? @type = default;
             ServerlessConfigProperties serverlessConfigProperties = default;
             ServerlessRuntimeConfigProperties serverlessRuntimeConfigProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                     {
                         continue;
                     }
-                    runtimeType = new InformaticaRuntimeType(prop.Value.GetString());
+                    @type = new RuntimeType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("serverlessConfigProperties"u8))
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServerlessMetadataResponse(runtimeType, serverlessConfigProperties, serverlessRuntimeConfigProperties, additionalBinaryDataProperties);
+            return new ServerlessMetadataResponse(@type, serverlessConfigProperties, serverlessRuntimeConfigProperties, additionalBinaryDataProperties);
         }
     }
 }

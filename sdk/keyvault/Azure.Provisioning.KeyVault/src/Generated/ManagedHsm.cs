@@ -18,11 +18,11 @@ namespace Azure.Provisioning.KeyVault
         private BicepValue<ResourceIdentifier> _id;
         private BicepValue<string> _name;
         private SystemData _systemData;
-        private BicepDictionary<string> _tags;
-        private BicepValue<AzureLocation> _location;
         private ManagedHsmProperties _properties;
         private ManagedHsmSku _sku;
         private ManagedServiceIdentity _identity;
+        private BicepValue<AzureLocation> _location;
+        private BicepDictionary<string> _tags;
 
         /// <summary> Creates a new ManagedHsm. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
@@ -63,36 +63,6 @@ namespace Azure.Provisioning.KeyVault
             {
                 Initialize();
                 return _systemData;
-            }
-        }
-
-        /// <summary> Gets or sets the Tags. </summary>
-        public BicepDictionary<string> Tags
-        {
-            get
-            {
-                Initialize();
-                return _tags;
-            }
-            set
-            {
-                Initialize();
-                _tags.Assign(value);
-            }
-        }
-
-        /// <summary> Gets or sets the Location. </summary>
-        public BicepValue<AzureLocation> Location
-        {
-            get
-            {
-                Initialize();
-                return _location;
-            }
-            set
-            {
-                Initialize();
-                _location.Assign(value);
             }
         }
 
@@ -141,6 +111,36 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
+        /// <summary> Gets or sets the Location. </summary>
+        public BicepValue<AzureLocation> Location
+        {
+            get
+            {
+                Initialize();
+                return _location;
+            }
+            set
+            {
+                Initialize();
+                _location.Assign(value);
+            }
+        }
+
+        /// <summary> Gets or sets the Tags. </summary>
+        public BicepDictionary<string> Tags
+        {
+            get
+            {
+                Initialize();
+                return _tags;
+            }
+            set
+            {
+                Initialize();
+                _tags.Assign(value);
+            }
+        }
+
         /// <summary> Define all the provisionable properties for ManagedHsm. </summary>
         protected override void DefineProvisionableProperties()
         {
@@ -148,11 +148,11 @@ namespace Azure.Provisioning.KeyVault
             _id = DefineProperty<ResourceIdentifier>(nameof(Id), new string[] { "id" }, isOutput: true);
             _name = DefineProperty<string>(nameof(Name), new string[] { "name" }, isRequired: true);
             _systemData = DefineModelProperty<SystemData>(nameof(SystemData), new string[] { "systemData" }, isOutput: true);
-            _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
-            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isRequired: true);
             _properties = DefineModelProperty<ManagedHsmProperties>(nameof(Properties), new string[] { "properties" });
             _sku = DefineModelProperty<ManagedHsmSku>(nameof(Sku), new string[] { "sku" });
             _identity = DefineModelProperty<ManagedServiceIdentity>(nameof(Identity), new string[] { "identity" });
+            _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" });
+            _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" });
             DefineAdditionalProperties();
         }
 

@@ -152,13 +152,13 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsCommitment credit = default;
+            Commitment credit = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             ResourceIdentifier resourceId = default;
             string systemId = default;
             float? balanceVersion = default;
-            BillingBenefitsTerm? duration = default;
+            Term? duration = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    credit = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    credit = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startAt"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    duration = new BillingBenefitsTerm(prop.Value.GetString());
+                    duration = new Term(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

@@ -315,19 +315,19 @@ namespace Azure.ResourceManager.BillingBenefits
             }
         }
 
-        internal partial class GetDiscountByScopeCollectionResultOfT : Pageable<DiscountData>
+        internal partial class ScopeListCollectionResultOfT : Pageable<DiscountData>
         {
             private readonly Discounts _client;
             private readonly string _scope;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDiscountByScopeCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ScopeListCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Discounts client used to send requests. </param>
             /// <param name="scope"> The scope at which the benefits are listed. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscountByScopeCollectionResultOfT(Discounts client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ScopeListCollectionResultOfT(Discounts client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _scope = scope;
@@ -335,10 +335,10 @@ namespace Azure.ResourceManager.BillingBenefits
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDiscountByScopeCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ScopeListCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDiscountByScopeCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of ScopeListCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DiscountData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -364,7 +364,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscountByScopeRequest(nextLink, _scope, _context) : _client.CreateGetDiscountByScopeRequest(_scope, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextScopeListRequest(nextLink, _scope, _context) : _client.CreateScopeListRequest(_scope, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -379,19 +379,19 @@ namespace Azure.ResourceManager.BillingBenefits
             }
         }
 
-        internal partial class GetDiscountByScopeAsyncCollectionResultOfT : AsyncPageable<DiscountData>
+        internal partial class ScopeListAsyncCollectionResultOfT : AsyncPageable<DiscountData>
         {
             private readonly Discounts _client;
             private readonly string _scope;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDiscountByScopeAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ScopeListAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Discounts client used to send requests. </param>
             /// <param name="scope"> The scope at which the benefits are listed. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDiscountByScopeAsyncCollectionResultOfT(Discounts client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ScopeListAsyncCollectionResultOfT(Discounts client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _scope = scope;
@@ -399,10 +399,10 @@ namespace Azure.ResourceManager.BillingBenefits
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDiscountByScopeAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ScopeListAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDiscountByScopeAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of ScopeListAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DiscountData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -437,7 +437,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDiscountByScopeRequest(nextLink, _scope, _context) : _client.CreateGetDiscountByScopeRequest(_scope, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextScopeListRequest(nextLink, _scope, _context) : _client.CreateScopeListRequest(_scope, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

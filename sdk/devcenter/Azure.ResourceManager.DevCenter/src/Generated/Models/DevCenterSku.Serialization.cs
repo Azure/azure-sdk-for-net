@@ -13,8 +13,8 @@ using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
-    /// <summary> The resource model definition representing SKU. </summary>
-    public partial class DevCenterSku : IJsonModel<DevCenterSku>
+    /// <summary> The resource model definition representing SKU for DevCenter resources. </summary>
+    public partial class DevCenterSku : DevCenterSku, IJsonModel<DevCenterSku>
     {
         /// <summary> Initializes a new instance of <see cref="DevCenterSku"/> for deserialization. </summary>
         internal DevCenterSku()
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.DevCenter.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DevCenterSku PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override DevCenterSku PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DevCenterSku>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDevCenterSku(document.RootElement, options);
+                        return DevCenterSku.DeserializeDevCenterSku(document.RootElement, options);
                     }
                 default:
                     throw new FormatException($"The model {nameof(DevCenterSku)} does not support reading '{options.Format}' format.");
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
+        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DevCenterSku>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -52,11 +52,11 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DevCenterSku>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<DevCenterSku>.Write(ModelReaderWriterOptions options) => this.PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DevCenterSku IPersistableModel<DevCenterSku>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);
+        DevCenterSku IPersistableModel<DevCenterSku>.Create(BinaryData data, ModelReaderWriterOptions options) => this.PersistableModelCreateCore(data, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DevCenterSku>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
@@ -66,65 +66,59 @@ namespace Azure.ResourceManager.DevCenter.Models
         void IJsonModel<DevCenterSku>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
-            JsonModelWriteCore(writer, options);
+            this.JsonModelWriteCore(writer, options);
             writer.WriteEndObject();
         }
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DevCenterSku>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
                 throw new FormatException($"The model {nameof(DevCenterSku)} does not support writing '{format}' format.");
             }
-            writer.WritePropertyName("name"u8);
-            writer.WriteStringValue(Name);
-            if (Optional.IsDefined(Tier))
+            base.JsonModelWriteCore(writer, options);
+            if (options.Format != "W" && Optional.IsDefined(ResourceType))
             {
-                writer.WritePropertyName("tier"u8);
-                writer.WriteStringValue(Tier.Value.ToSerialString());
+                writer.WritePropertyName("resourceType"u8);
+                writer.WriteStringValue(ResourceType);
             }
-            if (Optional.IsDefined(Size))
+            if (options.Format != "W" && Optional.IsCollectionDefined(Locations))
             {
-                writer.WritePropertyName("size"u8);
-                writer.WriteStringValue(Size);
-            }
-            if (Optional.IsDefined(Family))
-            {
-                writer.WritePropertyName("family"u8);
-                writer.WriteStringValue(Family);
-            }
-            if (Optional.IsDefined(Capacity))
-            {
-                writer.WritePropertyName("capacity"u8);
-                writer.WriteNumberValue(Capacity.Value);
-            }
-            if (options.Format != "W" && _additionalBinaryDataProperties != null)
-            {
-                foreach (var item in _additionalBinaryDataProperties)
+                writer.WritePropertyName("locations"u8);
+                writer.WriteStartArray();
+                foreach (string item in Locations)
                 {
-                    writer.WritePropertyName(item.Key);
-#if NET6_0_OR_GREATER
-                    writer.WriteRawValue(item.Value);
-#else
-                    using (JsonDocument document = JsonDocument.Parse(item.Value))
+                    if (item == null)
                     {
-                        JsonSerializer.Serialize(writer, document.RootElement);
+                        writer.WriteNullValue();
+                        continue;
                     }
-#endif
+                    writer.WriteStringValue(item);
                 }
+                writer.WriteEndArray();
+            }
+            if (options.Format != "W" && Optional.IsCollectionDefined(Capabilities))
+            {
+                writer.WritePropertyName("capabilities"u8);
+                writer.WriteStartArray();
+                foreach (Capability item in Capabilities)
+                {
+                    writer.WriteObjectValue(item, options);
+                }
+                writer.WriteEndArray();
             }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DevCenterSku IJsonModel<DevCenterSku>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);
+        DevCenterSku IJsonModel<DevCenterSku>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => this.JsonModelCreateCore(ref reader, options);
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected virtual DevCenterSku JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override DevCenterSku JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DevCenterSku>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -132,7 +126,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 throw new FormatException($"The model {nameof(DevCenterSku)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDevCenterSku(document.RootElement, options);
+            return DevCenterSku.DeserializeDevCenterSku(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
@@ -149,6 +143,9 @@ namespace Azure.ResourceManager.DevCenter.Models
             string family = default;
             int? capacity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
+            string resourceType = default;
+            IReadOnlyList<string> locations = default;
+            IReadOnlyList<Capability> capabilities = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("name"u8))
@@ -184,6 +181,46 @@ namespace Azure.ResourceManager.DevCenter.Models
                     capacity = prop.Value.GetInt32();
                     continue;
                 }
+                if (prop.NameEquals("resourceType"u8))
+                {
+                    resourceType = prop.Value.GetString();
+                    continue;
+                }
+                if (prop.NameEquals("locations"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<string> array = new List<string>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        if (item.ValueKind == JsonValueKind.Null)
+                        {
+                            array.Add(null);
+                        }
+                        else
+                        {
+                            array.Add(item.GetString());
+                        }
+                    }
+                    locations = array;
+                    continue;
+                }
+                if (prop.NameEquals("capabilities"u8))
+                {
+                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    {
+                        continue;
+                    }
+                    List<Capability> array = new List<Capability>();
+                    foreach (var item in prop.Value.EnumerateArray())
+                    {
+                        array.Add(Capability.DeserializeCapability(item, options));
+                    }
+                    capabilities = array;
+                    continue;
+                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
@@ -195,7 +232,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                 size,
                 family,
                 capacity,
-                additionalBinaryDataProperties);
+                additionalBinaryDataProperties,
+                resourceType,
+                locations ?? new ChangeTrackingList<string>(),
+                capabilities ?? new ChangeTrackingList<Capability>());
         }
     }
 }

@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <summary> Initializes a new instance of <see cref="DependencyProcessFilter"/>. </summary>
         /// <param name="processNameFilter"> Process name filter. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DependencyProcessFilter(DependencyMapProcessNameFilter processNameFilter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DependencyProcessFilter(ProcessNameFilter processNameFilter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProcessNameFilter = processNameFilter;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Process name filter. </summary>
-        public DependencyMapProcessNameFilter ProcessNameFilter { get; set; }
+        public ProcessNameFilter ProcessNameFilter { get; set; }
     }
 }

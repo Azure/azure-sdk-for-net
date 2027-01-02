@@ -129,7 +129,7 @@ namespace Azure.AI.Language.Text
             {
                 return null;
             }
-            WarningCode code = default;
+            WarningCodeValue code = default;
             string message = default;
             string targetRef = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -137,7 +137,7 @@ namespace Azure.AI.Language.Text
             {
                 if (prop.NameEquals("code"u8))
                 {
-                    code = new WarningCode(prop.Value.GetString());
+                    code = new WarningCodeValue(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("message"u8))

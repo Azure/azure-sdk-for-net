@@ -16,32 +16,32 @@ namespace Azure.AI.Language.Text
     {
         /// <summary>
         /// Collection of documents to analyze and a single task to execute.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.TextEntityLinkingInput"/>, <see cref="Text.TextEntityRecognitionInput"/>, <see cref="Text.TextKeyPhraseExtractionInput"/>, <see cref="Text.TextLanguageDetectionInput"/>, <see cref="Text.TextPiiEntitiesRecognitionInput"/>, and <see cref="Text.TextSentimentAnalysisInput"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AnalyzeTextEntityLinkingInput"/>, <see cref="Text.AnalyzeTextEntityRecognitionInput"/>, <see cref="Text.AnalyzeTextKeyPhraseExtractionInput"/>, <see cref="Text.AnalyzeTextLanguageDetectionInput"/>, <see cref="Text.AnalyzeTextPiiEntitiesRecognitionInput"/>, and <see cref="Text.AnalyzeTextSentimentAnalysisInput"/>.
         /// </summary>
         /// <param name="kind"> The kind of task to perform. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextInput"/> instance for mocking. </returns>
-        public static AnalyzeTextInput AnalyzeTextInput(string kind = default)
+        /// <returns> A new <see cref="Text.AnalyzeTextTask"/> instance for mocking. </returns>
+        public static AnalyzeTextTask AnalyzeTextTask(string kind = default)
         {
-            return new UnknownAnalyzeTextInput(new AnalyzeTextInputKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeTextTask(new AnalyzeTextTaskKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the analyze text Entity linking input. </summary>
-        /// <param name="textInput"> Contains the analysis input to be handled by the service. </param>
-        /// <param name="actionContent"> Task parameters. </param>
-        /// <returns> A new <see cref="Text.TextEntityLinkingInput"/> instance for mocking. </returns>
-        public static TextEntityLinkingInput TextEntityLinkingInput(MultiLanguageTextInput textInput = default, EntityLinkingActionContent actionContent = default)
+        /// <param name="analysisInput"> Contains the analysis input to be handled by the service. </param>
+        /// <param name="parameters"> Task parameters. </param>
+        /// <returns> A new <see cref="Text.AnalyzeTextEntityLinkingInput"/> instance for mocking. </returns>
+        public static AnalyzeTextEntityLinkingInput AnalyzeTextEntityLinkingInput(MultiLanguageAnalysisInput analysisInput = default, EntityLinkingTaskParameters parameters = default)
         {
-            return new TextEntityLinkingInput(AnalyzeTextInputKind.EntityLinking, additionalBinaryDataProperties: null, textInput, actionContent);
+            return new AnalyzeTextEntityLinkingInput(AnalyzeTextTaskKind.EntityLinking, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> Collection of input documents to be analyzed by the service. </summary>
-        /// <param name="multiLanguageInputs"> The input documents to be analyzed. </param>
-        /// <returns> A new <see cref="Text.MultiLanguageTextInput"/> instance for mocking. </returns>
-        public static MultiLanguageTextInput MultiLanguageTextInput(IEnumerable<MultiLanguageInput> multiLanguageInputs = default)
+        /// <param name="documents"> The input documents to be analyzed. </param>
+        /// <returns> A new <see cref="Text.MultiLanguageAnalysisInput"/> instance for mocking. </returns>
+        public static MultiLanguageAnalysisInput MultiLanguageAnalysisInput(IEnumerable<MultiLanguageInput> documents = default)
         {
-            multiLanguageInputs ??= new ChangeTrackingList<MultiLanguageInput>();
+            documents ??= new ChangeTrackingList<MultiLanguageInput>();
 
-            return new MultiLanguageTextInput(multiLanguageInputs.ToList(), additionalBinaryDataProperties: null);
+            return new MultiLanguageAnalysisInput(documents.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains an input document to be analyzed by the service. </summary>
@@ -58,41 +58,41 @@ namespace Azure.AI.Language.Text
         /// <param name="loggingOptOut"> logging opt out. </param>
         /// <param name="modelVersion"> model version. </param>
         /// <param name="stringIndexType"> Optional parameter to provide the string index type used to interpret string offsets. Defaults to TextElements (Graphemes). </param>
-        /// <returns> A new <see cref="Text.EntityLinkingActionContent"/> instance for mocking. </returns>
-        public static EntityLinkingActionContent EntityLinkingActionContent(bool? loggingOptOut = default, string modelVersion = default, StringIndexType? stringIndexType = default)
+        /// <returns> A new <see cref="Text.EntityLinkingTaskParameters"/> instance for mocking. </returns>
+        public static EntityLinkingTaskParameters EntityLinkingTaskParameters(bool? loggingOptOut = default, string modelVersion = default, StringIndexType? stringIndexType = default)
         {
-            return new EntityLinkingActionContent(loggingOptOut, modelVersion, stringIndexType, additionalBinaryDataProperties: null);
+            return new EntityLinkingTaskParameters(loggingOptOut, modelVersion, stringIndexType, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The entity recognition analyze text input task request. </summary>
-        /// <param name="textInput"> The input to be analyzed. </param>
-        /// <param name="actionContent"> Task parameters. </param>
-        /// <returns> A new <see cref="Text.TextEntityRecognitionInput"/> instance for mocking. </returns>
-        public static TextEntityRecognitionInput TextEntityRecognitionInput(MultiLanguageTextInput textInput = default, EntitiesActionContent actionContent = default)
+        /// <param name="analysisInput"> The input to be analyzed. </param>
+        /// <param name="parameters"> Task parameters. </param>
+        /// <returns> A new <see cref="Text.AnalyzeTextEntityRecognitionInput"/> instance for mocking. </returns>
+        public static AnalyzeTextEntityRecognitionInput AnalyzeTextEntityRecognitionInput(MultiLanguageAnalysisInput analysisInput = default, EntitiesTaskParameters parameters = default)
         {
-            return new TextEntityRecognitionInput(AnalyzeTextInputKind.EntityRecognition, additionalBinaryDataProperties: null, textInput, actionContent);
+            return new AnalyzeTextEntityRecognitionInput(AnalyzeTextTaskKind.EntityRecognition, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> Supported parameters for an Entity Recognition task. </summary>
         /// <param name="loggingOptOut"> logging opt out. </param>
         /// <param name="modelVersion"> model version. </param>
         /// <param name="stringIndexType"> (Optional) parameter to provide the string index type used to interpret string offsets. Defaults to TextElements (Graphemes). </param>
-        /// <param name="inclusions"> (Optional) request parameter that limits the output to the requested entity types included in this list. We will apply inclusionList before exclusionList. </param>
-        /// <param name="exclusions"> (Optional) request parameter that filters out any entities that are included the excludeList. When a user specifies an excludeList, they cannot get a prediction returned with an entity in that list. We will apply inclusionList before exclusionList. </param>
+        /// <param name="inclusionList"> (Optional) request parameter that limits the output to the requested entity types included in this list. We will apply inclusionList before exclusionList. </param>
+        /// <param name="exclusionList"> (Optional) request parameter that filters out any entities that are included the excludeList. When a user specifies an excludeList, they cannot get a prediction returned with an entity in that list. We will apply inclusionList before exclusionList. </param>
         /// <param name="overlapPolicy"> (Optional) describes the type of overlap policy to apply to the ner output. </param>
         /// <param name="inferenceOptions"> (Optional) request parameter that allows the user to provide settings for running the inference. </param>
-        /// <returns> A new <see cref="Text.EntitiesActionContent"/> instance for mocking. </returns>
-        public static EntitiesActionContent EntitiesActionContent(bool? loggingOptOut = default, string modelVersion = default, StringIndexType? stringIndexType = default, IEnumerable<EntityCategory> inclusions = default, IEnumerable<EntityCategory> exclusions = default, EntityOverlapPolicy overlapPolicy = default, EntityInferenceConfig inferenceOptions = default)
+        /// <returns> A new <see cref="Text.EntitiesTaskParameters"/> instance for mocking. </returns>
+        public static EntitiesTaskParameters EntitiesTaskParameters(bool? loggingOptOut = default, string modelVersion = default, StringIndexType? stringIndexType = default, IEnumerable<EntityCategory> inclusionList = default, IEnumerable<EntityCategory> exclusionList = default, BaseEntityOverlapPolicy overlapPolicy = default, EntityInferenceOptions inferenceOptions = default)
         {
-            inclusions ??= new ChangeTrackingList<EntityCategory>();
-            exclusions ??= new ChangeTrackingList<EntityCategory>();
+            inclusionList ??= new ChangeTrackingList<EntityCategory>();
+            exclusionList ??= new ChangeTrackingList<EntityCategory>();
 
-            return new EntitiesActionContent(
+            return new EntitiesTaskParameters(
                 loggingOptOut,
                 modelVersion,
                 stringIndexType,
-                inclusions.ToList(),
-                exclusions.ToList(),
+                inclusionList.ToList(),
+                exclusionList.ToList(),
                 overlapPolicy,
                 inferenceOptions,
                 additionalBinaryDataProperties: null);
@@ -103,10 +103,10 @@ namespace Azure.AI.Language.Text
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AllowOverlapEntityPolicyType"/> and <see cref="Text.MatchLongestEntityPolicyType"/>.
         /// </summary>
         /// <param name="policyKind"> The entity OverlapPolicy object kind. </param>
-        /// <returns> A new <see cref="Text.EntityOverlapPolicy"/> instance for mocking. </returns>
-        public static EntityOverlapPolicy EntityOverlapPolicy(string policyKind = default)
+        /// <returns> A new <see cref="Text.BaseEntityOverlapPolicy"/> instance for mocking. </returns>
+        public static BaseEntityOverlapPolicy BaseEntityOverlapPolicy(string policyKind = default)
         {
-            return new UnknownEntityOverlapPolicy(new PolicyKind(policyKind), additionalBinaryDataProperties: null);
+            return new UnknownBaseEntityOverlapPolicy(new PolicyKind(policyKind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the Match longest overlap policy. No overlapping entities as far as it is possible. 1. If there are overlapping entities, the longest one will be returned. 2. If the set of characters predicted for 2 or more entities are exactly the same, select the entity that has the higher confidence score.3. If the entity scores are identical, return all entities that are still present after applying the previous rules. 3. If there is partial overlap (as in Hello Text Analytics) follow the above steps starting from 1. </summary>
@@ -125,47 +125,47 @@ namespace Azure.AI.Language.Text
 
         /// <summary> The class that houses the inference options allowed for named entity recognition. </summary>
         /// <param name="excludeNormalizedValues"> Option to include/exclude the detected entity values to be normalized and included in the metadata. The numeric and temporal entity types support value normalization. </param>
-        /// <returns> A new <see cref="Text.EntityInferenceConfig"/> instance for mocking. </returns>
-        public static EntityInferenceConfig EntityInferenceConfig(bool? excludeNormalizedValues = default)
+        /// <returns> A new <see cref="Text.EntityInferenceOptions"/> instance for mocking. </returns>
+        public static EntityInferenceOptions EntityInferenceOptions(bool? excludeNormalizedValues = default)
         {
-            return new EntityInferenceConfig(excludeNormalizedValues, additionalBinaryDataProperties: null);
+            return new EntityInferenceOptions(excludeNormalizedValues, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the analyze text KeyPhraseExtraction task input. </summary>
-        /// <param name="textInput"> Contains the input documents. </param>
-        /// <param name="actionContent"> Key phrase extraction task parameters. </param>
-        /// <returns> A new <see cref="Text.TextKeyPhraseExtractionInput"/> instance for mocking. </returns>
-        public static TextKeyPhraseExtractionInput TextKeyPhraseExtractionInput(MultiLanguageTextInput textInput = default, KeyPhraseActionContent actionContent = default)
+        /// <param name="analysisInput"> Contains the input documents. </param>
+        /// <param name="parameters"> Key phrase extraction task parameters. </param>
+        /// <returns> A new <see cref="Text.AnalyzeTextKeyPhraseExtractionInput"/> instance for mocking. </returns>
+        public static AnalyzeTextKeyPhraseExtractionInput AnalyzeTextKeyPhraseExtractionInput(MultiLanguageAnalysisInput analysisInput = default, KeyPhraseTaskParameters parameters = default)
         {
-            return new TextKeyPhraseExtractionInput(AnalyzeTextInputKind.KeyPhraseExtraction, additionalBinaryDataProperties: null, textInput, actionContent);
+            return new AnalyzeTextKeyPhraseExtractionInput(AnalyzeTextTaskKind.KeyPhraseExtraction, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> Supported parameters for a Key Phrase Extraction task. </summary>
         /// <param name="loggingOptOut"> logging opt out. </param>
         /// <param name="modelVersion"> model version. </param>
-        /// <returns> A new <see cref="Text.KeyPhraseActionContent"/> instance for mocking. </returns>
-        public static KeyPhraseActionContent KeyPhraseActionContent(bool? loggingOptOut = default, string modelVersion = default)
+        /// <returns> A new <see cref="Text.KeyPhraseTaskParameters"/> instance for mocking. </returns>
+        public static KeyPhraseTaskParameters KeyPhraseTaskParameters(bool? loggingOptOut = default, string modelVersion = default)
         {
-            return new KeyPhraseActionContent(loggingOptOut, modelVersion, additionalBinaryDataProperties: null);
+            return new KeyPhraseTaskParameters(loggingOptOut, modelVersion, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the language detection document analysis task input. </summary>
-        /// <param name="textInput"> Documents to be analyzed. </param>
-        /// <param name="actionContent"> task parameters. </param>
-        /// <returns> A new <see cref="Text.TextLanguageDetectionInput"/> instance for mocking. </returns>
-        public static TextLanguageDetectionInput TextLanguageDetectionInput(LanguageDetectionTextInput textInput = default, LanguageDetectionActionContent actionContent = default)
+        /// <param name="analysisInput"> Documents to be analyzed. </param>
+        /// <param name="parameters"> task parameters. </param>
+        /// <returns> A new <see cref="Text.AnalyzeTextLanguageDetectionInput"/> instance for mocking. </returns>
+        public static AnalyzeTextLanguageDetectionInput AnalyzeTextLanguageDetectionInput(LanguageDetectionAnalysisInput analysisInput = default, LanguageDetectionTaskParameters parameters = default)
         {
-            return new TextLanguageDetectionInput(AnalyzeTextInputKind.LanguageDetection, additionalBinaryDataProperties: null, textInput, actionContent);
+            return new AnalyzeTextLanguageDetectionInput(AnalyzeTextTaskKind.LanguageDetection, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> Contains the language detection document analysis input. </summary>
-        /// <param name="languageInputs"> List of documents to be analyzed. </param>
-        /// <returns> A new <see cref="Text.LanguageDetectionTextInput"/> instance for mocking. </returns>
-        public static LanguageDetectionTextInput LanguageDetectionTextInput(IEnumerable<LanguageInput> languageInputs = default)
+        /// <param name="documents"> List of documents to be analyzed. </param>
+        /// <returns> A new <see cref="Text.LanguageDetectionAnalysisInput"/> instance for mocking. </returns>
+        public static LanguageDetectionAnalysisInput LanguageDetectionAnalysisInput(IEnumerable<LanguageInput> documents = default)
         {
-            languageInputs ??= new ChangeTrackingList<LanguageInput>();
+            documents ??= new ChangeTrackingList<LanguageInput>();
 
-            return new LanguageDetectionTextInput(languageInputs.ToList(), additionalBinaryDataProperties: null);
+            return new LanguageDetectionAnalysisInput(documents.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the language detection input. </summary>
@@ -181,19 +181,19 @@ namespace Azure.AI.Language.Text
         /// <summary> Supported parameters for a Language Detection task. </summary>
         /// <param name="loggingOptOut"> logging opt out. </param>
         /// <param name="modelVersion"> model version. </param>
-        /// <returns> A new <see cref="Text.LanguageDetectionActionContent"/> instance for mocking. </returns>
-        public static LanguageDetectionActionContent LanguageDetectionActionContent(bool? loggingOptOut = default, string modelVersion = default)
+        /// <returns> A new <see cref="Text.LanguageDetectionTaskParameters"/> instance for mocking. </returns>
+        public static LanguageDetectionTaskParameters LanguageDetectionTaskParameters(bool? loggingOptOut = default, string modelVersion = default)
         {
-            return new LanguageDetectionActionContent(loggingOptOut, modelVersion, additionalBinaryDataProperties: null);
+            return new LanguageDetectionTaskParameters(loggingOptOut, modelVersion, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the analyze text PIIEntityRecognition task input. </summary>
-        /// <param name="textInput"> Contains the input documents. </param>
-        /// <param name="actionContent"> Pii task parameters. </param>
-        /// <returns> A new <see cref="Text.TextPiiEntitiesRecognitionInput"/> instance for mocking. </returns>
-        public static TextPiiEntitiesRecognitionInput TextPiiEntitiesRecognitionInput(MultiLanguageTextInput textInput = default, PiiActionContent actionContent = default)
+        /// <param name="analysisInput"> Contains the input documents. </param>
+        /// <param name="parameters"> Pii task parameters. </param>
+        /// <returns> A new <see cref="Text.AnalyzeTextPiiEntitiesRecognitionInput"/> instance for mocking. </returns>
+        public static AnalyzeTextPiiEntitiesRecognitionInput AnalyzeTextPiiEntitiesRecognitionInput(MultiLanguageAnalysisInput analysisInput = default, PiiTaskParameters parameters = default)
         {
-            return new TextPiiEntitiesRecognitionInput(AnalyzeTextInputKind.PiiEntityRecognition, additionalBinaryDataProperties: null, textInput, actionContent);
+            return new AnalyzeTextPiiEntitiesRecognitionInput(AnalyzeTextTaskKind.PiiEntityRecognition, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> Supported parameters for a PII Entities Recognition task. </summary>
@@ -208,15 +208,15 @@ namespace Azure.AI.Language.Text
         /// <param name="redactionPolicies"> List of RedactionPolicies to be used on the input. </param>
         /// <param name="confidenceScoreThreshold"> Confidence score threshold configuration for PII entity recognition. </param>
         /// <param name="disableEntityValidation"> Disable entity validation for PII entity recognition. </param>
-        /// <returns> A new <see cref="Text.PiiActionContent"/> instance for mocking. </returns>
-        public static PiiActionContent PiiActionContent(bool? loggingOptOut = default, string modelVersion = default, PiiDomain? domain = default, IEnumerable<PiiCategory> piiCategories = default, StringIndexType? stringIndexType = default, IEnumerable<PiiCategoriesExclude> excludePiiCategories = default, ValueExclusionPolicy valueExclusionPolicy = default, IEnumerable<EntitySynonyms> entitySynonyms = default, IEnumerable<BaseRedactionPolicy> redactionPolicies = default, ConfidenceScoreThreshold confidenceScoreThreshold = default, bool? disableEntityValidation = default)
+        /// <returns> A new <see cref="Text.PiiTaskParameters"/> instance for mocking. </returns>
+        public static PiiTaskParameters PiiTaskParameters(bool? loggingOptOut = default, string modelVersion = default, PiiDomain? domain = default, IEnumerable<PiiCategory> piiCategories = default, StringIndexType? stringIndexType = default, IEnumerable<PiiCategoriesExclude> excludePiiCategories = default, ValueExclusionPolicy valueExclusionPolicy = default, IEnumerable<EntitySynonyms> entitySynonyms = default, IEnumerable<BaseRedactionPolicy> redactionPolicies = default, ConfidenceScoreThreshold confidenceScoreThreshold = default, bool? disableEntityValidation = default)
         {
             piiCategories ??= new ChangeTrackingList<PiiCategory>();
             excludePiiCategories ??= new ChangeTrackingList<PiiCategoriesExclude>();
             entitySynonyms ??= new ChangeTrackingList<EntitySynonyms>();
             redactionPolicies ??= new ChangeTrackingList<BaseRedactionPolicy>();
 
-            return new PiiActionContent(
+            return new PiiTaskParameters(
                 loggingOptOut,
                 modelVersion,
                 domain,
@@ -366,12 +366,12 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> Contains the analyze text SentimentAnalysis task input. </summary>
-        /// <param name="textInput"> Contains the input documents. </param>
-        /// <param name="actionContent"> Sentiment Analysis task parameters. </param>
-        /// <returns> A new <see cref="Text.TextSentimentAnalysisInput"/> instance for mocking. </returns>
-        public static TextSentimentAnalysisInput TextSentimentAnalysisInput(MultiLanguageTextInput textInput = default, SentimentAnalysisActionContent actionContent = default)
+        /// <param name="analysisInput"> Contains the input documents. </param>
+        /// <param name="parameters"> Sentiment Analysis task parameters. </param>
+        /// <returns> A new <see cref="Text.AnalyzeTextSentimentAnalysisInput"/> instance for mocking. </returns>
+        public static AnalyzeTextSentimentAnalysisInput AnalyzeTextSentimentAnalysisInput(MultiLanguageAnalysisInput analysisInput = default, SentimentAnalysisTaskParameters parameters = default)
         {
-            return new TextSentimentAnalysisInput(AnalyzeTextInputKind.SentimentAnalysis, additionalBinaryDataProperties: null, textInput, actionContent);
+            return new AnalyzeTextSentimentAnalysisInput(AnalyzeTextTaskKind.SentimentAnalysis, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> Supported parameters for a Sentiment Analysis task. </summary>
@@ -379,29 +379,29 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> model version. </param>
         /// <param name="opinionMining"> Whether to use opinion mining in the request or not. </param>
         /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. </param>
-        /// <returns> A new <see cref="Text.SentimentAnalysisActionContent"/> instance for mocking. </returns>
-        public static SentimentAnalysisActionContent SentimentAnalysisActionContent(bool? loggingOptOut = default, string modelVersion = default, bool? opinionMining = default, StringIndexType? stringIndexType = default)
+        /// <returns> A new <see cref="Text.SentimentAnalysisTaskParameters"/> instance for mocking. </returns>
+        public static SentimentAnalysisTaskParameters SentimentAnalysisTaskParameters(bool? loggingOptOut = default, string modelVersion = default, bool? opinionMining = default, StringIndexType? stringIndexType = default)
         {
-            return new SentimentAnalysisActionContent(loggingOptOut, modelVersion, opinionMining, stringIndexType, additionalBinaryDataProperties: null);
+            return new SentimentAnalysisTaskParameters(loggingOptOut, modelVersion, opinionMining, stringIndexType, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
         /// The result object for the analyze task.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AnalyzeTextEntitiesResult"/>, <see cref="Text.AnalyzeTextEntityLinkingResult"/>, <see cref="Text.AnalyzeTextKeyPhraseResult"/>, <see cref="Text.AnalyzeTextLanguageDetectionResult"/>, <see cref="Text.AnalyzeTextPiiResult"/>, and <see cref="Text.AnalyzeTextSentimentResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.EntitiesTaskResult"/>, <see cref="Text.EntityLinkingTaskResult"/>, <see cref="Text.KeyPhraseTaskResult"/>, <see cref="Text.LanguageDetectionTaskResult"/>, <see cref="Text.PiiTaskResult"/>, and <see cref="Text.SentimentTaskResult"/>.
         /// </summary>
         /// <param name="kind"> The kind of task result. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextResult"/> instance for mocking. </returns>
-        public static AnalyzeTextResult AnalyzeTextResult(string kind = default)
+        /// <returns> A new <see cref="Text.AnalyzeTextTaskResult"/> instance for mocking. </returns>
+        public static AnalyzeTextTaskResult AnalyzeTextTaskResult(string kind = default)
         {
-            return new UnknownAnalyzeTextResult(new AnalyzeTextResultsKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeTextTaskResult(new AnalyzeTextTaskResultsKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the analyze text Entity linking task result. </summary>
         /// <param name="results"> Entity linking result. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextEntityLinkingResult"/> instance for mocking. </returns>
-        public static AnalyzeTextEntityLinkingResult AnalyzeTextEntityLinkingResult(EntityLinkingResult results = default)
+        /// <returns> A new <see cref="Text.EntityLinkingTaskResult"/> instance for mocking. </returns>
+        public static EntityLinkingTaskResult EntityLinkingTaskResult(EntityLinkingResult results = default)
         {
-            return new AnalyzeTextEntityLinkingResult(AnalyzeTextResultsKind.EntityLinkingResults, additionalBinaryDataProperties: null, results);
+            return new EntityLinkingTaskResult(AnalyzeTextTaskResultsKind.EntityLinkingResults, additionalBinaryDataProperties: null, results);
         }
 
         /// <summary> Entity linking result. </summary>
@@ -410,10 +410,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.EntityLinkingResult"/> instance for mocking. </returns>
-        public static EntityLinkingResult EntityLinkingResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<EntityLinkingActionResult> documents = default)
+        public static EntityLinkingResult EntityLinkingResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<EntityLinkingResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<EntityLinkingActionResult>();
+            documents ??= new ChangeTrackingList<EntityLinkingResultWithDetectedLanguage>();
 
             return new EntityLinkingResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -422,7 +422,7 @@ namespace Azure.AI.Language.Text
         /// <param name="id"> The ID of the input document. </param>
         /// <param name="error"> Error encountered. </param>
         /// <returns> A new <see cref="Text.DocumentError"/> instance for mocking. </returns>
-        public static DocumentError DocumentError(string id = default, AnalyzeTextError error = default)
+        public static DocumentError DocumentError(string id = default, Error error = default)
         {
             return new DocumentError(id, error, additionalBinaryDataProperties: null);
         }
@@ -433,12 +433,12 @@ namespace Azure.AI.Language.Text
         /// <param name="target"> The target of the error. </param>
         /// <param name="details"> An array of details about specific errors that led to this reported error. </param>
         /// <param name="innererror"> An object containing more specific information than the current object about the error. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextError"/> instance for mocking. </returns>
-        public static AnalyzeTextError AnalyzeTextError(AnalyzeTextErrorCode code = default, string message = default, string target = default, IEnumerable<AnalyzeTextError> details = default, InnerErrorModel innererror = default)
+        /// <returns> A new <see cref="Text.Error"/> instance for mocking. </returns>
+        public static Error Error(ErrorCode code = default, string message = default, string target = default, IEnumerable<Error> details = default, InnerErrorModel innererror = default)
         {
-            details ??= new ChangeTrackingList<AnalyzeTextError>();
+            details ??= new ChangeTrackingList<Error>();
 
-            return new AnalyzeTextError(
+            return new Error(
                 code,
                 message,
                 target,
@@ -484,13 +484,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="entities"> Recognized well known entities in the document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.EntityLinkingActionResult"/> instance for mocking. </returns>
-        public static EntityLinkingActionResult EntityLinkingActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<LinkedEntity> entities = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.EntityLinkingResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static EntityLinkingResultWithDetectedLanguage EntityLinkingResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<LinkedEntity> entities = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             entities ??= new ChangeTrackingList<LinkedEntity>();
 
-            return new EntityLinkingActionResult(
+            return new EntityLinkingResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -504,7 +504,7 @@ namespace Azure.AI.Language.Text
         /// <param name="message"> Warning message. </param>
         /// <param name="targetRef"> A JSON pointer reference indicating the target object. </param>
         /// <returns> A new <see cref="Text.DocumentWarning"/> instance for mocking. </returns>
-        public static DocumentWarning DocumentWarning(WarningCode code = default, string message = default, string targetRef = default)
+        public static DocumentWarning DocumentWarning(WarningCodeValue code = default, string message = default, string targetRef = default)
         {
             return new DocumentWarning(code, message, targetRef, additionalBinaryDataProperties: null);
         }
@@ -527,9 +527,9 @@ namespace Azure.AI.Language.Text
         /// <param name="dataSource"> Data source used to extract entity linking, such as Wiki/Bing etc. </param>
         /// <param name="bingId"> Bing Entity Search API unique identifier of the recognized entity. </param>
         /// <returns> A new <see cref="Text.LinkedEntity"/> instance for mocking. </returns>
-        public static LinkedEntity LinkedEntity(string name = default, IEnumerable<EntityLinkingMatch> matches = default, string language = default, string id = default, string url = default, string dataSource = default, string bingId = default)
+        public static LinkedEntity LinkedEntity(string name = default, IEnumerable<Match> matches = default, string language = default, string id = default, string url = default, string dataSource = default, string bingId = default)
         {
-            matches ??= new ChangeTrackingList<EntityLinkingMatch>();
+            matches ??= new ChangeTrackingList<Match>();
 
             return new LinkedEntity(
                 name,
@@ -547,10 +547,10 @@ namespace Azure.AI.Language.Text
         /// <param name="text"> Entity text as appears in the request. </param>
         /// <param name="offset"> Start position for the entity match text. </param>
         /// <param name="length"> Length for the entity match text. </param>
-        /// <returns> A new <see cref="Text.EntityLinkingMatch"/> instance for mocking. </returns>
-        public static EntityLinkingMatch EntityLinkingMatch(double confidenceScore = default, string text = default, int offset = default, int length = default)
+        /// <returns> A new <see cref="Text.Match"/> instance for mocking. </returns>
+        public static Match Match(double confidenceScore = default, string text = default, int offset = default, int length = default)
         {
-            return new EntityLinkingMatch(confidenceScore, text, offset, length, additionalBinaryDataProperties: null);
+            return new Match(confidenceScore, text, offset, length, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the details of the detected language for the text. </summary>
@@ -573,10 +573,10 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Contains the entity task. </summary>
         /// <param name="results"> Results for entity recognition. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextEntitiesResult"/> instance for mocking. </returns>
-        public static AnalyzeTextEntitiesResult AnalyzeTextEntitiesResult(EntitiesWithMetadataAutoResult results = default)
+        /// <returns> A new <see cref="Text.EntitiesTaskResult"/> instance for mocking. </returns>
+        public static EntitiesTaskResult EntitiesTaskResult(EntitiesWithMetadataAutoResult results = default)
         {
-            return new AnalyzeTextEntitiesResult(AnalyzeTextResultsKind.EntityRecognitionResults, additionalBinaryDataProperties: null, results);
+            return new EntitiesTaskResult(AnalyzeTextTaskResultsKind.EntityRecognitionResults, additionalBinaryDataProperties: null, results);
         }
 
         /// <summary> Contains the entity recognition task result. </summary>
@@ -585,10 +585,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.EntitiesWithMetadataAutoResult"/> instance for mocking. </returns>
-        public static EntitiesWithMetadataAutoResult EntitiesWithMetadataAutoResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<EntityActionResult> documents = default)
+        public static EntitiesWithMetadataAutoResult EntitiesWithMetadataAutoResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<EntitiesDocumentResultWithMetadataDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<EntityActionResult>();
+            documents ??= new ChangeTrackingList<EntitiesDocumentResultWithMetadataDetectedLanguage>();
 
             return new EntitiesWithMetadataAutoResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -599,13 +599,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="entities"> Recognized entities in the document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.EntityActionResult"/> instance for mocking. </returns>
-        public static EntityActionResult EntityActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<NamedEntityWithMetadata> entities = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.EntitiesDocumentResultWithMetadataDetectedLanguage"/> instance for mocking. </returns>
+        public static EntitiesDocumentResultWithMetadataDetectedLanguage EntitiesDocumentResultWithMetadataDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<EntityWithMetadata> entities = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
-            entities ??= new ChangeTrackingList<NamedEntityWithMetadata>();
+            entities ??= new ChangeTrackingList<EntityWithMetadata>();
 
-            return new EntityActionResult(
+            return new EntitiesDocumentResultWithMetadataDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -624,12 +624,12 @@ namespace Azure.AI.Language.Text
         /// <param name="type"> An entity type is the lowest (or finest) granularity at which the entity has been detected. The type maps to the specific metadata attributes associated with the entity detected. </param>
         /// <param name="tags"> List of entity tags. Tags are to express some similarities/affinity between entities. </param>
         /// <param name="metadata"> The entity metadata object. </param>
-        /// <returns> A new <see cref="Text.NamedEntityWithMetadata"/> instance for mocking. </returns>
-        public static NamedEntityWithMetadata NamedEntityWithMetadata(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default, string @type = default, IEnumerable<EntityTag> tags = default, BaseMetadata metadata = default)
+        /// <returns> A new <see cref="Text.EntityWithMetadata"/> instance for mocking. </returns>
+        public static EntityWithMetadata EntityWithMetadata(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default, string @type = default, IEnumerable<EntityTag> tags = default, BaseMetadata metadata = default)
         {
             tags ??= new ChangeTrackingList<EntityTag>();
 
-            return new NamedEntityWithMetadata(
+            return new EntityWithMetadata(
                 text,
                 category,
                 subcategory,
@@ -768,13 +768,13 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> A Metadata for date entity instances. </summary>
-        /// <param name="dates"> List of date values. </param>
+        /// <param name="dateValues"> List of date values. </param>
         /// <returns> A new <see cref="Text.DateMetadata"/> instance for mocking. </returns>
-        public static DateMetadata DateMetadata(IEnumerable<DateValue> dates = default)
+        public static DateMetadata DateMetadata(IEnumerable<DateValue> dateValues = default)
         {
-            dates ??= new ChangeTrackingList<DateValue>();
+            dateValues ??= new ChangeTrackingList<DateValue>();
 
-            return new DateMetadata(MetadataKind.DateMetadata, additionalBinaryDataProperties: null, dates.ToList());
+            return new DateMetadata(MetadataKind.DateMetadata, additionalBinaryDataProperties: null, dateValues.ToList());
         }
 
         /// <summary> Represents the date value. </summary>
@@ -788,33 +788,33 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> A Metadata for datetime entity instances. </summary>
-        /// <param name="dates"> List of date values. </param>
+        /// <param name="dateValues"> List of date values. </param>
         /// <returns> A new <see cref="Text.DateTimeMetadata"/> instance for mocking. </returns>
-        public static DateTimeMetadata DateTimeMetadata(IEnumerable<DateValue> dates = default)
+        public static DateTimeMetadata DateTimeMetadata(IEnumerable<DateValue> dateValues = default)
         {
-            dates ??= new ChangeTrackingList<DateValue>();
+            dateValues ??= new ChangeTrackingList<DateValue>();
 
-            return new DateTimeMetadata(MetadataKind.DateTimeMetadata, additionalBinaryDataProperties: null, dates.ToList());
+            return new DateTimeMetadata(MetadataKind.DateTimeMetadata, additionalBinaryDataProperties: null, dateValues.ToList());
         }
 
         /// <summary> A Metadata for temporal set entity instances. </summary>
-        /// <param name="dates"> List of date values. </param>
+        /// <param name="dateValues"> List of date values. </param>
         /// <returns> A new <see cref="Text.TemporalSetMetadata"/> instance for mocking. </returns>
-        public static TemporalSetMetadata TemporalSetMetadata(IEnumerable<DateValue> dates = default)
+        public static TemporalSetMetadata TemporalSetMetadata(IEnumerable<DateValue> dateValues = default)
         {
-            dates ??= new ChangeTrackingList<DateValue>();
+            dateValues ??= new ChangeTrackingList<DateValue>();
 
-            return new TemporalSetMetadata(MetadataKind.TemporalSetMetadata, additionalBinaryDataProperties: null, dates.ToList());
+            return new TemporalSetMetadata(MetadataKind.TemporalSetMetadata, additionalBinaryDataProperties: null, dateValues.ToList());
         }
 
         /// <summary> A Metadata for time entity instances. </summary>
-        /// <param name="dates"> List of date values. </param>
+        /// <param name="dateValues"> List of date values. </param>
         /// <returns> A new <see cref="Text.TimeMetadata"/> instance for mocking. </returns>
-        public static TimeMetadata TimeMetadata(IEnumerable<DateValue> dates = default)
+        public static TimeMetadata TimeMetadata(IEnumerable<DateValue> dateValues = default)
         {
-            dates ??= new ChangeTrackingList<DateValue>();
+            dateValues ??= new ChangeTrackingList<DateValue>();
 
-            return new TimeMetadata(MetadataKind.TimeMetadata, additionalBinaryDataProperties: null, dates.ToList());
+            return new TimeMetadata(MetadataKind.TimeMetadata, additionalBinaryDataProperties: null, dateValues.ToList());
         }
 
         /// <summary> A metadata for numeric entity instances. </summary>
@@ -883,10 +883,10 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Contains the analyze text KeyPhraseExtraction task result. </summary>
         /// <param name="results"> The list of Key phrase extraction results. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextKeyPhraseResult"/> instance for mocking. </returns>
-        public static AnalyzeTextKeyPhraseResult AnalyzeTextKeyPhraseResult(KeyPhraseResult results = default)
+        /// <returns> A new <see cref="Text.KeyPhraseTaskResult"/> instance for mocking. </returns>
+        public static KeyPhraseTaskResult KeyPhraseTaskResult(KeyPhraseResult results = default)
         {
-            return new AnalyzeTextKeyPhraseResult(AnalyzeTextResultsKind.KeyPhraseExtractionResults, additionalBinaryDataProperties: null, results);
+            return new KeyPhraseTaskResult(AnalyzeTextTaskResultsKind.KeyPhraseExtractionResults, additionalBinaryDataProperties: null, results);
         }
 
         /// <summary> Contains the KeyPhraseResult. </summary>
@@ -895,10 +895,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.KeyPhraseResult"/> instance for mocking. </returns>
-        public static KeyPhraseResult KeyPhraseResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<KeyPhrasesActionResult> documents = default)
+        public static KeyPhraseResult KeyPhraseResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<KeyPhrasesDocumentResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<KeyPhrasesActionResult>();
+            documents ??= new ChangeTrackingList<KeyPhrasesDocumentResultWithDetectedLanguage>();
 
             return new KeyPhraseResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -909,13 +909,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="keyPhrases"> A list of representative words or phrases. The number of key phrases returned is proportional to the number of words in the input document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.KeyPhrasesActionResult"/> instance for mocking. </returns>
-        public static KeyPhrasesActionResult KeyPhrasesActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<string> keyPhrases = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.KeyPhrasesDocumentResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static KeyPhrasesDocumentResultWithDetectedLanguage KeyPhrasesDocumentResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<string> keyPhrases = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             keyPhrases ??= new ChangeTrackingList<string>();
 
-            return new KeyPhrasesActionResult(
+            return new KeyPhrasesDocumentResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -926,10 +926,10 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Contains the language detection task result for the request. </summary>
         /// <param name="results"> Contains the language detection results. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextLanguageDetectionResult"/> instance for mocking. </returns>
-        public static AnalyzeTextLanguageDetectionResult AnalyzeTextLanguageDetectionResult(LanguageDetectionResult results = default)
+        /// <returns> A new <see cref="Text.LanguageDetectionTaskResult"/> instance for mocking. </returns>
+        public static LanguageDetectionTaskResult LanguageDetectionTaskResult(LanguageDetectionResult results = default)
         {
-            return new AnalyzeTextLanguageDetectionResult(AnalyzeTextResultsKind.LanguageDetectionResults, additionalBinaryDataProperties: null, results);
+            return new LanguageDetectionTaskResult(AnalyzeTextTaskResultsKind.LanguageDetectionResults, additionalBinaryDataProperties: null, results);
         }
 
         /// <summary> Contains the language detection result for the request. </summary>
@@ -961,10 +961,10 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Contains the analyze text PIIEntityRecognition LRO task. </summary>
         /// <param name="results"> The list of pii results. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextPiiResult"/> instance for mocking. </returns>
-        public static AnalyzeTextPiiResult AnalyzeTextPiiResult(PiiResult results = default)
+        /// <returns> A new <see cref="Text.PiiTaskResult"/> instance for mocking. </returns>
+        public static PiiTaskResult PiiTaskResult(PiiResult results = default)
         {
-            return new AnalyzeTextPiiResult(AnalyzeTextResultsKind.PiiEntityRecognitionResults, additionalBinaryDataProperties: null, results);
+            return new PiiTaskResult(AnalyzeTextTaskResultsKind.PiiEntityRecognitionResults, additionalBinaryDataProperties: null, results);
         }
 
         /// <summary> Contains the PiiResult. </summary>
@@ -989,10 +989,10 @@ namespace Azure.AI.Language.Text
         /// <param name="entities"> Recognized entities in the document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
         /// <returns> A new <see cref="Text.PiiResultWithDetectedLanguage"/> instance for mocking. </returns>
-        public static PiiResultWithDetectedLanguage PiiResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, string redactedText = default, IEnumerable<PiiEntity> entities = default, DetectedLanguage detectedLanguage = default)
+        public static PiiResultWithDetectedLanguage PiiResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, string redactedText = default, IEnumerable<PiiEntityWithTags> entities = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
-            entities ??= new ChangeTrackingList<PiiEntity>();
+            entities ??= new ChangeTrackingList<PiiEntityWithTags>();
 
             return new PiiResultWithDetectedLanguage(
                 id,
@@ -1016,12 +1016,12 @@ namespace Azure.AI.Language.Text
         /// <param name="mask"> Optional field which will be returned only when using the redaction policy kind “MaskWithEntityType”.  This field will contain the exact mask text used to mask the PII entity in the original text. </param>
         /// <param name="maskOffset"> Start position of masked text in the redacted text when using the redaction policy kind “MaskWithEntityType”. </param>
         /// <param name="maskLength"> The length of the masked text. Will be present when using the redaction policy kind “MaskWithEntityType”. </param>
-        /// <returns> A new <see cref="Text.PiiEntity"/> instance for mocking. </returns>
-        public static PiiEntity PiiEntity(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default, string @type = default, IEnumerable<EntityTag> tags = default, string mask = default, int? maskOffset = default, int? maskLength = default)
+        /// <returns> A new <see cref="Text.PiiEntityWithTags"/> instance for mocking. </returns>
+        public static PiiEntityWithTags PiiEntityWithTags(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default, string @type = default, IEnumerable<EntityTag> tags = default, string mask = default, int? maskOffset = default, int? maskLength = default)
         {
             tags ??= new ChangeTrackingList<EntityTag>();
 
-            return new PiiEntity(
+            return new PiiEntityWithTags(
                 text,
                 category,
                 subcategory,
@@ -1038,10 +1038,10 @@ namespace Azure.AI.Language.Text
 
         /// <summary> Contains the analyze text SentimentAnalysis LRO task result. </summary>
         /// <param name="results"> The sentiment analysis results. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextSentimentResult"/> instance for mocking. </returns>
-        public static AnalyzeTextSentimentResult AnalyzeTextSentimentResult(SentimentResult results = default)
+        /// <returns> A new <see cref="Text.SentimentTaskResult"/> instance for mocking. </returns>
+        public static SentimentTaskResult SentimentTaskResult(SentimentResult results = default)
         {
-            return new AnalyzeTextSentimentResult(AnalyzeTextResultsKind.SentimentAnalysisResults, additionalBinaryDataProperties: null, results);
+            return new SentimentTaskResult(AnalyzeTextTaskResultsKind.SentimentAnalysisResults, additionalBinaryDataProperties: null, results);
         }
 
         /// <summary> Sentiment analysis results for the input documents. </summary>
@@ -1050,10 +1050,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> The sentiment analysis results for each document in the input. </param>
         /// <returns> A new <see cref="Text.SentimentResult"/> instance for mocking. </returns>
-        public static SentimentResult SentimentResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<SentimentActionResult> documents = default)
+        public static SentimentResult SentimentResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<SentimentDocumentResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<SentimentActionResult>();
+            documents ??= new ChangeTrackingList<SentimentDocumentResultWithDetectedLanguage>();
 
             return new SentimentResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -1066,13 +1066,13 @@ namespace Azure.AI.Language.Text
         /// <param name="confidenceScores"> The sentiment confidence score between 0 and 1 for the sentence for all classes. </param>
         /// <param name="sentences"> The document's sentences sentiment. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.SentimentActionResult"/> instance for mocking. </returns>
-        public static SentimentActionResult SentimentActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, DocumentSentiment sentiment = default, SentimentConfidenceScores confidenceScores = default, IEnumerable<SentenceSentiment> sentences = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.SentimentDocumentResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static SentimentDocumentResultWithDetectedLanguage SentimentDocumentResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, DocumentSentimentValue sentiment = default, SentimentConfidenceScores confidenceScores = default, IEnumerable<SentenceSentiment> sentences = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             sentences ??= new ChangeTrackingList<SentenceSentiment>();
 
-            return new SentimentActionResult(
+            return new SentimentDocumentResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -1126,7 +1126,7 @@ namespace Azure.AI.Language.Text
         /// <param name="text"> The target text detected. </param>
         /// <param name="relations"> The array of either assessment or target objects which is related to the target. </param>
         /// <returns> A new <see cref="Text.SentenceTarget"/> instance for mocking. </returns>
-        public static SentenceTarget SentenceTarget(TokenSentiment sentiment = default, TargetConfidenceScoreLabel confidenceScores = default, int offset = default, int length = default, string text = default, IEnumerable<TargetRelation> relations = default)
+        public static SentenceTarget SentenceTarget(TokenSentimentValue sentiment = default, TargetConfidenceScoreLabel confidenceScores = default, int offset = default, int length = default, string text = default, IEnumerable<TargetRelation> relations = default)
         {
             relations ??= new ChangeTrackingList<TargetRelation>();
 
@@ -1166,7 +1166,7 @@ namespace Azure.AI.Language.Text
         /// <param name="text"> The target text detected. </param>
         /// <param name="isNegated"> The indicator representing if the assessment is negated. </param>
         /// <returns> A new <see cref="Text.SentenceAssessment"/> instance for mocking. </returns>
-        public static SentenceAssessment SentenceAssessment(TokenSentiment sentiment = default, TargetConfidenceScoreLabel confidenceScores = default, int offset = default, int length = default, string text = default, bool isNegated = default)
+        public static SentenceAssessment SentenceAssessment(TokenSentimentValue sentiment = default, TargetConfidenceScoreLabel confidenceScores = default, int offset = default, int length = default, string text = default, bool isNegated = default)
         {
             return new SentenceAssessment(
                 sentiment,
@@ -1190,9 +1190,9 @@ namespace Azure.AI.Language.Text
         /// <param name="tasks"> List of tasks. </param>
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the request payload. </param>
         /// <returns> A new <see cref="Text.AnalyzeTextJobState"/> instance for mocking. </returns>
-        public static AnalyzeTextJobState AnalyzeTextJobState(string displayName = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, Guid jobId = default, DateTimeOffset lastUpdatedOn = default, TextActionState status = default, IEnumerable<AnalyzeTextError> errors = default, string nextLink = default, TextActions tasks = default, RequestStatistics statistics = default)
+        public static AnalyzeTextJobState AnalyzeTextJobState(string displayName = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, Guid jobId = default, DateTimeOffset lastUpdatedOn = default, State status = default, IEnumerable<Error> errors = default, string nextLink = default, Tasks tasks = default, RequestStatistics statistics = default)
         {
-            errors ??= new ChangeTrackingList<AnalyzeTextError>();
+            errors ??= new ChangeTrackingList<Error>();
 
             return new AnalyzeTextJobState(
                 displayName,
@@ -1214,12 +1214,12 @@ namespace Azure.AI.Language.Text
         /// <param name="inProgress"> Count of inprogress tasks. </param>
         /// <param name="total"> Count of total tasks. </param>
         /// <param name="items"> Enumerable of Analyze text job results. </param>
-        /// <returns> A new <see cref="Text.TextActions"/> instance for mocking. </returns>
-        public static TextActions TextActions(int completed = default, int failed = default, int inProgress = default, int total = default, IEnumerable<AnalyzeTextOperationResult> items = default)
+        /// <returns> A new <see cref="Text.Tasks"/> instance for mocking. </returns>
+        public static Tasks Tasks(int completed = default, int failed = default, int inProgress = default, int total = default, IEnumerable<AnalyzeTextLROResult> items = default)
         {
-            items ??= new ChangeTrackingList<AnalyzeTextOperationResult>();
+            items ??= new ChangeTrackingList<AnalyzeTextLROResult>();
 
-            return new TextActions(
+            return new Tasks(
                 completed,
                 failed,
                 inProgress,
@@ -1230,16 +1230,16 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// Contains the AnalyzeText long running operation result object.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AbstractiveSummarizationOperationResult"/>, <see cref="Text.CustomEntityRecognitionOperationResult"/>, <see cref="Text.CustomMultiLabelClassificationOperationResult"/>, <see cref="Text.CustomSingleLabelClassificationOperationResult"/>, <see cref="Text.EntityLinkingOperationResult"/>, <see cref="Text.EntityRecognitionOperationResult"/>, <see cref="Text.ExtractiveSummarizationOperationResult"/>, <see cref="Text.HealthcareOperationResult"/>, <see cref="Text.KeyPhraseExtractionOperationResult"/>, <see cref="Text.PiiEntityRecognitionOperationResult"/>, and <see cref="Text.SentimentOperationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AbstractiveSummarizationLROResult"/>, <see cref="Text.CustomEntityRecognitionLROResult"/>, <see cref="Text.CustomMultiLabelClassificationLROResult"/>, <see cref="Text.CustomSingleLabelClassificationLROResult"/>, <see cref="Text.EntityLinkingLROResult"/>, <see cref="Text.EntityRecognitionLROResult"/>, <see cref="Text.ExtractiveSummarizationLROResult"/>, <see cref="Text.HealthcareLROResult"/>, <see cref="Text.KeyPhraseExtractionLROResult"/>, <see cref="Text.PiiEntityRecognitionLROResult"/>, and <see cref="Text.SentimentLROResult"/>.
         /// </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="kind"> Kind of the task. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextOperationResult"/> instance for mocking. </returns>
-        public static AnalyzeTextOperationResult AnalyzeTextOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, string kind = default)
+        /// <returns> A new <see cref="Text.AnalyzeTextLROResult"/> instance for mocking. </returns>
+        public static AnalyzeTextLROResult AnalyzeTextLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, string kind = default)
         {
-            return new UnknownAnalyzeTextOperationResult(lastUpdateOn, status, taskName, new AnalyzeTextOperationResultsKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeTextLROResult(lastUpdateOn, status, taskName, new AnalyzeTextLROResultsKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the custom entity recognition job result. </summary>
@@ -1247,14 +1247,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> List of results. </param>
-        /// <returns> A new <see cref="Text.CustomEntityRecognitionOperationResult"/> instance for mocking. </returns>
-        public static CustomEntityRecognitionOperationResult CustomEntityRecognitionOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, CustomEntitiesResult results = default)
+        /// <returns> A new <see cref="Text.CustomEntityRecognitionLROResult"/> instance for mocking. </returns>
+        public static CustomEntityRecognitionLROResult CustomEntityRecognitionLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, CustomEntitiesResult results = default)
         {
-            return new CustomEntityRecognitionOperationResult(
+            return new CustomEntityRecognitionLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.CustomEntityRecognitionOperationResults,
+                AnalyzeTextLROResultsKind.CustomEntityRecognitionLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1266,10 +1266,10 @@ namespace Azure.AI.Language.Text
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="documents"> Enumeration of the document results. </param>
         /// <returns> A new <see cref="Text.CustomEntitiesResult"/> instance for mocking. </returns>
-        public static CustomEntitiesResult CustomEntitiesResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string projectName = default, string deploymentName = default, IEnumerable<CustomEntityActionResult> documents = default)
+        public static CustomEntitiesResult CustomEntitiesResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string projectName = default, string deploymentName = default, IEnumerable<EntitiesDocumentResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<CustomEntityActionResult>();
+            documents ??= new ChangeTrackingList<EntitiesDocumentResultWithDetectedLanguage>();
 
             return new CustomEntitiesResult(
                 errors.ToList(),
@@ -1286,13 +1286,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="entities"> Recognized entities in the document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.CustomEntityActionResult"/> instance for mocking. </returns>
-        public static CustomEntityActionResult CustomEntityActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<NamedEntity> entities = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.EntitiesDocumentResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static EntitiesDocumentResultWithDetectedLanguage EntitiesDocumentResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<Entity> entities = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
-            entities ??= new ChangeTrackingList<NamedEntity>();
+            entities ??= new ChangeTrackingList<Entity>();
 
-            return new CustomEntityActionResult(
+            return new EntitiesDocumentResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -1308,10 +1308,10 @@ namespace Azure.AI.Language.Text
         /// <param name="offset"> Start position for the entity text. Use of different 'stringIndexType' values can affect the offset returned. </param>
         /// <param name="length"> Length for the entity text. Use of different 'stringIndexType' values can affect the length returned. </param>
         /// <param name="confidenceScore"> Confidence score between 0 and 1 of the extracted entity. </param>
-        /// <returns> A new <see cref="Text.NamedEntity"/> instance for mocking. </returns>
-        public static NamedEntity NamedEntity(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default)
+        /// <returns> A new <see cref="Text.Entity"/> instance for mocking. </returns>
+        public static Entity Entity(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default)
         {
-            return new NamedEntity(
+            return new Entity(
                 text,
                 category,
                 subcategory,
@@ -1326,14 +1326,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> List of results. </param>
-        /// <returns> A new <see cref="Text.CustomSingleLabelClassificationOperationResult"/> instance for mocking. </returns>
-        public static CustomSingleLabelClassificationOperationResult CustomSingleLabelClassificationOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, CustomLabelClassificationResult results = default)
+        /// <returns> A new <see cref="Text.CustomSingleLabelClassificationLROResult"/> instance for mocking. </returns>
+        public static CustomSingleLabelClassificationLROResult CustomSingleLabelClassificationLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, CustomLabelClassificationResult results = default)
         {
-            return new CustomSingleLabelClassificationOperationResult(
+            return new CustomSingleLabelClassificationLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.CustomSingleLabelClassificationOperationResults,
+                AnalyzeTextLROResultsKind.CustomSingleLabelClassificationLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1345,10 +1345,10 @@ namespace Azure.AI.Language.Text
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.CustomLabelClassificationResult"/> instance for mocking. </returns>
-        public static CustomLabelClassificationResult CustomLabelClassificationResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string projectName = default, string deploymentName = default, IEnumerable<ClassificationActionResult> documents = default)
+        public static CustomLabelClassificationResult CustomLabelClassificationResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string projectName = default, string deploymentName = default, IEnumerable<ClassificationDocumentResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<ClassificationActionResult>();
+            documents ??= new ChangeTrackingList<ClassificationDocumentResultWithDetectedLanguage>();
 
             return new CustomLabelClassificationResult(
                 errors.ToList(),
@@ -1365,13 +1365,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="class"> Contains the classification doc results for all docs. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.ClassificationActionResult"/> instance for mocking. </returns>
-        public static ClassificationActionResult ClassificationActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<ClassificationResult> @class = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.ClassificationDocumentResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static ClassificationDocumentResultWithDetectedLanguage ClassificationDocumentResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<ClassificationResult> @class = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             @class ??= new ChangeTrackingList<ClassificationResult>();
 
-            return new ClassificationActionResult(
+            return new ClassificationDocumentResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -1394,14 +1394,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> List of results. </param>
-        /// <returns> A new <see cref="Text.CustomMultiLabelClassificationOperationResult"/> instance for mocking. </returns>
-        public static CustomMultiLabelClassificationOperationResult CustomMultiLabelClassificationOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, CustomLabelClassificationResult results = default)
+        /// <returns> A new <see cref="Text.CustomMultiLabelClassificationLROResult"/> instance for mocking. </returns>
+        public static CustomMultiLabelClassificationLROResult CustomMultiLabelClassificationLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, CustomLabelClassificationResult results = default)
         {
-            return new CustomMultiLabelClassificationOperationResult(
+            return new CustomMultiLabelClassificationLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.CustomMultiLabelClassificationOperationResults,
+                AnalyzeTextLROResultsKind.CustomMultiLabelClassificationLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1411,14 +1411,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> Entity linking result. </param>
-        /// <returns> A new <see cref="Text.EntityLinkingOperationResult"/> instance for mocking. </returns>
-        public static EntityLinkingOperationResult EntityLinkingOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, EntityLinkingResult results = default)
+        /// <returns> A new <see cref="Text.EntityLinkingLROResult"/> instance for mocking. </returns>
+        public static EntityLinkingLROResult EntityLinkingLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, EntityLinkingResult results = default)
         {
-            return new EntityLinkingOperationResult(
+            return new EntityLinkingLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.EntityLinkingOperationResults,
+                AnalyzeTextLROResultsKind.EntityLinkingLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1428,14 +1428,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> Results for the task. </param>
-        /// <returns> A new <see cref="Text.EntityRecognitionOperationResult"/> instance for mocking. </returns>
-        public static EntityRecognitionOperationResult EntityRecognitionOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, EntitiesResult results = default)
+        /// <returns> A new <see cref="Text.EntityRecognitionLROResult"/> instance for mocking. </returns>
+        public static EntityRecognitionLROResult EntityRecognitionLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, EntitiesResult results = default)
         {
-            return new EntityRecognitionOperationResult(
+            return new EntityRecognitionLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.EntityRecognitionOperationResults,
+                AnalyzeTextLROResultsKind.EntityRecognitionLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1446,10 +1446,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.EntitiesResult"/> instance for mocking. </returns>
-        public static EntitiesResult EntitiesResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<EntityActionResultWithMetadata> documents = default)
+        public static EntitiesResult EntitiesResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<EntitiesDocumentResultWithMetadata> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<EntityActionResultWithMetadata>();
+            documents ??= new ChangeTrackingList<EntitiesDocumentResultWithMetadata>();
 
             return new EntitiesResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -1459,13 +1459,13 @@ namespace Azure.AI.Language.Text
         /// <param name="warnings"> Warnings encountered while processing document. </param>
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="entities"> Recognized entities in the document. </param>
-        /// <returns> A new <see cref="Text.EntityActionResultWithMetadata"/> instance for mocking. </returns>
-        public static EntityActionResultWithMetadata EntityActionResultWithMetadata(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<NamedEntityWithMetadata> entities = default)
+        /// <returns> A new <see cref="Text.EntitiesDocumentResultWithMetadata"/> instance for mocking. </returns>
+        public static EntitiesDocumentResultWithMetadata EntitiesDocumentResultWithMetadata(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<EntityWithMetadata> entities = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
-            entities ??= new ChangeTrackingList<NamedEntityWithMetadata>();
+            entities ??= new ChangeTrackingList<EntityWithMetadata>();
 
-            return new EntityActionResultWithMetadata(id, warnings.ToList(), statistics, entities.ToList(), additionalBinaryDataProperties: null);
+            return new EntitiesDocumentResultWithMetadata(id, warnings.ToList(), statistics, entities.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Healthcare Analyze Text long tunning operation result object. </summary>
@@ -1473,14 +1473,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> Results of the task. </param>
-        /// <returns> A new <see cref="Text.HealthcareOperationResult"/> instance for mocking. </returns>
-        public static HealthcareOperationResult HealthcareOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, HealthcareResult results = default)
+        /// <returns> A new <see cref="Text.HealthcareLROResult"/> instance for mocking. </returns>
+        public static HealthcareLROResult HealthcareLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, HealthcareResult results = default)
         {
-            return new HealthcareOperationResult(
+            return new HealthcareLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.HealthcareOperationResults,
+                AnalyzeTextLROResultsKind.HealthcareLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1491,10 +1491,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> List of result objects for the processed Healthcare documents. </param>
         /// <returns> A new <see cref="Text.HealthcareResult"/> instance for mocking. </returns>
-        public static HealthcareResult HealthcareResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<HealthcareActionResult> documents = default)
+        public static HealthcareResult HealthcareResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<HealthcareActionResult>();
+            documents ??= new ChangeTrackingList<HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage>();
 
             return new HealthcareResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -1507,14 +1507,14 @@ namespace Azure.AI.Language.Text
         /// <param name="relations"> Healthcare entity relations. </param>
         /// <param name="fhirBundle"> JSON bundle containing a FHIR compatible object for consumption in other Healthcare tools. For additional information see https://www.hl7.org/fhir/overview.html. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.HealthcareActionResult"/> instance for mocking. </returns>
-        public static HealthcareActionResult HealthcareActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<HealthcareEntity> entities = default, IEnumerable<HealthcareRelation> relations = default, FhirBundle fhirBundle = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage"/> instance for mocking. </returns>
+        public static HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<HealthcareEntity> entities = default, IEnumerable<HealthcareRelation> relations = default, FhirBundle fhirBundle = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             entities ??= new ChangeTrackingList<HealthcareEntity>();
             relations ??= new ChangeTrackingList<HealthcareRelation>();
 
-            return new HealthcareActionResult(
+            return new HealthcareEntitiesDocumentResultWithDocumentDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -1559,7 +1559,7 @@ namespace Azure.AI.Language.Text
         /// <param name="association"> Describes if the entity is the subject of the text or if it describes someone else. </param>
         /// <param name="temporality"> Describes temporal information regarding the entity. </param>
         /// <returns> A new <see cref="Text.HealthcareAssertion"/> instance for mocking. </returns>
-        public static HealthcareAssertion HealthcareAssertion(HealthcareAssertionConditionality? conditionality = default, HealthcareAssertionCertainty? certainty = default, HealthcareAssertionAssociation? association = default, HealthcareAssertionTemporality? temporality = default)
+        public static HealthcareAssertion HealthcareAssertion(Conditionality? conditionality = default, Certainty? certainty = default, Association? association = default, Temporality? temporality = default)
         {
             return new HealthcareAssertion(conditionality, certainty, association, temporality, additionalBinaryDataProperties: null);
         }
@@ -1609,14 +1609,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> The list of Key phrase extraction results. </param>
-        /// <returns> A new <see cref="Text.KeyPhraseExtractionOperationResult"/> instance for mocking. </returns>
-        public static KeyPhraseExtractionOperationResult KeyPhraseExtractionOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, KeyPhraseResult results = default)
+        /// <returns> A new <see cref="Text.KeyPhraseExtractionLROResult"/> instance for mocking. </returns>
+        public static KeyPhraseExtractionLROResult KeyPhraseExtractionLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, KeyPhraseResult results = default)
         {
-            return new KeyPhraseExtractionOperationResult(
+            return new KeyPhraseExtractionLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.KeyPhraseExtractionOperationResults,
+                AnalyzeTextLROResultsKind.KeyPhraseExtractionLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1626,14 +1626,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> The list of pii results. </param>
-        /// <returns> A new <see cref="Text.PiiEntityRecognitionOperationResult"/> instance for mocking. </returns>
-        public static PiiEntityRecognitionOperationResult PiiEntityRecognitionOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, PiiResult results = default)
+        /// <returns> A new <see cref="Text.PiiEntityRecognitionLROResult"/> instance for mocking. </returns>
+        public static PiiEntityRecognitionLROResult PiiEntityRecognitionLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, PiiResult results = default)
         {
-            return new PiiEntityRecognitionOperationResult(
+            return new PiiEntityRecognitionLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.PiiEntityRecognitionOperationResults,
+                AnalyzeTextLROResultsKind.PiiEntityRecognitionLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1643,14 +1643,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> The sentiment analysis results. </param>
-        /// <returns> A new <see cref="Text.SentimentOperationResult"/> instance for mocking. </returns>
-        public static SentimentOperationResult SentimentOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, SentimentResult results = default)
+        /// <returns> A new <see cref="Text.SentimentLROResult"/> instance for mocking. </returns>
+        public static SentimentLROResult SentimentLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, SentimentResult results = default)
         {
-            return new SentimentOperationResult(
+            return new SentimentLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.SentimentAnalysisOperationResults,
+                AnalyzeTextLROResultsKind.SentimentAnalysisLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1660,14 +1660,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> Results of the task. </param>
-        /// <returns> A new <see cref="Text.ExtractiveSummarizationOperationResult"/> instance for mocking. </returns>
-        public static ExtractiveSummarizationOperationResult ExtractiveSummarizationOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, ExtractiveSummarizationResult results = default)
+        /// <returns> A new <see cref="Text.ExtractiveSummarizationLROResult"/> instance for mocking. </returns>
+        public static ExtractiveSummarizationLROResult ExtractiveSummarizationLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, ExtractiveSummarizationResult results = default)
         {
-            return new ExtractiveSummarizationOperationResult(
+            return new ExtractiveSummarizationLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.ExtractiveSummarizationOperationResults,
+                AnalyzeTextLROResultsKind.ExtractiveSummarizationLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1678,10 +1678,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.ExtractiveSummarizationResult"/> instance for mocking. </returns>
-        public static ExtractiveSummarizationResult ExtractiveSummarizationResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<ExtractedSummaryActionResult> documents = default)
+        public static ExtractiveSummarizationResult ExtractiveSummarizationResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<ExtractedSummaryDocumentResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<ExtractedSummaryActionResult>();
+            documents ??= new ChangeTrackingList<ExtractedSummaryDocumentResultWithDetectedLanguage>();
 
             return new ExtractiveSummarizationResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -1692,13 +1692,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="sentences"> Specifies the the extracted sentences from the input document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.ExtractedSummaryActionResult"/> instance for mocking. </returns>
-        public static ExtractedSummaryActionResult ExtractedSummaryActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<ExtractedSummarySentence> sentences = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.ExtractedSummaryDocumentResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static ExtractedSummaryDocumentResultWithDetectedLanguage ExtractedSummaryDocumentResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<ExtractedSummarySentence> sentences = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             sentences ??= new ChangeTrackingList<ExtractedSummarySentence>();
 
-            return new ExtractedSummaryActionResult(
+            return new ExtractedSummaryDocumentResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -1723,14 +1723,14 @@ namespace Azure.AI.Language.Text
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
         /// <param name="taskName"> task name. </param>
         /// <param name="results"> Results of the task. </param>
-        /// <returns> A new <see cref="Text.AbstractiveSummarizationOperationResult"/> instance for mocking. </returns>
-        public static AbstractiveSummarizationOperationResult AbstractiveSummarizationOperationResult(DateTimeOffset lastUpdateOn = default, TextActionState status = default, string taskName = default, AbstractiveSummarizationResult results = default)
+        /// <returns> A new <see cref="Text.AbstractiveSummarizationLROResult"/> instance for mocking. </returns>
+        public static AbstractiveSummarizationLROResult AbstractiveSummarizationLROResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, AbstractiveSummarizationResult results = default)
         {
-            return new AbstractiveSummarizationOperationResult(
+            return new AbstractiveSummarizationLROResult(
                 lastUpdateOn,
                 status,
                 taskName,
-                AnalyzeTextOperationResultsKind.AbstractiveSummarizationOperationResults,
+                AnalyzeTextLROResultsKind.AbstractiveSummarizationLROResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1741,10 +1741,10 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <returns> A new <see cref="Text.AbstractiveSummarizationResult"/> instance for mocking. </returns>
-        public static AbstractiveSummarizationResult AbstractiveSummarizationResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<AbstractiveSummaryActionResult> documents = default)
+        public static AbstractiveSummarizationResult AbstractiveSummarizationResult(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<AbstractiveSummaryDocumentResultWithDetectedLanguage> documents = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            documents ??= new ChangeTrackingList<AbstractiveSummaryActionResult>();
+            documents ??= new ChangeTrackingList<AbstractiveSummaryDocumentResultWithDetectedLanguage>();
 
             return new AbstractiveSummarizationResult(errors.ToList(), statistics, modelVersion, documents.ToList(), additionalBinaryDataProperties: null);
         }
@@ -1755,13 +1755,13 @@ namespace Azure.AI.Language.Text
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the document payload. </param>
         /// <param name="summaries"> A list of abstractive summaries. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
-        /// <returns> A new <see cref="Text.AbstractiveSummaryActionResult"/> instance for mocking. </returns>
-        public static AbstractiveSummaryActionResult AbstractiveSummaryActionResult(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<AbstractiveSummary> summaries = default, DetectedLanguage detectedLanguage = default)
+        /// <returns> A new <see cref="Text.AbstractiveSummaryDocumentResultWithDetectedLanguage"/> instance for mocking. </returns>
+        public static AbstractiveSummaryDocumentResultWithDetectedLanguage AbstractiveSummaryDocumentResultWithDetectedLanguage(string id = default, IEnumerable<DocumentWarning> warnings = default, DocumentStatistics statistics = default, IEnumerable<AbstractiveSummary> summaries = default, DetectedLanguage detectedLanguage = default)
         {
             warnings ??= new ChangeTrackingList<DocumentWarning>();
             summaries ??= new ChangeTrackingList<AbstractiveSummary>();
 
-            return new AbstractiveSummaryActionResult(
+            return new AbstractiveSummaryDocumentResultWithDetectedLanguage(
                 id,
                 warnings.ToList(),
                 statistics,
@@ -1792,23 +1792,23 @@ namespace Azure.AI.Language.Text
 
         /// <summary>
         /// The long running task to be performed by the service on the input documents.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AbstractiveSummarizationOperationAction"/>, <see cref="Text.CustomEntitiesOperationAction"/>, <see cref="Text.CustomMultiLabelClassificationOperationAction"/>, <see cref="Text.CustomSingleLabelClassificationOperationAction"/>, <see cref="Text.EntitiesOperationAction"/>, <see cref="Text.EntityLinkingOperationAction"/>, <see cref="Text.ExtractiveSummarizationOperationAction"/>, <see cref="Text.HealthcareOperationAction"/>, <see cref="Text.KeyPhraseOperationAction"/>, <see cref="Text.PiiOperationAction"/>, and <see cref="Text.SentimentAnalysisOperationAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Text.AbstractiveSummarizationLROTask"/>, <see cref="Text.CustomEntitiesLROTask"/>, <see cref="Text.CustomMultiLabelClassificationLROTask"/>, <see cref="Text.CustomSingleLabelClassificationLROTask"/>, <see cref="Text.EntitiesLROTask"/>, <see cref="Text.EntityLinkingLROTask"/>, <see cref="Text.ExtractiveSummarizationLROTask"/>, <see cref="Text.HealthcareLROTask"/>, <see cref="Text.KeyPhraseLROTask"/>, <see cref="Text.PiiLROTask"/>, and <see cref="Text.SentimentAnalysisLROTask"/>.
         /// </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="kind"> The kind of task to perform. </param>
-        /// <returns> A new <see cref="Text.AnalyzeTextOperationAction"/> instance for mocking. </returns>
-        public static AnalyzeTextOperationAction AnalyzeTextOperationAction(string name = default, string kind = default)
+        /// <returns> A new <see cref="Text.AnalyzeTextLROTask"/> instance for mocking. </returns>
+        public static AnalyzeTextLROTask AnalyzeTextLROTask(string taskName = default, string kind = default)
         {
-            return new UnknownAnalyzeTextOperationAction(name, new AnalyzeTextOperationActionKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeTextLROTask(taskName, new AnalyzeTextLROTaskKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the custom text LRO task. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> task parameters. </param>
-        /// <returns> A new <see cref="Text.CustomEntitiesOperationAction"/> instance for mocking. </returns>
-        public static CustomEntitiesOperationAction CustomEntitiesOperationAction(string name = default, CustomEntitiesActionContent parameters = default)
+        /// <returns> A new <see cref="Text.CustomEntitiesLROTask"/> instance for mocking. </returns>
+        public static CustomEntitiesLROTask CustomEntitiesLROTask(string taskName = default, CustomEntitiesTaskParameters parameters = default)
         {
-            return new CustomEntitiesOperationAction(name, AnalyzeTextOperationActionKind.CustomEntityRecognition, additionalBinaryDataProperties: null, parameters);
+            return new CustomEntitiesLROTask(taskName, AnalyzeTextLROTaskKind.CustomEntityRecognition, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for a Custom Entities task. </summary>
@@ -1816,75 +1816,75 @@ namespace Azure.AI.Language.Text
         /// <param name="projectName"> This field indicates the project name for the model. </param>
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="stringIndexType"> Optional parameter to provide the string index type used to interpret string offsets. Defaults to TextElements (Graphemes). </param>
-        /// <returns> A new <see cref="Text.CustomEntitiesActionContent"/> instance for mocking. </returns>
-        public static CustomEntitiesActionContent CustomEntitiesActionContent(bool? loggingOptOut = default, string projectName = default, string deploymentName = default, StringIndexType? stringIndexType = default)
+        /// <returns> A new <see cref="Text.CustomEntitiesTaskParameters"/> instance for mocking. </returns>
+        public static CustomEntitiesTaskParameters CustomEntitiesTaskParameters(bool? loggingOptOut = default, string projectName = default, string deploymentName = default, StringIndexType? stringIndexType = default)
         {
-            return new CustomEntitiesActionContent(loggingOptOut, projectName, deploymentName, stringIndexType, additionalBinaryDataProperties: null);
+            return new CustomEntitiesTaskParameters(loggingOptOut, projectName, deploymentName, stringIndexType, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Use custom models to classify text into single label taxonomy. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> Task parameters. </param>
-        /// <returns> A new <see cref="Text.CustomSingleLabelClassificationOperationAction"/> instance for mocking. </returns>
-        public static CustomSingleLabelClassificationOperationAction CustomSingleLabelClassificationOperationAction(string name = default, CustomSingleLabelClassificationActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> Task parameters. </param>
+        /// <returns> A new <see cref="Text.CustomSingleLabelClassificationLROTask"/> instance for mocking. </returns>
+        public static CustomSingleLabelClassificationLROTask CustomSingleLabelClassificationLROTask(string taskName = default, CustomSingleLabelClassificationTaskParameters parameters = default)
         {
-            return new CustomSingleLabelClassificationOperationAction(name, AnalyzeTextOperationActionKind.CustomSingleLabelClassification, additionalBinaryDataProperties: null, actionContent);
+            return new CustomSingleLabelClassificationLROTask(taskName, AnalyzeTextLROTaskKind.CustomSingleLabelClassification, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for a Custom Single Classification task. </summary>
         /// <param name="loggingOptOut"> logging opt out. </param>
         /// <param name="projectName"> This field indicates the project name for the model. </param>
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
-        /// <returns> A new <see cref="Text.CustomSingleLabelClassificationActionContent"/> instance for mocking. </returns>
-        public static CustomSingleLabelClassificationActionContent CustomSingleLabelClassificationActionContent(bool? loggingOptOut = default, string projectName = default, string deploymentName = default)
+        /// <returns> A new <see cref="Text.CustomSingleLabelClassificationTaskParameters"/> instance for mocking. </returns>
+        public static CustomSingleLabelClassificationTaskParameters CustomSingleLabelClassificationTaskParameters(bool? loggingOptOut = default, string projectName = default, string deploymentName = default)
         {
-            return new CustomSingleLabelClassificationActionContent(loggingOptOut, projectName, deploymentName, additionalBinaryDataProperties: null);
+            return new CustomSingleLabelClassificationTaskParameters(loggingOptOut, projectName, deploymentName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Use custom models to classify text into multi label taxonomy. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> Task parameters. </param>
-        /// <returns> A new <see cref="Text.CustomMultiLabelClassificationOperationAction"/> instance for mocking. </returns>
-        public static CustomMultiLabelClassificationOperationAction CustomMultiLabelClassificationOperationAction(string name = default, CustomMultiLabelClassificationActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> Task parameters. </param>
+        /// <returns> A new <see cref="Text.CustomMultiLabelClassificationLROTask"/> instance for mocking. </returns>
+        public static CustomMultiLabelClassificationLROTask CustomMultiLabelClassificationLROTask(string taskName = default, CustomMultiLabelClassificationTaskParameters parameters = default)
         {
-            return new CustomMultiLabelClassificationOperationAction(name, AnalyzeTextOperationActionKind.CustomMultiLabelClassification, additionalBinaryDataProperties: null, actionContent);
+            return new CustomMultiLabelClassificationLROTask(taskName, AnalyzeTextLROTaskKind.CustomMultiLabelClassification, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for a Custom Multi Classification task. </summary>
         /// <param name="loggingOptOut"> logging opt out. </param>
         /// <param name="projectName"> This field indicates the project name for the model. </param>
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
-        /// <returns> A new <see cref="Text.CustomMultiLabelClassificationActionContent"/> instance for mocking. </returns>
-        public static CustomMultiLabelClassificationActionContent CustomMultiLabelClassificationActionContent(bool? loggingOptOut = default, string projectName = default, string deploymentName = default)
+        /// <returns> A new <see cref="Text.CustomMultiLabelClassificationTaskParameters"/> instance for mocking. </returns>
+        public static CustomMultiLabelClassificationTaskParameters CustomMultiLabelClassificationTaskParameters(bool? loggingOptOut = default, string projectName = default, string deploymentName = default)
         {
-            return new CustomMultiLabelClassificationActionContent(loggingOptOut, projectName, deploymentName, additionalBinaryDataProperties: null);
+            return new CustomMultiLabelClassificationTaskParameters(loggingOptOut, projectName, deploymentName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Contains the analyze text Entity linking LRO task. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> Task parameters. </param>
-        /// <returns> A new <see cref="Text.EntityLinkingOperationAction"/> instance for mocking. </returns>
-        public static EntityLinkingOperationAction EntityLinkingOperationAction(string name = default, EntityLinkingActionContent parameters = default)
+        /// <returns> A new <see cref="Text.EntityLinkingLROTask"/> instance for mocking. </returns>
+        public static EntityLinkingLROTask EntityLinkingLROTask(string taskName = default, EntityLinkingTaskParameters parameters = default)
         {
-            return new EntityLinkingOperationAction(name, AnalyzeTextOperationActionKind.EntityLinking, additionalBinaryDataProperties: null, parameters);
+            return new EntityLinkingLROTask(taskName, AnalyzeTextLROTaskKind.EntityLinking, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> An object representing the task definition for an Entities Recognition task. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> Task parameters. </param>
-        /// <returns> A new <see cref="Text.EntitiesOperationAction"/> instance for mocking. </returns>
-        public static EntitiesOperationAction EntitiesOperationAction(string name = default, EntitiesActionContent parameters = default)
+        /// <returns> A new <see cref="Text.EntitiesLROTask"/> instance for mocking. </returns>
+        public static EntitiesLROTask EntitiesLROTask(string taskName = default, EntitiesTaskParameters parameters = default)
         {
-            return new EntitiesOperationAction(name, AnalyzeTextOperationActionKind.EntityRecognition, additionalBinaryDataProperties: null, parameters);
+            return new EntitiesLROTask(taskName, AnalyzeTextLROTaskKind.EntityRecognition, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> The long running task to be performed by the service on the Healthcare input documents. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> Parameters for the Healthcare task. </param>
-        /// <returns> A new <see cref="Text.HealthcareOperationAction"/> instance for mocking. </returns>
-        public static HealthcareOperationAction HealthcareOperationAction(string name = default, HealthcareTaskParameters parameters = default)
+        /// <returns> A new <see cref="Text.HealthcareLROTask"/> instance for mocking. </returns>
+        public static HealthcareLROTask HealthcareLROTask(string taskName = default, HealthcareTaskParameters parameters = default)
         {
-            return new HealthcareOperationAction(name, AnalyzeTextOperationActionKind.Healthcare, additionalBinaryDataProperties: null, parameters);
+            return new HealthcareLROTask(taskName, AnalyzeTextLROTaskKind.Healthcare, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for a Healthcare task. </summary>
@@ -1906,39 +1906,39 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> An object representing the task definition for a Key Phrase Extraction task. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> Key phrase extraction task parameters. </param>
-        /// <returns> A new <see cref="Text.KeyPhraseOperationAction"/> instance for mocking. </returns>
-        public static KeyPhraseOperationAction KeyPhraseOperationAction(string name = default, KeyPhraseActionContent parameters = default)
+        /// <returns> A new <see cref="Text.KeyPhraseLROTask"/> instance for mocking. </returns>
+        public static KeyPhraseLROTask KeyPhraseLROTask(string taskName = default, KeyPhraseTaskParameters parameters = default)
         {
-            return new KeyPhraseOperationAction(name, AnalyzeTextOperationActionKind.KeyPhraseExtraction, additionalBinaryDataProperties: null, parameters);
+            return new KeyPhraseLROTask(taskName, AnalyzeTextLROTaskKind.KeyPhraseExtraction, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Contains the analyze text PIIEntityRecognition LRO task. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> Pii task parameters. </param>
-        /// <returns> A new <see cref="Text.PiiOperationAction"/> instance for mocking. </returns>
-        public static PiiOperationAction PiiOperationAction(string name = default, PiiActionContent parameters = default)
+        /// <returns> A new <see cref="Text.PiiLROTask"/> instance for mocking. </returns>
+        public static PiiLROTask PiiLROTask(string taskName = default, PiiTaskParameters parameters = default)
         {
-            return new PiiOperationAction(name, AnalyzeTextOperationActionKind.PiiEntityRecognition, additionalBinaryDataProperties: null, parameters);
+            return new PiiLROTask(taskName, AnalyzeTextLROTaskKind.PiiEntityRecognition, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> An object representing the task definition for a Sentiment Analysis task. </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="parameters"> Parameters for the Sentiment Analysis task. </param>
-        /// <returns> A new <see cref="Text.SentimentAnalysisOperationAction"/> instance for mocking. </returns>
-        public static SentimentAnalysisOperationAction SentimentAnalysisOperationAction(string name = default, SentimentAnalysisActionContent parameters = default)
+        /// <returns> A new <see cref="Text.SentimentAnalysisLROTask"/> instance for mocking. </returns>
+        public static SentimentAnalysisLROTask SentimentAnalysisLROTask(string taskName = default, SentimentAnalysisTaskParameters parameters = default)
         {
-            return new SentimentAnalysisOperationAction(name, AnalyzeTextOperationActionKind.SentimentAnalysis, additionalBinaryDataProperties: null, parameters);
+            return new SentimentAnalysisLROTask(taskName, AnalyzeTextLROTaskKind.SentimentAnalysis, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> An object representing the task definition for an Extractive Summarization task. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> Parameters for the Extractive Summarization task. </param>
-        /// <returns> A new <see cref="Text.ExtractiveSummarizationOperationAction"/> instance for mocking. </returns>
-        public static ExtractiveSummarizationOperationAction ExtractiveSummarizationOperationAction(string name = default, ExtractiveSummarizationActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> Parameters for the Extractive Summarization task. </param>
+        /// <returns> A new <see cref="Text.ExtractiveSummarizationLROTask"/> instance for mocking. </returns>
+        public static ExtractiveSummarizationLROTask ExtractiveSummarizationLROTask(string taskName = default, ExtractiveSummarizationTaskParameters parameters = default)
         {
-            return new ExtractiveSummarizationOperationAction(name, AnalyzeTextOperationActionKind.ExtractiveSummarization, additionalBinaryDataProperties: null, actionContent);
+            return new ExtractiveSummarizationLROTask(taskName, AnalyzeTextLROTaskKind.ExtractiveSummarization, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for an Extractive Summarization task. </summary>
@@ -1948,10 +1948,10 @@ namespace Azure.AI.Language.Text
         /// <param name="sortBy"> Specifies how to sort the extracted summaries. </param>
         /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. </param>
         /// <param name="query"> (Optional) If provided, the query will be used to extract most relevant sentences from the document. </param>
-        /// <returns> A new <see cref="Text.ExtractiveSummarizationActionContent"/> instance for mocking. </returns>
-        public static ExtractiveSummarizationActionContent ExtractiveSummarizationActionContent(bool? loggingOptOut = default, string modelVersion = default, long? sentenceCount = default, ExtractiveSummarizationSortingCriteria? sortBy = default, StringIndexType? stringIndexType = default, string query = default)
+        /// <returns> A new <see cref="Text.ExtractiveSummarizationTaskParameters"/> instance for mocking. </returns>
+        public static ExtractiveSummarizationTaskParameters ExtractiveSummarizationTaskParameters(bool? loggingOptOut = default, string modelVersion = default, long? sentenceCount = default, ExtractiveSummarizationSortingCriteria? sortBy = default, StringIndexType? stringIndexType = default, string query = default)
         {
-            return new ExtractiveSummarizationActionContent(
+            return new ExtractiveSummarizationTaskParameters(
                 loggingOptOut,
                 modelVersion,
                 sentenceCount,
@@ -1962,12 +1962,12 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> An object representing the task definition for an Abstractive Summarization task. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> Parameters for the Abstractive Summarization task. </param>
-        /// <returns> A new <see cref="Text.AbstractiveSummarizationOperationAction"/> instance for mocking. </returns>
-        public static AbstractiveSummarizationOperationAction AbstractiveSummarizationOperationAction(string name = default, AbstractiveSummarizationActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> Parameters for the Abstractive Summarization task. </param>
+        /// <returns> A new <see cref="Text.AbstractiveSummarizationLROTask"/> instance for mocking. </returns>
+        public static AbstractiveSummarizationLROTask AbstractiveSummarizationLROTask(string taskName = default, AbstractiveSummarizationTaskParameters parameters = default)
         {
-            return new AbstractiveSummarizationOperationAction(name, AnalyzeTextOperationActionKind.AbstractiveSummarization, additionalBinaryDataProperties: null, actionContent);
+            return new AbstractiveSummarizationLROTask(taskName, AnalyzeTextLROTaskKind.AbstractiveSummarization, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for the pre-built Abstractive Summarization task. </summary>
@@ -1977,10 +1977,10 @@ namespace Azure.AI.Language.Text
         /// <param name="stringIndexType"> String index type. </param>
         /// <param name="summaryLength"> (NOTE: Recommended to use summaryLength over sentenceCount) Controls the approximate length of the output summaries. </param>
         /// <param name="instruction"> (Optional) If provided, the query will be used to generate the summary. </param>
-        /// <returns> A new <see cref="Text.AbstractiveSummarizationActionContent"/> instance for mocking. </returns>
-        public static AbstractiveSummarizationActionContent AbstractiveSummarizationActionContent(bool? loggingOptOut = default, string modelVersion = default, int? sentenceCount = default, StringIndexType? stringIndexType = default, SummaryLengthBucket? summaryLength = default, string instruction = default)
+        /// <returns> A new <see cref="Text.AbstractiveSummarizationTaskParameters"/> instance for mocking. </returns>
+        public static AbstractiveSummarizationTaskParameters AbstractiveSummarizationTaskParameters(bool? loggingOptOut = default, string modelVersion = default, int? sentenceCount = default, StringIndexType? stringIndexType = default, SummaryLengthBucket? summaryLength = default, string instruction = default)
         {
-            return new AbstractiveSummarizationActionContent(
+            return new AbstractiveSummarizationTaskParameters(
                 loggingOptOut,
                 modelVersion,
                 sentenceCount,

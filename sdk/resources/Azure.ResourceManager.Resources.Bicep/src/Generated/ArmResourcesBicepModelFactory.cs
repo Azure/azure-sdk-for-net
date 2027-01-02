@@ -33,14 +33,5 @@ namespace Azure.ResourceManager.Resources.Bicep.Models
 
             return new DecompileOperationSuccessResult((files ?? new ChangeTrackingList<DecompiledFileDefinition>()).ToList(), entryPoint, default);
         }
-
-        /// <summary> The definition of a file along with its contents. </summary>
-        /// <param name="path"> The file path of the Bicep file. </param>
-        /// <param name="contents"> The contents of the Bicep file. </param>
-        /// <returns> A new <see cref="Models.DecompiledFileDefinition"/> instance for mocking. </returns>
-        public static DecompiledFileDefinition DecompiledFileDefinition(string path = default, string contents = default)
-        {
-            return new DecompiledFileDefinition(path, contents, default);
-        }
     }
 }

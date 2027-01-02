@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Identifier of the savings plan created. </summary>
-        public ResourceIdentifier SavingsPlanOrderId
+        public string SavingsPlanOrderId
         {
             get
             {
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Subscription that will be charged for purchasing the benefit. </summary>
-        public ResourceIdentifier BillingScopeId
+        public string BillingScopeId
         {
             get
             {
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Represent benefit term in ISO 8601 format. </summary>
-        public BillingBenefitsTerm? Term
+        public Term? Term
         {
             get
             {
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </summary>
-        public BillingBenefitsBillingPlan? BillingPlan
+        public BillingPlan? BillingPlan
         {
             get
             {
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Type of the Applied Scope. </summary>
-        public BillingBenefitsAppliedScopeType? AppliedScopeType
+        public AppliedScopeType? AppliedScopeType
         {
             get
             {
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
-        public BillingBenefitsAppliedScopeProperties AppliedScopeProperties
+        public AppliedScopeProperties AppliedScopeProperties
         {
             get
             {
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment
+        public Commitment Commitment
         {
             get
             {
@@ -201,11 +201,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Setting this to true will automatically purchase a new benefit on the expiration date time. </summary>
-        public bool? IsRenewed
+        public bool? Renew
         {
             get
             {
-                return Properties is null ? default : Properties.IsRenewed;
+                return Properties is null ? default : Properties.Renew;
             }
             set
             {
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 {
                     Properties = new SavingsPlanOrderAliasProperties();
                 }
-                Properties.IsRenewed = value;
+                Properties.Renew = value;
             }
         }
 

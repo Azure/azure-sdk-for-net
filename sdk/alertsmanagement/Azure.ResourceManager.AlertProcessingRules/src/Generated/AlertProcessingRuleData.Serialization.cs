@@ -12,10 +12,10 @@ using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.AlertProcessingRules.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._AlertProcessingRules.Models;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     /// <summary> Alert processing rule object containing target scopes, conditions and scheduling logic. </summary>
     public partial class AlertProcessingRuleData : TrackedResourceData, IJsonModel<AlertProcessingRuleData>
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_AlertProcessingRulesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AlertProcessingRuleData)} does not support writing '{options.Format}' format.");
             }
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             {
                 return null;
             }
-            ResourceIdentifier id = default;
+            string id = default;
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
@@ -160,11 +160,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    id = new ResourceIdentifier(prop.Value.GetString());
+                    id = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("name"u8))
@@ -187,7 +183,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManager_AlertProcessingRulesContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

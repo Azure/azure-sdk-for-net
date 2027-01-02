@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.HybridNetwork
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ComponentData"/>. </summary>
-        public ComponentData()
+        internal ComponentData()
         {
         }
 
@@ -31,13 +31,13 @@ namespace Azure.ResourceManager.HybridNetwork
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The component properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ComponentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ComponentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal ComponentData(string id, string name, ResourceType resourceType, SystemData systemData, ComponentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The component properties. </summary>
-        public ComponentProperties Properties { get; set; }
+        public ComponentProperties Properties { get; }
     }
 }

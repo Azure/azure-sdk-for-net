@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="status"> Represents the current status of the Milestone. </param>
         /// <param name="shortfall"> Details of the shortfall associated with this milestone. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MaccMilestone(string milestoneId, BillingBenefitsPrice commitment, DateTimeOffset? endsOn, EnablementMode? automaticShortfall, AutomaticShortfallSuppressReason automaticShortfallSuppressReason, MaccMilestoneStatus? status, Shortfall shortfall, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MaccMilestone(string milestoneId, Price commitment, DateTimeOffset? endsOn, EnablementMode? automaticShortfall, AutomaticShortfallSuppressReason automaticShortfallSuppressReason, MaccMilestoneStatus? status, Shortfall shortfall, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MilestoneId = milestoneId;
             Commitment = commitment;
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string MilestoneId { get; set; }
 
         /// <summary> Commitment associated with this milestone. </summary>
-        public BillingBenefitsPrice Commitment { get; set; }
+        public Price Commitment { get; set; }
 
         /// <summary> End date time for the milestone. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </summary>
         public DateTimeOffset? EndsOn { get; set; }

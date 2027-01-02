@@ -681,7 +681,7 @@ namespace Azure.ResourceManager.Playwright
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PlaywrightWorkspaceQuotaResource>> GetPlaywrightWorkspaceQuotaAsync(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PlaywrightWorkspaceQuotaResource>> GetPlaywrightWorkspaceQuotaAsync(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             return await GetAllPlaywrightWorkspaceQuota().GetAsync(quotaName, cancellationToken).ConfigureAwait(false);
         }
@@ -690,7 +690,7 @@ namespace Azure.ResourceManager.Playwright
         /// <param name="quotaName"> The name of the PlaywrightWorkspaceQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<PlaywrightWorkspaceQuotaResource> GetPlaywrightWorkspaceQuota(PlaywrightQuotaName quotaName, CancellationToken cancellationToken = default)
+        public virtual Response<PlaywrightWorkspaceQuotaResource> GetPlaywrightWorkspaceQuota(QuotaName quotaName, CancellationToken cancellationToken = default)
         {
             return GetAllPlaywrightWorkspaceQuota().Get(quotaName, cancellationToken);
         }

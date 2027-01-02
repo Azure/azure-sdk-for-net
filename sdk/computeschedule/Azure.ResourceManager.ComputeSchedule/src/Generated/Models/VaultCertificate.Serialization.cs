@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             if (Optional.IsDefined(CertificateUri))
             {
                 writer.WritePropertyName("certificateUrl"u8);
-                writer.WriteStringValue(CertificateUri.AbsoluteUri);
+                writer.WriteStringValue(CertificateUri);
             }
             if (Optional.IsDefined(CertificateStore))
             {
@@ -126,18 +126,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            Uri certificateUri = default;
+            string certificateUri = default;
             string certificateStore = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("certificateUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    certificateUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    certificateUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("certificateStore"u8))

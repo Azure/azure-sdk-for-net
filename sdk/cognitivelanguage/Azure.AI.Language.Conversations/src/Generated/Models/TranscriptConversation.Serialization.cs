@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> model for transcript conversation. </summary>
-    public partial class TranscriptConversation : ConversationInput, IJsonModel<TranscriptConversation>
+    public partial class TranscriptConversation : Conversation, IJsonModel<TranscriptConversation>
     {
         /// <summary> Initializes a new instance of <see cref="TranscriptConversation"/> for deserialization. </summary>
         internal TranscriptConversation()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ConversationInput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override Conversation PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TranscriptConversation>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -95,7 +95,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ConversationInput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override Conversation JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<TranscriptConversation>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

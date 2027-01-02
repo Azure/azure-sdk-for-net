@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -42,7 +41,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> DNS resolver policy domains lists that the DNS security rule applies to. </summary>
-        public IList<WritableSubResource> DnsResolverDomainLists
+        public IList<SubResource> DnsResolverDomainLists
         {
             get
             {

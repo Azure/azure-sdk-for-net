@@ -15,55 +15,51 @@ namespace Azure.Communication.JobRouter
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class JobRouterModelFactory
     {
-        /// <summary> Policy governing how jobs are distributed to workers. </summary>
+        /// <summary> A container for the rules that govern how jobs are classified. </summary>
         /// <param name="eTag"> The entity tag for this resource. </param>
-        /// <param name="id"> Id of a distribution policy. </param>
+        /// <param name="id"> Id of a classification policy. </param>
         /// <param name="name"> Friendly name of this policy. </param>
-        /// <param name="offerExpiresAfter"> Number of seconds after which any offers created under this policy will be expired. </param>
-        /// <param name="mode"> Mode governing the specific distribution method. </param>
-        /// <returns> A new <see cref="JobRouter.DistributionPolicy"/> instance for mocking. </returns>
-        public static DistributionPolicy DistributionPolicy(ETag eTag = default, string id = default, string name = default, TimeSpan? offerExpiresAfter = default, DistributionMode mode = default)
+        /// <param name="fallbackQueueId"> Id of a fallback queue to select if queue selector attachments doesn't find a match. </param>
+        /// <param name="queueSelectorAttachments"> Queue selector attachments used to resolve a queue for a job. </param>
+        /// <param name="prioritizationRule"> A rule to determine a priority score for a job. </param>
+        /// <param name="workerSelectorAttachments"> Worker selector attachments used to attach worker selectors to a job. </param>
+        /// <returns> A new <see cref="JobRouter.ClassificationPolicy"/> instance for mocking. </returns>
+        public static ClassificationPolicy ClassificationPolicy(ETag eTag = default, string id = default, string name = default, string fallbackQueueId = default, IEnumerable<QueueSelectorAttachment> queueSelectorAttachments = default, RouterRule prioritizationRule = default, IEnumerable<WorkerSelectorAttachment> workerSelectorAttachments = default)
         {
-            return new DistributionPolicy(
+            queueSelectorAttachments ??= new ChangeTrackingList<QueueSelectorAttachment>();
+            workerSelectorAttachments ??= new ChangeTrackingList<WorkerSelectorAttachment>();
+
+            return new ClassificationPolicy(
                 eTag,
                 id,
                 name,
-                offerExpiresAfter,
-                mode,
+                fallbackQueueId,
+                queueSelectorAttachments.ToList(),
+                prioritizationRule,
+                workerSelectorAttachments.ToList(),
                 additionalBinaryDataProperties: null);
         }
 
         /// <summary>
-        /// Abstract base class for defining a distribution mode.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.BestWorkerMode"/>, <see cref="JobRouter.LongestIdleMode"/>, and <see cref="JobRouter.RoundRobinMode"/>.
+        /// An attachment of queue selectors to resolve a queue to a job from a classification policy.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.ConditionalQueueSelectorAttachment"/>, <see cref="JobRouter.PassThroughQueueSelectorAttachment"/>, <see cref="JobRouter.RuleEngineQueueSelectorAttachment"/>, <see cref="JobRouter.StaticQueueSelectorAttachment"/>, and <see cref="JobRouter.WeightedAllocationQueueSelectorAttachment"/>.
         /// </summary>
-        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
-        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
-        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
-        /// <param name="kind"> The type discriminator describing a sub-type of DistributionMode. </param>
-        /// <returns> A new <see cref="JobRouter.DistributionMode"/> instance for mocking. </returns>
-        public static DistributionMode DistributionMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default, string kind = default)
+        /// <param name="kind"> The type discriminator describing a sub-type of QueueSelectorAttachment. </param>
+        /// <returns> A new <see cref="JobRouter.QueueSelectorAttachment"/> instance for mocking. </returns>
+        public static QueueSelectorAttachment QueueSelectorAttachment(string kind = default)
         {
-            return new UnknownDistributionMode(minConcurrentOffers, maxConcurrentOffers, bypassSelectors, new DistributionModeKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownQueueSelectorAttachment(new QueueSelectorAttachmentKind(kind), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Jobs are distributed to the worker with the strongest abilities available. </summary>
-        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
-        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
-        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
-        /// <param name="scoringRule"> Define a scoring rule to use, when calculating a score to determine the best worker. If not set, will use a default scoring formula that uses the number of job labels that the worker labels match, as well as the number of label selectors the worker labels match and/or exceed using a logistic function (https://en.wikipedia.org/wiki/Logistic_function). </param>
-        /// <param name="scoringRuleOptions"> Options to configure 'scoringRule'. If not set, default values are used. </param>
-        /// <returns> A new <see cref="JobRouter.BestWorkerMode"/> instance for mocking. </returns>
-        public static BestWorkerMode BestWorkerMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default, RouterRule scoringRule = default, ScoringRuleOptions scoringRuleOptions = default)
+        /// <summary> Describes a set of queue selectors that will be attached if the given condition resolves to true. </summary>
+        /// <param name="condition"> The condition that must be true for the queue selectors to be attached. </param>
+        /// <param name="queueSelectors"> The queue selectors to attach. </param>
+        /// <returns> A new <see cref="JobRouter.ConditionalQueueSelectorAttachment"/> instance for mocking. </returns>
+        public static ConditionalQueueSelectorAttachment ConditionalQueueSelectorAttachment(RouterRule condition = default, IEnumerable<RouterQueueSelector> queueSelectors = default)
         {
-            return new BestWorkerMode(
-                minConcurrentOffers,
-                maxConcurrentOffers,
-                bypassSelectors,
-                default,
-                additionalBinaryDataProperties: null,
-                scoringRule,
-                scoringRuleOptions);
+            queueSelectors ??= new ChangeTrackingList<RouterQueueSelector>();
+
+            return new ConditionalQueueSelectorAttachment(default, additionalBinaryDataProperties: null, condition, queueSelectors.ToList());
         }
 
         /// <summary>
@@ -142,86 +138,6 @@ namespace Azure.Communication.JobRouter
         public static OAuth2WebhookClientCredential OAuth2WebhookClientCredential(string clientId = default, string clientSecret = default)
         {
             return new OAuth2WebhookClientCredential(clientId, clientSecret, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Encapsulates all options that can be passed as parameters for scoring rule with BestWorkerMode. </summary>
-        /// <param name="batchSize"> Set batch size when 'isBatchScoringEnabled' is set to true. Defaults to 20 if not configured. </param>
-        /// <param name="scoringParameters"> List of extra parameters from a job that will be sent as part of the payload to scoring rule. If not set, a job's labels (sent in the payload as `job`) and a job's worker selectors (sent in the payload as `selectors`) are added to the payload of the scoring rule by default. Note: Worker labels are always sent with scoring payload. </param>
-        /// <param name="isBatchScoringEnabled"> If set to true, will score workers in batches, and the parameter name of the worker labels will be sent as `workers`. By default, set to false and the parameter name for the worker labels will be sent as `worker`. Note: If enabled, use 'batchSize' to set batch size. </param>
-        /// <param name="descendingOrder"> If false, will sort scores by ascending order. By default, set to true. </param>
-        /// <returns> A new <see cref="JobRouter.ScoringRuleOptions"/> instance for mocking. </returns>
-        public static ScoringRuleOptions ScoringRuleOptions(int? batchSize = default, IEnumerable<ScoringRuleParameterSelector> scoringParameters = default, bool? isBatchScoringEnabled = default, bool? descendingOrder = default)
-        {
-            scoringParameters ??= new ChangeTrackingList<ScoringRuleParameterSelector>();
-
-            return new ScoringRuleOptions(batchSize, scoringParameters.ToList(), isBatchScoringEnabled, descendingOrder, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Jobs are directed to the worker who has been idle longest. </summary>
-        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
-        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
-        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
-        /// <returns> A new <see cref="JobRouter.LongestIdleMode"/> instance for mocking. </returns>
-        public static LongestIdleMode LongestIdleMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default)
-        {
-            return new LongestIdleMode(minConcurrentOffers, maxConcurrentOffers, bypassSelectors, default, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Jobs are distributed in order to workers, starting with the worker that is after the last worker to receive a job. </summary>
-        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
-        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
-        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
-        /// <returns> A new <see cref="JobRouter.RoundRobinMode"/> instance for mocking. </returns>
-        public static RoundRobinMode RoundRobinMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default)
-        {
-            return new RoundRobinMode(minConcurrentOffers, maxConcurrentOffers, bypassSelectors, default, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> A container for the rules that govern how jobs are classified. </summary>
-        /// <param name="eTag"> The entity tag for this resource. </param>
-        /// <param name="id"> Id of a classification policy. </param>
-        /// <param name="name"> Friendly name of this policy. </param>
-        /// <param name="fallbackQueueId"> Id of a fallback queue to select if queue selector attachments doesn't find a match. </param>
-        /// <param name="queueSelectorAttachments"> Queue selector attachments used to resolve a queue for a job. </param>
-        /// <param name="prioritizationRule"> A rule to determine a priority score for a job. </param>
-        /// <param name="workerSelectorAttachments"> Worker selector attachments used to attach worker selectors to a job. </param>
-        /// <returns> A new <see cref="JobRouter.ClassificationPolicy"/> instance for mocking. </returns>
-        public static ClassificationPolicy ClassificationPolicy(ETag eTag = default, string id = default, string name = default, string fallbackQueueId = default, IEnumerable<QueueSelectorAttachment> queueSelectorAttachments = default, RouterRule prioritizationRule = default, IEnumerable<WorkerSelectorAttachment> workerSelectorAttachments = default)
-        {
-            queueSelectorAttachments ??= new ChangeTrackingList<QueueSelectorAttachment>();
-            workerSelectorAttachments ??= new ChangeTrackingList<WorkerSelectorAttachment>();
-
-            return new ClassificationPolicy(
-                eTag,
-                id,
-                name,
-                fallbackQueueId,
-                queueSelectorAttachments.ToList(),
-                prioritizationRule,
-                workerSelectorAttachments.ToList(),
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary>
-        /// An attachment of queue selectors to resolve a queue to a job from a classification policy.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.ConditionalQueueSelectorAttachment"/>, <see cref="JobRouter.PassThroughQueueSelectorAttachment"/>, <see cref="JobRouter.RuleEngineQueueSelectorAttachment"/>, <see cref="JobRouter.StaticQueueSelectorAttachment"/>, and <see cref="JobRouter.WeightedAllocationQueueSelectorAttachment"/>.
-        /// </summary>
-        /// <param name="kind"> The type discriminator describing a sub-type of QueueSelectorAttachment. </param>
-        /// <returns> A new <see cref="JobRouter.QueueSelectorAttachment"/> instance for mocking. </returns>
-        public static QueueSelectorAttachment QueueSelectorAttachment(string kind = default)
-        {
-            return new UnknownQueueSelectorAttachment(new QueueSelectorAttachmentKind(kind), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Describes a set of queue selectors that will be attached if the given condition resolves to true. </summary>
-        /// <param name="condition"> The condition that must be true for the queue selectors to be attached. </param>
-        /// <param name="queueSelectors"> The queue selectors to attach. </param>
-        /// <returns> A new <see cref="JobRouter.ConditionalQueueSelectorAttachment"/> instance for mocking. </returns>
-        public static ConditionalQueueSelectorAttachment ConditionalQueueSelectorAttachment(RouterRule condition = default, IEnumerable<RouterQueueSelector> queueSelectors = default)
-        {
-            queueSelectors ??= new ChangeTrackingList<RouterQueueSelector>();
-
-            return new ConditionalQueueSelectorAttachment(default, additionalBinaryDataProperties: null, condition, queueSelectors.ToList());
         }
 
         /// <summary> Describes a condition that must be met against a set of labels for queue selection. </summary>
@@ -369,6 +285,90 @@ namespace Azure.Communication.JobRouter
             workerSelectors ??= new ChangeTrackingList<RouterWorkerSelector>();
 
             return new WorkerWeightedAllocation(weight, workerSelectors.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Policy governing how jobs are distributed to workers. </summary>
+        /// <param name="eTag"> The entity tag for this resource. </param>
+        /// <param name="id"> Id of a distribution policy. </param>
+        /// <param name="name"> Friendly name of this policy. </param>
+        /// <param name="offerExpiresAfter"> Number of seconds after which any offers created under this policy will be expired. </param>
+        /// <param name="mode"> Mode governing the specific distribution method. </param>
+        /// <returns> A new <see cref="JobRouter.DistributionPolicy"/> instance for mocking. </returns>
+        public static DistributionPolicy DistributionPolicy(ETag eTag = default, string id = default, string name = default, TimeSpan? offerExpiresAfter = default, DistributionMode mode = default)
+        {
+            return new DistributionPolicy(
+                eTag,
+                id,
+                name,
+                offerExpiresAfter,
+                mode,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary>
+        /// Abstract base class for defining a distribution mode.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="JobRouter.BestWorkerMode"/>, <see cref="JobRouter.LongestIdleMode"/>, and <see cref="JobRouter.RoundRobinMode"/>.
+        /// </summary>
+        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
+        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
+        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
+        /// <param name="kind"> The type discriminator describing a sub-type of DistributionMode. </param>
+        /// <returns> A new <see cref="JobRouter.DistributionMode"/> instance for mocking. </returns>
+        public static DistributionMode DistributionMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default, string kind = default)
+        {
+            return new UnknownDistributionMode(minConcurrentOffers, maxConcurrentOffers, bypassSelectors, new DistributionModeKind(kind), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Jobs are distributed to the worker with the strongest abilities available. </summary>
+        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
+        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
+        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
+        /// <param name="scoringRule"> Define a scoring rule to use, when calculating a score to determine the best worker. If not set, will use a default scoring formula that uses the number of job labels that the worker labels match, as well as the number of label selectors the worker labels match and/or exceed using a logistic function (https://en.wikipedia.org/wiki/Logistic_function). </param>
+        /// <param name="scoringRuleOptions"> Options to configure 'scoringRule'. If not set, default values are used. </param>
+        /// <returns> A new <see cref="JobRouter.BestWorkerMode"/> instance for mocking. </returns>
+        public static BestWorkerMode BestWorkerMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default, RouterRule scoringRule = default, ScoringRuleOptions scoringRuleOptions = default)
+        {
+            return new BestWorkerMode(
+                minConcurrentOffers,
+                maxConcurrentOffers,
+                bypassSelectors,
+                default,
+                additionalBinaryDataProperties: null,
+                scoringRule,
+                scoringRuleOptions);
+        }
+
+        /// <summary> Encapsulates all options that can be passed as parameters for scoring rule with BestWorkerMode. </summary>
+        /// <param name="batchSize"> Set batch size when 'isBatchScoringEnabled' is set to true. Defaults to 20 if not configured. </param>
+        /// <param name="scoringParameters"> List of extra parameters from a job that will be sent as part of the payload to scoring rule. If not set, a job's labels (sent in the payload as `job`) and a job's worker selectors (sent in the payload as `selectors`) are added to the payload of the scoring rule by default. Note: Worker labels are always sent with scoring payload. </param>
+        /// <param name="isBatchScoringEnabled"> If set to true, will score workers in batches, and the parameter name of the worker labels will be sent as `workers`. By default, set to false and the parameter name for the worker labels will be sent as `worker`. Note: If enabled, use 'batchSize' to set batch size. </param>
+        /// <param name="descendingOrder"> If false, will sort scores by ascending order. By default, set to true. </param>
+        /// <returns> A new <see cref="JobRouter.ScoringRuleOptions"/> instance for mocking. </returns>
+        public static ScoringRuleOptions ScoringRuleOptions(int? batchSize = default, IEnumerable<ScoringRuleParameterSelector> scoringParameters = default, bool? isBatchScoringEnabled = default, bool? descendingOrder = default)
+        {
+            scoringParameters ??= new ChangeTrackingList<ScoringRuleParameterSelector>();
+
+            return new ScoringRuleOptions(batchSize, scoringParameters.ToList(), isBatchScoringEnabled, descendingOrder, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Jobs are directed to the worker who has been idle longest. </summary>
+        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
+        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
+        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
+        /// <returns> A new <see cref="JobRouter.LongestIdleMode"/> instance for mocking. </returns>
+        public static LongestIdleMode LongestIdleMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default)
+        {
+            return new LongestIdleMode(minConcurrentOffers, maxConcurrentOffers, bypassSelectors, default, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Jobs are distributed in order to workers, starting with the worker that is after the last worker to receive a job. </summary>
+        /// <param name="minConcurrentOffers"> Governs the minimum desired number of active concurrent offers a job can have. </param>
+        /// <param name="maxConcurrentOffers"> Governs the maximum number of active concurrent offers a job can have. </param>
+        /// <param name="bypassSelectors"> If set to true, then router will match workers to jobs even if they don't match label selectors. Warning: You may get workers that are not qualified for a job they are matched with if you set this variable to true. This flag is intended more for temporary usage. By default, set to false. </param>
+        /// <returns> A new <see cref="JobRouter.RoundRobinMode"/> instance for mocking. </returns>
+        public static RoundRobinMode RoundRobinMode(int minConcurrentOffers = default, int maxConcurrentOffers = default, bool? bypassSelectors = default)
+        {
+            return new RoundRobinMode(minConcurrentOffers, maxConcurrentOffers, bypassSelectors, default, additionalBinaryDataProperties: null);
         }
 
         /// <summary> A policy that defines actions to execute when exception are triggered. </summary>

@@ -56,14 +56,14 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="UserAssignedIdentityResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<UserAssignedIdentityResource> GetUserAssignedIdentitiesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="IdentityResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<IdentityResource> GetIdentitiesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentities.GetBySubscriptionAsyncCollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetUserAssignedIdentities"), data => new UserAssignedIdentityResource(Client, data));
+            return new AsyncPageableWrapper<IdentityData, IdentityResource>(new UserAssignedIdentities.GetBySubscriptionAsyncCollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetIdentities"), data => new IdentityResource(Client, data));
         }
 
         /// <summary>
@@ -84,14 +84,14 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="UserAssignedIdentityResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<UserAssignedIdentityResource> GetUserAssignedIdentities(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="IdentityResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<IdentityResource> GetIdentities(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<UserAssignedIdentityData, UserAssignedIdentityResource>(new UserAssignedIdentities.GetBySubscriptionCollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetUserAssignedIdentities"), data => new UserAssignedIdentityResource(Client, data));
+            return new PageableWrapper<IdentityData, IdentityResource>(new UserAssignedIdentities.GetBySubscriptionCollectionResultOfT(UserAssignedIdentitiesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableManagedServiceIdentitiesSubscriptionResource.GetIdentities"), data => new IdentityResource(Client, data));
         }
     }
 }

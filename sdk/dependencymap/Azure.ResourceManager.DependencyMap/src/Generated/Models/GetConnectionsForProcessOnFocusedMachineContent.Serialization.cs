@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
             {
                 return null;
             }
-            ResourceIdentifier focusedMachineId = default;
+            string focusedMachineId = default;
             string processIdOnFocusedMachine = default;
             DependencyMapVisualizationFilter filters = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
             {
                 if (prop.NameEquals("focusedMachineId"u8))
                 {
-                    focusedMachineId = new ResourceIdentifier(prop.Value.GetString());
+                    focusedMachineId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("processIdOnFocusedMachine"u8))

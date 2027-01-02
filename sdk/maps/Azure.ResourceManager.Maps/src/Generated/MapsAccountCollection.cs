@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Maps
+namespace Azure.ResourceManager._Maps
 {
     /// <summary>
     /// A class representing a collection of <see cref="MapsAccountResource"/> and their operations.
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.Maps
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal MapsAccountCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _accountsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Maps", MapsAccountResource.ResourceType.Namespace, Diagnostics);
+            _accountsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._Maps", MapsAccountResource.ResourceType.Namespace, Diagnostics);
             _accountsRestClient = new Accounts(_accountsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Maps/accounts", out string accountsApiVersionOverride) ? accountsApiVersionOverride : "2025-10-01-preview");
             ValidateResourceId(id);
         }

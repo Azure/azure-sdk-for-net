@@ -161,13 +161,13 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             {
                 return null;
             }
-            NotificationHubAdmCredential admCredential = default;
-            NotificationHubApnsCredential apnsCredential = default;
-            NotificationHubBaiduCredential baiduCredential = default;
+            AdmCredential admCredential = default;
+            ApnsCredential apnsCredential = default;
+            BaiduCredential baiduCredential = default;
             BrowserCredential browserCredential = default;
-            NotificationHubGcmCredential gcmCredential = default;
-            NotificationHubMpnsCredential mpnsCredential = default;
-            NotificationHubWnsCredential wnsCredential = default;
+            GcmCredential gcmCredential = default;
+            MpnsCredential mpnsCredential = default;
+            WnsCredential wnsCredential = default;
             XiaomiCredential xiaomiCredential = default;
             FcmV1Credential fcmV1Credential = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    admCredential = NotificationHubAdmCredential.DeserializeNotificationHubAdmCredential(prop.Value, options);
+                    admCredential = AdmCredential.DeserializeAdmCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("apnsCredential"u8))
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    apnsCredential = NotificationHubApnsCredential.DeserializeNotificationHubApnsCredential(prop.Value, options);
+                    apnsCredential = ApnsCredential.DeserializeApnsCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("baiduCredential"u8))
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    baiduCredential = NotificationHubBaiduCredential.DeserializeNotificationHubBaiduCredential(prop.Value, options);
+                    baiduCredential = BaiduCredential.DeserializeBaiduCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("browserCredential"u8))
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    gcmCredential = NotificationHubGcmCredential.DeserializeNotificationHubGcmCredential(prop.Value, options);
+                    gcmCredential = GcmCredential.DeserializeGcmCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("mpnsCredential"u8))
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    mpnsCredential = NotificationHubMpnsCredential.DeserializeNotificationHubMpnsCredential(prop.Value, options);
+                    mpnsCredential = MpnsCredential.DeserializeMpnsCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("wnsCredential"u8))
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                     {
                         continue;
                     }
-                    wnsCredential = NotificationHubWnsCredential.DeserializeNotificationHubWnsCredential(prop.Value, options);
+                    wnsCredential = WnsCredential.DeserializeWnsCredential(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("xiaomiCredential"u8))

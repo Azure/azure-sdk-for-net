@@ -12,30 +12,14 @@ namespace Azure.ResourceManager.DataBox.Models
 {
     internal partial class UnknownJobDetails : DataBoxBasicJobDetails
     {
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
         /// <summary> Initializes a new instance of <see cref="UnknownJobDetails"/>. </summary>
-        /// <param name="jobStages"> List of stages that run in the job. </param>
-        /// <param name="contactDetails"> Contact details for notification and shipping. </param>
-        /// <param name="shippingAddress"> Shipping address of the customer. </param>
-        /// <param name="deliveryPackage"> Delivery package shipping details. </param>
-        /// <param name="returnPackage"> Return package shipping details. </param>
-        /// <param name="dataImportDetails"> Details of the data to be imported into azure. </param>
-        /// <param name="dataExportDetails"> Details of the data to be exported from azure. </param>
-        /// <param name="jobDetailsType"> Indicates the type of job details. </param>
-        /// <param name="preferences"> Preferences for the order. </param>
-        /// <param name="reverseShippingDetails"> Optional Reverse Shipping details for order. </param>
-        /// <param name="copyLogDetails"> List of copy log details. </param>
-        /// <param name="reverseShipmentLabelSasKey"> Shared access key to download the return shipment label. </param>
-        /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
-        /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
-        /// <param name="keyEncryptionKey"> Details about which key encryption type is being used. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
-        /// <param name="actions"> Available actions on the job. </param>
-        /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
-        /// <param name="dataCenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
-        /// <param name="dataCenterCode"> DataCenter code. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownJobDetails(IReadOnlyList<DataBoxJobStage> jobStages, DataBoxContactDetails contactDetails, DataBoxShippingAddress shippingAddress, PackageShippingDetails deliveryPackage, PackageShippingDetails returnPackage, IList<DataImportDetails> dataImportDetails, IList<DataExportDetails> dataExportDetails, DataBoxOrderType jobDetailsType, DataBoxOrderPreferences preferences, ReverseShippingDetails reverseShippingDetails, IReadOnlyList<CopyLogDetails> copyLogDetails, string reverseShipmentLabelSasKey, string chainOfCustodySasKey, DeviceErasureDetails deviceErasureDetails, DataBoxKeyEncryptionKey keyEncryptionKey, int? expectedDataSizeInTerabytes, IReadOnlyList<CustomerResolutionCode> actions, LastMitigationActionOnJob lastMitigationActionOnJob, DataCenterAddressResult dataCenterAddress, DataCenterCode? dataCenterCode, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(jobStages, contactDetails, shippingAddress, deliveryPackage, returnPackage, dataImportDetails, dataExportDetails, jobDetailsType, preferences, reverseShippingDetails, copyLogDetails, reverseShipmentLabelSasKey, chainOfCustodySasKey, deviceErasureDetails, keyEncryptionKey, expectedDataSizeInTerabytes, actions, lastMitigationActionOnJob, dataCenterAddress, dataCenterCode, additionalBinaryDataProperties)
+        internal UnknownJobDetails(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
     }
 }

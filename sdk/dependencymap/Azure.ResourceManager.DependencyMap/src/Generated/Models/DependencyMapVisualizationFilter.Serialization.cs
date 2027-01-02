@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.DependencyMap.Models
             {
                 return null;
             }
-            DependencyMapDateTimeFilter dateTime = default;
-            DependencyMapProcessNameFilter processNameFilter = default;
+            DateTimeFilter dateTime = default;
+            ProcessNameFilter processNameFilter = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
                     {
                         continue;
                     }
-                    dateTime = DependencyMapDateTimeFilter.DeserializeDependencyMapDateTimeFilter(prop.Value, options);
+                    dateTime = DateTimeFilter.DeserializeDateTimeFilter(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("processNameFilter"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
                     {
                         continue;
                     }
-                    processNameFilter = DependencyMapProcessNameFilter.DeserializeDependencyMapProcessNameFilter(prop.Value, options);
+                    processNameFilter = ProcessNameFilter.DeserializeProcessNameFilter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

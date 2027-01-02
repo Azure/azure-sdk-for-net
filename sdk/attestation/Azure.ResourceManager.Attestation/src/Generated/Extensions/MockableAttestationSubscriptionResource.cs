@@ -13,6 +13,7 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Attestation;
+using Azure.ResourceManager.Attestation.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.Attestation.Mocking
@@ -37,13 +38,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
 
         private ClientDiagnostics AttestationProvidersClientDiagnostics => _attestationProvidersClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.Attestation.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
-        private AttestationProviders AttestationProvidersRestClient => _attestationProvidersRestClient ??= new AttestationProviders(
-            AttestationProvidersClientDiagnostics,
-            Pipeline,
-            Diagnostics.ApplicationId,
-            Endpoint,
-            "2021-06-01",
-            resourceType => TryGetApiVersion(resourceType, out string apiVersion) ? apiVersion : null);
+        private AttestationProviders AttestationProvidersRestClient => _attestationProvidersRestClient ??= new AttestationProviders(AttestationProvidersClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2021-06-01");
 
         /// <summary>
         /// Returns a list of attestation providers in a subscription.
@@ -63,14 +58,30 @@ namespace Azure.ResourceManager.Attestation.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationProviderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AttestationProviderResource> GetAttestationProvidersAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AttestationProviderListResult>> GetAllAsync(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetAll");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetAllAsyncCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetAttestationProviders"), data => new AttestationProviderResource(Client, data));
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AttestationProvidersRestClient.CreateGetAllRequest(Id.SubscriptionId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<AttestationProviderListResult> response = Response.FromValue(AttestationProviderListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -91,14 +102,30 @@ namespace Azure.ResourceManager.Attestation.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationProviderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AttestationProviderResource> GetAttestationProviders(CancellationToken cancellationToken = default)
+        public virtual Response<AttestationProviderListResult> GetAll(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetAll");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetAllCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetAttestationProviders"), data => new AttestationProviderResource(Client, data));
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AttestationProvidersRestClient.CreateGetAllRequest(Id.SubscriptionId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<AttestationProviderListResult> response = Response.FromValue(AttestationProviderListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -119,14 +146,30 @@ namespace Azure.ResourceManager.Attestation.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationProviderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<AttestationProviderResource> GetDefaultAttestationProviderAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AttestationProviderListResult>> GetDefaultAsync(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetDefault");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetDefaultAttestationProviderAsyncCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetDefaultAttestationProvider"), data => new AttestationProviderResource(Client, data));
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AttestationProvidersRestClient.CreateGetDefaultRequest(Id.SubscriptionId, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<AttestationProviderListResult> response = Response.FromValue(AttestationProviderListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -147,14 +190,30 @@ namespace Azure.ResourceManager.Attestation.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="AttestationProviderResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<AttestationProviderResource> GetDefaultAttestationProvider(CancellationToken cancellationToken = default)
+        public virtual Response<AttestationProviderListResult> GetDefault(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetDefault");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<AttestationProviderData, AttestationProviderResource>(new AttestationProviders.GetDefaultAttestationProviderCollectionResultOfT(AttestationProvidersRestClient, Id.SubscriptionId, context, "MockableAttestationSubscriptionResource.GetDefaultAttestationProvider"), data => new AttestationProviderResource(Client, data));
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AttestationProvidersRestClient.CreateGetDefaultRequest(Id.SubscriptionId, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<AttestationProviderListResult> response = Response.FromValue(AttestationProviderListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -176,9 +235,9 @@ namespace Azure.ResourceManager.Attestation.Mocking
         /// </summary>
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<AttestationProviderResource>> GetDefaultAttestationProviderByLocationAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AttestationProviderResource>> GetDefaultByLocationAsync(AzureLocation location, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetDefaultAttestationProviderByLocation");
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetDefaultByLocation");
             scope.Start();
             try
             {
@@ -186,7 +245,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AttestationProvidersRestClient.CreateGetDefaultAttestationProviderByLocationRequest(Id.SubscriptionId, location, context);
+                HttpMessage message = AttestationProvidersRestClient.CreateGetDefaultByLocationRequest(Id.SubscriptionId, location, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AttestationProviderData> response = Response.FromValue(AttestationProviderData.FromResponse(result), result);
                 if (response.Value == null)
@@ -221,9 +280,9 @@ namespace Azure.ResourceManager.Attestation.Mocking
         /// </summary>
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<AttestationProviderResource> GetDefaultAttestationProviderByLocation(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual Response<AttestationProviderResource> GetDefaultByLocation(AzureLocation location, CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetDefaultAttestationProviderByLocation");
+            using DiagnosticScope scope = AttestationProvidersClientDiagnostics.CreateScope("MockableAttestationSubscriptionResource.GetDefaultByLocation");
             scope.Start();
             try
             {
@@ -231,7 +290,7 @@ namespace Azure.ResourceManager.Attestation.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AttestationProvidersRestClient.CreateGetDefaultAttestationProviderByLocationRequest(Id.SubscriptionId, location, context);
+                HttpMessage message = AttestationProvidersRestClient.CreateGetDefaultByLocationRequest(Id.SubscriptionId, location, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AttestationProviderData> response = Response.FromValue(AttestationProviderData.FromResponse(result), result);
                 if (response.Value == null)

@@ -8,9 +8,7 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
-using Azure;
 using Azure.ResourceManager.DataBox;
 
 namespace Azure.ResourceManager.DataBox.Models
@@ -131,7 +129,7 @@ namespace Azure.ResourceManager.DataBox.Models
             if (options.Format != "W" && Optional.IsDefined(Error))
             {
                 writer.WritePropertyName("error"u8);
-                ((IJsonModel<ResponseError>)Error).Write(writer, options);
+                writer.WriteObjectValue(Error, options);
             }
             if (Optional.IsDefined(Details))
             {
@@ -158,10 +156,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WritePropertyName("isCancellableWithoutFee"u8);
                 writer.WriteBooleanValue(IsCancellableWithoutFee.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(AreAllDevicesLost))
+            if (options.Format != "W" && Optional.IsDefined(AllDevicesLost))
             {
                 writer.WritePropertyName("allDevicesLost"u8);
-                writer.WriteBooleanValue(AreAllDevicesLost.Value);
+                writer.WriteBooleanValue(AllDevicesLost.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -205,29 +203,29 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxJobTransferType transferType = default;
+            TransferType transferType = default;
             bool? isCancellable = default;
             bool? isDeletable = default;
             bool? isShippingAddressEditable = default;
             ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate = default;
             ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate = default;
             bool? isPrepareToShipEnabled = default;
-            DataBoxStageName? status = default;
-            DataBoxStageName? delayedStage = default;
+            StageName? status = default;
+            StageName? delayedStage = default;
             DateTimeOffset? startsOn = default;
-            ResponseError error = default;
-            DataBoxBasicJobDetails details = default;
+            CloudError error = default;
+            JobDetails details = default;
             string cancellationReason = default;
             JobDeliveryType? deliveryType = default;
             JobDeliveryInfo deliveryInfo = default;
             bool? isCancellableWithoutFee = default;
-            bool? areAllDevicesLost = default;
+            bool? allDevicesLost = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("transferType"u8))
                 {
-                    transferType = prop.Value.GetString().ToDataBoxJobTransferType();
+                    transferType = prop.Value.GetString().ToTransferType();
                     continue;
                 }
                 if (prop.NameEquals("isCancellable"u8))
@@ -290,7 +288,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    status = new DataBoxStageName(prop.Value.GetString());
+                    status = new StageName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("delayedStage"u8))
@@ -299,7 +297,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    delayedStage = new DataBoxStageName(prop.Value.GetString());
+                    delayedStage = new StageName(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -317,7 +315,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDataBoxContext.Default);
+                    error = CloudError.DeserializeCloudError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("details"u8))
@@ -326,7 +324,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    details = DataBoxBasicJobDetails.DeserializeDataBoxBasicJobDetails(prop.Value, options);
+                    details = JobDetails.DeserializeJobDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("cancellationReason"u8))
@@ -367,7 +365,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    areAllDevicesLost = prop.Value.GetBoolean();
+                    allDevicesLost = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -392,7 +390,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 deliveryType,
                 deliveryInfo,
                 isCancellableWithoutFee,
-                areAllDevicesLost,
+                allDevicesLost,
                 additionalBinaryDataProperties);
         }
     }

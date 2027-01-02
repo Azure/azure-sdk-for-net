@@ -34,20 +34,20 @@ namespace Azure.ResourceManager.OnlineExperimentation.Mocking
             return new OnlineExperimentationWorkspaceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="OnlineExperimentationPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="OnlineExperimentationPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual OnlineExperimentationPrivateEndpointConnectionResource GetOnlineExperimentationPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new OnlineExperimentationPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="OnlineExperimentationPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateLinkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="OnlineExperimentationPrivateLinkResource"/> object. </returns>
-        public virtual OnlineExperimentationPrivateLinkResource GetOnlineExperimentationPrivateLinkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateLinkResource"/> object. </returns>
+        public virtual PrivateLinkResource GetPrivateLinkResource(ResourceIdentifier id)
         {
-            return new OnlineExperimentationPrivateLinkResource(Client, id);
+            return new PrivateLinkResource(Client, id);
         }
     }
 }

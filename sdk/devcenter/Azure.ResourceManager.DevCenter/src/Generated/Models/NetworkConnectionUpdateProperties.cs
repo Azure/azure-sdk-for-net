@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of network connection. These properties can be updated after the resource has been created. </summary>
-    internal partial class NetworkConnectionUpdateProperties
+    public partial class NetworkConnectionUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -29,7 +28,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="domainUsername"> The username of an Active Directory account (user or service account) that has permissions to create computer objects in Active Directory. Required format: admin@contoso.com. </param>
         /// <param name="domainPassword"> The password for the account used to join domain. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkConnectionUpdateProperties(ResourceIdentifier subnetId, string domainName, string organizationUnit, string domainUsername, string domainPassword, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkConnectionUpdateProperties(string subnetId, string domainName, string organizationUnit, string domainUsername, string domainPassword, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SubnetId = subnetId;
             DomainName = domainName;
@@ -40,7 +39,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The subnet to attach Virtual Machines to. </summary>
-        public ResourceIdentifier SubnetId { get; set; }
+        public string SubnetId { get; set; }
 
         /// <summary> Active Directory domain name. </summary>
         public string DomainName { get; set; }

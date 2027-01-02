@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.DnsResolver
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string rulesetName, string forwardingRuleName, RequestContext context)
+        internal HttpMessage CreateGetRequest(Guid subscriptionId, string resourceGroupName, string dnsForwardingRulesetName, string forwardingRuleName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.DnsResolver
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/dnsForwardingRulesets/", false);
-            uri.AppendPath(rulesetName, true);
+            uri.AppendPath(dnsForwardingRulesetName, true);
             uri.AppendPath("/forwardingRules/", false);
             uri.AppendPath(forwardingRuleName, true);
             if (_apiVersion != null)
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string rulesetName, string forwardingRuleName, RequestContent content, MatchConditions matchConditions, RequestContext context)
+        internal HttpMessage CreateCreateOrUpdateRequest(Guid subscriptionId, string resourceGroupName, string dnsForwardingRulesetName, string forwardingRuleName, RequestContent content, MatchConditions matchConditions, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DnsResolver
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/dnsForwardingRulesets/", false);
-            uri.AppendPath(rulesetName, true);
+            uri.AppendPath(dnsForwardingRulesetName, true);
             uri.AppendPath("/forwardingRules/", false);
             uri.AppendPath(forwardingRuleName, true);
             if (_apiVersion != null)
@@ -100,7 +100,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string rulesetName, string forwardingRuleName, RequestContent content, ETag? ifMatch, RequestContext context)
+        internal HttpMessage CreateUpdateRequest(Guid subscriptionId, string resourceGroupName, string dnsForwardingRulesetName, string forwardingRuleName, RequestContent content, ETag? ifMatch, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.DnsResolver
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/dnsForwardingRulesets/", false);
-            uri.AppendPath(rulesetName, true);
+            uri.AppendPath(dnsForwardingRulesetName, true);
             uri.AppendPath("/forwardingRules/", false);
             uri.AppendPath(forwardingRuleName, true);
             if (_apiVersion != null)
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string rulesetName, string forwardingRuleName, ETag? ifMatch, RequestContext context)
+        internal HttpMessage CreateDeleteRequest(Guid subscriptionId, string resourceGroupName, string dnsForwardingRulesetName, string forwardingRuleName, ETag? ifMatch, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.DnsResolver
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/dnsForwardingRulesets/", false);
-            uri.AppendPath(rulesetName, true);
+            uri.AppendPath(dnsForwardingRulesetName, true);
             uri.AppendPath("/forwardingRules/", false);
             uri.AppendPath(forwardingRuleName, true);
             if (_apiVersion != null)
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string rulesetName, int? top, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(Guid subscriptionId, string resourceGroupName, string dnsForwardingRulesetName, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DnsResolver
             uri.AppendPath("/resourceGroups/", false);
             uri.AppendPath(resourceGroupName, true);
             uri.AppendPath("/providers/Microsoft.Network/dnsForwardingRulesets/", false);
-            uri.AppendPath(rulesetName, true);
+            uri.AppendPath(dnsForwardingRulesetName, true);
             uri.AppendPath("/forwardingRules", false);
             if (_apiVersion != null)
             {
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.DnsResolver
             return message;
         }
 
-        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string rulesetName, int? top, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string dnsForwardingRulesetName, int? top, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

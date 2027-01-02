@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
@@ -157,14 +156,14 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabEnableStatus? status = default;
+            EnableStatus? status = default;
             string taskType = default;
-            DevTestLabWeekDetails weeklyRecurrence = default;
+            WeekDetails weeklyRecurrence = default;
             DayDetails dailyRecurrence = default;
             HourDetails hourlyRecurrence = default;
             string timeZoneId = default;
-            DevTestLabNotificationSettings notificationSettings = default;
-            ResourceIdentifier targetResourceId = default;
+            NotificationSettings notificationSettings = default;
+            string targetResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -174,7 +173,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    status = new DevTestLabEnableStatus(prop.Value.GetString());
+                    status = new EnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("taskType"u8))
@@ -188,7 +187,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    weeklyRecurrence = DevTestLabWeekDetails.DeserializeDevTestLabWeekDetails(prop.Value, options);
+                    weeklyRecurrence = WeekDetails.DeserializeWeekDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("dailyRecurrence"u8))
@@ -220,16 +219,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    notificationSettings = DevTestLabNotificationSettings.DeserializeDevTestLabNotificationSettings(prop.Value, options);
+                    notificationSettings = NotificationSettings.DeserializeNotificationSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("targetResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    targetResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    targetResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

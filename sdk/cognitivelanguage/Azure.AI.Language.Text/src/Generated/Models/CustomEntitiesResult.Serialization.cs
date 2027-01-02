@@ -96,7 +96,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(DeploymentName);
             writer.WritePropertyName("documents"u8);
             writer.WriteStartArray();
-            foreach (CustomEntityActionResult item in Documents)
+            foreach (EntitiesDocumentResultWithDetectedLanguage item in Documents)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -147,7 +147,7 @@ namespace Azure.AI.Language.Text
             RequestStatistics statistics = default;
             string projectName = default;
             string deploymentName = default;
-            IList<CustomEntityActionResult> documents = default;
+            IList<EntitiesDocumentResultWithDetectedLanguage> documents = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -182,10 +182,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    List<CustomEntityActionResult> array = new List<CustomEntityActionResult>();
+                    List<EntitiesDocumentResultWithDetectedLanguage> array = new List<EntitiesDocumentResultWithDetectedLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CustomEntityActionResult.DeserializeCustomEntityActionResult(item, options));
+                        array.Add(EntitiesDocumentResultWithDetectedLanguage.DeserializeEntitiesDocumentResultWithDetectedLanguage(item, options));
                     }
                     documents = array;
                     continue;
@@ -200,7 +200,7 @@ namespace Azure.AI.Language.Text
                 statistics,
                 projectName,
                 deploymentName,
-                documents ?? new ChangeTrackingList<CustomEntityActionResult>(),
+                documents ?? new ChangeTrackingList<EntitiesDocumentResultWithDetectedLanguage>(),
                 additionalBinaryDataProperties);
         }
     }

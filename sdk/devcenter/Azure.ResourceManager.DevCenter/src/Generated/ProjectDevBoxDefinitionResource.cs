@@ -19,12 +19,12 @@ namespace Azure.ResourceManager.DevCenter
     /// <summary>
     /// A class representing a ProjectDevBoxDefinition along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ProjectDevBoxDefinitionResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DevCenterProjectResource"/> using the GetProjectDevBoxDefinitions method.
+    /// Otherwise you can get one from its parent resource <see cref="ProjectResource"/> using the GetProjectDevBoxDefinitions method.
     /// </summary>
     public partial class ProjectDevBoxDefinitionResource : ArmResource
     {
-        private readonly ClientDiagnostics _devBoxDefinitionOperationGroupClientDiagnostics;
-        private readonly DevBoxDefinitionOperationGroup _devBoxDefinitionOperationGroupRestClient;
+        private readonly ClientDiagnostics _devBoxDefinitionsClientDiagnostics;
+        private readonly DevBoxDefinitions _devBoxDefinitionsRestClient;
         private readonly DevBoxDefinitionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DevCenter/projects/devboxdefinitions";
@@ -49,8 +49,8 @@ namespace Azure.ResourceManager.DevCenter
         internal ProjectDevBoxDefinitionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string projectDevBoxDefinitionApiVersion);
-            _devBoxDefinitionOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
-            _devBoxDefinitionOperationGroupRestClient = new DevBoxDefinitionOperationGroup(_devBoxDefinitionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectDevBoxDefinitionApiVersion ?? "2026-01-01-preview");
+            _devBoxDefinitionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
+            _devBoxDefinitionsRestClient = new DevBoxDefinitions(_devBoxDefinitionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectDevBoxDefinitionApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<ProjectDevBoxDefinitionResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionResource.Get");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionResource.Get");
             scope.Start();
             try
             {
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DevBoxDefinitionData> response = Response.FromValue(DevBoxDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ProjectDevBoxDefinitionResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _devBoxDefinitionOperationGroupClientDiagnostics.CreateScope("ProjectDevBoxDefinitionResource.Get");
+            using DiagnosticScope scope = _devBoxDefinitionsClientDiagnostics.CreateScope("ProjectDevBoxDefinitionResource.Get");
             scope.Start();
             try
             {
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _devBoxDefinitionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _devBoxDefinitionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DevBoxDefinitionData> response = Response.FromValue(DevBoxDefinitionData.FromResponse(result), result);
                 if (response.Value == null)

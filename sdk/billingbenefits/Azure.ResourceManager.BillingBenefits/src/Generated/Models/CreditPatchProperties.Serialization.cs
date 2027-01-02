@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsCommitment credit = default;
+            Commitment credit = default;
             DateTimeOffset? endsOn = default;
             IList<CreditBreakdownItem> breakdown = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    credit = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    credit = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("endAt"u8))

@@ -16,11 +16,13 @@ namespace Azure.ResourceManager.PlanetaryComputer
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(GeoCatalogData))]
+    [ModelReaderWriterBuildable(typeof(GeoCatalogListResult))]
+    [ModelReaderWriterBuildable(typeof(GeoCatalogPatch))]
+    [ModelReaderWriterBuildable(typeof(GeoCatalogProperties))]
+    [ModelReaderWriterBuildable(typeof(GeoCatalogResource))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
-    [ModelReaderWriterBuildable(typeof(PlanetaryComputerGeoCatalogData))]
-    [ModelReaderWriterBuildable(typeof(PlanetaryComputerGeoCatalogPatch))]
-    [ModelReaderWriterBuildable(typeof(PlanetaryComputerGeoCatalogProperties))]
-    [ModelReaderWriterBuildable(typeof(PlanetaryComputerGeoCatalogResource))]
+    [ModelReaderWriterBuildable(typeof(ManagedServiceIdentityUpdate))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]
     [ModelReaderWriterBuildable(typeof(UserAssignedIdentity))]

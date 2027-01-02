@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             if (options.Format != "W" && Optional.IsDefined(ResourceGuid))
             {
                 writer.WritePropertyName("resourceGuid"u8);
-                writer.WriteStringValue(ResourceGuid.Value);
+                writer.WriteStringValue(ResourceGuid);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.DnsResolver.Models
             {
                 return null;
             }
-            DnsResolverProvisioningState? provisioningState = default;
-            Guid? resourceGuid = default;
+            ProvisioningState? provisioningState = default;
+            string resourceGuid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,16 +137,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    provisioningState = new DnsResolverProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceGuid"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceGuid = new Guid(prop.Value.GetString());
+                    resourceGuid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

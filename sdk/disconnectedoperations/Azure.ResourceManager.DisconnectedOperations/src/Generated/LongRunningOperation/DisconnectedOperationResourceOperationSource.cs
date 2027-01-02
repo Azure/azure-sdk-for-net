@@ -12,7 +12,7 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     /// <summary></summary>
     internal partial class DisconnectedOperationResourceOperationSource : IOperationSource<DisconnectedOperationResource>

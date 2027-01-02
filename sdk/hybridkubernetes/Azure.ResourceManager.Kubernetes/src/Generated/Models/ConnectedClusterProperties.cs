@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Kubernetes;
 
 namespace Azure.ResourceManager.Kubernetes.Models
@@ -28,7 +27,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
             Argument.AssertNotNull(agentPublicKeyCertificate, nameof(agentPublicKeyCertificate));
 
             AgentPublicKeyCertificate = agentPublicKeyCertificate;
-            ArcAgentryConfigurations = new ChangeTrackingList<ConnectedClusterArcAgentryConfiguration>();
+            ArcAgentryConfigurations = new ChangeTrackingList<ArcAgentryConfigurations>();
             MiscellaneousProperties = new ChangeTrackingDictionary<string, string>();
         }
 
@@ -57,7 +56,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
         /// <param name="arcAgentryConfigurations"> Configuration settings for customizing the behavior of the connected cluster. </param>
         /// <param name="miscellaneousProperties"> More properties related to the Connected Cluster. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConnectedClusterProperties(string agentPublicKeyCertificate, string kubernetesVersion, int? totalNodeCount, int? totalCoreCount, string agentVersion, ConnectedClusterProvisioningState? provisioningState, string distribution, string distributionVersion, string infrastructure, string offering, DateTimeOffset? managedIdentityCertificateExpiresOn, DateTimeOffset? lastConnectivityOn, ConnectedClusterConnectivityStatus? connectivityStatus, ConnectedClusterPrivateLinkState? privateLinkState, ResourceIdentifier privateLinkScopeResourceId, ConnectedClusterAzureHybridBenefit? azureHybridBenefit, ConnectedClusterAadProfile aadProfile, ConnectedClusterArcAgentProfile arcAgentProfile, ConnectedClusterSecurityProfile securityProfile, ConnectedClusterOidcIssuerProfile oidcIssuerProfile, Gateway gateway, IList<ConnectedClusterArcAgentryConfiguration> arcAgentryConfigurations, IReadOnlyDictionary<string, string> miscellaneousProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConnectedClusterProperties(string agentPublicKeyCertificate, string kubernetesVersion, int? totalNodeCount, int? totalCoreCount, string agentVersion, ProvisioningState? provisioningState, string distribution, string distributionVersion, string infrastructure, string offering, DateTimeOffset? managedIdentityCertificateExpiresOn, DateTimeOffset? lastConnectivityOn, ConnectivityStatus? connectivityStatus, PrivateLinkState? privateLinkState, string privateLinkScopeResourceId, AzureHybridBenefit? azureHybridBenefit, AadProfile aadProfile, ArcAgentProfile arcAgentProfile, SecurityProfile securityProfile, OidcIssuerProfile oidcIssuerProfile, Gateway gateway, IList<ArcAgentryConfigurations> arcAgentryConfigurations, IReadOnlyDictionary<string, string> miscellaneousProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AgentPublicKeyCertificate = agentPublicKeyCertificate;
             KubernetesVersion = kubernetesVersion;
@@ -101,7 +100,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
         public string AgentVersion { get; }
 
         /// <summary> Provisioning state of the connected cluster resource. </summary>
-        public ConnectedClusterProvisioningState? ProvisioningState { get; set; }
+        public ProvisioningState? ProvisioningState { get; set; }
 
         /// <summary> The Kubernetes distribution running on this connected cluster. </summary>
         public string Distribution { get; set; }
@@ -122,28 +121,28 @@ namespace Azure.ResourceManager.Kubernetes.Models
         public DateTimeOffset? LastConnectivityOn { get; }
 
         /// <summary> Represents the connectivity status of the connected cluster. </summary>
-        public ConnectedClusterConnectivityStatus? ConnectivityStatus { get; }
+        public ConnectivityStatus? ConnectivityStatus { get; }
 
         /// <summary> Property which describes the state of private link on a connected cluster resource. </summary>
-        public ConnectedClusterPrivateLinkState? PrivateLinkState { get; set; }
+        public PrivateLinkState? PrivateLinkState { get; set; }
 
         /// <summary> This is populated only if privateLinkState is enabled. The resource id of the private link scope this connected cluster is assigned to, if any. </summary>
-        public ResourceIdentifier PrivateLinkScopeResourceId { get; set; }
+        public string PrivateLinkScopeResourceId { get; set; }
 
         /// <summary> Indicates whether Azure Hybrid Benefit is opted in. </summary>
-        public ConnectedClusterAzureHybridBenefit? AzureHybridBenefit { get; set; }
+        public AzureHybridBenefit? AzureHybridBenefit { get; set; }
 
         /// <summary> AAD profile for the connected cluster. </summary>
-        public ConnectedClusterAadProfile AadProfile { get; set; }
+        public AadProfile AadProfile { get; set; }
 
         /// <summary> Arc agentry configuration for the provisioned cluster. </summary>
-        public ConnectedClusterArcAgentProfile ArcAgentProfile { get; set; }
+        public ArcAgentProfile ArcAgentProfile { get; set; }
 
         /// <summary> Security profile for the connected cluster. </summary>
-        internal ConnectedClusterSecurityProfile SecurityProfile { get; set; }
+        internal SecurityProfile SecurityProfile { get; set; }
 
         /// <summary> Open ID Connect (OIDC) Issuer Profile for the connected cluster. </summary>
-        public ConnectedClusterOidcIssuerProfile OidcIssuerProfile { get; set; }
+        public OidcIssuerProfile OidcIssuerProfile { get; set; }
 
         /// <summary> Details of the gateway used by the Arc router for connectivity. </summary>
         internal Gateway Gateway
@@ -160,34 +159,34 @@ namespace Azure.ResourceManager.Kubernetes.Models
         }
 
         /// <summary> Configuration settings for customizing the behavior of the connected cluster. </summary>
-        public IList<ConnectedClusterArcAgentryConfiguration> ArcAgentryConfigurations { get; set; }
+        public IList<ArcAgentryConfigurations> ArcAgentryConfigurations { get; set; }
 
         /// <summary> More properties related to the Connected Cluster. </summary>
         public IReadOnlyDictionary<string, string> MiscellaneousProperties { get; }
 
         /// <summary> Whether to enable or disable the workload identity Webhook. </summary>
-        public bool? IsWorkloadIdentityEnabled
+        public bool? WorkloadIdentityEnabled
         {
             get
             {
-                return SecurityProfile is null ? default : SecurityProfile.IsWorkloadIdentityEnabled;
+                return SecurityProfile is null ? default : SecurityProfile.WorkloadIdentityEnabled;
             }
             set
             {
                 if (SecurityProfile is null)
                 {
-                    SecurityProfile = new ConnectedClusterSecurityProfile();
+                    SecurityProfile = new SecurityProfile();
                 }
-                SecurityProfile.IsWorkloadIdentityEnabled = value;
+                SecurityProfile.WorkloadIdentityEnabled = value;
             }
         }
 
         /// <summary> Indicates whether the gateway for arc router connectivity is enabled. </summary>
-        public bool? IsGatewayEnabled
+        public bool? GatewayEnabled
         {
             get
             {
-                return Gateway is null ? default : Gateway.IsGatewayEnabled;
+                return Gateway is null ? default : Gateway.Enabled;
             }
             set
             {
@@ -195,7 +194,7 @@ namespace Azure.ResourceManager.Kubernetes.Models
                 {
                     Gateway = new Gateway();
                 }
-                Gateway.IsGatewayEnabled = value;
+                Gateway.Enabled = value;
             }
         }
     }

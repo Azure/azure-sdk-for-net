@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (OccurrenceDetails item in Value)
+            foreach (OccurrenceResource item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            IList<OccurrenceDetails> value = default;
+            IList<OccurrenceResource> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<OccurrenceDetails> array = new List<OccurrenceDetails>();
+                    List<OccurrenceResource> array = new List<OccurrenceResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OccurrenceDetails.DeserializeOccurrenceDetails(item, options));
+                        array.Add(OccurrenceResource.DeserializeOccurrenceResource(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new OccurrenceResourceListResult(value ?? new ChangeTrackingList<OccurrenceDetails>(), nextLink, additionalBinaryDataProperties);
+            return new OccurrenceResourceListResult(value ?? new ChangeTrackingList<OccurrenceResource>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

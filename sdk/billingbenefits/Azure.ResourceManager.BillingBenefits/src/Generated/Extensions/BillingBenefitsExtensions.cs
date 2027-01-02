@@ -12,7 +12,6 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.BillingBenefits.Mocking;
-using Azure.ResourceManager.BillingBenefits.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.BillingBenefits
@@ -135,75 +134,75 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BillingBenefitsSavingsPlanOrderAliasResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SavingsPlanOrderAliasModelResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetBillingBenefitsSavingsPlanOrderAliasResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetSavingsPlanOrderAliasModelResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanOrderAliasResource"/> object. </returns>
-        public static BillingBenefitsSavingsPlanOrderAliasResource GetBillingBenefitsSavingsPlanOrderAliasResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SavingsPlanOrderAliasModelResource"/> object. </returns>
+        public static SavingsPlanOrderAliasModelResource GetSavingsPlanOrderAliasModelResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetBillingBenefitsSavingsPlanOrderAliasResource(id);
+            return GetMockableBillingBenefitsArmClient(client).GetSavingsPlanOrderAliasModelResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BillingBenefitsSavingsPlanOrderResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SavingsPlanOrderModelResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetBillingBenefitsSavingsPlanOrderResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetSavingsPlanOrderModelResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanOrderResource"/> object. </returns>
-        public static BillingBenefitsSavingsPlanOrderResource GetBillingBenefitsSavingsPlanOrderResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SavingsPlanOrderModelResource"/> object. </returns>
+        public static SavingsPlanOrderModelResource GetSavingsPlanOrderModelResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetBillingBenefitsSavingsPlanOrderResource(id);
+            return GetMockableBillingBenefitsArmClient(client).GetSavingsPlanOrderModelResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BillingBenefitsSavingsPlanResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SavingsPlanModelResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetBillingBenefitsSavingsPlanResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetSavingsPlanModelResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanResource"/> object. </returns>
-        public static BillingBenefitsSavingsPlanResource GetBillingBenefitsSavingsPlanResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SavingsPlanModelResource"/> object. </returns>
+        public static SavingsPlanModelResource GetSavingsPlanModelResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetBillingBenefitsSavingsPlanResource(id);
+            return GetMockableBillingBenefitsArmClient(client).GetSavingsPlanModelResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BillingBenefitsReservationOrderAliasResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ReservationOrderAliasResponseResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetBillingBenefitsReservationOrderAliasResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetReservationOrderAliasResponseResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingBenefitsReservationOrderAliasResource"/> object. </returns>
-        public static BillingBenefitsReservationOrderAliasResource GetBillingBenefitsReservationOrderAliasResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ReservationOrderAliasResponseResource"/> object. </returns>
+        public static ReservationOrderAliasResponseResource GetReservationOrderAliasResponseResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetBillingBenefitsReservationOrderAliasResource(id);
+            return GetMockableBillingBenefitsArmClient(client).GetReservationOrderAliasResponseResource(id);
         }
 
         /// <summary>
@@ -264,7 +263,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// List discounts that are applicable for a given scope. Currently supported scopes: billing accounts
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetDiscountByScopeAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.ScopeListAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -272,18 +271,18 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="DiscountResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<DiscountResource> GetDiscountByScopeAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static AsyncPageable<DiscountResource> ScopeListAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetDiscountByScopeAsync(scope, cancellationToken);
+            return GetMockableBillingBenefitsArmClient(client).ScopeListAsync(scope, cancellationToken);
         }
 
         /// <summary>
         /// List discounts that are applicable for a given scope. Currently supported scopes: billing accounts
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetDiscountByScope(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.ScopeList(ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -291,11 +290,11 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="DiscountResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<DiscountResource> GetDiscountByScope(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static Pageable<DiscountResource> ScopeList(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetDiscountByScope(scope, cancellationToken);
+            return GetMockableBillingBenefitsArmClient(client).ScopeList(scope, cancellationToken);
         }
 
         /// <summary>
@@ -337,48 +336,10 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary>
-        /// List applicable credits for the provided scope. Currently supported scopes: BillingAccountResourceId
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetApplicableCreditsAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> A collection of <see cref="CreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<CreditResource> GetApplicableCreditsAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableBillingBenefitsArmClient(client).GetApplicableCreditsAsync(scope, cancellationToken);
-        }
-
-        /// <summary>
-        /// List applicable credits for the provided scope. Currently supported scopes: BillingAccountResourceId
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetApplicableCredits(ResourceIdentifier, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> A collection of <see cref="CreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<CreditResource> GetApplicableCredits(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableBillingBenefitsArmClient(client).GetApplicableCredits(scope, cancellationToken);
-        }
-
-        /// <summary>
         /// List conditional credits that are applicable for a given scope. Currently supported scopes: billing accounts
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetConditionalCreditByScopeAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.ScopeListAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -386,18 +347,18 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="ConditionalCreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ConditionalCreditResource> GetConditionalCreditByScopeAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static AsyncPageable<ConditionalCreditResource> ScopeListAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetConditionalCreditByScopeAsync(scope, cancellationToken);
+            return GetMockableBillingBenefitsArmClient(client).ScopeListAsync(scope, cancellationToken);
         }
 
         /// <summary>
         /// List conditional credits that are applicable for a given scope. Currently supported scopes: billing accounts
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetConditionalCreditByScope(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.ScopeList(ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -405,11 +366,11 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="ConditionalCreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ConditionalCreditResource> GetConditionalCreditByScope(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static Pageable<ConditionalCreditResource> ScopeList(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableBillingBenefitsArmClient(client).GetConditionalCreditByScope(scope, cancellationToken);
+            return GetMockableBillingBenefitsArmClient(client).ScopeList(scope, cancellationToken);
         }
 
         /// <summary>
@@ -448,44 +409,6 @@ namespace Azure.ResourceManager.BillingBenefits
             Argument.AssertNotNull(client, nameof(client));
 
             return GetMockableBillingBenefitsArmClient(client).GetFromApplicableConditionalCredit(scope, cancellationToken);
-        }
-
-        /// <summary>
-        /// List maccs that are applicable for a given billing account.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetApplicableMaccsAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> A collection of <see cref="ApplicableMacc"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<ApplicableMacc> GetApplicableMaccsAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableBillingBenefitsArmClient(client).GetApplicableMaccsAsync(scope, cancellationToken);
-        }
-
-        /// <summary>
-        /// List maccs that are applicable for a given billing account.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsArmClient.GetApplicableMaccs(ResourceIdentifier, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> A collection of <see cref="ApplicableMacc"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<ApplicableMacc> GetApplicableMaccs(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableBillingBenefitsArmClient(client).GetApplicableMaccs(scope, cancellationToken);
         }
 
         /// <summary>
@@ -944,27 +867,27 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary>
-        /// Gets a collection of BillingBenefitsSavingsPlanOrderAliases in the <see cref="TenantResource"/>
+        /// Gets a collection of SavingsPlanOrderAliasModels in the <see cref="TenantResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlanOrderAliases()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetSavingsPlanOrderAliasModels()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> An object representing collection of BillingBenefitsSavingsPlanOrderAliases and their operations over a BillingBenefitsSavingsPlanOrderAliasResource. </returns>
-        public static BillingBenefitsSavingsPlanOrderAliasCollection GetBillingBenefitsSavingsPlanOrderAliases(this TenantResource tenantResource)
+        /// <returns> An object representing collection of SavingsPlanOrderAliasModels and their operations over a SavingsPlanOrderAliasModelResource. </returns>
+        public static SavingsPlanOrderAliasModelCollection GetSavingsPlanOrderAliasModels(this TenantResource tenantResource)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlanOrderAliases();
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetSavingsPlanOrderAliasModels();
         }
 
         /// <summary>
         /// Get a savings plan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlanOrderAliasAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetSavingsPlanOrderAliasModelAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -972,18 +895,18 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<BillingBenefitsSavingsPlanOrderAliasResource>> GetBillingBenefitsSavingsPlanOrderAliasAsync(this TenantResource tenantResource, string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
+        public static async Task<Response<SavingsPlanOrderAliasModelResource>> GetSavingsPlanOrderAliasModelAsync(this TenantResource tenantResource, string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlanOrderAliasAsync(savingsPlanOrderAliasName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableBillingBenefitsTenantResource(tenantResource).GetSavingsPlanOrderAliasModelAsync(savingsPlanOrderAliasName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a savings plan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlanOrderAlias(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetSavingsPlanOrderAliasModel(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -991,35 +914,35 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<BillingBenefitsSavingsPlanOrderAliasResource> GetBillingBenefitsSavingsPlanOrderAlias(this TenantResource tenantResource, string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
+        public static Response<SavingsPlanOrderAliasModelResource> GetSavingsPlanOrderAliasModel(this TenantResource tenantResource, string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlanOrderAlias(savingsPlanOrderAliasName, cancellationToken);
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetSavingsPlanOrderAliasModel(savingsPlanOrderAliasName, cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of BillingBenefitsSavingsPlanOrders in the <see cref="TenantResource"/>
+        /// Gets a collection of SavingsPlanOrderModels in the <see cref="TenantResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlanOrders()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetSavingsPlanOrderModels()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> An object representing collection of BillingBenefitsSavingsPlanOrders and their operations over a BillingBenefitsSavingsPlanOrderResource. </returns>
-        public static BillingBenefitsSavingsPlanOrderCollection GetBillingBenefitsSavingsPlanOrders(this TenantResource tenantResource)
+        /// <returns> An object representing collection of SavingsPlanOrderModels and their operations over a SavingsPlanOrderModelResource. </returns>
+        public static SavingsPlanOrderModelCollection GetSavingsPlanOrderModels(this TenantResource tenantResource)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlanOrders();
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetSavingsPlanOrderModels();
         }
 
         /// <summary>
         /// Get a savings plan order.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlanOrderAsync(string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetSavingsPlanOrderModelAsync(string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1028,18 +951,18 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<BillingBenefitsSavingsPlanOrderResource>> GetBillingBenefitsSavingsPlanOrderAsync(this TenantResource tenantResource, string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
+        public static async Task<Response<SavingsPlanOrderModelResource>> GetSavingsPlanOrderModelAsync(this TenantResource tenantResource, string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlanOrderAsync(savingsPlanOrderId, expand, cancellationToken).ConfigureAwait(false);
+            return await GetMockableBillingBenefitsTenantResource(tenantResource).GetSavingsPlanOrderModelAsync(savingsPlanOrderId, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a savings plan order.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlanOrder(string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetSavingsPlanOrderModel(string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1048,35 +971,35 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<BillingBenefitsSavingsPlanOrderResource> GetBillingBenefitsSavingsPlanOrder(this TenantResource tenantResource, string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
+        public static Response<SavingsPlanOrderModelResource> GetSavingsPlanOrderModel(this TenantResource tenantResource, string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlanOrder(savingsPlanOrderId, expand, cancellationToken);
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetSavingsPlanOrderModel(savingsPlanOrderId, expand, cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of BillingBenefitsReservationOrderAliases in the <see cref="TenantResource"/>
+        /// Gets a collection of ReservationOrderAliasResponses in the <see cref="TenantResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsReservationOrderAliases()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetReservationOrderAliasResponses()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> An object representing collection of BillingBenefitsReservationOrderAliases and their operations over a BillingBenefitsReservationOrderAliasResource. </returns>
-        public static BillingBenefitsReservationOrderAliasCollection GetBillingBenefitsReservationOrderAliases(this TenantResource tenantResource)
+        /// <returns> An object representing collection of ReservationOrderAliasResponses and their operations over a ReservationOrderAliasResponseResource. </returns>
+        public static ReservationOrderAliasResponseCollection GetReservationOrderAliasResponses(this TenantResource tenantResource)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsReservationOrderAliases();
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetReservationOrderAliasResponses();
         }
 
         /// <summary>
         /// Get a reservation order alias.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsReservationOrderAliasAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetReservationOrderAliasResponseAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1084,18 +1007,18 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<BillingBenefitsReservationOrderAliasResource>> GetBillingBenefitsReservationOrderAliasAsync(this TenantResource tenantResource, string reservationOrderAliasName, CancellationToken cancellationToken = default)
+        public static async Task<Response<ReservationOrderAliasResponseResource>> GetReservationOrderAliasResponseAsync(this TenantResource tenantResource, string reservationOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsReservationOrderAliasAsync(reservationOrderAliasName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableBillingBenefitsTenantResource(tenantResource).GetReservationOrderAliasResponseAsync(reservationOrderAliasName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a reservation order alias.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsReservationOrderAlias(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetReservationOrderAliasResponse(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1103,18 +1026,18 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<BillingBenefitsReservationOrderAliasResource> GetBillingBenefitsReservationOrderAlias(this TenantResource tenantResource, string reservationOrderAliasName, CancellationToken cancellationToken = default)
+        public static Response<ReservationOrderAliasResponseResource> GetReservationOrderAliasResponse(this TenantResource tenantResource, string reservationOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsReservationOrderAlias(reservationOrderAliasName, cancellationToken);
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetReservationOrderAliasResponse(reservationOrderAliasName, cancellationToken);
         }
 
         /// <summary>
         /// List savings plans.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlansAsync(string, string, string, float?, string, float?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetAllAsync(string, string, string, float?, string, float?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1126,19 +1049,19 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="take"> To number of savings plans to return. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="BillingBenefitsSavingsPlanResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BillingBenefitsSavingsPlanResource> GetBillingBenefitsSavingsPlansAsync(this TenantResource tenantResource, string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SavingsPlanModelResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<SavingsPlanModelResource> GetAllAsync(this TenantResource tenantResource, string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlansAsync(filter, @orderby, refreshSummary, skiptoken, selectedState, take, cancellationToken);
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetAllAsync(filter, @orderby, refreshSummary, skiptoken, selectedState, take, cancellationToken);
         }
 
         /// <summary>
         /// List savings plans.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlans(string, string, string, float?, string, float?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetAll(string, string, string, float?, string, float?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1150,86 +1073,12 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="take"> To number of savings plans to return. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="BillingBenefitsSavingsPlanResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BillingBenefitsSavingsPlanResource> GetBillingBenefitsSavingsPlans(this TenantResource tenantResource, string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SavingsPlanModelResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<SavingsPlanModelResource> GetAll(this TenantResource tenantResource, string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetBillingBenefitsSavingsPlans(filter, @orderby, refreshSummary, skiptoken, selectedState, take, cancellationToken);
-        }
-
-        /// <summary>
-        /// Validate savings plan purchase.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.ValidateBillingBenefitsSavingsPlanPurchaseAsync(BenefitValidateContent, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<BenefitValidateResult>> ValidateBillingBenefitsSavingsPlanPurchaseAsync(this TenantResource tenantResource, BenefitValidateContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
-
-            return await GetMockableBillingBenefitsTenantResource(tenantResource).ValidateBillingBenefitsSavingsPlanPurchaseAsync(content, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Validate savings plan purchase.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.ValidateBillingBenefitsSavingsPlanPurchase(BenefitValidateContent, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<BenefitValidateResult> ValidateBillingBenefitsSavingsPlanPurchase(this TenantResource tenantResource, BenefitValidateContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
-
-            return GetMockableBillingBenefitsTenantResource(tenantResource).ValidateBillingBenefitsSavingsPlanPurchase(content, cancellationToken);
-        }
-
-        /// <summary>
-        /// List maccs by billing account
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetMaccsAsync(SellerResourceListContent, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="MaccResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<MaccResource> GetMaccsAsync(this TenantResource tenantResource, SellerResourceListContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
-
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetMaccsAsync(content, cancellationToken);
-        }
-
-        /// <summary>
-        /// List maccs by billing account
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableBillingBenefitsTenantResource.GetMaccs(SellerResourceListContent, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="MaccResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<MaccResource> GetMaccs(this TenantResource tenantResource, SellerResourceListContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
-
-            return GetMockableBillingBenefitsTenantResource(tenantResource).GetMaccs(content, cancellationToken);
+            return GetMockableBillingBenefitsTenantResource(tenantResource).GetAll(filter, @orderby, refreshSummary, skiptoken, selectedState, take, cancellationToken);
         }
     }
 }

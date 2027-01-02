@@ -41,11 +41,11 @@ namespace Azure.ResourceManager.Purview
         internal PrivateEndpointConnectionProperties Properties { get; set; }
 
         /// <summary> The private link service connection state. </summary>
-        public PurviewPrivateLinkServiceConnectionState ConnectionState
+        public PurviewPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
         {
             get
             {
-                return Properties is null ? default : Properties.ConnectionState;
+                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
             }
             set
             {
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.Purview
                 {
                     Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.ConnectionState = value;
+                Properties.PrivateLinkServiceConnectionState = value;
             }
         }
 
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.Purview
         }
 
         /// <summary> The private endpoint identifier. </summary>
-        public ResourceIdentifier PrivateEndpointId
+        public string PrivateEndpointId
         {
             get
             {

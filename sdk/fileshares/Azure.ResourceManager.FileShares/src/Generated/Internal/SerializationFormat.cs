@@ -5,7 +5,7 @@
 
 #nullable disable
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     internal enum SerializationFormat
     {

@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="provisioningState"> The provisioning status of the resource. </param>
         /// <param name="uniqueIdentifier"> The unique immutable identifier of a resource (Guid). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EnvironmentProperties(DevTestLabEnvironmentDeployment deploymentProperties, string armTemplateDisplayName, string resourceGroupId, string createdByUser, string provisioningState, Guid? uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EnvironmentProperties(EnvironmentDeploymentProperties deploymentProperties, string armTemplateDisplayName, string resourceGroupId, string createdByUser, string provisioningState, string uniqueIdentifier, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DeploymentProperties = deploymentProperties;
             ArmTemplateDisplayName = armTemplateDisplayName;
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         }
 
         /// <summary> The deployment properties of the environment. </summary>
-        public DevTestLabEnvironmentDeployment DeploymentProperties { get; set; }
+        public EnvironmentDeploymentProperties DeploymentProperties { get; set; }
 
         /// <summary> The display name of the Azure Resource Manager template that produced the environment. </summary>
         public string ArmTemplateDisplayName { get; set; }
@@ -56,6 +56,6 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         public string ProvisioningState { get; }
 
         /// <summary> The unique immutable identifier of a resource (Guid). </summary>
-        public Guid? UniqueIdentifier { get; }
+        public string UniqueIdentifier { get; }
     }
 }

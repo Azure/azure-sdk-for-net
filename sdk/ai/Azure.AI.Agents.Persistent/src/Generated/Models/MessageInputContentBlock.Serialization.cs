@@ -13,7 +13,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// Defines a single content block when creating a message. The 'type' field determines whether it is text, an image file, or an external image URL, etc.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageInputImageFileBlock"/>, <see cref="MessageInputImageUriBlock"/>, and <see cref="MessageInputTextBlock"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageInputImageFileBlock"/>, <see cref="MessageInputImageUrlBlock"/>, and <see cref="MessageInputTextBlock"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownMessageInputContentBlock))]
     public abstract partial class MessageInputContentBlock : IJsonModel<MessageInputContentBlock>
@@ -127,7 +127,7 @@ namespace Azure.AI.Agents.Persistent
                     case "image_file":
                         return MessageInputImageFileBlock.DeserializeMessageInputImageFileBlock(element, options);
                     case "image_url":
-                        return MessageInputImageUriBlock.DeserializeMessageInputImageUriBlock(element, options);
+                        return MessageInputImageUrlBlock.DeserializeMessageInputImageUrlBlock(element, options);
                     case "text":
                         return MessageInputTextBlock.DeserializeMessageInputTextBlock(element, options);
                 }

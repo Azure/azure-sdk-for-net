@@ -14,18 +14,18 @@ namespace Azure.AI.Language.Conversations.Models
     public partial class LuisTargetIntentResult : TargetIntentResult
     {
         /// <summary> Initializes a new instance of <see cref="LuisTargetIntentResult"/>. </summary>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
-        internal LuisTargetIntentResult(double confidence) : base(TargetProjectKind.Luis, confidence)
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        internal LuisTargetIntentResult(double confidenceScore) : base(TargetProjectKind.Luis, confidenceScore)
         {
         }
 
         /// <summary> Initializes a new instance of <see cref="LuisTargetIntentResult"/>. </summary>
         /// <param name="targetProjectKind"> This is the base class of an intent prediction. </param>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="result"> The actual response from a LUIS Generally Available application. </param>
-        internal LuisTargetIntentResult(TargetProjectKind targetProjectKind, string apiVersion, double confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties, LuisResult result) : base(targetProjectKind, apiVersion, confidence, additionalBinaryDataProperties)
+        internal LuisTargetIntentResult(TargetProjectKind targetProjectKind, string apiVersion, double confidenceScore, IDictionary<string, BinaryData> additionalBinaryDataProperties, LuisResult result) : base(targetProjectKind, apiVersion, confidenceScore, additionalBinaryDataProperties)
         {
             Result = result;
         }

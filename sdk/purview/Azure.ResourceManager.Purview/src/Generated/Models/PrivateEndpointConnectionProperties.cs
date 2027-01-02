@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Purview.Models
 {
@@ -24,13 +23,13 @@ namespace Azure.ResourceManager.Purview.Models
 
         /// <summary> Initializes a new instance of <see cref="PrivateEndpointConnectionProperties"/>. </summary>
         /// <param name="privateEndpoint"> The private endpoint information. </param>
-        /// <param name="connectionState"> The private link service connection state. </param>
+        /// <param name="privateLinkServiceConnectionState"> The private link service connection state. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PrivateEndpointConnectionProperties(PrivateEndpoint privateEndpoint, PurviewPrivateLinkServiceConnectionState connectionState, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PrivateEndpointConnectionProperties(PrivateEndpoint privateEndpoint, PurviewPrivateLinkServiceConnectionState privateLinkServiceConnectionState, string provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrivateEndpoint = privateEndpoint;
-            ConnectionState = connectionState;
+            PrivateLinkServiceConnectionState = privateLinkServiceConnectionState;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -39,13 +38,13 @@ namespace Azure.ResourceManager.Purview.Models
         internal PrivateEndpoint PrivateEndpoint { get; set; }
 
         /// <summary> The private link service connection state. </summary>
-        public PurviewPrivateLinkServiceConnectionState ConnectionState { get; set; }
+        public PurviewPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState { get; set; }
 
         /// <summary> The provisioning state. </summary>
         public string ProvisioningState { get; }
 
         /// <summary> The private endpoint identifier. </summary>
-        public ResourceIdentifier PrivateEndpointId
+        public string PrivateEndpointId
         {
             get
             {

@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 throw new FormatException($"The model {nameof(UnifiedAlertingScreenshots)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsCaptureEnabled))
+            if (Optional.IsDefined(CaptureEnabled))
             {
                 writer.WritePropertyName("captureEnabled"u8);
-                writer.WriteBooleanValue(IsCaptureEnabled.Value);
+                writer.WriteBooleanValue(CaptureEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            bool? isCaptureEnabled = default;
+            bool? captureEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    isCaptureEnabled = prop.Value.GetBoolean();
+                    captureEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UnifiedAlertingScreenshots(isCaptureEnabled, additionalBinaryDataProperties);
+            return new UnifiedAlertingScreenshots(captureEnabled, additionalBinaryDataProperties);
         }
     }
 }

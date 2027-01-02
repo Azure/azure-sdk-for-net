@@ -25,8 +25,8 @@ namespace Azure.ResourceManager.CostManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="DimensionProperties"/>. </summary>
         /// <param name="description"> Dimension description. </param>
-        /// <param name="isFilterEnabled"> Filter enabled. </param>
-        /// <param name="isGroupingEnabled"> Grouping enabled. </param>
+        /// <param name="filterEnabled"> Filter enabled. </param>
+        /// <param name="groupingEnabled"> Grouping enabled. </param>
         /// <param name="data"> Dimension data. </param>
         /// <param name="total"> Total number of data for the dimension. </param>
         /// <param name="category"> Dimension category. </param>
@@ -34,11 +34,11 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="usageEnd"> Usage end. </param>
         /// <param name="nextLink"> The link (url) to the next page of results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DimensionProperties(string description, bool? isFilterEnabled, bool? isGroupingEnabled, IList<string> data, int? total, string category, DateTimeOffset? usageStart, DateTimeOffset? usageEnd, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DimensionProperties(string description, bool? filterEnabled, bool? groupingEnabled, IList<string> data, int? total, string category, DateTimeOffset? usageStart, DateTimeOffset? usageEnd, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
-            IsFilterEnabled = isFilterEnabled;
-            IsGroupingEnabled = isGroupingEnabled;
+            FilterEnabled = filterEnabled;
+            GroupingEnabled = groupingEnabled;
             Data = data;
             Total = total;
             Category = category;
@@ -52,10 +52,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string Description { get; }
 
         /// <summary> Filter enabled. </summary>
-        public bool? IsFilterEnabled { get; }
+        public bool? FilterEnabled { get; }
 
         /// <summary> Grouping enabled. </summary>
-        public bool? IsGroupingEnabled { get; }
+        public bool? GroupingEnabled { get; }
 
         /// <summary> Dimension data. </summary>
         public IList<string> Data { get; } = new ChangeTrackingList<string>();

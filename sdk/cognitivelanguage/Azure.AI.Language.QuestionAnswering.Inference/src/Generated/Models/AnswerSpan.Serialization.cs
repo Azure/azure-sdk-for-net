@@ -78,10 +78,10 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 writer.WritePropertyName("text"u8);
                 writer.WriteStringValue(Text);
             }
-            if (Optional.IsDefined(Confidence))
+            if (Optional.IsDefined(ConfidenceScore))
             {
                 writer.WritePropertyName("confidenceScore"u8);
-                writer.WriteNumberValue(Confidence.Value);
+                writer.WriteNumberValue(ConfidenceScore.Value);
             }
             if (Optional.IsDefined(Offset))
             {
@@ -136,7 +136,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 return null;
             }
             string text = default;
-            double? confidence = default;
+            double? confidenceScore = default;
             int? offset = default;
             int? length = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -153,7 +153,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    confidence = prop.Value.GetDouble();
+                    confidenceScore = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("offset"u8))
@@ -179,7 +179,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AnswerSpan(text, confidence, offset, length, additionalBinaryDataProperties);
+            return new AnswerSpan(text, confidenceScore, offset, length, additionalBinaryDataProperties);
         }
     }
 }

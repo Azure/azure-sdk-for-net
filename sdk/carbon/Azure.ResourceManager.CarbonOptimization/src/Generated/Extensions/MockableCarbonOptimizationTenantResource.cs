@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="queryParameters"/> is null. </exception>
-        public virtual async Task<Response<CarbonEmissionListResult>> QueryCarbonEmissionReportsAsync(CarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CarbonEmissionDataListResult>> QueryCarbonEmissionReportsAsync(QueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(queryParameters, nameof(queryParameters));
 
@@ -72,9 +72,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsRequest(CarbonEmissionQueryFilter.ToRequestContent(queryParameters), context);
+                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsRequest(QueryFilter.ToRequestContent(queryParameters), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CarbonEmissionListResult> response = Response.FromValue(CarbonEmissionListResult.FromResponse(result), result);
+                Response<CarbonEmissionDataListResult> response = Response.FromValue(CarbonEmissionDataListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="queryParameters"/> is null. </exception>
-        public virtual Response<CarbonEmissionListResult> QueryCarbonEmissionReports(CarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public virtual Response<CarbonEmissionDataListResult> QueryCarbonEmissionReports(QueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(queryParameters, nameof(queryParameters));
 
@@ -120,9 +120,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsRequest(CarbonEmissionQueryFilter.ToRequestContent(queryParameters), context);
+                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionReportsRequest(QueryFilter.ToRequestContent(queryParameters), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CarbonEmissionListResult> response = Response.FromValue(CarbonEmissionListResult.FromResponse(result), result);
+                Response<CarbonEmissionDataListResult> response = Response.FromValue(CarbonEmissionDataListResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -154,9 +154,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<CarbonEmissionAvailableDateRange>> QueryCarbonEmissionAvailableDateRangeAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CarbonEmissionDataAvailableDateRange>> QueryCarbonEmissionDataAvailableDateRangeAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = CarbonServiceClientDiagnostics.CreateScope("MockableCarbonOptimizationTenantResource.QueryCarbonEmissionAvailableDateRange");
+            using DiagnosticScope scope = CarbonServiceClientDiagnostics.CreateScope("MockableCarbonOptimizationTenantResource.QueryCarbonEmissionDataAvailableDateRange");
             scope.Start();
             try
             {
@@ -164,9 +164,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionAvailableDateRangeRequest(context);
+                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionDataAvailableDateRangeRequest(context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CarbonEmissionAvailableDateRange> response = Response.FromValue(CarbonEmissionAvailableDateRange.FromResponse(result), result);
+                Response<CarbonEmissionDataAvailableDateRange> response = Response.FromValue(CarbonEmissionDataAvailableDateRange.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -198,9 +198,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<CarbonEmissionAvailableDateRange> QueryCarbonEmissionAvailableDateRange(CancellationToken cancellationToken = default)
+        public virtual Response<CarbonEmissionDataAvailableDateRange> QueryCarbonEmissionDataAvailableDateRange(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = CarbonServiceClientDiagnostics.CreateScope("MockableCarbonOptimizationTenantResource.QueryCarbonEmissionAvailableDateRange");
+            using DiagnosticScope scope = CarbonServiceClientDiagnostics.CreateScope("MockableCarbonOptimizationTenantResource.QueryCarbonEmissionDataAvailableDateRange");
             scope.Start();
             try
             {
@@ -208,9 +208,9 @@ namespace Azure.ResourceManager.CarbonOptimization.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionAvailableDateRangeRequest(context);
+                HttpMessage message = CarbonServiceRestClient.CreateQueryCarbonEmissionDataAvailableDateRangeRequest(context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CarbonEmissionAvailableDateRange> response = Response.FromValue(CarbonEmissionAvailableDateRange.FromResponse(result), result);
+                Response<CarbonEmissionDataAvailableDateRange> response = Response.FromValue(CarbonEmissionDataAvailableDateRange.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

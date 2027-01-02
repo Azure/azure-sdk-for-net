@@ -15,7 +15,7 @@ using Azure.ResourceManager.GuestConfiguration;
 namespace Azure.ResourceManager.GuestConfiguration.Models
 {
     /// <summary> List of guest configuration assignment reports. </summary>
-    internal partial class GuestConfigurationAssignmentReportList : IJsonModel<GuestConfigurationAssignmentReportList>
+    public partial class GuestConfigurationAssignmentReportList : IJsonModel<GuestConfigurationAssignmentReportList>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

@@ -80,10 +80,10 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             }
             writer.WritePropertyName("previousQnaId"u8);
             writer.WriteNumberValue(PreviousQnaId);
-            if (Optional.IsDefined(PreviousQuestion))
+            if (Optional.IsDefined(PreviousUserQuery))
             {
                 writer.WritePropertyName("previousUserQuery"u8);
-                writer.WriteStringValue(PreviousQuestion);
+                writer.WriteStringValue(PreviousUserQuery);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -128,7 +128,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 return null;
             }
             int previousQnaId = default;
-            string previousQuestion = default;
+            string previousUserQuery = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -139,7 +139,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 }
                 if (prop.NameEquals("previousUserQuery"u8))
                 {
-                    previousQuestion = prop.Value.GetString();
+                    previousUserQuery = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -147,7 +147,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new KnowledgeBaseAnswerContext(previousQnaId, previousQuestion, additionalBinaryDataProperties);
+            return new KnowledgeBaseAnswerContext(previousQnaId, previousUserQuery, additionalBinaryDataProperties);
         }
     }
 }

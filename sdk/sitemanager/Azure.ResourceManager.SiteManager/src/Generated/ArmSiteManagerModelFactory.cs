@@ -23,10 +23,10 @@ namespace Azure.ResourceManager.SiteManager.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="SiteManager.EdgeSiteData"/> instance for mocking. </returns>
-        public static EdgeSiteData EdgeSiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, EdgeSiteProperties properties = default)
+        /// <returns> A new <see cref="SiteManager.SiteData"/> instance for mocking. </returns>
+        public static SiteData SiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SiteProperties properties = default)
         {
-            return new EdgeSiteData(
+            return new SiteData(
                 id,
                 name,
                 resourceType,
@@ -41,12 +41,12 @@ namespace Azure.ResourceManager.SiteManager.Models
         /// <param name="siteAddress"> Physical address of the site. </param>
         /// <param name="labels"> Key-value pairs for labeling the site resource. </param>
         /// <param name="provisioningState"> Provisioning state of last operation. </param>
-        /// <returns> A new <see cref="Models.EdgeSiteProperties"/> instance for mocking. </returns>
-        public static EdgeSiteProperties EdgeSiteProperties(string displayName = default, string description = default, EdgeSiteAddressProperties siteAddress = default, IDictionary<string, string> labels = default, EdgeSiteProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.SiteProperties"/> instance for mocking. </returns>
+        public static SiteProperties SiteProperties(string displayName = default, string description = default, SiteAddressProperties siteAddress = default, IDictionary<string, string> labels = default, ResourceProvisioningState? provisioningState = default)
         {
             labels ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeSiteProperties(
+            return new SiteProperties(
                 displayName,
                 description,
                 siteAddress,
@@ -62,10 +62,10 @@ namespace Azure.ResourceManager.SiteManager.Models
         /// <param name="stateOrProvince"> State or province of the address. </param>
         /// <param name="country"> Country of the address. </param>
         /// <param name="postalCode"> Postal or ZIP code of the address. </param>
-        /// <returns> A new <see cref="Models.EdgeSiteAddressProperties"/> instance for mocking. </returns>
-        public static EdgeSiteAddressProperties EdgeSiteAddressProperties(string streetAddress1 = default, string streetAddress2 = default, string city = default, string stateOrProvince = default, string country = default, string postalCode = default)
+        /// <returns> A new <see cref="Models.SiteAddressProperties"/> instance for mocking. </returns>
+        public static SiteAddressProperties SiteAddressProperties(string streetAddress1 = default, string streetAddress2 = default, string city = default, string stateOrProvince = default, string country = default, string postalCode = default)
         {
-            return new EdgeSiteAddressProperties(
+            return new SiteAddressProperties(
                 streetAddress1,
                 streetAddress2,
                 city,
@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.SiteManager.Models
 
         /// <summary> The type used for update operations of the Site. </summary>
         /// <param name="properties"> The updatable properties of the Site. </param>
-        /// <returns> A new <see cref="Models.EdgeSitePatch"/> instance for mocking. </returns>
-        public static EdgeSitePatch EdgeSitePatch(EdgeSitePatchProperties properties = default)
+        /// <returns> A new <see cref="Models.SiteUpdate"/> instance for mocking. </returns>
+        public static SiteUpdate SiteUpdate(SiteUpdateProperties properties = default)
         {
-            return new EdgeSitePatch(properties, default);
+            return new SiteUpdate(properties, default);
         }
 
         /// <summary> The updatable properties of the Site. </summary>
@@ -88,12 +88,12 @@ namespace Azure.ResourceManager.SiteManager.Models
         /// <param name="description"> Description of Site resource. </param>
         /// <param name="siteAddress"> Physical address of the site. </param>
         /// <param name="labels"> Key-value pairs for labeling the site resource. </param>
-        /// <returns> A new <see cref="Models.EdgeSitePatchProperties"/> instance for mocking. </returns>
-        public static EdgeSitePatchProperties EdgeSitePatchProperties(string displayName = default, string description = default, EdgeSiteAddressProperties siteAddress = default, IDictionary<string, string> labels = default)
+        /// <returns> A new <see cref="Models.SiteUpdateProperties"/> instance for mocking. </returns>
+        public static SiteUpdateProperties SiteUpdateProperties(string displayName = default, string description = default, SiteAddressProperties siteAddress = default, IDictionary<string, string> labels = default)
         {
             labels ??= new ChangeTrackingDictionary<string, string>();
 
-            return new EdgeSitePatchProperties(displayName, description, siteAddress, labels ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new SiteUpdateProperties(displayName, description, siteAddress, labels ?? new ChangeTrackingDictionary<string, string>(), default);
         }
     }
 }

@@ -82,7 +82,7 @@ namespace Azure.Communication.Messages
             writer.WritePropertyName("title"u8);
             writer.WriteStringValue(Title);
             writer.WritePropertyName("url"u8);
-            writer.WriteStringValue(Uri.AbsoluteUri);
+            writer.WriteStringValue(Url.AbsoluteUri);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -113,7 +113,7 @@ namespace Azure.Communication.Messages
             MessageContentKind kind = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string title = default;
-            Uri uri = default;
+            Uri url = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("kind"u8))
@@ -128,7 +128,7 @@ namespace Azure.Communication.Messages
                 }
                 if (prop.NameEquals("url"u8))
                 {
-                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (options.Format != "W")
@@ -136,7 +136,7 @@ namespace Azure.Communication.Messages
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LinkContent(kind, additionalBinaryDataProperties, title, uri);
+            return new LinkContent(kind, additionalBinaryDataProperties, title, url);
         }
     }
 }

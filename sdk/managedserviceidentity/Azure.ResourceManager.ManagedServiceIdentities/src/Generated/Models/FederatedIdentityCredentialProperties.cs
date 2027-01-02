@@ -19,27 +19,27 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="FederatedIdentityCredentialProperties"/>. </summary>
-        /// <param name="issuerUri"> The URL of the issuer to be trusted. </param>
+        /// <param name="issuer"> The URL of the issuer to be trusted. </param>
         /// <param name="audiences"> The list of audiences that can appear in the issued token. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="issuerUri"/> or <paramref name="audiences"/> is null. </exception>
-        public FederatedIdentityCredentialProperties(Uri issuerUri, IEnumerable<string> audiences)
+        /// <exception cref="ArgumentNullException"> <paramref name="issuer"/> or <paramref name="audiences"/> is null. </exception>
+        public FederatedIdentityCredentialProperties(Uri issuer, IEnumerable<string> audiences)
         {
-            Argument.AssertNotNull(issuerUri, nameof(issuerUri));
+            Argument.AssertNotNull(issuer, nameof(issuer));
             Argument.AssertNotNull(audiences, nameof(audiences));
 
-            IssuerUri = issuerUri;
+            Issuer = issuer;
             Audiences = audiences.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="FederatedIdentityCredentialProperties"/>. </summary>
-        /// <param name="issuerUri"> The URL of the issuer to be trusted. </param>
+        /// <param name="issuer"> The URL of the issuer to be trusted. </param>
         /// <param name="subject"> The identifier of the external identity. </param>
         /// <param name="audiences"> The list of audiences that can appear in the issued token. </param>
         /// <param name="claimsMatchingExpression"> Object for defining the allowed identifiers of external identities. Either 'subject' or 'claimsMatchingExpression' must be defined, but not both. Introduced in 2025-01-31-preview. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FederatedIdentityCredentialProperties(Uri issuerUri, string subject, IList<string> audiences, FederatedIdentityClaimsMatchingExpression claimsMatchingExpression, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FederatedIdentityCredentialProperties(Uri issuer, string subject, IList<string> audiences, ClaimsMatchingExpression claimsMatchingExpression, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IssuerUri = issuerUri;
+            Issuer = issuer;
             Subject = subject;
             Audiences = audiences;
             ClaimsMatchingExpression = claimsMatchingExpression;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
 
         /// <summary> The URL of the issuer to be trusted. </summary>
         [WirePath("issuer")]
-        public Uri IssuerUri { get; set; }
+        public Uri Issuer { get; set; }
 
         /// <summary> The identifier of the external identity. </summary>
         [WirePath("subject")]
@@ -60,6 +60,6 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
 
         /// <summary> Object for defining the allowed identifiers of external identities. Either 'subject' or 'claimsMatchingExpression' must be defined, but not both. Introduced in 2025-01-31-preview. </summary>
         [WirePath("claimsMatchingExpression")]
-        public FederatedIdentityClaimsMatchingExpression ClaimsMatchingExpression { get; set; }
+        public ClaimsMatchingExpression ClaimsMatchingExpression { get; set; }
     }
 }

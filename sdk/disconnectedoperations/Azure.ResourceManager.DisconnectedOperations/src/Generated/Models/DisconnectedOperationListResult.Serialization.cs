@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The response of a DisconnectedOperation list operation. </summary>
     internal partial class DisconnectedOperationListResult : IJsonModel<DisconnectedOperationListResult>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_DisconnectedOperationsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DisconnectedOperationListResult)} does not support writing '{options.Format}' format.");
             }

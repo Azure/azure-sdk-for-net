@@ -31,12 +31,12 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         {
         }
 
-        /// <summary> Gets a collection of BulkActions in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <summary> Gets a collection of LocationBasedLaunchBulkInstancesOperations in the <see cref="ResourceGroupResource"/>. </summary>
         /// <param name="location"> The location for the resource. </param>
-        /// <returns> An object representing collection of BulkActions and their operations over a BulkActionResource. </returns>
-        public virtual BulkActionCollection GetBulkActions(AzureLocation location)
+        /// <returns> An object representing collection of LocationBasedLaunchBulkInstancesOperations and their operations over a LocationBasedLaunchBulkInstancesOperationResource. </returns>
+        public virtual LocationBasedLaunchBulkInstancesOperationCollection GetLocationBasedLaunchBulkInstancesOperations(AzureLocation location)
         {
-            return new BulkActionCollection(Client, Id, location);
+            return new LocationBasedLaunchBulkInstancesOperationCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -62,11 +62,11 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<BulkActionResource>> GetBulkActionAsync(AzureLocation location, string name, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LocationBasedLaunchBulkInstancesOperationResource>> GetLocationBasedLaunchBulkInstancesOperationAsync(AzureLocation location, string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await GetBulkActions(location).GetAsync(name, cancellationToken).ConfigureAwait(false);
+            return await GetLocationBasedLaunchBulkInstancesOperations(location).GetAsync(name, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -92,11 +92,11 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<BulkActionResource> GetBulkAction(AzureLocation location, string name, CancellationToken cancellationToken = default)
+        public virtual Response<LocationBasedLaunchBulkInstancesOperationResource> GetLocationBasedLaunchBulkInstancesOperation(AzureLocation location, string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return GetBulkActions(location).Get(name, cancellationToken);
+            return GetLocationBasedLaunchBulkInstancesOperations(location).Get(name, cancellationToken);
         }
     }
 }

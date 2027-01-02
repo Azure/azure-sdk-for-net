@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an environment definition. </summary>
-    internal partial class EnvironmentDefinitionProperties : IJsonModel<EnvironmentDefinitionProperties>
+    public partial class EnvironmentDefinitionProperties : IJsonModel<EnvironmentDefinitionProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("parameters"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterEnvironmentDefinitionParameterInfo item in Parameters)
+                foreach (EnvironmentDefinitionParameter item in Parameters)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -142,9 +142,9 @@ namespace Azure.ResourceManager.DevCenter.Models
                 return null;
             }
             string description = default;
-            IReadOnlyList<DevCenterEnvironmentDefinitionParameterInfo> parameters = default;
+            IReadOnlyList<EnvironmentDefinitionParameter> parameters = default;
             string templatePath = default;
-            DevCenterCatalogResourceValidationStatus? validationStatus = default;
+            CatalogResourceValidationStatus? validationStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -159,10 +159,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterEnvironmentDefinitionParameterInfo> array = new List<DevCenterEnvironmentDefinitionParameterInfo>();
+                    List<EnvironmentDefinitionParameter> array = new List<EnvironmentDefinitionParameter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterEnvironmentDefinitionParameterInfo.DeserializeDevCenterEnvironmentDefinitionParameterInfo(item, options));
+                        array.Add(EnvironmentDefinitionParameter.DeserializeEnvironmentDefinitionParameter(item, options));
                     }
                     parameters = array;
                     continue;
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    validationStatus = new DevCenterCatalogResourceValidationStatus(prop.Value.GetString());
+                    validationStatus = new CatalogResourceValidationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EnvironmentDefinitionProperties(description, parameters ?? new ChangeTrackingList<DevCenterEnvironmentDefinitionParameterInfo>(), templatePath, validationStatus, additionalBinaryDataProperties);
+            return new EnvironmentDefinitionProperties(description, parameters ?? new ChangeTrackingList<EnvironmentDefinitionParameter>(), templatePath, validationStatus, additionalBinaryDataProperties);
         }
     }
 }

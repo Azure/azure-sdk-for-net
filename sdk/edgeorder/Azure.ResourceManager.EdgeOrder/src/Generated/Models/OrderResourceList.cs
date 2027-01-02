@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="OrderResourceList"/>. </summary>
         internal OrderResourceList()
         {
-            Value = new ChangeTrackingList<EdgeOrderData>();
+            Value = new ChangeTrackingList<OrderResourceData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="OrderResourceList"/>. </summary>
         /// <param name="value"> The OrderResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OrderResourceList(IReadOnlyList<EdgeOrderData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OrderResourceList(IReadOnlyList<OrderResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         }
 
         /// <summary> The OrderResource items on this page. </summary>
-        public IReadOnlyList<EdgeOrderData> Value { get; }
+        public IReadOnlyList<OrderResourceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

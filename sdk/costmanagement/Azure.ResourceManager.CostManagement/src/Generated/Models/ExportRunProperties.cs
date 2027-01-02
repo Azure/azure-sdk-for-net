@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ExportRunProperties"/>. </summary>
-        public ExportRunProperties()
+        internal ExportRunProperties()
         {
         }
 
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="runSettings"> The export settings that were in effect for this run. </param>
         /// <param name="error"> The details of any error. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExportRunProperties(ExportRunExecutionType? executionType, ExportRunExecutionStatus? status, string submittedBy, DateTimeOffset? submittedOn, DateTimeOffset? processingStartsOn, DateTimeOffset? processingEndsOn, DateTimeOffset? startsOn, DateTimeOffset? endsOn, string fileName, string manifestFile, CommonExportProperties runSettings, ExportRunErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExportRunProperties(ExecutionType? executionType, ExecutionStatus? status, string submittedBy, DateTimeOffset? submittedOn, DateTimeOffset? processingStartsOn, DateTimeOffset? processingEndsOn, DateTimeOffset? startsOn, DateTimeOffset? endsOn, string fileName, string manifestFile, CommonExportProperties runSettings, ErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ExecutionType = executionType;
             Status = status;
@@ -53,39 +53,39 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The type of the export run. </summary>
-        public ExportRunExecutionType? ExecutionType { get; set; }
+        public ExecutionType? ExecutionType { get; }
 
         /// <summary> The last known status of the export run. </summary>
-        public ExportRunExecutionStatus? Status { get; set; }
+        public ExecutionStatus? Status { get; }
 
         /// <summary> The identifier for the entity that triggered the export. For on-demand runs it is the user email. For scheduled runs it is 'System'. </summary>
-        public string SubmittedBy { get; set; }
+        public string SubmittedBy { get; }
 
         /// <summary> The time when export was queued to be run. </summary>
-        public DateTimeOffset? SubmittedOn { get; set; }
+        public DateTimeOffset? SubmittedOn { get; }
 
         /// <summary> The time when export was picked up to be run. </summary>
-        public DateTimeOffset? ProcessingStartsOn { get; set; }
+        public DateTimeOffset? ProcessingStartsOn { get; }
 
         /// <summary> The time when the export run finished. </summary>
-        public DateTimeOffset? ProcessingEndsOn { get; set; }
+        public DateTimeOffset? ProcessingEndsOn { get; }
 
         /// <summary> The start datetime for the export. </summary>
-        public DateTimeOffset? StartsOn { get; set; }
+        public DateTimeOffset? StartsOn { get; }
 
         /// <summary> The end datetime for the export. </summary>
-        public DateTimeOffset? EndsOn { get; set; }
+        public DateTimeOffset? EndsOn { get; }
 
         /// <summary> The name of the exported file. </summary>
-        public string FileName { get; set; }
+        public string FileName { get; }
 
         /// <summary> The manifest file location(URI location) for the exported files. </summary>
-        public string ManifestFile { get; set; }
+        public string ManifestFile { get; }
 
         /// <summary> The export settings that were in effect for this run. </summary>
-        public CommonExportProperties RunSettings { get; set; }
+        public CommonExportProperties RunSettings { get; }
 
         /// <summary> The details of any error. </summary>
-        public ExportRunErrorDetails Error { get; set; }
+        public ErrorDetails Error { get; }
     }
 }

@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ComputeSchedule;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
 {
@@ -20,15 +21,34 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Initializes a new instance of <see cref="SubmitStartContent"/>. </summary>
         /// <param name="schedule"> The schedule for the request. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
+        /// <param name="resourcesIds"> The resource ids used for the request. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="schedule"/>, <paramref name="executionParameters"/>, <paramref name="resourcesIds"/> or <paramref name="correlationid"/> is null. </exception>
+        public SubmitStartContent(UserRequestSchedule schedule, ScheduledActionExecutionParameterDetail executionParameters, IList<ResourceIdentifier> resourcesIds, string correlationid)
+        {
+            Argument.AssertNotNull(schedule, nameof(schedule));
+            Argument.AssertNotNull(executionParameters, nameof(executionParameters));
+            Argument.AssertNotNull(resourcesIds, nameof(resourcesIds));
+            Argument.AssertNotNull(correlationid, nameof(correlationid));
+
+            Schedule = schedule;
+            ExecutionParameters = executionParameters;
+            Resources = new Resources(resourcesIds);
+            Correlationid = correlationid;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="SubmitStartContent"/>. </summary>
+        /// <param name="schedule"> The schedule for the request. </param>
+        /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resources"> The resources for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SubmitStartContent(UserRequestSchedule schedule, ScheduledActionExecutionParameterDetail executionParameters, UserRequestResources resources, string correlationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SubmitStartContent(UserRequestSchedule schedule, ScheduledActionExecutionParameterDetail executionParameters, Resources resources, string correlationid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Schedule = schedule;
             ExecutionParameters = executionParameters;
             Resources = resources;
-            CorrelationId = correlationId;
+            Correlationid = correlationid;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -39,10 +59,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ScheduledActionExecutionParameterDetail ExecutionParameters { get; }
 
         /// <summary> The resources for the request. </summary>
-        internal UserRequestResources Resources { get; }
+        internal Resources Resources { get; }
 
         /// <summary> CorrelationId item. </summary>
-        public string CorrelationId { get; }
+        public string Correlationid { get; }
 
         /// <summary> The resource ids used for the request. </summary>
         public IList<ResourceIdentifier> ResourcesIds

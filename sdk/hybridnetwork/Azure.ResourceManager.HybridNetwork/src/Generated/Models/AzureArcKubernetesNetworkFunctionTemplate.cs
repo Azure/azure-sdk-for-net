@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
     public partial class AzureArcKubernetesNetworkFunctionTemplate : ContainerizedNetworkFunctionTemplate
     {
         /// <summary> Initializes a new instance of <see cref="AzureArcKubernetesNetworkFunctionTemplate"/>. </summary>
-        public AzureArcKubernetesNetworkFunctionTemplate() : base(ContainerizedNetworkFunctionNfviType.AzureArcKubernetes)
+        public AzureArcKubernetesNetworkFunctionTemplate() : base(ContainerizedNetworkFunctionNFVIType.AzureArcKubernetes)
         {
             NetworkFunctionApplications = new ChangeTrackingList<AzureArcKubernetesNetworkFunctionApplication>();
         }
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="nfviType"> The network function type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="networkFunctionApplications"> Network function applications. </param>
-        internal AzureArcKubernetesNetworkFunctionTemplate(ContainerizedNetworkFunctionNfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AzureArcKubernetesNetworkFunctionApplication> networkFunctionApplications) : base(nfviType, additionalBinaryDataProperties)
+        internal AzureArcKubernetesNetworkFunctionTemplate(ContainerizedNetworkFunctionNFVIType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AzureArcKubernetesNetworkFunctionApplication> networkFunctionApplications) : base(nfviType, additionalBinaryDataProperties)
         {
             NetworkFunctionApplications = networkFunctionApplications;
         }

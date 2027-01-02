@@ -111,7 +111,7 @@ namespace Azure.AI.Language.Text
             {
                 writer.WritePropertyName("errors"u8);
                 writer.WriteStartArray();
-                foreach (AnalyzeTextError item in Errors)
+                foreach (Error item in Errors)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -176,10 +176,10 @@ namespace Azure.AI.Language.Text
             DateTimeOffset? expiresOn = default;
             Guid jobId = default;
             DateTimeOffset lastUpdatedOn = default;
-            TextActionState status = default;
-            IList<AnalyzeTextError> errors = default;
+            State status = default;
+            IList<Error> errors = default;
             string nextLink = default;
-            TextActions tasks = default;
+            Tasks tasks = default;
             RequestStatistics statistics = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -215,7 +215,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    status = new TextActionState(prop.Value.GetString());
+                    status = new State(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("errors"u8))
@@ -224,10 +224,10 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    List<AnalyzeTextError> array = new List<AnalyzeTextError>();
+                    List<Error> array = new List<Error>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeTextError.DeserializeAnalyzeTextError(item, options));
+                        array.Add(Error.DeserializeError(item, options));
                     }
                     errors = array;
                     continue;
@@ -239,7 +239,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("tasks"u8))
                 {
-                    tasks = TextActions.DeserializeTextActions(prop.Value, options);
+                    tasks = Tasks.DeserializeTasks(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("statistics"u8))
@@ -263,7 +263,7 @@ namespace Azure.AI.Language.Text
                 jobId,
                 lastUpdatedOn,
                 status,
-                errors ?? new ChangeTrackingList<AnalyzeTextError>(),
+                errors ?? new ChangeTrackingList<Error>(),
                 nextLink,
                 tasks,
                 statistics,

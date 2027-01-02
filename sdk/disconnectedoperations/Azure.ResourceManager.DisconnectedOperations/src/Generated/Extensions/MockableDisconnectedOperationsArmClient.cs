@@ -7,9 +7,9 @@
 
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Mocking
+namespace Azure.ResourceManager._DisconnectedOperations.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableDisconnectedOperationsArmClient : ArmResource
@@ -34,28 +34,28 @@ namespace Azure.ResourceManager.DisconnectedOperations.Mocking
             return new DisconnectedOperationResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DisconnectedOperationsImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DisconnectedOperationsImageResource"/> object. </returns>
-        public virtual DisconnectedOperationsImageResource GetDisconnectedOperationsImageResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ImageResource"/> object. </returns>
+        public virtual ImageResource GetImageResource(ResourceIdentifier id)
         {
-            return new DisconnectedOperationsImageResource(Client, id);
+            return new ImageResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DisconnectedOperationsArtifactResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ArtifactResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DisconnectedOperationsArtifactResource"/> object. </returns>
-        public virtual DisconnectedOperationsArtifactResource GetDisconnectedOperationsArtifactResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArtifactResource"/> object. </returns>
+        public virtual ArtifactResource GetArtifactResource(ResourceIdentifier id)
         {
-            return new DisconnectedOperationsArtifactResource(Client, id);
+            return new ArtifactResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DisconnectedOperationsHardwareSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HardwareSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DisconnectedOperationsHardwareSettingResource"/> object. </returns>
-        public virtual DisconnectedOperationsHardwareSettingResource GetDisconnectedOperationsHardwareSettingResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HardwareSettingResource"/> object. </returns>
+        public virtual HardwareSettingResource GetHardwareSettingResource(ResourceIdentifier id)
         {
-            return new DisconnectedOperationsHardwareSettingResource(Client, id);
+            return new HardwareSettingResource(Client, id);
         }
     }
 }

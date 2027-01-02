@@ -30,25 +30,25 @@ namespace Azure.AI.Agents.Persistent
 
             Name = name;
             Spec = spec;
-            OpenApiAuthentication = openApiAuthentication;
+            Auth = openApiAuthentication;
             DefaultParams = new ChangeTrackingList<string>();
-            Functions = new ChangeTrackingList<InternalFunctionDefinition>();
+            Functions = new ChangeTrackingList<FunctionDefinition>();
         }
 
         /// <summary> Initializes a new instance of <see cref="OpenApiFunctionDefinition"/>. </summary>
         /// <param name="name"> The name of the function to be called. </param>
         /// <param name="description"> A description of what the function does, used by the model to choose when and how to call the function. </param>
         /// <param name="spec"> The openapi function shape, described as a JSON Schema object. </param>
-        /// <param name="openApiAuthentication"> Open API authentication details. </param>
+        /// <param name="auth"> Open API authentication details. </param>
         /// <param name="defaultParams"> List of OpenAPI spec parameters that will use user-provided defaults. </param>
         /// <param name="functions"> List of function definitions used by OpenApi tool. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OpenApiFunctionDefinition(string name, string description, BinaryData spec, OpenApiAuthDetails openApiAuthentication, IList<string> defaultParams, IList<InternalFunctionDefinition> functions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OpenApiFunctionDefinition(string name, string description, BinaryData spec, OpenApiAuthDetails auth, IList<string> defaultParams, IList<FunctionDefinition> functions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Description = description;
             Spec = spec;
-            OpenApiAuthentication = openApiAuthentication;
+            Auth = auth;
             DefaultParams = defaultParams;
             Functions = functions;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -89,7 +89,7 @@ namespace Azure.AI.Agents.Persistent
         public BinaryData Spec { get; set; }
 
         /// <summary> Open API authentication details. </summary>
-        public OpenApiAuthDetails OpenApiAuthentication { get; set; }
+        public OpenApiAuthDetails Auth { get; set; }
 
         /// <summary> List of OpenAPI spec parameters that will use user-provided defaults. </summary>
         public IList<string> DefaultParams { get; }

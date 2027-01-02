@@ -9,10 +9,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager.FileShares.Models;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmFileSharesModelFactory
@@ -25,7 +26,7 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="FileShares.FileShareData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="_FileShares.FileShareData"/> instance for mocking. </returns>
         public static FileShareData FileShareData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, FileShareProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -46,12 +47,12 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="mediaTier"> The storage media tier of the file share. </param>
         /// <param name="redundancy"> The chosen redundancy level of the file share. </param>
         /// <param name="protocol"> The file sharing protocol for this file share. </param>
-        /// <param name="provisionedStorageInGiB"> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </param>
-        /// <param name="provisionedStorageNextAllowedDowngradeOn"> A date/time value that specifies when the provisioned storage for the file share is permitted to be reduced. </param>
+        /// <param name="provisionedStorageGiB"> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </param>
+        /// <param name="provisionedStorageNextAllowedDowngrade"> A date/time value that specifies when the provisioned storage for the file share is permitted to be reduced. </param>
         /// <param name="provisionedIOPerSec"> The provisioned IO / sec of the share. </param>
-        /// <param name="provisionedIOPerSecNextAllowedDowngradeOn"> A date/time value that specifies when the provisioned IOPS for the file share is permitted to be reduced. </param>
+        /// <param name="provisionedIOPerSecNextAllowedDowngrade"> A date/time value that specifies when the provisioned IOPS for the file share is permitted to be reduced. </param>
         /// <param name="provisionedThroughputMiBPerSec"> The provisioned throughput / sec of the share. </param>
-        /// <param name="provisionedThroughputNextAllowedDowngradeOn"> A date/time value that specifies when the provisioned throughput for the file share is permitted to be reduced. </param>
+        /// <param name="provisionedThroughputNextAllowedDowngrade"> A date/time value that specifies when the provisioned throughput for the file share is permitted to be reduced. </param>
         /// <param name="includedBurstIOPerSec"> Burst IOPS are extra buffer IOPS enabling you to consume more than your provisioned IOPS for a short period of time, depending on the burst credits available for your share. </param>
         /// <param name="maxBurstIOPerSecCredits"> Max burst IOPS credits shows the maximum number of burst credits the share can have at the current IOPS provisioning level. </param>
         /// <param name="nfsProtocolProperties"> Protocol settings specific NFS. </param>
@@ -60,9 +61,9 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="publicNetworkAccess"> Gets or sets allow or disallow public network access to azure managed file share. </param>
         /// <param name="privateEndpointConnections"> The list of associated private endpoint connections. </param>
         /// <returns> A new <see cref="Models.FileShareProperties"/> instance for mocking. </returns>
-        public static FileShareProperties FileShareProperties(string mountName = default, string hostName = default, FileShareMediaTier? mediaTier = default, FileShareRedundancyLevel? redundancy = default, FileShareProtocol? protocol = default, int? provisionedStorageInGiB = default, DateTimeOffset? provisionedStorageNextAllowedDowngradeOn = default, int? provisionedIOPerSec = default, DateTimeOffset? provisionedIOPerSecNextAllowedDowngradeOn = default, int? provisionedThroughputMiBPerSec = default, DateTimeOffset? provisionedThroughputNextAllowedDowngradeOn = default, int? includedBurstIOPerSec = default, long? maxBurstIOPerSecCredits = default, NfsProtocolProperties nfsProtocolProperties = default, IEnumerable<string> publicAccessAllowedSubnets = default, FileShareProvisioningState? provisioningState = default, FileSharePublicNetworkAccess? publicNetworkAccess = default, IEnumerable<FileSharePrivateEndpointConnectionData> privateEndpointConnections = default)
+        public static FileShareProperties FileShareProperties(string mountName = default, string hostName = default, MediaTier? mediaTier = default, Redundancy? redundancy = default, Protocol? protocol = default, int? provisionedStorageGiB = default, DateTimeOffset? provisionedStorageNextAllowedDowngrade = default, int? provisionedIOPerSec = default, DateTimeOffset? provisionedIOPerSecNextAllowedDowngrade = default, int? provisionedThroughputMiBPerSec = default, DateTimeOffset? provisionedThroughputNextAllowedDowngrade = default, int? includedBurstIOPerSec = default, long? maxBurstIOPerSecCredits = default, NfsProtocolProperties nfsProtocolProperties = default, IEnumerable<string> publicAccessAllowedSubnets = default, FileShareProvisioningState? provisioningState = default, PublicNetworkAccess? publicNetworkAccess = default, IEnumerable<FileSharesPrivateEndpointConnectionData> privateEndpointConnections = default)
         {
-            privateEndpointConnections ??= new ChangeTrackingList<FileSharePrivateEndpointConnectionData>();
+            privateEndpointConnections ??= new ChangeTrackingList<FileSharesPrivateEndpointConnectionData>();
 
             return new FileShareProperties(
                 mountName,
@@ -70,19 +71,19 @@ namespace Azure.ResourceManager.FileShares.Models
                 mediaTier,
                 redundancy,
                 protocol,
-                provisionedStorageInGiB,
-                provisionedStorageNextAllowedDowngradeOn,
+                provisionedStorageGiB,
+                provisionedStorageNextAllowedDowngrade,
                 provisionedIOPerSec,
-                provisionedIOPerSecNextAllowedDowngradeOn,
+                provisionedIOPerSecNextAllowedDowngrade,
                 provisionedThroughputMiBPerSec,
-                provisionedThroughputNextAllowedDowngradeOn,
+                provisionedThroughputNextAllowedDowngrade,
                 includedBurstIOPerSec,
                 maxBurstIOPerSecCredits,
                 nfsProtocolProperties,
                 publicAccessAllowedSubnets is null ? default : new PublicAccessProperties((publicAccessAllowedSubnets ?? new ChangeTrackingList<string>()).ToList(), default),
                 provisioningState,
                 publicNetworkAccess,
-                (privateEndpointConnections ?? new ChangeTrackingList<FileSharePrivateEndpointConnectionData>()).ToList(),
+                (privateEndpointConnections ?? new ChangeTrackingList<FileSharesPrivateEndpointConnectionData>()).ToList(),
                 default);
         }
 
@@ -101,10 +102,10 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
-        /// <returns> A new <see cref="FileShares.FileSharePrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static FileSharePrivateEndpointConnectionData FileSharePrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileSharePrivateEndpointConnectionProperties properties = default)
+        /// <returns> A new <see cref="_FileShares.FileSharesPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        public static FileSharesPrivateEndpointConnectionData FileSharesPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, PrivateEndpointConnectionProperties properties = default)
         {
-            return new FileSharePrivateEndpointConnectionData(
+            return new FileSharesPrivateEndpointConnectionData(
                 id,
                 name,
                 resourceType,
@@ -117,22 +118,22 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
-        /// <returns> A new <see cref="Models.FileSharePrivateEndpointConnectionProperties"/> instance for mocking. </returns>
-        public static FileSharePrivateEndpointConnectionProperties FileSharePrivateEndpointConnectionProperties(IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default, FileSharePrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, FileSharePrivateEndpointConnectionProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.PrivateEndpointConnectionProperties"/> instance for mocking. </returns>
+        public static PrivateEndpointConnectionProperties PrivateEndpointConnectionProperties(IEnumerable<string> groupIds = default, ResourceIdentifier privateEndpointId = default, FileSharesPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, FileSharesPrivateEndpointConnectionProvisioningState? provisioningState = default)
         {
             groupIds ??= new ChangeTrackingList<string>();
 
-            return new FileSharePrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default);
+            return new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default);
         }
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
         /// <param name="status"> Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service. </param>
         /// <param name="description"> The reason for approval/rejection of the connection. </param>
         /// <param name="actionsRequired"> A message indicating if changes on the service provider require any updates on the consumer. </param>
-        /// <returns> A new <see cref="Models.FileSharePrivateLinkServiceConnectionState"/> instance for mocking. </returns>
-        public static FileSharePrivateLinkServiceConnectionState FileSharePrivateLinkServiceConnectionState(FileSharesPrivateEndpointServiceConnectionStatus? status = default, string description = default, string actionsRequired = default)
+        /// <returns> A new <see cref="Models.FileSharesPrivateLinkServiceConnectionState"/> instance for mocking. </returns>
+        public static FileSharesPrivateLinkServiceConnectionState FileSharesPrivateLinkServiceConnectionState(FileSharesPrivateEndpointServiceConnectionStatus? status = default, string description = default, string actionsRequired = default)
         {
-            return new FileSharePrivateLinkServiceConnectionState(status, description, actionsRequired, default);
+            return new FileSharesPrivateLinkServiceConnectionState(status, description, actionsRequired, default);
         }
 
         /// <summary> The type used for update operations of the FileShare. </summary>
@@ -146,17 +147,17 @@ namespace Azure.ResourceManager.FileShares.Models
             return new FileSharePatch(tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
-        /// <param name="provisionedStorageInGiB"> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </param>
+        /// <param name="provisionedStorageGiB"> The provisioned storage size of the share in GiB (1 GiB is 1024^3 bytes or 1073741824 bytes). A component of the file share's bill is the provisioned storage, regardless of the amount of used storage. </param>
         /// <param name="provisionedIOPerSec"> The provisioned IO / sec of the share. </param>
         /// <param name="provisionedThroughputMiBPerSec"> The provisioned throughput / sec of the share. </param>
         /// <param name="nfsProtocolProperties"> Protocol settings specific NFS. </param>
         /// <param name="publicAccessAllowedSubnets"> The allowed set of subnets when access is restricted. </param>
         /// <param name="publicNetworkAccess"> Gets or sets allow or disallow public network access to azure managed file share. </param>
-        /// <returns> A new <see cref="Models.FileSharePatchProperties"/> instance for mocking. </returns>
-        public static FileSharePatchProperties FileSharePatchProperties(int? provisionedStorageInGiB = default, int? provisionedIOPerSec = default, int? provisionedThroughputMiBPerSec = default, NfsProtocolProperties nfsProtocolProperties = default, IEnumerable<string> publicAccessAllowedSubnets = default, FileSharePublicNetworkAccess? publicNetworkAccess = default)
+        /// <returns> A new <see cref="ResourceManager.FileShares.Models.FileSharePatchProperties"/> instance for mocking. </returns>
+        public static FileSharePatchProperties FileSharePatchProperties(int? provisionedStorageGiB = default, int? provisionedIOPerSec = default, int? provisionedThroughputMiBPerSec = default, ResourceManager.FileShares.Models.NfsProtocolProperties nfsProtocolProperties = default, IEnumerable<string> publicAccessAllowedSubnets = default, ResourceManager.FileShares.Models.FileSharePublicNetworkAccess? publicNetworkAccess = default)
         {
             return new FileSharePatchProperties(
-                provisionedStorageInGiB,
+                provisionedStorageGiB,
                 provisionedIOPerSec,
                 provisionedThroughputMiBPerSec,
                 nfsProtocolProperties,
@@ -168,20 +169,20 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
         /// <param name="type"> The resource type. </param>
-        /// <returns> A new <see cref="Models.FileShareNameAvailabilityContent"/> instance for mocking. </returns>
-        public static FileShareNameAvailabilityContent FileShareNameAvailabilityContent(string name = default, string @type = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new FileShareNameAvailabilityContent(name, @type, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.FileShareNameAvailabilityResult"/> instance for mocking. </returns>
-        public static FileShareNameAvailabilityResult FileShareNameAvailabilityResult(bool? isNameAvailable = default, FileShareNameUnavailableReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new FileShareNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <summary> FileShareSnapshot resource. </summary>
@@ -190,7 +191,7 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="FileShares.FileShareSnapshotData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="_FileShares.FileShareSnapshotData"/> instance for mocking. </returns>
         public static FileShareSnapshotData FileShareSnapshotData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileShareSnapshotProperties properties = default)
         {
             return new FileShareSnapshotData(
@@ -221,11 +222,40 @@ namespace Azure.ResourceManager.FileShares.Models
             return new FileShareSnapshotPatch(fileShareSnapshotUpdateMetadata is null ? default : new FileShareSnapshotUpdateProperties(fileShareSnapshotUpdateMetadata ?? new ChangeTrackingDictionary<string, string>(), default), default);
         }
 
+        /// <summary> REST API Operation. </summary>
+        /// <param name="name"> The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action". </param>
+        /// <param name="isDataAction"> Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for Azure Resource Manager/control-plane operations. </param>
+        /// <param name="display"> Localized display information for this particular operation. </param>
+        /// <param name="origin"> The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system". </param>
+        /// <param name="actionType"> Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs. </param>
+        /// <returns> A new <see cref="Models.Operation"/> instance for mocking. </returns>
+        public static Operation Operation(string name = default, bool? isDataAction = default, OperationDisplay display = default, Origin? origin = default, ActionType? actionType = default)
+        {
+            return new Operation(
+                name,
+                isDataAction,
+                display,
+                origin,
+                actionType,
+                default);
+        }
+
+        /// <summary> Localized display information for an operation. </summary>
+        /// <param name="provider"> The localized friendly form of the resource provider name, e.g. "Microsoft Monitoring Insights" or "Microsoft Compute". </param>
+        /// <param name="resource"> The localized friendly name of the resource type related to this operation. E.g. "Virtual Machines" or "Job Schedule Collections". </param>
+        /// <param name="operation"> The concise, localized friendly name for the operation; suitable for dropdowns. E.g. "Create or Update Virtual Machine", "Restart Virtual Machine". </param>
+        /// <param name="description"> The short, localized friendly description of the operation; suitable for tool tips and detailed views. </param>
+        /// <returns> A new <see cref="Models.OperationDisplay"/> instance for mocking. </returns>
+        public static OperationDisplay OperationDisplay(string provider = default, string resource = default, string operation = default, string description = default)
+        {
+            return new OperationDisplay(provider, resource, operation, description, default);
+        }
+
         /// <param name="liveSharesFileShareCount"> The number of active file shares. </param>
         /// <returns> A new <see cref="Models.FileShareUsageDataResult"/> instance for mocking. </returns>
         public static FileShareUsageDataResult FileShareUsageDataResult(int liveSharesFileShareCount = default)
         {
-            return new FileShareUsageDataResult(new FileShareUsageDataProperties(new LiveSharesUsageData(liveSharesFileShareCount, default), default), default);
+            return new FileShareUsageDataResult(new FileShareUsageDataOutput(new LiveSharesUsageData(liveSharesFileShareCount, default), default), default);
         }
 
         /// <summary> Response structure for file share limits API. </summary>
@@ -293,17 +323,17 @@ namespace Azure.ResourceManager.FileShares.Models
                 default);
         }
 
-        /// <param name="fileShareProvisioningRecommendationInputProvisionedStorageInGiB"> The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning parameters. </param>
+        /// <param name="fileShareProvisioningRecommendationInputProvisionedStorageGiB"> The desired provisioned storage size of the share in GiB. Will be use to calculate the values of remaining provisioning parameters. </param>
         /// <returns> A new <see cref="Models.FileShareProvisioningRecommendationContent"/> instance for mocking. </returns>
-        public static FileShareProvisioningRecommendationContent FileShareProvisioningRecommendationContent(int fileShareProvisioningRecommendationInputProvisionedStorageInGiB = default)
+        public static FileShareProvisioningRecommendationContent FileShareProvisioningRecommendationContent(int fileShareProvisioningRecommendationInputProvisionedStorageGiB = default)
         {
-            return new FileShareProvisioningRecommendationContent(new FileShareProvisioningRecommendationInputProperties(fileShareProvisioningRecommendationInputProvisionedStorageInGiB, default), default);
+            return new FileShareProvisioningRecommendationContent(new FileShareProvisioningRecommendationInput(fileShareProvisioningRecommendationInputProvisionedStorageGiB, default), default);
         }
 
         /// <summary> Response structure for file share provisioning parameters recommendation API. </summary>
         /// <param name="properties"> The properties of the file share provisioning recommendation output. </param>
         /// <returns> A new <see cref="Models.FileShareProvisioningRecommendationResult"/> instance for mocking. </returns>
-        public static FileShareProvisioningRecommendationResult FileShareProvisioningRecommendationResult(FileShareProvisioningRecommendationOutputProperties properties = default)
+        public static FileShareProvisioningRecommendationResult FileShareProvisioningRecommendationResult(FileShareProvisioningRecommendationOutput properties = default)
         {
             return new FileShareProvisioningRecommendationResult(properties, default);
         }
@@ -312,12 +342,12 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="provisionedIOPerSec"> The recommended value of provisioned IO / sec of the share. </param>
         /// <param name="provisionedThroughputMiBPerSec"> The recommended value of provisioned throughput / sec of the share. </param>
         /// <param name="availableRedundancyOptions"> Redundancy options for the share. </param>
-        /// <returns> A new <see cref="Models.FileShareProvisioningRecommendationOutputProperties"/> instance for mocking. </returns>
-        public static FileShareProvisioningRecommendationOutputProperties FileShareProvisioningRecommendationOutputProperties(int provisionedIOPerSec = default, int provisionedThroughputMiBPerSec = default, IEnumerable<FileShareRedundancyLevel> availableRedundancyOptions = default)
+        /// <returns> A new <see cref="Models.FileShareProvisioningRecommendationOutput"/> instance for mocking. </returns>
+        public static FileShareProvisioningRecommendationOutput FileShareProvisioningRecommendationOutput(int provisionedIOPerSec = default, int provisionedThroughputMiBPerSec = default, IEnumerable<Redundancy> availableRedundancyOptions = default)
         {
-            availableRedundancyOptions ??= new ChangeTrackingList<FileShareRedundancyLevel>();
+            availableRedundancyOptions ??= new ChangeTrackingList<Redundancy>();
 
-            return new FileShareProvisioningRecommendationOutputProperties(provisionedIOPerSec, provisionedThroughputMiBPerSec, (availableRedundancyOptions ?? new ChangeTrackingList<FileShareRedundancyLevel>()).ToList(), default);
+            return new FileShareProvisioningRecommendationOutput(provisionedIOPerSec, provisionedThroughputMiBPerSec, (availableRedundancyOptions ?? new ChangeTrackingList<Redundancy>()).ToList(), default);
         }
 
         /// <summary> A private link resource. </summary>
@@ -326,10 +356,10 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Resource properties. </param>
-        /// <returns> A new <see cref="FileShares.FileSharePrivateLinkResourceData"/> instance for mocking. </returns>
-        public static FileSharePrivateLinkResourceData FileSharePrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileSharePrivateLinkResourceProperties properties = default)
+        /// <returns> A new <see cref="_FileShares.FileSharesPrivateLinkResourceData"/> instance for mocking. </returns>
+        public static FileSharesPrivateLinkResourceData FileSharesPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, FileSharesPrivateLinkResourceProperties properties = default)
         {
-            return new FileSharePrivateLinkResourceData(
+            return new FileSharesPrivateLinkResourceData(
                 id,
                 name,
                 resourceType,
@@ -342,13 +372,13 @@ namespace Azure.ResourceManager.FileShares.Models
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
-        /// <returns> A new <see cref="Models.FileSharePrivateLinkResourceProperties"/> instance for mocking. </returns>
-        public static FileSharePrivateLinkResourceProperties FileSharePrivateLinkResourceProperties(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
+        /// <returns> A new <see cref="Models.FileSharesPrivateLinkResourceProperties"/> instance for mocking. </returns>
+        public static FileSharesPrivateLinkResourceProperties FileSharesPrivateLinkResourceProperties(string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
             requiredMembers ??= new ChangeTrackingList<string>();
             requiredZoneNames ??= new ChangeTrackingList<string>();
 
-            return new FileSharePrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new FileSharesPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
     }
 }

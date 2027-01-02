@@ -38,39 +38,39 @@ namespace Azure.ResourceManager.LoadTesting
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="LoadTestingResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="LoadTestResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestingResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="LoadTestingResource"/> object. </returns>
-        public static LoadTestingResource GetLoadTestingResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LoadTestResource"/> object. </returns>
+        public static LoadTestResource GetLoadTestResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLoadTestingArmClient(client).GetLoadTestingResource(id);
+            return GetMockableLoadTestingArmClient(client).GetLoadTestResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="LoadTestingQuotaResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="QuotaResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestingQuotaResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetQuotaResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="LoadTestingQuotaResource"/> object. </returns>
-        public static LoadTestingQuotaResource GetLoadTestingQuotaResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="QuotaResource"/> object. </returns>
+        public static QuotaResource GetQuotaResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLoadTestingArmClient(client).GetLoadTestingQuotaResource(id);
+            return GetMockableLoadTestingArmClient(client).GetQuotaResource(id);
         }
 
         /// <summary>
@@ -92,28 +92,28 @@ namespace Azure.ResourceManager.LoadTesting
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="LoadTestMappingCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="LoadTestMappingResourceCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestMappings(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestMappingResources(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> Returns a collection of <see cref="LoadTestMappingResource"/> objects. </returns>
-        public static LoadTestMappingCollection GetLoadTestMappings(this ArmClient client, ResourceIdentifier scope)
+        public static LoadTestMappingResourceCollection GetLoadTestMappingResources(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLoadTestingArmClient(client).GetLoadTestMappings(scope);
+            return GetMockableLoadTestingArmClient(client).GetLoadTestMappingResources(scope);
         }
 
         /// <summary>
         /// Get a LoadTestMappingResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestMapping(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestMappingResource(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -122,18 +122,18 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<LoadTestMappingResource> GetLoadTestMapping(this ArmClient client, ResourceIdentifier scope, string loadTestMappingName, CancellationToken cancellationToken = default)
+        public static Response<LoadTestMappingResource> GetLoadTestMappingResource(this ArmClient client, ResourceIdentifier scope, string loadTestMappingName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLoadTestingArmClient(client).GetLoadTestMapping(scope, loadTestMappingName, cancellationToken);
+            return GetMockableLoadTestingArmClient(client).GetLoadTestMappingResource(scope, loadTestMappingName, cancellationToken);
         }
 
         /// <summary>
         /// Get a LoadTestMappingResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestMappingAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestMappingResourceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -142,11 +142,11 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<LoadTestMappingResource>> GetLoadTestMappingAsync(this ArmClient client, ResourceIdentifier scope, string loadTestMappingName, CancellationToken cancellationToken = default)
+        public static async Task<Response<LoadTestMappingResource>> GetLoadTestMappingResourceAsync(this ArmClient client, ResourceIdentifier scope, string loadTestMappingName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableLoadTestingArmClient(client).GetLoadTestMappingAsync(scope, loadTestMappingName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableLoadTestingArmClient(client).GetLoadTestMappingResourceAsync(scope, loadTestMappingName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -168,28 +168,28 @@ namespace Azure.ResourceManager.LoadTesting
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="LoadTestProfileMappingCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="LoadTestProfileMappingResourceCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestProfileMappings(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestProfileMappingResources(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> Returns a collection of <see cref="LoadTestProfileMappingResource"/> objects. </returns>
-        public static LoadTestProfileMappingCollection GetLoadTestProfileMappings(this ArmClient client, ResourceIdentifier scope)
+        public static LoadTestProfileMappingResourceCollection GetLoadTestProfileMappingResources(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLoadTestingArmClient(client).GetLoadTestProfileMappings(scope);
+            return GetMockableLoadTestingArmClient(client).GetLoadTestProfileMappingResources(scope);
         }
 
         /// <summary>
         /// Get a LoadTestProfileMappingResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestProfileMapping(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestProfileMappingResource(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -198,18 +198,18 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<LoadTestProfileMappingResource> GetLoadTestProfileMapping(this ArmClient client, ResourceIdentifier scope, string loadTestProfileMappingName, CancellationToken cancellationToken = default)
+        public static Response<LoadTestProfileMappingResource> GetLoadTestProfileMappingResource(this ArmClient client, ResourceIdentifier scope, string loadTestProfileMappingName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableLoadTestingArmClient(client).GetLoadTestProfileMapping(scope, loadTestProfileMappingName, cancellationToken);
+            return GetMockableLoadTestingArmClient(client).GetLoadTestProfileMappingResource(scope, loadTestProfileMappingName, cancellationToken);
         }
 
         /// <summary>
         /// Get a LoadTestProfileMappingResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestProfileMappingAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingArmClient.GetLoadTestProfileMappingResourceAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -218,11 +218,11 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<LoadTestProfileMappingResource>> GetLoadTestProfileMappingAsync(this ArmClient client, ResourceIdentifier scope, string loadTestProfileMappingName, CancellationToken cancellationToken = default)
+        public static async Task<Response<LoadTestProfileMappingResource>> GetLoadTestProfileMappingResourceAsync(this ArmClient client, ResourceIdentifier scope, string loadTestProfileMappingName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableLoadTestingArmClient(client).GetLoadTestProfileMappingAsync(scope, loadTestProfileMappingName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableLoadTestingArmClient(client).GetLoadTestProfileMappingResourceAsync(scope, loadTestProfileMappingName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -244,27 +244,27 @@ namespace Azure.ResourceManager.LoadTesting
         }
 
         /// <summary>
-        /// Gets a collection of LoadTestingResources in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of LoadTestResources in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingResourceGroupResource.GetLoadTestingResources()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingResourceGroupResource.GetLoadTestResources()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of LoadTestingResources and their operations over a LoadTestingResource. </returns>
-        public static LoadTestingResourceCollection GetLoadTestingResources(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of LoadTestResources and their operations over a LoadTestResource. </returns>
+        public static LoadTestResourceCollection GetLoadTestResources(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableLoadTestingResourceGroupResource(resourceGroupResource).GetLoadTestingResources();
+            return GetMockableLoadTestingResourceGroupResource(resourceGroupResource).GetLoadTestResources();
         }
 
         /// <summary>
         /// Get a LoadTestResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingResourceGroupResource.GetLoadTestingResourceAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingResourceGroupResource.GetLoadTestResourceAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -272,18 +272,18 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<LoadTestingResource>> GetLoadTestingResourceAsync(this ResourceGroupResource resourceGroupResource, string loadTestName, CancellationToken cancellationToken = default)
+        public static async Task<Response<LoadTestResource>> GetLoadTestResourceAsync(this ResourceGroupResource resourceGroupResource, string loadTestName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableLoadTestingResourceGroupResource(resourceGroupResource).GetLoadTestingResourceAsync(loadTestName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableLoadTestingResourceGroupResource(resourceGroupResource).GetLoadTestResourceAsync(loadTestName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a LoadTestResource
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingResourceGroupResource.GetLoadTestingResource(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingResourceGroupResource.GetLoadTestResource(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -291,36 +291,36 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<LoadTestingResource> GetLoadTestingResource(this ResourceGroupResource resourceGroupResource, string loadTestName, CancellationToken cancellationToken = default)
+        public static Response<LoadTestResource> GetLoadTestResource(this ResourceGroupResource resourceGroupResource, string loadTestName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableLoadTestingResourceGroupResource(resourceGroupResource).GetLoadTestingResource(loadTestName, cancellationToken);
+            return GetMockableLoadTestingResourceGroupResource(resourceGroupResource).GetLoadTestResource(loadTestName, cancellationToken);
         }
 
         /// <summary>
-        /// Gets a collection of LoadTestingQuota in the <see cref="SubscriptionResource"/>
+        /// Gets a collection of QuotaResources in the <see cref="SubscriptionResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetAllLoadTestingQuota(AzureLocation)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetQuotaResources(AzureLocation)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="location"> The location for the resource. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> An object representing collection of LoadTestingQuota and their operations over a LoadTestingQuotaResource. </returns>
-        public static LoadTestingQuotaCollection GetAllLoadTestingQuota(this SubscriptionResource subscriptionResource, AzureLocation location)
+        /// <returns> An object representing collection of QuotaResources and their operations over a QuotaResource. </returns>
+        public static QuotaResourceCollection GetQuotaResources(this SubscriptionResource subscriptionResource, AzureLocation location)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetAllLoadTestingQuota(location);
+            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetQuotaResources(location);
         }
 
         /// <summary>
         /// Get the available quota for a quota bucket per region per subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetLoadTestingQuotaAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetQuotaResourceAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -329,18 +329,18 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<LoadTestingQuotaResource>> GetLoadTestingQuotaAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
+        public static async Task<Response<QuotaResource>> GetQuotaResourceAsync(this SubscriptionResource subscriptionResource, AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetLoadTestingQuotaAsync(location, quotaBucketName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetQuotaResourceAsync(location, quotaBucketName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get the available quota for a quota bucket per region per subscription.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetLoadTestingQuota(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetQuotaResource(AzureLocation, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -349,47 +349,47 @@ namespace Azure.ResourceManager.LoadTesting
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<LoadTestingQuotaResource> GetLoadTestingQuota(this SubscriptionResource subscriptionResource, AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
+        public static Response<QuotaResource> GetQuotaResource(this SubscriptionResource subscriptionResource, AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetLoadTestingQuota(location, quotaBucketName, cancellationToken);
+            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetQuotaResource(location, quotaBucketName, cancellationToken);
         }
 
         /// <summary>
         /// List LoadTestResource resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetLoadTestingResourcesAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetLoadTestResourcesAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="LoadTestingResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<LoadTestingResource> GetLoadTestingResourcesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LoadTestResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<LoadTestResource> GetLoadTestResourcesAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetLoadTestingResourcesAsync(cancellationToken);
+            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetLoadTestResourcesAsync(cancellationToken);
         }
 
         /// <summary>
         /// List LoadTestResource resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetLoadTestingResources(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableLoadTestingSubscriptionResource.GetLoadTestResources(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="LoadTestingResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<LoadTestingResource> GetLoadTestingResources(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LoadTestResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<LoadTestResource> GetLoadTestResources(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetLoadTestingResources(cancellationToken);
+            return GetMockableLoadTestingSubscriptionResource(subscriptionResource).GetLoadTestResources(cancellationToken);
         }
     }
 }

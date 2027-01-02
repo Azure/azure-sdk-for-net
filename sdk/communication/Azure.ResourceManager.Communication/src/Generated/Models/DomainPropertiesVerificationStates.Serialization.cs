@@ -77,27 +77,27 @@ namespace Azure.ResourceManager.Communication.Models
             if (Optional.IsDefined(Domain))
             {
                 writer.WritePropertyName("Domain"u8);
-                writer.WriteObjectValue(Domain, options);
+                writer.WriteObjectValue<DomainVerificationStatusRecord>(Domain, options);
             }
-            if (Optional.IsDefined(Spf))
+            if (Optional.IsDefined(SPF))
             {
                 writer.WritePropertyName("SPF"u8);
-                writer.WriteObjectValue(Spf, options);
+                writer.WriteObjectValue(SPF, options);
             }
-            if (Optional.IsDefined(Dkim))
+            if (Optional.IsDefined(DKIM))
             {
                 writer.WritePropertyName("DKIM"u8);
-                writer.WriteObjectValue(Dkim, options);
+                writer.WriteObjectValue(DKIM, options);
             }
-            if (Optional.IsDefined(Dkim2))
+            if (Optional.IsDefined(DKIM2))
             {
                 writer.WritePropertyName("DKIM2"u8);
-                writer.WriteObjectValue(Dkim2, options);
+                writer.WriteObjectValue(DKIM2, options);
             }
-            if (Optional.IsDefined(Dmarc))
+            if (Optional.IsDefined(DMARC))
             {
                 writer.WritePropertyName("DMARC"u8);
-                writer.WriteObjectValue(Dmarc, options);
+                writer.WriteObjectValue(DMARC, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.Communication.Models
                 return null;
             }
             DomainVerificationStatusRecord domain = default;
-            DomainVerificationStatusRecord spf = default;
-            DomainVerificationStatusRecord dkim = default;
-            DomainVerificationStatusRecord dkim2 = default;
-            DomainVerificationStatusRecord dmarc = default;
+            VerificationStatusRecord spf = default;
+            VerificationStatusRecord dkim = default;
+            VerificationStatusRecord dkiM2 = default;
+            VerificationStatusRecord dmarc = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    spf = DomainVerificationStatusRecord.DeserializeDomainVerificationStatusRecord(prop.Value, options);
+                    spf = VerificationStatusRecord.DeserializeVerificationStatusRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("DKIM"u8))
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    dkim = DomainVerificationStatusRecord.DeserializeDomainVerificationStatusRecord(prop.Value, options);
+                    dkim = VerificationStatusRecord.DeserializeVerificationStatusRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("DKIM2"u8))
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    dkim2 = DomainVerificationStatusRecord.DeserializeDomainVerificationStatusRecord(prop.Value, options);
+                    dkiM2 = VerificationStatusRecord.DeserializeVerificationStatusRecord(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("DMARC"u8))
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    dmarc = DomainVerificationStatusRecord.DeserializeDomainVerificationStatusRecord(prop.Value, options);
+                    dmarc = VerificationStatusRecord.DeserializeVerificationStatusRecord(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Communication.Models
                 domain,
                 spf,
                 dkim,
-                dkim2,
+                dkiM2,
                 dmarc,
                 additionalBinaryDataProperties);
         }

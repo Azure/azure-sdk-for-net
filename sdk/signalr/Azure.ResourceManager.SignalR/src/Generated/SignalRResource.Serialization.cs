@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.SignalR
 {
     /// <summary></summary>
-    public partial class SignalRResource : IJsonModel<SignalRData>
+    public partial class SignalRResource : IJsonModel<SignalRResourceData>
     {
-        private static IJsonModel<SignalRData> s_dataDeserializationInstance;
+        private static IJsonModel<SignalRResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<SignalRData> DataDeserializationInstance => s_dataDeserializationInstance ??= new SignalRData();
+        private static IJsonModel<SignalRResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new SignalRResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<SignalRData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<SignalRData>)Data).Write(writer, options);
+        void IJsonModel<SignalRResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<SignalRResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SignalRData IJsonModel<SignalRData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        SignalRResourceData IJsonModel<SignalRResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<SignalRData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<SignalRData>(Data, options, AzureResourceManagerSignalRContext.Default);
+        BinaryData IPersistableModel<SignalRResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<SignalRResourceData>(Data, options, AzureResourceManagerSignalRContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        SignalRData IPersistableModel<SignalRData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<SignalRData>(data, options, AzureResourceManagerSignalRContext.Default);
+        SignalRResourceData IPersistableModel<SignalRResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<SignalRResourceData>(data, options, AzureResourceManagerSignalRContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<SignalRData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<SignalRResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

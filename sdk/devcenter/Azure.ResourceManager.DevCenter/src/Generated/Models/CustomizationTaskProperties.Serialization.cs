@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Task. </summary>
-    internal partial class CustomizationTaskProperties : IJsonModel<CustomizationTaskProperties>
+    public partial class CustomizationTaskProperties : IJsonModel<CustomizationTaskProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyDictionary<string, DevCenterCustomizationTaskInput> inputs = default;
+            IReadOnlyDictionary<string, CustomizationTaskInput> inputs = default;
             int? timeout = default;
-            DevCenterCatalogResourceValidationStatus? validationStatus = default;
+            CatalogResourceValidationStatus? validationStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,10 +149,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    Dictionary<string, DevCenterCustomizationTaskInput> dictionary = new Dictionary<string, DevCenterCustomizationTaskInput>();
+                    Dictionary<string, CustomizationTaskInput> dictionary = new Dictionary<string, CustomizationTaskInput>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DevCenterCustomizationTaskInput.DeserializeDevCenterCustomizationTaskInput(prop0.Value, options));
+                        dictionary.Add(prop0.Name, CustomizationTaskInput.DeserializeCustomizationTaskInput(prop0.Value, options));
                     }
                     inputs = dictionary;
                     continue;
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    validationStatus = new DevCenterCatalogResourceValidationStatus(prop.Value.GetString());
+                    validationStatus = new CatalogResourceValidationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CustomizationTaskProperties(inputs ?? new ChangeTrackingDictionary<string, DevCenterCustomizationTaskInput>(), timeout, validationStatus, additionalBinaryDataProperties);
+            return new CustomizationTaskProperties(inputs ?? new ChangeTrackingDictionary<string, CustomizationTaskInput>(), timeout, validationStatus, additionalBinaryDataProperties);
         }
     }
 }

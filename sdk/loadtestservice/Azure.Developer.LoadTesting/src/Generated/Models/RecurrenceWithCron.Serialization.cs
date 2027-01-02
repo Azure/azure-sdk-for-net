@@ -13,11 +13,11 @@ using System.Text.Json;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Recurrence is set based on cron expression. </summary>
-    public partial class RecurrenceWithCron : LoadTestingRecurrence, IJsonModel<RecurrenceWithCron>
+    public partial class RecurrenceWithCron : Recurrence, IJsonModel<RecurrenceWithCron>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override LoadTestingRecurrence PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override Recurrence PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<RecurrenceWithCron>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -84,7 +84,7 @@ namespace Azure.Developer.LoadTesting
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override LoadTestingRecurrence JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override Recurrence JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<RecurrenceWithCron>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

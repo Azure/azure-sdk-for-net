@@ -11,9 +11,9 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The disconnected operation manifest. </summary>
     public partial class DisconnectedOperationDeploymentManifest : IJsonModel<DisconnectedOperationDeploymentManifest>
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_DisconnectedOperationsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DisconnectedOperationDeploymentManifest)} does not support writing '{options.Format}' format.");
             }
@@ -173,12 +173,12 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             ResourceIdentifier resourceId = default;
             string resourceName = default;
             string stampId = default;
-            AzureLocation location = default;
-            DisconnectedOperationsBillingModel billingModel = default;
-            DisconnectedOperationsConnectionIntent connectionIntent = default;
+            string location = default;
+            BillingModel billingModel = default;
+            ConnectionIntent connectionIntent = default;
             string cloud = default;
-            DisconnectedOperationsBillingConfiguration billingConfiguration = default;
-            DisconnectedOperationsBenefitPlans benefitPlans = default;
+            BillingConfiguration billingConfiguration = default;
+            BenefitPlans benefitPlans = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -199,17 +199,17 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    location = new AzureLocation(prop.Value.GetString());
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("billingModel"u8))
                 {
-                    billingModel = new DisconnectedOperationsBillingModel(prop.Value.GetString());
+                    billingModel = new BillingModel(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("connectionIntent"u8))
                 {
-                    connectionIntent = new DisconnectedOperationsConnectionIntent(prop.Value.GetString());
+                    connectionIntent = new ConnectionIntent(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("cloud"u8))
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    billingConfiguration = DisconnectedOperationsBillingConfiguration.DeserializeDisconnectedOperationsBillingConfiguration(prop.Value, options);
+                    billingConfiguration = BillingConfiguration.DeserializeBillingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("benefitPlans"u8))
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    benefitPlans = DisconnectedOperationsBenefitPlans.DeserializeDisconnectedOperationsBenefitPlans(prop.Value, options);
+                    benefitPlans = BenefitPlans.DeserializeBenefitPlans(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

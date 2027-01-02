@@ -17,11 +17,6 @@ namespace Azure.ResourceManager.Peering.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="DirectPeeringFacility"/>. </summary>
-        public DirectPeeringFacility()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="DirectPeeringFacility"/>. </summary>
         /// <param name="address"> The address of the direct peering facility. </param>
         /// <param name="directPeeringType"> The type of the direct peering. </param>
         /// <param name="peeringDBFacilityId"> The PeeringDB.com ID of the facility. </param>
@@ -36,16 +31,21 @@ namespace Azure.ResourceManager.Peering.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="DirectPeeringFacility"/>. </summary>
+        public DirectPeeringFacility()
+        {
+        }
+
         /// <summary> The address of the direct peering facility. </summary>
-        public string Address { get; set; }
+        public string Address { get; }
 
         /// <summary> The type of the direct peering. </summary>
-        public DirectPeeringType? DirectPeeringType { get; set; }
+        public DirectPeeringType? DirectPeeringType { get; }
 
         /// <summary> The PeeringDB.com ID of the facility. </summary>
-        public int? PeeringDBFacilityId { get; set; }
+        public int? PeeringDBFacilityId { get; }
 
         /// <summary> The PeeringDB.com URL of the facility. </summary>
-        public string PeeringDBFacilityLink { get; set; }
+        public string PeeringDBFacilityLink { get; }
     }
 }

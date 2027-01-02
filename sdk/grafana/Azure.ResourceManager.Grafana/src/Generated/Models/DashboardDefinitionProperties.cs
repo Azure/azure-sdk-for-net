@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Grafana.Models
         /// <param name="serializedData"> The dashboard definition data in JSON format. </param>
         /// <param name="provisioningState"> The provisioning state of the dashboard definition resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DashboardDefinitionProperties(string serializedData, GrafanaProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DashboardDefinitionProperties(string serializedData, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SerializedData = serializedData;
             ProvisioningState = provisioningState;
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.Grafana.Models
         public string SerializedData { get; set; }
 
         /// <summary> The provisioning state of the dashboard definition resource. </summary>
-        public GrafanaProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

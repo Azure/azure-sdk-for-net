@@ -27,50 +27,50 @@ namespace Azure.ResourceManager.Subscription.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="SubscriptionAliasResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SubscriptionAliasResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="SubscriptionAliasResource"/> object. </returns>
-        public virtual SubscriptionAliasResource GetSubscriptionAliasResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SubscriptionAliasResponseResource"/> object. </returns>
+        public virtual SubscriptionAliasResponseResource GetSubscriptionAliasResponseResource(ResourceIdentifier id)
         {
-            return new SubscriptionAliasResource(Client, id);
+            return new SubscriptionAliasResponseResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="TenantPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="GetTenantPolicyResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        /// <returns> Returns a <see cref="TenantPolicyResource"/> object. </returns>
-        public virtual TenantPolicyResource GetTenantPolicyResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="GetTenantPolicyResponseResource"/> object. </returns>
+        public virtual GetTenantPolicyResponseResource GetGetTenantPolicyResponseResource(ResourceIdentifier id)
         {
             Argument.AssertNotNull(id, nameof(id));
 
-            if (id.ResourceType == TenantPolicyResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            if (id.ResourceType == GetTenantPolicyResponseResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
             }
-            return new TenantPolicyResource(Client, id);
+            return new GetTenantPolicyResponseResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="BillingAccountPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="BillingAccountPoliciesResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        /// <returns> Returns a <see cref="BillingAccountPolicyResource"/> object. </returns>
-        public virtual BillingAccountPolicyResource GetBillingAccountPolicyResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="BillingAccountPoliciesResponseResource"/> object. </returns>
+        public virtual BillingAccountPoliciesResponseResource GetBillingAccountPoliciesResponseResource(ResourceIdentifier id)
         {
             Argument.AssertNotNull(id, nameof(id));
 
-            if (id.ResourceType == BillingAccountPolicyResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
+            if (id.ResourceType == BillingAccountPoliciesResponseResource.ResourceType && !string.Equals(id.Name, "default", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "default"), nameof(id));
             }
-            return new BillingAccountPolicyResource(Client, id);
+            return new BillingAccountPoliciesResponseResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="BillingAccountPolicyResource"/> along with the instance operations that can be performed on it in the ArmClient. </summary>
+        /// <summary> Gets an object representing a <see cref="BillingAccountPoliciesResponseResource"/> along with the instance operations that can be performed on it in the ArmClient. </summary>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <returns> Returns a <see cref="BillingAccountPolicyResource"/> object. </returns>
-        public virtual BillingAccountPolicyResource GetBillingAccountPolicy(ResourceIdentifier scope)
+        /// <returns> Returns a <see cref="BillingAccountPoliciesResponseResource"/> object. </returns>
+        public virtual BillingAccountPoliciesResponseResource GetBillingAccountPoliciesResponse(ResourceIdentifier scope)
         {
-            return new BillingAccountPolicyResource(Client, scope.AppendProviderResource("Microsoft.Subscription", "policies", "default"));
+            return new BillingAccountPoliciesResponseResource(Client, scope.AppendProviderResource("Microsoft.Subscription", "policies", "default"));
         }
 
         /// <summary> Gets an object representing a <see cref="TargetDirectoryResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>

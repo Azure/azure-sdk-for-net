@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.DnsResolver;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver.Models
 {
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="DnsSecurityRulePatchProperties"/>. </summary>
         public DnsSecurityRulePatchProperties()
         {
-            DnsResolverDomainLists = new ChangeTrackingList<WritableSubResource>();
+            DnsResolverDomainLists = new ChangeTrackingList<SubResource>();
             ManagedDomainLists = new ChangeTrackingList<ManagedDomainList>();
         }
 
@@ -32,7 +31,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="dnsSecurityRuleState"> The state of DNS security rule. </param>
         /// <param name="priority"> The priority of the DNS security rule. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsSecurityRulePatchProperties(DnsSecurityRuleAction action, IList<WritableSubResource> dnsResolverDomainLists, IList<ManagedDomainList> managedDomainLists, DnsSecurityRuleState? dnsSecurityRuleState, int? priority, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsSecurityRulePatchProperties(DnsSecurityRuleAction action, IList<SubResource> dnsResolverDomainLists, IList<ManagedDomainList> managedDomainLists, DnsSecurityRuleState? dnsSecurityRuleState, int? priority, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Action = action;
             DnsResolverDomainLists = dnsResolverDomainLists;
@@ -46,7 +45,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         internal DnsSecurityRuleAction Action { get; set; }
 
         /// <summary> DNS resolver policy domains lists that the DNS security rule applies to. </summary>
-        public IList<WritableSubResource> DnsResolverDomainLists { get; } = new ChangeTrackingList<WritableSubResource>();
+        public IList<SubResource> DnsResolverDomainLists { get; } = new ChangeTrackingList<SubResource>();
 
         /// <summary> Managed domain lists that the DNS security rule applies to. </summary>
         public IList<ManagedDomainList> ManagedDomainLists { get; } = new ChangeTrackingList<ManagedDomainList>();

@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         {
         }
 
-        /// <summary> Gets a collection of UserAssignedIdentities in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of UserAssignedIdentities and their operations over a UserAssignedIdentityResource. </returns>
-        public virtual UserAssignedIdentityCollection GetUserAssignedIdentities()
+        /// <summary> Gets a collection of Identities in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of Identities and their operations over a IdentityResource. </returns>
+        public virtual IdentityCollection GetIdentities()
         {
-            return GetCachedClient(client => new UserAssignedIdentityCollection(client, Id));
+            return GetCachedClient(client => new IdentityCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="resourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="resourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<UserAssignedIdentityResource>> GetUserAssignedIdentityAsync(string resourceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<IdentityResource>> GetIdentityAsync(string resourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            return await GetUserAssignedIdentities().GetAsync(resourceName, cancellationToken).ConfigureAwait(false);
+            return await GetIdentities().GetAsync(resourceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="resourceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="resourceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<UserAssignedIdentityResource> GetUserAssignedIdentity(string resourceName, CancellationToken cancellationToken = default)
+        public virtual Response<IdentityResource> GetIdentity(string resourceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(resourceName, nameof(resourceName));
 
-            return GetUserAssignedIdentities().Get(resourceName, cancellationToken);
+            return GetIdentities().Get(resourceName, cancellationToken);
         }
     }
 }

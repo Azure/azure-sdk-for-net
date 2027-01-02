@@ -16,19 +16,19 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class CustomerDiskJobSecrets : JobSecrets
     {
         /// <summary> Initializes a new instance of <see cref="CustomerDiskJobSecrets"/>. </summary>
-        internal CustomerDiskJobSecrets() : base(DataBoxOrderType.DataBoxCustomerDisk)
+        internal CustomerDiskJobSecrets() : base(ClassDiscriminator.DataBoxCustomerDisk)
         {
             DiskSecrets = new ChangeTrackingList<DataBoxDiskSecret>();
         }
 
         /// <summary> Initializes a new instance of <see cref="CustomerDiskJobSecrets"/>. </summary>
         /// <param name="jobSecretsType"> Used to indicate what type of job secrets object. </param>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="diskSecrets"> Contains the list of secrets object for that device. </param>
         /// <param name="carrierAccountNumber"> Carrier Account Number of the customer. </param>
-        internal CustomerDiskJobSecrets(DataBoxOrderType jobSecretsType, DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<DataBoxDiskSecret> diskSecrets, string carrierAccountNumber) : base(jobSecretsType, dataCenterAccessSecurityCode, error, additionalBinaryDataProperties)
+        internal CustomerDiskJobSecrets(ClassDiscriminator jobSecretsType, DcAccessSecurityCode dcAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, IReadOnlyList<DataBoxDiskSecret> diskSecrets, string carrierAccountNumber) : base(jobSecretsType, dcAccessSecurityCode, error, additionalBinaryDataProperties)
         {
             DiskSecrets = diskSecrets;
             CarrierAccountNumber = carrierAccountNumber;

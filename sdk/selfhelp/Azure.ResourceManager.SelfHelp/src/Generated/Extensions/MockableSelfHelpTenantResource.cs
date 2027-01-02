@@ -46,11 +46,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
 
         private DiscoverySolution DiscoverySolutionRestClient => _discoverySolutionRestClient ??= new DiscoverySolution(DiscoverySolutionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2024-03-01-preview");
 
-        /// <summary> Gets a collection of SelfHelpSolutionResults in the <see cref="TenantResource"/>. </summary>
-        /// <returns> An object representing collection of SelfHelpSolutionResults and their operations over a SelfHelpSolutionResultResource. </returns>
-        public virtual SelfHelpSolutionResultCollection GetSelfHelpSolutionResults()
+        /// <summary> Gets a collection of SolutionResourceSelfHelps in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of SolutionResourceSelfHelps and their operations over a SolutionResourceSelfHelpResource. </returns>
+        public virtual SolutionResourceSelfHelpCollection GetSolutionResourceSelfHelps()
         {
-            return GetCachedClient(client => new SelfHelpSolutionResultCollection(client, Id));
+            return GetCachedClient(client => new SolutionResourceSelfHelpCollection(client, Id));
         }
 
         /// <summary>
@@ -75,11 +75,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="solutionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="solutionId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<SelfHelpSolutionResultResource>> GetSelfHelpSolutionResultAsync(string solutionId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SolutionResourceSelfHelpResource>> GetSolutionResourceSelfHelpAsync(string solutionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(solutionId, nameof(solutionId));
 
-            return await GetSelfHelpSolutionResults().GetAsync(solutionId, cancellationToken).ConfigureAwait(false);
+            return await GetSolutionResourceSelfHelps().GetAsync(solutionId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -104,11 +104,11 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="solutionId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="solutionId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<SelfHelpSolutionResultResource> GetSelfHelpSolutionResult(string solutionId, CancellationToken cancellationToken = default)
+        public virtual Response<SolutionResourceSelfHelpResource> GetSolutionResourceSelfHelp(string solutionId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(solutionId, nameof(solutionId));
 
-            return GetSelfHelpSolutionResults().Get(solutionId, cancellationToken);
+            return GetSolutionResourceSelfHelps().Get(solutionId, cancellationToken);
         }
 
         /// <summary>
@@ -130,14 +130,30 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// </summary>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SolutionNlpMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SolutionNlpMetadata> DiscoverSolutionsNlpAsync(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DiscoveryNlpResult>> DiscoverSolutionsAsync(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = DiscoverySolutionNLPOperationGroupClientDiagnostics.CreateScope("MockableSelfHelpTenantResource.DiscoverSolutions");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new DiscoverySolutionNLPOperationGroup.DiscoverSolutionsNlpAsyncCollectionResultOfT(DiscoverySolutionNLPOperationGroupRestClient, DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpTenantResource.DiscoverSolutionsNlp");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = DiscoverySolutionNLPOperationGroupRestClient.CreateDiscoverSolutionsRequest(DiscoveryNlpContent.ToRequestContent(content), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<DiscoveryNlpResult> response = Response.FromValue(DiscoveryNlpResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -159,14 +175,30 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// </summary>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SolutionNlpMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SolutionNlpMetadata> DiscoverSolutionsNlp(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
+        public virtual Response<DiscoveryNlpResult> DiscoverSolutions(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = DiscoverySolutionNLPOperationGroupClientDiagnostics.CreateScope("MockableSelfHelpTenantResource.DiscoverSolutions");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new DiscoverySolutionNLPOperationGroup.DiscoverSolutionsNlpCollectionResultOfT(DiscoverySolutionNLPOperationGroupRestClient, DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpTenantResource.DiscoverSolutionsNlp");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = DiscoverySolutionNLPOperationGroupRestClient.CreateDiscoverSolutionsRequest(DiscoveryNlpContent.ToRequestContent(content), context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<DiscoveryNlpResult> response = Response.FromValue(DiscoveryNlpResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -189,14 +221,14 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <param name="filter"> 'ProblemClassificationId' is a mandatory filter to get solutions ids. It also supports optional 'ResourceType' and 'SolutionType' filters. The [$filter](https://learn.microsoft.com/en-us/odata/webapi/first-odata-api#filter) supports only 'and', 'or' and 'eq' operators. Example: $filter=ProblemClassificationId eq '1ddda5b4-cf6c-4d4f-91ad-bc38ab0e811e'. </param>
         /// <param name="skiptoken"> Skiptoken is only used if a previous operation returned a partial result. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SelfHelpSolutionMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SelfHelpSolutionMetadata> DiscoverSolutionsAsync(string filter = default, string skiptoken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SolutionMetadataResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SolutionMetadataResource> GetAllAsync(string filter = default, string skiptoken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new DiscoverySolution.DiscoverSolutionsAsyncCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.DiscoverSolutions");
+            return new DiscoverySolution.GetAllAsyncCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.GetAll");
         }
 
         /// <summary>
@@ -219,14 +251,14 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// <param name="filter"> 'ProblemClassificationId' is a mandatory filter to get solutions ids. It also supports optional 'ResourceType' and 'SolutionType' filters. The [$filter](https://learn.microsoft.com/en-us/odata/webapi/first-odata-api#filter) supports only 'and', 'or' and 'eq' operators. Example: $filter=ProblemClassificationId eq '1ddda5b4-cf6c-4d4f-91ad-bc38ab0e811e'. </param>
         /// <param name="skiptoken"> Skiptoken is only used if a previous operation returned a partial result. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SelfHelpSolutionMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SelfHelpSolutionMetadata> DiscoverSolutions(string filter = default, string skiptoken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SolutionMetadataResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SolutionMetadataResource> GetAll(string filter = default, string skiptoken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new DiscoverySolution.DiscoverSolutionsCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.DiscoverSolutions");
+            return new DiscoverySolution.GetAllCollectionResultOfT(DiscoverySolutionRestClient, filter, skiptoken, context, "MockableSelfHelpTenantResource.GetAll");
         }
     }
 }

@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> Initializes a new instance of <see cref="SingleServerCustomResourceNames"/>. </summary>
         /// <param name="namingPatternType"> The naming pattern type. </param>
-        private protected SingleServerCustomResourceNames(SapNamingPatternType namingPatternType)
+        private protected SingleServerCustomResourceNames(NamingPatternType namingPatternType)
         {
             NamingPatternType = namingPatternType;
         }
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <summary> Initializes a new instance of <see cref="SingleServerCustomResourceNames"/>. </summary>
         /// <param name="namingPatternType"> The naming pattern type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SingleServerCustomResourceNames(SapNamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SingleServerCustomResourceNames(NamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NamingPatternType = namingPatternType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The naming pattern type. </summary>
-        internal SapNamingPatternType NamingPatternType { get; set; }
+        internal NamingPatternType NamingPatternType { get; set; }
     }
 }

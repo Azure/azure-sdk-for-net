@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using Azure.Core;
 using Azure.ResourceManager.Models;
 using Azure.ResourceManager.RedHatOpenShift;
@@ -42,15 +41,15 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="openShiftVersion"> OpenShiftVersion represents the version associated with this set of roles. </param>
         /// <param name="platformWorkloadIdentityRoles"> PlatformWorkloadIdentityRoles represents the set of roles associated with this version. </param>
-        /// <returns> A new <see cref="RedHatOpenShift.OpenShiftPlatformWorkloadIdentityRoleSetData"/> instance for mocking. </returns>
-        public static OpenShiftPlatformWorkloadIdentityRoleSetData OpenShiftPlatformWorkloadIdentityRoleSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string openShiftVersion = default, IEnumerable<OpenShiftPlatformWorkloadIdentityRole> platformWorkloadIdentityRoles = default)
+        /// <returns> A new <see cref="RedHatOpenShift.PlatformWorkloadIdentityRoleSetData"/> instance for mocking. </returns>
+        public static PlatformWorkloadIdentityRoleSetData PlatformWorkloadIdentityRoleSetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string openShiftVersion = default, IEnumerable<PlatformWorkloadIdentityRole> platformWorkloadIdentityRoles = default)
         {
-            return new OpenShiftPlatformWorkloadIdentityRoleSetData(
+            return new PlatformWorkloadIdentityRoleSetData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                openShiftVersion is null && platformWorkloadIdentityRoles is null ? default : new PlatformWorkloadIdentityRoleSetProperties(openShiftVersion, (platformWorkloadIdentityRoles ?? new ChangeTrackingList<OpenShiftPlatformWorkloadIdentityRole>()).ToList(), default),
+                openShiftVersion is null && platformWorkloadIdentityRoles is null ? default : new PlatformWorkloadIdentityRoleSetProperties(openShiftVersion, (platformWorkloadIdentityRoles ?? new ChangeTrackingList<PlatformWorkloadIdentityRole>()).ToList(), default),
                 default);
         }
 
@@ -58,10 +57,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="operatorName"> OperatorName represents the name of the operator that this role is for. </param>
         /// <param name="roleDefinitionName"> RoleDefinitionName represents the name of the role. </param>
         /// <param name="roleDefinitionId"> RoleDefinitionID represents the resource ID of the role definition. </param>
-        /// <returns> A new <see cref="Models.OpenShiftPlatformWorkloadIdentityRole"/> instance for mocking. </returns>
-        public static OpenShiftPlatformWorkloadIdentityRole OpenShiftPlatformWorkloadIdentityRole(string operatorName = default, string roleDefinitionName = default, ResourceIdentifier roleDefinitionId = default)
+        /// <returns> A new <see cref="Models.PlatformWorkloadIdentityRole"/> instance for mocking. </returns>
+        public static PlatformWorkloadIdentityRole PlatformWorkloadIdentityRole(string operatorName = default, string roleDefinitionName = default, string roleDefinitionId = default)
         {
-            return new OpenShiftPlatformWorkloadIdentityRole(operatorName, roleDefinitionName, roleDefinitionId, default);
+            return new PlatformWorkloadIdentityRole(operatorName, roleDefinitionName, roleDefinitionId, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -78,12 +77,12 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="masterProfile"> The cluster master profile. </param>
         /// <param name="workerProfiles"> The cluster worker profiles. </param>
         /// <param name="workerProfilesStatus"> The cluster worker profiles status. </param>
-        /// <param name="apiServerProfile"> The cluster API server profile. </param>
+        /// <param name="apiserverProfile"> The cluster API server profile. </param>
         /// <param name="ingressProfiles"> The cluster ingress profiles. </param>
         /// <param name="consoleUri"> The URL to access the cluster console. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="RedHatOpenShift.OpenShiftClusterData"/> instance for mocking. </returns>
-        public static OpenShiftClusterData OpenShiftClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, OpenShiftClusterProvisioningState? provisioningState = default, OpenShiftClusterProfile clusterProfile = default, OpenShiftServicePrincipalProfile servicePrincipalProfile = default, OpenShiftPlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default, OpenShiftNetworkProfile networkProfile = default, OpenShiftMasterProfile masterProfile = default, IEnumerable<OpenShiftWorkerProfile> workerProfiles = default, IEnumerable<OpenShiftWorkerProfile> workerProfilesStatus = default, OpenShiftApiServerProfile apiServerProfile = default, IEnumerable<OpenShiftIngressProfile> ingressProfiles = default, Uri consoleUri = default, ManagedServiceIdentity identity = default)
+        public static OpenShiftClusterData OpenShiftClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProvisioningState? provisioningState = default, ClusterProfile clusterProfile = default, ServicePrincipalProfile servicePrincipalProfile = default, PlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default, NetworkProfile networkProfile = default, MasterProfile masterProfile = default, IEnumerable<WorkerProfile> workerProfiles = default, IEnumerable<WorkerProfile> workerProfilesStatus = default, APIServerProfile apiserverProfile = default, IEnumerable<IngressProfile> ingressProfiles = default, string consoleUri = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -94,18 +93,18 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && clusterProfile is null && consoleUri is null && servicePrincipalProfile is null && platformWorkloadIdentityProfile is null && networkProfile is null && masterProfile is null && workerProfiles is null && workerProfilesStatus is null && apiServerProfile is null && ingressProfiles is null ? default : new OpenShiftClusterProperties(
+                provisioningState is null && clusterProfile is null && consoleUri is null && servicePrincipalProfile is null && platformWorkloadIdentityProfile is null && networkProfile is null && masterProfile is null && workerProfiles is null && workerProfilesStatus is null && apiserverProfile is null && ingressProfiles is null ? default : new OpenShiftClusterProperties(
                     provisioningState,
                     clusterProfile,
-                    consoleUri is null ? default : new OpenShiftConsoleProfile(consoleUri, default),
+                    consoleUri is null ? default : new ConsoleProfile(consoleUri, default),
                     servicePrincipalProfile,
                     platformWorkloadIdentityProfile,
                     networkProfile,
                     masterProfile,
-                    (workerProfiles ?? new ChangeTrackingList<OpenShiftWorkerProfile>()).ToList(),
-                    (workerProfilesStatus ?? new ChangeTrackingList<OpenShiftWorkerProfile>()).ToList(),
-                    apiServerProfile,
-                    (ingressProfiles ?? new ChangeTrackingList<OpenShiftIngressProfile>()).ToList(),
+                    (workerProfiles ?? new ChangeTrackingList<WorkerProfile>()).ToList(),
+                    (workerProfilesStatus ?? new ChangeTrackingList<WorkerProfile>()).ToList(),
+                    apiserverProfile,
+                    (ingressProfiles ?? new ChangeTrackingList<IngressProfile>()).ToList(),
                     default),
                 identity,
                 default);
@@ -118,10 +117,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="resourceGroupId"> The ID of the cluster resource group. </param>
         /// <param name="fipsValidatedModules"> If FIPS validated crypto modules are used. </param>
         /// <param name="oidcIssuer"> The URL of the managed OIDC issuer in a workload identity cluster. </param>
-        /// <returns> A new <see cref="Models.OpenShiftClusterProfile"/> instance for mocking. </returns>
-        public static OpenShiftClusterProfile OpenShiftClusterProfile(string pullSecret = default, string domain = default, string version = default, ResourceIdentifier resourceGroupId = default, OpenShiftFipsValidatedModule? fipsValidatedModules = default, string oidcIssuer = default)
+        /// <returns> A new <see cref="Models.ClusterProfile"/> instance for mocking. </returns>
+        public static ClusterProfile ClusterProfile(string pullSecret = default, string domain = default, string version = default, string resourceGroupId = default, FipsValidatedModules? fipsValidatedModules = default, string oidcIssuer = default)
         {
-            return new OpenShiftClusterProfile(
+            return new ClusterProfile(
                 pullSecret,
                 domain,
                 version,
@@ -134,31 +133,31 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <summary> ServicePrincipalProfile represents a service principal profile. </summary>
         /// <param name="clientId"> The client ID used for the cluster. </param>
         /// <param name="clientSecret"> The client secret used for the cluster. </param>
-        /// <returns> A new <see cref="Models.OpenShiftServicePrincipalProfile"/> instance for mocking. </returns>
-        public static OpenShiftServicePrincipalProfile OpenShiftServicePrincipalProfile(string clientId = default, string clientSecret = default)
+        /// <returns> A new <see cref="Models.ServicePrincipalProfile"/> instance for mocking. </returns>
+        public static ServicePrincipalProfile ServicePrincipalProfile(string clientId = default, string clientSecret = default)
         {
-            return new OpenShiftServicePrincipalProfile(clientId, clientSecret, default);
+            return new ServicePrincipalProfile(clientId, clientSecret, default);
         }
 
         /// <summary> PlatformWorkloadIdentityProfile encapsulates all information that is specific to workload identity clusters. </summary>
         /// <param name="upgradeableTo"> UpgradeableTo stores a single OpenShift version a workload identity cluster can be upgraded to. </param>
         /// <param name="platformWorkloadIdentities"> Dictionary of &lt;PlatformWorkloadIdentity&gt;. </param>
-        /// <returns> A new <see cref="Models.OpenShiftPlatformWorkloadIdentityProfile"/> instance for mocking. </returns>
-        public static OpenShiftPlatformWorkloadIdentityProfile OpenShiftPlatformWorkloadIdentityProfile(string upgradeableTo = default, IDictionary<string, OpenShiftPlatformWorkloadIdentity> platformWorkloadIdentities = default)
+        /// <returns> A new <see cref="Models.PlatformWorkloadIdentityProfile"/> instance for mocking. </returns>
+        public static PlatformWorkloadIdentityProfile PlatformWorkloadIdentityProfile(string upgradeableTo = default, IDictionary<string, PlatformWorkloadIdentity> platformWorkloadIdentities = default)
         {
-            platformWorkloadIdentities ??= new ChangeTrackingDictionary<string, OpenShiftPlatformWorkloadIdentity>();
+            platformWorkloadIdentities ??= new ChangeTrackingDictionary<string, PlatformWorkloadIdentity>();
 
-            return new OpenShiftPlatformWorkloadIdentityProfile(upgradeableTo, platformWorkloadIdentities ?? new ChangeTrackingDictionary<string, OpenShiftPlatformWorkloadIdentity>(), default);
+            return new PlatformWorkloadIdentityProfile(upgradeableTo, platformWorkloadIdentities ?? new ChangeTrackingDictionary<string, PlatformWorkloadIdentity>(), default);
         }
 
         /// <summary> PlatformWorkloadIdentity stores information representing a single workload identity. </summary>
         /// <param name="resourceId"> The resource ID of the PlatformWorkloadIdentity resource. </param>
         /// <param name="clientId"> The ClientID of the PlatformWorkloadIdentity resource. </param>
         /// <param name="objectId"> The ObjectID of the PlatformWorkloadIdentity resource. </param>
-        /// <returns> A new <see cref="Models.OpenShiftPlatformWorkloadIdentity"/> instance for mocking. </returns>
-        public static OpenShiftPlatformWorkloadIdentity OpenShiftPlatformWorkloadIdentity(ResourceIdentifier resourceId = default, string clientId = default, string objectId = default)
+        /// <returns> A new <see cref="Models.PlatformWorkloadIdentity"/> instance for mocking. </returns>
+        public static PlatformWorkloadIdentity PlatformWorkloadIdentity(string resourceId = default, string clientId = default, string objectId = default)
         {
-            return new OpenShiftPlatformWorkloadIdentity(resourceId, clientId, objectId, default);
+            return new PlatformWorkloadIdentity(resourceId, clientId, objectId, default);
         }
 
         /// <summary> NetworkProfile represents a network profile. </summary>
@@ -166,33 +165,33 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="serviceCidr"> The CIDR used for OpenShift/Kubernetes Services. </param>
         /// <param name="outboundType"> The OutboundType used for egress traffic. </param>
         /// <param name="loadBalancerProfile"> The cluster load balancer profile. </param>
-        /// <param name="preconfiguredNsg"> Specifies whether subnets are pre-attached with an NSG. </param>
-        /// <returns> A new <see cref="Models.OpenShiftNetworkProfile"/> instance for mocking. </returns>
-        public static OpenShiftNetworkProfile OpenShiftNetworkProfile(string podCidr = default, string serviceCidr = default, OpenShiftOutboundType? outboundType = default, OpenShiftLoadBalancerProfile loadBalancerProfile = default, OpenShiftPreconfiguredNsg? preconfiguredNsg = default)
+        /// <param name="preconfiguredNSG"> Specifies whether subnets are pre-attached with an NSG. </param>
+        /// <returns> A new <see cref="Models.NetworkProfile"/> instance for mocking. </returns>
+        public static NetworkProfile NetworkProfile(string podCidr = default, string serviceCidr = default, OutboundType? outboundType = default, LoadBalancerProfile loadBalancerProfile = default, PreconfiguredNSG? preconfiguredNSG = default)
         {
-            return new OpenShiftNetworkProfile(
+            return new NetworkProfile(
                 podCidr,
                 serviceCidr,
                 outboundType,
                 loadBalancerProfile,
-                preconfiguredNsg,
+                preconfiguredNSG,
                 default);
         }
 
         /// <param name="managedOutboundIpsCount"> Count represents the desired number of IPv4 outbound IPs created and managed by Azure for the cluster public load balancer.  Allowed values are in the range of 1 - 20.  The default value is 1. </param>
         /// <param name="effectiveOutboundIps"> The list of effective outbound IP addresses of the public load balancer. </param>
-        /// <returns> A new <see cref="Models.OpenShiftLoadBalancerProfile"/> instance for mocking. </returns>
-        public static OpenShiftLoadBalancerProfile OpenShiftLoadBalancerProfile(int? managedOutboundIpsCount = default, IEnumerable<EffectiveOutboundIP> effectiveOutboundIps = default)
+        /// <returns> A new <see cref="Models.LoadBalancerProfile"/> instance for mocking. </returns>
+        public static LoadBalancerProfile LoadBalancerProfile(int? managedOutboundIpsCount = default, IEnumerable<EffectiveOutboundIP> effectiveOutboundIps = default)
         {
             effectiveOutboundIps ??= new ChangeTrackingList<EffectiveOutboundIP>();
 
-            return new OpenShiftLoadBalancerProfile(managedOutboundIpsCount is null ? default : new OpenShiftManagedOutboundIPs(managedOutboundIpsCount, default), (effectiveOutboundIps ?? new ChangeTrackingList<EffectiveOutboundIP>()).ToList(), default);
+            return new LoadBalancerProfile(managedOutboundIpsCount is null ? default : new ManagedOutboundIPs(managedOutboundIpsCount, default), (effectiveOutboundIps ?? new ChangeTrackingList<EffectiveOutboundIP>()).ToList(), default);
         }
 
         /// <summary> EffectiveOutboundIP represents an effective outbound IP resource of the cluster public load balancer. </summary>
         /// <param name="id"> The fully qualified Azure resource id of an IP address resource. </param>
         /// <returns> A new <see cref="Models.EffectiveOutboundIP"/> instance for mocking. </returns>
-        public static EffectiveOutboundIP EffectiveOutboundIP(ResourceIdentifier id = default)
+        public static EffectiveOutboundIP EffectiveOutboundIP(string id = default)
         {
             return new EffectiveOutboundIP(id, default);
         }
@@ -202,10 +201,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="subnetId"> The Azure resource ID of the master subnet. </param>
         /// <param name="encryptionAtHost"> Whether master virtual machines are encrypted at host. </param>
         /// <param name="diskEncryptionSetId"> The resource ID of an associated DiskEncryptionSet, if applicable. </param>
-        /// <returns> A new <see cref="Models.OpenShiftMasterProfile"/> instance for mocking. </returns>
-        public static OpenShiftMasterProfile OpenShiftMasterProfile(string vmSize = default, ResourceIdentifier subnetId = default, OpenShiftEncryptionAtHost? encryptionAtHost = default, ResourceIdentifier diskEncryptionSetId = default)
+        /// <returns> A new <see cref="Models.MasterProfile"/> instance for mocking. </returns>
+        public static MasterProfile MasterProfile(string vmSize = default, string subnetId = default, EncryptionAtHost? encryptionAtHost = default, string diskEncryptionSetId = default)
         {
-            return new OpenShiftMasterProfile(vmSize, subnetId, encryptionAtHost, diskEncryptionSetId, default);
+            return new MasterProfile(vmSize, subnetId, encryptionAtHost, diskEncryptionSetId, default);
         }
 
         /// <summary> WorkerProfile represents a worker profile. </summary>
@@ -216,10 +215,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="count"> The number of worker VMs. </param>
         /// <param name="encryptionAtHost"> Whether master virtual machines are encrypted at host. </param>
         /// <param name="diskEncryptionSetId"> The resource ID of an associated DiskEncryptionSet, if applicable. </param>
-        /// <returns> A new <see cref="Models.OpenShiftWorkerProfile"/> instance for mocking. </returns>
-        public static OpenShiftWorkerProfile OpenShiftWorkerProfile(string name = default, string vmSize = default, int? diskSizeGB = default, ResourceIdentifier subnetId = default, int? count = default, OpenShiftEncryptionAtHost? encryptionAtHost = default, ResourceIdentifier diskEncryptionSetId = default)
+        /// <returns> A new <see cref="Models.WorkerProfile"/> instance for mocking. </returns>
+        public static WorkerProfile WorkerProfile(string name = default, string vmSize = default, int? diskSizeGB = default, string subnetId = default, int? count = default, EncryptionAtHost? encryptionAtHost = default, string diskEncryptionSetId = default)
         {
-            return new OpenShiftWorkerProfile(
+            return new WorkerProfile(
                 name,
                 vmSize,
                 diskSizeGB,
@@ -234,20 +233,20 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="visibility"> API server visibility. </param>
         /// <param name="uri"> The URL to access the cluster API server. </param>
         /// <param name="ip"> The IP of the cluster API server. </param>
-        /// <returns> A new <see cref="Models.OpenShiftApiServerProfile"/> instance for mocking. </returns>
-        public static OpenShiftApiServerProfile OpenShiftApiServerProfile(OpenShiftVisibility? visibility = default, Uri uri = default, IPAddress ip = default)
+        /// <returns> A new <see cref="Models.APIServerProfile"/> instance for mocking. </returns>
+        public static APIServerProfile APIServerProfile(Visibility? visibility = default, string uri = default, string ip = default)
         {
-            return new OpenShiftApiServerProfile(visibility, uri, ip, default);
+            return new APIServerProfile(visibility, uri, ip, default);
         }
 
         /// <summary> IngressProfile represents an ingress profile. </summary>
         /// <param name="name"> The ingress profile name. </param>
         /// <param name="visibility"> Ingress visibility. </param>
         /// <param name="ip"> The IP of the ingress. </param>
-        /// <returns> A new <see cref="Models.OpenShiftIngressProfile"/> instance for mocking. </returns>
-        public static OpenShiftIngressProfile OpenShiftIngressProfile(string name = default, OpenShiftVisibility? visibility = default, IPAddress ip = default)
+        /// <returns> A new <see cref="Models.IngressProfile"/> instance for mocking. </returns>
+        public static IngressProfile IngressProfile(string name = default, Visibility? visibility = default, string ip = default)
         {
-            return new OpenShiftIngressProfile(name, visibility, ip, default);
+            return new IngressProfile(name, visibility, ip, default);
         }
 
         /// <param name="tags"> The resource tags. </param>
@@ -259,27 +258,27 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
         /// <param name="masterProfile"> The cluster master profile. </param>
         /// <param name="workerProfiles"> The cluster worker profiles. </param>
         /// <param name="workerProfilesStatus"> The cluster worker profiles status. </param>
-        /// <param name="apiServerProfile"> The cluster API server profile. </param>
+        /// <param name="apiserverProfile"> The cluster API server profile. </param>
         /// <param name="ingressProfiles"> The cluster ingress profiles. </param>
         /// <param name="consoleUri"> The URL to access the cluster console. </param>
         /// <param name="identity"> Identity stores information about the cluster MSI(s) in a workload identity cluster. </param>
         /// <returns> A new <see cref="Models.OpenShiftClusterPatch"/> instance for mocking. </returns>
-        public static OpenShiftClusterPatch OpenShiftClusterPatch(IDictionary<string, string> tags = default, OpenShiftClusterProvisioningState? provisioningState = default, OpenShiftClusterProfile clusterProfile = default, OpenShiftServicePrincipalProfile servicePrincipalProfile = default, OpenShiftPlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default, OpenShiftNetworkProfile networkProfile = default, OpenShiftMasterProfile masterProfile = default, IEnumerable<OpenShiftWorkerProfile> workerProfiles = default, IEnumerable<OpenShiftWorkerProfile> workerProfilesStatus = default, OpenShiftApiServerProfile apiServerProfile = default, IEnumerable<OpenShiftIngressProfile> ingressProfiles = default, Uri consoleUri = default, ManagedServiceIdentity identity = default)
+        public static OpenShiftClusterPatch OpenShiftClusterPatch(IDictionary<string, string> tags = default, ProvisioningState? provisioningState = default, ClusterProfile clusterProfile = default, ServicePrincipalProfile servicePrincipalProfile = default, PlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default, NetworkProfile networkProfile = default, MasterProfile masterProfile = default, IEnumerable<WorkerProfile> workerProfiles = default, IEnumerable<WorkerProfile> workerProfilesStatus = default, APIServerProfile apiserverProfile = default, IEnumerable<IngressProfile> ingressProfiles = default, string consoleUri = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new OpenShiftClusterPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null && clusterProfile is null && consoleUri is null && servicePrincipalProfile is null && platformWorkloadIdentityProfile is null && networkProfile is null && masterProfile is null && workerProfiles is null && workerProfilesStatus is null && apiServerProfile is null && ingressProfiles is null ? default : new OpenShiftClusterProperties(
+            return new OpenShiftClusterPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null && clusterProfile is null && consoleUri is null && servicePrincipalProfile is null && platformWorkloadIdentityProfile is null && networkProfile is null && masterProfile is null && workerProfiles is null && workerProfilesStatus is null && apiserverProfile is null && ingressProfiles is null ? default : new OpenShiftClusterProperties(
                 provisioningState,
                 clusterProfile,
-                consoleUri is null ? default : new OpenShiftConsoleProfile(consoleUri, default),
+                consoleUri is null ? default : new ConsoleProfile(consoleUri, default),
                 servicePrincipalProfile,
                 platformWorkloadIdentityProfile,
                 networkProfile,
                 masterProfile,
-                (workerProfiles ?? new ChangeTrackingList<OpenShiftWorkerProfile>()).ToList(),
-                (workerProfilesStatus ?? new ChangeTrackingList<OpenShiftWorkerProfile>()).ToList(),
-                apiServerProfile,
-                (ingressProfiles ?? new ChangeTrackingList<OpenShiftIngressProfile>()).ToList(),
+                (workerProfiles ?? new ChangeTrackingList<WorkerProfile>()).ToList(),
+                (workerProfilesStatus ?? new ChangeTrackingList<WorkerProfile>()).ToList(),
+                apiserverProfile,
+                (ingressProfiles ?? new ChangeTrackingList<IngressProfile>()).ToList(),
                 default), identity, default);
         }
 

@@ -56,11 +56,11 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentThread> CreateThread(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual Response<AgentThread> CreateThread(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             CreateThreadContent spreadModel = new CreateThreadContent(messages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(), toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = CreateThread(spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentThread)result, result);
+            return Response.FromValue((AgentThread)result, result);
         }
 
         /// <summary> Creates a new thread. Threads contain messages and can be run by agents. </summary>
@@ -73,11 +73,11 @@ namespace Azure.AI.Agents.Persistent
         /// <param name="metadata"> A set of up to 16 key/value pairs that can be attached to an object, used for storing additional information about that object in a structured format. Keys may be up to 64 characters in length and values may be up to 512 characters in length. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentThread>> CreateThreadAsync(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AgentThread>> CreateThreadAsync(IEnumerable<ThreadMessageOptions> messages = default, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             CreateThreadContent spreadModel = new CreateThreadContent(messages?.ToList() as IList<ThreadMessageOptions> ?? new ChangeTrackingList<ThreadMessageOptions>(), toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = await CreateThreadAsync(spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentThread)result, result);
+            return Response.FromValue((AgentThread)result, result);
         }
 
         /// <summary>
@@ -150,12 +150,12 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentThread> GetThread(string threadId, CancellationToken cancellationToken = default)
+        public virtual Response<AgentThread> GetThread(string threadId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
             Response result = GetThread(threadId, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentThread)result, result);
+            return Response.FromValue((AgentThread)result, result);
         }
 
         /// <summary> Gets information about an existing thread. </summary>
@@ -164,12 +164,12 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentThread>> GetThreadAsync(string threadId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AgentThread>> GetThreadAsync(string threadId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
             Response result = await GetThreadAsync(threadId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentThread)result, result);
+            return Response.FromValue((AgentThread)result, result);
         }
 
         /// <summary>
@@ -252,13 +252,13 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<PersistentAgentThread> UpdateThread(string threadId, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual Response<AgentThread> UpdateThread(string threadId, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
             UpdateThreadContent spreadModel = new UpdateThreadContent(toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = UpdateThread(threadId, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((PersistentAgentThread)result, result);
+            return Response.FromValue((AgentThread)result, result);
         }
 
         /// <summary> Modifies an existing thread. </summary>
@@ -273,13 +273,13 @@ namespace Azure.AI.Agents.Persistent
         /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<PersistentAgentThread>> UpdateThreadAsync(string threadId, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AgentThread>> UpdateThreadAsync(string threadId, ToolResources toolResources = default, IDictionary<string, string> metadata = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
 
             UpdateThreadContent spreadModel = new UpdateThreadContent(toolResources, metadata ?? new ChangeTrackingDictionary<string, string>(), default);
             Response result = await UpdateThreadAsync(threadId, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((PersistentAgentThread)result, result);
+            return Response.FromValue((AgentThread)result, result);
         }
 
         /// <summary>
@@ -292,15 +292,19 @@ namespace Azure.AI.Agents.Persistent
         /// </summary>
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response InternalDeleteThread(string threadId, RequestContext context)
+        public virtual Response DeleteThread(string threadId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("Threads.InternalDeleteThread");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("Threads.DeleteThread");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteThreadRequest(threadId, context);
+                Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+
+                using HttpMessage message = CreateDeleteThreadRequest(threadId, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -320,15 +324,19 @@ namespace Azure.AI.Agents.Persistent
         /// </summary>
         /// <param name="threadId"> Identifier of the thread. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="threadId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="threadId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> InternalDeleteThreadAsync(string threadId, RequestContext context)
+        public virtual async Task<Response> DeleteThreadAsync(string threadId, RequestContext context)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("Threads.InternalDeleteThread");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("Threads.DeleteThread");
             scope.Start();
             try
             {
-                using HttpMessage message = CreateInternalDeleteThreadRequest(threadId, context);
+                Argument.AssertNotNullOrEmpty(threadId, nameof(threadId));
+
+                using HttpMessage message = CreateDeleteThreadRequest(threadId, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -336,26 +344,6 @@ namespace Azure.AI.Agents.Persistent
                 scope.Failed(e);
                 throw;
             }
-        }
-
-        /// <summary> Deletes an existing thread. </summary>
-        /// <param name="threadId"> Identifier of the thread. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<ThreadDeletionStatus> InternalDeleteThread(string threadId, CancellationToken cancellationToken = default)
-        {
-            Response result = InternalDeleteThread(threadId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ThreadDeletionStatus)result, result);
-        }
-
-        /// <summary> Deletes an existing thread. </summary>
-        /// <param name="threadId"> Identifier of the thread. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<ThreadDeletionStatus>> InternalDeleteThreadAsync(string threadId, CancellationToken cancellationToken = default)
-        {
-            Response result = await InternalDeleteThreadAsync(threadId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ThreadDeletionStatus)result, result);
         }
     }
 }

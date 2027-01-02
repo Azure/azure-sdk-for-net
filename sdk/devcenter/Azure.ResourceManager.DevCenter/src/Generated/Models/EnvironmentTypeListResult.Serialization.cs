@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterEnvironmentTypeData item in Value)
+                foreach (EnvironmentTypeData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterEnvironmentTypeData> value = default;
+            IReadOnlyList<EnvironmentTypeData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterEnvironmentTypeData> array = new List<DevCenterEnvironmentTypeData>();
+                    List<EnvironmentTypeData> array = new List<EnvironmentTypeData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterEnvironmentTypeData.DeserializeDevCenterEnvironmentTypeData(item, options));
+                        array.Add(EnvironmentTypeData.DeserializeEnvironmentTypeData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EnvironmentTypeListResult(value ?? new ChangeTrackingList<DevCenterEnvironmentTypeData>(), nextLink, additionalBinaryDataProperties);
+            return new EnvironmentTypeListResult(value ?? new ChangeTrackingList<EnvironmentTypeData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

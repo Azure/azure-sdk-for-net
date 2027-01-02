@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Nginx.Models
                 return null;
             }
             int? capacity = default;
-            NginxDeploymentAutoScaleSettings autoScaleSettings = default;
+            NginxDeploymentScalingPropertiesAutoScaleSettings autoScaleSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.Nginx.Models
                     {
                         continue;
                     }
-                    autoScaleSettings = NginxDeploymentAutoScaleSettings.DeserializeNginxDeploymentAutoScaleSettings(prop.Value, options);
+                    autoScaleSettings = NginxDeploymentScalingPropertiesAutoScaleSettings.DeserializeNginxDeploymentScalingPropertiesAutoScaleSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

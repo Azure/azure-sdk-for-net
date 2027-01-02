@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("catalogItemSyncTypes"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterCatalogItemType item in CatalogItemSyncTypes)
+                foreach (CatalogItemType item in CatalogItemSyncTypes)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IList<DevCenterCatalogItemType> catalogItemSyncTypes = default;
+            IList<CatalogItemType> catalogItemSyncTypes = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterCatalogItemType> array = new List<DevCenterCatalogItemType>();
+                    List<CatalogItemType> array = new List<CatalogItemType>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new DevCenterCatalogItemType(item.GetString()));
+                        array.Add(new CatalogItemType(item.GetString()));
                     }
                     catalogItemSyncTypes = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProjectCatalogSettings(catalogItemSyncTypes ?? new ChangeTrackingList<DevCenterCatalogItemType>(), additionalBinaryDataProperties);
+            return new ProjectCatalogSettings(catalogItemSyncTypes ?? new ChangeTrackingList<CatalogItemType>(), additionalBinaryDataProperties);
         }
     }
 }

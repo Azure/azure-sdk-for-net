@@ -15,7 +15,7 @@ using Azure.Monitor.Query.Logs;
 namespace Azure.Monitor.Query.Logs.Models
 {
     /// <summary> An array of requests. </summary>
-    internal partial class BatchContent : IJsonModel<BatchContent>
+    public partial class BatchContent : IJsonModel<BatchContent>
     {
         /// <summary> Initializes a new instance of <see cref="BatchContent"/> for deserialization. </summary>
         internal BatchContent()

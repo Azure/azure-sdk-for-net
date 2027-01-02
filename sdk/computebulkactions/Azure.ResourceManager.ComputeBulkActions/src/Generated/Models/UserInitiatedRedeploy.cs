@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="UserInitiatedRedeploy"/>. </summary>
-        /// <param name="isRedeployAutomaticallyApproved"> Specifies Redeploy Scheduled Event related configurations. </param>
+        /// <param name="automaticallyApprove"> Specifies Redeploy Scheduled Event related configurations. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UserInitiatedRedeploy(bool? isRedeployAutomaticallyApproved, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UserInitiatedRedeploy(bool? automaticallyApprove, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsRedeployAutomaticallyApproved = isRedeployAutomaticallyApproved;
+            AutomaticallyApprove = automaticallyApprove;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies Redeploy Scheduled Event related configurations. </summary>
-        public bool? IsRedeployAutomaticallyApproved { get; set; }
+        public bool? AutomaticallyApprove { get; set; }
     }
 }

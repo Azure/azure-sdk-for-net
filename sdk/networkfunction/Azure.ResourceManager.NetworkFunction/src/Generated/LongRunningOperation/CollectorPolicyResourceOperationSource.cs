@@ -12,7 +12,7 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 
-namespace Azure.ResourceManager.NetworkFunction
+namespace Azure.ResourceManager._NetworkFunction
 {
     /// <summary></summary>
     internal partial class CollectorPolicyResourceOperationSource : IOperationSource<CollectorPolicyResource>

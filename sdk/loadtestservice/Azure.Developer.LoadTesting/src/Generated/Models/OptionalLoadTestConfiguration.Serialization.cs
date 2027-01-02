@@ -73,10 +73,10 @@ namespace Azure.Developer.LoadTesting
             {
                 throw new FormatException($"The model {nameof(OptionalLoadTestConfiguration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(EndpointUri))
+            if (Optional.IsDefined(EndpointUrl))
             {
                 writer.WritePropertyName("endpointUrl"u8);
-                writer.WriteStringValue(EndpointUri.AbsoluteUri);
+                writer.WriteStringValue(EndpointUrl);
             }
             if (Optional.IsDefined(RequestsPerSecond))
             {
@@ -145,7 +145,7 @@ namespace Azure.Developer.LoadTesting
             {
                 return null;
             }
-            Uri endpointUri = default;
+            string endpointUrl = default;
             int? requestsPerSecond = default;
             int? maxResponseTimeInMs = default;
             int? virtualUsers = default;
@@ -156,11 +156,7 @@ namespace Azure.Developer.LoadTesting
             {
                 if (prop.NameEquals("endpointUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    endpointUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    endpointUrl = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("requestsPerSecond"u8))
@@ -214,7 +210,7 @@ namespace Azure.Developer.LoadTesting
                 }
             }
             return new OptionalLoadTestConfiguration(
-                endpointUri,
+                endpointUrl,
                 requestsPerSecond,
                 maxResponseTimeInMs,
                 virtualUsers,

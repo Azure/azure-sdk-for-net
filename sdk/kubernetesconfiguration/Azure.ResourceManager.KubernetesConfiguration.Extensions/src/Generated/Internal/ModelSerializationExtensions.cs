@@ -16,7 +16,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal static partial class ModelSerializationExtensions
     {
@@ -25,10 +25,6 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         {
             MaxDepth = 256
         };
-        /// <summary> The wire v3 options for model serialization. </summary>
-        internal static readonly ModelReaderWriterOptions WireV3Options = new ModelReaderWriterOptions("W|v3");
-        /// <summary> The JSON v3 options for model serialization. </summary>
-        internal static readonly ModelReaderWriterOptions JsonV3Options = new ModelReaderWriterOptions("J|v3");
 
         public static object GetObject(this JsonElement element)
         {
@@ -191,8 +187,8 @@ namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
         public static void WriteBase64UrlStringValue(this Utf8JsonWriter writer, ReadOnlySpan<byte> source)
         {
             byte[] encoded = new byte[Base64.GetMaxEncodedToUtf8Length(source.Length)];
-            OperationStatus status = Base64.EncodeToUtf8(source, encoded, out int bytesConsumed, out int bytesWritten);
-            if (status != OperationStatus.Done || bytesConsumed != source.Length)
+            System.Buffers.OperationStatus status = Base64.EncodeToUtf8(source, encoded, out int bytesConsumed, out int bytesWritten);
+            if (status != System.Buffers.OperationStatus.Done || bytesConsumed != source.Length)
             {
                 throw new InvalidOperationException("Base64Url encoding did not complete.");
             }

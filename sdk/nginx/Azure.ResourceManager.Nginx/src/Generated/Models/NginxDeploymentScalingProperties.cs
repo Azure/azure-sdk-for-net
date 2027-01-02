@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="capacity"></param>
         /// <param name="autoScaleSettings"> The settings for enabling automatic scaling of the deployment. If this field is specified, 'scale.capacity' must be empty. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NginxDeploymentScalingProperties(int? capacity, NginxDeploymentAutoScaleSettings autoScaleSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NginxDeploymentScalingProperties(int? capacity, NginxDeploymentScalingPropertiesAutoScaleSettings autoScaleSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Capacity = capacity;
             AutoScaleSettings = autoScaleSettings;
@@ -36,16 +36,16 @@ namespace Azure.ResourceManager.Nginx.Models
         public int? Capacity { get; set; }
 
         /// <summary> The settings for enabling automatic scaling of the deployment. If this field is specified, 'scale.capacity' must be empty. </summary>
-        internal NginxDeploymentAutoScaleSettings AutoScaleSettings { get; set; }
+        internal NginxDeploymentScalingPropertiesAutoScaleSettings AutoScaleSettings { get; set; }
 
         /// <summary> Gets the Profiles. </summary>
-        public IList<NginxScaleProfile> Profiles
+        public IList<ScaleProfile> Profiles
         {
             get
             {
                 if (AutoScaleSettings is null)
                 {
-                    AutoScaleSettings = new NginxDeploymentAutoScaleSettings();
+                    AutoScaleSettings = new NginxDeploymentScalingPropertiesAutoScaleSettings();
                 }
                 return AutoScaleSettings.Profiles;
             }

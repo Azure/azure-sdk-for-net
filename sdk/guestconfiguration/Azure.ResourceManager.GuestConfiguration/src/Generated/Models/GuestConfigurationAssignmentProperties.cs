@@ -19,8 +19,10 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
         private string _targetResourceId;
         private bool _targetResourceIdIsDefined;
-        private DateTimeOffset? _lastComplianceStatusCheckedOn;
-        private bool _lastComplianceStatusCheckedOnIsDefined;
+        private DateTimeOffset? _lastComplianceStatusChecked;
+        private bool _lastComplianceStatusCheckedIsDefined;
+        private ResourceIdentifier _latestReportId;
+        private bool _latestReportIdIsDefined;
         private string _parameterHash;
         private bool _parameterHashIsDefined;
         private string _assignmentHash;
@@ -33,14 +35,14 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <summary> Initializes a new instance of <see cref="GuestConfigurationAssignmentProperties"/>. </summary>
         public GuestConfigurationAssignmentProperties()
         {
-            VmssVmList = new ChangeTrackingList<GuestConfigurationVmssVmInfo>();
+            VmssVMList = new ChangeTrackingList<VMSSVMInfo>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GuestConfigurationAssignmentProperties"/>. </summary>
         /// <param name="targetResourceId"> VM resource Id. </param>
         /// <param name="guestConfiguration"> The guest configuration to assign. </param>
         /// <param name="complianceStatus"> A value indicating compliance status of the machine for the assigned guest configuration. </param>
-        /// <param name="lastComplianceStatusCheckedOn"> Date and time when last compliance status was checked. </param>
+        /// <param name="lastComplianceStatusChecked"> Date and time when last compliance status was checked. </param>
         /// <param name="latestReportId"> Id of the latest report for the guest configuration assignment. </param>
         /// <param name="parameterHash"> parameter hash for the guest configuration assignment. </param>
         /// <param name="latestAssignmentReport"> Last reported guest configuration assignment report. </param>
@@ -48,22 +50,22 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
         /// <param name="assignmentHash"> Combined hash of the configuration package and parameters. </param>
         /// <param name="provisioningState"> The provisioning state, which only appears in the response. </param>
         /// <param name="resourceType"> Type of the resource - VMSS / VM. </param>
-        /// <param name="vmssVmList"> The list of VM Compliance data for VMSS. </param>
+        /// <param name="vmssVMList"> The list of VM Compliance data for VMSS. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GuestConfigurationAssignmentProperties(string targetResourceId, GuestConfigurationNavigation guestConfiguration, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus, DateTimeOffset? lastComplianceStatusCheckedOn, ResourceIdentifier latestReportId, string parameterHash, GuestConfigurationAssignmentReportInfo latestAssignmentReport, string context, string assignmentHash, GuestConfigurationProvisioningState? provisioningState, string resourceType, IList<GuestConfigurationVmssVmInfo> vmssVmList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GuestConfigurationAssignmentProperties(string targetResourceId, GuestConfigurationNavigation guestConfiguration, AssignedGuestConfigurationMachineComplianceStatus? complianceStatus, DateTimeOffset? lastComplianceStatusChecked, ResourceIdentifier latestReportId, string parameterHash, GuestConfigurationAssignmentReportInfo latestAssignmentReport, string context, string assignmentHash, GuestConfigurationProvisioningState? provisioningState, string resourceType, IList<VMSSVMInfo> vmssVMList, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             _targetResourceId = targetResourceId;
             GuestConfiguration = guestConfiguration;
             ComplianceStatus = complianceStatus;
-            _lastComplianceStatusCheckedOn = lastComplianceStatusCheckedOn;
-            LatestReportId = latestReportId;
+            _lastComplianceStatusChecked = lastComplianceStatusChecked;
+            _latestReportId = latestReportId;
             _parameterHash = parameterHash;
             LatestAssignmentReport = latestAssignmentReport;
             Context = context;
             _assignmentHash = assignmentHash;
             _provisioningState = provisioningState;
             _resourceType = resourceType;
-            VmssVmList = vmssVmList;
+            VmssVMList = vmssVMList;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -87,17 +89,23 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
 
         /// <summary> Date and time when last compliance status was checked. </summary>
         [WirePath("lastComplianceStatusChecked")]
-        public DateTimeOffset? LastComplianceStatusCheckedOn
+        public DateTimeOffset? LastComplianceStatusChecked
         {
             get
             {
-                return _lastComplianceStatusCheckedOn;
+                return _lastComplianceStatusChecked;
             }
         }
 
         /// <summary> Id of the latest report for the guest configuration assignment. </summary>
         [WirePath("latestReportId")]
-        public ResourceIdentifier LatestReportId { get; }
+        public ResourceIdentifier LatestReportId
+        {
+            get
+            {
+                return _latestReportId;
+            }
+        }
 
         /// <summary> parameter hash for the guest configuration assignment. </summary>
         [WirePath("parameterHash")]
@@ -146,5 +154,9 @@ namespace Azure.ResourceManager.GuestConfiguration.Models
                 return _resourceType;
             }
         }
+
+        /// <summary> The list of VM Compliance data for VMSS. </summary>
+        [WirePath("vmssVMList")]
+        public IList<VMSSVMInfo> VmssVMList { get; }
     }
 }

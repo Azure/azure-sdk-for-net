@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Maps;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> The SKU of the Maps Account. </summary>
     public partial class MapsSku : IJsonModel<MapsSku>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Maps.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMapsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_MapsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(MapsSku)} does not support writing '{options.Format}' format.");
             }
@@ -128,14 +128,14 @@ namespace Azure.ResourceManager.Maps.Models
             {
                 return null;
             }
-            MapsSkuName name = default;
+            Name name = default;
             string tier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    name = new MapsSkuName(prop.Value.GetString());
+                    name = new Name(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("tier"u8))

@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
             {
                 return null;
             }
-            DependencyMapProcessNameFilter processNameFilter = default;
+            ProcessNameFilter processNameFilter = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
                     {
                         continue;
                     }
-                    processNameFilter = DependencyMapProcessNameFilter.DeserializeDependencyMapProcessNameFilter(prop.Value, options);
+                    processNameFilter = ProcessNameFilter.DeserializeProcessNameFilter(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

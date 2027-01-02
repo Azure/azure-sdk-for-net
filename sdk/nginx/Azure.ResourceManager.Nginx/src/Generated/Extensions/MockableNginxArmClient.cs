@@ -26,12 +26,12 @@ namespace Azure.ResourceManager.Nginx.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="NginxDeploymentApiKeyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NginxDeploymentApiKeyResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="NginxDeploymentApiKeyResource"/> object. </returns>
-        public virtual NginxDeploymentApiKeyResource GetNginxDeploymentApiKeyResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NginxDeploymentApiKeyResponseResource"/> object. </returns>
+        public virtual NginxDeploymentApiKeyResponseResource GetNginxDeploymentApiKeyResponseResource(ResourceIdentifier id)
         {
-            return new NginxDeploymentApiKeyResource(Client, id);
+            return new NginxDeploymentApiKeyResponseResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="NginxDeploymentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -50,12 +50,12 @@ namespace Azure.ResourceManager.Nginx.Mocking
             return new NginxCertificateResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="NginxConfigurationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NginxConfigurationResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="NginxConfigurationResource"/> object. </returns>
-        public virtual NginxConfigurationResource GetNginxConfigurationResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NginxConfigurationResponseResource"/> object. </returns>
+        public virtual NginxConfigurationResponseResource GetNginxConfigurationResponseResource(ResourceIdentifier id)
         {
-            return new NginxConfigurationResource(Client, id);
+            return new NginxConfigurationResponseResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="NginxDeploymentWafPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>

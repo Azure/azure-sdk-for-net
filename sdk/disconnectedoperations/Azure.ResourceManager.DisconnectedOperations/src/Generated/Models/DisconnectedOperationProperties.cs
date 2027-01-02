@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The disconnected operation properties. </summary>
     public partial class DisconnectedOperationProperties
@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
 
         /// <summary> Initializes a new instance of <see cref="DisconnectedOperationProperties"/>. </summary>
         /// <param name="connectionIntent"> The connection intent. </param>
-        public DisconnectedOperationProperties(DisconnectedOperationsConnectionIntent connectionIntent)
+        public DisconnectedOperationProperties(ConnectionIntent connectionIntent)
         {
             ConnectionIntent = connectionIntent;
         }
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         /// <param name="billingConfiguration"> The billing configuration. </param>
         /// <param name="benefitPlans"> The benefit plans. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DisconnectedOperationProperties(DisconnectedOperationsResourceProvisioningState? provisioningState, string stampId, DisconnectedOperationsBillingModel billingModel, DisconnectedOperationsConnectionIntent connectionIntent, DisconnectedOperationsConnectionStatus? connectionStatus, DisconnectedOperationsRegistrationStatus? registrationStatus, string deviceVersion, DisconnectedOperationsBillingConfiguration billingConfiguration, DisconnectedOperationsBenefitPlans benefitPlans, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DisconnectedOperationProperties(ResourceProvisioningState? provisioningState, string stampId, BillingModel billingModel, ConnectionIntent connectionIntent, ConnectionStatus? connectionStatus, RegistrationStatus? registrationStatus, string deviceVersion, BillingConfiguration billingConfiguration, BenefitPlans benefitPlans, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             StampId = stampId;
@@ -49,30 +49,30 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
         }
 
         /// <summary> The resource provisioning state. </summary>
-        public DisconnectedOperationsResourceProvisioningState? ProvisioningState { get; }
+        public ResourceProvisioningState? ProvisioningState { get; }
 
         /// <summary> The unique GUID of the stamp. </summary>
         public string StampId { get; }
 
         /// <summary> The billing model. </summary>
-        public DisconnectedOperationsBillingModel BillingModel { get; }
+        public BillingModel BillingModel { get; }
 
         /// <summary> The connection intent. </summary>
-        public DisconnectedOperationsConnectionIntent ConnectionIntent { get; set; }
+        public ConnectionIntent ConnectionIntent { get; set; }
 
         /// <summary> The connection status. </summary>
-        public DisconnectedOperationsConnectionStatus? ConnectionStatus { get; }
+        public ConnectionStatus? ConnectionStatus { get; }
 
         /// <summary> The registration intent. </summary>
-        public DisconnectedOperationsRegistrationStatus? RegistrationStatus { get; set; }
+        public RegistrationStatus? RegistrationStatus { get; set; }
 
         /// <summary> The device version. </summary>
         public string DeviceVersion { get; set; }
 
         /// <summary> The billing configuration. </summary>
-        public DisconnectedOperationsBillingConfiguration BillingConfiguration { get; set; }
+        public BillingConfiguration BillingConfiguration { get; set; }
 
         /// <summary> The benefit plans. </summary>
-        public DisconnectedOperationsBenefitPlans BenefitPlans { get; set; }
+        public BenefitPlans BenefitPlans { get; set; }
     }
 }

@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
     public partial class AzureOperatorNexusNetworkFunctionTemplate : VirtualNetworkFunctionTemplate
     {
         /// <summary> Initializes a new instance of <see cref="AzureOperatorNexusNetworkFunctionTemplate"/>. </summary>
-        public AzureOperatorNexusNetworkFunctionTemplate() : base(VirtualNetworkFunctionNfviType.AzureOperatorNexus)
+        public AzureOperatorNexusNetworkFunctionTemplate() : base(VirtualNetworkFunctionNFVIType.AzureOperatorNexus)
         {
             NetworkFunctionApplications = new ChangeTrackingList<AzureOperatorNexusNetworkFunctionApplication>();
         }
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="nfviType"> The network function type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="networkFunctionApplications"> Network function applications. </param>
-        internal AzureOperatorNexusNetworkFunctionTemplate(VirtualNetworkFunctionNfviType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AzureOperatorNexusNetworkFunctionApplication> networkFunctionApplications) : base(nfviType, additionalBinaryDataProperties)
+        internal AzureOperatorNexusNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType nfviType, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<AzureOperatorNexusNetworkFunctionApplication> networkFunctionApplications) : base(nfviType, additionalBinaryDataProperties)
         {
             NetworkFunctionApplications = networkFunctionApplications;
         }

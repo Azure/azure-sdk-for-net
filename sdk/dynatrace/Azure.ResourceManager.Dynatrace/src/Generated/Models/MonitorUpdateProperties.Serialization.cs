@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
             {
                 return null;
             }
-            DynatraceBillingPlanInfo planData = default;
+            PlanData planData = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.Dynatrace.Models
                     {
                         continue;
                     }
-                    planData = DynatraceBillingPlanInfo.DeserializeDynatraceBillingPlanInfo(prop.Value, options);
+                    planData = PlanData.DeserializePlanData(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("triggerCriteria"u8);
                 writer.WriteStartArray();
-                foreach (SolutionTriggerCriterion item in TriggerCriteria)
+                foreach (TriggerCriterion item in TriggerCriteria)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 writer.WritePropertyName("sections"u8);
                 writer.WriteStartArray();
-                foreach (SelfHelpSection item in Sections)
+                foreach (Section item in Sections)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -177,14 +177,14 @@ namespace Azure.ResourceManager.SelfHelp.Models
             {
                 return null;
             }
-            IList<SolutionTriggerCriterion> triggerCriteria = default;
+            IList<TriggerCriterion> triggerCriteria = default;
             IDictionary<string, string> parameters = default;
             string solutionId = default;
             SolutionProvisioningState? provisioningState = default;
             string title = default;
             string content = default;
-            SolutionReplacementMaps replacementMaps = default;
-            IReadOnlyList<SelfHelpSection> sections = default;
+            ReplacementMaps replacementMaps = default;
+            IReadOnlyList<Section> sections = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -194,10 +194,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SolutionTriggerCriterion> array = new List<SolutionTriggerCriterion>();
+                    List<TriggerCriterion> array = new List<TriggerCriterion>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SolutionTriggerCriterion.DeserializeSolutionTriggerCriterion(item, options));
+                        array.Add(TriggerCriterion.DeserializeTriggerCriterion(item, options));
                     }
                     triggerCriteria = array;
                     continue;
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    replacementMaps = SolutionReplacementMaps.DeserializeSolutionReplacementMaps(prop.Value, options);
+                    replacementMaps = ReplacementMaps.DeserializeReplacementMaps(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sections"u8))
@@ -262,10 +262,10 @@ namespace Azure.ResourceManager.SelfHelp.Models
                     {
                         continue;
                     }
-                    List<SelfHelpSection> array = new List<SelfHelpSection>();
+                    List<Section> array = new List<Section>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SelfHelpSection.DeserializeSelfHelpSection(item, options));
+                        array.Add(Section.DeserializeSection(item, options));
                     }
                     sections = array;
                     continue;
@@ -276,14 +276,14 @@ namespace Azure.ResourceManager.SelfHelp.Models
                 }
             }
             return new SolutionResourceProperties(
-                triggerCriteria ?? new ChangeTrackingList<SolutionTriggerCriterion>(),
+                triggerCriteria ?? new ChangeTrackingList<TriggerCriterion>(),
                 parameters ?? new ChangeTrackingDictionary<string, string>(),
                 solutionId,
                 provisioningState,
                 title,
                 content,
                 replacementMaps,
-                sections ?? new ChangeTrackingList<SelfHelpSection>(),
+                sections ?? new ChangeTrackingList<Section>(),
                 additionalBinaryDataProperties);
         }
     }

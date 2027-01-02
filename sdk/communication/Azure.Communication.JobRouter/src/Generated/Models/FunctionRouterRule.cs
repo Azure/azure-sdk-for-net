@@ -14,7 +14,7 @@ namespace Azure.Communication.JobRouter
     public partial class FunctionRouterRule : RouterRule
     {
         /// <summary> Initializes a new instance of <see cref="FunctionRouterRule"/>. </summary>
-        internal FunctionRouterRule() : base(RouterRuleKind.Function)
+        public FunctionRouterRule() : base(RouterRuleKind.Function)
         {
         }
 
@@ -30,6 +30,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> URL for Azure Function. </summary>
-        public Uri FunctionUri { get; }
+        public Uri FunctionUri { get; set; }
     }
 }

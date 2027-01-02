@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.Grafana.Models
                 writer.WriteObjectValue(PrivateEndpoint, options);
             }
             writer.WritePropertyName("privateLinkServiceConnectionState"u8);
-            writer.WriteObjectValue(ConnectionState, options);
+            writer.WriteObjectValue(PrivateLinkServiceConnectionState, options);
             if (Optional.IsCollectionDefined(GroupIds))
             {
                 writer.WritePropertyName("groupIds"u8);
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Grafana.Models
                 return null;
             }
             PrivateEndpoint privateEndpoint = default;
-            GrafanaPrivateLinkServiceConnectionState connectionState = default;
+            GrafanaPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default;
             IList<string> groupIds = default;
             GrafanaPrivateEndpointConnectionProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.Grafana.Models
                 }
                 if (prop.NameEquals("privateLinkServiceConnectionState"u8))
                 {
-                    connectionState = GrafanaPrivateLinkServiceConnectionState.DeserializeGrafanaPrivateLinkServiceConnectionState(prop.Value, options);
+                    privateLinkServiceConnectionState = GrafanaPrivateLinkServiceConnectionState.DeserializeGrafanaPrivateLinkServiceConnectionState(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("groupIds"u8))
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PrivateEndpointConnectionProperties(privateEndpoint, connectionState, groupIds ?? new ChangeTrackingList<string>(), provisioningState, additionalBinaryDataProperties);
+            return new PrivateEndpointConnectionProperties(privateEndpoint, privateLinkServiceConnectionState, groupIds ?? new ChangeTrackingList<string>(), provisioningState, additionalBinaryDataProperties);
         }
     }
 }

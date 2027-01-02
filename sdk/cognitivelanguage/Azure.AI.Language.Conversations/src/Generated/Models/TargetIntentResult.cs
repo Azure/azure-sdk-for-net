@@ -21,23 +21,23 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Initializes a new instance of <see cref="TargetIntentResult"/>. </summary>
         /// <param name="targetProjectKind"> This is the base class of an intent prediction. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
-        private protected TargetIntentResult(TargetProjectKind targetProjectKind, double confidence)
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        private protected TargetIntentResult(TargetProjectKind targetProjectKind, double confidenceScore)
         {
             TargetProjectKind = targetProjectKind;
-            Confidence = confidence;
+            ConfidenceScore = confidenceScore;
         }
 
         /// <summary> Initializes a new instance of <see cref="TargetIntentResult"/>. </summary>
         /// <param name="targetProjectKind"> This is the base class of an intent prediction. </param>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TargetIntentResult(TargetProjectKind targetProjectKind, string apiVersion, double confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TargetIntentResult(TargetProjectKind targetProjectKind, string apiVersion, double confidenceScore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TargetProjectKind = targetProjectKind;
             ApiVersion = apiVersion;
-            Confidence = confidence;
+            ConfidenceScore = confidenceScore;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -48,6 +48,6 @@ namespace Azure.AI.Language.Conversations.Models
         public string ApiVersion { get; }
 
         /// <summary> The prediction score and it ranges from 0.0 to 1.0. </summary>
-        public double Confidence { get; }
+        public double ConfidenceScore { get; }
     }
 }

@@ -12,7 +12,7 @@ using Azure.ResourceManager.CostManagement;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Result of listing exports. It contains a list of available exports in the scope provided. </summary>
-    internal partial class ExportListResult
+    public partial class ExportListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> Initializes a new instance of <see cref="ExportListResult"/>. </summary>
         internal ExportListResult()
         {
-            Value = new ChangeTrackingList<CostManagementExportData>();
+            Value = new ChangeTrackingList<ExportData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ExportListResult"/>. </summary>
         /// <param name="value"> The list of exports. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExportListResult(IReadOnlyList<CostManagementExportData> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExportListResult(IReadOnlyList<ExportData> value, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The list of exports. </summary>
-        public IReadOnlyList<CostManagementExportData> Value { get; }
+        public IReadOnlyList<ExportData> Value { get; }
     }
 }

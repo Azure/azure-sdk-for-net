@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             if (Optional.IsDefined(DenySettings))
             {
                 writer.WritePropertyName("denySettings"u8);
-                writer.WriteObjectValue(DenySettings, options);
+                writer.WriteObjectValue<DeploymentStackDenySettings>(DenySettings, options);
             }
             if (Optional.IsDefined(DeploymentScope))
             {
@@ -106,7 +106,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 foreach (var item in Parameters)
                 {
                     writer.WritePropertyName(item.Key);
-                    writer.WriteObjectValue(item.Value, options);
+                    writer.WriteObjectValue<DeploymentParameterItem>(item.Value, options);
                 }
                 writer.WriteEndObject();
             }
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 writer.WriteStartArray();
                 foreach (DeploymentStackResourceReference item in ValidatedResources)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DeploymentStackResourceReference>(item, options);
                 }
                 writer.WriteEndArray();
             }

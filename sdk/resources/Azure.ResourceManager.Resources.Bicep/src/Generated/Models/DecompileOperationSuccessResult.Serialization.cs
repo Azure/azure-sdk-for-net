@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.Resources.Bicep.Models
             writer.WriteStartArray();
             foreach (DecompiledFileDefinition item in Files)
             {
-                writer.WriteObjectValue(item, options);
+                writer.WriteObjectValue<DecompiledFileDefinition>(item, options);
             }
             writer.WriteEndArray();
             writer.WritePropertyName("entryPoint"u8);

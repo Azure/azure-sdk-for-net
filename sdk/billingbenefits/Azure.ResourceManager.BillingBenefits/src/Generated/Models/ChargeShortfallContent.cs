@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Shortfall amount with grain. </summary>
-        public BillingBenefitsCommitment Charge
+        public Commitment Charge
         {
             get
             {

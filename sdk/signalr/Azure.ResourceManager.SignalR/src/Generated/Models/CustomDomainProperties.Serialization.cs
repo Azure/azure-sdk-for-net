@@ -130,7 +130,7 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            SignalRProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string domainName = default;
             ResourceReference customCertificate = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    provisioningState = new SignalRProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("domainName"u8))

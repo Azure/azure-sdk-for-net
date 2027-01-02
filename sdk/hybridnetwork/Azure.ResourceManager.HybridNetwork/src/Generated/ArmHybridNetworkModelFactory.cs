@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Azure;
 using Azure.Core;
 using Azure.ResourceManager.HybridNetwork;
 using Azure.ResourceManager.Models;
@@ -28,7 +27,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Configuration group schema properties. </param>
         /// <returns> A new <see cref="HybridNetwork.ConfigurationGroupSchemaData"/> instance for mocking. </returns>
-        public static ConfigurationGroupSchemaData ConfigurationGroupSchemaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfigurationGroupSchemaPropertiesFormat properties = default)
+        public static ConfigurationGroupSchemaData ConfigurationGroupSchemaData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfigurationGroupSchemaPropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -82,7 +81,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="properties"> Publisher properties. </param>
         /// <param name="identity"> The managed identity of the publisher, if configured. </param>
         /// <returns> A new <see cref="HybridNetwork.PublisherData"/> instance for mocking. </returns>
-        public static PublisherData PublisherData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PublisherPropertiesFormat properties = default, ManagedServiceIdentity identity = default)
+        public static PublisherData PublisherData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, PublisherPropertiesFormat properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -116,7 +115,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Hybrid configuration group value properties. </param>
         /// <returns> A new <see cref="HybridNetwork.ConfigurationGroupValueData"/> instance for mocking. </returns>
-        public static ConfigurationGroupValueData ConfigurationGroupValueData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfigurationGroupValuePropertiesFormat properties = default)
+        public static ConfigurationGroupValueData ConfigurationGroupValueData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConfigurationGroupValuePropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -143,7 +142,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="configurationGroupSchemaResourceReference"> The configuration group schema resource reference. </param>
         /// <param name="configurationType"> The value which indicates if configuration values are secrets. </param>
         /// <returns> A new <see cref="Models.ConfigurationGroupValuePropertiesFormat"/> instance for mocking. </returns>
-        public static ConfigurationGroupValuePropertiesFormat ConfigurationGroupValuePropertiesFormat(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string configurationGroupSchemaName = default, AzureLocation? configurationGroupSchemaOfferingLocation = default, DeploymentResourceIdReference configurationGroupSchemaResourceReference = default, string configurationType = default)
+        public static ConfigurationGroupValuePropertiesFormat ConfigurationGroupValuePropertiesFormat(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string configurationGroupSchemaName = default, string configurationGroupSchemaOfferingLocation = default, DeploymentResourceIdReference configurationGroupSchemaResourceReference = default, string configurationType = default)
         {
             return new UnknownConfigurationGroupValuePropertiesFormat(
                 provisioningState,
@@ -170,7 +169,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Secret deployment resource id reference. </summary>
         /// <param name="id"> Resource ID. </param>
         /// <returns> A new <see cref="Models.SecretDeploymentResourceReference"/> instance for mocking. </returns>
-        public static SecretDeploymentResourceReference SecretDeploymentResourceReference(ResourceIdentifier id = default)
+        public static SecretDeploymentResourceReference SecretDeploymentResourceReference(string id = default)
         {
             return new SecretDeploymentResourceReference(IdType.Secret, default, id);
         }
@@ -178,7 +177,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Non secret deployment resource id reference. </summary>
         /// <param name="id"> Resource ID. </param>
         /// <returns> A new <see cref="Models.OpenDeploymentResourceReference"/> instance for mocking. </returns>
-        public static OpenDeploymentResourceReference OpenDeploymentResourceReference(ResourceIdentifier id = default)
+        public static OpenDeploymentResourceReference OpenDeploymentResourceReference(string id = default)
         {
             return new OpenDeploymentResourceReference(IdType.Open, default, id);
         }
@@ -192,7 +191,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="configurationGroupSchemaResourceReference"> The configuration group schema resource reference. </param>
         /// <param name="secretConfigurationValue"> Name and value pairs that define the configuration value secrets. It can be a well formed escaped JSON string. </param>
         /// <returns> A new <see cref="Models.ConfigurationValueWithSecrets"/> instance for mocking. </returns>
-        public static ConfigurationValueWithSecrets ConfigurationValueWithSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string configurationGroupSchemaName = default, AzureLocation? configurationGroupSchemaOfferingLocation = default, DeploymentResourceIdReference configurationGroupSchemaResourceReference = default, string secretConfigurationValue = default)
+        public static ConfigurationValueWithSecrets ConfigurationValueWithSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string configurationGroupSchemaName = default, string configurationGroupSchemaOfferingLocation = default, DeploymentResourceIdReference configurationGroupSchemaResourceReference = default, string secretConfigurationValue = default)
         {
             return new ConfigurationValueWithSecrets(
                 provisioningState,
@@ -215,7 +214,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="configurationGroupSchemaResourceReference"> The configuration group schema resource reference. </param>
         /// <param name="configurationValue"> Name and value pairs that define the configuration value. It can be a well formed escaped JSON string. </param>
         /// <returns> A new <see cref="Models.ConfigurationValueWithoutSecrets"/> instance for mocking. </returns>
-        public static ConfigurationValueWithoutSecrets ConfigurationValueWithoutSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string configurationGroupSchemaName = default, AzureLocation? configurationGroupSchemaOfferingLocation = default, DeploymentResourceIdReference configurationGroupSchemaResourceReference = default, string configurationValue = default)
+        public static ConfigurationValueWithoutSecrets ConfigurationValueWithoutSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string configurationGroupSchemaName = default, string configurationGroupSchemaOfferingLocation = default, DeploymentResourceIdReference configurationGroupSchemaResourceReference = default, string configurationValue = default)
         {
             return new ConfigurationValueWithoutSecrets(
                 provisioningState,
@@ -240,7 +239,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="eTag"> A unique read-only string that changes whenever the resource is updated. </param>
         /// <param name="identity"> The managed identity of the network function. </param>
         /// <returns> A new <see cref="HybridNetwork.NetworkFunctionData"/> instance for mocking. </returns>
-        public static NetworkFunctionData NetworkFunctionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkFunctionPropertiesFormat properties = default, ETag? eTag = default, ManagedServiceIdentity identity = default)
+        public static NetworkFunctionData NetworkFunctionData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkFunctionPropertiesFormat properties = default, string eTag = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -274,7 +273,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="configurationType"> The value which indicates if NF  values are secrets. </param>
         /// <param name="roleOverrideValues"> The role configuration override values from the user. </param>
         /// <returns> A new <see cref="Models.NetworkFunctionPropertiesFormat"/> instance for mocking. </returns>
-        public static NetworkFunctionPropertiesFormat NetworkFunctionPropertiesFormat(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string networkFunctionDefinitionGroupName = default, string networkFunctionDefinitionVersion = default, AzureLocation? networkFunctionDefinitionOfferingLocation = default, DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default, NfviType? nfviType = default, ResourceIdentifier nfviId = default, bool? allowSoftwareUpdate = default, string configurationType = default, IEnumerable<string> roleOverrideValues = default)
+        public static NetworkFunctionPropertiesFormat NetworkFunctionPropertiesFormat(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string networkFunctionDefinitionGroupName = default, string networkFunctionDefinitionVersion = default, string networkFunctionDefinitionOfferingLocation = default, DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default, NfviType? nfviType = default, string nfviId = default, bool? allowSoftwareUpdate = default, string configurationType = default, IEnumerable<string> roleOverrideValues = default)
         {
             roleOverrideValues ??= new ChangeTrackingList<string>();
 
@@ -308,7 +307,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="roleOverrideValues"> The role configuration override values from the user. </param>
         /// <param name="secretDeploymentValues"> The JSON-serialized secret deployment values from the user. This contains secrets like passwords,keys etc. </param>
         /// <returns> A new <see cref="Models.NetworkFunctionValueWithSecrets"/> instance for mocking. </returns>
-        public static NetworkFunctionValueWithSecrets NetworkFunctionValueWithSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string networkFunctionDefinitionGroupName = default, string networkFunctionDefinitionVersion = default, AzureLocation? networkFunctionDefinitionOfferingLocation = default, DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default, NfviType? nfviType = default, ResourceIdentifier nfviId = default, bool? allowSoftwareUpdate = default, IEnumerable<string> roleOverrideValues = default, string secretDeploymentValues = default)
+        public static NetworkFunctionValueWithSecrets NetworkFunctionValueWithSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string networkFunctionDefinitionGroupName = default, string networkFunctionDefinitionVersion = default, string networkFunctionDefinitionOfferingLocation = default, DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default, NfviType? nfviType = default, string nfviId = default, bool? allowSoftwareUpdate = default, IEnumerable<string> roleOverrideValues = default, string secretDeploymentValues = default)
         {
             roleOverrideValues ??= new ChangeTrackingList<string>();
 
@@ -343,7 +342,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="roleOverrideValues"> The role configuration override values from the user. </param>
         /// <param name="deploymentValues"> The JSON-serialized deployment values from the user. </param>
         /// <returns> A new <see cref="Models.NetworkFunctionValueWithoutSecrets"/> instance for mocking. </returns>
-        public static NetworkFunctionValueWithoutSecrets NetworkFunctionValueWithoutSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string networkFunctionDefinitionGroupName = default, string networkFunctionDefinitionVersion = default, AzureLocation? networkFunctionDefinitionOfferingLocation = default, DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default, NfviType? nfviType = default, ResourceIdentifier nfviId = default, bool? allowSoftwareUpdate = default, IEnumerable<string> roleOverrideValues = default, string deploymentValues = default)
+        public static NetworkFunctionValueWithoutSecrets NetworkFunctionValueWithoutSecrets(ProvisioningState? provisioningState = default, string publisherName = default, PublisherScope? publisherScope = default, string networkFunctionDefinitionGroupName = default, string networkFunctionDefinitionVersion = default, string networkFunctionDefinitionOfferingLocation = default, DeploymentResourceIdReference networkFunctionDefinitionVersionResourceReference = default, NfviType? nfviType = default, string nfviId = default, bool? allowSoftwareUpdate = default, IEnumerable<string> roleOverrideValues = default, string deploymentValues = default)
         {
             roleOverrideValues ??= new ChangeTrackingList<string>();
 
@@ -367,10 +366,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Payload for execute request post call. </summary>
         /// <param name="serviceEndpoint"> The endpoint of service to call. </param>
         /// <param name="requestMetadata"> The request metadata. </param>
-        /// <returns> A new <see cref="Models.ExecuteRequestContent"/> instance for mocking. </returns>
-        public static ExecuteRequestContent ExecuteRequestContent(string serviceEndpoint = default, RequestMetadata requestMetadata = default)
+        /// <returns> A new <see cref="Models.ExecuteRequestParameters"/> instance for mocking. </returns>
+        public static ExecuteRequestParameters ExecuteRequestParameters(string serviceEndpoint = default, RequestMetadata requestMetadata = default)
         {
-            return new ExecuteRequestContent(serviceEndpoint, requestMetadata, default);
+            return new ExecuteRequestParameters(serviceEndpoint, requestMetadata, default);
         }
 
         /// <summary> Request metadata of execute request post call payload. </summary>
@@ -391,7 +390,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The component properties. </param>
         /// <returns> A new <see cref="HybridNetwork.ComponentData"/> instance for mocking. </returns>
-        public static ComponentData ComponentData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComponentProperties properties = default)
+        public static ComponentData ComponentData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ComponentProperties properties = default)
         {
             return new ComponentData(
                 id,
@@ -417,7 +416,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="resources"> The resource related to the component resource. </param>
         /// <param name="nextExpectedUpdateOn"> The next expected update of deployment status. </param>
         /// <returns> A new <see cref="Models.DeploymentStatusProperties"/> instance for mocking. </returns>
-        public static DeploymentStatusProperties DeploymentStatusProperties(ComponentStatus? status = default, ComponentKubernetesResources resources = default, DateTimeOffset? nextExpectedUpdateOn = default)
+        public static DeploymentStatusProperties DeploymentStatusProperties(Status? status = default, Resources resources = default, DateTimeOffset? nextExpectedUpdateOn = default)
         {
             return new DeploymentStatusProperties(status, resources, nextExpectedUpdateOn, default);
         }
@@ -428,42 +427,42 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="replicaSets"> Replica sets related to component resource. </param>
         /// <param name="statefulSets"> Stateful sets related to component resource. </param>
         /// <param name="daemonSets"> Daemonsets related to component resource. </param>
-        /// <returns> A new <see cref="Models.ComponentKubernetesResources"/> instance for mocking. </returns>
-        public static ComponentKubernetesResources ComponentKubernetesResources(IEnumerable<KubernetesDeployment> deployments = default, IEnumerable<KubernetesPod> pods = default, IEnumerable<KubernetesReplicaSet> replicaSets = default, IEnumerable<KubernetesStatefulSet> statefulSets = default, IEnumerable<KubernetesDaemonSet> daemonSets = default)
+        /// <returns> A new <see cref="Models.Resources"/> instance for mocking. </returns>
+        public static Resources Resources(IEnumerable<Deployment> deployments = default, IEnumerable<Pod> pods = default, IEnumerable<ReplicaSet> replicaSets = default, IEnumerable<StatefulSet> statefulSets = default, IEnumerable<DaemonSet> daemonSets = default)
         {
-            deployments ??= new ChangeTrackingList<KubernetesDeployment>();
-            pods ??= new ChangeTrackingList<KubernetesPod>();
-            replicaSets ??= new ChangeTrackingList<KubernetesReplicaSet>();
-            statefulSets ??= new ChangeTrackingList<KubernetesStatefulSet>();
-            daemonSets ??= new ChangeTrackingList<KubernetesDaemonSet>();
+            deployments ??= new ChangeTrackingList<Deployment>();
+            pods ??= new ChangeTrackingList<Pod>();
+            replicaSets ??= new ChangeTrackingList<ReplicaSet>();
+            statefulSets ??= new ChangeTrackingList<StatefulSet>();
+            daemonSets ??= new ChangeTrackingList<DaemonSet>();
 
-            return new ComponentKubernetesResources(
-                (deployments ?? new ChangeTrackingList<KubernetesDeployment>()).ToList(),
-                (pods ?? new ChangeTrackingList<KubernetesPod>()).ToList(),
-                (replicaSets ?? new ChangeTrackingList<KubernetesReplicaSet>()).ToList(),
-                (statefulSets ?? new ChangeTrackingList<KubernetesStatefulSet>()).ToList(),
-                (daemonSets ?? new ChangeTrackingList<KubernetesDaemonSet>()).ToList(),
+            return new Resources(
+                (deployments ?? new ChangeTrackingList<Deployment>()).ToList(),
+                (pods ?? new ChangeTrackingList<Pod>()).ToList(),
+                (replicaSets ?? new ChangeTrackingList<ReplicaSet>()).ToList(),
+                (statefulSets ?? new ChangeTrackingList<StatefulSet>()).ToList(),
+                (daemonSets ?? new ChangeTrackingList<DaemonSet>()).ToList(),
                 default);
         }
 
         /// <summary> Helm Deployment status properties. </summary>
         /// <param name="name"> The name of the deployment. </param>
         /// <param name="namespace"> The namespace of the deployment. </param>
-        /// <param name="desiredNumberOfPods"> Desired number of pods. </param>
-        /// <param name="readyNumberOfPods"> Number of ready pods. </param>
-        /// <param name="upToDateNumberOfPods"> Number of upto date pods. </param>
-        /// <param name="availableNumberOfPods"> Number of available pods. </param>
+        /// <param name="desired"> Desired number of pods. </param>
+        /// <param name="ready"> Number of ready pods. </param>
+        /// <param name="upToDate"> Number of upto date pods. </param>
+        /// <param name="available"> Number of available pods. </param>
         /// <param name="createdOn"> Creation Time of deployment. </param>
-        /// <returns> A new <see cref="Models.KubernetesDeployment"/> instance for mocking. </returns>
-        public static KubernetesDeployment KubernetesDeployment(string name = default, string @namespace = default, int? desiredNumberOfPods = default, int? readyNumberOfPods = default, int? upToDateNumberOfPods = default, int? availableNumberOfPods = default, DateTimeOffset? createdOn = default)
+        /// <returns> A new <see cref="Models.Deployment"/> instance for mocking. </returns>
+        public static Deployment Deployment(string name = default, string @namespace = default, int? desired = default, int? ready = default, int? upToDate = default, int? available = default, DateTimeOffset? createdOn = default)
         {
-            return new KubernetesDeployment(
+            return new Deployment(
                 name,
                 @namespace,
-                desiredNumberOfPods,
-                readyNumberOfPods,
-                upToDateNumberOfPods,
-                availableNumberOfPods,
+                desired,
+                ready,
+                upToDate,
+                available,
                 createdOn,
                 default);
         }
@@ -471,21 +470,21 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Helm Pod status properties. </summary>
         /// <param name="name"> The name of the Pod. </param>
         /// <param name="namespace"> The namespace of the Pod. </param>
-        /// <param name="desiredNumberOfContainers"> Desired number of containers. </param>
-        /// <param name="readyNumberOfContainers"> Number of ready containers. </param>
+        /// <param name="desired"> Desired number of containers. </param>
+        /// <param name="ready"> Number of ready containers. </param>
         /// <param name="status"> The status of a pod. </param>
         /// <param name="createdOn"> Creation Time of Pod. </param>
         /// <param name="events"> Last 5 Pod events. </param>
-        /// <returns> A new <see cref="Models.KubernetesPod"/> instance for mocking. </returns>
-        public static KubernetesPod KubernetesPod(string name = default, string @namespace = default, int? desiredNumberOfContainers = default, int? readyNumberOfContainers = default, PodStatus? status = default, DateTimeOffset? createdOn = default, IEnumerable<PodEvent> events = default)
+        /// <returns> A new <see cref="Models.Pod"/> instance for mocking. </returns>
+        public static Pod Pod(string name = default, string @namespace = default, int? desired = default, int? ready = default, PodStatus? status = default, DateTimeOffset? createdOn = default, IEnumerable<PodEvent> events = default)
         {
             events ??= new ChangeTrackingList<PodEvent>();
 
-            return new KubernetesPod(
+            return new Pod(
                 name,
                 @namespace,
-                desiredNumberOfContainers,
-                readyNumberOfContainers,
+                desired,
+                ready,
                 status,
                 createdOn,
                 (events ?? new ChangeTrackingList<PodEvent>()).ToList(),
@@ -493,32 +492,32 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         }
 
         /// <summary> Pod Event  properties. </summary>
-        /// <param name="eventType"> The type of pod event. </param>
+        /// <param name="type"> The type of pod event. </param>
         /// <param name="reason"> Event reason. </param>
         /// <param name="message"> Event message. </param>
         /// <param name="lastSeenOn"> Event Last seen. </param>
         /// <returns> A new <see cref="Models.PodEvent"/> instance for mocking. </returns>
-        public static PodEvent PodEvent(PodEventType? eventType = default, string reason = default, string message = default, DateTimeOffset? lastSeenOn = default)
+        public static PodEvent PodEvent(PodEventType? @type = default, string reason = default, string message = default, DateTimeOffset? lastSeenOn = default)
         {
-            return new PodEvent(eventType, reason, message, lastSeenOn, default);
+            return new PodEvent(@type, reason, message, lastSeenOn, default);
         }
 
         /// <summary> Helm ReplicaSet status properties. </summary>
         /// <param name="name"> The name of the replicaSet. </param>
         /// <param name="namespace"> The namespace of the replicaSet. </param>
-        /// <param name="desiredNumberOfPods"> Desired number of pods. </param>
-        /// <param name="readyNumberOfPods"> Number of ready pods. </param>
-        /// <param name="currentNumberOfPods"> Number of current pods. </param>
+        /// <param name="desired"> Desired number of pods. </param>
+        /// <param name="ready"> Number of ready pods. </param>
+        /// <param name="current"> Number of current pods. </param>
         /// <param name="createdOn"> Creation Time of replicaSet. </param>
-        /// <returns> A new <see cref="Models.KubernetesReplicaSet"/> instance for mocking. </returns>
-        public static KubernetesReplicaSet KubernetesReplicaSet(string name = default, string @namespace = default, int? desiredNumberOfPods = default, int? readyNumberOfPods = default, int? currentNumberOfPods = default, DateTimeOffset? createdOn = default)
+        /// <returns> A new <see cref="Models.ReplicaSet"/> instance for mocking. </returns>
+        public static ReplicaSet ReplicaSet(string name = default, string @namespace = default, int? desired = default, int? ready = default, int? current = default, DateTimeOffset? createdOn = default)
         {
-            return new KubernetesReplicaSet(
+            return new ReplicaSet(
                 name,
                 @namespace,
-                desiredNumberOfPods,
-                readyNumberOfPods,
-                currentNumberOfPods,
+                desired,
+                ready,
+                current,
                 createdOn,
                 default);
         }
@@ -526,17 +525,17 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Helm StatefulSet status properties. </summary>
         /// <param name="name"> The name of the statefulset. </param>
         /// <param name="namespace"> The namespace of the statefulset. </param>
-        /// <param name="desiredNumberOfPods"> Desired number of pods. </param>
-        /// <param name="readyNumberOfPods"> Number of ready pods. </param>
+        /// <param name="desired"> Desired number of pods. </param>
+        /// <param name="ready"> Number of ready pods. </param>
         /// <param name="createdOn"> Creation Time of statefulset. </param>
-        /// <returns> A new <see cref="Models.KubernetesStatefulSet"/> instance for mocking. </returns>
-        public static KubernetesStatefulSet KubernetesStatefulSet(string name = default, string @namespace = default, int? desiredNumberOfPods = default, int? readyNumberOfPods = default, DateTimeOffset? createdOn = default)
+        /// <returns> A new <see cref="Models.StatefulSet"/> instance for mocking. </returns>
+        public static StatefulSet StatefulSet(string name = default, string @namespace = default, int? desired = default, int? ready = default, DateTimeOffset? createdOn = default)
         {
-            return new KubernetesStatefulSet(
+            return new StatefulSet(
                 name,
                 @namespace,
-                desiredNumberOfPods,
-                readyNumberOfPods,
+                desired,
+                ready,
                 createdOn,
                 default);
         }
@@ -544,23 +543,23 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Helm DaemonSet status properties. </summary>
         /// <param name="name"> The name of the daemonSet. </param>
         /// <param name="namespace"> The namespace of the daemonSet. </param>
-        /// <param name="desiredNumberOfPods"> Desired number of pods. </param>
-        /// <param name="currentNumberOfPods"> Current number of pods. </param>
-        /// <param name="readyNumberOfPods"> Number of Ready pods. </param>
-        /// <param name="upToDateNumberOfPods"> Number of  upto date pods. </param>
-        /// <param name="availableNumberOfPods"> Number of available pods. </param>
+        /// <param name="desired"> Desired number of pods. </param>
+        /// <param name="current"> Current number of pods. </param>
+        /// <param name="ready"> Number of Ready pods. </param>
+        /// <param name="upToDate"> Number of  upto date pods. </param>
+        /// <param name="available"> Number of available pods. </param>
         /// <param name="createdOn"> Creation Time of daemonSet. </param>
-        /// <returns> A new <see cref="Models.KubernetesDaemonSet"/> instance for mocking. </returns>
-        public static KubernetesDaemonSet KubernetesDaemonSet(string name = default, string @namespace = default, int? desiredNumberOfPods = default, int? currentNumberOfPods = default, int? readyNumberOfPods = default, int? upToDateNumberOfPods = default, int? availableNumberOfPods = default, DateTimeOffset? createdOn = default)
+        /// <returns> A new <see cref="Models.DaemonSet"/> instance for mocking. </returns>
+        public static DaemonSet DaemonSet(string name = default, string @namespace = default, int? desired = default, int? current = default, int? ready = default, int? upToDate = default, int? available = default, DateTimeOffset? createdOn = default)
         {
-            return new KubernetesDaemonSet(
+            return new DaemonSet(
                 name,
                 @namespace,
-                desiredNumberOfPods,
-                currentNumberOfPods,
-                readyNumberOfPods,
-                upToDateNumberOfPods,
-                availableNumberOfPods,
+                desired,
+                current,
+                ready,
+                upToDate,
+                available,
                 createdOn,
                 default);
         }
@@ -574,7 +573,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Network function definition group properties. </param>
         /// <returns> A new <see cref="HybridNetwork.NetworkFunctionDefinitionGroupData"/> instance for mocking. </returns>
-        public static NetworkFunctionDefinitionGroupData NetworkFunctionDefinitionGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkFunctionDefinitionGroupPropertiesFormat properties = default)
+        public static NetworkFunctionDefinitionGroupData NetworkFunctionDefinitionGroupData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkFunctionDefinitionGroupPropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -607,7 +606,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Network function definition version properties. </param>
         /// <returns> A new <see cref="HybridNetwork.NetworkFunctionDefinitionVersionData"/> instance for mocking. </returns>
-        public static NetworkFunctionDefinitionVersionData NetworkFunctionDefinitionVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkFunctionDefinitionVersionPropertiesFormat properties = default)
+        public static NetworkFunctionDefinitionVersionData NetworkFunctionDefinitionVersionData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkFunctionDefinitionVersionPropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -624,7 +623,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
 
         /// <summary>
         /// Network function definition version properties.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ContainerizedNetworkFunctionDefinitionVersion"/> and <see cref="Models.VirtualNetworkFunctionDefinitionVersion"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ContainerizedNetworkFunctionDefinitionVersion"/> and <see cref="Models.VirtualNetworkFunctionNetworkFunctionDefinitionVersion"/>.
         /// </summary>
         /// <param name="provisioningState"> The provisioning state of the network function definition version resource. </param>
         /// <param name="versionState"> The network function definition version state. </param>
@@ -670,7 +669,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <returns> A new <see cref="Models.ContainerizedNetworkFunctionTemplate"/> instance for mocking. </returns>
         public static ContainerizedNetworkFunctionTemplate ContainerizedNetworkFunctionTemplate(string nfviType = default)
         {
-            return new UnknownContainerizedNetworkFunctionTemplate(nfviType is null ? default : new ContainerizedNetworkFunctionNfviType(nfviType), default);
+            return new UnknownContainerizedNetworkFunctionTemplate(nfviType is null ? default : new ContainerizedNetworkFunctionNFVIType(nfviType), default);
         }
 
         /// <summary> Azure Arc kubernetes network function template. </summary>
@@ -680,7 +679,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         {
             networkFunctionApplications ??= new ChangeTrackingList<AzureArcKubernetesNetworkFunctionApplication>();
 
-            return new AzureArcKubernetesNetworkFunctionTemplate(ContainerizedNetworkFunctionNfviType.AzureArcKubernetes, default, (networkFunctionApplications ?? new ChangeTrackingList<AzureArcKubernetesNetworkFunctionApplication>()).ToList());
+            return new AzureArcKubernetesNetworkFunctionTemplate(ContainerizedNetworkFunctionNFVIType.AzureArcKubernetes, default, (networkFunctionApplications ?? new ChangeTrackingList<AzureArcKubernetesNetworkFunctionApplication>()).ToList());
         }
 
         /// <summary>
@@ -739,9 +738,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="artifactStoreId"> Resource ID. </param>
         /// <param name="helmArtifactProfile"> Helm artifact profile. </param>
         /// <returns> A new <see cref="Models.AzureArcKubernetesArtifactProfile"/> instance for mocking. </returns>
-        public static AzureArcKubernetesArtifactProfile AzureArcKubernetesArtifactProfile(ResourceIdentifier artifactStoreId = default, HelmArtifactProfile helmArtifactProfile = default)
+        public static AzureArcKubernetesArtifactProfile AzureArcKubernetesArtifactProfile(string artifactStoreId = default, HelmArtifactProfile helmArtifactProfile = default)
         {
-            return new AzureArcKubernetesArtifactProfile(artifactStoreId is null ? default : new ReferencedResourceById(artifactStoreId, default), default, helmArtifactProfile);
+            return new AzureArcKubernetesArtifactProfile(artifactStoreId is null ? default : new ReferencedResource(artifactStoreId, default), default, helmArtifactProfile);
         }
 
         /// <summary> Helm artifact profile. </summary>
@@ -760,17 +759,17 @@ namespace Azure.ResourceManager.HybridNetwork.Models
 
         /// <param name="artifactStoreId"> Resource ID. </param>
         /// <returns> A new <see cref="Models.ArtifactProfile"/> instance for mocking. </returns>
-        public static ArtifactProfile ArtifactProfile(ResourceIdentifier artifactStoreId = default)
+        public static ArtifactProfile ArtifactProfile(string artifactStoreId = default)
         {
-            return new ArtifactProfile(artifactStoreId is null ? default : new ReferencedResourceById(artifactStoreId, default), default);
+            return new ArtifactProfile(artifactStoreId is null ? default : new ReferencedResource(artifactStoreId, default), default);
         }
 
         /// <summary> Reference to another resource. </summary>
         /// <param name="id"> Resource ID. </param>
-        /// <returns> A new <see cref="Models.ReferencedResourceById"/> instance for mocking. </returns>
-        public static ReferencedResourceById ReferencedResourceById(ResourceIdentifier id = default)
+        /// <returns> A new <see cref="Models.ReferencedResource"/> instance for mocking. </returns>
+        public static ReferencedResource ReferencedResource(string id = default)
         {
-            return new ReferencedResourceById(id, default);
+            return new ReferencedResource(id, default);
         }
 
         /// <summary> Azure arc kubernetes deploy mapping rule profile. </summary>
@@ -789,7 +788,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="values"> Helm release values. </param>
         /// <param name="options"> The helm deployment options. </param>
         /// <returns> A new <see cref="Models.HelmMappingRuleProfile"/> instance for mocking. </returns>
-        public static HelmMappingRuleProfile HelmMappingRuleProfile(string releaseNamespace = default, string releaseName = default, string helmPackageVersion = default, string values = default, HelmMappingRuleProfileConfig options = default)
+        public static HelmMappingRuleProfile HelmMappingRuleProfile(string releaseNamespace = default, string releaseName = default, string helmPackageVersion = default, string values = default, HelmMappingRuleProfileOptions options = default)
         {
             return new HelmMappingRuleProfile(
                 releaseNamespace,
@@ -803,30 +802,30 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> The helm deployment options. </summary>
         /// <param name="installOptions"> The helm deployment install options. </param>
         /// <param name="upgradeOptions"> The helm deployment upgrade options. </param>
-        /// <returns> A new <see cref="Models.HelmMappingRuleProfileConfig"/> instance for mocking. </returns>
-        public static HelmMappingRuleProfileConfig HelmMappingRuleProfileConfig(HelmInstallConfig installOptions = default, HelmUpgradeConfig upgradeOptions = default)
+        /// <returns> A new <see cref="Models.HelmMappingRuleProfileOptions"/> instance for mocking. </returns>
+        public static HelmMappingRuleProfileOptions HelmMappingRuleProfileOptions(HelmInstallOptions installOptions = default, HelmUpgradeOptions upgradeOptions = default)
         {
-            return new HelmMappingRuleProfileConfig(installOptions, upgradeOptions, default);
+            return new HelmMappingRuleProfileOptions(installOptions, upgradeOptions, default);
         }
 
         /// <summary> The helm deployment install options. </summary>
         /// <param name="atomic"> The helm deployment atomic options. </param>
         /// <param name="wait"> The helm deployment wait options. </param>
         /// <param name="timeout"> The helm deployment timeout options. </param>
-        /// <returns> A new <see cref="Models.HelmInstallConfig"/> instance for mocking. </returns>
-        public static HelmInstallConfig HelmInstallConfig(string atomic = default, string wait = default, string timeout = default)
+        /// <returns> A new <see cref="Models.HelmInstallOptions"/> instance for mocking. </returns>
+        public static HelmInstallOptions HelmInstallOptions(string atomic = default, string wait = default, string timeout = default)
         {
-            return new HelmInstallConfig(atomic, wait, timeout, default);
+            return new HelmInstallOptions(atomic, wait, timeout, default);
         }
 
         /// <summary> The helm deployment install options. </summary>
         /// <param name="atomic"> The helm deployment atomic options. </param>
         /// <param name="wait"> The helm deployment wait options. </param>
         /// <param name="timeout"> The helm deployment timeout options. </param>
-        /// <returns> A new <see cref="Models.HelmUpgradeConfig"/> instance for mocking. </returns>
-        public static HelmUpgradeConfig HelmUpgradeConfig(string atomic = default, string wait = default, string timeout = default)
+        /// <returns> A new <see cref="Models.HelmUpgradeOptions"/> instance for mocking. </returns>
+        public static HelmUpgradeOptions HelmUpgradeOptions(string atomic = default, string wait = default, string timeout = default)
         {
-            return new HelmUpgradeConfig(atomic, wait, timeout, default);
+            return new HelmUpgradeOptions(atomic, wait, timeout, default);
         }
 
         /// <summary> Mapping rule profile properties. </summary>
@@ -843,10 +842,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="description"> The network function definition version description. </param>
         /// <param name="deployParameters"> The deployment parameters of the network function definition version. </param>
         /// <param name="networkFunctionTemplate"> Virtual network function template. </param>
-        /// <returns> A new <see cref="Models.VirtualNetworkFunctionDefinitionVersion"/> instance for mocking. </returns>
-        public static VirtualNetworkFunctionDefinitionVersion VirtualNetworkFunctionDefinitionVersion(ProvisioningState? provisioningState = default, VersionState? versionState = default, string description = default, string deployParameters = default, VirtualNetworkFunctionTemplate networkFunctionTemplate = default)
+        /// <returns> A new <see cref="Models.VirtualNetworkFunctionNetworkFunctionDefinitionVersion"/> instance for mocking. </returns>
+        public static VirtualNetworkFunctionNetworkFunctionDefinitionVersion VirtualNetworkFunctionNetworkFunctionDefinitionVersion(ProvisioningState? provisioningState = default, VersionState? versionState = default, string description = default, string deployParameters = default, VirtualNetworkFunctionTemplate networkFunctionTemplate = default)
         {
-            return new VirtualNetworkFunctionDefinitionVersion(
+            return new VirtualNetworkFunctionNetworkFunctionDefinitionVersion(
                 provisioningState,
                 versionState,
                 description,
@@ -864,7 +863,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <returns> A new <see cref="Models.VirtualNetworkFunctionTemplate"/> instance for mocking. </returns>
         public static VirtualNetworkFunctionTemplate VirtualNetworkFunctionTemplate(string nfviType = default)
         {
-            return new UnknownVirtualNetworkFunctionTemplate(nfviType is null ? default : new VirtualNetworkFunctionNfviType(nfviType), default);
+            return new UnknownVirtualNetworkFunctionTemplate(nfviType is null ? default : new VirtualNetworkFunctionNFVIType(nfviType), default);
         }
 
         /// <summary> Azure virtual network function template. </summary>
@@ -874,7 +873,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         {
             networkFunctionApplications ??= new ChangeTrackingList<AzureCoreNetworkFunctionApplication>();
 
-            return new AzureCoreNetworkFunctionTemplate(VirtualNetworkFunctionNfviType.AzureCore, default, (networkFunctionApplications ?? new ChangeTrackingList<AzureCoreNetworkFunctionApplication>()).ToList());
+            return new AzureCoreNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType.AzureCore, default, (networkFunctionApplications ?? new ChangeTrackingList<AzureCoreNetworkFunctionApplication>()).ToList());
         }
 
         /// <summary>
@@ -910,9 +909,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="artifactStoreId"> Resource ID. </param>
         /// <param name="vhdArtifactProfile"> Vhd artifact profile. </param>
         /// <returns> A new <see cref="Models.AzureCoreVhdImageArtifactProfile"/> instance for mocking. </returns>
-        public static AzureCoreVhdImageArtifactProfile AzureCoreVhdImageArtifactProfile(ResourceIdentifier artifactStoreId = default, VhdImageArtifactProfile vhdArtifactProfile = default)
+        public static AzureCoreVhdImageArtifactProfile AzureCoreVhdImageArtifactProfile(string artifactStoreId = default, VhdImageArtifactProfile vhdArtifactProfile = default)
         {
-            return new AzureCoreVhdImageArtifactProfile(artifactStoreId is null ? default : new ReferencedResourceById(artifactStoreId, default), default, vhdArtifactProfile);
+            return new AzureCoreVhdImageArtifactProfile(artifactStoreId is null ? default : new ReferencedResource(artifactStoreId, default), default, vhdArtifactProfile);
         }
 
         /// <summary> Vhd artifact profile. </summary>
@@ -952,9 +951,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="artifactStoreId"> Resource ID. </param>
         /// <param name="templateArtifactProfile"> Template artifact profile. </param>
         /// <returns> A new <see cref="Models.AzureCoreArmTemplateArtifactProfile"/> instance for mocking. </returns>
-        public static AzureCoreArmTemplateArtifactProfile AzureCoreArmTemplateArtifactProfile(ResourceIdentifier artifactStoreId = default, ArmTemplateArtifactProfile templateArtifactProfile = default)
+        public static AzureCoreArmTemplateArtifactProfile AzureCoreArmTemplateArtifactProfile(string artifactStoreId = default, ArmTemplateArtifactProfile templateArtifactProfile = default)
         {
-            return new AzureCoreArmTemplateArtifactProfile(artifactStoreId is null ? default : new ReferencedResourceById(artifactStoreId, default), default, templateArtifactProfile);
+            return new AzureCoreArmTemplateArtifactProfile(artifactStoreId is null ? default : new ReferencedResource(artifactStoreId, default), default, templateArtifactProfile);
         }
 
         /// <summary> Template artifact profile. </summary>
@@ -981,7 +980,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         {
             networkFunctionApplications ??= new ChangeTrackingList<AzureOperatorNexusNetworkFunctionApplication>();
 
-            return new AzureOperatorNexusNetworkFunctionTemplate(VirtualNetworkFunctionNfviType.AzureOperatorNexus, default, (networkFunctionApplications ?? new ChangeTrackingList<AzureOperatorNexusNetworkFunctionApplication>()).ToList());
+            return new AzureOperatorNexusNetworkFunctionTemplate(VirtualNetworkFunctionNFVIType.AzureOperatorNexus, default, (networkFunctionApplications ?? new ChangeTrackingList<AzureOperatorNexusNetworkFunctionApplication>()).ToList());
         }
 
         /// <summary>
@@ -1017,9 +1016,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="artifactStoreId"> Resource ID. </param>
         /// <param name="imageArtifactProfile"> Image artifact profile. </param>
         /// <returns> A new <see cref="Models.AzureOperatorNexusImageArtifactProfile"/> instance for mocking. </returns>
-        public static AzureOperatorNexusImageArtifactProfile AzureOperatorNexusImageArtifactProfile(ResourceIdentifier artifactStoreId = default, ImageArtifactProfile imageArtifactProfile = default)
+        public static AzureOperatorNexusImageArtifactProfile AzureOperatorNexusImageArtifactProfile(string artifactStoreId = default, ImageArtifactProfile imageArtifactProfile = default)
         {
-            return new AzureOperatorNexusImageArtifactProfile(artifactStoreId is null ? default : new ReferencedResourceById(artifactStoreId, default), default, imageArtifactProfile);
+            return new AzureOperatorNexusImageArtifactProfile(artifactStoreId is null ? default : new ReferencedResource(artifactStoreId, default), default, imageArtifactProfile);
         }
 
         /// <summary> Image artifact profile. </summary>
@@ -1059,9 +1058,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="artifactStoreId"> Resource ID. </param>
         /// <param name="templateArtifactProfile"> Template artifact profile. </param>
         /// <returns> A new <see cref="Models.AzureOperatorNexusArmTemplateArtifactProfile"/> instance for mocking. </returns>
-        public static AzureOperatorNexusArmTemplateArtifactProfile AzureOperatorNexusArmTemplateArtifactProfile(ResourceIdentifier artifactStoreId = default, ArmTemplateArtifactProfile templateArtifactProfile = default)
+        public static AzureOperatorNexusArmTemplateArtifactProfile AzureOperatorNexusArmTemplateArtifactProfile(string artifactStoreId = default, ArmTemplateArtifactProfile templateArtifactProfile = default)
         {
-            return new AzureOperatorNexusArmTemplateArtifactProfile(artifactStoreId is null ? default : new ReferencedResourceById(artifactStoreId, default), default, templateArtifactProfile);
+            return new AzureOperatorNexusArmTemplateArtifactProfile(artifactStoreId is null ? default : new ReferencedResource(artifactStoreId, default), default, templateArtifactProfile);
         }
 
         /// <param name="applicationEnablement"> The application enablement. </param>
@@ -1089,7 +1088,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> network service design group properties. </param>
         /// <returns> A new <see cref="HybridNetwork.NetworkServiceDesignGroupData"/> instance for mocking. </returns>
-        public static NetworkServiceDesignGroupData NetworkServiceDesignGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkServiceDesignGroupPropertiesFormat properties = default)
+        public static NetworkServiceDesignGroupData NetworkServiceDesignGroupData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkServiceDesignGroupPropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1122,7 +1121,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> network service design version properties. </param>
         /// <returns> A new <see cref="HybridNetwork.NetworkServiceDesignVersionData"/> instance for mocking. </returns>
-        public static NetworkServiceDesignVersionData NetworkServiceDesignVersionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkServiceDesignVersionPropertiesFormat properties = default)
+        public static NetworkServiceDesignVersionData NetworkServiceDesignVersionData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, NetworkServiceDesignVersionPropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1141,33 +1140,33 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="provisioningState"> The provisioning state of the network service design version resource. </param>
         /// <param name="versionState"> The network service design version state. </param>
         /// <param name="description"> The network service design version description. </param>
-        /// <param name="referencedConfigurationGroupSchemas"> The configuration schemas to used to define the values. </param>
+        /// <param name="configurationGroupSchemaReferences"> The configuration schemas to used to define the values. </param>
         /// <param name="nfvisFromSite"> The nfvis from the site. </param>
         /// <param name="resourceElementTemplates"> List of resource element template. </param>
         /// <returns> A new <see cref="Models.NetworkServiceDesignVersionPropertiesFormat"/> instance for mocking. </returns>
-        public static NetworkServiceDesignVersionPropertiesFormat NetworkServiceDesignVersionPropertiesFormat(ProvisioningState? provisioningState = default, VersionState? versionState = default, string description = default, IDictionary<string, ReferencedResourceById> referencedConfigurationGroupSchemas = default, IDictionary<string, NfviSiteDetails> nfvisFromSite = default, IEnumerable<ResourceElementTemplate> resourceElementTemplates = default)
+        public static NetworkServiceDesignVersionPropertiesFormat NetworkServiceDesignVersionPropertiesFormat(ProvisioningState? provisioningState = default, VersionState? versionState = default, string description = default, IDictionary<string, ReferencedResource> configurationGroupSchemaReferences = default, IDictionary<string, NfviDetails> nfvisFromSite = default, IEnumerable<ResourceElementTemplate> resourceElementTemplates = default)
         {
-            referencedConfigurationGroupSchemas ??= new ChangeTrackingDictionary<string, ReferencedResourceById>();
-            nfvisFromSite ??= new ChangeTrackingDictionary<string, NfviSiteDetails>();
+            configurationGroupSchemaReferences ??= new ChangeTrackingDictionary<string, ReferencedResource>();
+            nfvisFromSite ??= new ChangeTrackingDictionary<string, NfviDetails>();
             resourceElementTemplates ??= new ChangeTrackingList<ResourceElementTemplate>();
 
             return new NetworkServiceDesignVersionPropertiesFormat(
                 provisioningState,
                 versionState,
                 description,
-                referencedConfigurationGroupSchemas ?? new ChangeTrackingDictionary<string, ReferencedResourceById>(),
-                nfvisFromSite ?? new ChangeTrackingDictionary<string, NfviSiteDetails>(),
+                configurationGroupSchemaReferences ?? new ChangeTrackingDictionary<string, ReferencedResource>(),
+                nfvisFromSite ?? new ChangeTrackingDictionary<string, NfviDetails>(),
                 (resourceElementTemplates ?? new ChangeTrackingList<ResourceElementTemplate>()).ToList(),
                 default);
         }
 
         /// <summary> The nfvi details. </summary>
         /// <param name="name"> The nfvi name. </param>
-        /// <param name="nfviDetailsType"> The nfvi type. </param>
-        /// <returns> A new <see cref="Models.NfviSiteDetails"/> instance for mocking. </returns>
-        public static NfviSiteDetails NfviSiteDetails(string name = default, string nfviDetailsType = default)
+        /// <param name="type"> The nfvi type. </param>
+        /// <returns> A new <see cref="Models.NfviDetails"/> instance for mocking. </returns>
+        public static NfviDetails NfviDetails(string name = default, string @type = default)
         {
-            return new NfviSiteDetails(name, nfviDetailsType, default);
+            return new NfviDetails(name, @type, default);
         }
 
         /// <summary>
@@ -1198,7 +1197,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="parameterValues"> Name and value pairs that define the parameter values. It can be  a well formed escaped JSON string. </param>
         /// <param name="artifactProfile"> Artifact profile properties. </param>
         /// <returns> A new <see cref="Models.ArmResourceDefinitionResourceElementTemplate"/> instance for mocking. </returns>
-        public static ArmResourceDefinitionResourceElementTemplate ArmResourceDefinitionResourceElementTemplate(TemplateType? templateType = default, string parameterValues = default, NsdArtifactProfile artifactProfile = default)
+        public static ArmResourceDefinitionResourceElementTemplate ArmResourceDefinitionResourceElementTemplate(TemplateType? templateType = default, string parameterValues = default, NSDArtifactProfile artifactProfile = default)
         {
             return new ArmResourceDefinitionResourceElementTemplate(templateType, parameterValues, artifactProfile, default);
         }
@@ -1206,10 +1205,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="artifactStoreReferenceId"> Resource ID. </param>
         /// <param name="artifactName"> Artifact name. </param>
         /// <param name="artifactVersion"> Artifact version. </param>
-        /// <returns> A new <see cref="Models.NsdArtifactProfile"/> instance for mocking. </returns>
-        public static NsdArtifactProfile NsdArtifactProfile(ResourceIdentifier artifactStoreReferenceId = default, string artifactName = default, string artifactVersion = default)
+        /// <returns> A new <see cref="Models.NSDArtifactProfile"/> instance for mocking. </returns>
+        public static NSDArtifactProfile NSDArtifactProfile(string artifactStoreReferenceId = default, string artifactName = default, string artifactVersion = default)
         {
-            return new NsdArtifactProfile(artifactStoreReferenceId is null ? default : new ReferencedResourceById(artifactStoreReferenceId, default), artifactName, artifactVersion, default);
+            return new NSDArtifactProfile(artifactStoreReferenceId is null ? default : new ReferencedResource(artifactStoreReferenceId, default), artifactName, artifactVersion, default);
         }
 
         /// <summary> The network function definition resource element template details. </summary>
@@ -1239,7 +1238,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> ArtifactStores properties. </param>
         /// <returns> A new <see cref="HybridNetwork.ArtifactStoreData"/> instance for mocking. </returns>
-        public static ArtifactStoreData ArtifactStoreData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ArtifactStorePropertiesFormat properties = default)
+        public static ArtifactStoreData ArtifactStoreData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ArtifactStorePropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1262,7 +1261,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="managedResourceGroupConfiguration"></param>
         /// <param name="storageResourceId"> The created storage resource id. </param>
         /// <returns> A new <see cref="Models.ArtifactStorePropertiesFormat"/> instance for mocking. </returns>
-        public static ArtifactStorePropertiesFormat ArtifactStorePropertiesFormat(ProvisioningState? provisioningState = default, ArtifactStoreType? storeType = default, BackingResourcePublicNetworkAccess? backingResourcePublicNetworkAccess = default, ArtifactReplicationStrategy? replicationStrategy = default, ArtifactStorePropertiesFormatManagedResourceGroupConfiguration managedResourceGroupConfiguration = default, ResourceIdentifier storageResourceId = default)
+        public static ArtifactStorePropertiesFormat ArtifactStorePropertiesFormat(ProvisioningState? provisioningState = default, ArtifactStoreType? storeType = default, BackingResourcePublicNetworkAccess? backingResourcePublicNetworkAccess = default, ArtifactReplicationStrategy? replicationStrategy = default, ArtifactStorePropertiesFormatManagedResourceGroupConfiguration managedResourceGroupConfiguration = default, string storageResourceId = default)
         {
             return new ArtifactStorePropertiesFormat(
                 provisioningState,
@@ -1278,7 +1277,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="name"> The managed resource group name. </param>
         /// <param name="location"> The managed resource group location. </param>
         /// <returns> A new <see cref="Models.ArtifactStorePropertiesFormatManagedResourceGroupConfiguration"/> instance for mocking. </returns>
-        public static ArtifactStorePropertiesFormatManagedResourceGroupConfiguration ArtifactStorePropertiesFormatManagedResourceGroupConfiguration(string name = default, AzureLocation? location = default)
+        public static ArtifactStorePropertiesFormatManagedResourceGroupConfiguration ArtifactStorePropertiesFormatManagedResourceGroupConfiguration(string name = default, string location = default)
         {
             return new ArtifactStorePropertiesFormatManagedResourceGroupConfiguration(name, location, default);
         }
@@ -1286,21 +1285,21 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> List of network fabric controller ids. </summary>
         /// <param name="networkFabricControllerIds"> list of network fabric controllers. </param>
         /// <returns> A new <see cref="Models.ArtifactStoreNetworkFabricControllerEndPoints"/> instance for mocking. </returns>
-        public static ArtifactStoreNetworkFabricControllerEndPoints ArtifactStoreNetworkFabricControllerEndPoints(IEnumerable<ReferencedResourceById> networkFabricControllerIds = default)
+        public static ArtifactStoreNetworkFabricControllerEndPoints ArtifactStoreNetworkFabricControllerEndPoints(IEnumerable<ReferencedResource> networkFabricControllerIds = default)
         {
-            networkFabricControllerIds ??= new ChangeTrackingList<ReferencedResourceById>();
+            networkFabricControllerIds ??= new ChangeTrackingList<ReferencedResource>();
 
-            return new ArtifactStoreNetworkFabricControllerEndPoints((networkFabricControllerIds ?? new ChangeTrackingList<ReferencedResourceById>()).ToList(), default);
+            return new ArtifactStoreNetworkFabricControllerEndPoints((networkFabricControllerIds ?? new ChangeTrackingList<ReferencedResource>()).ToList(), default);
         }
 
         /// <summary> List of manual private endpoints. </summary>
         /// <param name="manualPrivateEndPointConnections"> list of private endpoints. </param>
         /// <returns> A new <see cref="Models.ArtifactStorePrivateEndPointsFormat"/> instance for mocking. </returns>
-        public static ArtifactStorePrivateEndPointsFormat ArtifactStorePrivateEndPointsFormat(IEnumerable<ReferencedResourceById> manualPrivateEndPointConnections = default)
+        public static ArtifactStorePrivateEndPointsFormat ArtifactStorePrivateEndPointsFormat(IEnumerable<ReferencedResource> manualPrivateEndPointConnections = default)
         {
-            manualPrivateEndPointConnections ??= new ChangeTrackingList<ReferencedResourceById>();
+            manualPrivateEndPointConnections ??= new ChangeTrackingList<ReferencedResource>();
 
-            return new ArtifactStorePrivateEndPointsFormat((manualPrivateEndPointConnections ?? new ChangeTrackingList<ReferencedResourceById>()).ToList(), default);
+            return new ArtifactStorePrivateEndPointsFormat((manualPrivateEndPointConnections ?? new ChangeTrackingList<ReferencedResource>()).ToList(), default);
         }
 
         /// <summary> The proxy artifact overview. </summary>
@@ -1309,7 +1308,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <returns> A new <see cref="Models.ProxyArtifactListOverview"/> instance for mocking. </returns>
-        public static ProxyArtifactListOverview ProxyArtifactListOverview(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
+        public static ProxyArtifactListOverview ProxyArtifactListOverview(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default)
         {
             return new ProxyArtifactListOverview(id, name, resourceType, systemData, default);
         }
@@ -1321,7 +1320,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Proxy Artifact overview properties. </param>
         /// <returns> A new <see cref="Models.ProxyArtifactVersionsListOverview"/> instance for mocking. </returns>
-        public static ProxyArtifactVersionsListOverview ProxyArtifactVersionsListOverview(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProxyArtifactOverviewPropertiesValue properties = default)
+        public static ProxyArtifactVersionsListOverview ProxyArtifactVersionsListOverview(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProxyArtifactOverviewPropertiesValue properties = default)
         {
             return new ProxyArtifactVersionsListOverview(
                 id,
@@ -1358,7 +1357,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Artifact manifest properties. </param>
         /// <returns> A new <see cref="HybridNetwork.ArtifactManifestData"/> instance for mocking. </returns>
-        public static ArtifactManifestData ArtifactManifestData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ArtifactManifestPropertiesFormat properties = default)
+        public static ArtifactManifestData ArtifactManifestData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ArtifactManifestPropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1411,9 +1410,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="acrToken"> The credential value. </param>
         /// <param name="acrServerUri"> The Acr server url. </param>
         /// <param name="repositories"> The repositories that could be accessed using the current credential. </param>
-        /// <param name="expiryOn"> The UTC time when credential will expire. </param>
+        /// <param name="expiry"> The UTC time when credential will expire. </param>
         /// <returns> A new <see cref="Models.AzureContainerRegistryScopedTokenCredential"/> instance for mocking. </returns>
-        public static AzureContainerRegistryScopedTokenCredential AzureContainerRegistryScopedTokenCredential(string username = default, string acrToken = default, Uri acrServerUri = default, IEnumerable<string> repositories = default, DateTimeOffset? expiryOn = default)
+        public static AzureContainerRegistryScopedTokenCredential AzureContainerRegistryScopedTokenCredential(string username = default, string acrToken = default, string acrServerUri = default, IEnumerable<string> repositories = default, DateTimeOffset? expiry = default)
         {
             repositories ??= new ChangeTrackingList<string>();
 
@@ -1424,26 +1423,26 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                 acrToken,
                 acrServerUri,
                 (repositories ?? new ChangeTrackingList<string>()).ToList(),
-                expiryOn);
+                expiry);
         }
 
         /// <summary> The azure storage account credential definition. </summary>
         /// <param name="storageAccountId"> The storage account Id. </param>
         /// <param name="containerCredentials"> The containers that could be accessed using the current credential. </param>
-        /// <param name="expiryOn"> The UTC time when credential will expire. </param>
+        /// <param name="expiry"> The UTC time when credential will expire. </param>
         /// <returns> A new <see cref="Models.AzureStorageAccountCredential"/> instance for mocking. </returns>
-        public static AzureStorageAccountCredential AzureStorageAccountCredential(ResourceIdentifier storageAccountId = default, IEnumerable<AzureStorageAccountContainerCredential> containerCredentials = default, DateTimeOffset? expiryOn = default)
+        public static AzureStorageAccountCredential AzureStorageAccountCredential(string storageAccountId = default, IEnumerable<AzureStorageAccountContainerCredential> containerCredentials = default, DateTimeOffset? expiry = default)
         {
             containerCredentials ??= new ChangeTrackingList<AzureStorageAccountContainerCredential>();
 
-            return new AzureStorageAccountCredential(CredentialType.AzureStorageAccountToken, default, storageAccountId, (containerCredentials ?? new ChangeTrackingList<AzureStorageAccountContainerCredential>()).ToList(), expiryOn);
+            return new AzureStorageAccountCredential(CredentialType.AzureStorageAccountToken, default, storageAccountId, (containerCredentials ?? new ChangeTrackingList<AzureStorageAccountContainerCredential>()).ToList(), expiry);
         }
 
         /// <summary> The azure storage account container credential definition. </summary>
         /// <param name="containerName"> The storage account container name. </param>
         /// <param name="containerSasUri"> The storage account container sas uri. </param>
         /// <returns> A new <see cref="Models.AzureStorageAccountContainerCredential"/> instance for mocking. </returns>
-        public static AzureStorageAccountContainerCredential AzureStorageAccountContainerCredential(string containerName = default, Uri containerSasUri = default)
+        public static AzureStorageAccountContainerCredential AzureStorageAccountContainerCredential(string containerName = default, string containerSasUri = default)
         {
             return new AzureStorageAccountContainerCredential(containerName, containerSasUri, default);
         }
@@ -1465,7 +1464,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Site properties. </param>
         /// <returns> A new <see cref="HybridNetwork.SiteData"/> instance for mocking. </returns>
-        public static SiteData SiteData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SitePropertiesFormat properties = default)
+        public static SiteData SiteData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SitePropertiesFormat properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1483,51 +1482,51 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Site properties. </summary>
         /// <param name="provisioningState"> The provisioning state of the site resource. <b>TODO</b>: Confirm if this is needed. </param>
         /// <param name="nfvis"> List of NFVIs. </param>
-        /// <param name="referencedSiteNetworkServices"> The list of site network services on the site. </param>
+        /// <param name="siteNetworkServiceReferences"> The list of site network services on the site. </param>
         /// <returns> A new <see cref="Models.SitePropertiesFormat"/> instance for mocking. </returns>
-        public static SitePropertiesFormat SitePropertiesFormat(ProvisioningState? provisioningState = default, IEnumerable<NfviDetails> nfvis = default, IEnumerable<ReferencedResourceById> referencedSiteNetworkServices = default)
+        public static SitePropertiesFormat SitePropertiesFormat(ProvisioningState? provisioningState = default, IEnumerable<NFVIs> nfvis = default, IEnumerable<ReferencedResource> siteNetworkServiceReferences = default)
         {
-            nfvis ??= new ChangeTrackingList<NfviDetails>();
-            referencedSiteNetworkServices ??= new ChangeTrackingList<ReferencedResourceById>();
+            nfvis ??= new ChangeTrackingList<NFVIs>();
+            siteNetworkServiceReferences ??= new ChangeTrackingList<ReferencedResource>();
 
-            return new SitePropertiesFormat(provisioningState, (nfvis ?? new ChangeTrackingList<NfviDetails>()).ToList(), (referencedSiteNetworkServices ?? new ChangeTrackingList<ReferencedResourceById>()).ToList(), default);
+            return new SitePropertiesFormat(provisioningState, (nfvis ?? new ChangeTrackingList<NFVIs>()).ToList(), (siteNetworkServiceReferences ?? new ChangeTrackingList<ReferencedResource>()).ToList(), default);
         }
 
         /// <summary>
         /// The NFVI object.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AzureArcK8SClusterNfviDetails"/>, <see cref="Models.AzureCoreNfviDetails"/>, and <see cref="Models.AzureOperatorNexusClusterNfviDetails"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AzureArcK8sClusterNFVIDetails"/>, <see cref="Models.AzureCoreNFVIDetails"/>, and <see cref="Models.AzureOperatorNexusClusterNFVIDetails"/>.
         /// </summary>
         /// <param name="name"> Name of the nfvi. </param>
         /// <param name="nfviType"> The NFVI type. </param>
-        /// <returns> A new <see cref="Models.NfviDetails"/> instance for mocking. </returns>
-        public static NfviDetails NfviDetails(string name = default, string nfviType = default)
+        /// <returns> A new <see cref="Models.NFVIs"/> instance for mocking. </returns>
+        public static NFVIs NFVIs(string name = default, string nfviType = default)
         {
-            return new UnknownNfviDetails(name, nfviType is null ? default : new NfviType(nfviType), default);
+            return new UnknownNFVIs(name, nfviType is null ? default : new NfviType(nfviType), default);
         }
 
         /// <summary> The Azure Core NFVI detail. </summary>
         /// <param name="name"> Name of the nfvi. </param>
         /// <param name="location"> Location of the Azure core. </param>
-        /// <returns> A new <see cref="Models.AzureCoreNfviDetails"/> instance for mocking. </returns>
-        public static AzureCoreNfviDetails AzureCoreNfviDetails(string name = default, AzureLocation? location = default)
+        /// <returns> A new <see cref="Models.AzureCoreNFVIDetails"/> instance for mocking. </returns>
+        public static AzureCoreNFVIDetails AzureCoreNFVIDetails(string name = default, string location = default)
         {
-            return new AzureCoreNfviDetails(name, NfviType.AzureCore, default, location);
+            return new AzureCoreNFVIDetails(name, NfviType.AzureCore, default, location);
         }
 
         /// <param name="name"> Name of the nfvi. </param>
         /// <param name="customLocationReferenceId"> Resource ID. </param>
-        /// <returns> A new <see cref="Models.AzureArcK8SClusterNfviDetails"/> instance for mocking. </returns>
-        public static AzureArcK8SClusterNfviDetails AzureArcK8SClusterNfviDetails(string name = default, ResourceIdentifier customLocationReferenceId = default)
+        /// <returns> A new <see cref="Models.AzureArcK8sClusterNFVIDetails"/> instance for mocking. </returns>
+        public static AzureArcK8sClusterNFVIDetails AzureArcK8sClusterNFVIDetails(string name = default, string customLocationReferenceId = default)
         {
-            return new AzureArcK8SClusterNfviDetails(name, NfviType.AzureArcKubernetes, default, customLocationReferenceId is null ? default : new ReferencedResourceById(customLocationReferenceId, default));
+            return new AzureArcK8sClusterNFVIDetails(name, NfviType.AzureArcKubernetes, default, customLocationReferenceId is null ? default : new ReferencedResource(customLocationReferenceId, default));
         }
 
         /// <param name="name"> Name of the nfvi. </param>
         /// <param name="customLocationReferenceId"> Resource ID. </param>
-        /// <returns> A new <see cref="Models.AzureOperatorNexusClusterNfviDetails"/> instance for mocking. </returns>
-        public static AzureOperatorNexusClusterNfviDetails AzureOperatorNexusClusterNfviDetails(string name = default, ResourceIdentifier customLocationReferenceId = default)
+        /// <returns> A new <see cref="Models.AzureOperatorNexusClusterNFVIDetails"/> instance for mocking. </returns>
+        public static AzureOperatorNexusClusterNFVIDetails AzureOperatorNexusClusterNFVIDetails(string name = default, string customLocationReferenceId = default)
         {
-            return new AzureOperatorNexusClusterNfviDetails(name, NfviType.AzureOperatorNexus, default, customLocationReferenceId is null ? default : new ReferencedResourceById(customLocationReferenceId, default));
+            return new AzureOperatorNexusClusterNFVIDetails(name, NfviType.AzureOperatorNexus, default, customLocationReferenceId is null ? default : new ReferencedResource(customLocationReferenceId, default));
         }
 
         /// <summary> Site network service resource. </summary>
@@ -1541,7 +1540,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="identity"> The managed identity of the Site network service, if configured. </param>
         /// <param name="sku"> Sku of the site network service. </param>
         /// <returns> A new <see cref="HybridNetwork.SiteNetworkServiceData"/> instance for mocking. </returns>
-        public static SiteNetworkServiceData SiteNetworkServiceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SiteNetworkServicePropertiesFormat properties = default, ManagedServiceIdentity identity = default, HybridNetworkSku sku = default)
+        public static SiteNetworkServiceData SiteNetworkServiceData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SiteNetworkServicePropertiesFormat properties = default, ManagedServiceIdentity identity = default, HybridNetworkSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1567,28 +1566,28 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="networkServiceDesignVersionName"> The network service design version for the site network service. </param>
         /// <param name="networkServiceDesignVersionOfferingLocation"> The location of the network service design offering. </param>
         /// <param name="networkServiceDesignVersionResourceReference"> The network service design version resource reference. </param>
-        /// <param name="desiredStateConfigurationGroupValueReferencedResources"> The goal state of the site network service resource. This has references to the configuration group value objects that describe the desired state of the site network service. </param>
+        /// <param name="desiredStateConfigurationGroupValueReferences"> The goal state of the site network service resource. This has references to the configuration group value objects that describe the desired state of the site network service. </param>
         /// <param name="lastStateNetworkServiceDesignVersionName"> The network service design version for the site network service. </param>
-        /// <param name="lastStateConfigurationGroupValueReferencedResources"> The last state of the site network service resource. </param>
+        /// <param name="lastStateConfigurationGroupValueReferences"> The last state of the site network service resource. </param>
         /// <returns> A new <see cref="Models.SiteNetworkServicePropertiesFormat"/> instance for mocking. </returns>
-        public static SiteNetworkServicePropertiesFormat SiteNetworkServicePropertiesFormat(ProvisioningState? provisioningState = default, ManagedResourceGroupConfiguration managedResourceGroupConfiguration = default, ResourceIdentifier siteReferenceId = default, string publisherName = default, PublisherScope? publisherScope = default, string networkServiceDesignGroupName = default, string networkServiceDesignVersionName = default, AzureLocation? networkServiceDesignVersionOfferingLocation = default, DeploymentResourceIdReference networkServiceDesignVersionResourceReference = default, IDictionary<string, ReferencedResourceById> desiredStateConfigurationGroupValueReferencedResources = default, string lastStateNetworkServiceDesignVersionName = default, IReadOnlyDictionary<string, ReferencedResourceById> lastStateConfigurationGroupValueReferencedResources = default)
+        public static SiteNetworkServicePropertiesFormat SiteNetworkServicePropertiesFormat(ProvisioningState? provisioningState = default, ManagedResourceGroupConfiguration managedResourceGroupConfiguration = default, string siteReferenceId = default, string publisherName = default, PublisherScope? publisherScope = default, string networkServiceDesignGroupName = default, string networkServiceDesignVersionName = default, string networkServiceDesignVersionOfferingLocation = default, DeploymentResourceIdReference networkServiceDesignVersionResourceReference = default, IDictionary<string, ReferencedResource> desiredStateConfigurationGroupValueReferences = default, string lastStateNetworkServiceDesignVersionName = default, IReadOnlyDictionary<string, ReferencedResource> lastStateConfigurationGroupValueReferences = default)
         {
-            desiredStateConfigurationGroupValueReferencedResources ??= new ChangeTrackingDictionary<string, ReferencedResourceById>();
-            lastStateConfigurationGroupValueReferencedResources ??= new ChangeTrackingDictionary<string, ReferencedResourceById>();
+            desiredStateConfigurationGroupValueReferences ??= new ChangeTrackingDictionary<string, ReferencedResource>();
+            lastStateConfigurationGroupValueReferences ??= new ChangeTrackingDictionary<string, ReferencedResource>();
 
             return new SiteNetworkServicePropertiesFormat(
                 provisioningState,
                 managedResourceGroupConfiguration,
-                siteReferenceId is null ? default : new ReferencedResourceById(siteReferenceId, default),
+                siteReferenceId is null ? default : new ReferencedResource(siteReferenceId, default),
                 publisherName,
                 publisherScope,
                 networkServiceDesignGroupName,
                 networkServiceDesignVersionName,
                 networkServiceDesignVersionOfferingLocation,
                 networkServiceDesignVersionResourceReference,
-                desiredStateConfigurationGroupValueReferencedResources ?? new ChangeTrackingDictionary<string, ReferencedResourceById>(),
+                desiredStateConfigurationGroupValueReferences ?? new ChangeTrackingDictionary<string, ReferencedResource>(),
                 lastStateNetworkServiceDesignVersionName,
-                lastStateConfigurationGroupValueReferencedResources ?? new ChangeTrackingDictionary<string, ReferencedResourceById>(),
+                lastStateConfigurationGroupValueReferences ?? new ChangeTrackingDictionary<string, ReferencedResource>(),
                 default);
         }
 
@@ -1596,7 +1595,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="name"> Managed resource group name. </param>
         /// <param name="location"> Managed resource group location. </param>
         /// <returns> A new <see cref="Models.ManagedResourceGroupConfiguration"/> instance for mocking. </returns>
-        public static ManagedResourceGroupConfiguration ManagedResourceGroupConfiguration(string name = default, AzureLocation? location = default)
+        public static ManagedResourceGroupConfiguration ManagedResourceGroupConfiguration(string name = default, string location = default)
         {
             return new ManagedResourceGroupConfiguration(name, location, default);
         }
@@ -1613,9 +1612,9 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="siteNetworkServiceReferenceId"> Resource ID. </param>
         /// <param name="longRunningOperation"> The type of long-running operation the user wants to cancel, such as 'Put'. </param>
         /// <returns> A new <see cref="Models.CancelInformation"/> instance for mocking. </returns>
-        public static CancelInformation CancelInformation(ResourceIdentifier siteNetworkServiceReferenceId = default, CancelableLongRunningOperationType? longRunningOperation = default)
+        public static CancelInformation CancelInformation(string siteNetworkServiceReferenceId = default, LongRunningOperation? longRunningOperation = default)
         {
-            return new CancelInformation(siteNetworkServiceReferenceId is null ? default : new ReferencedResourceById(siteNetworkServiceReferenceId, default), longRunningOperation, default);
+            return new CancelInformation(siteNetworkServiceReferenceId is null ? default : new ReferencedResource(siteNetworkServiceReferenceId, default), longRunningOperation, default);
         }
     }
 }

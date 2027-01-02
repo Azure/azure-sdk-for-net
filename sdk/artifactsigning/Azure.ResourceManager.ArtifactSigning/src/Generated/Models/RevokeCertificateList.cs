@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <summary> Initializes a new instance of <see cref="RevokeCertificateList"/>. </summary>
         /// <param name="revokeCertificates"> List of certificates to be revoked in a certificate profile. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="revokeCertificates"/> is null. </exception>
-        public RevokeCertificateList(IEnumerable<RevokeCertificateContent> revokeCertificates)
+        public RevokeCertificateList(IEnumerable<RevokeCertificate> revokeCertificates)
         {
             Argument.AssertNotNull(revokeCertificates, nameof(revokeCertificates));
 
@@ -31,13 +31,13 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <summary> Initializes a new instance of <see cref="RevokeCertificateList"/>. </summary>
         /// <param name="revokeCertificates"> List of certificates to be revoked in a certificate profile. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RevokeCertificateList(IList<RevokeCertificateContent> revokeCertificates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RevokeCertificateList(IList<RevokeCertificate> revokeCertificates, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RevokeCertificates = revokeCertificates;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> List of certificates to be revoked in a certificate profile. </summary>
-        public IList<RevokeCertificateContent> RevokeCertificates { get; }
+        public IList<RevokeCertificate> RevokeCertificates { get; }
     }
 }

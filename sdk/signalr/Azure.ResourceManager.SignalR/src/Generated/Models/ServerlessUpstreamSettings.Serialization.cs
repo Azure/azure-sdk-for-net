@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 writer.WritePropertyName("templates"u8);
                 writer.WriteStartArray();
-                foreach (SignalRUpstreamTemplate item in Templates)
+                foreach (UpstreamTemplate item in Templates)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.SignalR.Models
             {
                 return null;
             }
-            IList<SignalRUpstreamTemplate> templates = default;
+            IList<UpstreamTemplate> templates = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.SignalR.Models
                     {
                         continue;
                     }
-                    List<SignalRUpstreamTemplate> array = new List<SignalRUpstreamTemplate>();
+                    List<UpstreamTemplate> array = new List<UpstreamTemplate>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SignalRUpstreamTemplate.DeserializeSignalRUpstreamTemplate(item, options));
+                        array.Add(UpstreamTemplate.DeserializeUpstreamTemplate(item, options));
                     }
                     templates = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.SignalR.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ServerlessUpstreamSettings(templates ?? new ChangeTrackingList<SignalRUpstreamTemplate>(), additionalBinaryDataProperties);
+            return new ServerlessUpstreamSettings(templates ?? new ChangeTrackingList<UpstreamTemplate>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -104,30 +104,30 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 writer.WritePropertyName("userId"u8);
                 writer.WriteStringValue(UserId);
             }
-            if (Optional.IsDefined(ConfidenceThreshold))
+            if (Optional.IsDefined(ConfidenceScoreThreshold))
             {
                 writer.WritePropertyName("confidenceScoreThreshold"u8);
-                writer.WriteNumberValue(ConfidenceThreshold.Value);
+                writer.WriteNumberValue(ConfidenceScoreThreshold.Value);
             }
-            if (Optional.IsDefined(AnswerContext))
+            if (Optional.IsDefined(Context))
             {
                 writer.WritePropertyName("context"u8);
-                writer.WriteObjectValue(AnswerContext, options);
+                writer.WriteObjectValue(Context, options);
             }
-            if (Optional.IsDefined(RankerKind))
+            if (Optional.IsDefined(RankerType))
             {
                 writer.WritePropertyName("rankerType"u8);
-                writer.WriteStringValue(RankerKind.Value.ToString());
+                writer.WriteStringValue(RankerType.Value.ToString());
             }
             if (Optional.IsDefined(Filters))
             {
                 writer.WritePropertyName("filters"u8);
                 writer.WriteObjectValue(Filters, options);
             }
-            if (Optional.IsDefined(ShortAnswerOptions))
+            if (Optional.IsDefined(AnswerSpanRequest))
             {
                 writer.WritePropertyName("answerSpanRequest"u8);
-                writer.WriteObjectValue(ShortAnswerOptions, options);
+                writer.WriteObjectValue(AnswerSpanRequest, options);
             }
             if (Optional.IsDefined(IncludeUnstructuredSources))
             {
@@ -185,11 +185,11 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             string question = default;
             int? size = default;
             string userId = default;
-            double? confidenceThreshold = default;
-            KnowledgeBaseAnswerContext answerContext = default;
-            RankerKind? rankerKind = default;
+            double? confidenceScoreThreshold = default;
+            KnowledgeBaseAnswerContext context = default;
+            RankerKind? rankerType = default;
             QueryFilters filters = default;
-            ShortAnswerOptions shortAnswerOptions = default;
+            ShortAnswerOptions answerSpanRequest = default;
             bool? includeUnstructuredSources = default;
             QueryPreferences queryPreferences = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -229,7 +229,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    confidenceThreshold = prop.Value.GetDouble();
+                    confidenceScoreThreshold = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("context"u8))
@@ -238,7 +238,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    answerContext = KnowledgeBaseAnswerContext.DeserializeKnowledgeBaseAnswerContext(prop.Value, options);
+                    context = KnowledgeBaseAnswerContext.DeserializeKnowledgeBaseAnswerContext(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("rankerType"u8))
@@ -247,7 +247,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    rankerKind = new RankerKind(prop.Value.GetString());
+                    rankerType = new RankerKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("filters"u8))
@@ -265,7 +265,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    shortAnswerOptions = ShortAnswerOptions.DeserializeShortAnswerOptions(prop.Value, options);
+                    answerSpanRequest = ShortAnswerOptions.DeserializeShortAnswerOptions(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("includeUnstructuredSources"u8))
@@ -296,11 +296,11 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 question,
                 size,
                 userId,
-                confidenceThreshold,
-                answerContext,
-                rankerKind,
+                confidenceScoreThreshold,
+                context,
+                rankerType,
                 filters,
-                shortAnswerOptions,
+                answerSpanRequest,
                 includeUnstructuredSources,
                 queryPreferences,
                 additionalBinaryDataProperties);

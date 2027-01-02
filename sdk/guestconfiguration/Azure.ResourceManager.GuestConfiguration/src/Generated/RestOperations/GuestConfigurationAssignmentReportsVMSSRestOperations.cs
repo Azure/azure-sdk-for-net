@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.GuestConfiguration
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetReportsRequest(string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context)
+        internal HttpMessage CreateGuestConfigurationAssignmentReportsVMSSListRequest(string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             return message;
         }
 
-        internal HttpMessage CreateNextGetReportsRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context)
+        internal HttpMessage CreateNextGuestConfigurationAssignmentReportsVMSSListRequest(Uri nextPage, string subscriptionId, string resourceGroupName, string vmssName, string name, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.GuestConfiguration
             return message;
         }
 
-        internal HttpMessage CreateGetReportRequest(string subscriptionId, string resourceGroupName, string vmssName, string name, string id, RequestContext context)
+        internal HttpMessage CreateGuestConfigurationAssignmentReportsVMSSGetRequest(string subscriptionId, string resourceGroupName, string vmssName, string name, string id, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

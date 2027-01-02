@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> A conversational AI task. </summary>
-    public partial class ConversationalAITask : AnalyzeConversationInput, IJsonModel<ConversationalAITask>
+    public partial class ConversationalAITask : AnalyzeConversationTask, IJsonModel<ConversationalAITask>
     {
         /// <summary> Initializes a new instance of <see cref="ConversationalAITask"/> for deserialization. </summary>
         internal ConversationalAITask()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override AnalyzeConversationInput PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override AnalyzeConversationTask PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ConversationalAITask>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -92,7 +92,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override AnalyzeConversationInput JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override AnalyzeConversationTask JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ConversationalAITask>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -111,15 +111,15 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 return null;
             }
-            AnalyzeConversationInputKind kind = default;
+            AnalyzeConversationTaskKind kind = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             ConversationalAIAnalysisInput analysisInput = default;
-            AIConversationLanguageUnderstandingActionContent parameters = default;
+            ConversationalAIInputParameters parameters = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("kind"u8))
                 {
-                    kind = new AnalyzeConversationInputKind(prop.Value.GetString());
+                    kind = new AnalyzeConversationTaskKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("analysisInput"u8))
@@ -129,7 +129,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("parameters"u8))
                 {
-                    parameters = AIConversationLanguageUnderstandingActionContent.DeserializeAIConversationLanguageUnderstandingActionContent(prop.Value, options);
+                    parameters = ConversationalAIInputParameters.DeserializeConversationalAIInputParameters(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

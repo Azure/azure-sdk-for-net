@@ -80,7 +80,7 @@ namespace Azure.AI.Agents.Persistent
             }
             base.JsonModelWriteCore(writer, options);
             writer.WritePropertyName("image_file"u8);
-            writer.WriteObjectValue(InternalDetails, options);
+            writer.WriteObjectValue(ImageFile, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
@@ -110,7 +110,7 @@ namespace Azure.AI.Agents.Persistent
             }
             string @type = "image_file";
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            InternalMessageImageFileDetails internalDetails = default;
+            MessageImageFileDetails imageFile = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
@@ -120,7 +120,7 @@ namespace Azure.AI.Agents.Persistent
                 }
                 if (prop.NameEquals("image_file"u8))
                 {
-                    internalDetails = InternalMessageImageFileDetails.DeserializeInternalMessageImageFileDetails(prop.Value, options);
+                    imageFile = MessageImageFileDetails.DeserializeMessageImageFileDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -128,7 +128,7 @@ namespace Azure.AI.Agents.Persistent
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MessageImageFileContent(@type, additionalBinaryDataProperties, internalDetails);
+            return new MessageImageFileContent(@type, additionalBinaryDataProperties, imageFile);
         }
     }
 }

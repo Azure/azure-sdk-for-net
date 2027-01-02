@@ -26,28 +26,28 @@ namespace Azure.ResourceManager.EdgeOrder.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="EdgeOrderAddressResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AddressResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EdgeOrderAddressResource"/> object. </returns>
-        public virtual EdgeOrderAddressResource GetEdgeOrderAddressResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AddressResource"/> object. </returns>
+        public virtual AddressResource GetAddressResource(ResourceIdentifier id)
         {
-            return new EdgeOrderAddressResource(Client, id);
+            return new AddressResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EdgeOrderItemResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="OrderItemResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EdgeOrderItemResource"/> object. </returns>
-        public virtual EdgeOrderItemResource GetEdgeOrderItemResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OrderItemResource"/> object. </returns>
+        public virtual OrderItemResource GetOrderItemResource(ResourceIdentifier id)
         {
-            return new EdgeOrderItemResource(Client, id);
+            return new OrderItemResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EdgeOrderResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="OrderResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EdgeOrderResource"/> object. </returns>
-        public virtual EdgeOrderResource GetEdgeOrderResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OrderResource"/> object. </returns>
+        public virtual OrderResource GetOrderResource(ResourceIdentifier id)
         {
-            return new EdgeOrderResource(Client, id);
+            return new OrderResource(Client, id);
         }
     }
 }

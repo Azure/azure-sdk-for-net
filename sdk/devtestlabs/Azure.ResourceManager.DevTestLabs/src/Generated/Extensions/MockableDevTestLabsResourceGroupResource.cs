@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         {
         }
 
-        /// <summary> Gets a collection of DevTestLabs in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DevTestLabs and their operations over a DevTestLabResource. </returns>
-        public virtual DevTestLabCollection GetDevTestLabs()
+        /// <summary> Gets a collection of Labs in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of Labs and their operations over a LabResource. </returns>
+        public virtual LabCollection GetLabs()
         {
-            return GetCachedClient(client => new DevTestLabCollection(client, Id));
+            return GetCachedClient(client => new LabCollection(client, Id));
         }
 
         /// <summary>
@@ -61,11 +61,11 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DevTestLabResource>> GetDevTestLabAsync(string name, string expand = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LabResource>> GetLabAsync(string name, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return await GetDevTestLabs().GetAsync(name, expand, cancellationToken).ConfigureAwait(false);
+            return await GetLabs().GetAsync(name, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -91,48 +91,18 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevTestLabResource> GetDevTestLab(string name, string expand = default, CancellationToken cancellationToken = default)
+        public virtual Response<LabResource> GetLab(string name, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return GetDevTestLabs().Get(name, expand, cancellationToken);
+            return GetLabs().Get(name, expand, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DevTestLabGlobalSchedules in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DevTestLabGlobalSchedules and their operations over a DevTestLabGlobalScheduleResource. </returns>
-        public virtual DevTestLabGlobalScheduleCollection GetDevTestLabGlobalSchedules()
+        /// <summary> Gets a collection of GlobalSchedules in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of GlobalSchedules and their operations over a GlobalScheduleResource. </returns>
+        public virtual GlobalScheduleCollection GetGlobalSchedules()
         {
-            return GetCachedClient(client => new DevTestLabGlobalScheduleCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Get schedule.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> GlobalSchedules_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2018-09-15. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="name"> The name of the Schedule. </param>
-        /// <param name="expand"> Specify the $expand query. Example: 'properties($select=status)'. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DevTestLabGlobalScheduleResource>> GetDevTestLabGlobalScheduleAsync(string name, string expand = default, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(name, nameof(name));
-
-            return await GetDevTestLabGlobalSchedules().GetAsync(name, expand, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new GlobalScheduleCollection(client, Id));
         }
 
         /// <summary>
@@ -158,11 +128,41 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevTestLabGlobalScheduleResource> GetDevTestLabGlobalSchedule(string name, string expand = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GlobalScheduleResource>> GetGlobalScheduleAsync(string name, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(name, nameof(name));
 
-            return GetDevTestLabGlobalSchedules().Get(name, expand, cancellationToken);
+            return await GetGlobalSchedules().GetAsync(name, expand, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get schedule.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevTestLab/schedules/{name}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> GlobalSchedules_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2018-09-15. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="name"> The name of the Schedule. </param>
+        /// <param name="expand"> Specify the $expand query. Example: 'properties($select=status)'. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="name"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="name"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<GlobalScheduleResource> GetGlobalSchedule(string name, string expand = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(name, nameof(name));
+
+            return GetGlobalSchedules().Get(name, expand, cancellationToken);
         }
     }
 }

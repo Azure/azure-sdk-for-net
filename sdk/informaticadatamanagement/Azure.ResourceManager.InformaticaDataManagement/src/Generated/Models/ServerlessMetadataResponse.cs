@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="ServerlessMetadataResponse"/>. </summary>
-        /// <param name="runtimeType"> type of the runtime environment. </param>
+        /// <param name="type"> type of the runtime environment. </param>
         /// <param name="serverlessConfigProperties"> serverless config properties. </param>
         /// <param name="serverlessRuntimeConfigProperties"> serverless runtime config properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ServerlessMetadataResponse(InformaticaRuntimeType? runtimeType, ServerlessConfigProperties serverlessConfigProperties, ServerlessRuntimeConfigProperties serverlessRuntimeConfigProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ServerlessMetadataResponse(RuntimeType? @type, ServerlessConfigProperties serverlessConfigProperties, ServerlessRuntimeConfigProperties serverlessRuntimeConfigProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            RuntimeType = runtimeType;
+            Type = @type;
             ServerlessConfigProperties = serverlessConfigProperties;
             ServerlessRuntimeConfigProperties = serverlessRuntimeConfigProperties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> type of the runtime environment. </summary>
-        public InformaticaRuntimeType? RuntimeType { get; }
+        public RuntimeType? Type { get; }
 
         /// <summary> serverless config properties. </summary>
         public ServerlessConfigProperties ServerlessConfigProperties { get; }

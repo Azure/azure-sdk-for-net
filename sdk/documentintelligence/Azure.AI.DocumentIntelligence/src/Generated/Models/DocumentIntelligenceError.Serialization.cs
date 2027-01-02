@@ -97,10 +97,10 @@ namespace Azure.AI.DocumentIntelligence
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(InnerError))
+            if (Optional.IsDefined(Innererror))
             {
                 writer.WritePropertyName("innererror"u8);
-                writer.WriteObjectValue(InnerError, options);
+                writer.WriteObjectValue(Innererror, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -148,7 +148,7 @@ namespace Azure.AI.DocumentIntelligence
             string message = default;
             string target = default;
             IReadOnlyList<DocumentIntelligenceError> details = default;
-            DocumentIntelligenceInnerError innerError = default;
+            DocumentIntelligenceInnerError innererror = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -187,7 +187,7 @@ namespace Azure.AI.DocumentIntelligence
                     {
                         continue;
                     }
-                    innerError = DocumentIntelligenceInnerError.DeserializeDocumentIntelligenceInnerError(prop.Value, options);
+                    innererror = DocumentIntelligenceInnerError.DeserializeDocumentIntelligenceInnerError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -200,7 +200,7 @@ namespace Azure.AI.DocumentIntelligence
                 message,
                 target,
                 details ?? new ChangeTrackingList<DocumentIntelligenceError>(),
-                innerError,
+                innererror,
                 additionalBinaryDataProperties);
         }
     }

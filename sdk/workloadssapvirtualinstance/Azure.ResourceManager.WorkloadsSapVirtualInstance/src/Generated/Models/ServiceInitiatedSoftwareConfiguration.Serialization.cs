@@ -14,7 +14,7 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> The SAP Software configuration Input when the software is to be installed by service. </summary>
-    public partial class ServiceInitiatedSoftwareConfiguration : SapSoftwareConfiguration, IJsonModel<ServiceInitiatedSoftwareConfiguration>
+    public partial class ServiceInitiatedSoftwareConfiguration : SoftwareConfiguration, IJsonModel<ServiceInitiatedSoftwareConfiguration>
     {
         /// <summary> Initializes a new instance of <see cref="ServiceInitiatedSoftwareConfiguration"/> for deserialization. </summary>
         internal ServiceInitiatedSoftwareConfiguration()
@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapSoftwareConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override SoftwareConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ServiceInitiatedSoftwareConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapSoftwareConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override SoftwareConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ServiceInitiatedSoftwareConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -122,7 +122,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapSoftwareInstallationType softwareInstallationType = default;
+            SAPSoftwareInstallationType softwareInstallationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             Uri bomUri = default;
             string softwareVersion = default;
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 if (prop.NameEquals("softwareInstallationType"u8))
                 {
-                    softwareInstallationType = new SapSoftwareInstallationType(prop.Value.GetString());
+                    softwareInstallationType = new SAPSoftwareInstallationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("bomUrl"u8))

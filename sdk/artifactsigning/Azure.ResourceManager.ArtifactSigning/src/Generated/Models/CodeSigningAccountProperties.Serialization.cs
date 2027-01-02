@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             if (options.Format != "W" && Optional.IsDefined(AccountUri))
             {
                 writer.WritePropertyName("accountUri"u8);
-                writer.WriteStringValue(AccountUri.AbsoluteUri);
+                writer.WriteStringValue(AccountUri);
             }
             if (Optional.IsDefined(Sku))
             {
@@ -131,19 +131,15 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             {
                 return null;
             }
-            Uri accountUri = default;
-            ArtifactSigningAccountSku sku = default;
-            ArtifactSigningProvisioningState? provisioningState = default;
+            string accountUri = default;
+            AccountSku sku = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("accountUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    accountUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    accountUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -152,7 +148,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                     {
                         continue;
                     }
-                    sku = ArtifactSigningAccountSku.DeserializeArtifactSigningAccountSku(prop.Value, options);
+                    sku = AccountSku.DeserializeAccountSku(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -161,7 +157,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                     {
                         continue;
                     }
-                    provisioningState = new ArtifactSigningProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

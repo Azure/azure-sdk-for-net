@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                 throw new FormatException($"The model {nameof(StorageTaskAction)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("if"u8);
-            writer.WriteObjectValue(If, options);
+            writer.WriteObjectValue<StorageTaskIfCondition>(If, options);
             if (Optional.IsDefined(Else))
             {
                 writer.WritePropertyName("else"u8);
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                 return null;
             }
             StorageTaskIfCondition @if = default;
-            StorageTaskElseCondition @else = default;
+            ElseCondition @else = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                     {
                         continue;
                     }
-                    @else = StorageTaskElseCondition.DeserializeStorageTaskElseCondition(prop.Value, options);
+                    @else = ElseCondition.DeserializeElseCondition(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

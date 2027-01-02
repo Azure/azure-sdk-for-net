@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
             {
                 return null;
             }
-            DeviceRegistryStatusError error = default;
+            StatusError error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    error = DeviceRegistryStatusError.DeserializeDeviceRegistryStatusError(prop.Value, options);
+                    error = StatusError.DeserializeStatusError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

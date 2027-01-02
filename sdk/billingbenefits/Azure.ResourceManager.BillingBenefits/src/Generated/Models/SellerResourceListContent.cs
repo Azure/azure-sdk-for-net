@@ -61,11 +61,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Setting it to true will return the list of contributors associated with the MACC. </summary>
-        public bool? IncludeContributors
+        public bool? Contributors
         {
             get
             {
-                return Properties is null ? default : Properties.IncludeContributors;
+                return Properties is null ? default : Properties.Contributors;
             }
             set
             {
@@ -73,16 +73,16 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 {
                     Properties = new SellerResourceListRequestProperties();
                 }
-                Properties.IncludeContributors = value;
+                Properties.Contributors = value;
             }
         }
 
         /// <summary> Setting it to true will return the list of milestones associated with the MACC. </summary>
-        public bool? IncludeMilestones
+        public bool? Milestones
         {
             get
             {
-                return Properties is null ? default : Properties.IncludeMilestones;
+                return Properties is null ? default : Properties.Milestones;
             }
             set
             {
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 {
                     Properties = new SellerResourceListRequestProperties();
                 }
-                Properties.IncludeMilestones = value;
+                Properties.Milestones = value;
             }
         }
 

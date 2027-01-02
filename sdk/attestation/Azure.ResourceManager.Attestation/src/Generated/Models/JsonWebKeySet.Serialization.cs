@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.Attestation.Models
             {
                 writer.WritePropertyName("keys"u8);
                 writer.WriteStartArray();
-                foreach (AttestationJsonWebKey item in Keys)
+                foreach (JsonWebKey item in Keys)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.Attestation.Models
             {
                 return null;
             }
-            IList<AttestationJsonWebKey> keys = default;
+            IList<JsonWebKey> keys = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.Attestation.Models
                     {
                         continue;
                     }
-                    List<AttestationJsonWebKey> array = new List<AttestationJsonWebKey>();
+                    List<JsonWebKey> array = new List<JsonWebKey>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AttestationJsonWebKey.DeserializeAttestationJsonWebKey(item, options));
+                        array.Add(JsonWebKey.DeserializeJsonWebKey(item, options));
                     }
                     keys = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.Attestation.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new JsonWebKeySet(keys ?? new ChangeTrackingList<AttestationJsonWebKey>(), additionalBinaryDataProperties);
+            return new JsonWebKeySet(keys ?? new ChangeTrackingList<JsonWebKey>(), additionalBinaryDataProperties);
         }
     }
 }

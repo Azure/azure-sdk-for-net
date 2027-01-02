@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         {
         }
 
-        /// <summary> Gets a collection of StandbyVirtualMachinePools in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of StandbyVirtualMachinePools and their operations over a StandbyVirtualMachinePoolResource. </returns>
-        public virtual StandbyVirtualMachinePoolCollection GetStandbyVirtualMachinePools()
+        /// <summary> Gets a collection of StandbyVirtualMachinePoolResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of StandbyVirtualMachinePoolResources and their operations over a StandbyVirtualMachinePoolResource. </returns>
+        public virtual StandbyVirtualMachinePoolResourceCollection GetStandbyVirtualMachinePoolResources()
         {
-            return GetCachedClient(client => new StandbyVirtualMachinePoolCollection(client, Id));
+            return GetCachedClient(client => new StandbyVirtualMachinePoolResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="standbyVirtualMachinePoolName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="standbyVirtualMachinePoolName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<StandbyVirtualMachinePoolResource>> GetStandbyVirtualMachinePoolAsync(string standbyVirtualMachinePoolName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyVirtualMachinePoolResource>> GetStandbyVirtualMachinePoolResourceAsync(string standbyVirtualMachinePoolName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(standbyVirtualMachinePoolName, nameof(standbyVirtualMachinePoolName));
 
-            return await GetStandbyVirtualMachinePools().GetAsync(standbyVirtualMachinePoolName, cancellationToken).ConfigureAwait(false);
+            return await GetStandbyVirtualMachinePoolResources().GetAsync(standbyVirtualMachinePoolName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,47 +89,18 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="standbyVirtualMachinePoolName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="standbyVirtualMachinePoolName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<StandbyVirtualMachinePoolResource> GetStandbyVirtualMachinePool(string standbyVirtualMachinePoolName, CancellationToken cancellationToken = default)
+        public virtual Response<StandbyVirtualMachinePoolResource> GetStandbyVirtualMachinePoolResource(string standbyVirtualMachinePoolName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(standbyVirtualMachinePoolName, nameof(standbyVirtualMachinePoolName));
 
-            return GetStandbyVirtualMachinePools().Get(standbyVirtualMachinePoolName, cancellationToken);
+            return GetStandbyVirtualMachinePoolResources().Get(standbyVirtualMachinePoolName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of StandbyContainerGroupPools in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of StandbyContainerGroupPools and their operations over a StandbyContainerGroupPoolResource. </returns>
-        public virtual StandbyContainerGroupPoolCollection GetStandbyContainerGroupPools()
+        /// <summary> Gets a collection of StandbyContainerGroupPoolResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of StandbyContainerGroupPoolResources and their operations over a StandbyContainerGroupPoolResource. </returns>
+        public virtual StandbyContainerGroupPoolResourceCollection GetStandbyContainerGroupPoolResources()
         {
-            return GetCachedClient(client => new StandbyContainerGroupPoolCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Get a StandbyContainerGroupPoolResource
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> StandbyContainerGroupPools_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-10-01. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="standbyContainerGroupPoolName"> Name of the standby container group pool. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="standbyContainerGroupPoolName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="standbyContainerGroupPoolName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<StandbyContainerGroupPoolResource>> GetStandbyContainerGroupPoolAsync(string standbyContainerGroupPoolName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(standbyContainerGroupPoolName, nameof(standbyContainerGroupPoolName));
-
-            return await GetStandbyContainerGroupPools().GetAsync(standbyContainerGroupPoolName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new StandbyContainerGroupPoolResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -154,11 +125,40 @@ namespace Azure.ResourceManager.StandbyPool.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="standbyContainerGroupPoolName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="standbyContainerGroupPoolName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<StandbyContainerGroupPoolResource> GetStandbyContainerGroupPool(string standbyContainerGroupPoolName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyContainerGroupPoolResource>> GetStandbyContainerGroupPoolResourceAsync(string standbyContainerGroupPoolName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(standbyContainerGroupPoolName, nameof(standbyContainerGroupPoolName));
 
-            return GetStandbyContainerGroupPools().Get(standbyContainerGroupPoolName, cancellationToken);
+            return await GetStandbyContainerGroupPoolResources().GetAsync(standbyContainerGroupPoolName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get a StandbyContainerGroupPoolResource
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> StandbyContainerGroupPools_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-10-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="standbyContainerGroupPoolName"> Name of the standby container group pool. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="standbyContainerGroupPoolName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="standbyContainerGroupPoolName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<StandbyContainerGroupPoolResource> GetStandbyContainerGroupPoolResource(string standbyContainerGroupPoolName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(standbyContainerGroupPoolName, nameof(standbyContainerGroupPoolName));
+
+            return GetStandbyContainerGroupPoolResources().Get(standbyContainerGroupPoolName, cancellationToken);
         }
     }
 }

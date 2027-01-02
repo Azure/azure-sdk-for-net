@@ -85,7 +85,7 @@ namespace Azure.AI.Language.Conversations.Models
             writer.WriteObjectValue(RedactedContent, options);
             writer.WritePropertyName("entities"u8);
             writer.WriteStartArray();
-            foreach (NamedEntity item in Entities)
+            foreach (Entity item in Entities)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -134,7 +134,7 @@ namespace Azure.AI.Language.Conversations.Models
             }
             string id = default;
             RedactedTranscriptContent redactedContent = default;
-            IList<NamedEntity> entities = default;
+            IList<Entity> entities = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -150,10 +150,10 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("entities"u8))
                 {
-                    List<NamedEntity> array = new List<NamedEntity>();
+                    List<Entity> array = new List<Entity>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NamedEntity.DeserializeNamedEntity(item, options));
+                        array.Add(Entity.DeserializeEntity(item, options));
                     }
                     entities = array;
                     continue;
@@ -163,7 +163,7 @@ namespace Azure.AI.Language.Conversations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConversationPiiItemResult(id, redactedContent, entities ?? new ChangeTrackingList<NamedEntity>(), additionalBinaryDataProperties);
+            return new ConversationPiiItemResult(id, redactedContent, entities ?? new ChangeTrackingList<Entity>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -119,11 +119,11 @@ namespace Azure.Storage.Queues.Models
             if (Optional.IsDefined(Start))
             {
                 writer.WriteStartElement("Start");
-                writer.WriteValue(Start);
+                writer.WriteStringValue(Start.Value, "O");
                 writer.WriteEndElement();
             }
             writer.WriteStartElement("Expiry");
-            writer.WriteValue(Expiry);
+            writer.WriteStringValue(Expiry, "O");
             writer.WriteEndElement();
             if (Optional.IsDefined(DelegatedUserTid))
             {
@@ -142,8 +142,8 @@ namespace Azure.Storage.Queues.Models
                 return null;
             }
 
-            string start = default;
-            string expiry = default;
+            DateTimeOffset? start = default;
+            DateTimeOffset expiry = default;
             string delegatedUserTid = default;
 
             foreach (var child in element.Elements())
@@ -151,12 +151,12 @@ namespace Azure.Storage.Queues.Models
                 string localName = child.Name.LocalName;
                 if (localName == "Start")
                 {
-                    start = (string)child;
+                    start = child.GetDateTimeOffset("O");
                     continue;
                 }
                 if (localName == "Expiry")
                 {
-                    expiry = (string)child;
+                    expiry = child.GetDateTimeOffset("O");
                     continue;
                 }
                 if (localName == "DelegatedUserTid")

@@ -135,10 +135,10 @@ namespace Azure.AI.Language.Text
             {
                 return null;
             }
-            HealthcareAssertionConditionality? conditionality = default;
-            HealthcareAssertionCertainty? certainty = default;
-            HealthcareAssertionAssociation? association = default;
-            HealthcareAssertionTemporality? temporality = default;
+            Conditionality? conditionality = default;
+            Certainty? certainty = default;
+            Association? association = default;
+            Temporality? temporality = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    conditionality = prop.Value.GetString().ToHealthcareAssertionConditionality();
+                    conditionality = prop.Value.GetString().ToConditionality();
                     continue;
                 }
                 if (prop.NameEquals("certainty"u8))
@@ -157,7 +157,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    certainty = prop.Value.GetString().ToHealthcareAssertionCertainty();
+                    certainty = prop.Value.GetString().ToCertainty();
                     continue;
                 }
                 if (prop.NameEquals("association"u8))
@@ -166,7 +166,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    association = prop.Value.GetString().ToHealthcareAssertionAssociation();
+                    association = prop.Value.GetString().ToAssociation();
                     continue;
                 }
                 if (prop.NameEquals("temporality"u8))
@@ -175,7 +175,7 @@ namespace Azure.AI.Language.Text
                     {
                         continue;
                     }
-                    temporality = prop.Value.GetString().ToHealthcareAssertionTemporality();
+                    temporality = prop.Value.GetString().ToTemporality();
                     continue;
                 }
                 if (options.Format != "W")

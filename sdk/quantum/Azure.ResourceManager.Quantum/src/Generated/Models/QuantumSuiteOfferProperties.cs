@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.Quantum.Models
 {
@@ -40,7 +39,7 @@ namespace Azure.ResourceManager.Quantum.Models
         /// <param name="description"> Description of the offer. </param>
         /// <param name="quotas"> Quota allocations associated with this offer. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuantumSuiteOfferProperties(string providerId, string providerName, string companyName, string location, string description, AzureLocation? quotas, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuantumSuiteOfferProperties(string providerId, string providerName, string companyName, string location, string description, QuotaAllocations quotas, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProviderId = providerId;
             ProviderName = providerName;
@@ -67,6 +66,6 @@ namespace Azure.ResourceManager.Quantum.Models
         public string Description { get; }
 
         /// <summary> Quota allocations associated with this offer. </summary>
-        public AzureLocation? Quotas { get; }
+        public QuotaAllocations Quotas { get; }
     }
 }

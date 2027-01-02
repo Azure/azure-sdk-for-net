@@ -85,7 +85,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
                 writer.WriteNumberValue(Zone.Value);
             }
             writer.WritePropertyName("instanceCountsByState"u8);
-            InstanceCountsByStateSerial(writer, options);
+            writer.WriteStartArray();
+            foreach (PoolResourceStateCount item in InstanceCountsByState)
+            {
+                writer.WriteObjectValue(item, options);
+            }
+            writer.WriteEndArray();
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -129,7 +134,7 @@ namespace Azure.ResourceManager.StandbyPool.Models
                 return null;
             }
             long? zone = default;
-            IReadOnlyList<PoolContainerGroupStateCount> standbyContainerGroupInstanceCountsByState = default;
+            IReadOnlyList<PoolResourceStateCount> instanceCountsByState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,12 +149,12 @@ namespace Azure.ResourceManager.StandbyPool.Models
                 }
                 if (prop.NameEquals("instanceCountsByState"u8))
                 {
-                    List<PoolContainerGroupStateCount> array = new List<PoolContainerGroupStateCount>();
+                    List<PoolResourceStateCount> array = new List<PoolResourceStateCount>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PoolContainerGroupStateCount.DeserializePoolContainerGroupStateCount(item, options));
+                        array.Add(PoolResourceStateCount.DeserializePoolResourceStateCount(item, options));
                     }
-                    standbyContainerGroupInstanceCountsByState = array;
+                    instanceCountsByState = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -157,7 +162,7 @@ namespace Azure.ResourceManager.StandbyPool.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ContainerGroupInstanceCountSummary(zone, standbyContainerGroupInstanceCountsByState ?? new ChangeTrackingList<PoolContainerGroupStateCount>(), additionalBinaryDataProperties);
+            return new ContainerGroupInstanceCountSummary(zone, instanceCountsByState ?? new ChangeTrackingList<PoolResourceStateCount>(), additionalBinaryDataProperties);
         }
     }
 }

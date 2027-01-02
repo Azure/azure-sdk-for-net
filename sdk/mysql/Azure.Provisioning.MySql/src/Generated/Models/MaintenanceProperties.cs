@@ -14,8 +14,8 @@ namespace Azure.Provisioning.MySql
     /// <summary> The properties of a maintenance resource. </summary>
     internal partial class MaintenanceProperties : ProvisionableConstruct
     {
-        private BicepValue<MySqlFlexibleServerMaintenanceType> _maintenanceType;
-        private BicepValue<MySqlFlexibleServerMaintenanceState> _maintenanceState;
+        private BicepValue<MaintenanceType> _maintenanceType;
+        private BicepValue<MaintenanceState> _maintenanceState;
         private BicepValue<DateTimeOffset> _maintenanceStartsOn;
         private BicepValue<DateTimeOffset> _maintenanceEndsOn;
         private BicepValue<DateTimeOffset> _maintenanceExecutionStartsOn;
@@ -24,7 +24,7 @@ namespace Azure.Provisioning.MySql
         private BicepValue<DateTimeOffset> _maintenanceAvailableScheduleMaxOn;
         private BicepValue<string> _maintenanceTitle;
         private BicepValue<string> _maintenanceDescription;
-        private BicepValue<MySqlFlexibleServerMaintenanceProvisioningState> _provisioningState;
+        private BicepValue<MaintenanceProvisioningState> _provisioningState;
 
         /// <summary> Creates a new MaintenanceProperties. </summary>
         public MaintenanceProperties()
@@ -32,7 +32,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the MaintenanceType. </summary>
-        public BicepValue<MySqlFlexibleServerMaintenanceType> MaintenanceType
+        public BicepValue<MaintenanceType> MaintenanceType
         {
             get
             {
@@ -42,7 +42,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the MaintenanceState. </summary>
-        public BicepValue<MySqlFlexibleServerMaintenanceState> MaintenanceState
+        public BicepValue<MaintenanceState> MaintenanceState
         {
             get
             {
@@ -132,7 +132,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets the ProvisioningState. </summary>
-        public BicepValue<MySqlFlexibleServerMaintenanceProvisioningState> ProvisioningState
+        public BicepValue<MaintenanceProvisioningState> ProvisioningState
         {
             get
             {
@@ -145,8 +145,8 @@ namespace Azure.Provisioning.MySql
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _maintenanceType = DefineProperty<MySqlFlexibleServerMaintenanceType>(nameof(MaintenanceType), new string[] { "maintenanceType" }, isOutput: true);
-            _maintenanceState = DefineProperty<MySqlFlexibleServerMaintenanceState>(nameof(MaintenanceState), new string[] { "maintenanceState" }, isOutput: true);
+            _maintenanceType = DefineProperty<MaintenanceType>(nameof(MaintenanceType), new string[] { "maintenanceType" }, isOutput: true);
+            _maintenanceState = DefineProperty<MaintenanceState>(nameof(MaintenanceState), new string[] { "maintenanceState" }, isOutput: true);
             _maintenanceStartsOn = DefineProperty<DateTimeOffset>(nameof(MaintenanceStartsOn), new string[] { "maintenanceStartTime" }, format: "O");
             _maintenanceEndsOn = DefineProperty<DateTimeOffset>(nameof(MaintenanceEndsOn), new string[] { "maintenanceEndTime" }, isOutput: true, format: "O");
             _maintenanceExecutionStartsOn = DefineProperty<DateTimeOffset>(nameof(MaintenanceExecutionStartsOn), new string[] { "maintenanceExecutionStartTime" }, isOutput: true, format: "O");
@@ -155,7 +155,7 @@ namespace Azure.Provisioning.MySql
             _maintenanceAvailableScheduleMaxOn = DefineProperty<DateTimeOffset>(nameof(MaintenanceAvailableScheduleMaxOn), new string[] { "maintenanceAvailableScheduleMaxTime" }, isOutput: true, format: "O");
             _maintenanceTitle = DefineProperty<string>(nameof(MaintenanceTitle), new string[] { "maintenanceTitle" }, isOutput: true);
             _maintenanceDescription = DefineProperty<string>(nameof(MaintenanceDescription), new string[] { "maintenanceDescription" }, isOutput: true);
-            _provisioningState = DefineProperty<MySqlFlexibleServerMaintenanceProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
+            _provisioningState = DefineProperty<MaintenanceProvisioningState>(nameof(ProvisioningState), new string[] { "provisioningState" }, isOutput: true);
             DefineAdditionalProperties();
         }
 

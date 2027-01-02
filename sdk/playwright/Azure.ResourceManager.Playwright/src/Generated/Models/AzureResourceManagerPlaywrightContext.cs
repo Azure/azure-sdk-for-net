@@ -16,10 +16,9 @@ namespace Azure.ResourceManager.Playwright
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityContent))]
+    [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
-    [ModelReaderWriterBuildable(typeof(PlaywrightFreeTrialProperties))]
-    [ModelReaderWriterBuildable(typeof(PlaywrightNameAvailabilityContent))]
-    [ModelReaderWriterBuildable(typeof(PlaywrightNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(PlaywrightQuotaData))]
     [ModelReaderWriterBuildable(typeof(PlaywrightQuotaListResult))]
     [ModelReaderWriterBuildable(typeof(PlaywrightQuotaProperties))]

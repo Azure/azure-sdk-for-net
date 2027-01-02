@@ -13,7 +13,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Properties for contributor conditional credit. </summary>
-    public partial class ContributorConditionalCreditProperties : BillingBenefitsConditionalCreditProperties
+    public partial class ContributorConditionalCreditProperties : ConditionalCreditProperties
     {
         /// <summary> Initializes a new instance of <see cref="ContributorConditionalCreditProperties"/>. </summary>
         public ContributorConditionalCreditProperties() : base(ConditionalCreditEntityType.Contributor)

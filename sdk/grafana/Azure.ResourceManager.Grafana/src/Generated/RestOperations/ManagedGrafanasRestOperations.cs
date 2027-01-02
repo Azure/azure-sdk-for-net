@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.Grafana
             return message;
         }
 
-        internal HttpMessage CreateRefreshManagedPrivateEndpointRequest(string subscriptionId, string resourceGroupName, string workspaceName, RequestContext context)
+        internal HttpMessage CreateRefreshRequest(string subscriptionId, string resourceGroupName, string workspaceName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

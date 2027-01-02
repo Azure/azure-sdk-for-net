@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetBillingBenefitsSavingsPlansRequest(string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.BillingBenefits
             return message;
         }
 
-        internal HttpMessage CreateNextGetBillingBenefitsSavingsPlansRequest(Uri nextPage, string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, string filter, string @orderby, string refreshSummary, float? skiptoken, string selectedState, float? take, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

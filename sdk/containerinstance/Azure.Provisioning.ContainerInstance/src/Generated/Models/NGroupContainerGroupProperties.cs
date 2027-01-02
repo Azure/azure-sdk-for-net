@@ -14,8 +14,8 @@ namespace Azure.Provisioning.ContainerInstance
     public partial class NGroupContainerGroupProperties : ProvisionableConstruct
     {
         private BicepList<ContainerGroupSubnetId> _subnetIds;
-        private BicepList<NGroupContainerGroupPropertyVolume> _volumes;
-        private BicepList<NGroupContainerGroupPropertyContainer> _containers;
+        private BicepList<NGroupCGPropertyVolume> _volumes;
+        private BicepList<NGroupCGPropertyContainer> _containers;
 
         /// <summary> Creates a new NGroupContainerGroupProperties. </summary>
         public NGroupContainerGroupProperties()
@@ -38,7 +38,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Volumes. </summary>
-        public BicepList<NGroupContainerGroupPropertyVolume> Volumes
+        public BicepList<NGroupCGPropertyVolume> Volumes
         {
             get
             {
@@ -53,7 +53,7 @@ namespace Azure.Provisioning.ContainerInstance
         }
 
         /// <summary> Gets or sets the Containers. </summary>
-        public BicepList<NGroupContainerGroupPropertyContainer> Containers
+        public BicepList<NGroupCGPropertyContainer> Containers
         {
             get
             {
@@ -72,8 +72,8 @@ namespace Azure.Provisioning.ContainerInstance
         {
             base.DefineProvisionableProperties();
             _subnetIds = DefineListProperty<ContainerGroupSubnetId>(nameof(SubnetIds), new string[] { "subnetIds" });
-            _volumes = DefineListProperty<NGroupContainerGroupPropertyVolume>(nameof(Volumes), new string[] { "volumes" });
-            _containers = DefineListProperty<NGroupContainerGroupPropertyContainer>(nameof(Containers), new string[] { "containers" });
+            _volumes = DefineListProperty<NGroupCGPropertyVolume>(nameof(Volumes), new string[] { "volumes" });
+            _containers = DefineListProperty<NGroupCGPropertyContainer>(nameof(Containers), new string[] { "containers" });
             DefineAdditionalProperties();
         }
 

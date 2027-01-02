@@ -65,14 +65,14 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// </summary>
         /// <param name="skipToken"> $skipToken is supported on Get list of jobs, which provides the next page in the list of jobs. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DataBoxJobResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DataBoxJobResource> GetDataBoxJobsAsync(string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="JobResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<JobResource> GetJobResourcesAsync(string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DataBoxJobData, DataBoxJobResource>(new JobResources.GetAllAsyncCollectionResultOfT(JobResourcesRestClient, Id.SubscriptionId, skipToken, context, "MockableDataBoxSubscriptionResource.GetDataBoxJobs"), data => new DataBoxJobResource(Client, data));
+            return new AsyncPageableWrapper<JobResourceData, JobResource>(new JobResources.GetAllAsyncCollectionResultOfT(JobResourcesRestClient, Id.SubscriptionId, skipToken, context, "MockableDataBoxSubscriptionResource.GetJobResources"), data => new JobResource(Client, data));
         }
 
         /// <summary>
@@ -94,14 +94,14 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// </summary>
         /// <param name="skipToken"> $skipToken is supported on Get list of jobs, which provides the next page in the list of jobs. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DataBoxJobResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DataBoxJobResource> GetDataBoxJobs(string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="JobResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<JobResource> GetJobResources(string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DataBoxJobData, DataBoxJobResource>(new JobResources.GetAllCollectionResultOfT(JobResourcesRestClient, Id.SubscriptionId, skipToken, context, "MockableDataBoxSubscriptionResource.GetDataBoxJobs"), data => new DataBoxJobResource(Client, data));
+            return new PageableWrapper<JobResourceData, JobResource>(new JobResources.GetAllCollectionResultOfT(JobResourcesRestClient, Id.SubscriptionId, skipToken, context, "MockableDataBoxSubscriptionResource.GetJobResources"), data => new JobResource(Client, data));
         }
 
         /// <summary>
@@ -125,11 +125,11 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<RegionConfigurationResult>> GetRegionConfigurationAsync(AzureLocation location, RegionConfigurationContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<RegionConfigurationResult>> RegionConfigurationAsync(AzureLocation location, RegionConfigurationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ServiceOperationGroupClientDiagnostics.CreateScope("MockableDataBoxSubscriptionResource.GetRegionConfiguration");
+            using DiagnosticScope scope = ServiceOperationGroupClientDiagnostics.CreateScope("MockableDataBoxSubscriptionResource.RegionConfiguration");
             scope.Start();
             try
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DataBox.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ServiceOperationGroupRestClient.CreateGetRegionConfigurationRequest(Id.SubscriptionId, location, RegionConfigurationContent.ToRequestContent(content), context);
+                HttpMessage message = ServiceOperationGroupRestClient.CreateRegionConfigurationRequest(Id.SubscriptionId, location, RegionConfigurationContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<RegionConfigurationResult> response = Response.FromValue(RegionConfigurationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -174,11 +174,11 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<RegionConfigurationResult> GetRegionConfiguration(AzureLocation location, RegionConfigurationContent content, CancellationToken cancellationToken = default)
+        public virtual Response<RegionConfigurationResult> RegionConfiguration(AzureLocation location, RegionConfigurationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ServiceOperationGroupClientDiagnostics.CreateScope("MockableDataBoxSubscriptionResource.GetRegionConfiguration");
+            using DiagnosticScope scope = ServiceOperationGroupClientDiagnostics.CreateScope("MockableDataBoxSubscriptionResource.RegionConfiguration");
             scope.Start();
             try
             {
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.DataBox.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ServiceOperationGroupRestClient.CreateGetRegionConfigurationRequest(Id.SubscriptionId, location, RegionConfigurationContent.ToRequestContent(content), context);
+                HttpMessage message = ServiceOperationGroupRestClient.CreateRegionConfigurationRequest(Id.SubscriptionId, location, RegionConfigurationContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<RegionConfigurationResult> response = Response.FromValue(RegionConfigurationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -220,12 +220,12 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// </list>
         /// </summary>
         /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="content"> The request body. </param>
+        /// <param name="validateAddress"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<AddressValidationOutput>> ValidateAddressAsync(AzureLocation location, DataBoxValidateAddressContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="validateAddress"/> is null. </exception>
+        public virtual async Task<Response<AddressValidationOutput>> ValidateAddressAsync(AzureLocation location, ValidateAddress validateAddress, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(validateAddress, nameof(validateAddress));
 
             using DiagnosticScope scope = ServiceOperationGroupClientDiagnostics.CreateScope("MockableDataBoxSubscriptionResource.ValidateAddress");
             scope.Start();
@@ -235,7 +235,7 @@ namespace Azure.ResourceManager.DataBox.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateAddressRequest(Id.SubscriptionId, location, DataBoxValidateAddressContent.ToRequestContent(content), context);
+                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateAddressRequest(Id.SubscriptionId, location, Models.ValidateAddress.ToRequestContent(validateAddress), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AddressValidationOutput> response = Response.FromValue(AddressValidationOutput.FromResponse(result), result);
                 if (response.Value == null)
@@ -269,12 +269,12 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// </list>
         /// </summary>
         /// <param name="location"> The name of the Azure region. </param>
-        /// <param name="content"> The request body. </param>
+        /// <param name="validateAddress"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<AddressValidationOutput> ValidateAddress(AzureLocation location, DataBoxValidateAddressContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="validateAddress"/> is null. </exception>
+        public virtual Response<AddressValidationOutput> ValidateAddress(AzureLocation location, ValidateAddress validateAddress, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(validateAddress, nameof(validateAddress));
 
             using DiagnosticScope scope = ServiceOperationGroupClientDiagnostics.CreateScope("MockableDataBoxSubscriptionResource.ValidateAddress");
             scope.Start();
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.DataBox.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateAddressRequest(Id.SubscriptionId, location, DataBoxValidateAddressContent.ToRequestContent(content), context);
+                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateAddressRequest(Id.SubscriptionId, location, Models.ValidateAddress.ToRequestContent(validateAddress), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AddressValidationOutput> response = Response.FromValue(AddressValidationOutput.FromResponse(result), result);
                 if (response.Value == null)
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DataBoxValidationResult>> ValidateInputsAsync(AzureLocation location, DataBoxValidationContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ValidationResult>> ValidateInputsAsync(AzureLocation location, ValidationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -333,9 +333,9 @@ namespace Azure.ResourceManager.DataBox.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateInputsRequest(Id.SubscriptionId, location, DataBoxValidationContent.ToRequestContent(content), context);
+                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateInputsRequest(Id.SubscriptionId, location, ValidationContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DataBoxValidationResult> response = Response.FromValue(DataBoxValidationResult.FromResponse(result), result);
+                Response<ValidationResult> response = Response.FromValue(ValidationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.DataBox.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DataBoxValidationResult> ValidateInputs(AzureLocation location, DataBoxValidationContent content, CancellationToken cancellationToken = default)
+        public virtual Response<ValidationResult> ValidateInputs(AzureLocation location, ValidationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -382,9 +382,9 @@ namespace Azure.ResourceManager.DataBox.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateInputsRequest(Id.SubscriptionId, location, DataBoxValidationContent.ToRequestContent(content), context);
+                HttpMessage message = ServiceOperationGroupRestClient.CreateValidateInputsRequest(Id.SubscriptionId, location, ValidationContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DataBoxValidationResult> response = Response.FromValue(DataBoxValidationResult.FromResponse(result), result);
+                Response<ValidationResult> response = Response.FromValue(ValidationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

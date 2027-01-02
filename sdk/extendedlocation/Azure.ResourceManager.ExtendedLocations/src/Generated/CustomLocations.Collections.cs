@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ExtendedLocations
 {
     internal partial class CustomLocations
     {
-        internal partial class GetOperationsCollectionResultOfT : Pageable<CustomLocationOperationInfo>
+        internal partial class GetOperationsCollectionResultOfT : Pageable<CustomLocationOperation>
         {
             private readonly CustomLocations _client;
             private readonly RequestContext _context;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetOperationsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CustomLocationOperationInfo>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CustomLocationOperation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                     }
                     CustomLocationOperationsList result = CustomLocationOperationsList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CustomLocationOperationInfo>.FromValues((IReadOnlyList<CustomLocationOperationInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CustomLocationOperation>.FromValues((IReadOnlyList<CustomLocationOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             }
         }
 
-        internal partial class GetOperationsAsyncCollectionResultOfT : AsyncPageable<CustomLocationOperationInfo>
+        internal partial class GetOperationsAsyncCollectionResultOfT : AsyncPageable<CustomLocationOperation>
         {
             private readonly CustomLocations _client;
             private readonly RequestContext _context;
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetOperationsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CustomLocationOperationInfo>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CustomLocationOperation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CustomLocationOperationInfo>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CustomLocationOperation>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                     }
                     CustomLocationOperationsList result = CustomLocationOperationsList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CustomLocationOperationInfo>.FromValues((IReadOnlyList<CustomLocationOperationInfo>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CustomLocationOperation>.FromValues((IReadOnlyList<CustomLocationOperation>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -458,7 +458,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             }
         }
 
-        internal partial class GetEnabledResourceTypesCollectionResultOfT : Pageable<CustomLocationEnabledResourceType>
+        internal partial class GetEnabledResourceTypesCollectionResultOfT : Pageable<EnabledResourceType>
         {
             private readonly CustomLocations _client;
             private readonly string _subscriptionId;
@@ -488,7 +488,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetEnabledResourceTypesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CustomLocationEnabledResourceType>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<EnabledResourceType>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -498,10 +498,10 @@ namespace Azure.ResourceManager.ExtendedLocations
                     {
                         yield break;
                     }
-                    CustomLocationEnabledResourceTypesResult result = CustomLocationEnabledResourceTypesResult.FromResponse(response);
+                    EnabledResourceTypesListResult result = EnabledResourceTypesListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CustomLocationEnabledResourceType>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<EnabledResourceType>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -529,7 +529,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             }
         }
 
-        internal partial class GetEnabledResourceTypesAsyncCollectionResultOfT : AsyncPageable<CustomLocationEnabledResourceType>
+        internal partial class GetEnabledResourceTypesAsyncCollectionResultOfT : AsyncPageable<EnabledResourceType>
         {
             private readonly CustomLocations _client;
             private readonly string _subscriptionId;
@@ -559,7 +559,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetEnabledResourceTypesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CustomLocationEnabledResourceType>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<EnabledResourceType>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -567,7 +567,7 @@ namespace Azure.ResourceManager.ExtendedLocations
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CustomLocationEnabledResourceType>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<EnabledResourceType>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -577,10 +577,10 @@ namespace Azure.ResourceManager.ExtendedLocations
                     {
                         yield break;
                     }
-                    CustomLocationEnabledResourceTypesResult result = CustomLocationEnabledResourceTypesResult.FromResponse(response);
+                    EnabledResourceTypesListResult result = EnabledResourceTypesListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<CustomLocationEnabledResourceType>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<EnabledResourceType>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

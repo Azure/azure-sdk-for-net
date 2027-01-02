@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -252,21 +252,21 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             string artifactsStorageAccount = default;
             string premiumDataDiskStorageAccount = default;
             string vaultName = default;
-            DevTestLabStorageType? labStorageType = default;
+            StorageType? labStorageType = default;
             IList<string> mandatoryArtifactsResourceIdsLinux = default;
             IList<string> mandatoryArtifactsResourceIdsWindows = default;
             DateTimeOffset? createdOn = default;
-            DevTestLabPremiumDataDisk? premiumDataDisks = default;
-            DevTestLabEnvironmentPermission? environmentPermission = default;
-            DevTestLabAnnouncement announcement = default;
-            DevTestLabSupport support = default;
+            PremiumDataDisk? premiumDataDisks = default;
+            EnvironmentPermission? environmentPermission = default;
+            LabAnnouncementProperties announcement = default;
+            LabSupportProperties support = default;
             string vmCreationResourceGroup = default;
             string publicIPId = default;
             string loadBalancerId = default;
             string networkSecurityGroupId = default;
             IDictionary<string, string> extendedProperties = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -301,7 +301,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    labStorageType = new DevTestLabStorageType(prop.Value.GetString());
+                    labStorageType = new StorageType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("mandatoryArtifactsResourceIdsLinux"u8))
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    premiumDataDisks = new DevTestLabPremiumDataDisk(prop.Value.GetString());
+                    premiumDataDisks = new PremiumDataDisk(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("environmentPermission"u8))
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    environmentPermission = new DevTestLabEnvironmentPermission(prop.Value.GetString());
+                    environmentPermission = new EnvironmentPermission(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("announcement"u8))
@@ -379,7 +379,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    announcement = DevTestLabAnnouncement.DeserializeDevTestLabAnnouncement(prop.Value, options);
+                    announcement = LabAnnouncementProperties.DeserializeLabAnnouncementProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("support"u8))
@@ -388,7 +388,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    support = DevTestLabSupport.DeserializeDevTestLabSupport(prop.Value, options);
+                    support = LabSupportProperties.DeserializeLabSupportProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vmCreationResourceGroup"u8))
@@ -439,11 +439,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

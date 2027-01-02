@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <summary> Initializes a new instance of <see cref="ApnsCredentialProperties"/>. </summary>
         /// <param name="endpoint"> Gets or sets the endpoint of this credential. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
-        public ApnsCredentialProperties(Uri endpoint)
+        public ApnsCredentialProperties(string endpoint)
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="apnsCertificate"> Gets or sets the APNS certificate. </param>
         /// <param name="certificateKey"> Gets or sets the certificate key. </param>
         /// <param name="endpoint"> Gets or sets the endpoint of this credential. </param>
-        /// <param name="thumbprintString"> Gets or sets the APNS certificate Thumbprint. </param>
+        /// <param name="thumbprint"> Gets or sets the APNS certificate Thumbprint. </param>
         /// <param name="keyId">
         /// Gets or sets a 10-character key identifier (kid) key, obtained from
         /// your developer account
@@ -46,12 +46,12 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// developer account
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApnsCredentialProperties(string apnsCertificate, string certificateKey, Uri endpoint, string thumbprintString, string keyId, string appName, string appId, string token, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApnsCredentialProperties(string apnsCertificate, string certificateKey, string endpoint, string thumbprint, string keyId, string appName, string appId, string token, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ApnsCertificate = apnsCertificate;
             CertificateKey = certificateKey;
             Endpoint = endpoint;
-            ThumbprintString = thumbprintString;
+            Thumbprint = thumbprint;
             KeyId = keyId;
             AppName = appName;
             AppId = appId;
@@ -66,10 +66,10 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public string CertificateKey { get; set; }
 
         /// <summary> Gets or sets the endpoint of this credential. </summary>
-        public Uri Endpoint { get; set; }
+        public string Endpoint { get; set; }
 
         /// <summary> Gets or sets the APNS certificate Thumbprint. </summary>
-        public string ThumbprintString { get; set; }
+        public string Thumbprint { get; set; }
 
         /// <summary>
         /// Gets or sets a 10-character key identifier (kid) key, obtained from

@@ -74,30 +74,30 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 throw new FormatException($"The model {nameof(LinuxConfiguration)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsPasswordAuthenticationDisabled))
+            if (Optional.IsDefined(DisablePasswordAuthentication))
             {
                 writer.WritePropertyName("disablePasswordAuthentication"u8);
-                writer.WriteBooleanValue(IsPasswordAuthenticationDisabled.Value);
+                writer.WriteBooleanValue(DisablePasswordAuthentication.Value);
             }
             if (Optional.IsDefined(Ssh))
             {
                 writer.WritePropertyName("ssh"u8);
                 writer.WriteObjectValue(Ssh, options);
             }
-            if (Optional.IsDefined(ProvisionVmAgent))
+            if (Optional.IsDefined(ProvisionVMAgent))
             {
                 writer.WritePropertyName("provisionVMAgent"u8);
-                writer.WriteBooleanValue(ProvisionVmAgent.Value);
+                writer.WriteBooleanValue(ProvisionVMAgent.Value);
             }
             if (Optional.IsDefined(PatchSettings))
             {
                 writer.WritePropertyName("patchSettings"u8);
                 writer.WriteObjectValue(PatchSettings, options);
             }
-            if (Optional.IsDefined(IsVmAgentPlatformUpdatesEnabled))
+            if (Optional.IsDefined(EnableVMAgentPlatformUpdates))
             {
                 writer.WritePropertyName("enableVMAgentPlatformUpdates"u8);
-                writer.WriteBooleanValue(IsVmAgentPlatformUpdatesEnabled.Value);
+                writer.WriteBooleanValue(EnableVMAgentPlatformUpdates.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -141,11 +141,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            bool? isPasswordAuthenticationDisabled = default;
+            bool? disablePasswordAuthentication = default;
             SshConfiguration ssh = default;
-            bool? provisionVmAgent = default;
+            bool? provisionVMAgent = default;
             LinuxPatchSettings patchSettings = default;
-            bool? isVmAgentPlatformUpdatesEnabled = default;
+            bool? enableVMAgentPlatformUpdates = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isPasswordAuthenticationDisabled = prop.Value.GetBoolean();
+                    disablePasswordAuthentication = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("ssh"u8))
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    provisionVmAgent = prop.Value.GetBoolean();
+                    provisionVMAgent = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("patchSettings"u8))
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isVmAgentPlatformUpdatesEnabled = prop.Value.GetBoolean();
+                    enableVMAgentPlatformUpdates = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -200,11 +200,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
             }
             return new LinuxConfiguration(
-                isPasswordAuthenticationDisabled,
+                disablePasswordAuthentication,
                 ssh,
-                provisionVmAgent,
+                provisionVMAgent,
                 patchSettings,
-                isVmAgentPlatformUpdatesEnabled,
+                enableVMAgentPlatformUpdates,
                 additionalBinaryDataProperties);
         }
     }

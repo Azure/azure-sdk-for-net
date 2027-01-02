@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment
+        public Commitment Commitment
         {
             get
             {
@@ -76,11 +76,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Setting this to true means multi-entity. </summary>
-        public bool? IsAllowContributors
+        public bool? AllowContributors
         {
             get
             {
-                return Properties is null ? default : Properties.IsAllowContributors;
+                return Properties is null ? default : Properties.AllowContributors;
             }
             set
             {
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 {
                     Properties = new MaccPatchRequestProperties();
                 }
-                Properties.IsAllowContributors = value;
+                Properties.AllowContributors = value;
             }
         }
 

@@ -14,7 +14,6 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager.DnsResolver.Models;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver
 {
@@ -328,7 +327,7 @@ namespace Azure.ResourceManager.DnsResolver
             }
         }
 
-        internal partial class GetDnsResolverPoliciesByVirtualNetworkCollectionResultOfT : Pageable<WritableSubResource>
+        internal partial class GetByVirtualNetworkCollectionResultOfT : Pageable<SubResource>
         {
             private readonly DnsResolverPolicies _client;
             private readonly Guid _subscriptionId;
@@ -337,14 +336,14 @@ namespace Azure.ResourceManager.DnsResolver
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDnsResolverPoliciesByVirtualNetworkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByVirtualNetworkCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DnsResolverPolicies client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="virtualNetworkName"> The name of the VirtualNetwork. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDnsResolverPoliciesByVirtualNetworkCollectionResultOfT(DnsResolverPolicies client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByVirtualNetworkCollectionResultOfT(DnsResolverPolicies client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -354,11 +353,11 @@ namespace Azure.ResourceManager.DnsResolver
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDnsResolverPoliciesByVirtualNetworkCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByVirtualNetworkCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDnsResolverPoliciesByVirtualNetworkCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<WritableSubResource>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetByVirtualNetworkCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<SubResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -370,7 +369,7 @@ namespace Azure.ResourceManager.DnsResolver
                     }
                     SubResourceListResult result = SubResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<WritableSubResource>.FromValues((IReadOnlyList<WritableSubResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SubResource>.FromValues((IReadOnlyList<SubResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -383,7 +382,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDnsResolverPoliciesByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _context) : _client.CreateGetDnsResolverPoliciesByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _context) : _client.CreateGetByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -398,7 +397,7 @@ namespace Azure.ResourceManager.DnsResolver
             }
         }
 
-        internal partial class GetDnsResolverPoliciesByVirtualNetworkAsyncCollectionResultOfT : AsyncPageable<WritableSubResource>
+        internal partial class GetByVirtualNetworkAsyncCollectionResultOfT : AsyncPageable<SubResource>
         {
             private readonly DnsResolverPolicies _client;
             private readonly Guid _subscriptionId;
@@ -407,14 +406,14 @@ namespace Azure.ResourceManager.DnsResolver
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDnsResolverPoliciesByVirtualNetworkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByVirtualNetworkAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The DnsResolverPolicies client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
             /// <param name="virtualNetworkName"> The name of the VirtualNetwork. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDnsResolverPoliciesByVirtualNetworkAsyncCollectionResultOfT(DnsResolverPolicies client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByVirtualNetworkAsyncCollectionResultOfT(DnsResolverPolicies client, Guid subscriptionId, string resourceGroupName, string virtualNetworkName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -424,11 +423,11 @@ namespace Azure.ResourceManager.DnsResolver
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDnsResolverPoliciesByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDnsResolverPoliciesByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<WritableSubResource>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetByVirtualNetworkAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<SubResource>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -436,7 +435,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<WritableSubResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SubResource>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -448,7 +447,7 @@ namespace Azure.ResourceManager.DnsResolver
                     }
                     SubResourceListResult result = SubResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<WritableSubResource>.FromValues((IReadOnlyList<WritableSubResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SubResource>.FromValues((IReadOnlyList<SubResource>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -462,7 +461,7 @@ namespace Azure.ResourceManager.DnsResolver
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDnsResolverPoliciesByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _context) : _client.CreateGetDnsResolverPoliciesByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByVirtualNetworkRequest(nextLink, _subscriptionId, _resourceGroupName, _virtualNetworkName, _context) : _client.CreateGetByVirtualNetworkRequest(_subscriptionId, _resourceGroupName, _virtualNetworkName, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

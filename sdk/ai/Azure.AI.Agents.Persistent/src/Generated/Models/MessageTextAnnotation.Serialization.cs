@@ -13,7 +13,7 @@ namespace Azure.AI.Agents.Persistent
 {
     /// <summary>
     /// An abstract representation of an annotation to text thread message content.
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageTextFileCitationAnnotation"/>, <see cref="MessageTextFilePathAnnotation"/>, and <see cref="MessageTextUriCitationAnnotation"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="MessageTextFileCitationAnnotation"/>, <see cref="MessageTextFilePathAnnotation"/>, and <see cref="MessageTextUrlCitationAnnotation"/>.
     /// </summary>
     [PersistableModelProxy(typeof(UnknownMessageTextAnnotation))]
     public abstract partial class MessageTextAnnotation : IJsonModel<MessageTextAnnotation>
@@ -136,7 +136,7 @@ namespace Azure.AI.Agents.Persistent
                     case "file_path":
                         return MessageTextFilePathAnnotation.DeserializeMessageTextFilePathAnnotation(element, options);
                     case "url_citation":
-                        return MessageTextUriCitationAnnotation.DeserializeMessageTextUriCitationAnnotation(element, options);
+                        return MessageTextUrlCitationAnnotation.DeserializeMessageTextUrlCitationAnnotation(element, options);
                 }
             }
             return UnknownMessageTextAnnotation.DeserializeUnknownMessageTextAnnotation(element, options);

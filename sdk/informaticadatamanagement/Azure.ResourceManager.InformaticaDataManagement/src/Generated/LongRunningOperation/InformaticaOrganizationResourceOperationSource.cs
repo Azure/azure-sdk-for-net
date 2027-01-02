@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         InformaticaOrganizationResource IOperationSource<InformaticaOrganizationResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            InformaticaOrganizationData data = InformaticaOrganizationData.DeserializeInformaticaOrganizationData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            InformaticaOrganizationResourceData data = InformaticaOrganizationResourceData.DeserializeInformaticaOrganizationResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new InformaticaOrganizationResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         async ValueTask<InformaticaOrganizationResource> IOperationSource<InformaticaOrganizationResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            InformaticaOrganizationData data = InformaticaOrganizationData.DeserializeInformaticaOrganizationData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            InformaticaOrganizationResourceData data = InformaticaOrganizationResourceData.DeserializeInformaticaOrganizationResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new InformaticaOrganizationResource(_client, data);
         }
     }

@@ -23,12 +23,12 @@ namespace Azure.ResourceManager.CostManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="QueryColumn"/>. </summary>
         /// <param name="name"> The name of column. </param>
-        /// <param name="queryColumnType"> The type of column. </param>
+        /// <param name="type"> The type of column. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryColumn(string name, string queryColumnType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryColumn(string name, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
-            QueryColumnType = queryColumnType;
+            Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string Name { get; }
 
         /// <summary> The type of column. </summary>
-        public string QueryColumnType { get; }
+        public string Type { get; }
     }
 }

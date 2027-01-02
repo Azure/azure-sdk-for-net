@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.CostManagement
 {
     /// <summary></summary>
-    public partial class CostManagementViewsResource : IJsonModel<CostManagementViewData>
+    public partial class CostManagementViewsResource : IJsonModel<ViewData>
     {
-        private static IJsonModel<CostManagementViewData> s_dataDeserializationInstance;
+        private static IJsonModel<ViewData> s_dataDeserializationInstance;
 
-        private static IJsonModel<CostManagementViewData> DataDeserializationInstance => s_dataDeserializationInstance ??= new CostManagementViewData();
+        private static IJsonModel<ViewData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ViewData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<CostManagementViewData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<CostManagementViewData>)Data).Write(writer, options);
+        void IJsonModel<ViewData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ViewData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CostManagementViewData IJsonModel<CostManagementViewData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ViewData IJsonModel<ViewData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<CostManagementViewData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CostManagementViewData>(Data, options, AzureResourceManagerCostManagementContext.Default);
+        BinaryData IPersistableModel<ViewData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ViewData>(Data, options, AzureResourceManagerCostManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        CostManagementViewData IPersistableModel<CostManagementViewData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CostManagementViewData>(data, options, AzureResourceManagerCostManagementContext.Default);
+        ViewData IPersistableModel<ViewData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ViewData>(data, options, AzureResourceManagerCostManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<CostManagementViewData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ViewData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

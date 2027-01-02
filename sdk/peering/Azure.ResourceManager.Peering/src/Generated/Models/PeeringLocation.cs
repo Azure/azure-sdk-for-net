@@ -18,12 +18,7 @@ namespace Azure.ResourceManager.Peering.Models
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="PeeringLocation"/>. </summary>
-        public PeeringLocation()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="PeeringLocation"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="Models.PeeringLocation"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -38,43 +33,32 @@ namespace Azure.ResourceManager.Peering.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="Models.PeeringLocation"/>. </summary>
+        public PeeringLocation()
+        {
+        }
+
         /// <summary> The kind of peering that the peering location supports. </summary>
-        public PeeringKind? Kind { get; set; }
+        public PeeringKind? Kind { get; }
 
         /// <summary> The properties that define a peering location. </summary>
-        internal PeeringLocationProperties Properties { get; set; }
+        internal PeeringLocationProperties Properties { get; }
 
         /// <summary> The properties that define a direct peering location. </summary>
-        public DirectPeeringLocationProperties Direct
+        public PeeringLocationPropertiesDirect Direct
         {
             get
             {
                 return Properties is null ? default : Properties.Direct;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringLocationProperties();
-                }
-                Properties.Direct = value;
-            }
         }
 
         /// <summary> The name of the peering location. </summary>
-        public string PeeringLocationValue
+        public string PeeringLocation
         {
             get
             {
-                return Properties is null ? default : Properties.PeeringLocationValue;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringLocationProperties();
-                }
-                Properties.PeeringLocationValue = value;
+                return Properties is null ? default : Properties.PeeringLocation;
             }
         }
 
@@ -85,30 +69,14 @@ namespace Azure.ResourceManager.Peering.Models
             {
                 return Properties is null ? default : Properties.Country;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringLocationProperties();
-                }
-                Properties.Country = value;
-            }
         }
 
         /// <summary> The Azure region associated with the peering location. </summary>
-        public AzureLocation? AzureRegion
+        public string AzureRegion
         {
             get
             {
                 return Properties is null ? default : Properties.AzureRegion;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new PeeringLocationProperties();
-                }
-                Properties.AzureRegion = value;
             }
         }
 
@@ -117,11 +85,7 @@ namespace Azure.ResourceManager.Peering.Models
         {
             get
             {
-                if (Properties is null)
-                {
-                    Properties = new PeeringLocationProperties();
-                }
-                return Properties.ExchangePeeringFacilities;
+                return Properties is null ? default : Properties.ExchangePeeringFacilities;
             }
         }
     }

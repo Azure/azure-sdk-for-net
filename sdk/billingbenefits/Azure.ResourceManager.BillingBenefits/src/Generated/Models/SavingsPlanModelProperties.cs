@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="SavingsPlanModelProperties"/>. </summary>
-        public SavingsPlanModelProperties()
+        internal SavingsPlanModelProperties()
         {
         }
 
@@ -36,18 +36,18 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="userFriendlyAppliedScopeType"> The applied scope type of the savings plan for display, e.g. Shared. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="commitment"> Commitment towards the benefit. </param>
-        /// <param name="effectOn"> DateTime of the savings plan starts providing benefit from. </param>
-        /// <param name="expiresOn"> Expiry date time. </param>
+        /// <param name="effectiveOn"> DateTime of the savings plan starts providing benefit from. </param>
+        /// <param name="expiryOn"> Expiry date time. </param>
         /// <param name="purchaseOn"> Date time when the savings plan was purchased. </param>
         /// <param name="benefitStartsOn"> This is the DateTime when the savings plan benefit started. </param>
         /// <param name="extendedStatusInfo"></param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="utilization"> Savings plan utilization. </param>
         /// <param name="renewSource"> SavingsPlan Id of the SavingsPlan from which this SavingsPlan is renewed. </param>
         /// <param name="renewDestination"> SavingsPlan Id of the SavingsPlan which is purchased because of renew. </param>
         /// <param name="renewProperties"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsPlanModelProperties(string displayName, BillingBenefitsProvisioningState? provisioningState, string displayProvisioningState, ResourceIdentifier billingScopeId, ResourceIdentifier billingProfileId, ResourceIdentifier customerId, ResourceIdentifier billingAccountId, BillingBenefitsTerm? term, BillingBenefitsBillingPlan? billingPlan, BillingBenefitsAppliedScopeType? appliedScopeType, string userFriendlyAppliedScopeType, BillingBenefitsAppliedScopeProperties appliedScopeProperties, BillingBenefitsCommitment commitment, DateTimeOffset? effectOn, DateTimeOffset? expiresOn, DateTimeOffset? purchaseOn, DateTimeOffset? benefitStartsOn, BillingBenefitsExtendedStatusInfo extendedStatusInfo, bool? isRenewed, BillingBenefitsSavingsPlanUtilization utilization, string renewSource, string renewDestination, RenewProperties renewProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsPlanModelProperties(string displayName, ProvisioningState? provisioningState, string displayProvisioningState, string billingScopeId, ResourceIdentifier billingProfileId, ResourceIdentifier customerId, ResourceIdentifier billingAccountId, Term? term, BillingPlan? billingPlan, AppliedScopeType? appliedScopeType, string userFriendlyAppliedScopeType, AppliedScopeProperties appliedScopeProperties, Commitment commitment, DateTimeOffset? effectiveOn, DateTimeOffset? expiryOn, DateTimeOffset? purchaseOn, DateTimeOffset? benefitStartsOn, ExtendedStatusInfo extendedStatusInfo, bool? renew, Utilization utilization, string renewSource, string renewDestination, RenewProperties renewProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             ProvisioningState = provisioningState;
@@ -62,12 +62,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             UserFriendlyAppliedScopeType = userFriendlyAppliedScopeType;
             AppliedScopeProperties = appliedScopeProperties;
             Commitment = commitment;
-            EffectOn = effectOn;
-            ExpiresOn = expiresOn;
+            EffectiveOn = effectiveOn;
+            ExpiryOn = expiryOn;
             PurchaseOn = purchaseOn;
             BenefitStartsOn = benefitStartsOn;
             ExtendedStatusInfo = extendedStatusInfo;
-            IsRenewed = isRenewed;
+            Renew = renew;
             Utilization = utilization;
             RenewSource = renewSource;
             RenewDestination = renewDestination;
@@ -76,16 +76,16 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Display name. </summary>
-        public string DisplayName { get; set; }
+        public string DisplayName { get; }
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The provisioning state of the savings plan for display, e.g. Succeeded. </summary>
         public string DisplayProvisioningState { get; }
 
         /// <summary> Subscription that will be charged for purchasing the benefit. </summary>
-        public ResourceIdentifier BillingScopeId { get; set; }
+        public string BillingScopeId { get; }
 
         /// <summary> Fully-qualified identifier of the billing profile where the benefit is applied. Present only for Field-led or Customer-led customers. </summary>
         public ResourceIdentifier BillingProfileId { get; }
@@ -97,67 +97,59 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public ResourceIdentifier BillingAccountId { get; }
 
         /// <summary> Represent benefit term in ISO 8601 format. </summary>
-        public BillingBenefitsTerm? Term { get; set; }
+        public Term? Term { get; }
 
         /// <summary> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </summary>
-        public BillingBenefitsBillingPlan? BillingPlan { get; set; }
+        public BillingPlan? BillingPlan { get; }
 
         /// <summary> Type of the Applied Scope. </summary>
-        public BillingBenefitsAppliedScopeType? AppliedScopeType { get; set; }
+        public AppliedScopeType? AppliedScopeType { get; }
 
         /// <summary> The applied scope type of the savings plan for display, e.g. Shared. </summary>
         public string UserFriendlyAppliedScopeType { get; }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
-        public BillingBenefitsAppliedScopeProperties AppliedScopeProperties { get; set; }
+        public AppliedScopeProperties AppliedScopeProperties { get; }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment { get; set; }
+        public Commitment Commitment { get; }
 
         /// <summary> DateTime of the savings plan starts providing benefit from. </summary>
-        public DateTimeOffset? EffectOn { get; }
+        public DateTimeOffset? EffectiveOn { get; }
 
         /// <summary> Expiry date time. </summary>
-        public DateTimeOffset? ExpiresOn { get; }
+        public DateTimeOffset? ExpiryOn { get; }
 
         /// <summary> Date time when the savings plan was purchased. </summary>
         public DateTimeOffset? PurchaseOn { get; }
 
         /// <summary> This is the DateTime when the savings plan benefit started. </summary>
-        public DateTimeOffset? BenefitStartsOn { get; set; }
+        public DateTimeOffset? BenefitStartsOn { get; }
 
         /// <summary> Gets the ExtendedStatusInfo. </summary>
-        public BillingBenefitsExtendedStatusInfo ExtendedStatusInfo { get; }
+        public ExtendedStatusInfo ExtendedStatusInfo { get; }
 
         /// <summary> Setting this to true will automatically purchase a new benefit on the expiration date time. </summary>
-        public bool? IsRenewed { get; set; }
+        public bool? Renew { get; }
 
         /// <summary> Savings plan utilization. </summary>
-        public BillingBenefitsSavingsPlanUtilization Utilization { get; }
+        public Utilization Utilization { get; }
 
         /// <summary> SavingsPlan Id of the SavingsPlan from which this SavingsPlan is renewed. </summary>
-        public string RenewSource { get; set; }
+        public string RenewSource { get; }
 
         /// <summary> SavingsPlan Id of the SavingsPlan which is purchased because of renew. </summary>
-        public string RenewDestination { get; set; }
+        public string RenewDestination { get; }
 
-        /// <summary> Gets or sets the RenewProperties. </summary>
-        internal RenewProperties RenewProperties { get; set; }
+        /// <summary> Gets the RenewProperties. </summary>
+        internal RenewProperties RenewProperties { get; }
 
         /// <summary> Gets or sets the PurchaseProperties. </summary>
-        public BillingBenefitsPurchaseContent RenewPurchaseProperties
+        public PurchaseContent RenewPurchaseProperties
         {
             get
             {
                 return RenewProperties is null ? default : RenewProperties.PurchaseProperties;
-            }
-            set
-            {
-                if (RenewProperties is null)
-                {
-                    RenewProperties = new RenewProperties();
-                }
-                RenewProperties.PurchaseProperties = value;
             }
         }
     }

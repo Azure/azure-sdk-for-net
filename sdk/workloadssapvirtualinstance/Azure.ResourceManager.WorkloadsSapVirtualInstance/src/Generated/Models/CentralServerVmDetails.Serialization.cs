@@ -77,10 +77,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 throw new FormatException($"The model {nameof(CentralServerVmDetails)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(VirtualMachineType))
+            if (options.Format != "W" && Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(VirtualMachineType.Value.ToString());
+                writer.WriteStringValue(Type.Value.ToString());
             }
             if (options.Format != "W" && Optional.IsDefined(VirtualMachineId))
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            CentralServerVirtualMachineType? virtualMachineType = default;
+            CentralServerVirtualMachineType? @type = default;
             ResourceIdentifier virtualMachineId = default;
             IReadOnlyList<SubResource> storageDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     {
                         continue;
                     }
-                    virtualMachineType = new CentralServerVirtualMachineType(prop.Value.GetString());
+                    @type = new CentralServerVirtualMachineType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("virtualMachineId"u8))
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CentralServerVmDetails(virtualMachineType, virtualMachineId, storageDetails ?? new ChangeTrackingList<SubResource>(), additionalBinaryDataProperties);
+            return new CentralServerVmDetails(@type, virtualMachineId, storageDetails ?? new ChangeTrackingList<SubResource>(), additionalBinaryDataProperties);
         }
     }
 }

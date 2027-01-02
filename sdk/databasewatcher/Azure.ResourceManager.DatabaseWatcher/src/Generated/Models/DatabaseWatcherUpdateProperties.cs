@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="datastore"> The data store for collected monitoring data. </param>
         /// <param name="defaultAlertRuleIdentityResourceId"> The resource ID of a user-assigned managed identity that will be assigned to a new alert rule. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DatabaseWatcherUpdateProperties(DatabaseWatcherDatastore datastore, ResourceIdentifier defaultAlertRuleIdentityResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DatabaseWatcherUpdateProperties(Datastore datastore, ResourceIdentifier defaultAlertRuleIdentityResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Datastore = datastore;
             DefaultAlertRuleIdentityResourceId = defaultAlertRuleIdentityResourceId;
@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         }
 
         /// <summary> The data store for collected monitoring data. </summary>
-        public DatabaseWatcherDatastore Datastore { get; set; }
+        public Datastore Datastore { get; set; }
 
         /// <summary> The resource ID of a user-assigned managed identity that will be assigned to a new alert rule. </summary>
         public ResourceIdentifier DefaultAlertRuleIdentityResourceId { get; set; }

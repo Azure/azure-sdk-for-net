@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DnsResolver;
 
 namespace Azure.ResourceManager.DnsResolver.Models
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="DnsResolverPolicyVirtualNetworkLinkProperties"/>. </summary>
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="virtualNetworkId"/> is null. </exception>
-        public DnsResolverPolicyVirtualNetworkLinkProperties(ResourceIdentifier virtualNetworkId)
+        public DnsResolverPolicyVirtualNetworkLinkProperties(string virtualNetworkId)
         {
             Argument.AssertNotNull(virtualNetworkId, nameof(virtualNetworkId));
 
@@ -32,7 +31,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="virtualNetwork"> The reference to the virtual network. This cannot be changed after creation. </param>
         /// <param name="provisioningState"> The current provisioning state of the DNS resolver policy virtual network link. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DnsResolverPolicyVirtualNetworkLinkProperties(SubResource virtualNetwork, DnsResolverProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DnsResolverPolicyVirtualNetworkLinkProperties(SubResource virtualNetwork, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VirtualNetwork = virtualNetwork;
             ProvisioningState = provisioningState;
@@ -43,10 +42,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
         internal SubResource VirtualNetwork { get; set; }
 
         /// <summary> The current provisioning state of the DNS resolver policy virtual network link. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier VirtualNetworkId
+        public string VirtualNetworkId
         {
             get
             {

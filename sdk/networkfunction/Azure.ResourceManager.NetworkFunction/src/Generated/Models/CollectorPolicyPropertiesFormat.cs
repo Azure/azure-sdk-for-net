@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.NetworkFunction;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Models
+namespace Azure.ResourceManager._NetworkFunction.Models
 {
     /// <summary> Collection policy properties. </summary>
     internal partial class CollectorPolicyPropertiesFormat
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         /// <param name="emissionPolicies"> Emission policies. </param>
         /// <param name="provisioningState"> The provisioning state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CollectorPolicyPropertiesFormat(IngestionPolicyPropertiesFormat ingestionPolicy, IList<EmissionPoliciesPropertiesFormat> emissionPolicies, CollectorProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CollectorPolicyPropertiesFormat(IngestionPolicyPropertiesFormat ingestionPolicy, IList<EmissionPoliciesPropertiesFormat> emissionPolicies, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             IngestionPolicy = ingestionPolicy;
             EmissionPolicies = emissionPolicies;
@@ -43,6 +43,6 @@ namespace Azure.ResourceManager.NetworkFunction.Models
         public IList<EmissionPoliciesPropertiesFormat> EmissionPolicies { get; } = new ChangeTrackingList<EmissionPoliciesPropertiesFormat>();
 
         /// <summary> The provisioning state. </summary>
-        public CollectorProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

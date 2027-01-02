@@ -13,10 +13,10 @@ using System.Text.Json;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Monitor.PipelineGroups.Models;
+using Azure.ResourceManager.Monitor._PipelineGroups.Models;
 using Azure.ResourceManager.Resources.Models;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     /// <summary> A pipeline group definition. </summary>
     public partial class PipelineGroupData : TrackedResourceData, IJsonModel<PipelineGroupData>
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(PipelineGroupData)} does not support writing '{options.Format}' format.");
             }
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                     {
                         continue;
                     }
-                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    systemData = ModelReaderWriter.Read<SystemData>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))
@@ -238,7 +238,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                     {
                         continue;
                     }
-                    extendedLocation = ModelReaderWriter.Read<ExtendedLocation>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    extendedLocation = ModelReaderWriter.Read<ExtendedLocation>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                     continue;
                 }
                 if (options.Format != "W")

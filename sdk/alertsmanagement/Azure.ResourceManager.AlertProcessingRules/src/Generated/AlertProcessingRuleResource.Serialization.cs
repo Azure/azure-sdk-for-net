@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     /// <summary></summary>
     public partial class AlertProcessingRuleResource : IJsonModel<AlertProcessingRuleData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.AlertProcessingRules
         AlertProcessingRuleData IJsonModel<AlertProcessingRuleData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AlertProcessingRuleData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<AlertProcessingRuleData>(Data, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+        BinaryData IPersistableModel<AlertProcessingRuleData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<AlertProcessingRuleData>(Data, options, AzureResourceManager_AlertProcessingRulesContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AlertProcessingRuleData IPersistableModel<AlertProcessingRuleData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<AlertProcessingRuleData>(data, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+        AlertProcessingRuleData IPersistableModel<AlertProcessingRuleData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<AlertProcessingRuleData>(data, options, AzureResourceManager_AlertProcessingRulesContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<AlertProcessingRuleData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

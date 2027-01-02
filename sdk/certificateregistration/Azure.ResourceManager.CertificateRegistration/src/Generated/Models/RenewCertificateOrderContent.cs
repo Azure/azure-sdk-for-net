@@ -7,42 +7,31 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.CertificateRegistration.Models
 {
     /// <summary> Class representing certificate renew request. </summary>
-    public partial class RenewCertificateOrderContent : ResourceData
+    public partial class RenewCertificateOrderContent : ProxyOnlyResource
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
         /// <summary> Initializes a new instance of <see cref="RenewCertificateOrderContent"/>. </summary>
         public RenewCertificateOrderContent()
         {
         }
 
         /// <summary> Initializes a new instance of <see cref="RenewCertificateOrderContent"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> RenewCertificateOrderRequest resource specific properties. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
         /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RenewCertificateOrderContent(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RenewCertificateOrderRequestProperties properties, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        /// <param name="properties"> RenewCertificateOrderRequest resource specific properties. </param>
+        internal RenewCertificateOrderContent(string id, string name, string kind, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, RenewCertificateOrderRequestProperties properties) : base(id, name, kind, @type, additionalBinaryDataProperties)
         {
             Properties = properties;
-            Kind = kind;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> RenewCertificateOrderRequest resource specific properties. </summary>
         internal RenewCertificateOrderRequestProperties Properties { get; set; }
-
-        /// <summary> Kind of resource. </summary>
-        public string Kind { get; set; }
 
         /// <summary> Certificate Key Size. </summary>
         public int? KeySize

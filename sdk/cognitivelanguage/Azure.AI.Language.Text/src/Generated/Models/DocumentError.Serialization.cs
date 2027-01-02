@@ -125,7 +125,7 @@ namespace Azure.AI.Language.Text
                 return null;
             }
             string id = default;
-            AnalyzeTextError error = default;
+            Error error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,7 +136,7 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = AnalyzeTextError.DeserializeAnalyzeTextError(prop.Value, options);
+                    error = Error.DeserializeError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

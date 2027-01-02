@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.DnsResolver
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="virtualNetworkId"> Resource ID. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="virtualNetworkId"/> is null. </exception>
-        public DnsResolverPolicyVirtualNetworkLinkData(AzureLocation location, ResourceIdentifier virtualNetworkId) : base(location)
+        public DnsResolverPolicyVirtualNetworkLinkData(AzureLocation location, string virtualNetworkId) : base(location)
         {
             Argument.AssertNotNull(virtualNetworkId, nameof(virtualNetworkId));
 
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.DnsResolver
         public ETag? ETag { get; }
 
         /// <summary> The current provisioning state of the DNS resolver policy virtual network link. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier VirtualNetworkId
+        public string VirtualNetworkId
         {
             get
             {

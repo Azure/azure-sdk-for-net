@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         {
         }
 
-        /// <summary> Gets a collection of LargeInstances in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of LargeInstances and their operations over a LargeInstanceResource. </returns>
-        public virtual LargeInstanceCollection GetLargeInstances()
+        /// <summary> Gets a collection of AzureLargeInstances in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of AzureLargeInstances and their operations over a AzureLargeInstanceResource. </returns>
+        public virtual AzureLargeInstanceCollection GetAzureLargeInstances()
         {
-            return GetCachedClient(client => new LargeInstanceCollection(client, Id));
+            return GetCachedClient(client => new AzureLargeInstanceCollection(client, Id));
         }
 
         /// <summary>
@@ -61,11 +61,11 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="azureLargeInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="azureLargeInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<LargeInstanceResource>> GetLargeInstanceAsync(string azureLargeInstanceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AzureLargeInstanceResource>> GetAzureLargeInstanceAsync(string azureLargeInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(azureLargeInstanceName, nameof(azureLargeInstanceName));
 
-            return await GetLargeInstances().GetAsync(azureLargeInstanceName, cancellationToken).ConfigureAwait(false);
+            return await GetAzureLargeInstances().GetAsync(azureLargeInstanceName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -91,48 +91,18 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="azureLargeInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="azureLargeInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<LargeInstanceResource> GetLargeInstance(string azureLargeInstanceName, CancellationToken cancellationToken = default)
+        public virtual Response<AzureLargeInstanceResource> GetAzureLargeInstance(string azureLargeInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(azureLargeInstanceName, nameof(azureLargeInstanceName));
 
-            return GetLargeInstances().Get(azureLargeInstanceName, cancellationToken);
+            return GetAzureLargeInstances().Get(azureLargeInstanceName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of LargeStorageInstances in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of LargeStorageInstances and their operations over a LargeStorageInstanceResource. </returns>
-        public virtual LargeStorageInstanceCollection GetLargeStorageInstances()
+        /// <summary> Gets a collection of AzureLargeStorageInstances in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of AzureLargeStorageInstances and their operations over a AzureLargeStorageInstanceResource. </returns>
+        public virtual AzureLargeStorageInstanceCollection GetAzureLargeStorageInstances()
         {
-            return GetCachedClient(client => new LargeStorageInstanceCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Gets an Azure Large Storage instance for the specified subscription, resource
-        /// group, and instance name.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeStorageInstances/{azureLargeStorageInstanceName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> AzureLargeStorageInstances_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2024-08-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="azureLargeStorageInstanceName"> Name of the AzureLargeStorageInstance. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="azureLargeStorageInstanceName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="azureLargeStorageInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<LargeStorageInstanceResource>> GetLargeStorageInstanceAsync(string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(azureLargeStorageInstanceName, nameof(azureLargeStorageInstanceName));
-
-            return await GetLargeStorageInstances().GetAsync(azureLargeStorageInstanceName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new AzureLargeStorageInstanceCollection(client, Id));
         }
 
         /// <summary>
@@ -158,11 +128,41 @@ namespace Azure.ResourceManager.LargeInstance.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="azureLargeStorageInstanceName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="azureLargeStorageInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<LargeStorageInstanceResource> GetLargeStorageInstance(string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AzureLargeStorageInstanceResource>> GetAzureLargeStorageInstanceAsync(string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(azureLargeStorageInstanceName, nameof(azureLargeStorageInstanceName));
 
-            return GetLargeStorageInstances().Get(azureLargeStorageInstanceName, cancellationToken);
+            return await GetAzureLargeStorageInstances().GetAsync(azureLargeStorageInstanceName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets an Azure Large Storage instance for the specified subscription, resource
+        /// group, and instance name.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeStorageInstances/{azureLargeStorageInstanceName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> AzureLargeStorageInstances_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2024-08-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="azureLargeStorageInstanceName"> Name of the AzureLargeStorageInstance. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="azureLargeStorageInstanceName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="azureLargeStorageInstanceName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<AzureLargeStorageInstanceResource> GetAzureLargeStorageInstance(string azureLargeStorageInstanceName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(azureLargeStorageInstanceName, nameof(azureLargeStorageInstanceName));
+
+            return GetAzureLargeStorageInstances().Get(azureLargeStorageInstanceName, cancellationToken);
         }
     }
 }

@@ -20,20 +20,20 @@ namespace Azure.AI.DocumentIntelligence
         /// <param name="fieldType"> Semantic data type of the field value. </param>
         public DocumentFieldSchema(DocumentFieldType fieldType)
         {
-            FieldType = fieldType;
+            Type = fieldType;
             Properties = new ChangeTrackingDictionary<string, DocumentFieldSchema>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DocumentFieldSchema"/>. </summary>
-        /// <param name="fieldType"> Semantic data type of the field value. </param>
+        /// <param name="type"> Semantic data type of the field value. </param>
         /// <param name="description"> Field description. </param>
         /// <param name="example"> Example field content. </param>
         /// <param name="items"> Field type schema of each array element. </param>
         /// <param name="properties"> Named sub-fields of the object field. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentFieldSchema(DocumentFieldType fieldType, string description, string example, DocumentFieldSchema items, IDictionary<string, DocumentFieldSchema> properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentFieldSchema(DocumentFieldType @type, string description, string example, DocumentFieldSchema items, IDictionary<string, DocumentFieldSchema> properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            FieldType = fieldType;
+            Type = @type;
             Description = description;
             Example = example;
             Items = items;
@@ -42,7 +42,7 @@ namespace Azure.AI.DocumentIntelligence
         }
 
         /// <summary> Semantic data type of the field value. </summary>
-        public DocumentFieldType FieldType { get; set; }
+        public DocumentFieldType Type { get; set; }
 
         /// <summary> Field description. </summary>
         public string Description { get; set; }

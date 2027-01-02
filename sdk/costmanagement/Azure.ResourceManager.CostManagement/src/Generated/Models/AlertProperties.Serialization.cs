@@ -104,30 +104,30 @@ namespace Azure.ResourceManager.CostManagement.Models
                 writer.WritePropertyName("status"u8);
                 writer.WriteStringValue(Status.Value.ToString());
             }
-            if (Optional.IsDefined(CreatedOn))
+            if (Optional.IsDefined(CreationTime))
             {
                 writer.WritePropertyName("creationTime"u8);
-                writer.WriteStringValue(CreatedOn.Value, "O");
+                writer.WriteStringValue(CreationTime);
             }
-            if (Optional.IsDefined(CloseOn))
+            if (Optional.IsDefined(CloseTime))
             {
                 writer.WritePropertyName("closeTime"u8);
-                writer.WriteStringValue(CloseOn.Value, "O");
+                writer.WriteStringValue(CloseTime);
             }
-            if (Optional.IsDefined(ModifiedOn))
+            if (Optional.IsDefined(ModificationTime))
             {
                 writer.WritePropertyName("modificationTime"u8);
-                writer.WriteStringValue(ModifiedOn.Value, "O");
+                writer.WriteStringValue(ModificationTime);
             }
             if (Optional.IsDefined(StatusModificationUserName))
             {
                 writer.WritePropertyName("statusModificationUserName"u8);
                 writer.WriteStringValue(StatusModificationUserName);
             }
-            if (Optional.IsDefined(StatusModifiedOn))
+            if (Optional.IsDefined(StatusModificationTime))
             {
                 writer.WritePropertyName("statusModificationTime"u8);
-                writer.WriteStringValue(StatusModifiedOn.Value, "O");
+                writer.WriteStringValue(StatusModificationTime);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -173,15 +173,15 @@ namespace Azure.ResourceManager.CostManagement.Models
             }
             AlertPropertiesDefinition definition = default;
             string description = default;
-            CostManagementAlertSource? source = default;
+            AlertSource? source = default;
             AlertPropertiesDetails details = default;
             string costEntityId = default;
-            CostManagementAlertStatus? status = default;
-            DateTimeOffset? createdOn = default;
-            DateTimeOffset? closeOn = default;
-            DateTimeOffset? modifiedOn = default;
+            AlertStatus? status = default;
+            string creationTime = default;
+            string closeTime = default;
+            string modificationTime = default;
             string statusModificationUserName = default;
-            DateTimeOffset? statusModifiedOn = default;
+            string statusModificationTime = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    source = new CostManagementAlertSource(prop.Value.GetString());
+                    source = new AlertSource(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("details"u8))
@@ -228,34 +228,22 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    status = new CostManagementAlertStatus(prop.Value.GetString());
+                    status = new AlertStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("creationTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    createdOn = prop.Value.GetDateTimeOffset("O");
+                    creationTime = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("closeTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    closeOn = prop.Value.GetDateTimeOffset("O");
+                    closeTime = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("modificationTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    modifiedOn = prop.Value.GetDateTimeOffset("O");
+                    modificationTime = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("statusModificationUserName"u8))
@@ -265,11 +253,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("statusModificationTime"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    statusModifiedOn = prop.Value.GetDateTimeOffset("O");
+                    statusModificationTime = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -284,11 +268,11 @@ namespace Azure.ResourceManager.CostManagement.Models
                 details,
                 costEntityId,
                 status,
-                createdOn,
-                closeOn,
-                modifiedOn,
+                creationTime,
+                closeTime,
+                modificationTime,
                 statusModificationUserName,
-                statusModifiedOn,
+                statusModificationTime,
                 additionalBinaryDataProperties);
         }
     }

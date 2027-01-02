@@ -15,11 +15,11 @@ using Azure.ResourceManager.WorkloadsSapVirtualInstance;
 namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 {
     /// <summary> Discovery Details. </summary>
-    public partial class DiscoveryConfiguration : SapConfiguration, IJsonModel<DiscoveryConfiguration>
+    public partial class DiscoveryConfiguration : SAPConfiguration, IJsonModel<DiscoveryConfiguration>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override SAPConfiguration PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DiscoveryConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override SapConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override SAPConfiguration JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DiscoveryConfiguration>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 return null;
             }
-            SapConfigurationType configurationType = default;
+            SAPConfigurationType configurationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             ResourceIdentifier centralServerVmId = default;
             string managedRgStorageAccountName = default;
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
             {
                 if (prop.NameEquals("configurationType"u8))
                 {
-                    configurationType = new SapConfigurationType(prop.Value.GetString());
+                    configurationType = new SAPConfigurationType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("centralServerVmId"u8))

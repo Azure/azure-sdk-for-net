@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             {
                 throw new FormatException($"The model {nameof(SiteSealContent)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsLightTheme))
+            if (Optional.IsDefined(LightTheme))
             {
                 writer.WritePropertyName("lightTheme"u8);
-                writer.WriteBooleanValue(IsLightTheme.Value);
+                writer.WriteBooleanValue(LightTheme.Value);
             }
             if (Optional.IsDefined(Locale))
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             {
                 return null;
             }
-            bool? isLightTheme = default;
+            bool? lightTheme = default;
             string locale = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     {
                         continue;
                     }
-                    isLightTheme = prop.Value.GetBoolean();
+                    lightTheme = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("locale"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SiteSealContent(isLightTheme, locale, additionalBinaryDataProperties);
+            return new SiteSealContent(lightTheme, locale, additionalBinaryDataProperties);
         }
     }
 }

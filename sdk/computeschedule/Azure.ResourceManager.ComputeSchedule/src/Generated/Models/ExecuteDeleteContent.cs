@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using Azure.Core;
+using Azure.ResourceManager.ComputeSchedule;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
 {
@@ -19,16 +20,29 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
 
         /// <summary> Initializes a new instance of <see cref="ExecuteDeleteContent"/>. </summary>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
+        /// <param name="resourcesIds"> The resource ids used for the request. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="executionParameters"/> or <paramref name="resourcesIds"/> is null. </exception>
+        public ExecuteDeleteContent(ScheduledActionExecutionParameterDetail executionParameters, IList<ResourceIdentifier> resourcesIds)
+        {
+            Argument.AssertNotNull(executionParameters, nameof(executionParameters));
+            Argument.AssertNotNull(resourcesIds, nameof(resourcesIds));
+
+            ExecutionParameters = executionParameters;
+            Resources = new Resources(resourcesIds);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ExecuteDeleteContent"/>. </summary>
+        /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <param name="resources"> The resources for the request. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
-        /// <param name="isForceDeletion"> Forced delete resource item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
+        /// <param name="forceDeletion"> Forced delete resource item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExecuteDeleteContent(ScheduledActionExecutionParameterDetail executionParameters, UserRequestResources resources, string correlationId, bool? isForceDeletion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExecuteDeleteContent(ScheduledActionExecutionParameterDetail executionParameters, Resources resources, string correlationid, bool? forceDeletion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ExecutionParameters = executionParameters;
             Resources = resources;
-            CorrelationId = correlationId;
-            IsForceDeletion = isForceDeletion;
+            Correlationid = correlationid;
+            ForceDeletion = forceDeletion;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -36,13 +50,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ScheduledActionExecutionParameterDetail ExecutionParameters { get; }
 
         /// <summary> The resources for the request. </summary>
-        internal UserRequestResources Resources { get; }
+        internal Resources Resources { get; }
 
         /// <summary> CorrelationId item. </summary>
-        public string CorrelationId { get; set; }
+        public string Correlationid { get; set; }
 
         /// <summary> Forced delete resource item. </summary>
-        public bool? IsForceDeletion { get; set; }
+        public bool? ForceDeletion { get; set; }
 
         /// <summary> The resource ids used for the request. </summary>
         public IList<ResourceIdentifier> ResourcesIds

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.SignalR
 {
     internal partial class CustomCertificates
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<SignalRCustomCertificateData>
+        internal partial class GetAllCollectionResultOfT : Pageable<CustomCertificateData>
         {
             private readonly CustomCertificates _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<SignalRCustomCertificateData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CustomCertificateData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.SignalR
                     {
                         yield break;
                     }
-                    SignalRCustomCertificateList result = SignalRCustomCertificateList.FromResponse(response);
+                    CustomCertificateList result = CustomCertificateList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SignalRCustomCertificateData>.FromValues((IReadOnlyList<SignalRCustomCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CustomCertificateData>.FromValues((IReadOnlyList<CustomCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.SignalR
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SignalRCustomCertificateData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<CustomCertificateData>
         {
             private readonly CustomCertificates _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<SignalRCustomCertificateData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CustomCertificateData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.SignalR
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<SignalRCustomCertificateData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CustomCertificateData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.SignalR
                     {
                         yield break;
                     }
-                    SignalRCustomCertificateList result = SignalRCustomCertificateList.FromResponse(response);
+                    CustomCertificateList result = CustomCertificateList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<SignalRCustomCertificateData>.FromValues((IReadOnlyList<SignalRCustomCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CustomCertificateData>.FromValues((IReadOnlyList<CustomCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

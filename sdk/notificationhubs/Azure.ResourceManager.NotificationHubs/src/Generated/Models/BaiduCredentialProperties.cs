@@ -19,29 +19,29 @@ namespace Azure.ResourceManager.NotificationHubs.Models
 
         /// <summary> Initializes a new instance of <see cref="BaiduCredentialProperties"/>. </summary>
         /// <param name="baiduApiKey"> Gets or sets baidu Api Key. </param>
-        /// <param name="baiduEndpoint"> Gets or sets baidu Endpoint. </param>
+        /// <param name="baiduEndPoint"> Gets or sets baidu Endpoint. </param>
         /// <param name="baiduSecretKey"> Gets or sets baidu Secret Key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="baiduApiKey"/>, <paramref name="baiduEndpoint"/> or <paramref name="baiduSecretKey"/> is null. </exception>
-        public BaiduCredentialProperties(string baiduApiKey, Uri baiduEndpoint, string baiduSecretKey)
+        /// <exception cref="ArgumentNullException"> <paramref name="baiduApiKey"/>, <paramref name="baiduEndPoint"/> or <paramref name="baiduSecretKey"/> is null. </exception>
+        public BaiduCredentialProperties(string baiduApiKey, string baiduEndPoint, string baiduSecretKey)
         {
             Argument.AssertNotNull(baiduApiKey, nameof(baiduApiKey));
-            Argument.AssertNotNull(baiduEndpoint, nameof(baiduEndpoint));
+            Argument.AssertNotNull(baiduEndPoint, nameof(baiduEndPoint));
             Argument.AssertNotNull(baiduSecretKey, nameof(baiduSecretKey));
 
             BaiduApiKey = baiduApiKey;
-            BaiduEndpoint = baiduEndpoint;
+            BaiduEndPoint = baiduEndPoint;
             BaiduSecretKey = baiduSecretKey;
         }
 
         /// <summary> Initializes a new instance of <see cref="BaiduCredentialProperties"/>. </summary>
         /// <param name="baiduApiKey"> Gets or sets baidu Api Key. </param>
-        /// <param name="baiduEndpoint"> Gets or sets baidu Endpoint. </param>
+        /// <param name="baiduEndPoint"> Gets or sets baidu Endpoint. </param>
         /// <param name="baiduSecretKey"> Gets or sets baidu Secret Key. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BaiduCredentialProperties(string baiduApiKey, Uri baiduEndpoint, string baiduSecretKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BaiduCredentialProperties(string baiduApiKey, string baiduEndPoint, string baiduSecretKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             BaiduApiKey = baiduApiKey;
-            BaiduEndpoint = baiduEndpoint;
+            BaiduEndPoint = baiduEndPoint;
             BaiduSecretKey = baiduSecretKey;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public string BaiduApiKey { get; set; }
 
         /// <summary> Gets or sets baidu Endpoint. </summary>
-        public Uri BaiduEndpoint { get; set; }
+        public string BaiduEndPoint { get; set; }
 
         /// <summary> Gets or sets baidu Secret Key. </summary>
         public string BaiduSecretKey { get; set; }

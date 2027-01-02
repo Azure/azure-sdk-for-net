@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// <param name="patch"> The updatable fields of an existing Custom Location. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<CustomLocationResource>> UpdateAsync(CustomLocationPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CustomLocationResource>> UpdateAsync(customLocationPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _customLocationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, CustomLocationPatch.ToRequestContent(patch), context);
+                HttpMessage message = _customLocationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, customLocationPatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CustomLocationData> response = Response.FromValue(CustomLocationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -272,7 +272,7 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// <param name="patch"> The updatable fields of an existing Custom Location. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<CustomLocationResource> Update(CustomLocationPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<CustomLocationResource> Update(customLocationPatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _customLocationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, CustomLocationPatch.ToRequestContent(patch), context);
+                HttpMessage message = _customLocationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, customLocationPatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CustomLocationData> response = Response.FromValue(CustomLocationData.FromResponse(result), result);
                 if (response.Value == null)
@@ -524,8 +524,8 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CustomLocationEnabledResourceType"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CustomLocationEnabledResourceType> GetEnabledResourceTypesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="EnabledResourceType"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<EnabledResourceType> GetEnabledResourceTypesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -562,8 +562,8 @@ namespace Azure.ResourceManager.ExtendedLocations
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="CustomLocationEnabledResourceType"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CustomLocationEnabledResourceType> GetEnabledResourceTypes(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="EnabledResourceType"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<EnabledResourceType> GetEnabledResourceTypes(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
@@ -609,7 +609,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     CustomLocationData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    CustomLocationPatch patch = new CustomLocationPatch();
+                    customLocationPatch patch = new customLocationPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -657,7 +657,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     CustomLocationData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    CustomLocationPatch patch = new CustomLocationPatch();
+                    customLocationPatch patch = new customLocationPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -703,7 +703,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     CustomLocationData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    CustomLocationPatch patch = new CustomLocationPatch();
+                    customLocationPatch patch = new customLocationPatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<CustomLocationResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -745,7 +745,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     CustomLocationData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    CustomLocationPatch patch = new CustomLocationPatch();
+                    customLocationPatch patch = new customLocationPatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<CustomLocationResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -787,7 +787,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     CustomLocationData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    CustomLocationPatch patch = new CustomLocationPatch();
+                    customLocationPatch patch = new customLocationPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -833,7 +833,7 @@ namespace Azure.ResourceManager.ExtendedLocations
                 else
                 {
                     CustomLocationData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    CustomLocationPatch patch = new CustomLocationPatch();
+                    customLocationPatch patch = new customLocationPatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);

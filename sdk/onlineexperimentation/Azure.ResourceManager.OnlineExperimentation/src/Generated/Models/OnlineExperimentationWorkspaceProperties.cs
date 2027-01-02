@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         /// </param>
         /// <param name="privateEndpointConnections"> The private endpoint connections associated with the online experimentation workspace resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OnlineExperimentationWorkspaceProperties(Guid? workspaceId, OnlineExperimentationProvisioningState? provisioningState, ResourceIdentifier logAnalyticsWorkspaceResourceId, ResourceIdentifier logsExporterStorageAccountResourceId, ResourceIdentifier appConfigurationResourceId, ResourceEncryptionConfiguration encryption, Uri endpoint, PublicNetworkAccessType? publicNetworkAccess, IReadOnlyList<OnlineExperimentationPrivateEndpointConnectionData> privateEndpointConnections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OnlineExperimentationWorkspaceProperties(string workspaceId, ResourceProvisioningState? provisioningState, ResourceIdentifier logAnalyticsWorkspaceResourceId, ResourceIdentifier logsExporterStorageAccountResourceId, ResourceIdentifier appConfigurationResourceId, ResourceEncryptionConfiguration encryption, Uri endpoint, PublicNetworkAccessType? publicNetworkAccess, IReadOnlyList<OnlineExperimentationPrivateEndpointConnectionData> privateEndpointConnections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WorkspaceId = workspaceId;
             ProvisioningState = provisioningState;
@@ -64,10 +64,10 @@ namespace Azure.ResourceManager.OnlineExperimentation.Models
         }
 
         /// <summary> The Id of the workspace. </summary>
-        public Guid? WorkspaceId { get; }
+        public string WorkspaceId { get; }
 
         /// <summary> The provisioning state for the resource. </summary>
-        public OnlineExperimentationProvisioningState? ProvisioningState { get; }
+        public ResourceProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resource identifier of the Log Analytics workspace which online experimentation workspace uses for generating experiment analysis results. </summary>
         public ResourceIdentifier LogAnalyticsWorkspaceResourceId { get; set; }

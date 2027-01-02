@@ -95,10 +95,10 @@ namespace Azure.AI.Language.Text
                 writer.WriteStringValue(DisplayName);
             }
             writer.WritePropertyName("analysisInput"u8);
-            writer.WriteObjectValue(TextInput, options);
+            writer.WriteObjectValue(AnalysisInput, options);
             writer.WritePropertyName("tasks"u8);
             writer.WriteStartArray();
-            foreach (AnalyzeTextOperationAction item in Actions)
+            foreach (AnalyzeTextLROTask item in Tasks)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -156,8 +156,8 @@ namespace Azure.AI.Language.Text
                 return null;
             }
             string displayName = default;
-            MultiLanguageTextInput textInput = default;
-            IList<AnalyzeTextOperationAction> actions = default;
+            MultiLanguageAnalysisInput analysisInput = default;
+            IList<AnalyzeTextLROTask> tasks = default;
             string defaultLanguage = default;
             float? cancelAfter = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -170,17 +170,17 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("analysisInput"u8))
                 {
-                    textInput = MultiLanguageTextInput.DeserializeMultiLanguageTextInput(prop.Value, options);
+                    analysisInput = MultiLanguageAnalysisInput.DeserializeMultiLanguageAnalysisInput(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("tasks"u8))
                 {
-                    List<AnalyzeTextOperationAction> array = new List<AnalyzeTextOperationAction>();
+                    List<AnalyzeTextLROTask> array = new List<AnalyzeTextLROTask>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(AnalyzeTextOperationAction.DeserializeAnalyzeTextOperationAction(item, options));
+                        array.Add(AnalyzeTextLROTask.DeserializeAnalyzeTextLROTask(item, options));
                     }
-                    actions = array;
+                    tasks = array;
                     continue;
                 }
                 if (prop.NameEquals("defaultLanguage"u8))
@@ -204,8 +204,8 @@ namespace Azure.AI.Language.Text
             }
             return new AnalyzeTextSubmitJobContent(
                 displayName,
-                textInput,
-                actions ?? new ChangeTrackingList<AnalyzeTextOperationAction>(),
+                analysisInput,
+                tasks ?? new ChangeTrackingList<AnalyzeTextLROTask>(),
                 defaultLanguage,
                 cancelAfter,
                 additionalBinaryDataProperties);

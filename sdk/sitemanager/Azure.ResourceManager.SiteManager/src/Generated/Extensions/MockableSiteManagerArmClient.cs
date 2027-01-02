@@ -30,12 +30,12 @@ namespace Azure.ResourceManager.SiteManager.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="ResourceGroupEdgeSiteResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SiteResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ResourceGroupEdgeSiteResource"/> object. </returns>
-        public virtual ResourceGroupEdgeSiteResource GetResourceGroupEdgeSiteResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SiteResource"/> object. </returns>
+        public virtual SiteResource GetSiteResource(ResourceIdentifier id)
         {
-            return new ResourceGroupEdgeSiteResource(Client, id);
+            return new SiteResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="SubscriptionEdgeSiteResource"/> along with the instance operations that can be performed on it but with no data. </summary>

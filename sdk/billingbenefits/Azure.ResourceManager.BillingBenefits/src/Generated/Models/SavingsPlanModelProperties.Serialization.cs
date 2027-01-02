@@ -140,15 +140,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("commitment"u8);
                 writer.WriteObjectValue(Commitment, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(EffectOn))
+            if (options.Format != "W" && Optional.IsDefined(EffectiveOn))
             {
                 writer.WritePropertyName("effectiveDateTime"u8);
-                writer.WriteStringValue(EffectOn.Value, "O");
+                writer.WriteStringValue(EffectiveOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(ExpiresOn))
+            if (options.Format != "W" && Optional.IsDefined(ExpiryOn))
             {
                 writer.WritePropertyName("expiryDateTime"u8);
-                writer.WriteStringValue(ExpiresOn.Value, "O");
+                writer.WriteStringValue(ExpiryOn.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(PurchaseOn))
             {
@@ -165,10 +165,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("extendedStatusInfo"u8);
                 writer.WriteObjectValue(ExtendedStatusInfo, options);
             }
-            if (Optional.IsDefined(IsRenewed))
+            if (Optional.IsDefined(Renew))
             {
                 writer.WritePropertyName("renew"u8);
-                writer.WriteBooleanValue(IsRenewed.Value);
+                writer.WriteBooleanValue(Renew.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(Utilization))
             {
@@ -233,25 +233,25 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string displayName = default;
-            BillingBenefitsProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             string displayProvisioningState = default;
-            ResourceIdentifier billingScopeId = default;
+            string billingScopeId = default;
             ResourceIdentifier billingProfileId = default;
             ResourceIdentifier customerId = default;
             ResourceIdentifier billingAccountId = default;
-            BillingBenefitsTerm? term = default;
-            BillingBenefitsBillingPlan? billingPlan = default;
-            BillingBenefitsAppliedScopeType? appliedScopeType = default;
+            Term? term = default;
+            BillingPlan? billingPlan = default;
+            AppliedScopeType? appliedScopeType = default;
             string userFriendlyAppliedScopeType = default;
-            BillingBenefitsAppliedScopeProperties appliedScopeProperties = default;
-            BillingBenefitsCommitment commitment = default;
-            DateTimeOffset? effectOn = default;
-            DateTimeOffset? expiresOn = default;
+            AppliedScopeProperties appliedScopeProperties = default;
+            Commitment commitment = default;
+            DateTimeOffset? effectiveOn = default;
+            DateTimeOffset? expiryOn = default;
             DateTimeOffset? purchaseOn = default;
             DateTimeOffset? benefitStartsOn = default;
-            BillingBenefitsExtendedStatusInfo extendedStatusInfo = default;
-            bool? isRenewed = default;
-            BillingBenefitsSavingsPlanUtilization utilization = default;
+            ExtendedStatusInfo extendedStatusInfo = default;
+            bool? renew = default;
+            Utilization utilization = default;
             string renewSource = default;
             string renewDestination = default;
             RenewProperties renewProperties = default;
@@ -269,7 +269,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    provisioningState = new BillingBenefitsProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("displayProvisioningState"u8))
@@ -279,11 +279,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 }
                 if (prop.NameEquals("billingScopeId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    billingScopeId = new ResourceIdentifier(prop.Value.GetString());
+                    billingScopeId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("billingProfileId"u8))
@@ -319,7 +315,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    term = new BillingBenefitsTerm(prop.Value.GetString());
+                    term = new Term(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingPlan"u8))
@@ -328,7 +324,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    billingPlan = new BillingBenefitsBillingPlan(prop.Value.GetString());
+                    billingPlan = new BillingPlan(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("appliedScopeType"u8))
@@ -337,7 +333,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    appliedScopeType = new BillingBenefitsAppliedScopeType(prop.Value.GetString());
+                    appliedScopeType = new AppliedScopeType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("userFriendlyAppliedScopeType"u8))
@@ -351,7 +347,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    appliedScopeProperties = BillingBenefitsAppliedScopeProperties.DeserializeBillingBenefitsAppliedScopeProperties(prop.Value, options);
+                    appliedScopeProperties = AppliedScopeProperties.DeserializeAppliedScopeProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("commitment"u8))
@@ -360,7 +356,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    commitment = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    commitment = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("effectiveDateTime"u8))
@@ -369,7 +365,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    effectOn = prop.Value.GetDateTimeOffset("O");
+                    effectiveOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("expiryDateTime"u8))
@@ -378,7 +374,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    expiresOn = prop.Value.GetDateTimeOffset("O");
+                    expiryOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("purchaseDateTime"u8))
@@ -405,7 +401,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    extendedStatusInfo = BillingBenefitsExtendedStatusInfo.DeserializeBillingBenefitsExtendedStatusInfo(prop.Value, options);
+                    extendedStatusInfo = ExtendedStatusInfo.DeserializeExtendedStatusInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("renew"u8))
@@ -414,7 +410,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    isRenewed = prop.Value.GetBoolean();
+                    renew = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("utilization"u8))
@@ -423,7 +419,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    utilization = BillingBenefitsSavingsPlanUtilization.DeserializeBillingBenefitsSavingsPlanUtilization(prop.Value, options);
+                    utilization = Utilization.DeserializeUtilization(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("renewSource"u8))
@@ -464,12 +460,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 userFriendlyAppliedScopeType,
                 appliedScopeProperties,
                 commitment,
-                effectOn,
-                expiresOn,
+                effectiveOn,
+                expiryOn,
                 purchaseOn,
                 benefitStartsOn,
                 extendedStatusInfo,
-                isRenewed,
+                renew,
                 utilization,
                 renewSource,
                 renewDestination,

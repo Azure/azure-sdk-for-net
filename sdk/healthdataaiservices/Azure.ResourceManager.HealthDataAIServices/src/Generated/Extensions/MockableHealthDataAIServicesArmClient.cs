@@ -34,12 +34,12 @@ namespace Azure.ResourceManager.HealthDataAIServices.Mocking
             return new DeidServiceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="HealthDataAIServicesPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="HealthDataAIServicesPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual HealthDataAIServicesPrivateEndpointConnectionResource GetHealthDataAIServicesPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new HealthDataAIServicesPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
     }
 }

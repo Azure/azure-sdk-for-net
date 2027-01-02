@@ -20,29 +20,29 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <summary> Initializes a new instance of <see cref="MpnsCredentialProperties"/>. </summary>
         /// <param name="mpnsCertificate"> Gets or sets the MPNS certificate. </param>
         /// <param name="certificateKey"> Gets or sets the certificate key for this credential. </param>
-        /// <param name="thumbprintString"> Gets or sets the MPNS certificate Thumbprint. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="mpnsCertificate"/>, <paramref name="certificateKey"/> or <paramref name="thumbprintString"/> is null. </exception>
-        public MpnsCredentialProperties(string mpnsCertificate, string certificateKey, string thumbprintString)
+        /// <param name="thumbprint"> Gets or sets the MPNS certificate Thumbprint. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="mpnsCertificate"/>, <paramref name="certificateKey"/> or <paramref name="thumbprint"/> is null. </exception>
+        public MpnsCredentialProperties(string mpnsCertificate, string certificateKey, string thumbprint)
         {
             Argument.AssertNotNull(mpnsCertificate, nameof(mpnsCertificate));
             Argument.AssertNotNull(certificateKey, nameof(certificateKey));
-            Argument.AssertNotNull(thumbprintString, nameof(thumbprintString));
+            Argument.AssertNotNull(thumbprint, nameof(thumbprint));
 
             MpnsCertificate = mpnsCertificate;
             CertificateKey = certificateKey;
-            ThumbprintString = thumbprintString;
+            Thumbprint = thumbprint;
         }
 
         /// <summary> Initializes a new instance of <see cref="MpnsCredentialProperties"/>. </summary>
         /// <param name="mpnsCertificate"> Gets or sets the MPNS certificate. </param>
         /// <param name="certificateKey"> Gets or sets the certificate key for this credential. </param>
-        /// <param name="thumbprintString"> Gets or sets the MPNS certificate Thumbprint. </param>
+        /// <param name="thumbprint"> Gets or sets the MPNS certificate Thumbprint. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MpnsCredentialProperties(string mpnsCertificate, string certificateKey, string thumbprintString, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MpnsCredentialProperties(string mpnsCertificate, string certificateKey, string thumbprint, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MpnsCertificate = mpnsCertificate;
             CertificateKey = certificateKey;
-            ThumbprintString = thumbprintString;
+            Thumbprint = thumbprint;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -53,6 +53,6 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         public string CertificateKey { get; set; }
 
         /// <summary> Gets or sets the MPNS certificate Thumbprint. </summary>
-        public string ThumbprintString { get; set; }
+        public string Thumbprint { get; set; }
     }
 }

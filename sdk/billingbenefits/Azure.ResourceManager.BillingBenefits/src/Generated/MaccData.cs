@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MaccData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MaccModelProperties properties, string managedBy, string kind, string eTag, ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal MaccData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MaccModelProperties properties, string managedBy, string kind, string eTag, ResourceManager.Models.ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             ManagedBy = managedBy;
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.BillingBenefits
         public string ETag { get; }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
-        public ManagedServiceIdentity Identity { get; set; }
+        public ResourceManager.Models.ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The resource model definition representing SKU. </summary>
         public BillingBenefitsSku Sku { get; set; }
@@ -96,26 +96,6 @@ namespace Azure.ResourceManager.BillingBenefits
                     Properties = new MaccModelProperties();
                 }
                 Properties.Status = value;
-            }
-        }
-
-        /// <summary> Represents type of the object being operated on. Possible values are primary or contributor. </summary>
-        public MaccEntityType? MaccEntityType
-        {
-            get
-            {
-                return Properties is null ? (MaccEntityType?)default : Properties.MaccEntityType;
-            }
-            set
-            {
-                if (value.HasValue)
-                {
-                    if (Properties is null)
-                    {
-                        Properties = new MaccModelProperties();
-                    }
-                    Properties.MaccEntityType = value.Value;
-                }
             }
         }
 
@@ -171,7 +151,7 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment
+        public Commitment Commitment
         {
             get
             {
@@ -320,11 +300,11 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Setting this to true means multi-entity. </summary>
-        public bool? IsAllowContributors
+        public bool? AllowContributors
         {
             get
             {
-                return Properties is null ? default : Properties.IsAllowContributors;
+                return Properties is null ? default : Properties.AllowContributors;
             }
             set
             {
@@ -332,7 +312,7 @@ namespace Azure.ResourceManager.BillingBenefits
                 {
                     Properties = new MaccModelProperties();
                 }
-                Properties.IsAllowContributors = value;
+                Properties.AllowContributors = value;
             }
         }
 

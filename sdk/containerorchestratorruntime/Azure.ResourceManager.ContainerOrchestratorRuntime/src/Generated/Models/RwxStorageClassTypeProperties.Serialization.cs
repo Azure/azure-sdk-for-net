@@ -109,14 +109,14 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
             {
                 return null;
             }
-            StorageClassType @type = default;
+            SCType @type = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string backingStorageClassName = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    @type = new StorageClassType(prop.Value.GetString());
+                    @type = new SCType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("backingStorageClassName"u8))

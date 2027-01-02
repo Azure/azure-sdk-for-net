@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
 
         /// <summary> Initializes a new instance of <see cref="TransportPreferences"/>. </summary>
         /// <param name="preferredShipmentType"> Indicates Shipment Logistics type that the customer preferred. </param>
-        public TransportPreferences(TransportShipmentType preferredShipmentType)
+        public TransportPreferences(TransportShipmentTypes preferredShipmentType)
         {
             PreferredShipmentType = preferredShipmentType;
         }
@@ -26,13 +26,13 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         /// <summary> Initializes a new instance of <see cref="TransportPreferences"/>. </summary>
         /// <param name="preferredShipmentType"> Indicates Shipment Logistics type that the customer preferred. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TransportPreferences(TransportShipmentType preferredShipmentType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TransportPreferences(TransportShipmentTypes preferredShipmentType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PreferredShipmentType = preferredShipmentType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Indicates Shipment Logistics type that the customer preferred. </summary>
-        public TransportShipmentType PreferredShipmentType { get; set; }
+        public TransportShipmentTypes PreferredShipmentType { get; set; }
     }
 }

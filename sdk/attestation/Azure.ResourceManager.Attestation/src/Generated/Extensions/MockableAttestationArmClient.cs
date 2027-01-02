@@ -34,12 +34,12 @@ namespace Azure.ResourceManager.Attestation.Mocking
             return new AttestationProviderResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="AttestationPrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="AttestationPrivateEndpointConnectionResource"/> object. </returns>
-        public virtual AttestationPrivateEndpointConnectionResource GetAttestationPrivateEndpointConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public virtual PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(ResourceIdentifier id)
         {
-            return new AttestationPrivateEndpointConnectionResource(Client, id);
+            return new PrivateEndpointConnectionResource(Client, id);
         }
     }
 }

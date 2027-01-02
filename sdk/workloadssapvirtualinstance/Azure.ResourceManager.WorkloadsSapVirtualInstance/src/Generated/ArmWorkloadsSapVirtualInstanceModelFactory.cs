@@ -20,48 +20,56 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
     public static partial class ArmWorkloadsSapVirtualInstanceModelFactory
     {
 
+        /// <summary> Define the Virtual Instance for SAP solutions resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="environment"> Defines the environment type - Production/Non Production. </param>
-        /// <param name="sapProduct"> Defines the SAP Product type. </param>
-        /// <param name="managedResourcesNetworkAccessType"> Specifies the network access configuration for the resources that will be deployed in the Managed Resource Group. The options to choose from are Public and Private. If 'Private' is chosen, the Storage Account service tag should be enabled on the subnets in which the SAP VMs exist. This is required for establishing connectivity between VM extensions and the managed resource group storage account. This setting is currently applicable only to Storage Account. Learn more here https://go.microsoft.com/fwlink/?linkid=2247228. </param>
-        /// <param name="configuration"> Defines if the SAP system is being created using Azure Center for SAP solutions (ACSS) or if an existing SAP system is being registered with ACSS. </param>
-        /// <param name="status"> Defines the SAP Instance status. </param>
-        /// <param name="health"> Defines the health of SAP Instances. </param>
-        /// <param name="state"> Defines the Virtual Instance for SAP state. </param>
-        /// <param name="provisioningState"> Defines the provisioning states. </param>
-        /// <param name="managedResourceGroupName"> Managed resource group name. </param>
-        /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SapVirtualInstanceData"/> instance for mocking. </returns>
-        public static SapVirtualInstanceData SapVirtualInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SapEnvironmentType? environment = default, SapProductType? sapProduct = default, ManagedResourcesNetworkAccessType? managedResourcesNetworkAccessType = default, SapConfiguration configuration = default, SapVirtualInstanceStatus? status = default, SapHealthState? health = default, SapVirtualInstanceState? state = default, SapVirtualInstanceProvisioningState? provisioningState = default, string managedResourceGroupName = default, SapVirtualInstanceErrorDetail errorsProperties = default, SapVirtualInstanceIdentity identity = default)
+        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SAPVirtualInstanceData"/> instance for mocking. </returns>
+        public static SAPVirtualInstanceData SAPVirtualInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SAPVirtualInstanceProperties properties = default, SAPVirtualInstanceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapVirtualInstanceData(
+            return new SAPVirtualInstanceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                environment is null && sapProduct is null && managedResourcesNetworkAccessType is null && configuration is null && managedResourceGroupName is null && status is null && health is null && state is null && provisioningState is null && errorsProperties is null ? default : new SapVirtualInstanceProperties(
-                    environment.GetValueOrDefault(),
-                    sapProduct.GetValueOrDefault(),
-                    managedResourcesNetworkAccessType,
-                    configuration,
-                    managedResourceGroupName is null ? default : new ManagedRGConfiguration(managedResourceGroupName, default),
-                    status,
-                    health,
-                    state,
-                    provisioningState,
-                    errorsProperties is null ? default : new SapVirtualInstanceError(errorsProperties, default),
-                    default),
+                properties,
                 identity,
+                default);
+        }
+
+        /// <param name="environment"> Defines the environment type - Production/Non Production. </param>
+        /// <param name="sapProduct"> Defines the SAP Product type. </param>
+        /// <param name="managedResourcesNetworkAccessType"> Specifies the network access configuration for the resources that will be deployed in the Managed Resource Group. The options to choose from are Public and Private. If 'Private' is chosen, the Storage Account service tag should be enabled on the subnets in which the SAP VMs exist. This is required for establishing connectivity between VM extensions and the managed resource group storage account. This setting is currently applicable only to Storage Account. Learn more here https://go.microsoft.com/fwlink/?linkid=2247228. </param>
+        /// <param name="configuration"> Defines if the SAP system is being created using Azure Center for SAP solutions (ACSS) or if an existing SAP system is being registered with ACSS. </param>
+        /// <param name="managedResourceGroupName"> Managed resource group name. </param>
+        /// <param name="status"> Defines the SAP Instance status. </param>
+        /// <param name="health"> Defines the health of SAP Instances. </param>
+        /// <param name="state"> Defines the Virtual Instance for SAP state. </param>
+        /// <param name="provisioningState"> Defines the provisioning states. </param>
+        /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
+        /// <returns> A new <see cref="Models.SAPVirtualInstanceProperties"/> instance for mocking. </returns>
+        public static SAPVirtualInstanceProperties SAPVirtualInstanceProperties(SAPEnvironmentType environment = default, SAPProductType sapProduct = default, ManagedResourcesNetworkAccessType? managedResourcesNetworkAccessType = default, SAPConfiguration configuration = default, string managedResourceGroupName = default, SAPVirtualInstanceStatus? status = default, SAPHealthState? health = default, SAPVirtualInstanceState? state = default, SapVirtualInstanceProvisioningState? provisioningState = default, ErrorDefinition errorsProperties = default)
+        {
+            return new SAPVirtualInstanceProperties(
+                environment,
+                sapProduct,
+                managedResourcesNetworkAccessType,
+                configuration,
+                managedResourceGroupName is null ? default : new ManagedRGConfiguration(managedResourceGroupName, default),
+                status,
+                health,
+                state,
+                provisioningState,
+                errorsProperties is null ? default : new SAPVirtualInstanceError(errorsProperties, default),
                 default);
         }
 
@@ -70,10 +78,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DeploymentConfiguration"/>, <see cref="Models.DeploymentWithOSConfiguration"/>, and <see cref="Models.DiscoveryConfiguration"/>.
         /// </summary>
         /// <param name="configurationType"> The configuration type. Eg: Deployment/Discovery. </param>
-        /// <returns> A new <see cref="Models.SapConfiguration"/> instance for mocking. </returns>
-        public static SapConfiguration SapConfiguration(string configurationType = default)
+        /// <returns> A new <see cref="Models.SAPConfiguration"/> instance for mocking. </returns>
+        public static SAPConfiguration SAPConfiguration(string configurationType = default)
         {
-            return new UnknownSapConfiguration(configurationType is null ? default : new SapConfigurationType(configurationType), default);
+            return new UnknownSAPConfiguration(configurationType is null ? default : new SAPConfigurationType(configurationType), default);
         }
 
         /// <summary> Discovery Details. </summary>
@@ -83,7 +91,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.DiscoveryConfiguration"/> instance for mocking. </returns>
         public static DiscoveryConfiguration DiscoveryConfiguration(ResourceIdentifier centralServerVmId = default, string managedRgStorageAccountName = default, AzureLocation? appLocation = default)
         {
-            return new DiscoveryConfiguration(SapConfigurationType.Discovery, default, centralServerVmId, managedRgStorageAccountName, appLocation);
+            return new DiscoveryConfiguration(SAPConfigurationType.Discovery, default, centralServerVmId, managedRgStorageAccountName, appLocation);
         }
 
         /// <summary> Deployment Configuration. </summary>
@@ -93,7 +101,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.DeploymentConfiguration"/> instance for mocking. </returns>
         public static DeploymentConfiguration DeploymentConfiguration(AzureLocation? appLocation = default, InfrastructureConfiguration infrastructureConfiguration = default, SapSoftwareConfiguration softwareConfiguration = default)
         {
-            return new DeploymentConfiguration(SapConfigurationType.Deployment, default, appLocation, infrastructureConfiguration, softwareConfiguration);
+            return new DeploymentConfiguration(SAPConfigurationType.Deployment, default, appLocation, infrastructureConfiguration, softwareConfiguration);
         }
 
         /// <summary>
@@ -105,7 +113,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.InfrastructureConfiguration"/> instance for mocking. </returns>
         public static InfrastructureConfiguration InfrastructureConfiguration(string appResourceGroup = default, string deploymentType = default)
         {
-            return new UnknownInfrastructureConfiguration(appResourceGroup, deploymentType is null ? default : new SapDeploymentType(deploymentType), default);
+            return new UnknownInfrastructureConfiguration(appResourceGroup, deploymentType is null ? default : new SAPDeploymentType(deploymentType), default);
         }
 
         /// <param name="appResourceGroup"> The application resource group where SAP system resources will be deployed. </param>
@@ -120,7 +128,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         {
             return new SingleServerConfiguration(
                 appResourceGroup,
-                SapDeploymentType.SingleServer,
+                SAPDeploymentType.SingleServer,
                 default,
                 isSecondaryIPEnabled is null ? default : new NetworkConfiguration(isSecondaryIPEnabled, default),
                 databaseType,
@@ -130,95 +138,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 customResourceNames);
         }
 
-        /// <summary> Defines the virtual machine configuration. </summary>
-        /// <param name="vmSize"> The virtual machine size. </param>
-        /// <param name="imageReference"> The image reference. </param>
-        /// <param name="osProfile"> The OS profile. </param>
-        /// <returns> A new <see cref="Models.SapVirtualMachineConfiguration"/> instance for mocking. </returns>
-        public static SapVirtualMachineConfiguration SapVirtualMachineConfiguration(string vmSize = default, SapImageReference imageReference = default, SapOSProfile osProfile = default)
-        {
-            return new SapVirtualMachineConfiguration(vmSize, imageReference, osProfile, default);
-        }
-
-        /// <summary> Specifies information about the image to use. You can specify information about platform images, marketplace images, or virtual machine images. This element is required when you want to use a platform image, marketplace image, or virtual machine image, but is not used in other creation operations. NOTE: Image reference publisher and offer can only be set when you create the scale set. </summary>
-        /// <param name="publisher"> The image publisher. </param>
-        /// <param name="offer"> Specifies the offer of the platform image or marketplace image used to create the virtual machine. </param>
-        /// <param name="sku"> The image SKU. </param>
-        /// <param name="version"> Specifies the version of the platform image or marketplace image used to create the virtual machine. The allowed formats are Major.Minor.Build or 'latest'. Major, Minor, and Build are decimal numbers. Specify 'latest' to use the latest version of an image available at deploy time. Even if you use 'latest', the VM image will not automatically update after deploy time even if a new version becomes available. </param>
-        /// <param name="id"> Specifies the ARM resource ID of the Azure Compute Gallery image version used for creating ACSS VMs. You will need to provide this input when you choose to deploy virtual machines in ACSS with OS image from the Azure Compute gallery. </param>
-        /// <returns> A new <see cref="Models.SapImageReference"/> instance for mocking. </returns>
-        public static SapImageReference SapImageReference(string publisher = default, string offer = default, string sku = default, string version = default, ResourceIdentifier id = default)
-        {
-            return new SapImageReference(
-                publisher,
-                offer,
-                sku,
-                version,
-                id,
-                default);
-        }
-
-        /// <summary> Specifies the operating system settings for the virtual machine. Some of the settings cannot be changed once VM is provisioned. </summary>
-        /// <param name="adminUsername"> Specifies the name of the administrator account. &lt;br&gt;&lt;br&gt; This property cannot be updated after the VM is created. &lt;br&gt;&lt;br&gt; <b>Windows-only restriction:</b> Cannot end in "." &lt;br&gt;&lt;br&gt; <b>Disallowed values:</b> "administrator", "admin", "user", "user1", "test", "user2", "test1", "user3", "admin1", "1", "123", "a", "actuser", "adm", "admin2", "aspnet", "backup", "console", "david", "guest", "john", "owner", "root", "server", "sql", "support", "support_388945a0", "sys", "test2", "test3", "user4", "user5". &lt;br&gt;&lt;br&gt; <b>Minimum-length (Linux):</b> 1  character &lt;br&gt;&lt;br&gt; <b>Max-length (Linux):</b> 64 characters &lt;br&gt;&lt;br&gt; <b>Max-length (Windows):</b> 20 characters. </param>
-        /// <param name="adminPassword"> Specifies the password of the administrator account. &lt;br&gt;&lt;br&gt; <b>Minimum-length (Windows):</b> 8 characters &lt;br&gt;&lt;br&gt; <b>Minimum-length (Linux):</b> 6 characters &lt;br&gt;&lt;br&gt; <b>Max-length (Windows):</b> 123 characters &lt;br&gt;&lt;br&gt; <b>Max-length (Linux):</b> 72 characters &lt;br&gt;&lt;br&gt; <b>Complexity requirements:</b> 3 out of 4 conditions below need to be fulfilled &lt;br&gt; Has lower characters &lt;br&gt;Has upper characters &lt;br&gt; Has a digit &lt;br&gt; Has a special character (Regex match [\W_]) &lt;br&gt;&lt;br&gt; <b>Disallowed values:</b> "abc@123", "P@$$w0rd", "P@ssw0rd", "P@ssword123", "Pa$$word", "pass@word1", "Password!", "Password1", "Password22", "iloveyou!" &lt;br&gt;&lt;br&gt; For resetting the password, see [How to reset the Remote Desktop service or its login password in a Windows VM](https://learn.microsoft.com/troubleshoot/azure/virtual-machines/reset-rdp) &lt;br&gt;&lt;br&gt; For resetting root password, see [Manage users, SSH, and check or repair disks on Azure Linux VMs using the VMAccess Extension](https://learn.microsoft.com/troubleshoot/azure/virtual-machines/troubleshoot-ssh-connection). </param>
-        /// <param name="osConfiguration"> Specifies Windows operating system settings on the virtual machine. </param>
-        /// <returns> A new <see cref="Models.SapOSProfile"/> instance for mocking. </returns>
-        public static SapOSProfile SapOSProfile(string adminUsername = default, string adminPassword = default, SapOSConfiguration osConfiguration = default)
-        {
-            return new SapOSProfile(adminUsername, adminPassword, osConfiguration, default);
-        }
-
-        /// <summary>
-        /// Defines the OS configuration.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SapLinuxConfiguration"/> and <see cref="Models.SapWindowsConfiguration"/>.
-        /// </summary>
-        /// <param name="osType"> The OS Type. </param>
-        /// <returns> A new <see cref="Models.SapOSConfiguration"/> instance for mocking. </returns>
-        public static SapOSConfiguration SapOSConfiguration(string osType = default)
-        {
-            return new UnknownSapOSConfiguration(osType is null ? default : new SapOSType(osType), default);
-        }
-
-        /// <summary> Specifies Windows operating system settings on the virtual machine. </summary>
-        /// <returns> A new <see cref="Models.SapWindowsConfiguration"/> instance for mocking. </returns>
-        public static SapWindowsConfiguration SapWindowsConfiguration()
-        {
-            return new SapWindowsConfiguration(SapOSType.Windows, default);
-        }
-
-        /// <param name="disablePasswordAuthentication"> Specifies whether password authentication should be disabled. </param>
-        /// <param name="sshPublicKeys"> The list of SSH public keys used to authenticate with linux based VMs. </param>
-        /// <param name="sshKeyPair"> The SSH Key-pair used to authenticate with the VM's. </param>
-        /// <returns> A new <see cref="Models.SapLinuxConfiguration"/> instance for mocking. </returns>
-        public static SapLinuxConfiguration SapLinuxConfiguration(bool? disablePasswordAuthentication = default, IEnumerable<SapSshPublicKey> sshPublicKeys = default, SapSshKeyPair sshKeyPair = default)
-        {
-            return new SapLinuxConfiguration(SapOSType.Linux, default, disablePasswordAuthentication, sshPublicKeys is null ? default : new SapSshConfiguration((sshPublicKeys ?? new ChangeTrackingList<SapSshPublicKey>()).ToList(), default), sshKeyPair);
-        }
-
-        /// <summary> Contains information about SSH certificate public key and the path on the Linux VM where the public key is placed. </summary>
-        /// <param name="keyData"> SSH public key certificate used to authenticate with the VM through ssh. The key needs to be at least 2048-bit and in ssh-rsa format. &lt;br&gt;&lt;br&gt; For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in Azure](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed). </param>
-        /// <returns> A new <see cref="Models.SapSshPublicKey"/> instance for mocking. </returns>
-        public static SapSshPublicKey SapSshPublicKey(string keyData = default)
-        {
-            return new SapSshPublicKey(keyData, default);
-        }
-
-        /// <summary> The SSH Key-pair used to authenticate with the VM. The key needs to be at least 2048-bit and in ssh-rsa format. For creating ssh keys, see [Create SSH keys on Linux and Mac for Linux VMs in Azure](https://learn.microsoft.com/azure/virtual-machines/linux/create-ssh-keys-detailed). </summary>
-        /// <param name="publicKey"> SSH public key. </param>
-        /// <param name="privateKey"> SSH private key. </param>
-        /// <returns> A new <see cref="Models.SapSshKeyPair"/> instance for mocking. </returns>
-        public static SapSshKeyPair SapSshKeyPair(string publicKey = default, string privateKey = default)
-        {
-            return new SapSshKeyPair(publicKey, privateKey, default);
-        }
-
         /// <param name="count"> The total number of disks required for the concerned volume. </param>
-        /// <param name="sizeInGB"> The disk size in GB. </param>
+        /// <param name="sizeGB"> The disk size in GB. </param>
         /// <param name="skuName"> Defines the disk sku name. </param>
         /// <returns> A new <see cref="Models.DiskVolumeConfiguration"/> instance for mocking. </returns>
-        public static DiskVolumeConfiguration DiskVolumeConfiguration(long? count = default, long? sizeInGB = default, DiskDetailsDiskSkuName? skuName = default)
+        public static DiskVolumeConfiguration DiskVolumeConfiguration(long? count = default, long? sizeGB = default, DiskSkuName? skuName = default)
         {
-            return new DiskVolumeConfiguration(count, sizeInGB, skuName is null ? default : new SapDiskSku(skuName, default), default);
+            return new DiskVolumeConfiguration(count, sizeGB, skuName is null ? default : new DiskSku(skuName, default), default);
         }
 
         /// <summary>
@@ -229,7 +155,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.SingleServerCustomResourceNames"/> instance for mocking. </returns>
         public static SingleServerCustomResourceNames SingleServerCustomResourceNames(string namingPatternType = default)
         {
-            return new UnknownSingleServerCustomResourceNames(namingPatternType is null ? default : new SapNamingPatternType(namingPatternType), default);
+            return new UnknownSingleServerCustomResourceNames(namingPatternType is null ? default : new NamingPatternType(namingPatternType), default);
         }
 
         /// <summary> The resource name object where the specified values will be full resource names of the corresponding resources in a single server SAP system. </summary>
@@ -237,7 +163,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.SingleServerFullResourceNames"/> instance for mocking. </returns>
         public static SingleServerFullResourceNames SingleServerFullResourceNames(VirtualMachineResourceNames virtualMachine = default)
         {
-            return new SingleServerFullResourceNames(SapNamingPatternType.FullResourceName, default, virtualMachine);
+            return new SingleServerFullResourceNames(NamingPatternType.FullResourceName, default, virtualMachine);
         }
 
         /// <summary> The resource names object for virtual machine and related resources. </summary>
@@ -278,18 +204,18 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="storageTransportFileShareConfiguration"> The properties of the transport directory attached to the VIS. The default for transportFileShareConfiguration is the createAndMount flow if storage configuration is missing. </param>
         /// <param name="customResourceNames"> The set of custom names to be used for underlying azure resources that are part of the SAP system. </param>
         /// <returns> A new <see cref="Models.ThreeTierConfiguration"/> instance for mocking. </returns>
-        public static ThreeTierConfiguration ThreeTierConfiguration(string appResourceGroup = default, bool? isSecondaryIPEnabled = default, CentralServerConfiguration centralServer = default, ApplicationServerConfiguration applicationServer = default, DatabaseConfiguration databaseServer = default, SapHighAvailabilityType? highAvailabilityType = default, FileShareConfiguration storageTransportFileShareConfiguration = default, ThreeTierCustomResourceNames customResourceNames = default)
+        public static ThreeTierConfiguration ThreeTierConfiguration(string appResourceGroup = default, bool? isSecondaryIPEnabled = default, CentralServerConfiguration centralServer = default, ApplicationServerConfiguration applicationServer = default, DatabaseConfiguration databaseServer = default, SAPHighAvailabilityType? highAvailabilityType = default, FileShareConfiguration storageTransportFileShareConfiguration = default, ThreeTierCustomResourceNames customResourceNames = default)
         {
             return new ThreeTierConfiguration(
                 appResourceGroup,
-                SapDeploymentType.ThreeTier,
+                SAPDeploymentType.ThreeTier,
                 default,
                 isSecondaryIPEnabled is null ? default : new NetworkConfiguration(isSecondaryIPEnabled, default),
                 centralServer,
                 applicationServer,
                 databaseServer,
                 highAvailabilityType is null ? default : new HighAvailabilityConfiguration(highAvailabilityType.GetValueOrDefault(), default),
-                storageTransportFileShareConfiguration is null ? default : new SapStorageConfiguration(storageTransportFileShareConfiguration, default),
+                storageTransportFileShareConfiguration is null ? default : new StorageConfiguration(storageTransportFileShareConfiguration, default),
                 customResourceNames);
         }
 
@@ -358,12 +284,12 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> Gets or sets the file share configuration where the transport directory fileshare already exists, and user wishes to mount the fileshare as a part of the create infra flow. </summary>
-        /// <param name="fileShareId"> The fileshare resource ID. </param>
+        /// <param name="id"> The fileshare resource ID. </param>
         /// <param name="privateEndpointId"> The private endpoint resource ID. </param>
         /// <returns> A new <see cref="Models.MountFileShareConfiguration"/> instance for mocking. </returns>
-        public static MountFileShareConfiguration MountFileShareConfiguration(ResourceIdentifier fileShareId = default, ResourceIdentifier privateEndpointId = default)
+        public static MountFileShareConfiguration MountFileShareConfiguration(string id = default, ResourceIdentifier privateEndpointId = default)
         {
-            return new MountFileShareConfiguration(FileShareConfigurationType.Mount, default, fileShareId, privateEndpointId);
+            return new MountFileShareConfiguration(FileShareConfigurationType.Mount, default, id, privateEndpointId);
         }
 
         /// <summary>
@@ -374,7 +300,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.ThreeTierCustomResourceNames"/> instance for mocking. </returns>
         public static ThreeTierCustomResourceNames ThreeTierCustomResourceNames(string namingPatternType = default)
         {
-            return new UnknownThreeTierCustomResourceNames(namingPatternType is null ? default : new SapNamingPatternType(namingPatternType), default);
+            return new UnknownThreeTierCustomResourceNames(namingPatternType is null ? default : new NamingPatternType(namingPatternType), default);
         }
 
         /// <summary> The resource name object where the specified values will be full resource names of the corresponding resources in a three tier SAP system. </summary>
@@ -386,7 +312,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public static ThreeTierFullResourceNames ThreeTierFullResourceNames(CentralServerFullResourceNames centralServer = default, ApplicationServerFullResourceNames applicationServer = default, DatabaseServerFullResourceNames databaseServer = default, SharedStorageResourceNames sharedStorage = default)
         {
             return new ThreeTierFullResourceNames(
-                SapNamingPatternType.FullResourceName,
+                NamingPatternType.FullResourceName,
                 default,
                 centralServer,
                 applicationServer,
@@ -455,13 +381,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary>
         /// The SAP Software configuration Input.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ExternalInstallationSoftwareConfiguration"/>, <see cref="Models.SapInstallWithoutOSConfigSoftwareConfiguration"/>, and <see cref="Models.ServiceInitiatedSoftwareConfiguration"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ExternalInstallationSoftwareConfiguration"/>, <see cref="Models.SAPInstallWithoutOSConfigSoftwareConfiguration"/>, and <see cref="Models.ServiceInitiatedSoftwareConfiguration"/>.
         /// </summary>
         /// <param name="softwareInstallationType"> The SAP software installation type. </param>
-        /// <returns> A new <see cref="Models.SapSoftwareConfiguration"/> instance for mocking. </returns>
-        public static SapSoftwareConfiguration SapSoftwareConfiguration(string softwareInstallationType = default)
+        /// <returns> A new <see cref="Models.SoftwareConfiguration"/> instance for mocking. </returns>
+        public static SoftwareConfiguration SoftwareConfiguration(string softwareInstallationType = default)
         {
-            return new UnknownSapSoftwareConfiguration(softwareInstallationType is null ? default : new SapSoftwareInstallationType(softwareInstallationType), default);
+            return new UnknownSoftwareConfiguration(softwareInstallationType is null ? default : new SAPSoftwareInstallationType(softwareInstallationType), default);
         }
 
         /// <summary> The SAP Software configuration Input when the software is to be installed by service. </summary>
@@ -475,7 +401,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public static ServiceInitiatedSoftwareConfiguration ServiceInitiatedSoftwareConfiguration(Uri bomUri = default, string softwareVersion = default, string sapBitsStorageAccountId = default, string sapFqdn = default, string sshPrivateKey = default, HighAvailabilitySoftwareConfiguration highAvailabilitySoftwareConfiguration = default)
         {
             return new ServiceInitiatedSoftwareConfiguration(
-                SapSoftwareInstallationType.ServiceInitiated,
+                SAPSoftwareInstallationType.ServiceInitiated,
                 default,
                 bomUri,
                 softwareVersion,
@@ -499,11 +425,11 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="sapBitsStorageAccountId"> The SAP bits storage account id. </param>
         /// <param name="softwareVersion"> The software version to install. </param>
         /// <param name="highAvailabilitySoftwareConfiguration"> Gets or sets the HA software configuration. </param>
-        /// <returns> A new <see cref="Models.SapInstallWithoutOSConfigSoftwareConfiguration"/> instance for mocking. </returns>
-        public static SapInstallWithoutOSConfigSoftwareConfiguration SapInstallWithoutOSConfigSoftwareConfiguration(Uri bomUri = default, string sapBitsStorageAccountId = default, string softwareVersion = default, HighAvailabilitySoftwareConfiguration highAvailabilitySoftwareConfiguration = default)
+        /// <returns> A new <see cref="Models.SAPInstallWithoutOSConfigSoftwareConfiguration"/> instance for mocking. </returns>
+        public static SAPInstallWithoutOSConfigSoftwareConfiguration SAPInstallWithoutOSConfigSoftwareConfiguration(string bomUri = default, string sapBitsStorageAccountId = default, string softwareVersion = default, HighAvailabilitySoftwareConfiguration highAvailabilitySoftwareConfiguration = default)
         {
-            return new SapInstallWithoutOSConfigSoftwareConfiguration(
-                SapSoftwareInstallationType.SapInstallWithoutOSConfig,
+            return new SAPInstallWithoutOSConfigSoftwareConfiguration(
+                SAPSoftwareInstallationType.SAPInstallWithoutOSConfig,
                 default,
                 bomUri,
                 sapBitsStorageAccountId,
@@ -516,7 +442,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.ExternalInstallationSoftwareConfiguration"/> instance for mocking. </returns>
         public static ExternalInstallationSoftwareConfiguration ExternalInstallationSoftwareConfiguration(ResourceIdentifier centralServerVmId = default)
         {
-            return new ExternalInstallationSoftwareConfiguration(SapSoftwareInstallationType.External, default, centralServerVmId);
+            return new ExternalInstallationSoftwareConfiguration(SAPSoftwareInstallationType.External, default, centralServerVmId);
         }
 
         /// <summary> Deployment along with OS Configuration. </summary>
@@ -528,7 +454,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public static DeploymentWithOSConfiguration DeploymentWithOSConfiguration(AzureLocation? appLocation = default, InfrastructureConfiguration infrastructureConfiguration = default, SapSoftwareConfiguration softwareConfiguration = default, OSSapConfiguration osSapConfiguration = default)
         {
             return new DeploymentWithOSConfiguration(
-                SapConfigurationType.DeploymentWithOSConfig,
+                SAPConfigurationType.DeploymentWithOSConfig,
                 default,
                 appLocation,
                 infrastructureConfiguration,
@@ -546,63 +472,63 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         }
 
         /// <summary> Defines the url and storage account ID where deployer VM packages are uploaded. </summary>
-        /// <param name="packageUri"> The URL to the deployer VM packages file. </param>
+        /// <param name="uri"> The URL to the deployer VM packages file. </param>
         /// <param name="storageAccountId"> The deployer VM packages storage account id. </param>
         /// <returns> A new <see cref="Models.DeployerVmPackages"/> instance for mocking. </returns>
-        public static DeployerVmPackages DeployerVmPackages(Uri packageUri = default, string storageAccountId = default)
+        public static DeployerVmPackages DeployerVmPackages(string uri = default, string storageAccountId = default)
         {
-            return new DeployerVmPackages(packageUri, storageAccountId, default);
+            return new DeployerVmPackages(uri, storageAccountId, default);
         }
 
         /// <summary> Error definition. </summary>
         /// <param name="code"> Service specific error code which serves as the substatus for the HTTP error code. </param>
         /// <param name="message"> Description of the error. </param>
         /// <param name="details"> Internal error details. </param>
-        /// <returns> A new <see cref="Models.SapVirtualInstanceErrorDetail"/> instance for mocking. </returns>
-        public static SapVirtualInstanceErrorDetail SapVirtualInstanceErrorDetail(string code = default, string message = default, IEnumerable<SapVirtualInstanceErrorDetail> details = default)
+        /// <returns> A new <see cref="Models.ErrorDefinition"/> instance for mocking. </returns>
+        public static ErrorDefinition ErrorDefinition(string code = default, string message = default, IEnumerable<ErrorDefinition> details = default)
         {
-            details ??= new ChangeTrackingList<SapVirtualInstanceErrorDetail>();
+            details ??= new ChangeTrackingList<ErrorDefinition>();
 
-            return new SapVirtualInstanceErrorDetail(code, message, (details ?? new ChangeTrackingList<SapVirtualInstanceErrorDetail>()).ToList(), default);
+            return new ErrorDefinition(code, message, (details ?? new ChangeTrackingList<ErrorDefinition>()).ToList(), default);
         }
 
         /// <summary> Managed service identity (user assigned identities). </summary>
         /// <param name="type"> The type of managed identity assigned to this resource. </param>
         /// <param name="userAssignedIdentities"> The identities assigned to this resource by the user. </param>
-        /// <returns> A new <see cref="Models.SapVirtualInstanceIdentity"/> instance for mocking. </returns>
-        public static SapVirtualInstanceIdentity SapVirtualInstanceIdentity(SapVirtualInstanceIdentityType @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        /// <returns> A new <see cref="Models.SAPVirtualInstanceIdentity"/> instance for mocking. </returns>
+        public static SAPVirtualInstanceIdentity SAPVirtualInstanceIdentity(SAPVirtualInstanceIdentityType @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
         {
             userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
 
-            return new SapVirtualInstanceIdentity(@type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
+            return new SAPVirtualInstanceIdentity(@type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
         }
 
         /// <param name="tags"> Gets or sets the Resource tags. </param>
         /// <param name="identity"> Managed service identity (user assigned identities). </param>
-        /// <param name="updateSapVirtualInstanceManagedResourcesNetworkAccessType"> Specifies the network access configuration for the resources that will be deployed in the Managed Resource Group. The options to choose from are Public and Private. If 'Private' is chosen, the Storage Account service tag should be enabled on the subnets in which the SAP VMs exist. This is required for establishing connectivity between VM extensions and the managed resource group storage account. This setting is currently applicable only to Storage Account. Learn more here https://go.microsoft.com/fwlink/?linkid=2247228. </param>
-        /// <returns> A new <see cref="Models.SapVirtualInstancePatch"/> instance for mocking. </returns>
-        public static SapVirtualInstancePatch SapVirtualInstancePatch(IDictionary<string, string> tags = default, SapVirtualInstanceIdentity identity = default, ManagedResourcesNetworkAccessType? updateSapVirtualInstanceManagedResourcesNetworkAccessType = default)
+        /// <param name="updateSAPVirtualInstanceManagedResourcesNetworkAccessType"> Specifies the network access configuration for the resources that will be deployed in the Managed Resource Group. The options to choose from are Public and Private. If 'Private' is chosen, the Storage Account service tag should be enabled on the subnets in which the SAP VMs exist. This is required for establishing connectivity between VM extensions and the managed resource group storage account. This setting is currently applicable only to Storage Account. Learn more here https://go.microsoft.com/fwlink/?linkid=2247228. </param>
+        /// <returns> A new <see cref="Models.SAPVirtualInstancePatch"/> instance for mocking. </returns>
+        public static SAPVirtualInstancePatch SAPVirtualInstancePatch(IDictionary<string, string> tags = default, SAPVirtualInstanceIdentity identity = default, ManagedResourcesNetworkAccessType? updateSAPVirtualInstanceManagedResourcesNetworkAccessType = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapVirtualInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, updateSapVirtualInstanceManagedResourcesNetworkAccessType is null ? default : new UpdateSapVirtualInstanceProperties(updateSapVirtualInstanceManagedResourcesNetworkAccessType, default), default);
+            return new SAPVirtualInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), identity, updateSAPVirtualInstanceManagedResourcesNetworkAccessType is null ? default : new UpdateSAPVirtualInstanceProperties(updateSAPVirtualInstanceManagedResourcesNetworkAccessType, default), default);
         }
 
         /// <summary> Start SAP instance(s) request body. </summary>
         /// <param name="startVm"> The boolean value indicates whether to start the virtual machines before starting the SAP instances. </param>
-        /// <returns> A new <see cref="Models.StartSapInstanceContent"/> instance for mocking. </returns>
-        public static StartSapInstanceContent StartSapInstanceContent(bool? startVm = default)
+        /// <returns> A new <see cref="Models.StartContent"/> instance for mocking. </returns>
+        public static StartContent StartContent(bool? startVm = default)
         {
-            return new StartSapInstanceContent(startVm, default);
+            return new StartContent(startVm, default);
         }
 
         /// <summary> Stop SAP instance(s) request body. </summary>
         /// <param name="softStopTimeoutSeconds"> This parameter defines how long (in seconds) the soft shutdown waits until the RFC/HTTP clients no longer consider the server for calls with load balancing. Value 0 means that the kernel does not wait, but goes directly into the next shutdown state, i.e. hard stop. </param>
         /// <param name="deallocateVm"> The boolean value indicates whether to Stop and deallocate the virtual machines along with the SAP instances. </param>
-        /// <returns> A new <see cref="Models.StopSapInstanceContent"/> instance for mocking. </returns>
-        public static StopSapInstanceContent StopSapInstanceContent(long? softStopTimeoutSeconds = default, bool? deallocateVm = default)
+        /// <returns> A new <see cref="Models.StopContent"/> instance for mocking. </returns>
+        public static StopContent StopContent(long? softStopTimeoutSeconds = default, bool? deallocateVm = default)
         {
-            return new StopSapInstanceContent(softStopTimeoutSeconds, deallocateVm, default);
+            return new StopContent(softStopTimeoutSeconds, deallocateVm, default);
         }
 
         /// <summary> The SAP Sizing Recommendation request. </summary>
@@ -615,10 +541,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="databaseType"> The database type. </param>
         /// <param name="dbScaleMethod"> The DB scale method. </param>
         /// <param name="highAvailabilityType"> The high availability type. </param>
-        /// <returns> A new <see cref="Models.SapSizingRecommendationContent"/> instance for mocking. </returns>
-        public static SapSizingRecommendationContent SapSizingRecommendationContent(AzureLocation appLocation = default, SapEnvironmentType environment = default, SapProductType sapProduct = default, SapDeploymentType deploymentType = default, long saps = default, long dbMemory = default, SapDatabaseType databaseType = default, SapDatabaseScaleMethod? dbScaleMethod = default, SapHighAvailabilityType? highAvailabilityType = default)
+        /// <returns> A new <see cref="Models.SAPSizingRecommendationContent"/> instance for mocking. </returns>
+        public static SAPSizingRecommendationContent SAPSizingRecommendationContent(string appLocation = default, SAPEnvironmentType environment = default, SAPProductType sapProduct = default, SAPDeploymentType deploymentType = default, long saps = default, long dbMemory = default, SAPDatabaseType databaseType = default, SAPDatabaseScaleMethod? dbScaleMethod = default, SAPHighAvailabilityType? highAvailabilityType = default)
         {
-            return new SapSizingRecommendationContent(
+            return new SAPSizingRecommendationContent(
                 appLocation,
                 environment,
                 sapProduct,
@@ -636,10 +562,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SingleServerRecommendationResult"/> and <see cref="Models.ThreeTierRecommendationResult"/>.
         /// </summary>
         /// <param name="deploymentType"> The deployment type. Eg: SingleServer/ThreeTier. </param>
-        /// <returns> A new <see cref="Models.SapSizingRecommendationResult"/> instance for mocking. </returns>
-        public static SapSizingRecommendationResult SapSizingRecommendationResult(string deploymentType = default)
+        /// <returns> A new <see cref="Models.SAPSizingRecommendationResult"/> instance for mocking. </returns>
+        public static SAPSizingRecommendationResult SAPSizingRecommendationResult(string deploymentType = default)
         {
-            return new UnknownSapSizingRecommendationResult(deploymentType is null ? default : new SapDeploymentType(deploymentType), default);
+            return new UnknownSAPSizingRecommendationResult(deploymentType is null ? default : new SAPDeploymentType(deploymentType), default);
         }
 
         /// <summary> The recommended configuration for a single server SAP system. </summary>
@@ -647,7 +573,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <returns> A new <see cref="Models.SingleServerRecommendationResult"/> instance for mocking. </returns>
         public static SingleServerRecommendationResult SingleServerRecommendationResult(string vmSku = default)
         {
-            return new SingleServerRecommendationResult(SapDeploymentType.SingleServer, default, vmSku);
+            return new SingleServerRecommendationResult(SAPDeploymentType.SingleServer, default, vmSku);
         }
 
         /// <summary> The recommended configuration for a three tier SAP system. </summary>
@@ -661,7 +587,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         public static ThreeTierRecommendationResult ThreeTierRecommendationResult(string dbVmSku = default, long? databaseInstanceCount = default, string centralServerVmSku = default, long? centralServerInstanceCount = default, string applicationServerVmSku = default, long? applicationServerInstanceCount = default)
         {
             return new ThreeTierRecommendationResult(
-                SapDeploymentType.ThreeTier,
+                SAPDeploymentType.ThreeTier,
                 default,
                 dbVmSku,
                 databaseInstanceCount,
@@ -678,10 +604,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="deploymentType"> The deployment type. Eg: SingleServer/ThreeTier. </param>
         /// <param name="databaseType"> The database type. Eg: HANA, DB2, etc. </param>
         /// <param name="highAvailabilityType"> The high availability type. </param>
-        /// <returns> A new <see cref="Models.SapSupportedSkusContent"/> instance for mocking. </returns>
-        public static SapSupportedSkusContent SapSupportedSkusContent(AzureLocation appLocation = default, SapEnvironmentType environment = default, SapProductType sapProduct = default, SapDeploymentType deploymentType = default, SapDatabaseType databaseType = default, SapHighAvailabilityType? highAvailabilityType = default)
+        /// <returns> A new <see cref="Models.SAPSupportedSkusContent"/> instance for mocking. </returns>
+        public static SAPSupportedSkusContent SAPSupportedSkusContent(string appLocation = default, SAPEnvironmentType environment = default, SAPProductType sapProduct = default, SAPDeploymentType deploymentType = default, SAPDatabaseType databaseType = default, SAPHighAvailabilityType? highAvailabilityType = default)
         {
-            return new SapSupportedSkusContent(
+            return new SAPSupportedSkusContent(
                 appLocation,
                 environment,
                 sapProduct,
@@ -693,22 +619,22 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> The list of supported SKUs for different resources which are part of SAP deployment. </summary>
         /// <param name="supportedSkus"> Gets the list of SAP supported SKUs. </param>
-        /// <returns> A new <see cref="Models.SapSupportedResourceSkusResult"/> instance for mocking. </returns>
-        public static SapSupportedResourceSkusResult SapSupportedResourceSkusResult(IEnumerable<SapSupportedSku> supportedSkus = default)
+        /// <returns> A new <see cref="Models.SAPSupportedResourceSkusResult"/> instance for mocking. </returns>
+        public static SAPSupportedResourceSkusResult SAPSupportedResourceSkusResult(IEnumerable<SAPSupportedSku> supportedSkus = default)
         {
-            supportedSkus ??= new ChangeTrackingList<SapSupportedSku>();
+            supportedSkus ??= new ChangeTrackingList<SAPSupportedSku>();
 
-            return new SapSupportedResourceSkusResult((supportedSkus ?? new ChangeTrackingList<SapSupportedSku>()).ToList(), default);
+            return new SAPSupportedResourceSkusResult((supportedSkus ?? new ChangeTrackingList<SAPSupportedSku>()).ToList(), default);
         }
 
         /// <summary> The SAP supported SKU. </summary>
         /// <param name="vmSku"> The VM Sku. </param>
         /// <param name="isAppServerCertified"> True if the Sku is certified for App server in the SAP system. </param>
         /// <param name="isDatabaseCertified"> True if the Sku is certified for Database server in the SAP system. </param>
-        /// <returns> A new <see cref="Models.SapSupportedSku"/> instance for mocking. </returns>
-        public static SapSupportedSku SapSupportedSku(string vmSku = default, bool? isAppServerCertified = default, bool? isDatabaseCertified = default)
+        /// <returns> A new <see cref="Models.SAPSupportedSku"/> instance for mocking. </returns>
+        public static SAPSupportedSku SAPSupportedSku(string vmSku = default, bool? isAppServerCertified = default, bool? isDatabaseCertified = default)
         {
-            return new SapSupportedSku(vmSku, isAppServerCertified, isDatabaseCertified, default);
+            return new SAPSupportedSku(vmSku, isAppServerCertified, isDatabaseCertified, default);
         }
 
         /// <summary> The SAP request to get list of disk configurations. </summary>
@@ -718,10 +644,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="databaseType"> The database type. Eg: HANA, DB2, etc. </param>
         /// <param name="deploymentType"> The deployment type. Eg: SingleServer/ThreeTier. </param>
         /// <param name="dbVmSku"> The VM SKU for database instance. </param>
-        /// <returns> A new <see cref="Models.SapDiskConfigurationsContent"/> instance for mocking. </returns>
-        public static SapDiskConfigurationsContent SapDiskConfigurationsContent(AzureLocation appLocation = default, SapEnvironmentType environment = default, SapProductType sapProduct = default, SapDatabaseType databaseType = default, SapDeploymentType deploymentType = default, string dbVmSku = default)
+        /// <returns> A new <see cref="Models.SAPDiskConfigurationsContent"/> instance for mocking. </returns>
+        public static SAPDiskConfigurationsContent SAPDiskConfigurationsContent(string appLocation = default, SAPEnvironmentType environment = default, SAPProductType sapProduct = default, SAPDatabaseType databaseType = default, SAPDeploymentType deploymentType = default, string dbVmSku = default)
         {
-            return new SapDiskConfigurationsContent(
+            return new SAPDiskConfigurationsContent(
                 appLocation,
                 environment,
                 sapProduct,
@@ -733,38 +659,38 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> The list of disk configuration for vmSku which are part of SAP deployment. </summary>
         /// <param name="volumeConfigurations"> The disk configuration for the db volume. For HANA, Required volumes are: ['hana/data', 'hana/log', hana/shared', 'usr/sap', 'os'], Optional volume : ['backup']. </param>
-        /// <returns> A new <see cref="Models.SapDiskConfigurationsResult"/> instance for mocking. </returns>
-        public static SapDiskConfigurationsResult SapDiskConfigurationsResult(IDictionary<string, SapDiskConfiguration> volumeConfigurations = default)
+        /// <returns> A new <see cref="Models.SAPDiskConfigurationsResult"/> instance for mocking. </returns>
+        public static SAPDiskConfigurationsResult SAPDiskConfigurationsResult(IDictionary<string, SAPDiskConfiguration> volumeConfigurations = default)
         {
-            volumeConfigurations ??= new ChangeTrackingDictionary<string, SapDiskConfiguration>();
+            volumeConfigurations ??= new ChangeTrackingDictionary<string, SAPDiskConfiguration>();
 
-            return new SapDiskConfigurationsResult(volumeConfigurations ?? new ChangeTrackingDictionary<string, SapDiskConfiguration>(), default);
+            return new SAPDiskConfigurationsResult(volumeConfigurations ?? new ChangeTrackingDictionary<string, SAPDiskConfiguration>(), default);
         }
 
         /// <summary> The SAP Disk Configuration contains 'recommended disk' details and list of supported disks detail for a volume type. </summary>
         /// <param name="recommendedConfiguration"> The recommended disk details for a given VM Sku. </param>
         /// <param name="supportedConfigurations"> The list of supported disks for a given VM Sku. </param>
-        /// <returns> A new <see cref="Models.SapDiskConfiguration"/> instance for mocking. </returns>
-        public static SapDiskConfiguration SapDiskConfiguration(DiskVolumeConfiguration recommendedConfiguration = default, IEnumerable<SupportedConfigurationsDiskDetails> supportedConfigurations = default)
+        /// <returns> A new <see cref="Models.SAPDiskConfiguration"/> instance for mocking. </returns>
+        public static SAPDiskConfiguration SAPDiskConfiguration(DiskVolumeConfiguration recommendedConfiguration = default, IEnumerable<DiskDetails> supportedConfigurations = default)
         {
-            supportedConfigurations ??= new ChangeTrackingList<SupportedConfigurationsDiskDetails>();
+            supportedConfigurations ??= new ChangeTrackingList<DiskDetails>();
 
-            return new SapDiskConfiguration(recommendedConfiguration, (supportedConfigurations ?? new ChangeTrackingList<SupportedConfigurationsDiskDetails>()).ToList(), default);
+            return new SAPDiskConfiguration(recommendedConfiguration, (supportedConfigurations ?? new ChangeTrackingList<DiskDetails>()).ToList(), default);
         }
 
         /// <param name="skuName"> Defines the disk sku name. </param>
-        /// <param name="sizeInGB"> The disk size in GB. </param>
+        /// <param name="sizeGB"> The disk size in GB. </param>
         /// <param name="minimumSupportedDiskCount"> The minimum supported disk count. </param>
         /// <param name="maximumSupportedDiskCount"> The maximum supported disk count. </param>
         /// <param name="iopsReadWrite"> The disk Iops. </param>
         /// <param name="mbpsReadWrite"> The disk provisioned throughput in MBps. </param>
         /// <param name="diskTier"> The disk tier, e.g. P10, E10. </param>
-        /// <returns> A new <see cref="Models.SupportedConfigurationsDiskDetails"/> instance for mocking. </returns>
-        public static SupportedConfigurationsDiskDetails SupportedConfigurationsDiskDetails(DiskDetailsDiskSkuName? skuName = default, long? sizeInGB = default, long? minimumSupportedDiskCount = default, long? maximumSupportedDiskCount = default, long? iopsReadWrite = default, long? mbpsReadWrite = default, string diskTier = default)
+        /// <returns> A new <see cref="Models.DiskDetails"/> instance for mocking. </returns>
+        public static DiskDetails DiskDetails(DiskSkuName? skuName = default, long? sizeGB = default, long? minimumSupportedDiskCount = default, long? maximumSupportedDiskCount = default, long? iopsReadWrite = default, long? mbpsReadWrite = default, string diskTier = default)
         {
-            return new SupportedConfigurationsDiskDetails(
-                skuName is null ? default : new SapDiskSku(skuName, default),
-                sizeInGB,
+            return new DiskDetails(
+                skuName is null ? default : new DiskSku(skuName, default),
+                sizeGB,
                 minimumSupportedDiskCount,
                 maximumSupportedDiskCount,
                 iopsReadWrite,
@@ -777,79 +703,89 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="appLocation"> The geo-location where the SAP resources will be created. </param>
         /// <param name="sapProduct"> Defines the SAP Product type. </param>
         /// <param name="databaseType"> The database type. Eg: HANA, DB2, etc. </param>
-        /// <returns> A new <see cref="Models.SapAvailabilityZoneDetailsContent"/> instance for mocking. </returns>
-        public static SapAvailabilityZoneDetailsContent SapAvailabilityZoneDetailsContent(AzureLocation appLocation = default, SapProductType sapProduct = default, SapDatabaseType databaseType = default)
+        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsContent"/> instance for mocking. </returns>
+        public static SAPAvailabilityZoneDetailsContent SAPAvailabilityZoneDetailsContent(string appLocation = default, SAPProductType sapProduct = default, SAPDatabaseType databaseType = default)
         {
-            return new SapAvailabilityZoneDetailsContent(appLocation, sapProduct, databaseType, default);
+            return new SAPAvailabilityZoneDetailsContent(appLocation, sapProduct, databaseType, default);
         }
 
         /// <summary> The list of supported availability zone pairs which are part of SAP HA deployment. </summary>
         /// <param name="availabilityZonePairs"> Gets the list of availability zone pairs. </param>
-        /// <returns> A new <see cref="Models.SapAvailabilityZoneDetailsResult"/> instance for mocking. </returns>
-        public static SapAvailabilityZoneDetailsResult SapAvailabilityZoneDetailsResult(IEnumerable<SapAvailabilityZonePair> availabilityZonePairs = default)
+        /// <returns> A new <see cref="Models.SAPAvailabilityZoneDetailsResult"/> instance for mocking. </returns>
+        public static SAPAvailabilityZoneDetailsResult SAPAvailabilityZoneDetailsResult(IEnumerable<SAPAvailabilityZonePair> availabilityZonePairs = default)
         {
-            availabilityZonePairs ??= new ChangeTrackingList<SapAvailabilityZonePair>();
+            availabilityZonePairs ??= new ChangeTrackingList<SAPAvailabilityZonePair>();
 
-            return new SapAvailabilityZoneDetailsResult((availabilityZonePairs ?? new ChangeTrackingList<SapAvailabilityZonePair>()).ToList(), default);
+            return new SAPAvailabilityZoneDetailsResult((availabilityZonePairs ?? new ChangeTrackingList<SAPAvailabilityZonePair>()).ToList(), default);
         }
 
         /// <summary> The SAP Availability Zone Pair. </summary>
         /// <param name="zoneA"> The zone A. </param>
         /// <param name="zoneB"> The zone B. </param>
-        /// <returns> A new <see cref="Models.SapAvailabilityZonePair"/> instance for mocking. </returns>
-        public static SapAvailabilityZonePair SapAvailabilityZonePair(long? zoneA = default, long? zoneB = default)
+        /// <returns> A new <see cref="Models.SAPAvailabilityZonePair"/> instance for mocking. </returns>
+        public static SAPAvailabilityZonePair SAPAvailabilityZonePair(long? zoneA = default, long? zoneB = default)
         {
-            return new SapAvailabilityZonePair(zoneA, zoneB, default);
+            return new SAPAvailabilityZonePair(zoneA, zoneB, default);
         }
 
+        /// <summary> Define the SAP Central Services Instance resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="instanceNo"> The central services instance number. </param>
-        /// <param name="subnetId"> The central services instance subnet. </param>
-        /// <param name="messageServerProperties"> Defines the SAP message server properties. </param>
-        /// <param name="enqueueServerProperties"> Defines the SAP Enqueue Server properties. </param>
-        /// <param name="gatewayServerProperties"> Defines the SAP Gateway Server properties. </param>
-        /// <param name="enqueueReplicationServerProperties"> Defines the SAP Enqueue Replication Server (ERS) properties. </param>
-        /// <param name="kernelVersion"> The central services instance Kernel Version. </param>
-        /// <param name="kernelPatch"> The central services instance Kernel Patch level. </param>
-        /// <param name="vmDetails"> The list of virtual machines corresponding to the Central Services instance. </param>
-        /// <param name="status"> Defines the SAP Instance status. </param>
-        /// <param name="health"> Defines the health of SAP Instances. </param>
-        /// <param name="provisioningState"> Defines the provisioning states. </param>
-        /// <param name="loadBalancerDetailsId"> Fully qualified resource ID for the load balancer. </param>
-        /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
-        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SapCentralServerInstanceData"/> instance for mocking. </returns>
-        public static SapCentralServerInstanceData SapCentralServerInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string instanceNo = default, ResourceIdentifier subnetId = default, MessageServerProperties messageServerProperties = default, EnqueueServerProperties enqueueServerProperties = default, GatewayServerProperties gatewayServerProperties = default, EnqueueReplicationServerProperties enqueueReplicationServerProperties = default, string kernelVersion = default, string kernelPatch = default, IEnumerable<CentralServerVmDetails> vmDetails = default, SapVirtualInstanceStatus? status = default, SapHealthState? health = default, SapVirtualInstanceProvisioningState? provisioningState = default, ResourceIdentifier loadBalancerDetailsId = default, SapVirtualInstanceErrorDetail errorsProperties = default)
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SAPCentralServerInstanceData"/> instance for mocking. </returns>
+        public static SAPCentralServerInstanceData SAPCentralServerInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SAPCentralServerProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapCentralServerInstanceData(
+            return new SAPCentralServerInstanceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                instanceNo is null && subnetId is null && messageServerProperties is null && enqueueServerProperties is null && gatewayServerProperties is null && enqueueReplicationServerProperties is null && kernelVersion is null && kernelPatch is null && loadBalancerDetailsId is null && vmDetails is null && status is null && health is null && provisioningState is null && errorsProperties is null ? default : new SapCentralServerProperties(
-                    instanceNo,
-                    subnetId,
-                    messageServerProperties,
-                    enqueueServerProperties,
-                    gatewayServerProperties,
-                    enqueueReplicationServerProperties,
-                    kernelVersion,
-                    kernelPatch,
-                    loadBalancerDetailsId is null ? default : new LoadBalancerDetails(loadBalancerDetailsId, default),
-                    (vmDetails ?? new ChangeTrackingList<CentralServerVmDetails>()).ToList(),
-                    status,
-                    health,
-                    provisioningState,
-                    errorsProperties is null ? default : new SapVirtualInstanceError(errorsProperties, default),
-                    default),
+                properties,
+                default);
+        }
+
+        /// <param name="instanceNo"> The central services instance number. </param>
+        /// <param name="subnet"> The central services instance subnet. </param>
+        /// <param name="messageServerProperties"> Defines the SAP message server properties. </param>
+        /// <param name="enqueueServerProperties"> Defines the SAP Enqueue Server properties. </param>
+        /// <param name="gatewayServerProperties"> Defines the SAP Gateway Server properties. </param>
+        /// <param name="enqueueReplicationServerProperties"> Defines the SAP Enqueue Replication Server (ERS) properties. </param>
+        /// <param name="kernelVersion"> The central services instance Kernel Version. </param>
+        /// <param name="kernelPatch"> The central services instance Kernel Patch level. </param>
+        /// <param name="loadBalancerDetailsId"> Fully qualified resource ID for the load balancer. </param>
+        /// <param name="vmDetails"> The list of virtual machines corresponding to the Central Services instance. </param>
+        /// <param name="status"> Defines the SAP Instance status. </param>
+        /// <param name="health"> Defines the health of SAP Instances. </param>
+        /// <param name="provisioningState"> Defines the provisioning states. </param>
+        /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
+        /// <returns> A new <see cref="Models.SAPCentralServerProperties"/> instance for mocking. </returns>
+        public static SAPCentralServerProperties SAPCentralServerProperties(string instanceNo = default, string subnet = default, MessageServerProperties messageServerProperties = default, EnqueueServerProperties enqueueServerProperties = default, GatewayServerProperties gatewayServerProperties = default, EnqueueReplicationServerProperties enqueueReplicationServerProperties = default, string kernelVersion = default, string kernelPatch = default, string loadBalancerDetailsId = default, IEnumerable<CentralServerVmDetails> vmDetails = default, SAPVirtualInstanceStatus? status = default, SAPHealthState? health = default, SapVirtualInstanceProvisioningState? provisioningState = default, ErrorDefinition errorsProperties = default)
+        {
+            vmDetails ??= new ChangeTrackingList<CentralServerVmDetails>();
+
+            return new SAPCentralServerProperties(
+                instanceNo,
+                subnet,
+                messageServerProperties,
+                enqueueServerProperties,
+                gatewayServerProperties,
+                enqueueReplicationServerProperties,
+                kernelVersion,
+                kernelPatch,
+                loadBalancerDetailsId is null ? default : new LoadBalancerDetails(loadBalancerDetailsId, default),
+                (vmDetails ?? new ChangeTrackingList<CentralServerVmDetails>()).ToList(),
+                status,
+                health,
+                provisioningState,
+                errorsProperties is null ? default : new SAPVirtualInstanceError(errorsProperties, default),
                 default);
         }
 
@@ -917,7 +853,6 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 default);
         }
 
-        /// <summary> The SAP Central Services Instance VM details. </summary>
         /// <param name="virtualMachineType"> Defines the type of central server VM. </param>
         /// <param name="virtualMachineId"> The virtual machine id. </param>
         /// <param name="storageDetails"> Storage details of all the Storage Accounts attached to the ASCS Virtual Machine. For e.g. NFS on AFS Shared Storage. </param>
@@ -926,57 +861,67 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         {
             storageDetails ??= new ChangeTrackingList<SubResource>();
 
-            return new CentralServerVmDetails(virtualMachineType, virtualMachineId, (storageDetails ?? new ChangeTrackingList<SubResource>()).ToList(), default);
+            return new CentralServerVmDetails(default, virtualMachineId, (storageDetails ?? new ChangeTrackingList<SubResource>()).ToList(), default);
         }
 
         /// <summary> Defines the request body for updating SAP Central Instance. </summary>
         /// <param name="tags"> Gets or sets the Resource tags. </param>
-        /// <returns> A new <see cref="Models.SapCentralServerInstancePatch"/> instance for mocking. </returns>
-        public static SapCentralServerInstancePatch SapCentralServerInstancePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.SAPCentralServerInstancePatch"/> instance for mocking. </returns>
+        public static SAPCentralServerInstancePatch SAPCentralServerInstancePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapCentralServerInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new SAPCentralServerInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> Define the Database resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="subnetId"> Database subnet. </param>
-        /// <param name="databaseSid"> Database SID name. </param>
-        /// <param name="databaseType"> Database type, that is if the DB is HANA, DB2, Oracle, SAP ASE, Max DB or MS SQL Server. </param>
-        /// <param name="ipAddress"> Database IP Address. </param>
-        /// <param name="vmDetails"> The list of virtual machines corresponding to the Database resource. </param>
-        /// <param name="status"> Defines the SAP Instance status. </param>
-        /// <param name="provisioningState"> Defines the provisioning states. </param>
-        /// <param name="loadBalancerDetailsId"> Fully qualified resource ID for the load balancer. </param>
-        /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
-        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SapDatabaseInstanceData"/> instance for mocking. </returns>
-        public static SapDatabaseInstanceData SapDatabaseInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ResourceIdentifier subnetId = default, string databaseSid = default, string databaseType = default, IPAddress ipAddress = default, IEnumerable<DatabaseVmDetails> vmDetails = default, SapVirtualInstanceStatus? status = default, SapVirtualInstanceProvisioningState? provisioningState = default, ResourceIdentifier loadBalancerDetailsId = default, SapVirtualInstanceErrorDetail errorsProperties = default)
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SAPDatabaseInstanceData"/> instance for mocking. </returns>
+        public static SAPDatabaseInstanceData SAPDatabaseInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SAPDatabaseProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapDatabaseInstanceData(
+            return new SAPDatabaseInstanceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                subnetId is null && databaseSid is null && databaseType is null && ipAddress is null && loadBalancerDetailsId is null && vmDetails is null && status is null && provisioningState is null && errorsProperties is null ? default : new SapDatabaseProperties(
-                    subnetId,
-                    databaseSid,
-                    databaseType,
-                    ipAddress,
-                    loadBalancerDetailsId is null ? default : new LoadBalancerDetails(loadBalancerDetailsId, default),
-                    (vmDetails ?? new ChangeTrackingList<DatabaseVmDetails>()).ToList(),
-                    status,
-                    provisioningState,
-                    errorsProperties is null ? default : new SapVirtualInstanceError(errorsProperties, default),
-                    default),
+                properties,
+                default);
+        }
+
+        /// <param name="subnet"> Database subnet. </param>
+        /// <param name="databaseSid"> Database SID name. </param>
+        /// <param name="databaseType"> Database type, that is if the DB is HANA, DB2, Oracle, SAP ASE, Max DB or MS SQL Server. </param>
+        /// <param name="ipAddress"> Database IP Address. </param>
+        /// <param name="loadBalancerDetailsId"> Fully qualified resource ID for the load balancer. </param>
+        /// <param name="vmDetails"> The list of virtual machines corresponding to the Database resource. </param>
+        /// <param name="status"> Defines the SAP Instance status. </param>
+        /// <param name="provisioningState"> Defines the provisioning states. </param>
+        /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
+        /// <returns> A new <see cref="Models.SAPDatabaseProperties"/> instance for mocking. </returns>
+        public static SAPDatabaseProperties SAPDatabaseProperties(string subnet = default, string databaseSid = default, string databaseType = default, string ipAddress = default, string loadBalancerDetailsId = default, IEnumerable<DatabaseVmDetails> vmDetails = default, SAPVirtualInstanceStatus? status = default, SapVirtualInstanceProvisioningState? provisioningState = default, ErrorDefinition errorsProperties = default)
+        {
+            vmDetails ??= new ChangeTrackingList<DatabaseVmDetails>();
+
+            return new SAPDatabaseProperties(
+                subnet,
+                databaseSid,
+                databaseType,
+                ipAddress,
+                loadBalancerDetailsId is null ? default : new LoadBalancerDetails(loadBalancerDetailsId, default),
+                (vmDetails ?? new ChangeTrackingList<DatabaseVmDetails>()).ToList(),
+                status,
+                provisioningState,
+                errorsProperties is null ? default : new SAPVirtualInstanceError(errorsProperties, default),
                 default);
         }
 
@@ -994,22 +939,40 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> Defines the request body for updating SAP Database Instance. </summary>
         /// <param name="tags"> Gets or sets the Resource tags. </param>
-        /// <returns> A new <see cref="Models.SapDatabaseInstancePatch"/> instance for mocking. </returns>
-        public static SapDatabaseInstancePatch SapDatabaseInstancePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.SAPDatabaseInstancePatch"/> instance for mocking. </returns>
+        public static SAPDatabaseInstancePatch SAPDatabaseInstancePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapDatabaseInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new SAPDatabaseInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
+        /// <summary> Define the SAP Application Server Instance resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SAPApplicationServerInstanceData"/> instance for mocking. </returns>
+        public static SAPApplicationServerInstanceData SAPApplicationServerInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SAPApplicationServerProperties properties = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new SAPApplicationServerInstanceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                properties,
+                default);
+        }
+
         /// <param name="instanceNo"> Application server Instance Number. </param>
-        /// <param name="subnetId"> Application server Subnet. </param>
+        /// <param name="subnet"> Application server Subnet. </param>
         /// <param name="hostname"> Application server instance SAP hostname. </param>
         /// <param name="kernelVersion"> Application server instance SAP Kernel Version. </param>
         /// <param name="kernelPatch"> Application server instance SAP Kernel Patch level. </param>
@@ -1018,46 +981,37 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="icmHttpPort"> Application server instance ICM HTTP Port. </param>
         /// <param name="icmHttpsPort"> Application server instance ICM HTTPS Port. </param>
         /// <param name="dispatcherStatus"> Application server instance dispatcher status. </param>
+        /// <param name="loadBalancerDetailsId"> Fully qualified resource ID for the load balancer. </param>
         /// <param name="vmDetails"> The list of virtual machines. </param>
         /// <param name="status"> Defines the SAP Instance status. </param>
         /// <param name="health"> Defines the health of SAP Instances. </param>
         /// <param name="provisioningState"> Defines the provisioning states. </param>
-        /// <param name="loadBalancerDetailsId"> Fully qualified resource ID for the load balancer. </param>
         /// <param name="errorsProperties"> The Virtual Instance for SAP error body. </param>
-        /// <returns> A new <see cref="WorkloadsSapVirtualInstance.SapApplicationServerInstanceData"/> instance for mocking. </returns>
-        public static SapApplicationServerInstanceData SapApplicationServerInstanceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string instanceNo = default, ResourceIdentifier subnetId = default, string hostname = default, string kernelVersion = default, string kernelPatch = default, IPAddress ipAddress = default, long? gatewayPort = default, long? icmHttpPort = default, long? icmHttpsPort = default, string dispatcherStatus = default, IEnumerable<ApplicationServerVmDetails> vmDetails = default, SapVirtualInstanceStatus? status = default, SapHealthState? health = default, SapVirtualInstanceProvisioningState? provisioningState = default, ResourceIdentifier loadBalancerDetailsId = default, SapVirtualInstanceErrorDetail errorsProperties = default)
+        /// <returns> A new <see cref="Models.SAPApplicationServerProperties"/> instance for mocking. </returns>
+        public static SAPApplicationServerProperties SAPApplicationServerProperties(string instanceNo = default, string subnet = default, string hostname = default, string kernelVersion = default, string kernelPatch = default, string ipAddress = default, long? gatewayPort = default, long? icmHttpPort = default, long? icmHttpsPort = default, string dispatcherStatus = default, string loadBalancerDetailsId = default, IEnumerable<ApplicationServerVmDetails> vmDetails = default, SAPVirtualInstanceStatus? status = default, SAPHealthState? health = default, SapVirtualInstanceProvisioningState? provisioningState = default, ErrorDefinition errorsProperties = default)
         {
-            tags ??= new ChangeTrackingDictionary<string, string>();
+            vmDetails ??= new ChangeTrackingList<ApplicationServerVmDetails>();
 
-            return new SapApplicationServerInstanceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                instanceNo is null && subnetId is null && hostname is null && kernelVersion is null && kernelPatch is null && ipAddress is null && gatewayPort is null && icmHttpPort is null && icmHttpsPort is null && dispatcherStatus is null && loadBalancerDetailsId is null && vmDetails is null && status is null && health is null && provisioningState is null && errorsProperties is null ? default : new SapApplicationServerProperties(
-                    instanceNo,
-                    subnetId,
-                    hostname,
-                    kernelVersion,
-                    kernelPatch,
-                    ipAddress,
-                    gatewayPort,
-                    icmHttpPort,
-                    icmHttpsPort,
-                    dispatcherStatus,
-                    loadBalancerDetailsId is null ? default : new LoadBalancerDetails(loadBalancerDetailsId, default),
-                    (vmDetails ?? new ChangeTrackingList<ApplicationServerVmDetails>()).ToList(),
-                    status,
-                    health,
-                    provisioningState,
-                    errorsProperties is null ? default : new SapVirtualInstanceError(errorsProperties, default),
-                    default),
+            return new SAPApplicationServerProperties(
+                instanceNo,
+                subnet,
+                hostname,
+                kernelVersion,
+                kernelPatch,
+                ipAddress,
+                gatewayPort,
+                icmHttpPort,
+                icmHttpsPort,
+                dispatcherStatus,
+                loadBalancerDetailsId is null ? default : new LoadBalancerDetails(loadBalancerDetailsId, default),
+                (vmDetails ?? new ChangeTrackingList<ApplicationServerVmDetails>()).ToList(),
+                status,
+                health,
+                provisioningState,
+                errorsProperties is null ? default : new SAPVirtualInstanceError(errorsProperties, default),
                 default);
         }
 
-        /// <summary> The Application Server VM Details. </summary>
         /// <param name="virtualMachineType"> Defines the type of application server VM. </param>
         /// <param name="virtualMachineId"> The virtual machine id. </param>
         /// <param name="storageDetails"> Storage details of all the Storage Accounts attached to the App Virtual Machine. For e.g. NFS on AFS Shared Storage. </param>
@@ -1066,17 +1020,17 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         {
             storageDetails ??= new ChangeTrackingList<SubResource>();
 
-            return new ApplicationServerVmDetails(virtualMachineType, virtualMachineId, (storageDetails ?? new ChangeTrackingList<SubResource>()).ToList(), default);
+            return new ApplicationServerVmDetails(default, virtualMachineId, (storageDetails ?? new ChangeTrackingList<SubResource>()).ToList(), default);
         }
 
         /// <summary> Defines the request body for updating SAP Application Instance. </summary>
         /// <param name="tags"> Gets or sets the Resource tags. </param>
-        /// <returns> A new <see cref="Models.SapApplicationServerInstancePatch"/> instance for mocking. </returns>
-        public static SapApplicationServerInstancePatch SapApplicationServerInstancePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.SAPApplicationServerInstancePatch"/> instance for mocking. </returns>
+        public static SAPApplicationServerInstancePatch SAPApplicationServerInstancePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SapApplicationServerInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new SAPApplicationServerInstancePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
     }
 }

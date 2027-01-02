@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     /// <summary>
     /// A class representing a collection of <see cref="PipelineGroupResource"/> and their operations.
@@ -26,8 +26,8 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
     /// </summary>
     public partial class PipelineGroupCollection : ArmCollection, IEnumerable<PipelineGroupResource>, IAsyncEnumerable<PipelineGroupResource>
     {
-        private readonly ClientDiagnostics _pipelineGroupOperationsClientDiagnostics;
-        private readonly PipelineGroupOperations _pipelineGroupOperationsRestClient;
+        private readonly ClientDiagnostics _pipelineGroupsClientDiagnostics;
+        private readonly PipelineGroups _pipelineGroupsRestClient;
 
         /// <summary> Initializes a new instance of PipelineGroupCollection for mocking. </summary>
         protected PipelineGroupCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal PipelineGroupCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _pipelineGroupOperationsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Monitor.PipelineGroups", PipelineGroupResource.ResourceType.Namespace, Diagnostics);
-            _pipelineGroupOperationsRestClient = new PipelineGroupOperations(_pipelineGroupOperationsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/pipelineGroups", out string pipelineGroupOperationsApiVersionOverride) ? pipelineGroupOperationsApiVersionOverride : "2026-04-01");
+            _pipelineGroupsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Monitor._PipelineGroups", PipelineGroupResource.ResourceType.Namespace, Diagnostics);
+            _pipelineGroupsRestClient = new PipelineGroups(_pipelineGroupsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.Monitor/pipelineGroups", out string pipelineGroupsApiVersionOverride) ? pipelineGroupsApiVersionOverride : "2026-04-01");
             ValidateResourceId(id);
         }
 
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -90,11 +90,11 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, PipelineGroupData.ToRequestContent(data), context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, PipelineGroupData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 PipelineGroupsArmOperation<PipelineGroupResource> operation = new PipelineGroupsArmOperation<PipelineGroupResource>(
                     new PipelineGroupResourceOperationSource(Client),
-                    _pipelineGroupOperationsClientDiagnostics,
+                    _pipelineGroupsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -148,11 +148,11 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, PipelineGroupData.ToRequestContent(data), context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, PipelineGroupData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 PipelineGroupsArmOperation<PipelineGroupResource> operation = new PipelineGroupsArmOperation<PipelineGroupResource>(
                     new PipelineGroupResourceOperationSource(Client),
-                    _pipelineGroupOperationsClientDiagnostics,
+                    _pipelineGroupsClientDiagnostics,
                     Pipeline,
                     message.Request,
                     response,
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         {
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.Get");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.Get");
             scope.Start();
             try
             {
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<PipelineGroupData> response = Response.FromValue(PipelineGroupData.FromResponse(result), result);
                 if (response.Value == null)
@@ -244,7 +244,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         {
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.Get");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.Get");
             scope.Start();
             try
             {
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<PipelineGroupData> response = Response.FromValue(PipelineGroupData.FromResponse(result), result);
                 if (response.Value == null)
@@ -293,7 +293,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupOperations.GetByResourceGroupAsyncCollectionResultOfT(_pipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
+            return new AsyncPageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroups.GetByResourceGroupAsyncCollectionResultOfT(_pipelineGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
         }
 
         /// <summary>
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroupOperations.GetByResourceGroupCollectionResultOfT(_pipelineGroupOperationsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
+            return new PageableWrapper<PipelineGroupData, PipelineGroupResource>(new PipelineGroups.GetByResourceGroupCollectionResultOfT(_pipelineGroupsRestClient, Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, context, "PipelineGroupCollection.GetAll"), data => new PipelineGroupResource(Client, data));
         }
 
         /// <summary>
@@ -349,7 +349,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         {
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.Exists");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.Exists");
             scope.Start();
             try
             {
@@ -357,7 +357,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<PipelineGroupData> response = default;
@@ -406,7 +406,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         {
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.Exists");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.Exists");
             scope.Start();
             try
             {
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<PipelineGroupData> response = default;
@@ -463,7 +463,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         {
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.GetIfExists");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -471,7 +471,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<PipelineGroupData> response = default;
@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
         {
             Argument.AssertNotNullOrEmpty(pipelineGroupName, nameof(pipelineGroupName));
 
-            using DiagnosticScope scope = _pipelineGroupOperationsClientDiagnostics.CreateScope("PipelineGroupCollection.GetIfExists");
+            using DiagnosticScope scope = _pipelineGroupsClientDiagnostics.CreateScope("PipelineGroupCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -532,7 +532,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _pipelineGroupOperationsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
+                HttpMessage message = _pipelineGroupsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, pipelineGroupName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<PipelineGroupData> response = default;

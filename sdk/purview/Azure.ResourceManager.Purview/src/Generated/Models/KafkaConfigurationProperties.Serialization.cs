@@ -153,12 +153,12 @@ namespace Azure.ResourceManager.Purview.Models
                 return null;
             }
             string consumerGroup = default;
-            PurviewCredentials credentials = default;
+            Credentials credentials = default;
             string eventHubPartitionId = default;
             ResourceIdentifier eventHubResourceId = default;
-            PurviewKafkaEventHubType? eventHubType = default;
-            PurviewEventStreamingState? eventStreamingState = default;
-            PurviewEventStreamingType? eventStreamingType = default;
+            EventHubType? eventHubType = default;
+            EventStreamingState? eventStreamingState = default;
+            EventStreamingType? eventStreamingType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Purview.Models
                     {
                         continue;
                     }
-                    credentials = PurviewCredentials.DeserializePurviewCredentials(prop.Value, options);
+                    credentials = Credentials.DeserializeCredentials(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("eventHubPartitionId"u8))
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.Purview.Models
                     {
                         continue;
                     }
-                    eventHubType = new PurviewKafkaEventHubType(prop.Value.GetString());
+                    eventHubType = new EventHubType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("eventStreamingState"u8))
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.Purview.Models
                     {
                         continue;
                     }
-                    eventStreamingState = new PurviewEventStreamingState(prop.Value.GetString());
+                    eventStreamingState = new EventStreamingState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("eventStreamingType"u8))
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.Purview.Models
                     {
                         continue;
                     }
-                    eventStreamingType = new PurviewEventStreamingType(prop.Value.GetString());
+                    eventStreamingType = new EventStreamingType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

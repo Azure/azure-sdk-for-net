@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                 writer.WriteNumberValue(TaskVersion.Value);
             }
             writer.WritePropertyName("enabled"u8);
-            writer.WriteBooleanValue(IsEnabled);
+            writer.WriteBooleanValue(Enabled);
             writer.WritePropertyName("description"u8);
             writer.WriteStringValue(Description);
             writer.WritePropertyName("action"u8);
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                 return null;
             }
             long? taskVersion = default;
-            bool isEnabled = default;
+            bool enabled = default;
             string description = default;
             StorageTaskAction action = default;
             StorageTaskProvisioningState? provisioningState = default;
@@ -162,7 +162,7 @@ namespace Azure.ResourceManager.StorageActions.Models
                 }
                 if (prop.NameEquals("enabled"u8))
                 {
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -200,7 +200,7 @@ namespace Azure.ResourceManager.StorageActions.Models
             }
             return new StorageTaskProperties(
                 taskVersion,
-                isEnabled,
+                enabled,
                 description,
                 action,
                 provisioningState,

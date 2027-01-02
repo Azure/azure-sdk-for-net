@@ -18,33 +18,33 @@ namespace Azure.ResourceManager.SignalR.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ShareablePrivateLinkResourceProperties"/>. </summary>
+        /// <param name="description"> The description of the resource type that has been onboarded to private link service. </param>
+        /// <param name="groupId"> The resource provider group id for the resource that has been onboarded to private link service. </param>
+        /// <param name="type"> The resource provider type for the resource that has been onboarded to private link service. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal ShareablePrivateLinkResourceProperties(string description, string groupId, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        {
+            Description = description;
+            GroupId = groupId;
+            Type = @type;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="ShareablePrivateLinkResourceProperties"/>. </summary>
         public ShareablePrivateLinkResourceProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ShareablePrivateLinkResourceProperties"/>. </summary>
-        /// <param name="description"> The description of the resource type that has been onboarded to private link service. </param>
-        /// <param name="groupId"> The resource provider group id for the resource that has been onboarded to private link service. </param>
-        /// <param name="shareablePrivateLinkResourcePropertiesType"> The resource provider type for the resource that has been onboarded to private link service. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ShareablePrivateLinkResourceProperties(string description, string groupId, string shareablePrivateLinkResourcePropertiesType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
-        {
-            Description = description;
-            GroupId = groupId;
-            ShareablePrivateLinkResourcePropertiesType = shareablePrivateLinkResourcePropertiesType;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
         /// <summary> The description of the resource type that has been onboarded to private link service. </summary>
         [WirePath("description")]
-        public string Description { get; set; }
+        public string Description { get; }
 
         /// <summary> The resource provider group id for the resource that has been onboarded to private link service. </summary>
         [WirePath("groupId")]
-        public string GroupId { get; set; }
+        public string GroupId { get; }
 
         /// <summary> The resource provider type for the resource that has been onboarded to private link service. </summary>
         [WirePath("type")]
-        public string ShareablePrivateLinkResourcePropertiesType { get; set; }
+        public string Type { get; }
     }
 }

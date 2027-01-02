@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.NotificationHubs
 {
     /// <summary></summary>
-    public partial class NotificationHubNamespaceAuthorizationRuleResource : IJsonModel<NotificationHubAuthorizationRuleData>
+    public partial class NotificationHubNamespaceAuthorizationRuleResource : IJsonModel<SharedAccessAuthorizationRuleResourceData>
     {
-        private static IJsonModel<NotificationHubAuthorizationRuleData> s_dataDeserializationInstance;
+        private static IJsonModel<SharedAccessAuthorizationRuleResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<NotificationHubAuthorizationRuleData> DataDeserializationInstance => s_dataDeserializationInstance ??= new NotificationHubAuthorizationRuleData();
+        private static IJsonModel<SharedAccessAuthorizationRuleResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new SharedAccessAuthorizationRuleResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<NotificationHubAuthorizationRuleData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<NotificationHubAuthorizationRuleData>)Data).Write(writer, options);
+        void IJsonModel<SharedAccessAuthorizationRuleResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<SharedAccessAuthorizationRuleResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NotificationHubAuthorizationRuleData IJsonModel<NotificationHubAuthorizationRuleData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        SharedAccessAuthorizationRuleResourceData IJsonModel<SharedAccessAuthorizationRuleResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<NotificationHubAuthorizationRuleData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<NotificationHubAuthorizationRuleData>(Data, options, AzureResourceManagerNotificationHubsContext.Default);
+        BinaryData IPersistableModel<SharedAccessAuthorizationRuleResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<SharedAccessAuthorizationRuleResourceData>(Data, options, AzureResourceManagerNotificationHubsContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        NotificationHubAuthorizationRuleData IPersistableModel<NotificationHubAuthorizationRuleData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<NotificationHubAuthorizationRuleData>(data, options, AzureResourceManagerNotificationHubsContext.Default);
+        SharedAccessAuthorizationRuleResourceData IPersistableModel<SharedAccessAuthorizationRuleResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<SharedAccessAuthorizationRuleResourceData>(data, options, AzureResourceManagerNotificationHubsContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<NotificationHubAuthorizationRuleData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<SharedAccessAuthorizationRuleResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

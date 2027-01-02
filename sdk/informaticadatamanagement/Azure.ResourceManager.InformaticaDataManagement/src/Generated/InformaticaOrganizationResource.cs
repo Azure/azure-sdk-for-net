@@ -21,15 +21,15 @@ using Azure.ResourceManager.Resources.Models;
 namespace Azure.ResourceManager.InformaticaDataManagement
 {
     /// <summary>
-    /// A class representing a InformaticaOrganization along with the instance operations that can be performed on it.
+    /// A class representing a InformaticaOrganizationResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="InformaticaOrganizationResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetInformaticaOrganizations method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetInformaticaOrganizationResources method.
     /// </summary>
     public partial class InformaticaOrganizationResource : ArmResource
     {
         private readonly ClientDiagnostics _organizationsClientDiagnostics;
         private readonly Organizations _organizationsRestClient;
-        private readonly InformaticaOrganizationData _data;
+        private readonly InformaticaOrganizationResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Informatica.DataManagement/organizations";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <summary> Initializes a new instance of <see cref="InformaticaOrganizationResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal InformaticaOrganizationResource(ArmClient client, InformaticaOrganizationData data) : this(client, data.Id)
+        internal InformaticaOrganizationResource(ArmClient client, InformaticaOrganizationResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual InformaticaOrganizationData Data
+        public virtual InformaticaOrganizationResourceData Data
         {
             get
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 };
                 HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 };
                 HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<InformaticaOrganizationResource>> UpdateAsync(InformaticaOrganizationPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InformaticaOrganizationResource>> UpdateAsync(InformaticaOrganizationResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -225,9 +225,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _organizationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, InformaticaOrganizationPatch.ToRequestContent(patch), context);
+                HttpMessage message = _organizationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, InformaticaOrganizationResourcePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<InformaticaOrganizationResource> Update(InformaticaOrganizationPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<InformaticaOrganizationResource> Update(InformaticaOrganizationResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -277,9 +277,9 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _organizationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, InformaticaOrganizationPatch.ToRequestContent(patch), context);
+                HttpMessage message = _organizationsRestClient.CreateUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, InformaticaOrganizationResourcePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -608,13 +608,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     };
                     HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                    Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                     return Response.FromValue(new InformaticaOrganizationResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    InformaticaOrganizationData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    InformaticaOrganizationPatch patch = new InformaticaOrganizationPatch();
+                    InformaticaOrganizationResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    InformaticaOrganizationResourcePatch patch = new InformaticaOrganizationResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -656,13 +656,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     };
                     HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                    Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                     return Response.FromValue(new InformaticaOrganizationResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    InformaticaOrganizationData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    InformaticaOrganizationPatch patch = new InformaticaOrganizationPatch();
+                    InformaticaOrganizationResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    InformaticaOrganizationResourcePatch patch = new InformaticaOrganizationResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -702,13 +702,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     };
                     HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                    Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                     return Response.FromValue(new InformaticaOrganizationResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    InformaticaOrganizationData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    InformaticaOrganizationPatch patch = new InformaticaOrganizationPatch();
+                    InformaticaOrganizationResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    InformaticaOrganizationResourcePatch patch = new InformaticaOrganizationResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<InformaticaOrganizationResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -744,13 +744,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     };
                     HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                    Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                     return Response.FromValue(new InformaticaOrganizationResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    InformaticaOrganizationData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    InformaticaOrganizationPatch patch = new InformaticaOrganizationPatch();
+                    InformaticaOrganizationResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    InformaticaOrganizationResourcePatch patch = new InformaticaOrganizationResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<InformaticaOrganizationResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -786,13 +786,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     };
                     HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                    Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                     return Response.FromValue(new InformaticaOrganizationResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    InformaticaOrganizationData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    InformaticaOrganizationPatch patch = new InformaticaOrganizationPatch();
+                    InformaticaOrganizationResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    InformaticaOrganizationResourcePatch patch = new InformaticaOrganizationResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -832,13 +832,13 @@ namespace Azure.ResourceManager.InformaticaDataManagement
                     };
                     HttpMessage message = _organizationsRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<InformaticaOrganizationData> response = Response.FromValue(InformaticaOrganizationData.FromResponse(result), result);
+                    Response<InformaticaOrganizationResourceData> response = Response.FromValue(InformaticaOrganizationResourceData.FromResponse(result), result);
                     return Response.FromValue(new InformaticaOrganizationResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    InformaticaOrganizationData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    InformaticaOrganizationPatch patch = new InformaticaOrganizationPatch();
+                    InformaticaOrganizationResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    InformaticaOrganizationResourcePatch patch = new InformaticaOrganizationResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -855,11 +855,11 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             }
         }
 
-        /// <summary> Gets a collection of InformaticaServerlessRuntimes in the <see cref="InformaticaOrganizationResource"/>. </summary>
-        /// <returns> An object representing collection of InformaticaServerlessRuntimes and their operations over a InformaticaServerlessRuntimeResource. </returns>
-        public virtual InformaticaServerlessRuntimeCollection GetInformaticaServerlessRuntimes()
+        /// <summary> Gets a collection of InformaticaServerlessRuntimeResources in the <see cref="InformaticaOrganizationResource"/>. </summary>
+        /// <returns> An object representing collection of InformaticaServerlessRuntimeResources and their operations over a InformaticaServerlessRuntimeResource. </returns>
+        public virtual InformaticaServerlessRuntimeResourceCollection GetInformaticaServerlessRuntimeResources()
         {
-            return GetCachedClient(client => new InformaticaServerlessRuntimeCollection(client, Id));
+            return GetCachedClient(client => new InformaticaServerlessRuntimeResourceCollection(client, Id));
         }
 
         /// <summary> Get a InformaticaServerlessRuntimeResource. </summary>
@@ -868,11 +868,11 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <exception cref="ArgumentNullException"> <paramref name="serverlessRuntimeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serverlessRuntimeName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<InformaticaServerlessRuntimeResource>> GetInformaticaServerlessRuntimeAsync(string serverlessRuntimeName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<InformaticaServerlessRuntimeResource>> GetInformaticaServerlessRuntimeResourceAsync(string serverlessRuntimeName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serverlessRuntimeName, nameof(serverlessRuntimeName));
 
-            return await GetInformaticaServerlessRuntimes().GetAsync(serverlessRuntimeName, cancellationToken).ConfigureAwait(false);
+            return await GetInformaticaServerlessRuntimeResources().GetAsync(serverlessRuntimeName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a InformaticaServerlessRuntimeResource. </summary>
@@ -881,11 +881,11 @@ namespace Azure.ResourceManager.InformaticaDataManagement
         /// <exception cref="ArgumentNullException"> <paramref name="serverlessRuntimeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="serverlessRuntimeName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<InformaticaServerlessRuntimeResource> GetInformaticaServerlessRuntime(string serverlessRuntimeName, CancellationToken cancellationToken = default)
+        public virtual Response<InformaticaServerlessRuntimeResource> GetInformaticaServerlessRuntimeResource(string serverlessRuntimeName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(serverlessRuntimeName, nameof(serverlessRuntimeName));
 
-            return GetInformaticaServerlessRuntimes().Get(serverlessRuntimeName, cancellationToken);
+            return GetInformaticaServerlessRuntimeResources().Get(serverlessRuntimeName, cancellationToken);
         }
     }
 }

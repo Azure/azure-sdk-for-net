@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (BulkActionData item in Value)
+            foreach (LocationBasedLaunchBulkInstancesOperationData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            IList<BulkActionData> value = default;
+            IList<LocationBasedLaunchBulkInstancesOperationData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<BulkActionData> array = new List<BulkActionData>();
+                    List<LocationBasedLaunchBulkInstancesOperationData> array = new List<LocationBasedLaunchBulkInstancesOperationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BulkActionData.DeserializeBulkActionData(item, options));
+                        array.Add(LocationBasedLaunchBulkInstancesOperationData.DeserializeLocationBasedLaunchBulkInstancesOperationData(item, options));
                     }
                     value = array;
                     continue;
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LaunchBulkInstancesOperationListResult(value ?? new ChangeTrackingList<BulkActionData>(), nextLink, additionalBinaryDataProperties);
+            return new LaunchBulkInstancesOperationListResult(value ?? new ChangeTrackingList<LocationBasedLaunchBulkInstancesOperationData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

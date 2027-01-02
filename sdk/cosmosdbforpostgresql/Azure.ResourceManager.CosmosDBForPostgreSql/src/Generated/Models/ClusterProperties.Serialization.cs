@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.CosmosDBForPostgreSql;
 
 namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
@@ -125,15 +124,15 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("preferredPrimaryZone"u8);
                 writer.WriteStringValue(PreferredPrimaryZone);
             }
-            if (Optional.IsDefined(IsShardsOnCoordinatorEnabled))
+            if (Optional.IsDefined(EnableShardsOnCoordinator))
             {
                 writer.WritePropertyName("enableShardsOnCoordinator"u8);
-                writer.WriteBooleanValue(IsShardsOnCoordinatorEnabled.Value);
+                writer.WriteBooleanValue(EnableShardsOnCoordinator.Value);
             }
-            if (Optional.IsDefined(IsHAEnabled))
+            if (Optional.IsDefined(EnableHa))
             {
                 writer.WritePropertyName("enableHa"u8);
-                writer.WriteBooleanValue(IsHAEnabled.Value);
+                writer.WriteBooleanValue(EnableHa.Value);
             }
             if (Optional.IsDefined(CoordinatorServerEdition))
             {
@@ -150,10 +149,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("coordinatorVCores"u8);
                 writer.WriteNumberValue(CoordinatorVCores.Value);
             }
-            if (Optional.IsDefined(IsCoordinatorPublicIPAccessEnabled))
+            if (Optional.IsDefined(CoordinatorEnablePublicIPAccess))
             {
                 writer.WritePropertyName("coordinatorEnablePublicIpAccess"u8);
-                writer.WriteBooleanValue(IsCoordinatorPublicIPAccessEnabled.Value);
+                writer.WriteBooleanValue(CoordinatorEnablePublicIPAccess.Value);
             }
             if (Optional.IsDefined(NodeServerEdition))
             {
@@ -175,16 +174,16 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 writer.WritePropertyName("nodeVCores"u8);
                 writer.WriteNumberValue(NodeVCores.Value);
             }
-            if (Optional.IsDefined(IsNodePublicIPAccessEnabled))
+            if (Optional.IsDefined(NodeEnablePublicIPAccess))
             {
                 writer.WritePropertyName("nodeEnablePublicIpAccess"u8);
-                writer.WriteBooleanValue(IsNodePublicIPAccessEnabled.Value);
+                writer.WriteBooleanValue(NodeEnablePublicIPAccess.Value);
             }
             if (options.Format != "W" && Optional.IsCollectionDefined(ServerNames))
             {
                 writer.WritePropertyName("serverNames"u8);
                 writer.WriteStartArray();
-                foreach (CosmosDBForPostgreSqlServerNameItem item in ServerNames)
+                foreach (ServerNameItem item in ServerNames)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -198,7 +197,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             if (Optional.IsDefined(SourceLocation))
             {
                 writer.WritePropertyName("sourceLocation"u8);
-                writer.WriteStringValue(SourceLocation.Value);
+                writer.WriteStringValue(SourceLocation);
             }
             if (options.Format != "W" && Optional.IsDefined(PasswordEnabled))
             {
@@ -234,7 +233,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             {
                 writer.WritePropertyName("privateEndpointConnections"u8);
                 writer.WriteStartArray();
-                foreach (CosmosDBForPostgreSqlSimplePrivateEndpointConnection item in PrivateEndpointConnections)
+                foreach (SimplePrivateEndpointConnection item in PrivateEndpointConnections)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -305,27 +304,27 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
             string state = default;
             string postgresqlVersion = default;
             string citusVersion = default;
-            CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow = default;
+            MaintenanceWindow maintenanceWindow = default;
             string preferredPrimaryZone = default;
-            bool? isShardsOnCoordinatorEnabled = default;
-            bool? isHAEnabled = default;
+            bool? enableShardsOnCoordinator = default;
+            bool? enableHa = default;
             string coordinatorServerEdition = default;
             int? coordinatorStorageQuotaInMb = default;
             int? coordinatorVCores = default;
-            bool? isCoordinatorPublicIPAccessEnabled = default;
+            bool? coordinatorEnablePublicIPAccess = default;
             string nodeServerEdition = default;
             int? nodeCount = default;
             int? nodeStorageQuotaInMb = default;
             int? nodeVCores = default;
-            bool? isNodePublicIPAccessEnabled = default;
-            IReadOnlyList<CosmosDBForPostgreSqlServerNameItem> serverNames = default;
-            ResourceIdentifier sourceResourceId = default;
-            AzureLocation? sourceLocation = default;
+            bool? nodeEnablePublicIPAccess = default;
+            IReadOnlyList<ServerNameItem> serverNames = default;
+            string sourceResourceId = default;
+            string sourceLocation = default;
             PasswordEnabledEnum? passwordEnabled = default;
             DateTimeOffset? pointInTimeUTC = default;
             IReadOnlyList<string> readReplicas = default;
             DateTimeOffset? earliestRestoreOn = default;
-            IReadOnlyList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection> privateEndpointConnections = default;
+            IReadOnlyList<SimplePrivateEndpointConnection> privateEndpointConnections = default;
             string databaseName = default;
             bool? enableGeoBackup = default;
             AuthConfig authConfig = default;
@@ -386,7 +385,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    maintenanceWindow = CosmosDBForPostgreSqlMaintenanceWindow.DeserializeCosmosDBForPostgreSqlMaintenanceWindow(prop.Value, options);
+                    maintenanceWindow = MaintenanceWindow.DeserializeMaintenanceWindow(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("preferredPrimaryZone"u8))
@@ -400,7 +399,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isShardsOnCoordinatorEnabled = prop.Value.GetBoolean();
+                    enableShardsOnCoordinator = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("enableHa"u8))
@@ -409,7 +408,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isHAEnabled = prop.Value.GetBoolean();
+                    enableHa = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("coordinatorServerEdition"u8))
@@ -441,7 +440,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isCoordinatorPublicIPAccessEnabled = prop.Value.GetBoolean();
+                    coordinatorEnablePublicIPAccess = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("nodeServerEdition"u8))
@@ -482,7 +481,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    isNodePublicIPAccessEnabled = prop.Value.GetBoolean();
+                    nodeEnablePublicIPAccess = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("serverNames"u8))
@@ -491,30 +490,22 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    List<CosmosDBForPostgreSqlServerNameItem> array = new List<CosmosDBForPostgreSqlServerNameItem>();
+                    List<ServerNameItem> array = new List<ServerNameItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CosmosDBForPostgreSqlServerNameItem.DeserializeCosmosDBForPostgreSqlServerNameItem(item, options));
+                        array.Add(ServerNameItem.DeserializeServerNameItem(item, options));
                     }
                     serverNames = array;
                     continue;
                 }
                 if (prop.NameEquals("sourceResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sourceResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    sourceResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("sourceLocation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    sourceLocation = new AzureLocation(prop.Value.GetString());
+                    sourceLocation = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("passwordEnabled"u8))
@@ -571,10 +562,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     {
                         continue;
                     }
-                    List<CosmosDBForPostgreSqlSimplePrivateEndpointConnection> array = new List<CosmosDBForPostgreSqlSimplePrivateEndpointConnection>();
+                    List<SimplePrivateEndpointConnection> array = new List<SimplePrivateEndpointConnection>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CosmosDBForPostgreSqlSimplePrivateEndpointConnection.DeserializeCosmosDBForPostgreSqlSimplePrivateEndpointConnection(item, options));
+                        array.Add(SimplePrivateEndpointConnection.DeserializeSimplePrivateEndpointConnection(item, options));
                     }
                     privateEndpointConnections = array;
                     continue;
@@ -618,25 +609,25 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 citusVersion,
                 maintenanceWindow,
                 preferredPrimaryZone,
-                isShardsOnCoordinatorEnabled,
-                isHAEnabled,
+                enableShardsOnCoordinator,
+                enableHa,
                 coordinatorServerEdition,
                 coordinatorStorageQuotaInMb,
                 coordinatorVCores,
-                isCoordinatorPublicIPAccessEnabled,
+                coordinatorEnablePublicIPAccess,
                 nodeServerEdition,
                 nodeCount,
                 nodeStorageQuotaInMb,
                 nodeVCores,
-                isNodePublicIPAccessEnabled,
-                serverNames ?? new ChangeTrackingList<CosmosDBForPostgreSqlServerNameItem>(),
+                nodeEnablePublicIPAccess,
+                serverNames ?? new ChangeTrackingList<ServerNameItem>(),
                 sourceResourceId,
                 sourceLocation,
                 passwordEnabled,
                 pointInTimeUTC,
                 readReplicas ?? new ChangeTrackingList<string>(),
                 earliestRestoreOn,
-                privateEndpointConnections ?? new ChangeTrackingList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection>(),
+                privateEndpointConnections ?? new ChangeTrackingList<SimplePrivateEndpointConnection>(),
                 databaseName,
                 enableGeoBackup,
                 authConfig,

@@ -7,13 +7,12 @@
 
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
-using Azure.ResourceManager.Maps;
 using Azure.ResourceManager.Models;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmMapsModelFactory
@@ -29,8 +28,8 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="sku"> The SKU of this account. </param>
         /// <param name="kind"> Get or Set Kind property. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="Maps.MapsAccountData"/> instance for mocking. </returns>
-        public static MapsAccountData MapsAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MapsAccountProperties properties = default, MapsSku sku = default, MapsAccountKind? kind = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="_Maps.MapsAccountData"/> instance for mocking. </returns>
+        public static MapsAccountData MapsAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MapsAccountProperties properties = default, MapsSku sku = default, MapsKind? kind = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -52,26 +51,26 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="disableLocalAuth"> Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. </param>
         /// <param name="provisioningState"> The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed`. </param>
         /// <param name="linkedResources"> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </param>
-        /// <param name="corsRules"> The list of CORS rules. You can include up to five CorsRule elements in the request. </param>
+        /// <param name="corsRulesProperty"> The list of CORS rules. You can include up to five CorsRule elements in the request. </param>
         /// <param name="encryption"> All encryption configuration for a resource. </param>
         /// <param name="locations"> List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections associated with the Maps Account. </param>
         /// <param name="publicNetworkAccess"> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </param>
         /// <returns> A new <see cref="Models.MapsAccountProperties"/> instance for mocking. </returns>
-        public static MapsAccountProperties MapsAccountProperties(Guid? uniqueId = default, bool? disableLocalAuth = default, string provisioningState = default, IEnumerable<MapsLinkedResource> linkedResources = default, IEnumerable<MapsCorsRule> corsRules = default, MapsEncryption encryption = default, IEnumerable<MapsLocationItem> locations = default, IEnumerable<MapsPrivateEndpointConnectionData> privateEndpointConnections = default, MapsPublicNetworkAccess? publicNetworkAccess = default)
+        public static MapsAccountProperties MapsAccountProperties(string uniqueId = default, bool? disableLocalAuth = default, string provisioningState = default, IEnumerable<LinkedResource> linkedResources = default, IEnumerable<CorsRule> corsRulesProperty = default, Encryption encryption = default, IEnumerable<LocationsItem> locations = default, IEnumerable<MapsPrivateEndpointConnectionData> privateEndpointConnections = default, PublicNetworkAccess? publicNetworkAccess = default)
         {
-            linkedResources ??= new ChangeTrackingList<MapsLinkedResource>();
-            locations ??= new ChangeTrackingList<MapsLocationItem>();
+            linkedResources ??= new ChangeTrackingList<LinkedResource>();
+            locations ??= new ChangeTrackingList<LocationsItem>();
             privateEndpointConnections ??= new ChangeTrackingList<MapsPrivateEndpointConnectionData>();
 
             return new MapsAccountProperties(
                 uniqueId,
                 disableLocalAuth,
                 provisioningState,
-                (linkedResources ?? new ChangeTrackingList<MapsLinkedResource>()).ToList(),
-                corsRules is null ? default : new MapsCorsRules((corsRules ?? new ChangeTrackingList<MapsCorsRule>()).ToList(), default),
+                (linkedResources ?? new ChangeTrackingList<LinkedResource>()).ToList(),
+                corsRulesProperty is null ? default : new CorsRules((corsRulesProperty ?? new ChangeTrackingList<CorsRule>()).ToList(), default),
                 encryption,
-                (locations ?? new ChangeTrackingList<MapsLocationItem>()).ToList(),
+                (locations ?? new ChangeTrackingList<LocationsItem>()).ToList(),
                 (privateEndpointConnections ?? new ChangeTrackingList<MapsPrivateEndpointConnectionData>()).ToList(),
                 publicNetworkAccess,
                 default);
@@ -80,36 +79,36 @@ namespace Azure.ResourceManager.Maps.Models
         /// <summary> Linked resource is reference to a resource deployed in an Azure subscription, add the linked resource `uniqueName` value as an optional parameter for operations on Azure Maps Geospatial REST APIs. </summary>
         /// <param name="uniqueName"> A provided name which uniquely identifies the linked resource. </param>
         /// <param name="id"> ARM resource id in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/accounts/{storageName}'. </param>
-        /// <returns> A new <see cref="Models.MapsLinkedResource"/> instance for mocking. </returns>
-        public static MapsLinkedResource MapsLinkedResource(string uniqueName = default, string id = default)
+        /// <returns> A new <see cref="Models.LinkedResource"/> instance for mocking. </returns>
+        public static LinkedResource LinkedResource(string uniqueName = default, string id = default)
         {
-            return new MapsLinkedResource(uniqueName, id, default);
+            return new LinkedResource(uniqueName, id, default);
         }
 
         /// <summary> Specifies a CORS rule for the Map Account. </summary>
         /// <param name="allowedOrigins"> Required if CorsRule element is present. A list of origin domains that will be allowed via CORS, or "*" to allow all domains. </param>
-        /// <returns> A new <see cref="Models.MapsCorsRule"/> instance for mocking. </returns>
-        public static MapsCorsRule MapsCorsRule(IEnumerable<string> allowedOrigins = default)
+        /// <returns> A new <see cref="Models.CorsRule"/> instance for mocking. </returns>
+        public static CorsRule CorsRule(IEnumerable<string> allowedOrigins = default)
         {
             allowedOrigins ??= new ChangeTrackingList<string>();
 
-            return new MapsCorsRule((allowedOrigins ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new CorsRule((allowedOrigins ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> (Optional) Discouraged to include in resource definition. Only needed where it is possible to disable platform (AKA infrastructure) encryption. Azure SQL TDE is an example of this. Values are enabled and disabled. </summary>
         /// <param name="infrastructureEncryption"> Values are enabled and disabled. </param>
         /// <param name="customerManagedKeyEncryption"> All Customer-managed key encryption properties for the resource. </param>
-        /// <returns> A new <see cref="Models.MapsEncryption"/> instance for mocking. </returns>
-        public static MapsEncryption MapsEncryption(MapsInfrastructureEncryption? infrastructureEncryption = default, CustomerManagedKeyEncryption customerManagedKeyEncryption = default)
+        /// <returns> A new <see cref="Models.Encryption"/> instance for mocking. </returns>
+        public static Encryption Encryption(InfrastructureEncryption? infrastructureEncryption = default, CustomerManagedKeyEncryption customerManagedKeyEncryption = default)
         {
-            return new MapsEncryption(infrastructureEncryption, customerManagedKeyEncryption, default);
+            return new Encryption(infrastructureEncryption, customerManagedKeyEncryption, default);
         }
 
         /// <summary> Customer-managed key encryption properties for the resource. </summary>
         /// <param name="keyEncryptionKeyIdentity"> All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. </param>
         /// <param name="keyEncryptionKeyUri"> key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. </param>
         /// <returns> A new <see cref="Models.CustomerManagedKeyEncryption"/> instance for mocking. </returns>
-        public static CustomerManagedKeyEncryption CustomerManagedKeyEncryption(CustomerManagedKeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default, Uri keyEncryptionKeyUri = default)
+        public static CustomerManagedKeyEncryption CustomerManagedKeyEncryption(KeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default, string keyEncryptionKeyUri = default)
         {
             return new CustomerManagedKeyEncryption(keyEncryptionKeyIdentity, keyEncryptionKeyUri, default);
         }
@@ -119,18 +118,18 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="userAssignedIdentityResourceId"> User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/&lt;resource group&gt;/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity. </param>
         /// <param name="federatedClientId"> application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540. </param>
         /// <param name="delegatedIdentityClientId"> delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/&lt;resource group&gt;/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. </param>
-        /// <returns> A new <see cref="Models.CustomerManagedKeyEncryptionKeyIdentity"/> instance for mocking. </returns>
-        public static CustomerManagedKeyEncryptionKeyIdentity CustomerManagedKeyEncryptionKeyIdentity(MapsIdentityType? identityType = default, ResourceIdentifier userAssignedIdentityResourceId = default, Guid? federatedClientId = default, Guid? delegatedIdentityClientId = default)
+        /// <returns> A new <see cref="Models.KeyEncryptionKeyIdentity"/> instance for mocking. </returns>
+        public static KeyEncryptionKeyIdentity KeyEncryptionKeyIdentity(KeyEncryptionKeyIdentityType? identityType = default, ResourceIdentifier userAssignedIdentityResourceId = default, Guid? federatedClientId = default, Guid? delegatedIdentityClientId = default)
         {
-            return new CustomerManagedKeyEncryptionKeyIdentity(identityType, userAssignedIdentityResourceId, federatedClientId, delegatedIdentityClientId, default);
+            return new KeyEncryptionKeyIdentity(identityType, userAssignedIdentityResourceId, federatedClientId, delegatedIdentityClientId, default);
         }
 
         /// <summary> Data processing location. </summary>
         /// <param name="locationName"> The location name. </param>
-        /// <returns> A new <see cref="Models.MapsLocationItem"/> instance for mocking. </returns>
-        public static MapsLocationItem MapsLocationItem(string locationName = default)
+        /// <returns> A new <see cref="Models.LocationsItem"/> instance for mocking. </returns>
+        public static LocationsItem LocationsItem(string locationName = default)
         {
-            return new MapsLocationItem(locationName, default);
+            return new LocationsItem(locationName, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -141,7 +140,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
-        /// <returns> A new <see cref="Maps.MapsPrivateEndpointConnectionData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="_Maps.MapsPrivateEndpointConnectionData"/> instance for mocking. </returns>
         public static MapsPrivateEndpointConnectionData MapsPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, MapsPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, MapsPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
         {
             return new MapsPrivateEndpointConnectionData(
@@ -167,7 +166,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="name"> The name of the SKU, in standard format (such as G2). </param>
         /// <param name="tier"> Gets the sku tier. This is based on the SKU name. </param>
         /// <returns> A new <see cref="Models.MapsSku"/> instance for mocking. </returns>
-        public static MapsSku MapsSku(MapsSkuName name = default, string tier = default)
+        public static MapsSku MapsSku(Name name = default, string tier = default)
         {
             return new MapsSku(name, tier, default);
         }
@@ -184,9 +183,9 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="locations"> List of additional data processing regions for the Maps Account, which may result in requests being processed in another geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope). </param>
         /// <param name="privateEndpointConnections"> List of private endpoint connections associated with the Maps Account. </param>
         /// <param name="publicNetworkAccess"> Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic except private endpoint traffic and that that originates from trusted services will be blocked. </param>
-        /// <param name="corsRules"> The list of CORS rules. You can include up to five CorsRule elements in the request. </param>
+        /// <param name="corsRulesProperty"> The list of CORS rules. You can include up to five CorsRule elements in the request. </param>
         /// <returns> A new <see cref="Models.MapsAccountPatch"/> instance for mocking. </returns>
-        public static MapsAccountPatch MapsAccountPatch(IDictionary<string, string> tags = default, MapsAccountKind? kind = default, MapsSku sku = default, ManagedServiceIdentity identity = default, Guid? uniqueId = default, bool? disableLocalAuth = default, string provisioningState = default, IEnumerable<MapsLinkedResource> linkedResources = default, MapsEncryption encryption = default, IEnumerable<MapsLocationItem> locations = default, IEnumerable<MapsPrivateEndpointConnectionData> privateEndpointConnections = default, MapsPublicNetworkAccess? publicNetworkAccess = default, IEnumerable<MapsCorsRule> corsRules = default)
+        public static MapsAccountPatch MapsAccountPatch(IDictionary<string, string> tags = default, MapsKind? kind = default, MapsSku sku = default, ManagedServiceIdentity identity = default, string uniqueId = default, bool? disableLocalAuth = default, string provisioningState = default, IEnumerable<LinkedResource> linkedResources = default, Encryption encryption = default, IEnumerable<LocationsItem> locations = default, IEnumerable<MapsPrivateEndpointConnectionData> privateEndpointConnections = default, PublicNetworkAccess? publicNetworkAccess = default, IEnumerable<CorsRule> corsRulesProperty = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -195,14 +194,14 @@ namespace Azure.ResourceManager.Maps.Models
                 kind,
                 sku,
                 identity,
-                uniqueId is null && disableLocalAuth is null && provisioningState is null && linkedResources is null && corsRules is null && encryption is null && locations is null && privateEndpointConnections is null && publicNetworkAccess is null ? default : new MapsAccountProperties(
+                uniqueId is null && disableLocalAuth is null && provisioningState is null && linkedResources is null && corsRulesProperty is null && encryption is null && locations is null && privateEndpointConnections is null && publicNetworkAccess is null ? default : new MapsAccountProperties(
                     uniqueId,
                     disableLocalAuth,
                     provisioningState,
-                    (linkedResources ?? new ChangeTrackingList<MapsLinkedResource>()).ToList(),
-                    corsRules is null ? default : new MapsCorsRules((corsRules ?? new ChangeTrackingList<MapsCorsRule>()).ToList(), default),
+                    (linkedResources ?? new ChangeTrackingList<LinkedResource>()).ToList(),
+                    corsRulesProperty is null ? default : new CorsRules((corsRulesProperty ?? new ChangeTrackingList<CorsRule>()).ToList(), default),
                     encryption,
-                    (locations ?? new ChangeTrackingList<MapsLocationItem>()).ToList(),
+                    (locations ?? new ChangeTrackingList<LocationsItem>()).ToList(),
                     (privateEndpointConnections ?? new ChangeTrackingList<MapsPrivateEndpointConnectionData>()).ToList(),
                     publicNetworkAccess,
                     default),
@@ -216,12 +215,12 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="maxRatePerSecond"> Required parameter which represents the desired maximum request per second to allowed for the given SAS token. This does not guarantee perfect accuracy in measurements but provides application safe guards of abuse with eventual enforcement. </param>
         /// <param name="start"> The date time offset of when the token validity begins. For example "2017-05-24T10:42:03.1567373Z". Maximum duration allowed is 24 hours between `start` and `expiry`. </param>
         /// <param name="expiry"> The date time offset of when the token validity expires. For example "2017-05-24T10:42:03.1567373Z". Maximum duration allowed is 24 hours between `start` and `expiry`. </param>
-        /// <returns> A new <see cref="Models.MapsAccountSasContent"/> instance for mocking. </returns>
-        public static MapsAccountSasContent MapsAccountSasContent(MapsSigningKey signingKey = default, string principalId = default, IEnumerable<string> regions = default, int maxRatePerSecond = default, string start = default, string expiry = default)
+        /// <returns> A new <see cref="Models.AccountSasParameters"/> instance for mocking. </returns>
+        public static AccountSasParameters AccountSasParameters(SigningKey signingKey = default, string principalId = default, IEnumerable<string> regions = default, int maxRatePerSecond = default, string start = default, string expiry = default)
         {
             regions ??= new ChangeTrackingList<string>();
 
-            return new MapsAccountSasContent(
+            return new AccountSasParameters(
                 signingKey,
                 principalId,
                 (regions ?? new ChangeTrackingList<string>()).ToList(),
@@ -240,20 +239,20 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> The set of keys which can be used to access the Maps REST APIs. Two keys are provided for key rotation without interruption. </summary>
-        /// <param name="primaryKeyLastUpdatedOn"> The last updated date and time of the primary key. </param>
+        /// <param name="primaryKeyLastUpdated"> The last updated date and time of the primary key. </param>
         /// <param name="primaryKey"> The primary key for accessing the Maps REST APIs. </param>
         /// <param name="secondaryKey"> The secondary key for accessing the Maps REST APIs. </param>
-        /// <param name="secondaryKeyLastUpdatedOn"> The last updated date and time of the secondary key. </param>
+        /// <param name="secondaryKeyLastUpdated"> The last updated date and time of the secondary key. </param>
         /// <returns> A new <see cref="Models.MapsAccountKeys"/> instance for mocking. </returns>
-        public static MapsAccountKeys MapsAccountKeys(DateTimeOffset? primaryKeyLastUpdatedOn = default, string primaryKey = default, string secondaryKey = default, DateTimeOffset? secondaryKeyLastUpdatedOn = default)
+        public static MapsAccountKeys MapsAccountKeys(string primaryKeyLastUpdated = default, string primaryKey = default, string secondaryKey = default, string secondaryKeyLastUpdated = default)
         {
-            return new MapsAccountKeys(primaryKeyLastUpdatedOn, primaryKey, secondaryKey, secondaryKeyLastUpdatedOn, default);
+            return new MapsAccountKeys(primaryKeyLastUpdated, primaryKey, secondaryKey, secondaryKeyLastUpdated, default);
         }
 
         /// <summary> Whether the operation refers to the primary or secondary key. </summary>
         /// <param name="keyType"> Whether the operation refers to the primary or secondary key. </param>
         /// <returns> A new <see cref="Models.MapsKeySpecification"/> instance for mocking. </returns>
-        public static MapsKeySpecification MapsKeySpecification(MapsKeyType keyType = default)
+        public static MapsKeySpecification MapsKeySpecification(KeyType keyType = default)
         {
             return new MapsKeySpecification(keyType, default);
         }
@@ -266,12 +265,12 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The Creator resource properties. </param>
-        /// <returns> A new <see cref="Maps.MapsCreatorData"/> instance for mocking. </returns>
-        public static MapsCreatorData MapsCreatorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, MapsCreatorProperties properties = default)
+        /// <returns> A new <see cref="_Maps.CreatorData"/> instance for mocking. </returns>
+        public static CreatorData CreatorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreatorProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MapsCreatorData(
+            return new CreatorData(
                 id,
                 name,
                 resourceType,
@@ -287,10 +286,10 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="storageUnits"> The storage units to be allocated. Integer values from 1 to 100, inclusive. </param>
         /// <param name="totalStorageUnitSizeInBytes"> The total allocated storage unit size in bytes for the creator resource. </param>
         /// <param name="consumedStorageUnitSizeInBytes"> The consumed storage unit size in bytes for the creator resource. </param>
-        /// <returns> A new <see cref="Models.MapsCreatorProperties"/> instance for mocking. </returns>
-        public static MapsCreatorProperties MapsCreatorProperties(string provisioningState = default, int storageUnits = default, int? totalStorageUnitSizeInBytes = default, int? consumedStorageUnitSizeInBytes = default)
+        /// <returns> A new <see cref="Models.CreatorProperties"/> instance for mocking. </returns>
+        public static CreatorProperties CreatorProperties(string provisioningState = default, int storageUnits = default, int? totalStorageUnitSizeInBytes = default, int? consumedStorageUnitSizeInBytes = default)
         {
-            return new MapsCreatorProperties(provisioningState, storageUnits, totalStorageUnitSizeInBytes, consumedStorageUnitSizeInBytes, default);
+            return new CreatorProperties(provisioningState, storageUnits, totalStorageUnitSizeInBytes, consumedStorageUnitSizeInBytes, default);
         }
 
         /// <param name="tags"> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. </param>
@@ -298,12 +297,12 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="storageUnits"> The storage units to be allocated. Integer values from 1 to 100, inclusive. </param>
         /// <param name="totalStorageUnitSizeInBytes"> The total allocated storage unit size in bytes for the creator resource. </param>
         /// <param name="consumedStorageUnitSizeInBytes"> The consumed storage unit size in bytes for the creator resource. </param>
-        /// <returns> A new <see cref="Models.MapsCreatorPatch"/> instance for mocking. </returns>
-        public static MapsCreatorPatch MapsCreatorPatch(IDictionary<string, string> tags = default, string provisioningState = default, int? storageUnits = default, int? totalStorageUnitSizeInBytes = default, int? consumedStorageUnitSizeInBytes = default)
+        /// <returns> A new <see cref="Models.CreatorPatch"/> instance for mocking. </returns>
+        public static CreatorPatch CreatorPatch(IDictionary<string, string> tags = default, string provisioningState = default, int? storageUnits = default, int? totalStorageUnitSizeInBytes = default, int? consumedStorageUnitSizeInBytes = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MapsCreatorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null && storageUnits is null && totalStorageUnitSizeInBytes is null && consumedStorageUnitSizeInBytes is null ? default : new MapsCreatorProperties(provisioningState, storageUnits.GetValueOrDefault(), totalStorageUnitSizeInBytes, consumedStorageUnitSizeInBytes, default), default);
+            return new CreatorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null && storageUnits is null && totalStorageUnitSizeInBytes is null && consumedStorageUnitSizeInBytes is null ? default : new CreatorProperties(provisioningState, storageUnits.GetValueOrDefault(), totalStorageUnitSizeInBytes, consumedStorageUnitSizeInBytes, default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -313,7 +312,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="groupId"> The private link resource group id. </param>
         /// <param name="requiredMembers"> The private link resource required member names. </param>
         /// <param name="requiredZoneNames"> The private link resource private link DNS zone name. </param>
-        /// <returns> A new <see cref="Maps.MapsPrivateLinkResourceData"/> instance for mocking. </returns>
+        /// <returns> A new <see cref="_Maps.MapsPrivateLinkResourceData"/> instance for mocking. </returns>
         public static MapsPrivateLinkResourceData MapsPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, IEnumerable<string> requiredMembers = default, IEnumerable<string> requiredZoneNames = default)
         {
             return new MapsPrivateLinkResourceData(
@@ -323,114 +322,6 @@ namespace Azure.ResourceManager.Maps.Models
                 systemData,
                 groupId is null && requiredMembers is null && requiredZoneNames is null ? default : new MapsPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), default),
                 default);
-        }
-
-        /// <summary> An Azure resource which represents access to a suite of Maps REST APIs. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="sku"> The SKU of this account. </param>
-        /// <param name="kind"> Get or Set Kind property. </param>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="properties"> The map account properties. </param>
-        /// <returns> A new <see cref="Maps.MapsAccountData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsAccountData MapsAccountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, MapsSku sku, MapsAccountKind? kind, ManagedServiceIdentity identity, MapsAccountProperties properties)
-        {
-            return new MapsAccountData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                properties,
-                sku,
-                kind,
-                identity,
-                default);
-        }
-
-        /// <summary> Additional Maps account properties. </summary>
-        /// <param name="uniqueId"> A unique identifier for the Maps Account. </param>
-        /// <param name="disableLocalAuth"> Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. </param>
-        /// <param name="provisioningState"> The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed`. </param>
-        /// <param name="linkedResources"> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </param>
-        /// <param name="corsRulesValue"></param>
-        /// <param name="encryption"> All encryption configuration for a resource. </param>
-        /// <returns> A new <see cref="Models.MapsAccountProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsAccountProperties MapsAccountProperties(Guid? uniqueId, bool? disableLocalAuth, string provisioningState, IEnumerable<MapsLinkedResource> linkedResources, IEnumerable<MapsCorsRule> corsRulesValue, MapsEncryption encryption)
-        {
-            return new MapsAccountProperties(
-                uniqueId,
-                disableLocalAuth,
-                provisioningState,
-                (linkedResources ?? new ChangeTrackingList<MapsLinkedResource>()).ToList(),
-                default,
-                encryption,
-                new ChangeTrackingList<MapsLocationItem>(),
-                new ChangeTrackingList<MapsPrivateEndpointConnectionData>(),
-                default,
-                default);
-        }
-
-        /// <summary> Parameters used to update an existing Maps Account. </summary>
-        /// <param name="tags"> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. </param>
-        /// <param name="kind"> Get or Set Kind property. </param>
-        /// <param name="sku"> The SKU of this account. </param>
-        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
-        /// <param name="uniqueId"> A unique identifier for the Maps Account. </param>
-        /// <param name="disableLocalAuth"> Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared Keys and Shared Access Signature Token authentication from any usage. </param>
-        /// <param name="provisioningState"> The provisioning state of the Maps account resource, Account updates can only be performed on terminal states. Terminal states: `Succeeded` and `Failed`. </param>
-        /// <param name="linkedResources"> The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API. Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s). </param>
-        /// <param name="corsRulesValue"></param>
-        /// <param name="encryption"> All encryption configuration for a resource. </param>
-        /// <returns> A new <see cref="Models.MapsAccountPatch"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsAccountPatch MapsAccountPatch(IDictionary<string, string> tags, MapsAccountKind? kind, MapsSku sku, ManagedServiceIdentity identity, Guid? uniqueId, bool? disableLocalAuth, string provisioningState, IEnumerable<MapsLinkedResource> linkedResources, IEnumerable<MapsCorsRule> corsRulesValue, MapsEncryption encryption)
-        {
-            return new MapsAccountPatch(
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                kind,
-                sku,
-                identity,
-                uniqueId is null && disableLocalAuth is null && provisioningState is null && linkedResources is null && encryption is null ? default : new MapsAccountProperties(
-                    uniqueId,
-                    disableLocalAuth,
-                    provisioningState,
-                    (linkedResources ?? new ChangeTrackingList<MapsLinkedResource>()).ToList(),
-                    default,
-                    encryption,
-                    default,
-                    default,
-                    default,
-                    default),
-                default);
-        }
-
-        /// <summary> Creator resource properties. </summary>
-        /// <param name="provisioningState"> The state of the resource provisioning, terminal states: Succeeded, Failed, Canceled. </param>
-        /// <param name="storageUnits"> The storage units to be allocated. Integer values from 1 to 100, inclusive. </param>
-        /// <returns> A new <see cref="Models.MapsCreatorProperties"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsCreatorProperties MapsCreatorProperties(string provisioningState, int storageUnits)
-        {
-            return new MapsCreatorProperties(provisioningState, storageUnits, default, default, default);
-        }
-
-        /// <summary> Parameters used to update an existing Creator resource. </summary>
-        /// <param name="tags"> Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater than 128 characters and value no greater than 256 characters. </param>
-        /// <param name="provisioningState"> The state of the resource provisioning, terminal states: Succeeded, Failed, Canceled. </param>
-        /// <param name="storageUnits"> The storage units to be allocated. Integer values from 1 to 100, inclusive. </param>
-        /// <returns> A new <see cref="Models.MapsCreatorPatch"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MapsCreatorPatch MapsCreatorPatch(IDictionary<string, string> tags, string provisioningState, int? storageUnits)
-        {
-            return new MapsCreatorPatch(tags ?? new ChangeTrackingDictionary<string, string>(), provisioningState is null && storageUnits is null ? default : new MapsCreatorProperties(provisioningState, storageUnits.GetValueOrDefault(), default, default, default), default);
         }
     }
 }

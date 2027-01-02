@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.DisconnectedOperations;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Models
+namespace Azure.ResourceManager._DisconnectedOperations.Models
 {
     /// <summary> The disconnected operation properties. </summary>
     public partial class DisconnectedOperationProperties : IJsonModel<DisconnectedOperationProperties>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_DisconnectedOperationsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DisconnectedOperationProperties)} does not support writing '{options.Format}' format.");
             }
@@ -163,15 +163,15 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
             {
                 return null;
             }
-            DisconnectedOperationsResourceProvisioningState? provisioningState = default;
+            ResourceProvisioningState? provisioningState = default;
             string stampId = default;
-            DisconnectedOperationsBillingModel billingModel = default;
-            DisconnectedOperationsConnectionIntent connectionIntent = default;
-            DisconnectedOperationsConnectionStatus? connectionStatus = default;
-            DisconnectedOperationsRegistrationStatus? registrationStatus = default;
+            BillingModel billingModel = default;
+            ConnectionIntent connectionIntent = default;
+            ConnectionStatus? connectionStatus = default;
+            RegistrationStatus? registrationStatus = default;
             string deviceVersion = default;
-            DisconnectedOperationsBillingConfiguration billingConfiguration = default;
-            DisconnectedOperationsBenefitPlans benefitPlans = default;
+            BillingConfiguration billingConfiguration = default;
+            BenefitPlans benefitPlans = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    provisioningState = new DisconnectedOperationsResourceProvisioningState(prop.Value.GetString());
+                    provisioningState = new ResourceProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("stampId"u8))
@@ -191,12 +191,12 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                 }
                 if (prop.NameEquals("billingModel"u8))
                 {
-                    billingModel = new DisconnectedOperationsBillingModel(prop.Value.GetString());
+                    billingModel = new BillingModel(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("connectionIntent"u8))
                 {
-                    connectionIntent = new DisconnectedOperationsConnectionIntent(prop.Value.GetString());
+                    connectionIntent = new ConnectionIntent(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("connectionStatus"u8))
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    connectionStatus = new DisconnectedOperationsConnectionStatus(prop.Value.GetString());
+                    connectionStatus = new ConnectionStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("registrationStatus"u8))
@@ -214,7 +214,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    registrationStatus = new DisconnectedOperationsRegistrationStatus(prop.Value.GetString());
+                    registrationStatus = new RegistrationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("deviceVersion"u8))
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    billingConfiguration = DisconnectedOperationsBillingConfiguration.DeserializeDisconnectedOperationsBillingConfiguration(prop.Value, options);
+                    billingConfiguration = BillingConfiguration.DeserializeBillingConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("benefitPlans"u8))
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.DisconnectedOperations.Models
                     {
                         continue;
                     }
-                    benefitPlans = DisconnectedOperationsBenefitPlans.DeserializeDisconnectedOperationsBenefitPlans(prop.Value, options);
+                    benefitPlans = BenefitPlans.DeserializeBenefitPlans(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

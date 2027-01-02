@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Text
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
-        internal ExtractiveSummarizationResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<ExtractedSummaryActionResult> documents)
+        internal ExtractiveSummarizationResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<ExtractedSummaryDocumentResultWithDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExtractiveSummarizationResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<ExtractedSummaryActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExtractiveSummarizationResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<ExtractedSummaryDocumentResultWithDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Text
         public string ModelVersion { get; }
 
         /// <summary> Response by document. </summary>
-        public IList<ExtractedSummaryActionResult> Documents { get; }
+        public IList<ExtractedSummaryDocumentResultWithDetectedLanguage> Documents { get; }
     }
 }

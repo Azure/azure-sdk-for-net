@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Dev Box definition. </summary>
-    internal partial class DevBoxDefinitionProperties : DevBoxDefinitionUpdateProperties, IJsonModel<DevBoxDefinitionProperties>
+    public partial class DevBoxDefinitionProperties : DevBoxDefinitionUpdateProperties, IJsonModel<DevBoxDefinitionProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -127,16 +127,16 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterImageReference imageReference = default;
+            ImageReference imageReference = default;
             DevCenterSku sku = default;
             string osStorageType = default;
-            DevCenterHibernateSupport? hibernateSupport = default;
+            HibernateSupport? hibernateSupport = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             ImageValidationStatus? imageValidationStatus = default;
             ImageValidationErrorDetails imageValidationErrorDetails = default;
-            DevCenterCatalogResourceValidationStatus? validationStatus = default;
-            DevCenterImageReference activeImageReference = default;
+            CatalogResourceValidationStatus? validationStatus = default;
+            ImageReference activeImageReference = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("imageReference"u8))
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevCenterImageReference.DeserializeDevCenterImageReference(prop.Value, options);
+                    imageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    hibernateSupport = new DevCenterHibernateSupport(prop.Value.GetString());
+                    hibernateSupport = new HibernateSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("imageValidationStatus"u8))
@@ -204,7 +204,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    validationStatus = new DevCenterCatalogResourceValidationStatus(prop.Value.GetString());
+                    validationStatus = new CatalogResourceValidationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("activeImageReference"u8))
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    activeImageReference = DevCenterImageReference.DeserializeDevCenterImageReference(prop.Value, options);
+                    activeImageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

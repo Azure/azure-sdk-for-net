@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <summary> Initializes a new instance of <see cref="UnknownSingleServerCustomResourceNames"/>. </summary>
         /// <param name="namingPatternType"> The naming pattern type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownSingleServerCustomResourceNames(SapNamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(namingPatternType != default ? namingPatternType : "unknown", additionalBinaryDataProperties)
+        internal UnknownSingleServerCustomResourceNames(NamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(namingPatternType != default ? namingPatternType : "unknown", additionalBinaryDataProperties)
         {
         }
     }

@@ -9,7 +9,7 @@ using System;
 using System.ClientModel.Primitives;
 using System.Text.Json;
 
-namespace Azure.ResourceManager.DisconnectedOperations
+namespace Azure.ResourceManager._DisconnectedOperations
 {
     /// <summary></summary>
     public partial class DisconnectedOperationResource : IJsonModel<DisconnectedOperationData>
@@ -27,11 +27,11 @@ namespace Azure.ResourceManager.DisconnectedOperations
         DisconnectedOperationData IJsonModel<DisconnectedOperationData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DisconnectedOperationData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<DisconnectedOperationData>(Data, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+        BinaryData IPersistableModel<DisconnectedOperationData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<DisconnectedOperationData>(Data, options, AzureResourceManager_DisconnectedOperationsContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DisconnectedOperationData IPersistableModel<DisconnectedOperationData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<DisconnectedOperationData>(data, options, AzureResourceManagerDisconnectedOperationsContext.Default);
+        DisconnectedOperationData IPersistableModel<DisconnectedOperationData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<DisconnectedOperationData>(data, options, AzureResourceManager_DisconnectedOperationsContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DisconnectedOperationData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);

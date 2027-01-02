@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class DataBoxAccountCopyLogDetails : CopyLogDetails
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxAccountCopyLogDetails"/>. </summary>
-        internal DataBoxAccountCopyLogDetails() : base(DataBoxOrderType.DataBox)
+        internal DataBoxAccountCopyLogDetails() : base(ClassDiscriminator.DataBox)
         {
         }
 
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="accountName"> Account name. </param>
         /// <param name="copyLogLink"> Link for copy logs. </param>
         /// <param name="copyVerboseLogLink"> Link for copy verbose logs. This will be set only when LogCollectionLevel is set to Verbose. </param>
-        internal DataBoxAccountCopyLogDetails(DataBoxOrderType copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string accountName, string copyLogLink, string copyVerboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
+        internal DataBoxAccountCopyLogDetails(ClassDiscriminator copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string accountName, string copyLogLink, string copyVerboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
         {
             AccountName = accountName;
             CopyLogLink = copyLogLink;

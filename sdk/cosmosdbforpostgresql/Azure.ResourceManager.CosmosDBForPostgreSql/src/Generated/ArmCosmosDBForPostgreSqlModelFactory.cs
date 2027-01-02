@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Net;
 using Azure.Core;
 using Azure.ResourceManager.CosmosDBForPostgreSql;
 using Azure.ResourceManager.Models;
@@ -36,17 +35,17 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="citusVersion"> The Citus extension version on all cluster servers. </param>
         /// <param name="maintenanceWindow"> Maintenance window of a cluster. </param>
         /// <param name="preferredPrimaryZone"> Preferred primary availability zone (AZ) for all cluster servers. </param>
-        /// <param name="isShardsOnCoordinatorEnabled"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the cluster. </param>
+        /// <param name="enableShardsOnCoordinator"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
+        /// <param name="enableHa"> If high availability (HA) is enabled or not for the cluster. </param>
         /// <param name="coordinatorServerEdition"> The edition of a coordinator server (default: GeneralPurpose). Required for creation. </param>
         /// <param name="coordinatorStorageQuotaInMb"> The storage of a server in MB. Required for creation. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
         /// <param name="coordinatorVCores"> The vCores count of a server (max: 96). Required for creation. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="isCoordinatorPublicIPAccessEnabled"> If public access is enabled on coordinator. </param>
+        /// <param name="coordinatorEnablePublicIPAccess"> If public access is enabled on coordinator. </param>
         /// <param name="nodeServerEdition"> The edition of a node server (default: MemoryOptimized). </param>
         /// <param name="nodeCount"> Worker node count of the cluster. When node count is 0, it represents a single node configuration with the ability to create distributed tables on that node. 2 or more worker nodes represent multi-node configuration. Node count value cannot be 1. Required for creation. </param>
         /// <param name="nodeStorageQuotaInMb"> The storage in MB on each worker node. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
         /// <param name="nodeVCores"> The compute in vCores on each worker node (max: 104). See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="isNodePublicIPAccessEnabled"> If public access is enabled on worker nodes. </param>
+        /// <param name="nodeEnablePublicIPAccess"> If public access is enabled on worker nodes. </param>
         /// <param name="serverNames"> The list of server names in the cluster. </param>
         /// <param name="sourceResourceId"> The resource id of source cluster for read replica clusters. </param>
         /// <param name="sourceLocation"> The Azure region of source cluster for read replica clusters. </param>
@@ -59,19 +58,19 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="enableGeoBackup"> If cluster backup is stored in another Azure region in addition to the copy of the backup stored in the cluster's region. Enabled only at the time of cluster creation. </param>
         /// <param name="authConfig"> Authentication configuration of a cluster. </param>
         /// <param name="identity"> Describes the identity of the cluster. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlClusterData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlClusterData CosmosDBForPostgreSqlClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AadEnabledEnum? aadAuthEnabled = default, string administratorLogin = default, string administratorLoginPassword = default, DataEncryption dataEncryption = default, string provisioningState = default, string state = default, string postgresqlVersion = default, string citusVersion = default, CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow = default, string preferredPrimaryZone = default, bool? isShardsOnCoordinatorEnabled = default, bool? isHAEnabled = default, string coordinatorServerEdition = default, int? coordinatorStorageQuotaInMb = default, int? coordinatorVCores = default, bool? isCoordinatorPublicIPAccessEnabled = default, string nodeServerEdition = default, int? nodeCount = default, int? nodeStorageQuotaInMb = default, int? nodeVCores = default, bool? isNodePublicIPAccessEnabled = default, IEnumerable<CosmosDBForPostgreSqlServerNameItem> serverNames = default, ResourceIdentifier sourceResourceId = default, AzureLocation? sourceLocation = default, PasswordEnabledEnum? passwordEnabled = default, DateTimeOffset? pointInTimeUTC = default, IEnumerable<string> readReplicas = default, DateTimeOffset? earliestRestoreOn = default, IEnumerable<CosmosDBForPostgreSqlSimplePrivateEndpointConnection> privateEndpointConnections = default, string databaseName = default, bool? enableGeoBackup = default, AuthConfig authConfig = default, IdentityProperties identity = default)
+        /// <returns> A new <see cref="CosmosDBForPostgreSql.ClusterData"/> instance for mocking. </returns>
+        public static ClusterData ClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, AadEnabledEnum? aadAuthEnabled = default, string administratorLogin = default, string administratorLoginPassword = default, DataEncryption dataEncryption = default, string provisioningState = default, string state = default, string postgresqlVersion = default, string citusVersion = default, MaintenanceWindow maintenanceWindow = default, string preferredPrimaryZone = default, bool? enableShardsOnCoordinator = default, bool? enableHa = default, string coordinatorServerEdition = default, int? coordinatorStorageQuotaInMb = default, int? coordinatorVCores = default, bool? coordinatorEnablePublicIPAccess = default, string nodeServerEdition = default, int? nodeCount = default, int? nodeStorageQuotaInMb = default, int? nodeVCores = default, bool? nodeEnablePublicIPAccess = default, IEnumerable<ServerNameItem> serverNames = default, string sourceResourceId = default, string sourceLocation = default, PasswordEnabledEnum? passwordEnabled = default, DateTimeOffset? pointInTimeUTC = default, IEnumerable<string> readReplicas = default, DateTimeOffset? earliestRestoreOn = default, IEnumerable<SimplePrivateEndpointConnection> privateEndpointConnections = default, string databaseName = default, bool? enableGeoBackup = default, AuthConfig authConfig = default, IdentityProperties identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CosmosDBForPostgreSqlClusterData(
+            return new ClusterData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                aadAuthEnabled is null && administratorLogin is null && administratorLoginPassword is null && dataEncryption is null && provisioningState is null && state is null && postgresqlVersion is null && citusVersion is null && maintenanceWindow is null && preferredPrimaryZone is null && isShardsOnCoordinatorEnabled is null && isHAEnabled is null && coordinatorServerEdition is null && coordinatorStorageQuotaInMb is null && coordinatorVCores is null && isCoordinatorPublicIPAccessEnabled is null && nodeServerEdition is null && nodeCount is null && nodeStorageQuotaInMb is null && nodeVCores is null && isNodePublicIPAccessEnabled is null && serverNames is null && sourceResourceId is null && sourceLocation is null && passwordEnabled is null && pointInTimeUTC is null && readReplicas is null && earliestRestoreOn is null && privateEndpointConnections is null && databaseName is null && enableGeoBackup is null && authConfig is null ? default : new ClusterProperties(
+                aadAuthEnabled is null && administratorLogin is null && administratorLoginPassword is null && dataEncryption is null && provisioningState is null && state is null && postgresqlVersion is null && citusVersion is null && maintenanceWindow is null && preferredPrimaryZone is null && enableShardsOnCoordinator is null && enableHa is null && coordinatorServerEdition is null && coordinatorStorageQuotaInMb is null && coordinatorVCores is null && coordinatorEnablePublicIPAccess is null && nodeServerEdition is null && nodeCount is null && nodeStorageQuotaInMb is null && nodeVCores is null && nodeEnablePublicIPAccess is null && serverNames is null && sourceResourceId is null && sourceLocation is null && passwordEnabled is null && pointInTimeUTC is null && readReplicas is null && earliestRestoreOn is null && privateEndpointConnections is null && databaseName is null && enableGeoBackup is null && authConfig is null ? default : new ClusterProperties(
                     aadAuthEnabled,
                     administratorLogin,
                     administratorLoginPassword,
@@ -82,25 +81,25 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                     citusVersion,
                     maintenanceWindow,
                     preferredPrimaryZone,
-                    isShardsOnCoordinatorEnabled,
-                    isHAEnabled,
+                    enableShardsOnCoordinator,
+                    enableHa,
                     coordinatorServerEdition,
                     coordinatorStorageQuotaInMb,
                     coordinatorVCores,
-                    isCoordinatorPublicIPAccessEnabled,
+                    coordinatorEnablePublicIPAccess,
                     nodeServerEdition,
                     nodeCount,
                     nodeStorageQuotaInMb,
                     nodeVCores,
-                    isNodePublicIPAccessEnabled,
-                    (serverNames ?? new ChangeTrackingList<CosmosDBForPostgreSqlServerNameItem>()).ToList(),
+                    nodeEnablePublicIPAccess,
+                    (serverNames ?? new ChangeTrackingList<ServerNameItem>()).ToList(),
                     sourceResourceId,
                     sourceLocation,
                     passwordEnabled,
                     pointInTimeUTC,
                     (readReplicas ?? new ChangeTrackingList<string>()).ToList(),
                     earliestRestoreOn,
-                    (privateEndpointConnections ?? new ChangeTrackingList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection>()).ToList(),
+                    (privateEndpointConnections ?? new ChangeTrackingList<SimplePrivateEndpointConnection>()).ToList(),
                     databaseName,
                     enableGeoBackup,
                     authConfig,
@@ -114,7 +113,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="primaryUserAssignedIdentityId"> Resource Id for the User assigned identity to be used for data encryption of the primary server. </param>
         /// <param name="type"></param>
         /// <returns> A new <see cref="Models.DataEncryption"/> instance for mocking. </returns>
-        public static DataEncryption DataEncryption(Uri primaryKeyUri = default, string primaryUserAssignedIdentityId = default, DataEncryptionType? @type = default)
+        public static DataEncryption DataEncryption(string primaryKeyUri = default, string primaryUserAssignedIdentityId = default, DataEncryptionType? @type = default)
         {
             return new DataEncryption(primaryKeyUri, primaryUserAssignedIdentityId, @type, default);
         }
@@ -124,19 +123,19 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="startHour"> Start hour within preferred day of the week for maintenance window. </param>
         /// <param name="startMinute"> Start minute within the start hour for maintenance window. </param>
         /// <param name="dayOfWeek"> Preferred day of the week for maintenance window. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlMaintenanceWindow"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlMaintenanceWindow CosmosDBForPostgreSqlMaintenanceWindow(string customWindow = default, int? startHour = default, int? startMinute = default, int? dayOfWeek = default)
+        /// <returns> A new <see cref="Models.MaintenanceWindow"/> instance for mocking. </returns>
+        public static MaintenanceWindow MaintenanceWindow(string customWindow = default, int? startHour = default, int? startMinute = default, int? dayOfWeek = default)
         {
-            return new CosmosDBForPostgreSqlMaintenanceWindow(customWindow, startHour, startMinute, dayOfWeek, default);
+            return new MaintenanceWindow(customWindow, startHour, startMinute, dayOfWeek, default);
         }
 
         /// <summary> The name object for a server. </summary>
         /// <param name="name"> The name of a server. </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of a server. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlServerNameItem"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlServerNameItem CosmosDBForPostgreSqlServerNameItem(string name = default, string fullyQualifiedDomainName = default)
+        /// <returns> A new <see cref="Models.ServerNameItem"/> instance for mocking. </returns>
+        public static ServerNameItem ServerNameItem(string name = default, string fullyQualifiedDomainName = default)
         {
-            return new CosmosDBForPostgreSqlServerNameItem(name, fullyQualifiedDomainName, default);
+            return new ServerNameItem(name, fullyQualifiedDomainName, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -146,10 +145,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="groupIds"> Group ids of the private endpoint connection. </param>
         /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlSimplePrivateEndpointConnection"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlSimplePrivateEndpointConnection CosmosDBForPostgreSqlSimplePrivateEndpointConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, CosmosDBForPostgreSqlPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, ResourceIdentifier privateEndpointId = default)
+        /// <returns> A new <see cref="Models.SimplePrivateEndpointConnection"/> instance for mocking. </returns>
+        public static SimplePrivateEndpointConnection SimplePrivateEndpointConnection(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, CosmosDBForPostgreSqlPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, string privateEndpointId = default)
         {
-            return new CosmosDBForPostgreSqlSimplePrivateEndpointConnection(
+            return new SimplePrivateEndpointConnection(
                 id,
                 name,
                 resourceType,
@@ -191,72 +190,72 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="administratorLoginPassword"> The password of the administrator login. Each cluster is created with pre-defined administrative role called ‘citus’. </param>
         /// <param name="postgresqlVersion"> The major PostgreSQL version on all cluster servers. </param>
         /// <param name="citusVersion"> The Citus extension version on all cluster servers. </param>
-        /// <param name="isShardsOnCoordinatorEnabled"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the cluster. </param>
+        /// <param name="enableShardsOnCoordinator"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
+        /// <param name="enableHa"> If high availability (HA) is enabled or not for the cluster. </param>
         /// <param name="preferredPrimaryZone"> Preferred primary availability zone (AZ) for all cluster servers. </param>
         /// <param name="coordinatorServerEdition"> The edition of the coordinator (default: GeneralPurpose). </param>
         /// <param name="coordinatorStorageQuotaInMb"> The storage of the coordinator in MB. </param>
         /// <param name="coordinatorVCores"> The vCores count of the coordinator (max: 96). </param>
-        /// <param name="isCoordinatorPublicIPAccessEnabled"> If public access is enabled on coordinator. </param>
+        /// <param name="coordinatorEnablePublicIPAccess"> If public access is enabled on coordinator. </param>
         /// <param name="nodeServerEdition"> The edition of a node (default: MemoryOptimized). </param>
         /// <param name="nodeCount"> Worker node count of the cluster. When node count is 0, it represents a single node configuration with the ability to create distributed tables on that node. 2 or more worker nodes represent multi-node configuration. Node count value cannot be 1. </param>
         /// <param name="nodeStorageQuotaInMb"> The storage in MB on each worker node. </param>
         /// <param name="nodeVCores"> The compute in vCores on each worker node (max: 104). </param>
-        /// <param name="isNodePublicIPAccessEnabled"> If public access is enabled on worker nodes. </param>
+        /// <param name="nodeEnablePublicIPAccess"> If public access is enabled on worker nodes. </param>
         /// <param name="maintenanceWindow"> Maintenance window of a cluster. </param>
         /// <param name="identity"> Describes the identity of the cluster. </param>
         /// <param name="tags"> Application-specific metadata in the form of key-value pairs. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlClusterPatch"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlClusterPatch CosmosDBForPostgreSqlClusterPatch(string administratorLoginPassword = default, string postgresqlVersion = default, string citusVersion = default, bool? isShardsOnCoordinatorEnabled = default, bool? isHAEnabled = default, string preferredPrimaryZone = default, string coordinatorServerEdition = default, int? coordinatorStorageQuotaInMb = default, int? coordinatorVCores = default, bool? isCoordinatorPublicIPAccessEnabled = default, string nodeServerEdition = default, int? nodeCount = default, int? nodeStorageQuotaInMb = default, int? nodeVCores = default, bool? isNodePublicIPAccessEnabled = default, CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow = default, IdentityProperties identity = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.ClusterPatch"/> instance for mocking. </returns>
+        public static ClusterPatch ClusterPatch(string administratorLoginPassword = default, string postgresqlVersion = default, string citusVersion = default, bool? enableShardsOnCoordinator = default, bool? enableHa = default, string preferredPrimaryZone = default, string coordinatorServerEdition = default, int? coordinatorStorageQuotaInMb = default, int? coordinatorVCores = default, bool? coordinatorEnablePublicIPAccess = default, string nodeServerEdition = default, int? nodeCount = default, int? nodeStorageQuotaInMb = default, int? nodeVCores = default, bool? nodeEnablePublicIPAccess = default, MaintenanceWindow maintenanceWindow = default, IdentityProperties identity = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CosmosDBForPostgreSqlClusterPatch(administratorLoginPassword is null && postgresqlVersion is null && citusVersion is null && isShardsOnCoordinatorEnabled is null && isHAEnabled is null && preferredPrimaryZone is null && coordinatorServerEdition is null && coordinatorStorageQuotaInMb is null && coordinatorVCores is null && isCoordinatorPublicIPAccessEnabled is null && nodeServerEdition is null && nodeCount is null && nodeStorageQuotaInMb is null && nodeVCores is null && isNodePublicIPAccessEnabled is null && maintenanceWindow is null ? default : new ClusterPropertiesForUpdate(
+            return new ClusterPatch(administratorLoginPassword is null && postgresqlVersion is null && citusVersion is null && enableShardsOnCoordinator is null && enableHa is null && preferredPrimaryZone is null && coordinatorServerEdition is null && coordinatorStorageQuotaInMb is null && coordinatorVCores is null && coordinatorEnablePublicIPAccess is null && nodeServerEdition is null && nodeCount is null && nodeStorageQuotaInMb is null && nodeVCores is null && nodeEnablePublicIPAccess is null && maintenanceWindow is null ? default : new ClusterPropertiesForUpdate(
                 administratorLoginPassword,
                 postgresqlVersion,
                 citusVersion,
-                isShardsOnCoordinatorEnabled,
-                isHAEnabled,
+                enableShardsOnCoordinator,
+                enableHa,
                 preferredPrimaryZone,
                 coordinatorServerEdition,
                 coordinatorStorageQuotaInMb,
                 coordinatorVCores,
-                isCoordinatorPublicIPAccessEnabled,
+                coordinatorEnablePublicIPAccess,
                 nodeServerEdition,
                 nodeCount,
                 nodeStorageQuotaInMb,
                 nodeVCores,
-                isNodePublicIPAccessEnabled,
+                nodeEnablePublicIPAccess,
                 maintenanceWindow,
                 default), identity, tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Request from client to promote geo-redundant replica. </summary>
         /// <param name="enableGeoBackup"> Boolean property to enable geo-redundant replica promotion. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlPromoteRequestContent"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlPromoteRequestContent CosmosDBForPostgreSqlPromoteRequestContent(bool? enableGeoBackup = default)
+        /// <returns> A new <see cref="Models.PromoteContent"/> instance for mocking. </returns>
+        public static PromoteContent PromoteContent(bool? enableGeoBackup = default)
         {
-            return new CosmosDBForPostgreSqlPromoteRequestContent(enableGeoBackup, default);
+            return new PromoteContent(enableGeoBackup, default);
         }
 
         /// <summary> Request from client to check cluster name availability. </summary>
         /// <param name="name"> Cluster name to verify. </param>
-        /// <param name="resourceType"> Resource type used for verification. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlClusterNameAvailabilityContent"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlClusterNameAvailabilityContent CosmosDBForPostgreSqlClusterNameAvailabilityContent(string name = default, CosmosDBForPostgreSqlNameAvailabilityResourceType resourceType = default)
+        /// <param name="type"> Resource type used for verification. </param>
+        /// <returns> A new <see cref="Models.NameAvailabilityContent"/> instance for mocking. </returns>
+        public static NameAvailabilityContent NameAvailabilityContent(string name = default, CheckNameAvailabilityResourceType @type = default)
         {
-            return new CosmosDBForPostgreSqlClusterNameAvailabilityContent(name, resourceType, default);
+            return new NameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> Represents cluster name availability. </summary>
         /// <param name="message"> Error message. </param>
-        /// <param name="isNameAvailable"> Indicates whether the cluster name is available. </param>
+        /// <param name="nameAvailable"> Indicates whether the cluster name is available. </param>
         /// <param name="name"> Name of the cluster. </param>
-        /// <param name="resourceType"> Type of the cluster. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlClusterNameAvailabilityResult"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlClusterNameAvailabilityResult CosmosDBForPostgreSqlClusterNameAvailabilityResult(string message = default, bool? isNameAvailable = default, string name = default, ResourceType? resourceType = default)
+        /// <param name="type"> Type of the cluster. </param>
+        /// <returns> A new <see cref="Models.NameAvailability"/> instance for mocking. </returns>
+        public static NameAvailability NameAvailability(string message = default, bool? nameAvailable = default, string name = default, string @type = default)
         {
-            return new CosmosDBForPostgreSqlClusterNameAvailabilityResult(message, isNameAvailable, name, resourceType, default);
+            return new NameAvailability(message, nameAvailable, name, @type, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -266,23 +265,23 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="description"> Description of the configuration. </param>
         /// <param name="dataType"> Data type of the configuration. </param>
         /// <param name="allowedValues"> Allowed values of the configuration. </param>
-        /// <param name="isRestartRequired"> If configuration change requires restart. </param>
+        /// <param name="requiresRestart"> If configuration change requires restart. </param>
         /// <param name="serverRoleGroupConfigurations"> The list of server role group configuration values. </param>
         /// <param name="provisioningState"> Provisioning state of the configuration. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlConfigurationData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlConfigurationData CosmosDBForPostgreSqlConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, CosmosDBForPostgreSqlConfigurationDataType? dataType = default, string allowedValues = default, bool? isRestartRequired = default, IEnumerable<CosmosDBForPostgreSqlServerRoleGroupConfiguration> serverRoleGroupConfigurations = default, CosmosDBForPostgreSqlProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="CosmosDBForPostgreSql.ConfigurationData"/> instance for mocking. </returns>
+        public static ConfigurationData ConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, ConfigurationDataType? dataType = default, string allowedValues = default, bool? requiresRestart = default, IEnumerable<ServerRoleGroupConfiguration> serverRoleGroupConfigurations = default, ProvisioningState? provisioningState = default)
         {
-            return new CosmosDBForPostgreSqlConfigurationData(
+            return new ConfigurationData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                description is null && dataType is null && allowedValues is null && isRestartRequired is null && serverRoleGroupConfigurations is null && provisioningState is null ? default : new ConfigurationProperties(
+                description is null && dataType is null && allowedValues is null && requiresRestart is null && serverRoleGroupConfigurations is null && provisioningState is null ? default : new ConfigurationProperties(
                     description,
                     dataType,
                     allowedValues,
-                    isRestartRequired,
-                    (serverRoleGroupConfigurations ?? new ChangeTrackingList<CosmosDBForPostgreSqlServerRoleGroupConfiguration>()).ToList(),
+                    requiresRestart,
+                    (serverRoleGroupConfigurations ?? new ChangeTrackingList<ServerRoleGroupConfiguration>()).ToList(),
                     provisioningState,
                     default),
                 default);
@@ -293,10 +292,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="value"> Value of the configuration. </param>
         /// <param name="defaultValue"> Default value of the configuration. </param>
         /// <param name="source"> Source of the configuration. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlServerRoleGroupConfiguration"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlServerRoleGroupConfiguration CosmosDBForPostgreSqlServerRoleGroupConfiguration(CosmosDBForPostgreSqlServerRole role = default, string value = default, string defaultValue = default, string source = default)
+        /// <returns> A new <see cref="Models.ServerRoleGroupConfiguration"/> instance for mocking. </returns>
+        public static ServerRoleGroupConfiguration ServerRoleGroupConfiguration(ServerRole role = default, string value = default, string defaultValue = default, string source = default)
         {
-            return new CosmosDBForPostgreSqlServerRoleGroupConfiguration(role, value, defaultValue, source, default);
+            return new ServerRoleGroupConfiguration(role, value, defaultValue, source, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -309,24 +308,24 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="defaultValue"> Default value of the configuration. </param>
         /// <param name="dataType"> Data type of the configuration. </param>
         /// <param name="allowedValues"> Allowed values of the configuration. </param>
-        /// <param name="isRestartRequired"> If configuration change requires restart. </param>
+        /// <param name="requiresRestart"> If configuration change requires restart. </param>
         /// <param name="provisioningState"> Provisioning state of the configuration. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlServerConfigurationData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlServerConfigurationData CosmosDBForPostgreSqlServerConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, string source = default, string description = default, string defaultValue = default, CosmosDBForPostgreSqlConfigurationDataType? dataType = default, string allowedValues = default, bool? isRestartRequired = default, CosmosDBForPostgreSqlProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="CosmosDBForPostgreSql.ServerConfigurationData"/> instance for mocking. </returns>
+        public static ServerConfigurationData ServerConfigurationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string value = default, string source = default, string description = default, string defaultValue = default, ConfigurationDataType? dataType = default, string allowedValues = default, bool? requiresRestart = default, ProvisioningState? provisioningState = default)
         {
-            return new CosmosDBForPostgreSqlServerConfigurationData(
+            return new ServerConfigurationData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                value is null && source is null && description is null && defaultValue is null && dataType is null && allowedValues is null && isRestartRequired is null && provisioningState is null ? default : new ServerConfigurationProperties(
+                value is null && source is null && description is null && defaultValue is null && dataType is null && allowedValues is null && requiresRestart is null && provisioningState is null ? default : new ServerConfigurationProperties(
                     value,
                     source,
                     description,
                     defaultValue,
                     dataType,
                     allowedValues,
-                    isRestartRequired,
+                    requiresRestart,
                     provisioningState,
                     default),
                 default);
@@ -339,10 +338,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="startIPAddress"> The start IP address of the cluster firewall rule. Must be IPv4 format. </param>
         /// <param name="endIPAddress"> The end IP address of the cluster firewall rule. Must be IPv4 format. </param>
         /// <param name="provisioningState"> Provisioning state of the firewall rule. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlFirewallRuleData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlFirewallRuleData CosmosDBForPostgreSqlFirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IPAddress startIPAddress = default, IPAddress endIPAddress = default, CosmosDBForPostgreSqlProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="CosmosDBForPostgreSql.FirewallRuleData"/> instance for mocking. </returns>
+        public static FirewallRuleData FirewallRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string startIPAddress = default, string endIPAddress = default, ProvisioningState? provisioningState = default)
         {
-            return new CosmosDBForPostgreSqlFirewallRuleData(
+            return new FirewallRuleData(
                 id,
                 name,
                 resourceType,
@@ -356,18 +355,18 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
-        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
+        /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
         /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlPrivateEndpointConnectionData CosmosDBForPostgreSqlPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, CosmosDBForPostgreSqlPrivateLinkServiceConnectionState connectionState = default, CosmosDBForPostgreSqlPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
+        public static CosmosDBForPostgreSqlPrivateEndpointConnectionData CosmosDBForPostgreSqlPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IEnumerable<string> groupIds = default, CosmosDBForPostgreSqlPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, CosmosDBForPostgreSqlPrivateEndpointConnectionProvisioningState? provisioningState = default, ResourceIdentifier privateEndpointId = default)
         {
             return new CosmosDBForPostgreSqlPrivateEndpointConnectionData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
+                groupIds is null && privateEndpointId is null && privateLinkServiceConnectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), privateLinkServiceConnectionState, provisioningState, default),
                 default);
         }
 
@@ -400,10 +399,10 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="objectId"> A type definition that refers the id to an Azure Resource Manager resource. </param>
         /// <param name="principalType"> Gets or sets the PrincipalType. </param>
         /// <param name="tenantId"> A type definition that refers the id to an Azure Resource Manager resource. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlRoleData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlRoleData CosmosDBForPostgreSqlRoleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RoleType? roleType = default, string password = default, CosmosDBForPostgreSqlProvisioningState? provisioningState = default, ResourceIdentifier objectId = default, PrincipalType? principalType = default, ResourceIdentifier tenantId = default)
+        /// <returns> A new <see cref="CosmosDBForPostgreSql.RoleData"/> instance for mocking. </returns>
+        public static RoleData RoleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, RoleType? roleType = default, string password = default, ProvisioningState? provisioningState = default, ResourceIdentifier objectId = default, PrincipalType? principalType = default, ResourceIdentifier tenantId = default)
         {
-            return new CosmosDBForPostgreSqlRoleData(
+            return new RoleData(
                 id,
                 name,
                 resourceType,
@@ -419,8 +418,8 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="serverEdition"> The edition of a server. </param>
         /// <param name="storageQuotaInMb"> The storage of a server in MB. </param>
         /// <param name="vCores"> The vCores count of a server. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the server. </param>
-        /// <param name="isPublicIPAccessEnabled"> If public access is enabled on server. </param>
+        /// <param name="enableHa"> If high availability (HA) is enabled or not for the server. </param>
+        /// <param name="enablePublicIPAccess"> If public access is enabled on server. </param>
         /// <param name="isReadOnly"> If server database is set to read-only by system maintenance depending on high disk space usage. </param>
         /// <param name="administratorLogin"> The administrator's login name of the servers in the cluster. </param>
         /// <param name="fullyQualifiedDomainName"> The fully qualified domain name of a server. </param>
@@ -430,20 +429,20 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="availabilityZone"> Availability Zone information of the server. </param>
         /// <param name="postgresqlVersion"> The major PostgreSQL version of server. </param>
         /// <param name="citusVersion"> The Citus extension version of server. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlClusterServerData"/> instance for mocking. </returns>
-        public static CosmosDBForPostgreSqlClusterServerData CosmosDBForPostgreSqlClusterServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serverEdition = default, int? storageQuotaInMb = default, int? vCores = default, bool? isHAEnabled = default, bool? isPublicIPAccessEnabled = default, bool? isReadOnly = default, string administratorLogin = default, string fullyQualifiedDomainName = default, CosmosDBForPostgreSqlServerRole? role = default, string state = default, string haState = default, string availabilityZone = default, string postgresqlVersion = default, string citusVersion = default)
+        /// <returns> A new <see cref="CosmosDBForPostgreSql.ClusterServerData"/> instance for mocking. </returns>
+        public static ClusterServerData ClusterServerData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string serverEdition = default, int? storageQuotaInMb = default, int? vCores = default, bool? enableHa = default, bool? enablePublicIPAccess = default, bool? isReadOnly = default, string administratorLogin = default, string fullyQualifiedDomainName = default, ServerRole? role = default, string state = default, string haState = default, string availabilityZone = default, string postgresqlVersion = default, string citusVersion = default)
         {
-            return new CosmosDBForPostgreSqlClusterServerData(
+            return new ClusterServerData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                serverEdition is null && storageQuotaInMb is null && vCores is null && isHAEnabled is null && isPublicIPAccessEnabled is null && isReadOnly is null && administratorLogin is null && fullyQualifiedDomainName is null && role is null && state is null && haState is null && availabilityZone is null && postgresqlVersion is null && citusVersion is null ? default : new ClusterServerProperties(
+                serverEdition is null && storageQuotaInMb is null && vCores is null && enableHa is null && enablePublicIPAccess is null && isReadOnly is null && administratorLogin is null && fullyQualifiedDomainName is null && role is null && state is null && haState is null && availabilityZone is null && postgresqlVersion is null && citusVersion is null ? default : new ClusterServerProperties(
                     serverEdition,
                     storageQuotaInMb,
                     vCores,
-                    isHAEnabled,
-                    isPublicIPAccessEnabled,
+                    enableHa,
+                    enablePublicIPAccess,
                     isReadOnly,
                     administratorLogin,
                     default,
@@ -457,129 +456,6 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 default);
         }
 
-        /// <summary> Represents a cluster. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="administratorLogin"> The administrator's login name of the servers in the cluster. </param>
-        /// <param name="administratorLoginPassword"> The password of the administrator login. Required for creation. </param>
-        /// <param name="provisioningState"> Provisioning state of the cluster. </param>
-        /// <param name="state"> A state of a cluster/server that is visible to user. </param>
-        /// <param name="postgresqlVersion"> The major PostgreSQL version on all cluster servers. </param>
-        /// <param name="citusVersion"> The Citus extension version on all cluster servers. </param>
-        /// <param name="maintenanceWindow"> Maintenance window of a cluster. </param>
-        /// <param name="preferredPrimaryZone"> Preferred primary availability zone (AZ) for all cluster servers. </param>
-        /// <param name="isShardsOnCoordinatorEnabled"> If distributed tables are placed on coordinator or not. Should be set to 'true' on single node clusters. Requires shard rebalancing after value is changed. </param>
-        /// <param name="isHAEnabled"> If high availability (HA) is enabled or not for the cluster. </param>
-        /// <param name="coordinatorServerEdition"> The edition of a coordinator server (default: GeneralPurpose). Required for creation. </param>
-        /// <param name="coordinatorStorageQuotaInMb"> The storage of a server in MB. Required for creation. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="coordinatorVCores"> The vCores count of a server (max: 96). Required for creation. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="isCoordinatorPublicIPAccessEnabled"> If public access is enabled on coordinator. </param>
-        /// <param name="nodeServerEdition"> The edition of a node server (default: MemoryOptimized). </param>
-        /// <param name="nodeCount"> Worker node count of the cluster. When node count is 0, it represents a single node configuration with the ability to create distributed tables on that node. 2 or more worker nodes represent multi-node configuration. Node count value cannot be 1. Required for creation. </param>
-        /// <param name="nodeStorageQuotaInMb"> The storage in MB on each worker node. See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="nodeVCores"> The compute in vCores on each worker node (max: 104). See https://learn.microsoft.com/azure/cosmos-db/postgresql/resources-compute for more information. </param>
-        /// <param name="isNodePublicIPAccessEnabled"> If public access is enabled on worker nodes. </param>
-        /// <param name="serverNames"> The list of server names in the cluster. </param>
-        /// <param name="sourceResourceId"> The resource id of source cluster for read replica clusters. </param>
-        /// <param name="sourceLocation"> The Azure region of source cluster for read replica clusters. </param>
-        /// <param name="pointInTimeUTC"> Date and time in UTC (ISO8601 format) for cluster restore. </param>
-        /// <param name="readReplicas"> The array of read replica clusters. </param>
-        /// <param name="earliestRestoreOn"> The earliest restore point time (ISO8601 format) for the cluster. </param>
-        /// <param name="privateEndpointConnections"> The private endpoint connections for a cluster. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlClusterData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CosmosDBForPostgreSqlClusterData CosmosDBForPostgreSqlClusterData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, string administratorLogin, string administratorLoginPassword, string provisioningState, string state, string postgresqlVersion, string citusVersion, CosmosDBForPostgreSqlMaintenanceWindow maintenanceWindow, string preferredPrimaryZone, bool? isShardsOnCoordinatorEnabled, bool? isHAEnabled, string coordinatorServerEdition, int? coordinatorStorageQuotaInMb, int? coordinatorVCores, bool? isCoordinatorPublicIPAccessEnabled, string nodeServerEdition, int? nodeCount, int? nodeStorageQuotaInMb, int? nodeVCores, bool? isNodePublicIPAccessEnabled, IEnumerable<CosmosDBForPostgreSqlServerNameItem> serverNames, ResourceIdentifier sourceResourceId, AzureLocation? sourceLocation, DateTimeOffset? pointInTimeUTC, IEnumerable<string> readReplicas, DateTimeOffset? earliestRestoreOn, IEnumerable<CosmosDBForPostgreSqlSimplePrivateEndpointConnection> privateEndpointConnections)
-        {
-            return new CosmosDBForPostgreSqlClusterData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                administratorLogin is null && administratorLoginPassword is null && provisioningState is null && state is null && postgresqlVersion is null && citusVersion is null && maintenanceWindow is null && preferredPrimaryZone is null && isShardsOnCoordinatorEnabled is null && isHAEnabled is null && coordinatorServerEdition is null && coordinatorStorageQuotaInMb is null && coordinatorVCores is null && isCoordinatorPublicIPAccessEnabled is null && nodeServerEdition is null && nodeCount is null && nodeStorageQuotaInMb is null && nodeVCores is null && isNodePublicIPAccessEnabled is null && serverNames is null && sourceResourceId is null && sourceLocation is null && pointInTimeUTC is null && readReplicas is null && earliestRestoreOn is null && privateEndpointConnections is null ? default : new ClusterProperties(
-                    default,
-                    administratorLogin,
-                    administratorLoginPassword,
-                    default,
-                    provisioningState,
-                    state,
-                    postgresqlVersion,
-                    citusVersion,
-                    maintenanceWindow,
-                    preferredPrimaryZone,
-                    isShardsOnCoordinatorEnabled,
-                    isHAEnabled,
-                    coordinatorServerEdition,
-                    coordinatorStorageQuotaInMb,
-                    coordinatorVCores,
-                    isCoordinatorPublicIPAccessEnabled,
-                    nodeServerEdition,
-                    nodeCount,
-                    nodeStorageQuotaInMb,
-                    nodeVCores,
-                    isNodePublicIPAccessEnabled,
-                    (serverNames ?? new ChangeTrackingList<CosmosDBForPostgreSqlServerNameItem>()).ToList(),
-                    sourceResourceId,
-                    sourceLocation,
-                    default,
-                    pointInTimeUTC,
-                    (readReplicas ?? new ChangeTrackingList<string>()).ToList(),
-                    earliestRestoreOn,
-                    (privateEndpointConnections ?? new ChangeTrackingList<CosmosDBForPostgreSqlSimplePrivateEndpointConnection>()).ToList(),
-                    default,
-                    default,
-                    default,
-                    default),
-                default,
-                default);
-        }
-
-        /// <summary> A private endpoint connection. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="privateEndpointId"> Resource id of the private endpoint. </param>
-        /// <param name="groupIds"> Group ids of the private endpoint connection. </param>
-        /// <param name="privateLinkServiceConnectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
-        /// <returns> A new <see cref="Models.CosmosDBForPostgreSqlSimplePrivateEndpointConnection"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CosmosDBForPostgreSqlSimplePrivateEndpointConnection CosmosDBForPostgreSqlSimplePrivateEndpointConnection(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResourceIdentifier privateEndpointId, IEnumerable<string> groupIds, CosmosDBForPostgreSqlPrivateLinkServiceConnectionState privateLinkServiceConnectionState)
-        {
-            return new CosmosDBForPostgreSqlSimplePrivateEndpointConnection(
-                id,
-                name,
-                resourceType,
-                systemData,
-                privateEndpointId is null && groupIds is null && privateLinkServiceConnectionState is null ? default : new PrivateEndpointConnectionSimpleProperties(privateEndpointId is null ? default : new PrivateEndpointProperty(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), privateLinkServiceConnectionState, default),
-                default);
-        }
-
-        /// <summary> Represents a cluster role. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="password"> The password of the cluster role. If an identity is used, password will not be required. </param>
-        /// <param name="provisioningState"> Provisioning state of the role. </param>
-        /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlRoleData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CosmosDBForPostgreSqlRoleData CosmosDBForPostgreSqlRoleData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string password, CosmosDBForPostgreSqlProvisioningState? provisioningState)
-        {
-            return new CosmosDBForPostgreSqlRoleData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                password is null && provisioningState is null ? default : new RoleProperties(default, password, default, provisioningState, default),
-                default);
-        }
-
         /// <summary> A private endpoint connection resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -587,7 +463,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="groupIds"> The group ids for the private endpoint resource. </param>
         /// <param name="privateEndpointId"> The resource identifier of the private endpoint. </param>
-        /// <param name="connectionState"> A collection of information about the state of the connection between service consumer and provider. </param>
+        /// <param name="connectionState"></param>
         /// <param name="provisioningState"> The provisioning state of the private endpoint connection resource. </param>
         /// <returns> A new <see cref="CosmosDBForPostgreSql.CosmosDBForPostgreSqlPrivateEndpointConnectionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -598,7 +474,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
                 name,
                 resourceType,
                 systemData,
-                groupIds is null && privateEndpointId is null && connectionState is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), connectionState, provisioningState, default),
+                groupIds is null && privateEndpointId is null && provisioningState is null ? default : new PrivateEndpointConnectionProperties((groupIds ?? new ChangeTrackingList<string>()).ToList(), privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), default, provisioningState, default),
                 default);
         }
     }

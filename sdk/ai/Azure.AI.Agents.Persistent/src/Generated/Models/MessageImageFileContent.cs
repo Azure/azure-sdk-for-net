@@ -14,12 +14,22 @@ namespace Azure.AI.Agents.Persistent
     public partial class MessageImageFileContent : MessageContent
     {
         /// <summary> Initializes a new instance of <see cref="MessageImageFileContent"/>. </summary>
+        /// <param name="imageFile"> The image file for this thread message content item. </param>
+        internal MessageImageFileContent(MessageImageFileDetails imageFile) : base("image_file")
+        {
+            ImageFile = imageFile;
+        }
+
+        /// <summary> Initializes a new instance of <see cref="MessageImageFileContent"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalDetails"> The image file for this thread message content item. </param>
-        internal MessageImageFileContent(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalMessageImageFileDetails internalDetails) : base(@type, additionalBinaryDataProperties)
+        /// <param name="imageFile"> The image file for this thread message content item. </param>
+        internal MessageImageFileContent(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, MessageImageFileDetails imageFile) : base(@type, additionalBinaryDataProperties)
         {
-            InternalDetails = internalDetails;
+            ImageFile = imageFile;
         }
+
+        /// <summary> The image file for this thread message content item. </summary>
+        public MessageImageFileDetails ImageFile { get; }
     }
 }

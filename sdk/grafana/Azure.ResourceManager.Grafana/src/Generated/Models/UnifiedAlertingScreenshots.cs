@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.Grafana.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="UnifiedAlertingScreenshots"/>. </summary>
-        /// <param name="isCaptureEnabled"> Set to false to disable capture screenshot in Unified Alert due to performance issue. </param>
+        /// <param name="captureEnabled"> Set to false to disable capture screenshot in Unified Alert due to performance issue. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnifiedAlertingScreenshots(bool? isCaptureEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UnifiedAlertingScreenshots(bool? captureEnabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsCaptureEnabled = isCaptureEnabled;
+            CaptureEnabled = captureEnabled;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Set to false to disable capture screenshot in Unified Alert due to performance issue. </summary>
-        public bool? IsCaptureEnabled { get; set; }
+        public bool? CaptureEnabled { get; set; }
     }
 }

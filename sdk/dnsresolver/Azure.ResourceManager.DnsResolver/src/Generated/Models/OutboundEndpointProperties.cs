@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DnsResolver;
 
 namespace Azure.ResourceManager.DnsResolver.Models
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <summary> Initializes a new instance of <see cref="OutboundEndpointProperties"/>. </summary>
         /// <param name="subnetId"> Resource ID. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subnetId"/> is null. </exception>
-        public OutboundEndpointProperties(ResourceIdentifier subnetId)
+        public OutboundEndpointProperties(string subnetId)
         {
             Argument.AssertNotNull(subnetId, nameof(subnetId));
 
@@ -33,7 +32,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="provisioningState"> The current provisioning state of the outbound endpoint. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="resourceGuid"> The resourceGuid property of the outbound endpoint resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OutboundEndpointProperties(SubResource subnet, DnsResolverProvisioningState? provisioningState, Guid? resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OutboundEndpointProperties(SubResource subnet, ProvisioningState? provisioningState, string resourceGuid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Subnet = subnet;
             ProvisioningState = provisioningState;
@@ -45,13 +44,13 @@ namespace Azure.ResourceManager.DnsResolver.Models
         internal SubResource Subnet { get; set; }
 
         /// <summary> The current provisioning state of the outbound endpoint. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resourceGuid property of the outbound endpoint resource. </summary>
-        public Guid? ResourceGuid { get; }
+        public string ResourceGuid { get; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier SubnetId
+        public string SubnetId
         {
             get
             {

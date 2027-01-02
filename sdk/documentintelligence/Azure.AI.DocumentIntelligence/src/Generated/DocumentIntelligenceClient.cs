@@ -14,13 +14,16 @@ using Azure.Core.Pipeline;
 
 namespace Azure.AI.DocumentIntelligence
 {
-    /// <summary> The DocumentIntelligenceClient. </summary>
+    /// <summary> Extracts content, layout, and structured data from documents. </summary>
     public partial class DocumentIntelligenceClient
     {
         private readonly Uri _endpoint;
         private const string AuthorizationHeader = "Ocp-Apim-Subscription-Key";
         private static readonly string[] AuthorizationScopes = new string[] { "https://cognitiveservices.azure.com/.default" };
         private readonly string _apiVersion;
+        private MiscellaneousOperations _cachedMiscellaneousOperations;
+        private DocumentModels _cachedDocumentModels;
+        private DocumentClassifiers _cachedDocumentClassifiers;
 
         /// <summary> Initializes a new instance of DocumentIntelligenceClient for mocking. </summary>
         protected DocumentIntelligenceClient()
@@ -97,72 +100,22 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        /// <summary>
-        /// [Protocol Method] List batch document analysis results.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="modelId"> Unique document model name. </param>
-        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="modelId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="modelId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        public virtual Pageable<BinaryData> GetAnalyzeBatchResults(string modelId, RequestContext context)
+        /// <summary> Initializes a new instance of MiscellaneousOperations. </summary>
+        public virtual MiscellaneousOperations GetMiscellaneousOperationsClient()
         {
-            Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
-
-            return new GetAnalyzeBatchResultsCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return Volatile.Read(ref _cachedMiscellaneousOperations) ?? Interlocked.CompareExchange(ref _cachedMiscellaneousOperations, new MiscellaneousOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedMiscellaneousOperations;
         }
 
-        /// <summary>
-        /// [Protocol Method] List batch document analysis results.
-        /// <list type="bullet">
-        /// <item>
-        /// <description> This <see href="https://aka.ms/azsdk/net/protocol-methods">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="modelId"> Unique document model name. </param>
-        /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="modelId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="modelId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        /// <returns> The response returned from the service. </returns>
-        public virtual AsyncPageable<BinaryData> GetAnalyzeBatchResultsAsync(string modelId, RequestContext context)
+        /// <summary> Initializes a new instance of DocumentModels. </summary>
+        public virtual DocumentModels GetDocumentModelsClient()
         {
-            Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
-
-            return new GetAnalyzeBatchResultsAsyncCollectionResult(this, modelId, context, "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return Volatile.Read(ref _cachedDocumentModels) ?? Interlocked.CompareExchange(ref _cachedDocumentModels, new DocumentModels(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDocumentModels;
         }
 
-        /// <summary> List batch document analysis results. </summary>
-        /// <param name="modelId"> Unique document model name. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="modelId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="modelId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Pageable<AnalyzeBatchOperationDetails> GetAnalyzeBatchResults(string modelId, CancellationToken cancellationToken = default)
+        /// <summary> Initializes a new instance of DocumentClassifiers. </summary>
+        public virtual DocumentClassifiers GetDocumentClassifiersClient()
         {
-            Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
-
-            return new GetAnalyzeBatchResultsCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
-        }
-
-        /// <summary> List batch document analysis results. </summary>
-        /// <param name="modelId"> Unique document model name. </param>
-        /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="modelId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="modelId"/> is an empty string, and was expected to be non-empty. </exception>
-        /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual AsyncPageable<AnalyzeBatchOperationDetails> GetAnalyzeBatchResultsAsync(string modelId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(modelId, nameof(modelId));
-
-            return new GetAnalyzeBatchResultsAsyncCollectionResultOfT(this, modelId, cancellationToken.ToRequestContext(), "DocumentIntelligenceClient.GetAnalyzeBatchResults");
+            return Volatile.Read(ref _cachedDocumentClassifiers) ?? Interlocked.CompareExchange(ref _cachedDocumentClassifiers, new DocumentClassifiers(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDocumentClassifiers;
         }
     }
 }

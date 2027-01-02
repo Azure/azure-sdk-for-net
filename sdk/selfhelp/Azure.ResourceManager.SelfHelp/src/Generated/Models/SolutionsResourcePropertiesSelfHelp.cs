@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <summary> Initializes a new instance of <see cref="SolutionsResourcePropertiesSelfHelp"/>. </summary>
         public SolutionsResourcePropertiesSelfHelp()
         {
-            Sections = new ChangeTrackingList<SolutionSection>();
+            Sections = new ChangeTrackingList<SectionSelfHelp>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SolutionsResourcePropertiesSelfHelp"/>. </summary>
@@ -30,7 +30,7 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="replacementMaps"> Solution replacement maps. </param>
         /// <param name="sections"> List of section object. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SolutionsResourcePropertiesSelfHelp(string solutionId, string title, string content, ReplacementMapsResult replacementMaps, IReadOnlyList<SolutionSection> sections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SolutionsResourcePropertiesSelfHelp(string solutionId, string title, string content, ReplacementMapsSelfHelp replacementMaps, IReadOnlyList<SectionSelfHelp> sections, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SolutionId = solutionId;
             Title = title;
@@ -50,9 +50,9 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string Content { get; }
 
         /// <summary> Solution replacement maps. </summary>
-        public ReplacementMapsResult ReplacementMaps { get; }
+        public ReplacementMapsSelfHelp ReplacementMaps { get; }
 
         /// <summary> List of section object. </summary>
-        public IReadOnlyList<SolutionSection> Sections { get; } = new ChangeTrackingList<SolutionSection>();
+        public IReadOnlyList<SectionSelfHelp> Sections { get; } = new ChangeTrackingList<SectionSelfHelp>();
     }
 }

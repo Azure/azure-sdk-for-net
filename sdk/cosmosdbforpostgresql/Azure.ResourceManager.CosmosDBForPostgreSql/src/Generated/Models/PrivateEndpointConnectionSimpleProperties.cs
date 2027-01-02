@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.CosmosDBForPostgreSql;
 
 namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
@@ -19,7 +18,7 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PrivateEndpointConnectionSimpleProperties"/>. </summary>
-        public PrivateEndpointConnectionSimpleProperties()
+        internal PrivateEndpointConnectionSimpleProperties()
         {
             GroupIds = new ChangeTrackingList<string>();
         }
@@ -38,28 +37,20 @@ namespace Azure.ResourceManager.CosmosDBForPostgreSql.Models
         }
 
         /// <summary> Private endpoint which the connection belongs to. </summary>
-        internal PrivateEndpointProperty PrivateEndpoint { get; set; }
+        internal PrivateEndpointProperty PrivateEndpoint { get; }
 
         /// <summary> Group ids of the private endpoint connection. </summary>
         public IList<string> GroupIds { get; } = new ChangeTrackingList<string>();
 
         /// <summary> A collection of information about the state of the connection between service consumer and provider. </summary>
-        public CosmosDBForPostgreSqlPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState { get; set; }
+        public CosmosDBForPostgreSqlPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState { get; }
 
         /// <summary> Resource id of the private endpoint. </summary>
-        public ResourceIdentifier PrivateEndpointId
+        public string PrivateEndpointId
         {
             get
             {
                 return PrivateEndpoint is null ? default : PrivateEndpoint.Id;
-            }
-            set
-            {
-                if (PrivateEndpoint is null)
-                {
-                    PrivateEndpoint = new PrivateEndpointProperty();
-                }
-                PrivateEndpoint.Id = value;
             }
         }
     }

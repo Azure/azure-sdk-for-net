@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
 {
     internal partial class Evidence
     {
-        internal partial class GetByReportCollectionResultOfT : Pageable<AppComplianceReportEvidenceData>
+        internal partial class GetByReportCollectionResultOfT : Pageable<EvidenceResourceData>
         {
             private readonly Evidence _client;
             private readonly string _reportName;
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByReportCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<AppComplianceReportEvidenceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<EvidenceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -74,9 +74,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    AppComplianceReportEvidenceListResult result = AppComplianceReportEvidenceListResult.FromResponse(response);
+                    EvidenceResourceListResult result = EvidenceResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AppComplianceReportEvidenceData>.FromValues((IReadOnlyList<AppComplianceReportEvidenceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<EvidenceResourceData>.FromValues((IReadOnlyList<EvidenceResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             }
         }
 
-        internal partial class GetByReportAsyncCollectionResultOfT : AsyncPageable<AppComplianceReportEvidenceData>
+        internal partial class GetByReportAsyncCollectionResultOfT : AsyncPageable<EvidenceResourceData>
         {
             private readonly Evidence _client;
             private readonly string _reportName;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByReportAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<AppComplianceReportEvidenceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<EvidenceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AppComplianceReportEvidenceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<EvidenceResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -167,9 +167,9 @@ namespace Azure.ResourceManager.AppComplianceAutomation
                     {
                         yield break;
                     }
-                    AppComplianceReportEvidenceListResult result = AppComplianceReportEvidenceListResult.FromResponse(response);
+                    EvidenceResourceListResult result = EvidenceResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AppComplianceReportEvidenceData>.FromValues((IReadOnlyList<AppComplianceReportEvidenceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<EvidenceResourceData>.FromValues((IReadOnlyList<EvidenceResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

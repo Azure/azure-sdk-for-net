@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Data contract for patch. </summary>
     public partial class AlertProcessingRulePatch : IJsonModel<AlertProcessingRulePatch>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_AlertProcessingRulesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AlertProcessingRulePatch)} does not support writing '{options.Format}' format.");
             }

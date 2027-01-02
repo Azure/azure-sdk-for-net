@@ -4,43 +4,20 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "JobRouterAdministrationClient": {
+        "AzureCommunicationRoutingServiceClient": {
           "type": "object",
-          "description": "Configuration for JobRouterAdministrationClient.",
+          "description": "Configuration for AzureCommunicationRoutingServiceClient.",
           "properties": {
             "Endpoint": {
               "type": "string",
               "format": "uri",
               "description": "Gets or sets the Endpoint."
             },
-            "ConnectionString": {
-              "type": "string"
-            },
             "Credential": {
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/jobRouterClientOptions"
-            }
-          }
-        },
-        "JobRouterClient": {
-          "type": "object",
-          "description": "Configuration for JobRouterClient.",
-          "properties": {
-            "Endpoint": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the Endpoint."
-            },
-            "ConnectionString": {
-              "type": "string"
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/jobRouterClientOptions"
+              "$ref": "#/definitions/azureCommunicationRoutingServiceClientOptions"
             }
           }
         }
@@ -52,7 +29,7 @@
     }
   },
   "definitions": {
-    "jobRouterClientOptions": {
+    "azureCommunicationRoutingServiceClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"

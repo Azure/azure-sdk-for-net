@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
     public partial class ThreeTierFullResourceNames : ThreeTierCustomResourceNames
     {
         /// <summary> Initializes a new instance of <see cref="ThreeTierFullResourceNames"/>. </summary>
-        public ThreeTierFullResourceNames() : base(SapNamingPatternType.FullResourceName)
+        public ThreeTierFullResourceNames() : base(NamingPatternType.FullResourceName)
         {
         }
 
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <param name="applicationServer"> The full resource names object for application layer resources. The number of entries in this list should be equal to the number VMs to be created for application layer. </param>
         /// <param name="databaseServer"> The full resource names object for database layer resources. The number of entries in this list should be equal to the number VMs to be created for database layer. </param>
         /// <param name="sharedStorage"> The resource names object for shared storage. </param>
-        internal ThreeTierFullResourceNames(SapNamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties, CentralServerFullResourceNames centralServer, ApplicationServerFullResourceNames applicationServer, DatabaseServerFullResourceNames databaseServer, SharedStorageResourceNames sharedStorage) : base(namingPatternType, additionalBinaryDataProperties)
+        internal ThreeTierFullResourceNames(NamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties, CentralServerFullResourceNames centralServer, ApplicationServerFullResourceNames applicationServer, DatabaseServerFullResourceNames databaseServer, SharedStorageResourceNames sharedStorage) : base(namingPatternType, additionalBinaryDataProperties)
         {
             CentralServer = centralServer;
             ApplicationServer = applicationServer;

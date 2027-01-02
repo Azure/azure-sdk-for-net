@@ -26,16 +26,16 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <param name="effectiveOn"> The timestamp when the revocation is effective. </param>
         /// <param name="reason"> Reason for revocation. </param>
         /// <param name="remarks"> Remarks for the revocation. </param>
-        /// <param name="revocationStatus"> Status of the revocation. </param>
+        /// <param name="status"> Status of the revocation. </param>
         /// <param name="failureReason"> Reason for the revocation failure. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Revocation(DateTimeOffset? requestedOn, DateTimeOffset? effectiveOn, string reason, string remarks, CertificateRevocationStatus? revocationStatus, string failureReason, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Revocation(DateTimeOffset? requestedOn, DateTimeOffset? effectiveOn, string reason, string remarks, RevocationStatus? status, string failureReason, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RequestedOn = requestedOn;
             EffectiveOn = effectiveOn;
             Reason = reason;
             Remarks = remarks;
-            RevocationStatus = revocationStatus;
+            Status = status;
             FailureReason = failureReason;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         public string Remarks { get; }
 
         /// <summary> Status of the revocation. </summary>
-        public CertificateRevocationStatus? RevocationStatus { get; }
+        public RevocationStatus? Status { get; }
 
         /// <summary> Reason for the revocation failure. </summary>
         public string FailureReason { get; }

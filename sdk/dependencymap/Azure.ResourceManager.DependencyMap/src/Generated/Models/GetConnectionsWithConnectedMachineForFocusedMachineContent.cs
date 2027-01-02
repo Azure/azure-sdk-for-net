@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DependencyMap;
 
 namespace Azure.ResourceManager.DependencyMap.Models
@@ -22,7 +21,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="focusedMachineId"> Source machine arm id. </param>
         /// <param name="connectedMachineId"> Destination machine arm id. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="focusedMachineId"/> or <paramref name="connectedMachineId"/> is null. </exception>
-        public GetConnectionsWithConnectedMachineForFocusedMachineContent(ResourceIdentifier focusedMachineId, ResourceIdentifier connectedMachineId)
+        public GetConnectionsWithConnectedMachineForFocusedMachineContent(string focusedMachineId, string connectedMachineId)
         {
             Argument.AssertNotNull(focusedMachineId, nameof(focusedMachineId));
             Argument.AssertNotNull(connectedMachineId, nameof(connectedMachineId));
@@ -36,7 +35,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="connectedMachineId"> Destination machine arm id. </param>
         /// <param name="filters"> Filters for GetNetworkConnectionsBetweenMachines. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GetConnectionsWithConnectedMachineForFocusedMachineContent(ResourceIdentifier focusedMachineId, ResourceIdentifier connectedMachineId, DependencyMapVisualizationFilter filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GetConnectionsWithConnectedMachineForFocusedMachineContent(string focusedMachineId, string connectedMachineId, DependencyMapVisualizationFilter filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FocusedMachineId = focusedMachineId;
             ConnectedMachineId = connectedMachineId;
@@ -45,10 +44,10 @@ namespace Azure.ResourceManager.DependencyMap.Models
         }
 
         /// <summary> Source machine arm id. </summary>
-        public ResourceIdentifier FocusedMachineId { get; }
+        public string FocusedMachineId { get; }
 
         /// <summary> Destination machine arm id. </summary>
-        public ResourceIdentifier ConnectedMachineId { get; }
+        public string ConnectedMachineId { get; }
 
         /// <summary> Filters for GetNetworkConnectionsBetweenMachines. </summary>
         public DependencyMapVisualizationFilter Filters { get; set; }

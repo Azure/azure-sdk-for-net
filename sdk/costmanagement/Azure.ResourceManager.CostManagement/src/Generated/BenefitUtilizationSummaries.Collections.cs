@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CostManagement
 {
     internal partial class BenefitUtilizationSummaries
     {
-        internal partial class GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT : Pageable<BenefitUtilizationSummary>
+        internal partial class GetByBillingAccountIdCollectionResultOfT : Pageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _billingAccountId;
@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByBillingAccountIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="billingAccountId"> BillingAccount ID. </param>
             /// <param name="grainParameter"> Grain. </param>
             /// <param name="filter"> Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByBillingAccountIdCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _billingAccountId = billingAccountId;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByBillingAccountIdCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByBillingAccountIdCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesByBillingAccountIdRequest(nextLink, _billingAccountId, _grainParameter, _filter, _context) : _client.CreateGetBenefitUtilizationSummariesByBillingAccountIdRequest(_billingAccountId, _grainParameter, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByBillingAccountIdRequest(nextLink, _billingAccountId, _grainParameter, _filter, _context) : _client.CreateGetByBillingAccountIdRequest(_billingAccountId, _grainParameter, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
+        internal partial class GetByBillingAccountIdAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _billingAccountId;
@@ -99,14 +99,14 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByBillingAccountIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="billingAccountId"> BillingAccount ID. </param>
             /// <param name="grainParameter"> Grain. </param>
             /// <param name="filter"> Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByBillingAccountIdAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _billingAccountId = billingAccountId;
@@ -116,10 +116,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByBillingAccountIdAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByBillingAccountIdAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesByBillingAccountIdRequest(nextLink, _billingAccountId, _grainParameter, _filter, _context) : _client.CreateGetBenefitUtilizationSummariesByBillingAccountIdRequest(_billingAccountId, _grainParameter, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByBillingAccountIdRequest(nextLink, _billingAccountId, _grainParameter, _filter, _context) : _client.CreateGetByBillingAccountIdRequest(_billingAccountId, _grainParameter, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT : Pageable<BenefitUtilizationSummary>
+        internal partial class GetByBillingProfileIdCollectionResultOfT : Pageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _billingAccountId;
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByBillingProfileIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="billingAccountId"> BillingAccount ID. </param>
             /// <param name="billingProfileId"> Billing Profile ID. </param>
@@ -196,7 +196,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="filter"> Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByBillingProfileIdCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _billingAccountId = billingAccountId;
@@ -207,10 +207,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByBillingProfileIdCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByBillingProfileIdCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -237,7 +237,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesByBillingProfileIdRequest(nextLink, _billingAccountId, _billingProfileId, _grainParameter, _filter, _context) : _client.CreateGetBenefitUtilizationSummariesByBillingProfileIdRequest(_billingAccountId, _billingProfileId, _grainParameter, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByBillingProfileIdRequest(nextLink, _billingAccountId, _billingProfileId, _grainParameter, _filter, _context) : _client.CreateGetByBillingProfileIdRequest(_billingAccountId, _billingProfileId, _grainParameter, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -252,7 +252,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
+        internal partial class GetByBillingProfileIdAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _billingAccountId;
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByBillingProfileIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="billingAccountId"> BillingAccount ID. </param>
             /// <param name="billingProfileId"> Billing Profile ID. </param>
@@ -270,7 +270,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="filter"> Supports filtering by properties/benefitId, properties/benefitOrderId and properties/usageDate. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByBillingProfileIdAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _billingAccountId = billingAccountId;
@@ -281,10 +281,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByBillingProfileIdAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByBillingProfileIdAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -320,7 +320,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesByBillingProfileIdRequest(nextLink, _billingAccountId, _billingProfileId, _grainParameter, _filter, _context) : _client.CreateGetBenefitUtilizationSummariesByBillingProfileIdRequest(_billingAccountId, _billingProfileId, _grainParameter, _filter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByBillingProfileIdRequest(nextLink, _billingAccountId, _billingProfileId, _grainParameter, _filter, _context) : _client.CreateGetByBillingProfileIdRequest(_billingAccountId, _billingProfileId, _grainParameter, _filter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT : Pageable<BenefitUtilizationSummary>
+        internal partial class GetBySavingsPlanOrderCollectionResultOfT : Pageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _savingsPlanOrderId;
@@ -352,14 +352,14 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySavingsPlanOrderCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="savingsPlanOrderId"> Savings plan order ID. </param>
             /// <param name="filter"> Supports filtering by properties/usageDate. </param>
             /// <param name="grainParameter"> Grain. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySavingsPlanOrderCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _savingsPlanOrderId = savingsPlanOrderId;
@@ -369,10 +369,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySavingsPlanOrderCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetBySavingsPlanOrderCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -399,7 +399,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesBySavingsPlanOrderRequest(nextLink, _savingsPlanOrderId, _filter, _grainParameter, _context) : _client.CreateGetBenefitUtilizationSummariesBySavingsPlanOrderRequest(_savingsPlanOrderId, _filter, _grainParameter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySavingsPlanOrderRequest(nextLink, _savingsPlanOrderId, _filter, _grainParameter, _context) : _client.CreateGetBySavingsPlanOrderRequest(_savingsPlanOrderId, _filter, _grainParameter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -414,7 +414,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
+        internal partial class GetBySavingsPlanOrderAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _savingsPlanOrderId;
@@ -423,14 +423,14 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySavingsPlanOrderAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="savingsPlanOrderId"> Savings plan order ID. </param>
             /// <param name="filter"> Supports filtering by properties/usageDate. </param>
             /// <param name="grainParameter"> Grain. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySavingsPlanOrderAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _savingsPlanOrderId = savingsPlanOrderId;
@@ -440,10 +440,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySavingsPlanOrderAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetBySavingsPlanOrderAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -479,7 +479,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesBySavingsPlanOrderRequest(nextLink, _savingsPlanOrderId, _filter, _grainParameter, _context) : _client.CreateGetBenefitUtilizationSummariesBySavingsPlanOrderRequest(_savingsPlanOrderId, _filter, _grainParameter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySavingsPlanOrderRequest(nextLink, _savingsPlanOrderId, _filter, _grainParameter, _context) : _client.CreateGetBySavingsPlanOrderRequest(_savingsPlanOrderId, _filter, _grainParameter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -502,7 +502,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT : Pageable<BenefitUtilizationSummary>
+        internal partial class GetBySavingsPlanIdCollectionResultOfT : Pageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _savingsPlanOrderId;
@@ -512,7 +512,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySavingsPlanIdCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="savingsPlanOrderId"> Savings plan order ID. </param>
             /// <param name="savingsPlanId"> Savings plan ID. </param>
@@ -520,7 +520,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="grainParameter"> Grain. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySavingsPlanIdCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _savingsPlanOrderId = savingsPlanOrderId;
@@ -531,10 +531,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySavingsPlanIdCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetBySavingsPlanIdCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -561,7 +561,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesBySavingsPlanIdRequest(nextLink, _savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context) : _client.CreateGetBenefitUtilizationSummariesBySavingsPlanIdRequest(_savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySavingsPlanIdRequest(nextLink, _savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context) : _client.CreateGetBySavingsPlanIdRequest(_savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -576,7 +576,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
+        internal partial class GetBySavingsPlanIdAsyncCollectionResultOfT : AsyncPageable<BenefitUtilizationSummary>
         {
             private readonly BenefitUtilizationSummaries _client;
             private readonly string _savingsPlanOrderId;
@@ -586,7 +586,7 @@ namespace Azure.ResourceManager.CostManagement
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySavingsPlanIdAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The BenefitUtilizationSummaries client used to send requests. </param>
             /// <param name="savingsPlanOrderId"> Savings plan order ID. </param>
             /// <param name="savingsPlanId"> Savings plan ID. </param>
@@ -594,7 +594,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="grainParameter"> Grain. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySavingsPlanIdAsyncCollectionResultOfT(BenefitUtilizationSummaries client, string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _savingsPlanOrderId = savingsPlanOrderId;
@@ -605,10 +605,10 @@ namespace Azure.ResourceManager.CostManagement
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySavingsPlanIdAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetBySavingsPlanIdAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<BenefitUtilizationSummary>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -644,7 +644,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetBenefitUtilizationSummariesBySavingsPlanIdRequest(nextLink, _savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context) : _client.CreateGetBenefitUtilizationSummariesBySavingsPlanIdRequest(_savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySavingsPlanIdRequest(nextLink, _savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context) : _client.CreateGetBySavingsPlanIdRequest(_savingsPlanOrderId, _savingsPlanId, _filter, _grainParameter, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

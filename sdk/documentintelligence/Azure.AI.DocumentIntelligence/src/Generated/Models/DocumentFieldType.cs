@@ -23,9 +23,9 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Phone number, normalized to E.164 (+{CountryCode}{SubscriberNumber}) format. </summary>
         private const string PhoneNumberValue = "phoneNumber";
         /// <summary> Floating point number, normalized to double precision floating point. </summary>
-        private const string DoubleValue = "number";
+        private const string NumberValue = "number";
         /// <summary> Integer number, normalized to 64-bit signed integer. </summary>
-        private const string Int64Value = "integer";
+        private const string IntegerValue = "integer";
         /// <summary> Is field selected?. </summary>
         private const string SelectionMarkValue = "selectionMark";
         /// <summary> Country/region, normalized to ISO 3166-1 alpha-3 format (ex. USA). </summary>
@@ -33,9 +33,9 @@ namespace Azure.AI.DocumentIntelligence
         /// <summary> Is signature present?. </summary>
         private const string SignatureValue = "signature";
         /// <summary> List of subfields of the same type. </summary>
-        private const string ListValue = "array";
+        private const string ArrayValue = "array";
         /// <summary> Named list of subfields of potentially different types. </summary>
-        private const string DictionaryValue = "object";
+        private const string ObjectValue = "object";
         /// <summary> Currency amount with optional currency symbol and unit. </summary>
         private const string CurrencyValue = "currency";
         /// <summary> Parsed address. </summary>
@@ -44,6 +44,10 @@ namespace Azure.AI.DocumentIntelligence
         private const string BooleanValue = "boolean";
         /// <summary> Array of selected string values. </summary>
         private const string SelectionGroupValue = "selectionGroup";
+        private const string DoubleValue = "number";
+        private const string Int64Value = "integer";
+        private const string ListValue = "array";
+        private const string DictionaryValue = "object";
 
         /// <summary> Initializes a new instance of <see cref="DocumentFieldType"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -68,10 +72,10 @@ namespace Azure.AI.DocumentIntelligence
         public static DocumentFieldType PhoneNumber { get; } = new DocumentFieldType(PhoneNumberValue);
 
         /// <summary> Floating point number, normalized to double precision floating point. </summary>
-        public static DocumentFieldType Double { get; } = new DocumentFieldType(DoubleValue);
+        public static DocumentFieldType Number { get; } = new DocumentFieldType(NumberValue);
 
         /// <summary> Integer number, normalized to 64-bit signed integer. </summary>
-        public static DocumentFieldType Int64 { get; } = new DocumentFieldType(Int64Value);
+        public static DocumentFieldType Integer { get; } = new DocumentFieldType(IntegerValue);
 
         /// <summary> Is field selected?. </summary>
         public static DocumentFieldType SelectionMark { get; } = new DocumentFieldType(SelectionMarkValue);
@@ -83,10 +87,10 @@ namespace Azure.AI.DocumentIntelligence
         public static DocumentFieldType Signature { get; } = new DocumentFieldType(SignatureValue);
 
         /// <summary> List of subfields of the same type. </summary>
-        public static DocumentFieldType List { get; } = new DocumentFieldType(ListValue);
+        public static DocumentFieldType Array { get; } = new DocumentFieldType(ArrayValue);
 
         /// <summary> Named list of subfields of potentially different types. </summary>
-        public static DocumentFieldType Dictionary { get; } = new DocumentFieldType(DictionaryValue);
+        public static DocumentFieldType Object { get; } = new DocumentFieldType(ObjectValue);
 
         /// <summary> Currency amount with optional currency symbol and unit. </summary>
         public static DocumentFieldType Currency { get; } = new DocumentFieldType(CurrencyValue);
@@ -99,6 +103,18 @@ namespace Azure.AI.DocumentIntelligence
 
         /// <summary> Array of selected string values. </summary>
         public static DocumentFieldType SelectionGroup { get; } = new DocumentFieldType(SelectionGroupValue);
+
+        /// <summary> Gets the Double. </summary>
+        public static DocumentFieldType Double { get; } = new DocumentFieldType(DoubleValue);
+
+        /// <summary> Gets the Int64. </summary>
+        public static DocumentFieldType Int64 { get; } = new DocumentFieldType(Int64Value);
+
+        /// <summary> Gets the List. </summary>
+        public static DocumentFieldType List { get; } = new DocumentFieldType(ListValue);
+
+        /// <summary> Gets the Dictionary. </summary>
+        public static DocumentFieldType Dictionary { get; } = new DocumentFieldType(DictionaryValue);
 
         /// <summary> Determines if two <see cref="DocumentFieldType"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

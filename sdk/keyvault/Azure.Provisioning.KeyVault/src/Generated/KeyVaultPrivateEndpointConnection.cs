@@ -23,7 +23,7 @@ namespace Azure.Provisioning.KeyVault
         private BicepValue<AzureLocation> _location;
         private BicepDictionary<string> _tags;
         private BicepValue<ETag> _eTag;
-        private ProvisioningResourceReference<KeyVaultService> _parent;
+        private ProvisioningResourceReference<Vault> _parent;
 
         /// <summary> Creates a new KeyVaultPrivateEndpointConnection. </summary>
         /// <param name="bicepIdentifier"> The bicep identifier name. </param>
@@ -118,7 +118,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets or sets the Parent. </summary>
-        public KeyVaultService Parent
+        public Vault Parent
         {
             get
             {
@@ -132,12 +132,12 @@ namespace Azure.Provisioning.KeyVault
             }
         }
 
-        /// <summary> Gets or sets the ConnectionState. </summary>
-        public KeyVaultPrivateLinkServiceConnectionState ConnectionState
+        /// <summary> Gets or sets the PrivateLinkServiceConnectionState. </summary>
+        public KeyVaultPrivateLinkServiceConnectionState PrivateLinkServiceConnectionState
         {
             get
             {
-                return Properties is null ? default : Properties.ConnectionState;
+                return Properties is null ? default : Properties.PrivateLinkServiceConnectionState;
             }
             set
             {
@@ -145,7 +145,7 @@ namespace Azure.Provisioning.KeyVault
                 {
                     Properties = new PrivateEndpointConnectionProperties();
                 }
-                Properties.ConnectionState = value;
+                Properties.PrivateLinkServiceConnectionState = value;
             }
         }
 
@@ -163,7 +163,7 @@ namespace Azure.Provisioning.KeyVault
         }
 
         /// <summary> Gets the Id. </summary>
-        public BicepValue<ResourceIdentifier> PrivateEndpointId
+        public BicepValue<string> PrivateEndpointId
         {
             get
             {
@@ -186,7 +186,7 @@ namespace Azure.Provisioning.KeyVault
             _location = DefineProperty<AzureLocation>(nameof(Location), new string[] { "location" }, isOutput: true);
             _tags = DefineDictionaryProperty<string>(nameof(Tags), new string[] { "tags" }, isOutput: true);
             _eTag = DefineProperty<ETag>(nameof(ETag), new string[] { "etag" });
-            _parent = new ProvisioningResourceReference<KeyVaultService>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
+            _parent = new ProvisioningResourceReference<Vault>(DefineProperty<string>(nameof(Parent), new string[] { "parent" }));
             DefineAdditionalProperties();
         }
 

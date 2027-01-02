@@ -26,172 +26,172 @@ namespace Azure.ResourceManager.DevTestLabs.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="LabResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabResource"/> object. </returns>
-        public virtual DevTestLabResource GetDevTestLabResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LabResource"/> object. </returns>
+        public virtual LabResource GetLabResource(ResourceIdentifier id)
         {
-            return new DevTestLabResource(Client, id);
+            return new LabResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabGlobalScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="GlobalScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabGlobalScheduleResource"/> object. </returns>
-        public virtual DevTestLabGlobalScheduleResource GetDevTestLabGlobalScheduleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="GlobalScheduleResource"/> object. </returns>
+        public virtual GlobalScheduleResource GetGlobalScheduleResource(ResourceIdentifier id)
         {
-            return new DevTestLabGlobalScheduleResource(Client, id);
+            return new GlobalScheduleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabScheduleResource"/> object. </returns>
-        public virtual DevTestLabScheduleResource GetDevTestLabScheduleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ScheduleResource"/> object. </returns>
+        public virtual ScheduleResource GetScheduleResource(ResourceIdentifier id)
         {
-            return new DevTestLabScheduleResource(Client, id);
+            return new ScheduleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabServiceFabricScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ServiceFabricScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabServiceFabricScheduleResource"/> object. </returns>
-        public virtual DevTestLabServiceFabricScheduleResource GetDevTestLabServiceFabricScheduleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ServiceFabricScheduleResource"/> object. </returns>
+        public virtual ServiceFabricScheduleResource GetServiceFabricScheduleResource(ResourceIdentifier id)
         {
-            return new DevTestLabServiceFabricScheduleResource(Client, id);
+            return new ServiceFabricScheduleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabVmScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="VirtualMachineScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabVmScheduleResource"/> object. </returns>
-        public virtual DevTestLabVmScheduleResource GetDevTestLabVmScheduleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="VirtualMachineScheduleResource"/> object. </returns>
+        public virtual VirtualMachineScheduleResource GetVirtualMachineScheduleResource(ResourceIdentifier id)
         {
-            return new DevTestLabVmScheduleResource(Client, id);
+            return new VirtualMachineScheduleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabArtifactSourceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ArtifactSourceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabArtifactSourceResource"/> object. </returns>
-        public virtual DevTestLabArtifactSourceResource GetDevTestLabArtifactSourceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArtifactSourceResource"/> object. </returns>
+        public virtual ArtifactSourceResource GetArtifactSourceResource(ResourceIdentifier id)
         {
-            return new DevTestLabArtifactSourceResource(Client, id);
+            return new ArtifactSourceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabArmTemplateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ArmTemplateResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabArmTemplateResource"/> object. </returns>
-        public virtual DevTestLabArmTemplateResource GetDevTestLabArmTemplateResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArmTemplateResource"/> object. </returns>
+        public virtual ArmTemplateResource GetArmTemplateResource(ResourceIdentifier id)
         {
-            return new DevTestLabArmTemplateResource(Client, id);
+            return new ArmTemplateResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabArtifactResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ArtifactResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabArtifactResource"/> object. </returns>
-        public virtual DevTestLabArtifactResource GetDevTestLabArtifactResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ArtifactResource"/> object. </returns>
+        public virtual ArtifactResource GetArtifactResource(ResourceIdentifier id)
         {
-            return new DevTestLabArtifactResource(Client, id);
+            return new ArtifactResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabCostResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="LabCostResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabCostResource"/> object. </returns>
-        public virtual DevTestLabCostResource GetDevTestLabCostResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LabCostResource"/> object. </returns>
+        public virtual LabCostResource GetLabCostResource(ResourceIdentifier id)
         {
-            return new DevTestLabCostResource(Client, id);
+            return new LabCostResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabCustomImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CustomImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabCustomImageResource"/> object. </returns>
-        public virtual DevTestLabCustomImageResource GetDevTestLabCustomImageResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CustomImageResource"/> object. </returns>
+        public virtual CustomImageResource GetCustomImageResource(ResourceIdentifier id)
         {
-            return new DevTestLabCustomImageResource(Client, id);
+            return new CustomImageResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabFormulaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="FormulaResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabFormulaResource"/> object. </returns>
-        public virtual DevTestLabFormulaResource GetDevTestLabFormulaResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="FormulaResource"/> object. </returns>
+        public virtual FormulaResource GetFormulaResource(ResourceIdentifier id)
         {
-            return new DevTestLabFormulaResource(Client, id);
+            return new FormulaResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabNotificationChannelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NotificationChannelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabNotificationChannelResource"/> object. </returns>
-        public virtual DevTestLabNotificationChannelResource GetDevTestLabNotificationChannelResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NotificationChannelResource"/> object. </returns>
+        public virtual NotificationChannelResource GetNotificationChannelResource(ResourceIdentifier id)
         {
-            return new DevTestLabNotificationChannelResource(Client, id);
+            return new NotificationChannelResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabPolicyResource"/> object. </returns>
-        public virtual DevTestLabPolicyResource GetDevTestLabPolicyResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PolicyResource"/> object. </returns>
+        public virtual PolicyResource GetPolicyResource(ResourceIdentifier id)
         {
-            return new DevTestLabPolicyResource(Client, id);
+            return new PolicyResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabServiceRunnerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ServiceRunnerResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabServiceRunnerResource"/> object. </returns>
-        public virtual DevTestLabServiceRunnerResource GetDevTestLabServiceRunnerResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ServiceRunnerResource"/> object. </returns>
+        public virtual ServiceRunnerResource GetServiceRunnerResource(ResourceIdentifier id)
         {
-            return new DevTestLabServiceRunnerResource(Client, id);
+            return new ServiceRunnerResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabUserResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="UserResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabUserResource"/> object. </returns>
-        public virtual DevTestLabUserResource GetDevTestLabUserResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="UserResource"/> object. </returns>
+        public virtual UserResource GetUserResource(ResourceIdentifier id)
         {
-            return new DevTestLabUserResource(Client, id);
+            return new UserResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabDiskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DiskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabDiskResource"/> object. </returns>
-        public virtual DevTestLabDiskResource GetDevTestLabDiskResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DiskResource"/> object. </returns>
+        public virtual DiskResource GetDiskResource(ResourceIdentifier id)
         {
-            return new DevTestLabDiskResource(Client, id);
+            return new DiskResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabEnvironmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DtlEnvironmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabEnvironmentResource"/> object. </returns>
-        public virtual DevTestLabEnvironmentResource GetDevTestLabEnvironmentResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DtlEnvironmentResource"/> object. </returns>
+        public virtual DtlEnvironmentResource GetDtlEnvironmentResource(ResourceIdentifier id)
         {
-            return new DevTestLabEnvironmentResource(Client, id);
+            return new DtlEnvironmentResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabSecretResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SecretResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabSecretResource"/> object. </returns>
-        public virtual DevTestLabSecretResource GetDevTestLabSecretResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SecretResource"/> object. </returns>
+        public virtual SecretResource GetSecretResource(ResourceIdentifier id)
         {
-            return new DevTestLabSecretResource(Client, id);
+            return new SecretResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabServiceFabricResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ServiceFabricResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabServiceFabricResource"/> object. </returns>
-        public virtual DevTestLabServiceFabricResource GetDevTestLabServiceFabricResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ServiceFabricResource"/> object. </returns>
+        public virtual ServiceFabricResource GetServiceFabricResource(ResourceIdentifier id)
         {
-            return new DevTestLabServiceFabricResource(Client, id);
+            return new ServiceFabricResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabVmResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="LabVirtualMachineResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabVmResource"/> object. </returns>
-        public virtual DevTestLabVmResource GetDevTestLabVmResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LabVirtualMachineResource"/> object. </returns>
+        public virtual LabVirtualMachineResource GetLabVirtualMachineResource(ResourceIdentifier id)
         {
-            return new DevTestLabVmResource(Client, id);
+            return new LabVirtualMachineResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevTestLabVirtualNetworkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="VirtualNetworkResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevTestLabVirtualNetworkResource"/> object. </returns>
-        public virtual DevTestLabVirtualNetworkResource GetDevTestLabVirtualNetworkResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="VirtualNetworkResource"/> object. </returns>
+        public virtual VirtualNetworkResource GetVirtualNetworkResource(ResourceIdentifier id)
         {
-            return new DevTestLabVirtualNetworkResource(Client, id);
+            return new VirtualNetworkResource(Client, id);
         }
     }
 }

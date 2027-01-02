@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             {
                 writer.WritePropertyName("workerProfiles"u8);
                 writer.WriteStartArray();
-                foreach (OpenShiftWorkerProfile item in WorkerProfiles)
+                foreach (WorkerProfile item in WorkerProfiles)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -123,22 +123,22 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             {
                 writer.WritePropertyName("workerProfilesStatus"u8);
                 writer.WriteStartArray();
-                foreach (OpenShiftWorkerProfile item in WorkerProfilesStatus)
+                foreach (WorkerProfile item in WorkerProfilesStatus)
                 {
                     writer.WriteObjectValue(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (Optional.IsDefined(ApiServerProfile))
+            if (Optional.IsDefined(ApiserverProfile))
             {
                 writer.WritePropertyName("apiserverProfile"u8);
-                writer.WriteObjectValue(ApiServerProfile, options);
+                writer.WriteObjectValue(ApiserverProfile, options);
             }
             if (Optional.IsCollectionDefined(IngressProfiles))
             {
                 writer.WritePropertyName("ingressProfiles"u8);
                 writer.WriteStartArray();
-                foreach (OpenShiftIngressProfile item in IngressProfiles)
+                foreach (IngressProfile item in IngressProfiles)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -186,17 +186,17 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
             {
                 return null;
             }
-            OpenShiftClusterProvisioningState? provisioningState = default;
-            OpenShiftClusterProfile clusterProfile = default;
-            OpenShiftConsoleProfile consoleProfile = default;
-            OpenShiftServicePrincipalProfile servicePrincipalProfile = default;
-            OpenShiftPlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default;
-            OpenShiftNetworkProfile networkProfile = default;
-            OpenShiftMasterProfile masterProfile = default;
-            IList<OpenShiftWorkerProfile> workerProfiles = default;
-            IReadOnlyList<OpenShiftWorkerProfile> workerProfilesStatus = default;
-            OpenShiftApiServerProfile apiServerProfile = default;
-            IList<OpenShiftIngressProfile> ingressProfiles = default;
+            ProvisioningState? provisioningState = default;
+            ClusterProfile clusterProfile = default;
+            ConsoleProfile consoleProfile = default;
+            ServicePrincipalProfile servicePrincipalProfile = default;
+            PlatformWorkloadIdentityProfile platformWorkloadIdentityProfile = default;
+            NetworkProfile networkProfile = default;
+            MasterProfile masterProfile = default;
+            IList<WorkerProfile> workerProfiles = default;
+            IReadOnlyList<WorkerProfile> workerProfilesStatus = default;
+            APIServerProfile apiserverProfile = default;
+            IList<IngressProfile> ingressProfiles = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    provisioningState = new OpenShiftClusterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("clusterProfile"u8))
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    clusterProfile = OpenShiftClusterProfile.DeserializeOpenShiftClusterProfile(prop.Value, options);
+                    clusterProfile = ClusterProfile.DeserializeClusterProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("consoleProfile"u8))
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    consoleProfile = OpenShiftConsoleProfile.DeserializeOpenShiftConsoleProfile(prop.Value, options);
+                    consoleProfile = ConsoleProfile.DeserializeConsoleProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("servicePrincipalProfile"u8))
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    servicePrincipalProfile = OpenShiftServicePrincipalProfile.DeserializeOpenShiftServicePrincipalProfile(prop.Value, options);
+                    servicePrincipalProfile = ServicePrincipalProfile.DeserializeServicePrincipalProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("platformWorkloadIdentityProfile"u8))
@@ -242,7 +242,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    platformWorkloadIdentityProfile = OpenShiftPlatformWorkloadIdentityProfile.DeserializeOpenShiftPlatformWorkloadIdentityProfile(prop.Value, options);
+                    platformWorkloadIdentityProfile = PlatformWorkloadIdentityProfile.DeserializePlatformWorkloadIdentityProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("networkProfile"u8))
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    networkProfile = OpenShiftNetworkProfile.DeserializeOpenShiftNetworkProfile(prop.Value, options);
+                    networkProfile = NetworkProfile.DeserializeNetworkProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("masterProfile"u8))
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    masterProfile = OpenShiftMasterProfile.DeserializeOpenShiftMasterProfile(prop.Value, options);
+                    masterProfile = MasterProfile.DeserializeMasterProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workerProfiles"u8))
@@ -269,10 +269,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    List<OpenShiftWorkerProfile> array = new List<OpenShiftWorkerProfile>();
+                    List<WorkerProfile> array = new List<WorkerProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OpenShiftWorkerProfile.DeserializeOpenShiftWorkerProfile(item, options));
+                        array.Add(WorkerProfile.DeserializeWorkerProfile(item, options));
                     }
                     workerProfiles = array;
                     continue;
@@ -283,10 +283,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    List<OpenShiftWorkerProfile> array = new List<OpenShiftWorkerProfile>();
+                    List<WorkerProfile> array = new List<WorkerProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OpenShiftWorkerProfile.DeserializeOpenShiftWorkerProfile(item, options));
+                        array.Add(WorkerProfile.DeserializeWorkerProfile(item, options));
                     }
                     workerProfilesStatus = array;
                     continue;
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    apiServerProfile = OpenShiftApiServerProfile.DeserializeOpenShiftApiServerProfile(prop.Value, options);
+                    apiserverProfile = APIServerProfile.DeserializeAPIServerProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("ingressProfiles"u8))
@@ -306,10 +306,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                     {
                         continue;
                     }
-                    List<OpenShiftIngressProfile> array = new List<OpenShiftIngressProfile>();
+                    List<IngressProfile> array = new List<IngressProfile>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(OpenShiftIngressProfile.DeserializeOpenShiftIngressProfile(item, options));
+                        array.Add(IngressProfile.DeserializeIngressProfile(item, options));
                     }
                     ingressProfiles = array;
                     continue;
@@ -327,10 +327,10 @@ namespace Azure.ResourceManager.RedHatOpenShift.Models
                 platformWorkloadIdentityProfile,
                 networkProfile,
                 masterProfile,
-                workerProfiles ?? new ChangeTrackingList<OpenShiftWorkerProfile>(),
-                workerProfilesStatus ?? new ChangeTrackingList<OpenShiftWorkerProfile>(),
-                apiServerProfile,
-                ingressProfiles ?? new ChangeTrackingList<OpenShiftIngressProfile>(),
+                workerProfiles ?? new ChangeTrackingList<WorkerProfile>(),
+                workerProfilesStatus ?? new ChangeTrackingList<WorkerProfile>(),
+                apiserverProfile,
+                ingressProfiles ?? new ChangeTrackingList<IngressProfile>(),
                 additionalBinaryDataProperties);
         }
     }

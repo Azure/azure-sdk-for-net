@@ -16,6 +16,17 @@ namespace Azure.Developer.LoadTesting
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class LoadTestingModelFactory
     {
+        /// <summary> Status of a long running operation. </summary>
+        /// <param name="id"> The unique ID of the operation. </param>
+        /// <param name="status"> The state of the operation. </param>
+        /// <param name="kind"> The kind of the operation. </param>
+        /// <param name="error"> Error object that describes the error when status is "Failed". </param>
+        /// <returns> A new <see cref="LoadTesting.OperationStatus"/> instance for mocking. </returns>
+        public static OperationStatus OperationStatus(string id = default, OperationState status = default, OperationKind kind = default, ResponseError error = default)
+        {
+            return new OperationStatus(id, status, kind, error, additionalBinaryDataProperties: null);
+        }
+
         /// <summary> Load test model. </summary>
         /// <param name="passFailCriteria"> Pass fail criteria for a test. </param>
         /// <param name="autoStopCriteria"> Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window. </param>
@@ -49,14 +60,14 @@ namespace Azure.Developer.LoadTesting
         /// <param name="createdBy"> The user that created. </param>
         /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
         /// <param name="lastModifiedBy"> The user that last modified. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTest"/> instance for mocking. </returns>
-        public static LoadTest LoadTest(PassFailCriteria passFailCriteria = default, AutoStopCriteria autoStopCriteria = default, IDictionary<string, TestSecret> secrets = default, TestCertificate certificate = default, IDictionary<string, string> environmentVariables = default, LoadTestConfiguration loadTestConfiguration = default, string baselineTestRunId = default, TestInputArtifacts inputArtifacts = default, string testId = default, string description = default, string displayName = default, string subnetId = default, LoadTestKind? kind = default, bool? publicIPDisabled = default, string keyvaultReferenceIdentityType = default, string keyvaultReferenceIdentityId = default, LoadTestingManagedIdentityType? metricsReferenceIdentityType = default, string metricsReferenceIdentityId = default, LoadTestingManagedIdentityType? engineBuiltInIdentityType = default, IEnumerable<string> engineBuiltInIdentityIds = default, double? estimatedVirtualUserHours = default, TestPreferences preferences = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        /// <returns> A new <see cref="LoadTesting.Test"/> instance for mocking. </returns>
+        public static Test Test(PassFailCriteria passFailCriteria = default, AutoStopCriteria autoStopCriteria = default, IDictionary<string, Secret> secrets = default, CertificateMetadata certificate = default, IDictionary<string, string> environmentVariables = default, LoadTestConfiguration loadTestConfiguration = default, string baselineTestRunId = default, TestInputArtifacts inputArtifacts = default, string testId = default, string description = default, string displayName = default, string subnetId = default, TestKind? kind = default, bool? publicIPDisabled = default, string keyvaultReferenceIdentityType = default, string keyvaultReferenceIdentityId = default, ManagedIdentityType? metricsReferenceIdentityType = default, string metricsReferenceIdentityId = default, ManagedIdentityType? engineBuiltInIdentityType = default, IEnumerable<string> engineBuiltInIdentityIds = default, double? estimatedVirtualUserHours = default, TestPreferences preferences = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
         {
-            secrets ??= new ChangeTrackingDictionary<string, TestSecret>();
+            secrets ??= new ChangeTrackingDictionary<string, Secret>();
             environmentVariables ??= new ChangeTrackingDictionary<string, string>();
             engineBuiltInIdentityIds ??= new ChangeTrackingList<string>();
 
-            return new LoadTest(
+            return new Test(
                 passFailCriteria,
                 autoStopCriteria,
                 secrets,
@@ -116,7 +127,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="actualValue"> The actual value of the client metric for the test run. </param>
         /// <param name="result"> Outcome of the test run. </param>
         /// <returns> A new <see cref="LoadTesting.PassFailMetric"/> instance for mocking. </returns>
-        public static PassFailMetric PassFailMetric(PfMetrics? clientMetric = default, PassFailAggregationFunction? aggregate = default, string condition = default, string requestName = default, double? value = default, PassFailAction? action = default, double? actualValue = default, PassFailResult? result = default)
+        public static PassFailMetric PassFailMetric(PFMetrics? clientMetric = default, PassFailAggregationFunction? aggregate = default, string condition = default, string requestName = default, double? value = default, PassFailAction? action = default, double? actualValue = default, PassFailResult? result = default)
         {
             return new PassFailMetric(
                 clientMetric,
@@ -159,36 +170,36 @@ namespace Azure.Developer.LoadTesting
         /// <summary> Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window. </summary>
         /// <param name="autoStopDisabled"> Whether auto-stop should be disabled. The default value is false. </param>
         /// <param name="errorRate"> Threshold percentage of errors on which test run should be automatically stopped. Allowed values are in range of 0.0-100.0. </param>
-        /// <param name="errorRateTimeWindow"> Time window during which the error percentage should be evaluated in seconds. </param>
+        /// <param name="errorRateTimeWindowInSeconds"> Time window during which the error percentage should be evaluated in seconds. </param>
         /// <param name="maximumVirtualUsersPerEngine"> Maximum number of virtual users per load testing engine, at which the test run should be automatically stopped. </param>
         /// <returns> A new <see cref="LoadTesting.AutoStopCriteria"/> instance for mocking. </returns>
-        public static AutoStopCriteria AutoStopCriteria(bool? autoStopDisabled = default, float? errorRate = default, TimeSpan? errorRateTimeWindow = default, int? maximumVirtualUsersPerEngine = default)
+        public static AutoStopCriteria AutoStopCriteria(bool? autoStopDisabled = default, float? errorRate = default, TimeSpan? errorRateTimeWindowInSeconds = default, int? maximumVirtualUsersPerEngine = default)
         {
-            return new AutoStopCriteria(autoStopDisabled, errorRate, errorRateTimeWindow, maximumVirtualUsersPerEngine, additionalBinaryDataProperties: null);
+            return new AutoStopCriteria(autoStopDisabled, errorRate, errorRateTimeWindowInSeconds, maximumVirtualUsersPerEngine, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Secret. </summary>
         /// <param name="value"> The value of the secret for the respective type. </param>
-        /// <param name="secretKind"> Type of secret. </param>
-        /// <returns> A new <see cref="LoadTesting.TestSecret"/> instance for mocking. </returns>
-        public static TestSecret TestSecret(string value = default, SecretType? secretKind = default)
+        /// <param name="type"> Type of secret. </param>
+        /// <returns> A new <see cref="LoadTesting.Secret"/> instance for mocking. </returns>
+        public static Secret Secret(string value = default, SecretType? @type = default)
         {
-            return new TestSecret(value, secretKind, additionalBinaryDataProperties: null);
+            return new Secret(value, @type, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Certificates metadata. </summary>
         /// <param name="value"> The value of the certificate for respective type. </param>
-        /// <param name="certificateKind"> Type of certificate. </param>
+        /// <param name="type"> Type of certificate. </param>
         /// <param name="name"> Name of the certificate. </param>
-        /// <returns> A new <see cref="LoadTesting.TestCertificate"/> instance for mocking. </returns>
-        public static TestCertificate TestCertificate(string value = default, CertificateType? certificateKind = default, string name = default)
+        /// <returns> A new <see cref="LoadTesting.CertificateMetadata"/> instance for mocking. </returns>
+        public static CertificateMetadata CertificateMetadata(string value = default, CertificateType? @type = default, string name = default)
         {
-            return new TestCertificate(value, certificateKind, name, additionalBinaryDataProperties: null);
+            return new CertificateMetadata(value, @type, name, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Configurations for the load test. </summary>
         /// <param name="engineInstances"> The number of engine instances to execute load test. Supported values are in range of 1-400. Required for creating a new test. </param>
-        /// <param name="splitAllCsvs">
+        /// <param name="splitAllCSVs">
         /// If false, Azure Load Testing copies and processes your input files unmodified
         /// across all test engine instances. If true, Azure Load Testing splits the CSV
         /// input data evenly across all engine instances. If you provide multiple CSV
@@ -198,34 +209,34 @@ namespace Azure.Developer.LoadTesting
         /// If true, optionalLoadTestConfig is required and JMX script for the load test is
         /// not required to upload.
         /// </param>
-        /// <param name="optionalLoadTestConfiguration"> Configuration for quick load test. </param>
-        /// <param name="regionalLoadTestConfiguration"> Region distribution configuration for the load test. </param>
+        /// <param name="optionalLoadTestConfig"> Configuration for quick load test. </param>
+        /// <param name="regionalLoadTestConfig"> Region distribution configuration for the load test. </param>
         /// <returns> A new <see cref="LoadTesting.LoadTestConfiguration"/> instance for mocking. </returns>
-        public static LoadTestConfiguration LoadTestConfiguration(int? engineInstances = default, bool? splitAllCsvs = default, bool? quickStartTest = default, OptionalLoadTestConfiguration optionalLoadTestConfiguration = default, IEnumerable<RegionalConfiguration> regionalLoadTestConfiguration = default)
+        public static LoadTestConfiguration LoadTestConfiguration(int? engineInstances = default, bool? splitAllCSVs = default, bool? quickStartTest = default, OptionalLoadTestConfiguration optionalLoadTestConfig = default, IEnumerable<RegionalConfiguration> regionalLoadTestConfig = default)
         {
-            regionalLoadTestConfiguration ??= new ChangeTrackingList<RegionalConfiguration>();
+            regionalLoadTestConfig ??= new ChangeTrackingList<RegionalConfiguration>();
 
             return new LoadTestConfiguration(
                 engineInstances,
-                splitAllCsvs,
+                splitAllCSVs,
                 quickStartTest,
-                optionalLoadTestConfiguration,
-                regionalLoadTestConfiguration.ToList(),
+                optionalLoadTestConfig,
+                regionalLoadTestConfig.ToList(),
                 additionalBinaryDataProperties: null);
         }
 
         /// <summary> Configuration for quick load test. </summary>
-        /// <param name="endpointUri"> Test URL. Provide the complete HTTP URL. For example, https://contoso-app.azurewebsites.net/login. </param>
+        /// <param name="endpointUrl"> Test URL. Provide the complete HTTP URL. For example, https://contoso-app.azurewebsites.net/login. </param>
         /// <param name="requestsPerSecond"> Target throughput (requests per second). This may not be necessarily achieved. The actual throughput will be lower if the application is not capable of handling it. </param>
         /// <param name="maxResponseTimeInMs"> Maximum response time in milliseconds of the API/endpoint. </param>
         /// <param name="virtualUsers"> No of concurrent virtual users. </param>
         /// <param name="rampUpTime"> Ramp up time in seconds. </param>
         /// <param name="duration"> Test run duration in seconds. </param>
         /// <returns> A new <see cref="LoadTesting.OptionalLoadTestConfiguration"/> instance for mocking. </returns>
-        public static OptionalLoadTestConfiguration OptionalLoadTestConfiguration(Uri endpointUri = default, int? requestsPerSecond = default, int? maxResponseTimeInMs = default, int? virtualUsers = default, int? rampUpTime = default, TimeSpan? duration = default)
+        public static OptionalLoadTestConfiguration OptionalLoadTestConfiguration(string endpointUrl = default, int? requestsPerSecond = default, int? maxResponseTimeInMs = default, int? virtualUsers = default, int? rampUpTime = default, TimeSpan? duration = default)
         {
             return new OptionalLoadTestConfiguration(
-                endpointUri,
+                endpointUrl,
                 requestsPerSecond,
                 maxResponseTimeInMs,
                 virtualUsers,
@@ -250,19 +261,19 @@ namespace Azure.Developer.LoadTesting
         /// <summary> The input artifacts for the test. </summary>
         /// <param name="configFileInfo"> The load test YAML file that contains the the test configuration. </param>
         /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
-        /// <param name="userPropertyFileInfo"> The user properties file. </param>
+        /// <param name="userPropFileInfo"> The user properties file. </param>
         /// <param name="inputArtifactsZipFileInfo"> The zip file with all input artifacts. </param>
         /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
         /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
         /// <returns> A new <see cref="LoadTesting.TestInputArtifacts"/> instance for mocking. </returns>
-        public static TestInputArtifacts TestInputArtifacts(TestFileInfo configFileInfo = default, TestFileInfo testScriptFileInfo = default, TestFileInfo userPropertyFileInfo = default, TestFileInfo inputArtifactsZipFileInfo = default, TestFileInfo urlTestConfigFileInfo = default, IEnumerable<TestFileInfo> additionalFileInfo = default)
+        public static TestInputArtifacts TestInputArtifacts(TestFileInfo configFileInfo = default, TestFileInfo testScriptFileInfo = default, TestFileInfo userPropFileInfo = default, TestFileInfo inputArtifactsZipFileInfo = default, TestFileInfo urlTestConfigFileInfo = default, IEnumerable<TestFileInfo> additionalFileInfo = default)
         {
             additionalFileInfo ??= new ChangeTrackingList<TestFileInfo>();
 
             return new TestInputArtifacts(
                 configFileInfo,
                 testScriptFileInfo,
-                userPropertyFileInfo,
+                userPropFileInfo,
                 inputArtifactsZipFileInfo,
                 urlTestConfigFileInfo,
                 additionalFileInfo.ToList(),
@@ -271,17 +282,17 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Test file info. </summary>
         /// <param name="fileName"> Name of the file. </param>
-        /// <param name="uri"> File URL. </param>
+        /// <param name="url"> File URL. </param>
         /// <param name="fileType"> File type. </param>
         /// <param name="expiresOn"> Expiry time of the file (RFC 3339 literal format). </param>
         /// <param name="validationStatus"> Validation status of the file. </param>
         /// <param name="validationFailureDetails"> Validation failure error details. </param>
         /// <returns> A new <see cref="LoadTesting.TestFileInfo"/> instance for mocking. </returns>
-        public static TestFileInfo TestFileInfo(string fileName = default, Uri uri = default, LoadTestingFileType? fileType = default, DateTimeOffset? expiresOn = default, FileValidationStatus? validationStatus = default, string validationFailureDetails = default)
+        public static TestFileInfo TestFileInfo(string fileName = default, Uri url = default, FileType? fileType = default, DateTimeOffset? expiresOn = default, FileValidationStatus? validationStatus = default, string validationFailureDetails = default)
         {
             return new TestFileInfo(
                 fileName,
-                uri,
+                url,
                 fileType,
                 expiresOn,
                 validationStatus,
@@ -309,9 +320,9 @@ namespace Azure.Developer.LoadTesting
         /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
         /// <param name="lastModifiedBy"> The user that last modified. </param>
         /// <returns> A new <see cref="LoadTesting.TestAppComponents"/> instance for mocking. </returns>
-        public static TestAppComponents TestAppComponents(IDictionary<string, LoadTestingAppComponent> components = default, string testId = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        public static TestAppComponents TestAppComponents(IDictionary<string, AppComponent> components = default, string testId = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
         {
-            components ??= new ChangeTrackingDictionary<string, LoadTestingAppComponent>();
+            components ??= new ChangeTrackingDictionary<string, AppComponent>();
 
             return new TestAppComponents(
                 components,
@@ -331,10 +342,10 @@ namespace Azure.Developer.LoadTesting
         /// <param name="resourceGroup"> Resource group name of the Azure resource. </param>
         /// <param name="subscriptionId"> Subscription Id of the Azure resource. </param>
         /// <param name="kind"> Kind of Azure resource type. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestingAppComponent"/> instance for mocking. </returns>
-        public static LoadTestingAppComponent LoadTestingAppComponent(ResourceIdentifier resourceId = default, string resourceName = default, string resourceType = default, string displayName = default, string resourceGroup = default, string subscriptionId = default, string kind = default)
+        /// <returns> A new <see cref="LoadTesting.AppComponent"/> instance for mocking. </returns>
+        public static AppComponent AppComponent(ResourceIdentifier resourceId = default, string resourceName = default, string resourceType = default, string displayName = default, string resourceGroup = default, string subscriptionId = default, string kind = default)
         {
-            return new LoadTestingAppComponent(
+            return new AppComponent(
                 resourceId,
                 resourceName,
                 resourceType,
@@ -399,6 +410,450 @@ namespace Azure.Developer.LoadTesting
                 additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Load test run model. </summary>
+        /// <param name="testRunId"> Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
+        /// <param name="passFailCriteria"> Pass fail criteria for a test. </param>
+        /// <param name="autoStopCriteria"> Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window. </param>
+        /// <param name="secrets">
+        /// Secrets can be stored in an Azure Key Vault or any other secret store. If the
+        /// secret is stored in an Azure Key Vault, the value should be the secret
+        /// identifier and the type should be AKV_SECRET_URI. If the secret is stored
+        /// elsewhere, the secret value should be provided directly and the type should be
+        /// SECRET_VALUE.
+        /// </param>
+        /// <param name="certificate"> Certificates metadata. </param>
+        /// <param name="environmentVariables"> Environment variables which are defined as a set of &lt;name,value&gt; pairs. </param>
+        /// <param name="errorDetails"> Error details if there is any failure in load test run. </param>
+        /// <param name="testRunStatistics">
+        /// Test run statistics. Key is the sampler name and value is the set of statistics for performance metrics like response time, throughput, etc. from the load test run.
+        /// The sampler name is the same as the name mentioned in the test script.
+        /// Sampler name "Total" represents the aggregated statistics of all the samplers.
+        /// </param>
+        /// <param name="regionalStatistics">
+        /// Regional statistics. Key is the Azure region name and value is the test run statistics.
+        /// The region name should of format accepted by ARM, and should be a region supported by Azure Load Testing. For example, East US should be passed as "eastus".
+        /// The region name must match one of the strings in the "Name" column returned from running the "az account list-locations -o table" Azure CLI command.
+        /// </param>
+        /// <param name="loadTestConfiguration"> The load test configuration. </param>
+        /// <param name="testArtifacts"> Collection of test run artifacts. </param>
+        /// <param name="testResult"> Test result for pass/Fail criteria used during the test run. </param>
+        /// <param name="virtualUsers"> Number of virtual users, for which test has been run. </param>
+        /// <param name="displayName"> Display name of a testRun. </param>
+        /// <param name="testId"> Associated test Id. </param>
+        /// <param name="description"> The test run description. </param>
+        /// <param name="status"> The test run status. </param>
+        /// <param name="startsOn"> The test run start DateTime(RFC 3339 literal format). </param>
+        /// <param name="endsOn"> The test run end DateTime(RFC 3339 literal format). </param>
+        /// <param name="executedOn"> Test run initiated time. This is legacy, new developments should use createdDateTime. </param>
+        /// <param name="portalUrl"> Portal url. </param>
+        /// <param name="duration"> Test run duration in milliseconds. </param>
+        /// <param name="virtualUserHours"> Virtual user hours consumed by the test run. </param>
+        /// <param name="subnetId"> Subnet ID on which the load test instances should run. </param>
+        /// <param name="kind"> Type of test. </param>
+        /// <param name="requestDataLevel"> Request data collection level for test run. </param>
+        /// <param name="debugLogsEnabled"> Enable or disable debug level logging. True if debug logs are enabled for the test run. False otherwise. </param>
+        /// <param name="publicIPDisabled"> Inject load test engines without deploying public IP for outbound access. </param>
+        /// <param name="createdByType"> The type of the entity that created the test run. (E.x. User, ScheduleTrigger, etc). </param>
+        /// <param name="createdByUri"> The URI pointing to the entity that created the test run. </param>
+        /// <param name="estimatedVirtualUserHours"> Estimated virtual user hours for the test run. </param>
+        /// <param name="executionStartsOn"> The test run execution start DateTime(RFC 3339 literal format). </param>
+        /// <param name="executionEndsOn"> The test run execution end DateTime(RFC 3339 literal format). </param>
+        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
+        /// <param name="createdBy"> The user that created. </param>
+        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
+        /// <param name="lastModifiedBy"> The user that last modified. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRun"/> instance for mocking. </returns>
+        public static TestRun TestRun(string testRunId = default, PassFailCriteria passFailCriteria = default, AutoStopCriteria autoStopCriteria = default, IDictionary<string, Secret> secrets = default, CertificateMetadata certificate = default, IDictionary<string, string> environmentVariables = default, IEnumerable<ErrorDetails> errorDetails = default, IReadOnlyDictionary<string, TestRunStatistics> testRunStatistics = default, IReadOnlyDictionary<string, TestRunStatistics> regionalStatistics = default, LoadTestConfiguration loadTestConfiguration = default, TestRunArtifacts testArtifacts = default, PassFailTestResult? testResult = default, int? virtualUsers = default, string displayName = default, string testId = default, string description = default, TestRunStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DateTimeOffset? executedOn = default, string portalUrl = default, long? duration = default, double? virtualUserHours = default, string subnetId = default, TestKind? kind = default, RequestDataLevel? requestDataLevel = default, bool? debugLogsEnabled = default, bool? publicIPDisabled = default, CreatedByType? createdByType = default, Uri createdByUri = default, double? estimatedVirtualUserHours = default, DateTimeOffset? executionStartsOn = default, DateTimeOffset? executionEndsOn = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        {
+            secrets ??= new ChangeTrackingDictionary<string, Secret>();
+            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
+            errorDetails ??= new ChangeTrackingList<ErrorDetails>();
+            testRunStatistics ??= new ChangeTrackingDictionary<string, TestRunStatistics>();
+            regionalStatistics ??= new ChangeTrackingDictionary<string, TestRunStatistics>();
+
+            return new TestRun(
+                testRunId,
+                passFailCriteria,
+                autoStopCriteria,
+                secrets,
+                certificate,
+                environmentVariables,
+                errorDetails.ToList(),
+                testRunStatistics,
+                regionalStatistics,
+                loadTestConfiguration,
+                testArtifacts,
+                testResult,
+                virtualUsers,
+                displayName,
+                testId,
+                description,
+                status,
+                startsOn,
+                endsOn,
+                executedOn,
+                portalUrl,
+                duration,
+                virtualUserHours,
+                subnetId,
+                kind,
+                requestDataLevel,
+                debugLogsEnabled,
+                publicIPDisabled,
+                createdByType,
+                createdByUri,
+                estimatedVirtualUserHours,
+                executionStartsOn,
+                executionEndsOn,
+                createdOn,
+                createdBy,
+                lastModifiedOn,
+                lastModifiedBy,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Error details if there is any failure in load test run. </summary>
+        /// <param name="code"> Error code if there is any failure in load test run. </param>
+        /// <param name="message"> Error details in case test run was not successfully run. </param>
+        /// <param name="properties"> A dictionary for storing additional error information for better context. Each key is a property name (e.g., "Description", "Resolution", "Category", "Region"), and its value is an array of strings with relevant details. </param>
+        /// <returns> A new <see cref="LoadTesting.ErrorDetails"/> instance for mocking. </returns>
+        public static ErrorDetails ErrorDetails(string code = default, string message = default, IReadOnlyDictionary<string, IList<string>> properties = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, IList<string>>();
+
+            return new ErrorDetails(code, message, properties, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Test run statistics. </summary>
+        /// <param name="transaction"> Transaction name. </param>
+        /// <param name="sampleCount"> Sampler count. </param>
+        /// <param name="errorCount"> Error count. </param>
+        /// <param name="errorPct"> Error percentage. </param>
+        /// <param name="meanResTime"> Mean response time. </param>
+        /// <param name="medianResTime"> Median response time. </param>
+        /// <param name="maxResTime"> Max response time. </param>
+        /// <param name="minResTime"> Minimum response time. </param>
+        /// <param name="pct1ResTime"> 90 percentile response time. </param>
+        /// <param name="pct2ResTime"> 95 percentile response time. </param>
+        /// <param name="pct3ResTime"> 99 percentile response time. </param>
+        /// <param name="pct75ResTime"> 75 percentile response time. </param>
+        /// <param name="pct96ResTime"> 96 percentile response time. </param>
+        /// <param name="pct97ResTime"> 97 percentile response time. </param>
+        /// <param name="pct98ResTime"> 98 percentile response time. </param>
+        /// <param name="pct999ResTime"> 99.9 percentile response time. </param>
+        /// <param name="pct9999ResTime"> 99.99 percentile response time. </param>
+        /// <param name="throughput"> Throughput. </param>
+        /// <param name="receivedKBytesPerSec"> Received network bytes. </param>
+        /// <param name="sentKBytesPerSec"> Send network bytes. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunStatistics"/> instance for mocking. </returns>
+        public static TestRunStatistics TestRunStatistics(string transaction = default, double? sampleCount = default, double? errorCount = default, double? errorPct = default, double? meanResTime = default, double? medianResTime = default, double? maxResTime = default, double? minResTime = default, double? pct1ResTime = default, double? pct2ResTime = default, double? pct3ResTime = default, double? pct75ResTime = default, double? pct96ResTime = default, double? pct97ResTime = default, double? pct98ResTime = default, double? pct999ResTime = default, double? pct9999ResTime = default, double? throughput = default, double? receivedKBytesPerSec = default, double? sentKBytesPerSec = default)
+        {
+            return new TestRunStatistics(
+                transaction,
+                sampleCount,
+                errorCount,
+                errorPct,
+                meanResTime,
+                medianResTime,
+                maxResTime,
+                minResTime,
+                pct1ResTime,
+                pct2ResTime,
+                pct3ResTime,
+                pct75ResTime,
+                pct96ResTime,
+                pct97ResTime,
+                pct98ResTime,
+                pct999ResTime,
+                pct9999ResTime,
+                throughput,
+                receivedKBytesPerSec,
+                sentKBytesPerSec,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Collection of test run artifacts. </summary>
+        /// <param name="inputArtifacts"> The input artifacts for the test run. </param>
+        /// <param name="outputArtifacts"> The output artifacts for the test run. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunArtifacts"/> instance for mocking. </returns>
+        public static TestRunArtifacts TestRunArtifacts(TestRunInputArtifacts inputArtifacts = default, TestRunOutputArtifacts outputArtifacts = default)
+        {
+            return new TestRunArtifacts(inputArtifacts, outputArtifacts, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The input artifacts for the test run. </summary>
+        /// <param name="configFileInfo"> The load test YAML file that contains the the test configuration. </param>
+        /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
+        /// <param name="userPropFileInfo"> The user properties file. </param>
+        /// <param name="inputArtifactsZipFileInfo"> The zip file for all input artifacts. </param>
+        /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
+        /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunInputArtifacts"/> instance for mocking. </returns>
+        public static TestRunInputArtifacts TestRunInputArtifacts(TestRunFileInfo configFileInfo = default, TestRunFileInfo testScriptFileInfo = default, TestRunFileInfo userPropFileInfo = default, TestRunFileInfo inputArtifactsZipFileInfo = default, TestRunFileInfo urlTestConfigFileInfo = default, IEnumerable<TestRunFileInfo> additionalFileInfo = default)
+        {
+            additionalFileInfo ??= new ChangeTrackingList<TestRunFileInfo>();
+
+            return new TestRunInputArtifacts(
+                configFileInfo,
+                testScriptFileInfo,
+                userPropFileInfo,
+                inputArtifactsZipFileInfo,
+                urlTestConfigFileInfo,
+                additionalFileInfo.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Test run file info. </summary>
+        /// <param name="fileName"> Name of the file. </param>
+        /// <param name="url"> File URL. </param>
+        /// <param name="fileType"> File type. </param>
+        /// <param name="expiresOn"> Expiry time of the file (RFC 3339 literal format). </param>
+        /// <param name="validationStatus"> Validation status of the file. </param>
+        /// <param name="validationFailureDetails"> Validation failure error details. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunFileInfo"/> instance for mocking. </returns>
+        public static TestRunFileInfo TestRunFileInfo(string fileName = default, Uri url = default, FileType? fileType = default, DateTimeOffset? expiresOn = default, FileValidationStatus? validationStatus = default, string validationFailureDetails = default)
+        {
+            return new TestRunFileInfo(
+                fileName,
+                url,
+                fileType,
+                expiresOn,
+                validationStatus,
+                validationFailureDetails,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The output artifacts for the test run. </summary>
+        /// <param name="resultFileInfo"> The test run results file. </param>
+        /// <param name="logsFileInfo"> The test run report with metrics. </param>
+        /// <param name="artifactsContainerInfo"> The container for test run artifacts. </param>
+        /// <param name="reportFileInfo"> The report file for the test run. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunOutputArtifacts"/> instance for mocking. </returns>
+        public static TestRunOutputArtifacts TestRunOutputArtifacts(TestRunFileInfo resultFileInfo = default, TestRunFileInfo logsFileInfo = default, ArtifactsContainerInfo artifactsContainerInfo = default, TestRunFileInfo reportFileInfo = default)
+        {
+            return new TestRunOutputArtifacts(resultFileInfo, logsFileInfo, artifactsContainerInfo, reportFileInfo, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Artifacts container info. </summary>
+        /// <param name="url"> This is a SAS URI to an Azure Storage Container that contains the test run artifacts. </param>
+        /// <param name="expiresOn"> Expiry time of the container (RFC 3339 literal format). </param>
+        /// <returns> A new <see cref="LoadTesting.ArtifactsContainerInfo"/> instance for mocking. </returns>
+        public static ArtifactsContainerInfo ArtifactsContainerInfo(Uri url = default, DateTimeOffset? expiresOn = default)
+        {
+            return new ArtifactsContainerInfo(url, expiresOn, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents insights for the test run. </summary>
+        /// <param name="columns"> The columns of the insights. </param>
+        /// <param name="rows"> The rows of the insights. </param>
+        /// <param name="version"> The version of the insights. </param>
+        /// <param name="status"> The status of the insights. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunInsights"/> instance for mocking. </returns>
+        public static TestRunInsights TestRunInsights(IEnumerable<TestRunInsightColumn> columns = default, IDictionary<string, IDictionary<string, string>> rows = default, long? version = default, OperationState? status = default)
+        {
+            columns ??= new ChangeTrackingList<TestRunInsightColumn>();
+            rows ??= new ChangeTrackingDictionary<string, IDictionary<string, string>>();
+
+            return new TestRunInsights(columns.ToList(), rows, version, status, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents a column of the test run insight. </summary>
+        /// <param name="name"> Name of the column. </param>
+        /// <param name="dataType"> The data type of the column. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunInsightColumn"/> instance for mocking. </returns>
+        public static TestRunInsightColumn TestRunInsightColumn(string name = default, string dataType = default)
+        {
+            return new TestRunInsightColumn(name, dataType, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents collection of metric namespaces. </summary>
+        /// <param name="value"> The values for the metric namespaces. </param>
+        /// <returns> A new <see cref="LoadTesting.MetricNamespaceCollection"/> instance for mocking. </returns>
+        public static MetricNamespaceCollection MetricNamespaceCollection(IEnumerable<MetricNamespace> value = default)
+        {
+            value ??= new ChangeTrackingList<MetricNamespace>();
+
+            return new MetricNamespaceCollection(value.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Metric namespace class specifies the metadata for a metric namespace. </summary>
+        /// <param name="description"> The namespace description. </param>
+        /// <param name="name"> The metric namespace name. </param>
+        /// <returns> A new <see cref="LoadTesting.MetricNamespace"/> instance for mocking. </returns>
+        public static MetricNamespace MetricNamespace(string description = default, string name = default)
+        {
+            return new MetricNamespace(description, name, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents collection of metric definitions. </summary>
+        /// <param name="value"> the values for the metric definitions. </param>
+        /// <returns> A new <see cref="LoadTesting.MetricDefinitionCollection"/> instance for mocking. </returns>
+        public static MetricDefinitionCollection MetricDefinitionCollection(IEnumerable<MetricDefinition> value = default)
+        {
+            value ??= new ChangeTrackingList<MetricDefinition>();
+
+            return new MetricDefinitionCollection(value.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Metric definition. </summary>
+        /// <param name="dimensions"> List of dimensions. </param>
+        /// <param name="description"> The metric description. </param>
+        /// <param name="name"> The metric name. </param>
+        /// <param name="namespace"> The namespace the metric belongs to. </param>
+        /// <param name="primaryAggregationType"> The primary aggregation type value defining how to use the values for display. </param>
+        /// <param name="supportedAggregationTypes"> The collection of what all aggregation types are supported. </param>
+        /// <param name="unit"> The unit of the metric. </param>
+        /// <param name="metricAvailabilities">
+        /// Metric availability specifies the time grain (aggregation interval or
+        /// frequency).
+        /// </param>
+        /// <returns> A new <see cref="LoadTesting.MetricDefinition"/> instance for mocking. </returns>
+        public static MetricDefinition MetricDefinition(IEnumerable<NameAndDescription> dimensions = default, string description = default, string name = default, string @namespace = default, Aggregation? primaryAggregationType = default, IEnumerable<string> supportedAggregationTypes = default, MetricUnit? unit = default, IEnumerable<MetricAvailability> metricAvailabilities = default)
+        {
+            dimensions ??= new ChangeTrackingList<NameAndDescription>();
+            supportedAggregationTypes ??= new ChangeTrackingList<string>();
+            metricAvailabilities ??= new ChangeTrackingList<MetricAvailability>();
+
+            return new MetricDefinition(
+                dimensions.ToList(),
+                description,
+                name,
+                @namespace,
+                primaryAggregationType,
+                supportedAggregationTypes.ToList(),
+                unit,
+                metricAvailabilities.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The name and description. </summary>
+        /// <param name="description"> The description. </param>
+        /// <param name="name"> The name. </param>
+        /// <returns> A new <see cref="LoadTesting.NameAndDescription"/> instance for mocking. </returns>
+        public static NameAndDescription NameAndDescription(string description = default, string name = default)
+        {
+            return new NameAndDescription(description, name, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Metric availability specifies the time grain (aggregation interval or frequency). </summary>
+        /// <param name="timeGrain">
+        /// The time grain specifies the aggregation interval for the metric. Expressed as
+        /// a duration 'PT1M', 'PT1H', etc.
+        /// </param>
+        /// <returns> A new <see cref="LoadTesting.MetricAvailability"/> instance for mocking. </returns>
+        public static MetricAvailability MetricAvailability(TimeGrain? timeGrain = default)
+        {
+            return new MetricAvailability(timeGrain, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Filters to fetch the set of metric. </summary>
+        /// <param name="filters">
+        /// Get metrics for specific dimension values. Example: Metric contains dimension
+        /// like SamplerName, Error. To retrieve all the time series data where SamplerName
+        /// is equals to HTTPRequest1 or HTTPRequest2, the DimensionFilter value will be
+        /// {"SamplerName", ["HTTPRequest1", "HTTPRequest2"}
+        /// </param>
+        /// <returns> A new <see cref="LoadTesting.MetricRequestPayload"/> instance for mocking. </returns>
+        public static MetricRequestPayload MetricRequestPayload(IEnumerable<DimensionFilter> filters = default)
+        {
+            filters ??= new ChangeTrackingList<DimensionFilter>();
+
+            return new MetricRequestPayload(filters.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Dimension name and values to filter. </summary>
+        /// <param name="name"> The dimension name. </param>
+        /// <param name="values"> The dimension values. Maximum values can be 20. </param>
+        /// <returns> A new <see cref="LoadTesting.DimensionFilter"/> instance for mocking. </returns>
+        public static DimensionFilter DimensionFilter(string name = default, IEnumerable<string> values = default)
+        {
+            values ??= new ChangeTrackingList<string>();
+
+            return new DimensionFilter(name, values.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> The time series returned when a data query is performed. </summary>
+        /// <param name="data"> An array of data points representing the metric values. </param>
+        /// <param name="dimensionValues"> The dimension values . </param>
+        /// <returns> A new <see cref="LoadTesting.TimeSeriesElement"/> instance for mocking. </returns>
+        public static TimeSeriesElement TimeSeriesElement(IEnumerable<MetricValue> data = default, IEnumerable<DimensionValue> dimensionValues = default)
+        {
+            data ??= new ChangeTrackingList<MetricValue>();
+            dimensionValues ??= new ChangeTrackingList<DimensionValue>();
+
+            return new TimeSeriesElement(data.ToList(), dimensionValues.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents a metric value. </summary>
+        /// <param name="timestamp"> The timestamp for the metric value in RFC 3339 format. </param>
+        /// <param name="value"> The metric value. </param>
+        /// <returns> A new <see cref="LoadTesting.MetricValue"/> instance for mocking. </returns>
+        public static MetricValue MetricValue(DateTimeOffset? timestamp = default, double? value = default)
+        {
+            return new MetricValue(timestamp, value, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents a metric dimension value. </summary>
+        /// <param name="name"> The name of the dimension. </param>
+        /// <param name="value"> The value of the dimension. </param>
+        /// <returns> A new <see cref="LoadTesting.DimensionValue"/> instance for mocking. </returns>
+        public static DimensionValue DimensionValue(string name = default, string value = default)
+        {
+            return new DimensionValue(name, value, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Test run app component. </summary>
+        /// <param name="components">
+        /// Azure resource collection { resource id (fully qualified resource Id e.g
+        /// subscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName})
+        /// : resource object } 
+        /// </param>
+        /// <param name="testRunId"> Test run identifier. </param>
+        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
+        /// <param name="createdBy"> The user that created. </param>
+        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
+        /// <param name="lastModifiedBy"> The user that last modified. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunAppComponents"/> instance for mocking. </returns>
+        public static TestRunAppComponents TestRunAppComponents(IDictionary<string, AppComponent> components = default, string testRunId = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        {
+            components ??= new ChangeTrackingDictionary<string, AppComponent>();
+
+            return new TestRunAppComponents(
+                components,
+                testRunId,
+                createdOn,
+                createdBy,
+                lastModifiedOn,
+                lastModifiedBy,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Test run server metrics configuration. </summary>
+        /// <param name="testRunId"> Test run identifier. </param>
+        /// <param name="metrics">
+        /// Azure resource metrics collection {metric id : metrics object} (Refer :
+        /// https://learn.microsoft.com/en-us/rest/api/monitor/metric-definitions/list#metricdefinition
+        /// for metric id).
+        /// </param>
+        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
+        /// <param name="createdBy"> The user that created. </param>
+        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
+        /// <param name="lastModifiedBy"> The user that last modified. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunServerMetricsConfiguration"/> instance for mocking. </returns>
+        public static TestRunServerMetricsConfiguration TestRunServerMetricsConfiguration(string testRunId = default, IDictionary<string, ResourceMetric> metrics = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        {
+            metrics ??= new ChangeTrackingDictionary<string, ResourceMetric>();
+
+            return new TestRunServerMetricsConfiguration(
+                testRunId,
+                metrics,
+                createdOn,
+                createdBy,
+                lastModifiedOn,
+                lastModifiedBy,
+                additionalBinaryDataProperties: null);
+        }
+
         /// <summary> Test Profile Model. </summary>
         /// <param name="testProfileId"> Unique identifier for the test profile, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
         /// <param name="displayName"> Display name of the test profile. </param>
@@ -457,6 +912,78 @@ namespace Azure.Developer.LoadTesting
             return new FunctionFlexConsumptionResourceConfiguration(instanceMemoryMB, httpConcurrency, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Test Profile Run model. </summary>
+        /// <param name="testProfileRunId"> Unique identifier for the test profile run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
+        /// <param name="displayName"> Display name for the test profile run. </param>
+        /// <param name="description"> The test profile run description. </param>
+        /// <param name="testProfileId"> Associated test profile ID for the test profile run. This is required to create a test profile run and can't be updated. </param>
+        /// <param name="targetResourceId"> Target resource ID on which the test profile run is created. </param>
+        /// <param name="targetResourceConfigurations"> Configurations of the target resource on which the test profile ran. </param>
+        /// <param name="status"> The test profile run status. </param>
+        /// <param name="errorDetails"> Error details if there is any failure in test profile run. These errors are specific to the Test Profile Run. </param>
+        /// <param name="startsOn"> The test profile run start DateTime(RFC 3339 literal format). </param>
+        /// <param name="endsOn"> The test profile run end DateTime(RFC 3339 literal format). </param>
+        /// <param name="durationInSeconds"> Test profile run duration in seconds. </param>
+        /// <param name="testRunDetails">
+        /// Details of the test runs ran as part of the test profile run.
+        /// Key is the testRunId of the corresponding testRun.
+        /// </param>
+        /// <param name="recommendations"> Recommendations provided based on a successful test profile run. </param>
+        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
+        /// <param name="createdBy"> The user that created. </param>
+        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
+        /// <param name="lastModifiedBy"> The user that last modified. </param>
+        /// <returns> A new <see cref="LoadTesting.TestProfileRun"/> instance for mocking. </returns>
+        public static TestProfileRun TestProfileRun(string testProfileRunId = default, string displayName = default, string description = default, string testProfileId = default, ResourceIdentifier targetResourceId = default, TargetResourceConfigurations targetResourceConfigurations = default, TestProfileRunStatus? status = default, IEnumerable<ErrorDetails> errorDetails = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, long? durationInSeconds = default, IReadOnlyDictionary<string, TestRunDetail> testRunDetails = default, IEnumerable<TestProfileRunRecommendation> recommendations = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        {
+            errorDetails ??= new ChangeTrackingList<ErrorDetails>();
+            testRunDetails ??= new ChangeTrackingDictionary<string, TestRunDetail>();
+            recommendations ??= new ChangeTrackingList<TestProfileRunRecommendation>();
+
+            return new TestProfileRun(
+                testProfileRunId,
+                displayName,
+                description,
+                testProfileId,
+                targetResourceId,
+                targetResourceConfigurations,
+                status,
+                errorDetails.ToList(),
+                startsOn,
+                endsOn,
+                durationInSeconds,
+                testRunDetails,
+                recommendations.ToList(),
+                createdOn,
+                createdBy,
+                lastModifiedOn,
+                lastModifiedBy,
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Details of a particular test run for a test profile run. </summary>
+        /// <param name="status"> Status of the test run. </param>
+        /// <param name="configurationId"> ID of the configuration on which the test ran. </param>
+        /// <param name="properties"> Key value pair of extra properties associated with the test run. </param>
+        /// <returns> A new <see cref="LoadTesting.TestRunDetail"/> instance for mocking. </returns>
+        public static TestRunDetail TestRunDetail(TestRunStatus status = default, string configurationId = default, IDictionary<string, string> properties = default)
+        {
+            properties ??= new ChangeTrackingDictionary<string, string>();
+
+            return new TestRunDetail(status, configurationId, properties, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> A recommendation object that provides a list of configuration that optimizes its category. </summary>
+        /// <param name="category"> Category of the recommendation. </param>
+        /// <param name="configurations"> List of configurations IDs for which the recommendation is applicable. These are a subset of the provided target resource configurations. </param>
+        /// <returns> A new <see cref="LoadTesting.TestProfileRunRecommendation"/> instance for mocking. </returns>
+        public static TestProfileRunRecommendation TestProfileRunRecommendation(RecommendationCategory category = default, IEnumerable<string> configurations = default)
+        {
+            configurations ??= new ChangeTrackingList<string>();
+
+            return new TestProfileRunRecommendation(category, configurations.ToList(), additionalBinaryDataProperties: null);
+        }
+
         /// <summary>
         /// Trigger model.
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="LoadTesting.ScheduleTestsTrigger"/>.
@@ -471,10 +998,10 @@ namespace Azure.Developer.LoadTesting
         /// <param name="createdBy"> The user that created. </param>
         /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
         /// <param name="lastModifiedBy"> The user that last modified. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestingTrigger"/> instance for mocking. </returns>
-        public static LoadTestingTrigger LoadTestingTrigger(string triggerId = default, string displayName = default, string description = default, string kind = default, TriggerState? state = default, StateDetails stateDetails = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
+        /// <returns> A new <see cref="LoadTesting.Trigger"/> instance for mocking. </returns>
+        public static Trigger Trigger(string triggerId = default, string displayName = default, string description = default, string kind = default, TriggerState? state = default, StateDetails stateDetails = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
         {
-            return new UnknownLoadTestingTrigger(
+            return new UnknownTrigger(
                 triggerId,
                 displayName,
                 description,
@@ -511,7 +1038,7 @@ namespace Azure.Developer.LoadTesting
         /// <param name="recurrenceStatus"></param>
         /// <param name="recurrence"> Recurrence details of the trigger. Null if schedule is not recurring. </param>
         /// <returns> A new <see cref="LoadTesting.ScheduleTestsTrigger"/> instance for mocking. </returns>
-        public static ScheduleTestsTrigger ScheduleTestsTrigger(string triggerId = default, string displayName = default, string description = default, TriggerState? state = default, StateDetails stateDetails = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, IEnumerable<string> testIds = default, DateTimeOffset? startsOn = default, RecurrenceStatus recurrenceStatus = default, LoadTestingRecurrence recurrence = default)
+        public static ScheduleTestsTrigger ScheduleTestsTrigger(string triggerId = default, string displayName = default, string description = default, TriggerState? state = default, StateDetails stateDetails = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default, IEnumerable<string> testIds = default, DateTimeOffset? startsOn = default, RecurrenceStatus recurrenceStatus = default, Recurrence recurrence = default)
         {
             testIds ??= new ChangeTrackingList<string>();
 
@@ -550,10 +1077,10 @@ namespace Azure.Developer.LoadTesting
         /// </summary>
         /// <param name="frequency"> Frequency of the recurrence. </param>
         /// <param name="recurrenceEnd"> Recurrence end model. You can specify the end either by providing a numberOfOccurrences (which will end the recurrence after the specified number of occurrences) or by providing an endDateTime (which will end the recurrence after the specified date). If neither value is provided, the recurrence will continue until it is manually ended. However, if both values are provided, an error will be thrown. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestingRecurrence"/> instance for mocking. </returns>
-        public static LoadTestingRecurrence LoadTestingRecurrence(string frequency = default, RecurrenceEnd recurrenceEnd = default)
+        /// <returns> A new <see cref="LoadTesting.Recurrence"/> instance for mocking. </returns>
+        public static Recurrence Recurrence(string frequency = default, RecurrenceEnd recurrenceEnd = default)
         {
-            return new UnknownLoadTestingRecurrence(new RecurrenceFrequency(frequency), recurrenceEnd, additionalBinaryDataProperties: null);
+            return new UnknownRecurrence(new RecurrenceFrequency(frequency), recurrenceEnd, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Recurrence end model. Either provide numberOfOccurrences if you want recurrence to end after a specified number of occurrences or provide endDate if you want recurrence to end after a specified end date. If both values are provided, a validation error will be thrown indicating that only one field should be provided. If neither value is provided, the recurrence will end when manually ended. </summary>
@@ -748,533 +1275,6 @@ namespace Azure.Developer.LoadTesting
         public static TriggerDisabledNotificationEventFilter TriggerDisabledNotificationEventFilter()
         {
             return new TriggerDisabledNotificationEventFilter(NotificationEventType.TriggerDisabled, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Status of a long running operation. </summary>
-        /// <param name="id"> The unique ID of the operation. </param>
-        /// <param name="status"> The state of the operation. </param>
-        /// <param name="kind"> The kind of the operation. </param>
-        /// <param name="error"> Error object that describes the error when status is "Failed". </param>
-        /// <returns> A new <see cref="LoadTesting.OperationStatus"/> instance for mocking. </returns>
-        public static OperationStatus OperationStatus(string id = default, OperationState status = default, OperationKind kind = default, ResponseError error = default)
-        {
-            return new OperationStatus(id, status, kind, error, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Load test run model. </summary>
-        /// <param name="testRunId"> Unique test run identifier for the load test run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
-        /// <param name="passFailCriteria"> Pass fail criteria for a test. </param>
-        /// <param name="autoStopCriteria"> Auto stop criteria for a test. This will automatically stop a load test if the error percentage is high for a certain time window. </param>
-        /// <param name="secrets">
-        /// Secrets can be stored in an Azure Key Vault or any other secret store. If the
-        /// secret is stored in an Azure Key Vault, the value should be the secret
-        /// identifier and the type should be AKV_SECRET_URI. If the secret is stored
-        /// elsewhere, the secret value should be provided directly and the type should be
-        /// SECRET_VALUE.
-        /// </param>
-        /// <param name="certificate"> Certificates metadata. </param>
-        /// <param name="environmentVariables"> Environment variables which are defined as a set of &lt;name,value&gt; pairs. </param>
-        /// <param name="errorDetails"> Error details if there is any failure in load test run. </param>
-        /// <param name="testRunStatistics">
-        /// Test run statistics. Key is the sampler name and value is the set of statistics for performance metrics like response time, throughput, etc. from the load test run.
-        /// The sampler name is the same as the name mentioned in the test script.
-        /// Sampler name "Total" represents the aggregated statistics of all the samplers.
-        /// </param>
-        /// <param name="regionalStatistics">
-        /// Regional statistics. Key is the Azure region name and value is the test run statistics.
-        /// The region name should of format accepted by ARM, and should be a region supported by Azure Load Testing. For example, East US should be passed as "eastus".
-        /// The region name must match one of the strings in the "Name" column returned from running the "az account list-locations -o table" Azure CLI command.
-        /// </param>
-        /// <param name="loadTestConfiguration"> The load test configuration. </param>
-        /// <param name="testArtifacts"> Collection of test run artifacts. </param>
-        /// <param name="testResult"> Test result for pass/Fail criteria used during the test run. </param>
-        /// <param name="virtualUsers"> Number of virtual users, for which test has been run. </param>
-        /// <param name="displayName"> Display name of a testRun. </param>
-        /// <param name="testId"> Associated test Id. </param>
-        /// <param name="description"> The test run description. </param>
-        /// <param name="status"> The test run status. </param>
-        /// <param name="startsOn"> The test run start DateTime(RFC 3339 literal format). </param>
-        /// <param name="endsOn"> The test run end DateTime(RFC 3339 literal format). </param>
-        /// <param name="executedOn"> Test run initiated time. This is legacy, new developments should use createdDateTime. </param>
-        /// <param name="portalUri"> Portal url. </param>
-        /// <param name="duration"> Test run duration in milliseconds. </param>
-        /// <param name="virtualUserHours"> Virtual user hours consumed by the test run. </param>
-        /// <param name="subnetId"> Subnet ID on which the load test instances should run. </param>
-        /// <param name="kind"> Type of test. </param>
-        /// <param name="requestDataLevel"> Request data collection level for test run. </param>
-        /// <param name="debugLogsEnabled"> Enable or disable debug level logging. True if debug logs are enabled for the test run. False otherwise. </param>
-        /// <param name="publicIPDisabled"> Inject load test engines without deploying public IP for outbound access. </param>
-        /// <param name="createdByType"> The type of the entity that created the test run. (E.x. User, ScheduleTrigger, etc). </param>
-        /// <param name="createdByUri"> The URI pointing to the entity that created the test run. </param>
-        /// <param name="estimatedVirtualUserHours"> Estimated virtual user hours for the test run. </param>
-        /// <param name="executionStartsOn"> The test run execution start DateTime(RFC 3339 literal format). </param>
-        /// <param name="executionEndsOn"> The test run execution end DateTime(RFC 3339 literal format). </param>
-        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
-        /// <param name="createdBy"> The user that created. </param>
-        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
-        /// <param name="lastModifiedBy"> The user that last modified. </param>
-        /// <returns> A new <see cref="LoadTesting.LoadTestRun"/> instance for mocking. </returns>
-        public static LoadTestRun LoadTestRun(string testRunId = default, PassFailCriteria passFailCriteria = default, AutoStopCriteria autoStopCriteria = default, IDictionary<string, TestSecret> secrets = default, TestCertificate certificate = default, IDictionary<string, string> environmentVariables = default, IEnumerable<ErrorDetails> errorDetails = default, IReadOnlyDictionary<string, TestRunStatistics> testRunStatistics = default, IReadOnlyDictionary<string, TestRunStatistics> regionalStatistics = default, LoadTestConfiguration loadTestConfiguration = default, TestRunArtifacts testArtifacts = default, PassFailTestResult? testResult = default, int? virtualUsers = default, string displayName = default, string testId = default, string description = default, TestRunStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, DateTimeOffset? executedOn = default, Uri portalUri = default, long? duration = default, double? virtualUserHours = default, string subnetId = default, LoadTestKind? kind = default, RequestDataLevel? requestDataLevel = default, bool? debugLogsEnabled = default, bool? publicIPDisabled = default, CreatedByType? createdByType = default, Uri createdByUri = default, double? estimatedVirtualUserHours = default, DateTimeOffset? executionStartsOn = default, DateTimeOffset? executionEndsOn = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
-        {
-            secrets ??= new ChangeTrackingDictionary<string, TestSecret>();
-            environmentVariables ??= new ChangeTrackingDictionary<string, string>();
-            errorDetails ??= new ChangeTrackingList<ErrorDetails>();
-            testRunStatistics ??= new ChangeTrackingDictionary<string, TestRunStatistics>();
-            regionalStatistics ??= new ChangeTrackingDictionary<string, TestRunStatistics>();
-
-            return new LoadTestRun(
-                testRunId,
-                passFailCriteria,
-                autoStopCriteria,
-                secrets,
-                certificate,
-                environmentVariables,
-                errorDetails.ToList(),
-                testRunStatistics,
-                regionalStatistics,
-                loadTestConfiguration,
-                testArtifacts,
-                testResult,
-                virtualUsers,
-                displayName,
-                testId,
-                description,
-                status,
-                startsOn,
-                endsOn,
-                executedOn,
-                portalUri,
-                duration,
-                virtualUserHours,
-                subnetId,
-                kind,
-                requestDataLevel,
-                debugLogsEnabled,
-                publicIPDisabled,
-                createdByType,
-                createdByUri,
-                estimatedVirtualUserHours,
-                executionStartsOn,
-                executionEndsOn,
-                createdOn,
-                createdBy,
-                lastModifiedOn,
-                lastModifiedBy,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Error details if there is any failure in load test run. </summary>
-        /// <param name="code"> Error code if there is any failure in load test run. </param>
-        /// <param name="message"> Error details in case test run was not successfully run. </param>
-        /// <param name="properties"> A dictionary for storing additional error information for better context. Each key is a property name (e.g., "Description", "Resolution", "Category", "Region"), and its value is an array of strings with relevant details. </param>
-        /// <returns> A new <see cref="LoadTesting.ErrorDetails"/> instance for mocking. </returns>
-        public static ErrorDetails ErrorDetails(string code = default, string message = default, IReadOnlyDictionary<string, IList<string>> properties = default)
-        {
-            properties ??= new ChangeTrackingDictionary<string, IList<string>>();
-
-            return new ErrorDetails(code, message, properties, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Test run statistics. </summary>
-        /// <param name="transaction"> Transaction name. </param>
-        /// <param name="sampleCount"> Sampler count. </param>
-        /// <param name="errorCount"> Error count. </param>
-        /// <param name="errorPercentage"> Error percentage. </param>
-        /// <param name="meanResponseTime"> Mean response time. </param>
-        /// <param name="medianResponseTime"> Median response time. </param>
-        /// <param name="maxResponseTime"> Max response time. </param>
-        /// <param name="minResponseTime"> Minimum response time. </param>
-        /// <param name="percentile90ResponseTime"> 90 percentile response time. </param>
-        /// <param name="percentile95ResponseTime"> 95 percentile response time. </param>
-        /// <param name="percentile99ResponseTime"> 99 percentile response time. </param>
-        /// <param name="percentile75ResponseTime"> 75 percentile response time. </param>
-        /// <param name="percentile96ResponseTime"> 96 percentile response time. </param>
-        /// <param name="percentile97ResponseTime"> 97 percentile response time. </param>
-        /// <param name="percentile98ResponseTime"> 98 percentile response time. </param>
-        /// <param name="percentile999ResponseTime"> 99.9 percentile response time. </param>
-        /// <param name="percentile9999ResponseTime"> 99.99 percentile response time. </param>
-        /// <param name="throughput"> Throughput. </param>
-        /// <param name="receivedKBytesPerSec"> Received network bytes. </param>
-        /// <param name="sentKBytesPerSec"> Send network bytes. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunStatistics"/> instance for mocking. </returns>
-        public static TestRunStatistics TestRunStatistics(string transaction = default, double? sampleCount = default, double? errorCount = default, double? errorPercentage = default, double? meanResponseTime = default, double? medianResponseTime = default, double? maxResponseTime = default, double? minResponseTime = default, double? percentile90ResponseTime = default, double? percentile95ResponseTime = default, double? percentile99ResponseTime = default, double? percentile75ResponseTime = default, double? percentile96ResponseTime = default, double? percentile97ResponseTime = default, double? percentile98ResponseTime = default, double? percentile999ResponseTime = default, double? percentile9999ResponseTime = default, double? throughput = default, double? receivedKBytesPerSec = default, double? sentKBytesPerSec = default)
-        {
-            return new TestRunStatistics(
-                transaction,
-                sampleCount,
-                errorCount,
-                errorPercentage,
-                meanResponseTime,
-                medianResponseTime,
-                maxResponseTime,
-                minResponseTime,
-                percentile90ResponseTime,
-                percentile95ResponseTime,
-                percentile99ResponseTime,
-                percentile75ResponseTime,
-                percentile96ResponseTime,
-                percentile97ResponseTime,
-                percentile98ResponseTime,
-                percentile999ResponseTime,
-                percentile9999ResponseTime,
-                throughput,
-                receivedKBytesPerSec,
-                sentKBytesPerSec,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Collection of test run artifacts. </summary>
-        /// <param name="inputArtifacts"> The input artifacts for the test run. </param>
-        /// <param name="outputArtifacts"> The output artifacts for the test run. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunArtifacts"/> instance for mocking. </returns>
-        public static TestRunArtifacts TestRunArtifacts(TestRunInputArtifacts inputArtifacts = default, TestRunOutputArtifacts outputArtifacts = default)
-        {
-            return new TestRunArtifacts(inputArtifacts, outputArtifacts, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> The input artifacts for the test run. </summary>
-        /// <param name="configFileInfo"> The load test YAML file that contains the the test configuration. </param>
-        /// <param name="testScriptFileInfo"> The test script file for the test run. </param>
-        /// <param name="userPropertyFileInfo"> The user properties file. </param>
-        /// <param name="inputArtifactsZipFileInfo"> The zip file for all input artifacts. </param>
-        /// <param name="urlTestConfigFileInfo"> The config json file for url based test. </param>
-        /// <param name="additionalFileInfo"> Additional supported files for the test run. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunInputArtifacts"/> instance for mocking. </returns>
-        public static TestRunInputArtifacts TestRunInputArtifacts(TestRunFileInfo configFileInfo = default, TestRunFileInfo testScriptFileInfo = default, TestRunFileInfo userPropertyFileInfo = default, TestRunFileInfo inputArtifactsZipFileInfo = default, TestRunFileInfo urlTestConfigFileInfo = default, IEnumerable<TestRunFileInfo> additionalFileInfo = default)
-        {
-            additionalFileInfo ??= new ChangeTrackingList<TestRunFileInfo>();
-
-            return new TestRunInputArtifacts(
-                configFileInfo,
-                testScriptFileInfo,
-                userPropertyFileInfo,
-                inputArtifactsZipFileInfo,
-                urlTestConfigFileInfo,
-                additionalFileInfo.ToList(),
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Test run file info. </summary>
-        /// <param name="fileName"> Name of the file. </param>
-        /// <param name="uri"> File URL. </param>
-        /// <param name="fileType"> File type. </param>
-        /// <param name="expiresOn"> Expiry time of the file (RFC 3339 literal format). </param>
-        /// <param name="validationStatus"> Validation status of the file. </param>
-        /// <param name="validationFailureDetails"> Validation failure error details. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunFileInfo"/> instance for mocking. </returns>
-        public static TestRunFileInfo TestRunFileInfo(string fileName = default, Uri uri = default, LoadTestingFileType? fileType = default, DateTimeOffset? expiresOn = default, FileValidationStatus? validationStatus = default, string validationFailureDetails = default)
-        {
-            return new TestRunFileInfo(
-                fileName,
-                uri,
-                fileType,
-                expiresOn,
-                validationStatus,
-                validationFailureDetails,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> The output artifacts for the test run. </summary>
-        /// <param name="resultFileInfo"> The test run results file. </param>
-        /// <param name="logsFileInfo"> The test run report with metrics. </param>
-        /// <param name="artifactsContainerInfo"> The container for test run artifacts. </param>
-        /// <param name="reportFileInfo"> The report file for the test run. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunOutputArtifacts"/> instance for mocking. </returns>
-        public static TestRunOutputArtifacts TestRunOutputArtifacts(TestRunFileInfo resultFileInfo = default, TestRunFileInfo logsFileInfo = default, ArtifactsContainerInfo artifactsContainerInfo = default, TestRunFileInfo reportFileInfo = default)
-        {
-            return new TestRunOutputArtifacts(resultFileInfo, logsFileInfo, artifactsContainerInfo, reportFileInfo, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Artifacts container info. </summary>
-        /// <param name="uri"> This is a SAS URI to an Azure Storage Container that contains the test run artifacts. </param>
-        /// <param name="expiresOn"> Expiry time of the container (RFC 3339 literal format). </param>
-        /// <returns> A new <see cref="LoadTesting.ArtifactsContainerInfo"/> instance for mocking. </returns>
-        public static ArtifactsContainerInfo ArtifactsContainerInfo(Uri uri = default, DateTimeOffset? expiresOn = default)
-        {
-            return new ArtifactsContainerInfo(uri, expiresOn, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Test run app component. </summary>
-        /// <param name="components">
-        /// Azure resource collection { resource id (fully qualified resource Id e.g
-        /// subscriptions/{subId}/resourceGroups/{rg}/providers/Microsoft.LoadTestService/loadtests/{resName})
-        /// : resource object } 
-        /// </param>
-        /// <param name="testRunId"> Test run identifier. </param>
-        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
-        /// <param name="createdBy"> The user that created. </param>
-        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
-        /// <param name="lastModifiedBy"> The user that last modified. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunAppComponents"/> instance for mocking. </returns>
-        public static TestRunAppComponents TestRunAppComponents(IDictionary<string, LoadTestingAppComponent> components = default, string testRunId = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
-        {
-            components ??= new ChangeTrackingDictionary<string, LoadTestingAppComponent>();
-
-            return new TestRunAppComponents(
-                components,
-                testRunId,
-                createdOn,
-                createdBy,
-                lastModifiedOn,
-                lastModifiedBy,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Test run server metrics configuration. </summary>
-        /// <param name="testRunId"> Test run identifier. </param>
-        /// <param name="metrics">
-        /// Azure resource metrics collection {metric id : metrics object} (Refer :
-        /// https://learn.microsoft.com/en-us/rest/api/monitor/metric-definitions/list#metricdefinition
-        /// for metric id).
-        /// </param>
-        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
-        /// <param name="createdBy"> The user that created. </param>
-        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
-        /// <param name="lastModifiedBy"> The user that last modified. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunServerMetricsConfiguration"/> instance for mocking. </returns>
-        public static TestRunServerMetricsConfiguration TestRunServerMetricsConfiguration(string testRunId = default, IDictionary<string, ResourceMetric> metrics = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
-        {
-            metrics ??= new ChangeTrackingDictionary<string, ResourceMetric>();
-
-            return new TestRunServerMetricsConfiguration(
-                testRunId,
-                metrics,
-                createdOn,
-                createdBy,
-                lastModifiedOn,
-                lastModifiedBy,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents collection of metric definitions. </summary>
-        /// <param name="value"> the values for the metric definitions. </param>
-        /// <returns> A new <see cref="LoadTesting.MetricDefinitions"/> instance for mocking. </returns>
-        public static MetricDefinitions MetricDefinitions(IEnumerable<MetricDefinition> value = default)
-        {
-            value ??= new ChangeTrackingList<MetricDefinition>();
-
-            return new MetricDefinitions(value.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Metric definition. </summary>
-        /// <param name="dimensions"> List of dimensions. </param>
-        /// <param name="description"> The metric description. </param>
-        /// <param name="name"> The metric name. </param>
-        /// <param name="namespace"> The namespace the metric belongs to. </param>
-        /// <param name="primaryAggregationType"> The primary aggregation type value defining how to use the values for display. </param>
-        /// <param name="supportedAggregationTypes"> The collection of what all aggregation types are supported. </param>
-        /// <param name="unit"> The unit of the metric. </param>
-        /// <param name="metricAvailabilities">
-        /// Metric availability specifies the time grain (aggregation interval or
-        /// frequency).
-        /// </param>
-        /// <returns> A new <see cref="LoadTesting.MetricDefinition"/> instance for mocking. </returns>
-        public static MetricDefinition MetricDefinition(IEnumerable<NameAndDescription> dimensions = default, string description = default, string name = default, string @namespace = default, AggregationType? primaryAggregationType = default, IEnumerable<string> supportedAggregationTypes = default, MetricUnit? unit = default, IEnumerable<MetricAvailability> metricAvailabilities = default)
-        {
-            dimensions ??= new ChangeTrackingList<NameAndDescription>();
-            supportedAggregationTypes ??= new ChangeTrackingList<string>();
-            metricAvailabilities ??= new ChangeTrackingList<MetricAvailability>();
-
-            return new MetricDefinition(
-                dimensions.ToList(),
-                description,
-                name,
-                @namespace,
-                primaryAggregationType,
-                supportedAggregationTypes.ToList(),
-                unit,
-                metricAvailabilities.ToList(),
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> The name and description. </summary>
-        /// <param name="description"> The description. </param>
-        /// <param name="name"> The name. </param>
-        /// <returns> A new <see cref="LoadTesting.NameAndDescription"/> instance for mocking. </returns>
-        public static NameAndDescription NameAndDescription(string description = default, string name = default)
-        {
-            return new NameAndDescription(description, name, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Metric availability specifies the time grain (aggregation interval or frequency). </summary>
-        /// <param name="timeGrain">
-        /// The time grain specifies the aggregation interval for the metric. Expressed as
-        /// a duration 'PT1M', 'PT1H', etc.
-        /// </param>
-        /// <returns> A new <see cref="LoadTesting.MetricAvailability"/> instance for mocking. </returns>
-        public static MetricAvailability MetricAvailability(TimeGrain? timeGrain = default)
-        {
-            return new MetricAvailability(timeGrain, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents collection of metric namespaces. </summary>
-        /// <param name="value"> The values for the metric namespaces. </param>
-        /// <returns> A new <see cref="LoadTesting.MetricNamespaces"/> instance for mocking. </returns>
-        public static MetricNamespaces MetricNamespaces(IEnumerable<MetricNamespace> value = default)
-        {
-            value ??= new ChangeTrackingList<MetricNamespace>();
-
-            return new MetricNamespaces(value.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Metric namespace class specifies the metadata for a metric namespace. </summary>
-        /// <param name="description"> The namespace description. </param>
-        /// <param name="name"> The metric namespace name. </param>
-        /// <returns> A new <see cref="LoadTesting.MetricNamespace"/> instance for mocking. </returns>
-        public static MetricNamespace MetricNamespace(string description = default, string name = default)
-        {
-            return new MetricNamespace(description, name, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Filters to fetch the set of metric. </summary>
-        /// <param name="filters">
-        /// Get metrics for specific dimension values. Example: Metric contains dimension
-        /// like SamplerName, Error. To retrieve all the time series data where SamplerName
-        /// is equals to HTTPRequest1 or HTTPRequest2, the DimensionFilter value will be
-        /// {"SamplerName", ["HTTPRequest1", "HTTPRequest2"}
-        /// </param>
-        /// <returns> A new <see cref="LoadTesting.MetricsFilters"/> instance for mocking. </returns>
-        public static MetricsFilters MetricsFilters(IEnumerable<DimensionFilter> filters = default)
-        {
-            filters ??= new ChangeTrackingList<DimensionFilter>();
-
-            return new MetricsFilters(filters.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Dimension name and values to filter. </summary>
-        /// <param name="name"> The dimension name. </param>
-        /// <param name="values"> The dimension values. Maximum values can be 20. </param>
-        /// <returns> A new <see cref="LoadTesting.DimensionFilter"/> instance for mocking. </returns>
-        public static DimensionFilter DimensionFilter(string name = default, IEnumerable<string> values = default)
-        {
-            values ??= new ChangeTrackingList<string>();
-
-            return new DimensionFilter(name, values.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> The time series returned when a data query is performed. </summary>
-        /// <param name="data"> An array of data points representing the metric values. </param>
-        /// <param name="dimensionValues"> The dimension values . </param>
-        /// <returns> A new <see cref="LoadTesting.TimeSeriesElement"/> instance for mocking. </returns>
-        public static TimeSeriesElement TimeSeriesElement(IEnumerable<MetricValue> data = default, IEnumerable<DimensionValue> dimensionValues = default)
-        {
-            data ??= new ChangeTrackingList<MetricValue>();
-            dimensionValues ??= new ChangeTrackingList<DimensionValue>();
-
-            return new TimeSeriesElement(data.ToList(), dimensionValues.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a metric value. </summary>
-        /// <param name="timestamp"> The timestamp for the metric value in RFC 3339 format. </param>
-        /// <param name="value"> The metric value. </param>
-        /// <returns> A new <see cref="LoadTesting.MetricValue"/> instance for mocking. </returns>
-        public static MetricValue MetricValue(DateTimeOffset? timestamp = default, double? value = default)
-        {
-            return new MetricValue(timestamp, value, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a metric dimension value. </summary>
-        /// <param name="name"> The name of the dimension. </param>
-        /// <param name="value"> The value of the dimension. </param>
-        /// <returns> A new <see cref="LoadTesting.DimensionValue"/> instance for mocking. </returns>
-        public static DimensionValue DimensionValue(string name = default, string value = default)
-        {
-            return new DimensionValue(name, value, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Test Profile Run model. </summary>
-        /// <param name="testProfileRunId"> Unique identifier for the test profile run, must contain only lower-case alphabetic, numeric, underscore or hyphen characters. </param>
-        /// <param name="displayName"> Display name for the test profile run. </param>
-        /// <param name="description"> The test profile run description. </param>
-        /// <param name="testProfileId"> Associated test profile ID for the test profile run. This is required to create a test profile run and can't be updated. </param>
-        /// <param name="targetResourceId"> Target resource ID on which the test profile run is created. </param>
-        /// <param name="targetResourceConfigurations"> Configurations of the target resource on which the test profile ran. </param>
-        /// <param name="status"> The test profile run status. </param>
-        /// <param name="errorDetails"> Error details if there is any failure in test profile run. These errors are specific to the Test Profile Run. </param>
-        /// <param name="startsOn"> The test profile run start DateTime(RFC 3339 literal format). </param>
-        /// <param name="endsOn"> The test profile run end DateTime(RFC 3339 literal format). </param>
-        /// <param name="durationInSeconds"> Test profile run duration in seconds. </param>
-        /// <param name="testRunDetails">
-        /// Details of the test runs ran as part of the test profile run.
-        /// Key is the testRunId of the corresponding testRun.
-        /// </param>
-        /// <param name="recommendations"> Recommendations provided based on a successful test profile run. </param>
-        /// <param name="createdOn"> The creation datetime(RFC 3339 literal format). </param>
-        /// <param name="createdBy"> The user that created. </param>
-        /// <param name="lastModifiedOn"> The last Modified datetime(RFC 3339 literal format). </param>
-        /// <param name="lastModifiedBy"> The user that last modified. </param>
-        /// <returns> A new <see cref="LoadTesting.TestProfileRun"/> instance for mocking. </returns>
-        public static TestProfileRun TestProfileRun(string testProfileRunId = default, string displayName = default, string description = default, string testProfileId = default, ResourceIdentifier targetResourceId = default, TargetResourceConfigurations targetResourceConfigurations = default, TestProfileRunStatus? status = default, IEnumerable<ErrorDetails> errorDetails = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, long? durationInSeconds = default, IReadOnlyDictionary<string, TestRunDetail> testRunDetails = default, IEnumerable<TestProfileRunRecommendation> recommendations = default, DateTimeOffset? createdOn = default, string createdBy = default, DateTimeOffset? lastModifiedOn = default, string lastModifiedBy = default)
-        {
-            errorDetails ??= new ChangeTrackingList<ErrorDetails>();
-            testRunDetails ??= new ChangeTrackingDictionary<string, TestRunDetail>();
-            recommendations ??= new ChangeTrackingList<TestProfileRunRecommendation>();
-
-            return new TestProfileRun(
-                testProfileRunId,
-                displayName,
-                description,
-                testProfileId,
-                targetResourceId,
-                targetResourceConfigurations,
-                status,
-                errorDetails.ToList(),
-                startsOn,
-                endsOn,
-                durationInSeconds,
-                testRunDetails,
-                recommendations.ToList(),
-                createdOn,
-                createdBy,
-                lastModifiedOn,
-                lastModifiedBy,
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Details of a particular test run for a test profile run. </summary>
-        /// <param name="status"> Status of the test run. </param>
-        /// <param name="configurationId"> ID of the configuration on which the test ran. </param>
-        /// <param name="properties"> Key value pair of extra properties associated with the test run. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunDetail"/> instance for mocking. </returns>
-        public static TestRunDetail TestRunDetail(TestRunStatus status = default, string configurationId = default, IDictionary<string, string> properties = default)
-        {
-            properties ??= new ChangeTrackingDictionary<string, string>();
-
-            return new TestRunDetail(status, configurationId, properties, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> A recommendation object that provides a list of configuration that optimizes its category. </summary>
-        /// <param name="category"> Category of the recommendation. </param>
-        /// <param name="configurations"> List of configurations IDs for which the recommendation is applicable. These are a subset of the provided target resource configurations. </param>
-        /// <returns> A new <see cref="LoadTesting.TestProfileRunRecommendation"/> instance for mocking. </returns>
-        public static TestProfileRunRecommendation TestProfileRunRecommendation(RecommendationCategory category = default, IEnumerable<string> configurations = default)
-        {
-            configurations ??= new ChangeTrackingList<string>();
-
-            return new TestProfileRunRecommendation(category, configurations.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents insights for the test run. </summary>
-        /// <param name="columns"> The columns of the insights. </param>
-        /// <param name="rows"> The rows of the insights. </param>
-        /// <param name="version"> The version of the insights. </param>
-        /// <param name="status"> The status of the insights. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunInsights"/> instance for mocking. </returns>
-        public static TestRunInsights TestRunInsights(IEnumerable<TestRunInsightColumn> columns = default, IDictionary<string, IDictionary<string, string>> rows = default, long? version = default, OperationState? status = default)
-        {
-            columns ??= new ChangeTrackingList<TestRunInsightColumn>();
-            rows ??= new ChangeTrackingDictionary<string, IDictionary<string, string>>();
-
-            return new TestRunInsights(columns.ToList(), rows, version, status, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a column of the test run insight. </summary>
-        /// <param name="name"> Name of the column. </param>
-        /// <param name="dataType"> The data type of the column. </param>
-        /// <returns> A new <see cref="LoadTesting.TestRunInsightColumn"/> instance for mocking. </returns>
-        public static TestRunInsightColumn TestRunInsightColumn(string name = default, string dataType = default)
-        {
-            return new TestRunInsightColumn(name, dataType, additionalBinaryDataProperties: null);
         }
     }
 }

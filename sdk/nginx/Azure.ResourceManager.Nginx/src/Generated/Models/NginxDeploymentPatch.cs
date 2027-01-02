@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.Nginx.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Nginx Deployment Update Properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NginxDeploymentPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, NginxResourceSku sku, AzureLocation? location, NginxDeploymentUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NginxDeploymentPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, ResourceSku sku, AzureLocation? location, NginxDeploymentUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Tags = tags;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Nginx.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> Resource Sku. </summary>
-        internal NginxResourceSku Sku { get; set; }
+        internal ResourceSku Sku { get; set; }
 
         /// <summary> The geo-location where the resource lives. </summary>
         public AzureLocation? Location { get; set; }
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.Nginx.Models
             }
             set
             {
-                Sku = new NginxResourceSku(value);
+                Sku = new ResourceSku(value);
             }
         }
     }

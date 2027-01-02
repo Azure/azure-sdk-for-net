@@ -13,9 +13,9 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.FileShares.Models;
+using Azure.ResourceManager._FileShares.Models;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     /// <summary>
     /// A class representing a FileShareSnapshot along with the instance operations that can be performed on it.
@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.FileShares
         internal FileShareSnapshotResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string fileShareSnapshotApiVersion);
-            _fileShareSnapshotsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.FileShares", ResourceType.Namespace, Diagnostics);
+            _fileShareSnapshotsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._FileShares", ResourceType.Namespace, Diagnostics);
             _fileShareSnapshotsRestClient = new FileShareSnapshots(_fileShareSnapshotsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, fileShareSnapshotApiVersion ?? "2026-06-01");
             ValidateResourceId(id);
         }

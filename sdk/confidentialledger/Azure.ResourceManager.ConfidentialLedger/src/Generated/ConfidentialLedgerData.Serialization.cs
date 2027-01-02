@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.ConfidentialLedger
             if (Optional.IsDefined(Properties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<Models.ConfidentialLedgerProperties>(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ConfidentialLedger
             SystemData systemData = default;
             IDictionary<string, string> tags = default;
             AzureLocation location = default;
-            ConfidentialLedgerProperties properties = default;
+            Models.ConfidentialLedgerProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.ConfidentialLedger
                     {
                         continue;
                     }
-                    properties = ConfidentialLedgerProperties.DeserializeConfidentialLedgerProperties(prop.Value, options);
+                    properties = Models.ConfidentialLedgerProperties.DeserializeConfidentialLedgerProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

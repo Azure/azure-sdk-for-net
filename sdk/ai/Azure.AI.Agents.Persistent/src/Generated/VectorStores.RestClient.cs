@@ -107,7 +107,7 @@ namespace Azure.AI.Agents.Persistent
             return message;
         }
 
-        internal HttpMessage CreateInternalDeleteVectorStoreRequest(string vectorStoreId, RequestContext context)
+        internal HttpMessage CreateDeleteVectorStoreRequest(string vectorStoreId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

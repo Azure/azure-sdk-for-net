@@ -25,23 +25,23 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             Argument.AssertNotNull(name, nameof(name));
 
-            QueryColumnType = queryColumnType;
+            Type = queryColumnType;
             Name = name;
         }
 
         /// <summary> Initializes a new instance of <see cref="ReportConfigGrouping"/>. </summary>
-        /// <param name="queryColumnType"> Has type of the column to group. </param>
+        /// <param name="type"> Has type of the column to group. </param>
         /// <param name="name"> The name of the column to group. This version supports subscription lowest possible grain. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReportConfigGrouping(QueryColumnType queryColumnType, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReportConfigGrouping(QueryColumnType @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            QueryColumnType = queryColumnType;
+            Type = @type;
             Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Has type of the column to group. </summary>
-        public QueryColumnType QueryColumnType { get; set; }
+        public QueryColumnType Type { get; set; }
 
         /// <summary> The name of the column to group. This version supports subscription lowest possible grain. </summary>
         public string Name { get; set; }

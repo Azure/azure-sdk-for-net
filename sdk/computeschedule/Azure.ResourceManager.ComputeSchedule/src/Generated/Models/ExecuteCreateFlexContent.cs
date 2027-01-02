@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourceConfigParameters"> Resource creation payload with flex properties. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceConfigParameters"/> or <paramref name="executionParameters"/> is null. </exception>
-        public ExecuteCreateFlexContent(ResourceProvisionFlexPayload resourceConfigParameters, ScheduledActionExecutionParameterDetail executionParameters)
+        public ExecuteCreateFlexContent(ResourceProvisionFlexPayload resourceConfigParameters, ExecutionParameters executionParameters)
         {
             Argument.AssertNotNull(resourceConfigParameters, nameof(resourceConfigParameters));
             Argument.AssertNotNull(executionParameters, nameof(executionParameters));
@@ -33,13 +33,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Initializes a new instance of <see cref="ExecuteCreateFlexContent"/>. </summary>
         /// <param name="resourceConfigParameters"> Resource creation payload with flex properties. </param>
         /// <param name="executionParameters"> The execution parameters for the request. </param>
-        /// <param name="correlationId"> Correlationid item. </param>
+        /// <param name="correlationid"> Correlationid item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExecuteCreateFlexContent(ResourceProvisionFlexPayload resourceConfigParameters, ScheduledActionExecutionParameterDetail executionParameters, string correlationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ExecuteCreateFlexContent(ResourceProvisionFlexPayload resourceConfigParameters, ExecutionParameters executionParameters, string correlationid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceConfigParameters = resourceConfigParameters;
             ExecutionParameters = executionParameters;
-            CorrelationId = correlationId;
+            Correlationid = correlationid;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -47,9 +47,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ResourceProvisionFlexPayload ResourceConfigParameters { get; }
 
         /// <summary> The execution parameters for the request. </summary>
-        public ScheduledActionExecutionParameterDetail ExecutionParameters { get; }
+        public ExecutionParameters ExecutionParameters { get; }
 
         /// <summary> Correlationid item. </summary>
-        public string CorrelationId { get; set; }
+        public string Correlationid { get; set; }
     }
 }

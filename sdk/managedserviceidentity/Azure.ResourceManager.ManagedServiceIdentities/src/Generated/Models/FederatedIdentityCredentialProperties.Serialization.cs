@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
                 throw new FormatException($"The model {nameof(FederatedIdentityCredentialProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("issuer"u8);
-            writer.WriteStringValue(IssuerUri.AbsoluteUri);
+            writer.WriteStringValue(Issuer.AbsoluteUri);
             if (Optional.IsDefined(Subject))
             {
                 writer.WritePropertyName("subject"u8);
@@ -145,16 +145,16 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
             {
                 return null;
             }
-            Uri issuerUri = default;
+            Uri issuer = default;
             string subject = default;
             IList<string> audiences = default;
-            FederatedIdentityClaimsMatchingExpression claimsMatchingExpression = default;
+            ClaimsMatchingExpression claimsMatchingExpression = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("issuer"u8))
                 {
-                    issuerUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    issuer = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("subject"u8))
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
                     {
                         continue;
                     }
-                    claimsMatchingExpression = FederatedIdentityClaimsMatchingExpression.DeserializeFederatedIdentityClaimsMatchingExpression(prop.Value, options);
+                    claimsMatchingExpression = ClaimsMatchingExpression.DeserializeClaimsMatchingExpression(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.ManagedServiceIdentities.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FederatedIdentityCredentialProperties(issuerUri, subject, audiences ?? new ChangeTrackingList<string>(), claimsMatchingExpression, additionalBinaryDataProperties);
+            return new FederatedIdentityCredentialProperties(issuer, subject, audiences ?? new ChangeTrackingList<string>(), claimsMatchingExpression, additionalBinaryDataProperties);
         }
     }
 }

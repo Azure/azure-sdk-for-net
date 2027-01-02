@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.Communication.Models
 {
     /// <summary> A class representing update parameters for EmailService resource. </summary>
-    public partial class EmailServiceResourcePatch : CommunicationAcceptTags
+    public partial class EmailServiceResourcePatch : TaggedResource
     {
         /// <summary> Initializes a new instance of <see cref="EmailServiceResourcePatch"/>. </summary>
         public EmailServiceResourcePatch()

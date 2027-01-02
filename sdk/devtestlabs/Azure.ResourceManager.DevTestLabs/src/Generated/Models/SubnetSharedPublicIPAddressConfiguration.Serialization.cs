@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("allowedPorts"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabPort item in AllowedPorts)
+                foreach (Port item in AllowedPorts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabPort> allowedPorts = default;
+            IList<Port> allowedPorts = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabPort> array = new List<DevTestLabPort>();
+                    List<Port> array = new List<Port>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabPort.DeserializeDevTestLabPort(item, options));
+                        array.Add(Port.DeserializePort(item, options));
                     }
                     allowedPorts = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SubnetSharedPublicIPAddressConfiguration(allowedPorts ?? new ChangeTrackingList<DevTestLabPort>(), additionalBinaryDataProperties);
+            return new SubnetSharedPublicIPAddressConfiguration(allowedPorts ?? new ChangeTrackingList<Port>(), additionalBinaryDataProperties);
         }
     }
 }

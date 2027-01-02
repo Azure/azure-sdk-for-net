@@ -15,7 +15,7 @@ using Azure.ResourceManager.DatabaseWatcher;
 namespace Azure.ResourceManager.DatabaseWatcher.Models
 {
     /// <summary> The properties specific to an elastic pool in Azure SQL Database. </summary>
-    public partial class SqlDBElasticPoolTargetProperties : DatabaseWatcherTargetProperties, IJsonModel<SqlDBElasticPoolTargetProperties>
+    public partial class SqlDBElasticPoolTargetProperties : TargetProperties, IJsonModel<SqlDBElasticPoolTargetProperties>
     {
         /// <summary> Initializes a new instance of <see cref="SqlDBElasticPoolTargetProperties"/> for deserialization. </summary>
         internal SqlDBElasticPoolTargetProperties()
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DatabaseWatcherTargetProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override TargetProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<SqlDBElasticPoolTargetProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DatabaseWatcherTargetProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override TargetProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<SqlDBElasticPoolTargetProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -119,9 +119,9 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
             }
             string targetType = "SqlEp";
             TargetAuthenticationType targetAuthenticationType = default;
-            TargetAuthenticationVaultSecret targetVault = default;
+            VaultSecret targetVault = default;
             string connectionServerName = default;
-            DatabaseWatcherResourceProvisioningState? provisioningState = default;
+            ResourceProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             ResourceIdentifier sqlEpResourceId = default;
             ResourceIdentifier anchorDatabaseResourceId = default;
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
                     {
                         continue;
                     }
-                    targetVault = TargetAuthenticationVaultSecret.DeserializeTargetAuthenticationVaultSecret(prop.Value, options);
+                    targetVault = VaultSecret.DeserializeVaultSecret(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("connectionServerName"u8))
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
                     {
                         continue;
                     }
-                    provisioningState = new DatabaseWatcherResourceProvisioningState(prop.Value.GetString());
+                    provisioningState = new ResourceProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("sqlEpResourceId"u8))

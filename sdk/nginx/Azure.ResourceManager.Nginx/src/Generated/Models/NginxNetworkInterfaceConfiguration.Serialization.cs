@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.Nginx;
 
 namespace Azure.ResourceManager.Nginx.Models
@@ -122,17 +121,13 @@ namespace Azure.ResourceManager.Nginx.Models
             {
                 return null;
             }
-            ResourceIdentifier subnetId = default;
+            string subnetId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("subnetId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    subnetId = new ResourceIdentifier(prop.Value.GetString());
+                    subnetId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

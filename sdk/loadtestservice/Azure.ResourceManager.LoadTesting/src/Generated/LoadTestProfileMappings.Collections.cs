@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.LoadTesting
 {
     internal partial class LoadTestProfileMappings
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<LoadTestProfileMappingData>
+        internal partial class GetAllCollectionResultOfT : Pageable<LoadTestProfileMappingResourceData>
         {
             private readonly LoadTestProfileMappings _client;
             private readonly string _resourceUri;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<LoadTestProfileMappingData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LoadTestProfileMappingResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -53,9 +53,9 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestProfileMappingListResult result = LoadTestProfileMappingListResult.FromResponse(response);
+                    LoadTestProfileMappingResourceListResult result = LoadTestProfileMappingResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestProfileMappingData>.FromValues((IReadOnlyList<LoadTestProfileMappingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LoadTestProfileMappingResourceData>.FromValues((IReadOnlyList<LoadTestProfileMappingResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.LoadTesting
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<LoadTestProfileMappingData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<LoadTestProfileMappingResourceData>
         {
             private readonly LoadTestProfileMappings _client;
             private readonly string _resourceUri;
@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<LoadTestProfileMappingData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LoadTestProfileMappingResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.LoadTesting
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<LoadTestProfileMappingData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LoadTestProfileMappingResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -125,9 +125,9 @@ namespace Azure.ResourceManager.LoadTesting
                     {
                         yield break;
                     }
-                    LoadTestProfileMappingListResult result = LoadTestProfileMappingListResult.FromResponse(response);
+                    LoadTestProfileMappingResourceListResult result = LoadTestProfileMappingResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<LoadTestProfileMappingData>.FromValues((IReadOnlyList<LoadTestProfileMappingData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LoadTestProfileMappingResourceData>.FromValues((IReadOnlyList<LoadTestProfileMappingResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

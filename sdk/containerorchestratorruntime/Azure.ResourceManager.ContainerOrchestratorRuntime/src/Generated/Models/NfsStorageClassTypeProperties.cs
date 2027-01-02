@@ -18,7 +18,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="server"> NFS Server. </param>
         /// <param name="share"> NFS share. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="server"/> or <paramref name="share"/> is null. </exception>
-        public NfsStorageClassTypeProperties(string server, string share) : base(StorageClassType.Nfs)
+        public NfsStorageClassTypeProperties(string server, string share) : base(SCType.NFS)
         {
             Argument.AssertNotNull(server, nameof(server));
             Argument.AssertNotNull(share, nameof(share));
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
         /// <param name="subDir"> Sub directory under share. If the sub directory doesn't exist, driver will create it. </param>
         /// <param name="mountPermissions"> Mounted folder permissions. Default is 0. If set as non-zero, driver will perform `chmod` after mount. </param>
         /// <param name="onDelete"> The action to take when a NFS volume is deleted. Default is Delete. </param>
-        internal NfsStorageClassTypeProperties(StorageClassType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string server, string share, string subDir, string mountPermissions, NfsDirectoryActionOnVolumeDeletion? onDelete) : base(@type, additionalBinaryDataProperties)
+        internal NfsStorageClassTypeProperties(SCType @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string server, string share, string subDir, string mountPermissions, NfsDirectoryActionOnVolumeDeletion? onDelete) : base(@type, additionalBinaryDataProperties)
         {
             Server = server;
             Share = share;

@@ -38,42 +38,6 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Environment definition properties. </summary>
-        internal EnvironmentDefinitionProperties Properties { get; }
-
-        /// <summary> A short description of the environment definition. </summary>
-        public string Description
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Description;
-            }
-        }
-
-        /// <summary> Input parameters passed to an environment. </summary>
-        public IReadOnlyList<DevCenterEnvironmentDefinitionParameterInfo> Parameters
-        {
-            get
-            {
-                return Properties is null ? default : Properties.Parameters;
-            }
-        }
-
-        /// <summary> Path to the Environment Definition entrypoint file. </summary>
-        public string TemplatePath
-        {
-            get
-            {
-                return Properties is null ? default : Properties.TemplatePath;
-            }
-        }
-
-        /// <summary> Validation status for the environment definition. </summary>
-        public DevCenterCatalogResourceValidationStatus? ValidationStatus
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ValidationStatus;
-            }
-        }
+        public EnvironmentDefinitionProperties Properties { get; }
     }
 }

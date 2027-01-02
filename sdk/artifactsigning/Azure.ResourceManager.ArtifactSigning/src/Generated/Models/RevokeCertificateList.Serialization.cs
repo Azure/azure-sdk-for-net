@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             }
             writer.WritePropertyName("revokeCertificates"u8);
             writer.WriteStartArray();
-            foreach (RevokeCertificateContent item in RevokeCertificates)
+            foreach (RevokeCertificate item in RevokeCertificates)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -139,16 +139,16 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
             {
                 return null;
             }
-            IList<RevokeCertificateContent> revokeCertificates = default;
+            IList<RevokeCertificate> revokeCertificates = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("revokeCertificates"u8))
                 {
-                    List<RevokeCertificateContent> array = new List<RevokeCertificateContent>();
+                    List<RevokeCertificate> array = new List<RevokeCertificate>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(RevokeCertificateContent.DeserializeRevokeCertificateContent(item, options));
+                        array.Add(RevokeCertificate.DeserializeRevokeCertificate(item, options));
                     }
                     revokeCertificates = array;
                     continue;
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RevokeCertificateList(revokeCertificates ?? new ChangeTrackingList<RevokeCertificateContent>(), additionalBinaryDataProperties);
+            return new RevokeCertificateList(revokeCertificates ?? new ChangeTrackingList<RevokeCertificate>(), additionalBinaryDataProperties);
         }
     }
 }

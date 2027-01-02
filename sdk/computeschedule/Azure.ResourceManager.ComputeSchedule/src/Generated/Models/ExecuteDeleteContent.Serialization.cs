@@ -91,18 +91,18 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 throw new FormatException($"The model {nameof(ExecuteDeleteContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("executionParameters"u8);
-            writer.WriteObjectValue(ExecutionParameters, options);
+            writer.WriteObjectValue<ScheduledActionExecutionParameterDetail>(ExecutionParameters, options);
             writer.WritePropertyName("resources"u8);
             writer.WriteObjectValue(Resources, options);
-            if (Optional.IsDefined(CorrelationId))
+            if (Optional.IsDefined(Correlationid))
             {
                 writer.WritePropertyName("correlationid"u8);
-                writer.WriteStringValue(CorrelationId);
+                writer.WriteStringValue(Correlationid);
             }
-            if (Optional.IsDefined(IsForceDeletion))
+            if (Optional.IsDefined(ForceDeletion))
             {
                 writer.WritePropertyName("forceDeletion"u8);
-                writer.WriteBooleanValue(IsForceDeletion.Value);
+                writer.WriteBooleanValue(ForceDeletion.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 return null;
             }
             ScheduledActionExecutionParameterDetail executionParameters = default;
-            UserRequestResources resources = default;
-            string correlationId = default;
-            bool? isForceDeletion = default;
+            Resources resources = default;
+            string correlationid = default;
+            bool? forceDeletion = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -160,12 +160,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("resources"u8))
                 {
-                    resources = UserRequestResources.DeserializeUserRequestResources(prop.Value, options);
+                    resources = Resources.DeserializeResources(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("correlationid"u8))
                 {
-                    correlationId = prop.Value.GetString();
+                    correlationid = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("forceDeletion"u8))
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isForceDeletion = prop.Value.GetBoolean();
+                    forceDeletion = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExecuteDeleteContent(executionParameters, resources, correlationId, isForceDeletion, additionalBinaryDataProperties);
+            return new ExecuteDeleteContent(executionParameters, resources, correlationid, forceDeletion, additionalBinaryDataProperties);
         }
     }
 }

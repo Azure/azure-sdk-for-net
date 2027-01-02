@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.Playwright
         /// <param name="subscriptionId"> The subscriptionId. </param>
         /// <param name="location"> The location. </param>
         /// <param name="playwrightQuotaName"> The playwrightQuotaName. </param>
-        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, AzureLocation location, PlaywrightQuotaName playwrightQuotaName)
+        public static ResourceIdentifier CreateResourceIdentifier(string subscriptionId, AzureLocation location, QuotaName playwrightQuotaName)
         {
             string resourceId = $"/subscriptions/{subscriptionId}/providers/Microsoft.LoadTestService/locations/{location}/playwrightQuotas/{playwrightQuotaName}";
             return new ResourceIdentifier(resourceId);

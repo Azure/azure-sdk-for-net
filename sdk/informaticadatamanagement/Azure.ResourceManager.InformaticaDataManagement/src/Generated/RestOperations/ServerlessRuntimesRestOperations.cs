@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement
             return message;
         }
 
-        internal HttpMessage CreateGetServerlessResourceByIdRequest(string subscriptionId, string resourceGroupName, string organizationName, string serverlessRuntimeName, RequestContext context)
+        internal HttpMessage CreateServerlessResourceByIdRequest(string subscriptionId, string resourceGroupName, string organizationName, string serverlessRuntimeName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

@@ -24,13 +24,13 @@ namespace Azure.ResourceManager.Dynatrace.Models
         /// <summary> Initializes a new instance of <see cref="MonitorUpdateProperties"/>. </summary>
         /// <param name="planData"> The new Billing plan information. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MonitorUpdateProperties(DynatraceBillingPlanInfo planData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MonitorUpdateProperties(PlanData planData, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PlanData = planData;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The new Billing plan information. </summary>
-        public DynatraceBillingPlanInfo PlanData { get; set; }
+        public PlanData PlanData { get; set; }
     }
 }

@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
@@ -25,17 +24,17 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <summary> Initializes a new instance of <see cref="ArtifactProfile"/>. </summary>
         /// <param name="artifactStore"> The reference to artifact store. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ArtifactProfile(ReferencedResourceById artifactStore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ArtifactProfile(ReferencedResource artifactStore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ArtifactStore = artifactStore;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The reference to artifact store. </summary>
-        internal ReferencedResourceById ArtifactStore { get; set; }
+        internal ReferencedResource ArtifactStore { get; set; }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier ArtifactStoreId
+        public string ArtifactStoreId
         {
             get
             {
@@ -45,7 +44,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 if (ArtifactStore is null)
                 {
-                    ArtifactStore = new ReferencedResourceById();
+                    ArtifactStore = new ReferencedResource();
                 }
                 ArtifactStore.Id = value;
             }

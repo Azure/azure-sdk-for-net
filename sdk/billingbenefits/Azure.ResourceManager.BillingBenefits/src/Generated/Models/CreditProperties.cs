@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="customerId"> Fully-qualified identifier of the customer where the savings plan is applied. Present only for Partner-led customers. Format is /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <param name="resourceId"> Fully-qualified resource identifier of the resource. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/{benefitType}/{benefitName}. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreditProperties(CreditStatus? status, string productCode, CreditReason reason, BillingBenefitsCommitment credit, DateTimeOffset? startsOn, DateTimeOffset? endsOn, CreditPolicies policies, ResourceIdentifier billingAccountResourceId, ResourceIdentifier billingProfileResourceId, IList<CreditBreakdownItem> breakdown, BillingBenefitsProvisioningState? provisioningState, string systemId, string customerId, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreditProperties(CreditStatus? status, string productCode, CreditReason reason, Commitment credit, DateTimeOffset? startsOn, DateTimeOffset? endsOn, CreditPolicies policies, ResourceIdentifier billingAccountResourceId, ResourceIdentifier billingProfileResourceId, IList<CreditBreakdownItem> breakdown, ProvisioningState? provisioningState, string systemId, string customerId, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             ProductCode = productCode;
@@ -69,7 +69,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public CreditReason Reason { get; set; }
 
         /// <summary> The entire investment amount for the credit contract, including currency and amount. </summary>
-        public BillingBenefitsCommitment Credit { get; set; }
+        public Commitment Credit { get; set; }
 
         /// <summary> Start DateTime. </summary>
         public DateTimeOffset? StartsOn { get; set; }
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public IList<CreditBreakdownItem> Breakdown { get; } = new ChangeTrackingList<CreditBreakdownItem>();
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> System identifier. </summary>
         public string SystemId { get; set; }

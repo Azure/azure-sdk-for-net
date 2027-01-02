@@ -75,7 +75,7 @@ namespace Azure.ResourceManager.Playwright.Mocking
         /// <param name="playwrightQuotaName"> The name of the PlaywrightQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<PlaywrightQuotaResource>> GetPlaywrightQuotaAsync(AzureLocation location, PlaywrightQuotaName playwrightQuotaName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PlaywrightQuotaResource>> GetPlaywrightQuotaAsync(AzureLocation location, QuotaName playwrightQuotaName, CancellationToken cancellationToken = default)
         {
             return await GetAllPlaywrightQuota(location).GetAsync(playwrightQuotaName, cancellationToken).ConfigureAwait(false);
         }
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.Playwright.Mocking
         /// <param name="playwrightQuotaName"> The name of the PlaywrightQuota. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<PlaywrightQuotaResource> GetPlaywrightQuota(AzureLocation location, PlaywrightQuotaName playwrightQuotaName, CancellationToken cancellationToken = default)
+        public virtual Response<PlaywrightQuotaResource> GetPlaywrightQuota(AzureLocation location, QuotaName playwrightQuotaName, CancellationToken cancellationToken = default)
         {
             return GetAllPlaywrightQuota(location).Get(playwrightQuotaName, cancellationToken);
         }
@@ -182,11 +182,11 @@ namespace Azure.ResourceManager.Playwright.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<PlaywrightNameAvailabilityResult>> CheckPlaywrightNameAvailabilityAsync(PlaywrightNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = PlaywrightWorkspacesClientDiagnostics.CreateScope("MockablePlaywrightSubscriptionResource.CheckPlaywrightNameAvailability");
+            using DiagnosticScope scope = PlaywrightWorkspacesClientDiagnostics.CreateScope("MockablePlaywrightSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -194,9 +194,9 @@ namespace Azure.ResourceManager.Playwright.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PlaywrightWorkspacesRestClient.CreateCheckPlaywrightNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), PlaywrightNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = PlaywrightWorkspacesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PlaywrightNameAvailabilityResult> response = Response.FromValue(PlaywrightNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -230,11 +230,11 @@ namespace Azure.ResourceManager.Playwright.Mocking
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<PlaywrightNameAvailabilityResult> CheckPlaywrightNameAvailability(PlaywrightNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = PlaywrightWorkspacesClientDiagnostics.CreateScope("MockablePlaywrightSubscriptionResource.CheckPlaywrightNameAvailability");
+            using DiagnosticScope scope = PlaywrightWorkspacesClientDiagnostics.CreateScope("MockablePlaywrightSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -242,9 +242,9 @@ namespace Azure.ResourceManager.Playwright.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PlaywrightWorkspacesRestClient.CreateCheckPlaywrightNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), PlaywrightNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = PlaywrightWorkspacesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PlaywrightNameAvailabilityResult> response = Response.FromValue(PlaywrightNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

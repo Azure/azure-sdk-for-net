@@ -112,14 +112,14 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            ContainerizedNetworkFunctionNfviType nfviType = default;
+            ContainerizedNetworkFunctionNFVIType nfviType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IList<AzureArcKubernetesNetworkFunctionApplication> networkFunctionApplications = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("nfviType"u8))
                 {
-                    nfviType = new ContainerizedNetworkFunctionNfviType(prop.Value.GetString());
+                    nfviType = new ContainerizedNetworkFunctionNFVIType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkFunctionApplications"u8))

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 writer.WritePropertyName("manualPrivateEndPointConnections"u8);
                 writer.WriteStartArray();
-                foreach (ReferencedResourceById item in ManualPrivateEndPointConnections)
+                foreach (ReferencedResource item in ManualPrivateEndPointConnections)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             {
                 return null;
             }
-            IList<ReferencedResourceById> manualPrivateEndPointConnections = default;
+            IList<ReferencedResource> manualPrivateEndPointConnections = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -147,10 +147,10 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     {
                         continue;
                     }
-                    List<ReferencedResourceById> array = new List<ReferencedResourceById>();
+                    List<ReferencedResource> array = new List<ReferencedResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ReferencedResourceById.DeserializeReferencedResourceById(item, options));
+                        array.Add(ReferencedResource.DeserializeReferencedResource(item, options));
                     }
                     manualPrivateEndPointConnections = array;
                     continue;
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ArtifactStorePrivateEndPointsFormat(manualPrivateEndPointConnections ?? new ChangeTrackingList<ReferencedResourceById>(), additionalBinaryDataProperties);
+            return new ArtifactStorePrivateEndPointsFormat(manualPrivateEndPointConnections ?? new ChangeTrackingList<ReferencedResource>(), additionalBinaryDataProperties);
         }
     }
 }

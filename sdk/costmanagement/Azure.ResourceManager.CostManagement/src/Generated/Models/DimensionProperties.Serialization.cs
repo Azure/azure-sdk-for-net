@@ -79,15 +79,15 @@ namespace Azure.ResourceManager.CostManagement.Models
                 writer.WritePropertyName("description"u8);
                 writer.WriteStringValue(Description);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsFilterEnabled))
+            if (options.Format != "W" && Optional.IsDefined(FilterEnabled))
             {
                 writer.WritePropertyName("filterEnabled"u8);
-                writer.WriteBooleanValue(IsFilterEnabled.Value);
+                writer.WriteBooleanValue(FilterEnabled.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsGroupingEnabled))
+            if (options.Format != "W" && Optional.IsDefined(GroupingEnabled))
             {
                 writer.WritePropertyName("groupingEnabled"u8);
-                writer.WriteBooleanValue(IsGroupingEnabled.Value);
+                writer.WriteBooleanValue(GroupingEnabled.Value);
             }
             if (Optional.IsCollectionDefined(Data))
             {
@@ -172,8 +172,8 @@ namespace Azure.ResourceManager.CostManagement.Models
                 return null;
             }
             string description = default;
-            bool? isFilterEnabled = default;
-            bool? isGroupingEnabled = default;
+            bool? filterEnabled = default;
+            bool? groupingEnabled = default;
             IList<string> data = default;
             int? total = default;
             string category = default;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    isFilterEnabled = prop.Value.GetBoolean();
+                    filterEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("groupingEnabled"u8))
@@ -203,7 +203,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    isGroupingEnabled = prop.Value.GetBoolean();
+                    groupingEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("data"u8))
@@ -271,8 +271,8 @@ namespace Azure.ResourceManager.CostManagement.Models
             }
             return new DimensionProperties(
                 description,
-                isFilterEnabled,
-                isGroupingEnabled,
+                filterEnabled,
+                groupingEnabled,
                 data ?? new ChangeTrackingList<string>(),
                 total,
                 category,

@@ -79,15 +79,15 @@ namespace Azure.ResourceManager.Communication.Models
                 writer.WritePropertyName("listName"u8);
                 writer.WriteStringValue(ListName);
             }
-            if (options.Format != "W" && Optional.IsDefined(LastUpdatedOn))
+            if (options.Format != "W" && Optional.IsDefined(LastUpdatedTimeStamp))
             {
                 writer.WritePropertyName("lastUpdatedTimeStamp"u8);
-                writer.WriteStringValue(LastUpdatedOn.Value, "O");
+                writer.WriteStringValue(LastUpdatedTimeStamp);
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
+            if (options.Format != "W" && Optional.IsDefined(CreatedTimeStamp))
             {
                 writer.WritePropertyName("createdTimeStamp"u8);
-                writer.WriteStringValue(CreatedOn.Value, "O");
+                writer.WriteStringValue(CreatedTimeStamp);
             }
             if (options.Format != "W" && Optional.IsDefined(DataLocation))
             {
@@ -137,8 +137,8 @@ namespace Azure.ResourceManager.Communication.Models
                 return null;
             }
             string listName = default;
-            DateTimeOffset? lastUpdatedOn = default;
-            DateTimeOffset? createdOn = default;
+            string lastUpdatedTimeStamp = default;
+            string createdTimeStamp = default;
             string dataLocation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,20 +150,12 @@ namespace Azure.ResourceManager.Communication.Models
                 }
                 if (prop.NameEquals("lastUpdatedTimeStamp"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    lastUpdatedOn = prop.Value.GetDateTimeOffset("O");
+                    lastUpdatedTimeStamp = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("createdTimeStamp"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    createdOn = prop.Value.GetDateTimeOffset("O");
+                    createdTimeStamp = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("dataLocation"u8))
@@ -176,7 +168,7 @@ namespace Azure.ResourceManager.Communication.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SuppressionListProperties(listName, lastUpdatedOn, createdOn, dataLocation, additionalBinaryDataProperties);
+            return new SuppressionListProperties(listName, lastUpdatedTimeStamp, createdTimeStamp, dataLocation, additionalBinaryDataProperties);
         }
     }
 }

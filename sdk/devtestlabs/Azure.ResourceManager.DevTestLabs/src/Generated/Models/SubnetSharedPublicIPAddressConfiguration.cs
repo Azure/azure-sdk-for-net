@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <summary> Initializes a new instance of <see cref="SubnetSharedPublicIPAddressConfiguration"/>. </summary>
         public SubnetSharedPublicIPAddressConfiguration()
         {
-            AllowedPorts = new ChangeTrackingList<DevTestLabPort>();
+            AllowedPorts = new ChangeTrackingList<Port>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SubnetSharedPublicIPAddressConfiguration"/>. </summary>
         /// <param name="allowedPorts"> Backend ports that virtual machines on this subnet are allowed to expose. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SubnetSharedPublicIPAddressConfiguration(IList<DevTestLabPort> allowedPorts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SubnetSharedPublicIPAddressConfiguration(IList<Port> allowedPorts, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             AllowedPorts = allowedPorts;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Backend ports that virtual machines on this subnet are allowed to expose. </summary>
-        public IList<DevTestLabPort> AllowedPorts { get; } = new ChangeTrackingList<DevTestLabPort>();
+        public IList<Port> AllowedPorts { get; } = new ChangeTrackingList<Port>();
     }
 }

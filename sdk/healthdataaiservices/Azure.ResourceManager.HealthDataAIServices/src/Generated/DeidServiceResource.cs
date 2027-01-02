@@ -432,20 +432,20 @@ namespace Azure.ResourceManager.HealthDataAIServices
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="HealthDataAIServicesPrivateLinkResourceData"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<HealthDataAIServicesPrivateLinkResourceData> GetPrivateLinksAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HealthDataAIServicesPrivateLinkResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<HealthDataAIServicesPrivateLinkResource> GetByDeidServiceAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateLinks.GetPrivateLinksAsyncCollectionResultOfT(
+            return new PrivateLinks.GetByDeidServiceAsyncCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "DeidServiceResource.GetPrivateLinks");
+                "DeidServiceResource.GetByDeidService");
         }
 
         /// <summary>
@@ -470,20 +470,20 @@ namespace Azure.ResourceManager.HealthDataAIServices
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="HealthDataAIServicesPrivateLinkResourceData"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<HealthDataAIServicesPrivateLinkResourceData> GetPrivateLinks(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="HealthDataAIServicesPrivateLinkResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<HealthDataAIServicesPrivateLinkResource> GetByDeidService(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PrivateLinks.GetPrivateLinksCollectionResultOfT(
+            return new PrivateLinks.GetByDeidServiceCollectionResultOfT(
                 _privateLinksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "DeidServiceResource.GetPrivateLinks");
+                "DeidServiceResource.GetByDeidService");
         }
 
         /// <summary> Add a tag to the current resource. </summary>
@@ -758,11 +758,11 @@ namespace Azure.ResourceManager.HealthDataAIServices
             }
         }
 
-        /// <summary> Gets a collection of HealthDataAIServicesPrivateEndpointConnectionResources in the <see cref="DeidServiceResource"/>. </summary>
-        /// <returns> An object representing collection of HealthDataAIServicesPrivateEndpointConnectionResources and their operations over a HealthDataAIServicesPrivateEndpointConnectionResource. </returns>
-        public virtual HealthDataAIServicesPrivateEndpointConnectionResourceCollection GetHealthDataAIServicesPrivateEndpointConnectionResources()
+        /// <summary> Gets a collection of PrivateEndpointConnectionResources in the <see cref="DeidServiceResource"/>. </summary>
+        /// <returns> An object representing collection of PrivateEndpointConnectionResources and their operations over a PrivateEndpointConnectionResource. </returns>
+        public virtual PrivateEndpointConnectionResourceCollection GetPrivateEndpointConnectionResources()
         {
-            return GetCachedClient(client => new HealthDataAIServicesPrivateEndpointConnectionResourceCollection(client, Id));
+            return GetCachedClient(client => new PrivateEndpointConnectionResourceCollection(client, Id));
         }
 
         /// <summary> Get a specific private connection. </summary>
@@ -771,11 +771,11 @@ namespace Azure.ResourceManager.HealthDataAIServices
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<HealthDataAIServicesPrivateEndpointConnectionResource>> GetHealthDataAIServicesPrivateEndpointConnectionResourceAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<PrivateEndpointConnectionResource>> GetPrivateEndpointConnectionResourceAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return await GetHealthDataAIServicesPrivateEndpointConnectionResources().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
+            return await GetPrivateEndpointConnectionResources().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a specific private connection. </summary>
@@ -784,11 +784,11 @@ namespace Azure.ResourceManager.HealthDataAIServices
         /// <exception cref="ArgumentNullException"> <paramref name="privateEndpointConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="privateEndpointConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<HealthDataAIServicesPrivateEndpointConnectionResource> GetHealthDataAIServicesPrivateEndpointConnectionResource(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
+        public virtual Response<PrivateEndpointConnectionResource> GetPrivateEndpointConnectionResource(string privateEndpointConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(privateEndpointConnectionName, nameof(privateEndpointConnectionName));
 
-            return GetHealthDataAIServicesPrivateEndpointConnectionResources().Get(privateEndpointConnectionName, cancellationToken);
+            return GetPrivateEndpointConnectionResources().Get(privateEndpointConnectionName, cancellationToken);
         }
     }
 }

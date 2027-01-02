@@ -100,7 +100,7 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 writer.WritePropertyName("resolutions"u8);
                 writer.WriteStartArray();
-                foreach (ResolutionBase item in Resolutions)
+                foreach (BaseResolution item in Resolutions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -110,7 +110,7 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 writer.WritePropertyName("extraInformation"u8);
                 writer.WriteStartArray();
-                foreach (ConversationEntityExtraInformation item in ExtraInformation)
+                foreach (BaseExtraInformation item in ExtraInformation)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -165,8 +165,8 @@ namespace Azure.AI.Language.Conversations.Models
             int length = default;
             string conversationItemId = default;
             int? conversationItemIndex = default;
-            IList<ResolutionBase> resolutions = default;
-            IList<ConversationEntityExtraInformation> extraInformation = default;
+            IList<BaseResolution> resolutions = default;
+            IList<BaseExtraInformation> extraInformation = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -215,10 +215,10 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    List<ResolutionBase> array = new List<ResolutionBase>();
+                    List<BaseResolution> array = new List<BaseResolution>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResolutionBase.DeserializeResolutionBase(item, options));
+                        array.Add(BaseResolution.DeserializeBaseResolution(item, options));
                     }
                     resolutions = array;
                     continue;
@@ -229,10 +229,10 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    List<ConversationEntityExtraInformation> array = new List<ConversationEntityExtraInformation>();
+                    List<BaseExtraInformation> array = new List<BaseExtraInformation>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationEntityExtraInformation.DeserializeConversationEntityExtraInformation(item, options));
+                        array.Add(BaseExtraInformation.DeserializeBaseExtraInformation(item, options));
                     }
                     extraInformation = array;
                     continue;
@@ -250,8 +250,8 @@ namespace Azure.AI.Language.Conversations.Models
                 length,
                 conversationItemId,
                 conversationItemIndex,
-                resolutions ?? new ChangeTrackingList<ResolutionBase>(),
-                extraInformation ?? new ChangeTrackingList<ConversationEntityExtraInformation>(),
+                resolutions ?? new ChangeTrackingList<BaseResolution>(),
+                extraInformation ?? new ChangeTrackingList<BaseExtraInformation>(),
                 additionalBinaryDataProperties);
         }
     }

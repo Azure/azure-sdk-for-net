@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevTestLabVhd item in Value)
+            foreach (LabVhd item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabVhd> value = default;
+            IList<LabVhd> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevTestLabVhd> array = new List<DevTestLabVhd>();
+                    List<LabVhd> array = new List<LabVhd>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabVhd.DeserializeDevTestLabVhd(item, options));
+                        array.Add(LabVhd.DeserializeLabVhd(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LabVhdList(value ?? new ChangeTrackingList<DevTestLabVhd>(), nextLink, additionalBinaryDataProperties);
+            return new LabVhdList(value ?? new ChangeTrackingList<LabVhd>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

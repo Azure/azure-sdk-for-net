@@ -25,14 +25,14 @@ namespace Azure.ResourceManager.SelfHelp.Models
         /// <param name="version"> Version for automated check result. </param>
         /// <param name="status"> Status for automated check result. </param>
         /// <param name="result"> Insight Article Content. </param>
-        /// <param name="resultType"> Type of Result. </param>
+        /// <param name="type"> Type of Result. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AutomatedCheckResult(string version, string status, string result, AutomatedCheckResultType? resultType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AutomatedCheckResult(string version, string status, string result, AutomatedCheckResultType? @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Version = version;
             Status = status;
             Result = result;
-            ResultType = resultType;
+            Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.SelfHelp.Models
         public string Result { get; }
 
         /// <summary> Type of Result. </summary>
-        public AutomatedCheckResultType? ResultType { get; }
+        public AutomatedCheckResultType? Type { get; }
     }
 }

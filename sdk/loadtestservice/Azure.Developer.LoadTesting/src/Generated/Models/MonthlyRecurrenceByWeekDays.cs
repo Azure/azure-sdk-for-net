@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.Developer.LoadTesting
 {
     /// <summary> Recurrence model when frequency is set as MonthlyByDays . </summary>
-    public partial class MonthlyRecurrenceByWeekDays : LoadTestingRecurrence
+    public partial class MonthlyRecurrenceByWeekDays : Recurrence
     {
         /// <summary> Initializes a new instance of <see cref="MonthlyRecurrenceByWeekDays"/>. </summary>
         public MonthlyRecurrenceByWeekDays() : base(RecurrenceFrequency.MonthlyByDays)

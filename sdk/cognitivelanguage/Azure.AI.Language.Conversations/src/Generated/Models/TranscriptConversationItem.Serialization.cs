@@ -99,9 +99,9 @@ namespace Azure.AI.Language.Conversations.Models
                 writer.WriteStringValue(Role.Value.ToString());
             }
             writer.WritePropertyName("itn"u8);
-            writer.WriteStringValue(InverseTextNormalized);
+            writer.WriteStringValue(Itn);
             writer.WritePropertyName("maskedItn"u8);
-            writer.WriteStringValue(MaskedInverseTextNormalized);
+            writer.WriteStringValue(MaskedItn);
             writer.WritePropertyName("text"u8);
             writer.WriteStringValue(Text);
             writer.WritePropertyName("lexical"u8);
@@ -167,9 +167,9 @@ namespace Azure.AI.Language.Conversations.Models
             string participantId = default;
             string language = default;
             InputModality? modality = default;
-            ParticipantRole? role = default;
-            string inverseTextNormalized = default;
-            string maskedInverseTextNormalized = default;
+            Role? role = default;
+            string itn = default;
+            string maskedItn = default;
             string text = default;
             string lexical = default;
             IList<WordLevelTiming> wordLevelTimings = default;
@@ -207,17 +207,17 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    role = new ParticipantRole(prop.Value.GetString());
+                    role = new Role(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("itn"u8))
                 {
-                    inverseTextNormalized = prop.Value.GetString();
+                    itn = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("maskedItn"u8))
                 {
-                    maskedInverseTextNormalized = prop.Value.GetString();
+                    maskedItn = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("text"u8))
@@ -264,8 +264,8 @@ namespace Azure.AI.Language.Conversations.Models
                 language,
                 modality,
                 role,
-                inverseTextNormalized,
-                maskedInverseTextNormalized,
+                itn,
+                maskedItn,
                 text,
                 lexical,
                 wordLevelTimings ?? new ChangeTrackingList<WordLevelTiming>(),

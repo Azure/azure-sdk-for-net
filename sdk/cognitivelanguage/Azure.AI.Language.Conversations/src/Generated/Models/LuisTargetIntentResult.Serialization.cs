@@ -114,7 +114,7 @@ namespace Azure.AI.Language.Conversations.Models
             }
             TargetProjectKind targetProjectKind = default;
             string apiVersion = default;
-            double confidence = default;
+            double confidenceScore = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             LuisResult result = default;
             foreach (var prop in element.EnumerateObject())
@@ -131,7 +131,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("confidenceScore"u8))
                 {
-                    confidence = prop.Value.GetDouble();
+                    confidenceScore = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Conversations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new LuisTargetIntentResult(targetProjectKind, apiVersion, confidence, additionalBinaryDataProperties, result);
+            return new LuisTargetIntentResult(targetProjectKind, apiVersion, confidenceScore, additionalBinaryDataProperties, result);
         }
     }
 }

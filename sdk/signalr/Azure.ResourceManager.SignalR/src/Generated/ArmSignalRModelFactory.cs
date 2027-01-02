@@ -71,26 +71,26 @@ namespace Azure.ResourceManager.SignalR.Models
         /// When it's false, the data plane of the resource is started.
         /// </param>
         /// <param name="routeSettings"> Route settings for the resource. </param>
-        /// <param name="isClientCertEnabled"> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </param>
+        /// <param name="clientCertEnabled"> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </param>
         /// <param name="resourceLogCategories"> Gets or sets the list of category configurations. </param>
         /// <param name="corsAllowedOrigins"> Gets or sets the list of origins that should be allowed to make cross-origin calls (for example: http://example.com:12345). Use "*" to allow all. If omitted, allow all by default. </param>
         /// <param name="upstreamTemplates"> Gets or sets the list of Upstream URL templates. Order matters, and the first matching template takes effects. </param>
         /// <param name="sku"> The billing information of the resource. </param>
         /// <param name="kind"> The kind of the service. </param>
         /// <param name="identity"> A class represent managed identities used for request and response. </param>
-        /// <returns> A new <see cref="SignalR.SignalRData"/> instance for mocking. </returns>
-        public static SignalRData SignalRData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SignalRProvisioningState? provisioningState = default, string externalIP = default, string hostName = default, int? publicPort = default, int? serverPort = default, string version = default, IEnumerable<SignalRPrivateEndpointConnectionData> privateEndpointConnections = default, IEnumerable<SignalRSharedPrivateLinkResourceData> sharedPrivateLinkResources = default, string hostNamePrefix = default, IEnumerable<SignalRFeature> features = default, SignalRLiveTraceConfiguration liveTraceConfiguration = default, SignalRServerlessSettings serverless = default, SignalRNetworkAcls networkACLs = default, SignalRApplicationFirewallSettings applicationFirewall = default, string publicNetworkAccess = default, bool? disableLocalAuth = default, bool? disableAadAuth = default, string regionEndpointEnabled = default, string resourceStopped = default, SignalRRouteSettings routeSettings = default, bool? isClientCertEnabled = default, IEnumerable<SignalRResourceLogCategory> resourceLogCategories = default, IEnumerable<string> corsAllowedOrigins = default, IEnumerable<SignalRUpstreamTemplate> upstreamTemplates = default, SignalRResourceSku sku = default, SignalRServiceKind? kind = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="SignalR.SignalRResourceData"/> instance for mocking. </returns>
+        public static SignalRResourceData SignalRResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProvisioningState? provisioningState = default, string externalIP = default, string hostName = default, int? publicPort = default, int? serverPort = default, string version = default, IEnumerable<SignalRPrivateEndpointConnectionData> privateEndpointConnections = default, IEnumerable<SharedPrivateLinkResourceData> sharedPrivateLinkResources = default, string hostNamePrefix = default, IEnumerable<SignalRFeature> features = default, LiveTraceConfiguration liveTraceConfiguration = default, ServerlessSettings serverless = default, SignalRNetworkACLs networkACLs = default, ApplicationFirewallSettings applicationFirewall = default, string publicNetworkAccess = default, bool? disableLocalAuth = default, bool? disableAadAuth = default, string regionEndpointEnabled = default, string resourceStopped = default, RouteSettings routeSettings = default, bool? clientCertEnabled = default, IEnumerable<ResourceLogCategory> resourceLogCategories = default, IEnumerable<string> corsAllowedOrigins = default, IEnumerable<UpstreamTemplate> upstreamTemplates = default, ResourceSku sku = default, ServiceKind? kind = default, ManagedIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SignalRData(
+            return new SignalRResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && externalIP is null && hostName is null && publicPort is null && serverPort is null && version is null && privateEndpointConnections is null && sharedPrivateLinkResources is null && isClientCertEnabled is null && hostNamePrefix is null && features is null && liveTraceConfiguration is null && resourceLogCategories is null && corsAllowedOrigins is null && serverless is null && upstreamTemplates is null && networkACLs is null && applicationFirewall is null && publicNetworkAccess is null && disableLocalAuth is null && disableAadAuth is null && regionEndpointEnabled is null && resourceStopped is null && routeSettings is null ? default : new SignalRProperties(
+                provisioningState is null && externalIP is null && hostName is null && publicPort is null && serverPort is null && version is null && privateEndpointConnections is null && sharedPrivateLinkResources is null && clientCertEnabled is null && hostNamePrefix is null && features is null && liveTraceConfiguration is null && resourceLogCategories is null && corsAllowedOrigins is null && serverless is null && upstreamTemplates is null && networkACLs is null && applicationFirewall is null && publicNetworkAccess is null && disableLocalAuth is null && disableAadAuth is null && regionEndpointEnabled is null && resourceStopped is null && routeSettings is null ? default : new SignalRProperties(
                     provisioningState,
                     externalIP,
                     hostName,
@@ -98,15 +98,15 @@ namespace Azure.ResourceManager.SignalR.Models
                     serverPort,
                     version,
                     (privateEndpointConnections ?? new ChangeTrackingList<SignalRPrivateEndpointConnectionData>()).ToList(),
-                    (sharedPrivateLinkResources ?? new ChangeTrackingList<SignalRSharedPrivateLinkResourceData>()).ToList(),
-                    isClientCertEnabled is null ? default : new SignalRTlsSettings(isClientCertEnabled, default),
+                    (sharedPrivateLinkResources ?? new ChangeTrackingList<SharedPrivateLinkResourceData>()).ToList(),
+                    clientCertEnabled is null ? default : new SignalRTlsSettings(clientCertEnabled, default),
                     hostNamePrefix,
                     (features ?? new ChangeTrackingList<SignalRFeature>()).ToList(),
                     liveTraceConfiguration,
-                    resourceLogCategories is null ? default : new SignalRResourceLogConfiguration((resourceLogCategories ?? new ChangeTrackingList<SignalRResourceLogCategory>()).ToList(), default),
+                    resourceLogCategories is null ? default : new ResourceLogConfiguration((resourceLogCategories ?? new ChangeTrackingList<ResourceLogCategory>()).ToList(), default),
                     corsAllowedOrigins is null ? default : new SignalRCorsSettings((corsAllowedOrigins ?? new ChangeTrackingList<string>()).ToList(), default),
                     serverless,
-                    upstreamTemplates is null ? default : new ServerlessUpstreamSettings((upstreamTemplates ?? new ChangeTrackingList<SignalRUpstreamTemplate>()).ToList(), default),
+                    upstreamTemplates is null ? default : new ServerlessUpstreamSettings((upstreamTemplates ?? new ChangeTrackingList<UpstreamTemplate>()).ToList(), default),
                     networkACLs,
                     applicationFirewall,
                     publicNetworkAccess,
@@ -128,17 +128,17 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="groupIds"> Group IDs. </param>
-        /// <param name="connectionState"> Connection state of the private endpoint connection. </param>
+        /// <param name="privateLinkServiceConnectionState"> Connection state of the private endpoint connection. </param>
         /// <param name="privateEndpointId"> Full qualified Id of the private endpoint. </param>
         /// <returns> A new <see cref="SignalR.SignalRPrivateEndpointConnectionData"/> instance for mocking. </returns>
-        public static SignalRPrivateEndpointConnectionData SignalRPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SignalRProvisioningState? provisioningState = default, IEnumerable<string> groupIds = default, SignalRPrivateLinkServiceConnectionState connectionState = default, ResourceIdentifier privateEndpointId = default)
+        public static SignalRPrivateEndpointConnectionData SignalRPrivateEndpointConnectionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProvisioningState? provisioningState = default, IEnumerable<string> groupIds = default, SignalRPrivateLinkServiceConnectionState privateLinkServiceConnectionState = default, string privateEndpointId = default)
         {
             return new SignalRPrivateEndpointConnectionData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
+                provisioningState is null && privateEndpointId is null && groupIds is null && privateLinkServiceConnectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), privateLinkServiceConnectionState, default),
                 default);
         }
 
@@ -162,10 +162,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <param name="requestMessage"> The request message for requesting approval of the shared private link resource. </param>
         /// <param name="fqdns"> A list of FQDNs for third party private link service. </param>
         /// <param name="status"> Status of the shared private link resource. </param>
-        /// <returns> A new <see cref="SignalR.SignalRSharedPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static SignalRSharedPrivateLinkResourceData SignalRSharedPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, ResourceIdentifier privateLinkResourceId = default, SignalRProvisioningState? provisioningState = default, string requestMessage = default, IEnumerable<string> fqdns = default, SignalRSharedPrivateLinkResourceStatus? status = default)
+        /// <returns> A new <see cref="SignalR.SharedPrivateLinkResourceData"/> instance for mocking. </returns>
+        public static SharedPrivateLinkResourceData SharedPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string groupId = default, string privateLinkResourceId = default, ProvisioningState? provisioningState = default, string requestMessage = default, IEnumerable<string> fqdns = default, SharedPrivateLinkResourceStatus? status = default)
         {
-            return new SignalRSharedPrivateLinkResourceData(
+            return new SharedPrivateLinkResourceData(
                 id,
                 name,
                 resourceType,
@@ -205,12 +205,12 @@ namespace Azure.ResourceManager.SignalR.Models
         /// Case insensitive.
         /// </param>
         /// <param name="categories"> Gets or sets the list of category configurations. </param>
-        /// <returns> A new <see cref="Models.SignalRLiveTraceConfiguration"/> instance for mocking. </returns>
-        public static SignalRLiveTraceConfiguration SignalRLiveTraceConfiguration(string enabled = default, IEnumerable<SignalRLiveTraceCategory> categories = default)
+        /// <returns> A new <see cref="Models.LiveTraceConfiguration"/> instance for mocking. </returns>
+        public static LiveTraceConfiguration LiveTraceConfiguration(string enabled = default, IEnumerable<LiveTraceCategory> categories = default)
         {
-            categories ??= new ChangeTrackingList<SignalRLiveTraceCategory>();
+            categories ??= new ChangeTrackingList<LiveTraceCategory>();
 
-            return new SignalRLiveTraceConfiguration(enabled, (categories ?? new ChangeTrackingList<SignalRLiveTraceCategory>()).ToList(), default);
+            return new LiveTraceConfiguration(enabled, (categories ?? new ChangeTrackingList<LiveTraceCategory>()).ToList(), default);
         }
 
         /// <summary> Live trace category configuration of a Microsoft.SignalRService resource. </summary>
@@ -224,10 +224,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// Available values: true, false.
         /// Case insensitive.
         /// </param>
-        /// <returns> A new <see cref="Models.SignalRLiveTraceCategory"/> instance for mocking. </returns>
-        public static SignalRLiveTraceCategory SignalRLiveTraceCategory(string name = default, string enabled = default)
+        /// <returns> A new <see cref="Models.LiveTraceCategory"/> instance for mocking. </returns>
+        public static LiveTraceCategory LiveTraceCategory(string name = default, string enabled = default)
         {
-            return new SignalRLiveTraceCategory(name, enabled, default);
+            return new LiveTraceCategory(name, enabled, default);
         }
 
         /// <summary> Resource log category configuration of a Microsoft.SignalRService resource. </summary>
@@ -241,10 +241,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// Available values: true, false.
         /// Case insensitive.
         /// </param>
-        /// <returns> A new <see cref="Models.SignalRResourceLogCategory"/> instance for mocking. </returns>
-        public static SignalRResourceLogCategory SignalRResourceLogCategory(string name = default, string enabled = default)
+        /// <returns> A new <see cref="Models.ResourceLogCategory"/> instance for mocking. </returns>
+        public static ResourceLogCategory ResourceLogCategory(string name = default, string enabled = default)
         {
-            return new SignalRResourceLogCategory(name, enabled, default);
+            return new ResourceLogCategory(name, enabled, default);
         }
 
         /// <summary> Serverless settings. </summary>
@@ -268,10 +268,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// reducing network traffic, but note that it may take longer to detect a disconnection.
         /// This interval ensures that the connection is maintained by sending periodic keep-alive messages to the client.
         /// </param>
-        /// <returns> A new <see cref="Models.SignalRServerlessSettings"/> instance for mocking. </returns>
-        public static SignalRServerlessSettings SignalRServerlessSettings(int? connectionTimeoutInSeconds = default, int? keepAliveIntervalInSeconds = default)
+        /// <returns> A new <see cref="Models.ServerlessSettings"/> instance for mocking. </returns>
+        public static ServerlessSettings ServerlessSettings(int? connectionTimeoutInSeconds = default, int? keepAliveIntervalInSeconds = default)
         {
-            return new SignalRServerlessSettings(connectionTimeoutInSeconds, keepAliveIntervalInSeconds, default);
+            return new ServerlessSettings(connectionTimeoutInSeconds, keepAliveIntervalInSeconds, default);
         }
 
         /// <summary>
@@ -298,10 +298,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// For example, if the urlTemplate is `http://example.com/{hub}/api/{event}`, with a client request from hub `chat` connects, it will first POST to this URL: `http://example.com/chat/api/connect`.
         /// </param>
         /// <param name="auth"> Upstream auth settings. If not set, no auth is used for upstream messages. </param>
-        /// <returns> A new <see cref="Models.SignalRUpstreamTemplate"/> instance for mocking. </returns>
-        public static SignalRUpstreamTemplate SignalRUpstreamTemplate(string hubPattern = default, string eventPattern = default, string categoryPattern = default, string urlTemplate = default, SignalRUpstreamAuthSettings auth = default)
+        /// <returns> A new <see cref="Models.UpstreamTemplate"/> instance for mocking. </returns>
+        public static UpstreamTemplate UpstreamTemplate(string hubPattern = default, string eventPattern = default, string categoryPattern = default, string urlTemplate = default, UpstreamAuthSettings auth = default)
         {
-            return new SignalRUpstreamTemplate(
+            return new UpstreamTemplate(
                 hubPattern,
                 eventPattern,
                 categoryPattern,
@@ -310,15 +310,15 @@ namespace Azure.ResourceManager.SignalR.Models
                 default);
         }
 
-        /// <param name="authType"> Upstream auth type enum. </param>
+        /// <param name="type"> Upstream auth type enum. </param>
         /// <param name="managedIdentityResource">
         /// The Resource indicating the App ID URI of the target resource.
         /// It also appears in the aud (audience) claim of the issued token.
         /// </param>
-        /// <returns> A new <see cref="Models.SignalRUpstreamAuthSettings"/> instance for mocking. </returns>
-        public static SignalRUpstreamAuthSettings SignalRUpstreamAuthSettings(SignalRUpstreamAuthType? authType = default, string managedIdentityResource = default)
+        /// <returns> A new <see cref="Models.UpstreamAuthSettings"/> instance for mocking. </returns>
+        public static UpstreamAuthSettings UpstreamAuthSettings(UpstreamAuthType? @type = default, string managedIdentityResource = default)
         {
-            return new SignalRUpstreamAuthSettings(authType, managedIdentityResource is null ? default : new ManagedIdentitySettings(managedIdentityResource, default), default);
+            return new UpstreamAuthSettings(@type, managedIdentityResource is null ? default : new ManagedIdentitySettings(managedIdentityResource, default), default);
         }
 
         /// <summary> Network ACLs for the resource. </summary>
@@ -326,135 +326,135 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <param name="publicNetwork"> Network ACL. </param>
         /// <param name="privateEndpoints"> ACLs for requests from private endpoints. </param>
         /// <param name="ipRules"> IP rules for filtering public traffic. </param>
-        /// <returns> A new <see cref="Models.SignalRNetworkAcls"/> instance for mocking. </returns>
-        public static SignalRNetworkAcls SignalRNetworkAcls(SignalRNetworkAclAction? defaultAction = default, SignalRNetworkAcl publicNetwork = default, IEnumerable<SignalRPrivateEndpointAcl> privateEndpoints = default, IEnumerable<SignalRIPRule> ipRules = default)
+        /// <returns> A new <see cref="Models.SignalRNetworkACLs"/> instance for mocking. </returns>
+        public static SignalRNetworkACLs SignalRNetworkACLs(ACLAction? defaultAction = default, NetworkACL publicNetwork = default, IEnumerable<PrivateEndpointACL> privateEndpoints = default, IEnumerable<IPRule> ipRules = default)
         {
-            privateEndpoints ??= new ChangeTrackingList<SignalRPrivateEndpointAcl>();
-            ipRules ??= new ChangeTrackingList<SignalRIPRule>();
+            privateEndpoints ??= new ChangeTrackingList<PrivateEndpointACL>();
+            ipRules ??= new ChangeTrackingList<IPRule>();
 
-            return new SignalRNetworkAcls(defaultAction, publicNetwork, (privateEndpoints ?? new ChangeTrackingList<SignalRPrivateEndpointAcl>()).ToList(), (ipRules ?? new ChangeTrackingList<SignalRIPRule>()).ToList(), default);
+            return new SignalRNetworkACLs(defaultAction, publicNetwork, (privateEndpoints ?? new ChangeTrackingList<PrivateEndpointACL>()).ToList(), (ipRules ?? new ChangeTrackingList<IPRule>()).ToList(), default);
         }
 
         /// <summary> Network ACL. </summary>
         /// <param name="allow"> Allowed request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI. </param>
         /// <param name="deny"> Denied request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI. </param>
-        /// <returns> A new <see cref="Models.SignalRNetworkAcl"/> instance for mocking. </returns>
-        public static SignalRNetworkAcl SignalRNetworkAcl(IEnumerable<SignalRRequestType> allow = default, IEnumerable<SignalRRequestType> deny = default)
+        /// <returns> A new <see cref="Models.NetworkACL"/> instance for mocking. </returns>
+        public static NetworkACL NetworkACL(IEnumerable<SignalRRequestType> allow = default, IEnumerable<SignalRRequestType> deny = default)
         {
             allow ??= new ChangeTrackingList<SignalRRequestType>();
             deny ??= new ChangeTrackingList<SignalRRequestType>();
 
-            return new SignalRNetworkAcl((allow ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), (deny ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), default);
+            return new NetworkACL((allow ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), (deny ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), default);
         }
 
         /// <summary> ACL for a private endpoint. </summary>
         /// <param name="allow"> Allowed request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI. </param>
         /// <param name="deny"> Denied request types. The value can be one or more of: ClientConnection, ServerConnection, RESTAPI. </param>
         /// <param name="name"> Name of the private endpoint connection. </param>
-        /// <returns> A new <see cref="Models.SignalRPrivateEndpointAcl"/> instance for mocking. </returns>
-        public static SignalRPrivateEndpointAcl SignalRPrivateEndpointAcl(IEnumerable<SignalRRequestType> allow = default, IEnumerable<SignalRRequestType> deny = default, string name = default)
+        /// <returns> A new <see cref="Models.PrivateEndpointACL"/> instance for mocking. </returns>
+        public static PrivateEndpointACL PrivateEndpointACL(IEnumerable<SignalRRequestType> allow = default, IEnumerable<SignalRRequestType> deny = default, string name = default)
         {
             allow ??= new ChangeTrackingList<SignalRRequestType>();
             deny ??= new ChangeTrackingList<SignalRRequestType>();
 
-            return new SignalRPrivateEndpointAcl((allow ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), (deny ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), default, name);
+            return new PrivateEndpointACL((allow ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), (deny ?? new ChangeTrackingList<SignalRRequestType>()).ToList(), default, name);
         }
 
         /// <summary> An IP rule. </summary>
         /// <param name="value"> An IP or CIDR or ServiceTag. </param>
         /// <param name="action"> Azure Networking ACL Action. </param>
-        /// <returns> A new <see cref="Models.SignalRIPRule"/> instance for mocking. </returns>
-        public static SignalRIPRule SignalRIPRule(string value = default, SignalRNetworkAclAction? action = default)
+        /// <returns> A new <see cref="Models.IPRule"/> instance for mocking. </returns>
+        public static IPRule IPRule(string value = default, ACLAction? action = default)
         {
-            return new SignalRIPRule(value, action, default);
+            return new IPRule(value, action, default);
         }
 
         /// <summary> Application firewall settings for the resource. </summary>
         /// <param name="clientConnectionCountRules"> Rules to control the client connection count. </param>
         /// <param name="clientTrafficControlRules"> Rules to control the client traffic. </param>
         /// <param name="maxClientConnectionLifetimeInSeconds"> Config to control the client connection lifetime in seconds, can be set to 0 to disable the config. </param>
-        /// <returns> A new <see cref="Models.SignalRApplicationFirewallSettings"/> instance for mocking. </returns>
-        public static SignalRApplicationFirewallSettings SignalRApplicationFirewallSettings(IEnumerable<SignalRClientConnectionCountRule> clientConnectionCountRules = default, IEnumerable<SignalRClientTrafficControlRule> clientTrafficControlRules = default, long? maxClientConnectionLifetimeInSeconds = default)
+        /// <returns> A new <see cref="Models.ApplicationFirewallSettings"/> instance for mocking. </returns>
+        public static ApplicationFirewallSettings ApplicationFirewallSettings(IEnumerable<ClientConnectionCountRule> clientConnectionCountRules = default, IEnumerable<ClientTrafficControlRule> clientTrafficControlRules = default, long? maxClientConnectionLifetimeInSeconds = default)
         {
-            clientConnectionCountRules ??= new ChangeTrackingList<SignalRClientConnectionCountRule>();
-            clientTrafficControlRules ??= new ChangeTrackingList<SignalRClientTrafficControlRule>();
+            clientConnectionCountRules ??= new ChangeTrackingList<ClientConnectionCountRule>();
+            clientTrafficControlRules ??= new ChangeTrackingList<ClientTrafficControlRule>();
 
-            return new SignalRApplicationFirewallSettings((clientConnectionCountRules ?? new ChangeTrackingList<SignalRClientConnectionCountRule>()).ToList(), (clientTrafficControlRules ?? new ChangeTrackingList<SignalRClientTrafficControlRule>()).ToList(), maxClientConnectionLifetimeInSeconds, default);
+            return new ApplicationFirewallSettings((clientConnectionCountRules ?? new ChangeTrackingList<ClientConnectionCountRule>()).ToList(), (clientTrafficControlRules ?? new ChangeTrackingList<ClientTrafficControlRule>()).ToList(), maxClientConnectionLifetimeInSeconds, default);
         }
 
         /// <summary>
         /// A base class for client connection count rules
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SignalRThrottleByJwtCustomClaimRule"/>, <see cref="Models.SignalRThrottleByJwtSignatureRule"/>, and <see cref="Models.SignalRThrottleByUserIdRule"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ThrottleByJwtCustomClaimRule"/>, <see cref="Models.ThrottleByJwtSignatureRule"/>, and <see cref="Models.ThrottleByUserIdRule"/>.
         /// </summary>
         /// <param name="type"></param>
-        /// <returns> A new <see cref="Models.SignalRClientConnectionCountRule"/> instance for mocking. </returns>
-        public static SignalRClientConnectionCountRule SignalRClientConnectionCountRule(string @type = default)
+        /// <returns> A new <see cref="Models.ClientConnectionCountRule"/> instance for mocking. </returns>
+        public static ClientConnectionCountRule ClientConnectionCountRule(string @type = default)
         {
-            return new UnknownSignalRClientConnectionCountRule(@type is null ? default : new ClientConnectionCountRuleDiscriminator(@type), default);
+            return new UnknownClientConnectionCountRule(@type is null ? default : new ClientConnectionCountRuleDiscriminator(@type), default);
         }
 
         /// <summary> Throttle the client connection by a custom JWT claim. </summary>
         /// <param name="claimName"> The name of the claim in the JWT token. The client connection with the same claim value will be aggregated. If the claim is not found in the token, the connection will be allowed. </param>
         /// <param name="maxCount"> Maximum connection count allowed for the same Jwt claim value. Clients with the same Jwt claim will get rejected if the connection count exceeds this value. Default value is 20. </param>
-        /// <returns> A new <see cref="Models.SignalRThrottleByJwtCustomClaimRule"/> instance for mocking. </returns>
-        public static SignalRThrottleByJwtCustomClaimRule SignalRThrottleByJwtCustomClaimRule(string claimName = default, int? maxCount = default)
+        /// <returns> A new <see cref="Models.ThrottleByJwtCustomClaimRule"/> instance for mocking. </returns>
+        public static ThrottleByJwtCustomClaimRule ThrottleByJwtCustomClaimRule(string claimName = default, int? maxCount = default)
         {
-            return new SignalRThrottleByJwtCustomClaimRule(ClientConnectionCountRuleDiscriminator.ThrottleByJwtCustomClaimRule, default, claimName, maxCount);
+            return new ThrottleByJwtCustomClaimRule(ClientConnectionCountRuleDiscriminator.ThrottleByJwtCustomClaimRule, default, claimName, maxCount);
         }
 
         /// <summary> Throttle the client connection by the JWT signature. </summary>
         /// <param name="maxCount"> Maximum connection count allowed for the same JWT signature. Clients with the same JWT signature will get rejected if the connection count exceeds this value. Default value is 20. </param>
-        /// <returns> A new <see cref="Models.SignalRThrottleByJwtSignatureRule"/> instance for mocking. </returns>
-        public static SignalRThrottleByJwtSignatureRule SignalRThrottleByJwtSignatureRule(int? maxCount = default)
+        /// <returns> A new <see cref="Models.ThrottleByJwtSignatureRule"/> instance for mocking. </returns>
+        public static ThrottleByJwtSignatureRule ThrottleByJwtSignatureRule(int? maxCount = default)
         {
-            return new SignalRThrottleByJwtSignatureRule(ClientConnectionCountRuleDiscriminator.ThrottleByJwtSignatureRule, default, maxCount);
+            return new ThrottleByJwtSignatureRule(ClientConnectionCountRuleDiscriminator.ThrottleByJwtSignatureRule, default, maxCount);
         }
 
         /// <summary> Throttle the client connection by the user ID. </summary>
         /// <param name="maxCount"> Maximum connection count allowed for the same user ID. Clients with the same user ID will get rejected if the connection count exceeds this value. Default value is 20. </param>
-        /// <returns> A new <see cref="Models.SignalRThrottleByUserIdRule"/> instance for mocking. </returns>
-        public static SignalRThrottleByUserIdRule SignalRThrottleByUserIdRule(int? maxCount = default)
+        /// <returns> A new <see cref="Models.ThrottleByUserIdRule"/> instance for mocking. </returns>
+        public static ThrottleByUserIdRule ThrottleByUserIdRule(int? maxCount = default)
         {
-            return new SignalRThrottleByUserIdRule(ClientConnectionCountRuleDiscriminator.ThrottleByUserIdRule, default, maxCount);
+            return new ThrottleByUserIdRule(ClientConnectionCountRuleDiscriminator.ThrottleByUserIdRule, default, maxCount);
         }
 
         /// <summary>
         /// A base class for client traffic control rules
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SignalRTrafficThrottleByJwtCustomClaimRule"/>, <see cref="Models.SignalRTrafficThrottleByJwtSignatureRule"/>, and <see cref="Models.SignalRTrafficThrottleByUserIdRule"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.TrafficThrottleByJwtCustomClaimRule"/>, <see cref="Models.TrafficThrottleByJwtSignatureRule"/>, and <see cref="Models.TrafficThrottleByUserIdRule"/>.
         /// </summary>
         /// <param name="type"></param>
-        /// <returns> A new <see cref="Models.SignalRClientTrafficControlRule"/> instance for mocking. </returns>
-        public static SignalRClientTrafficControlRule SignalRClientTrafficControlRule(string @type = default)
+        /// <returns> A new <see cref="Models.ClientTrafficControlRule"/> instance for mocking. </returns>
+        public static ClientTrafficControlRule ClientTrafficControlRule(string @type = default)
         {
-            return new UnknownSignalRClientTrafficControlRule(@type is null ? default : new ClientTrafficControlRuleDiscriminator(@type), default);
+            return new UnknownClientTrafficControlRule(@type is null ? default : new ClientTrafficControlRuleDiscriminator(@type), default);
         }
 
         /// <summary> Throttle the client traffic by a custom JWT claim. </summary>
         /// <param name="claimName"> The name of the claim in the JWT token. The message bytes with the same claim value will be aggregated. If the claim is not found in the token, the rule will be skipped. </param>
         /// <param name="maxInboundMessageBytes"> Maximum accumulated inbound message bytes allowed for the same JWT signature within a time window. Clients with the same JWT claim will get disconnected if the message bytes exceeds this value. Default value is 1GB. </param>
         /// <param name="aggregationWindowInSeconds"> The aggregation window for the message bytes. The message bytes will be aggregated in this window and be reset after the window. Default value is 60 seconds. </param>
-        /// <returns> A new <see cref="Models.SignalRTrafficThrottleByJwtCustomClaimRule"/> instance for mocking. </returns>
-        public static SignalRTrafficThrottleByJwtCustomClaimRule SignalRTrafficThrottleByJwtCustomClaimRule(string claimName = default, long? maxInboundMessageBytes = default, int? aggregationWindowInSeconds = default)
+        /// <returns> A new <see cref="Models.TrafficThrottleByJwtCustomClaimRule"/> instance for mocking. </returns>
+        public static TrafficThrottleByJwtCustomClaimRule TrafficThrottleByJwtCustomClaimRule(string claimName = default, long? maxInboundMessageBytes = default, int? aggregationWindowInSeconds = default)
         {
-            return new SignalRTrafficThrottleByJwtCustomClaimRule(ClientTrafficControlRuleDiscriminator.TrafficThrottleByJwtCustomClaimRule, default, claimName, maxInboundMessageBytes, aggregationWindowInSeconds);
+            return new TrafficThrottleByJwtCustomClaimRule(ClientTrafficControlRuleDiscriminator.TrafficThrottleByJwtCustomClaimRule, default, claimName, maxInboundMessageBytes, aggregationWindowInSeconds);
         }
 
         /// <summary> Throttle the client traffic by the JWT signature. </summary>
         /// <param name="maxInboundMessageBytes"> Maximum accumulated inbound message bytes allowed for the same JWT signature within a time window. Clients with the same JWT signature will get disconnected if the message bytes exceeds this value. Default value is 1GB. </param>
         /// <param name="aggregationWindowInSeconds"> The aggregation window for the message bytes. The message bytes will be aggregated in this window and be reset after the window. Default value is 60 seconds. </param>
-        /// <returns> A new <see cref="Models.SignalRTrafficThrottleByJwtSignatureRule"/> instance for mocking. </returns>
-        public static SignalRTrafficThrottleByJwtSignatureRule SignalRTrafficThrottleByJwtSignatureRule(long? maxInboundMessageBytes = default, int? aggregationWindowInSeconds = default)
+        /// <returns> A new <see cref="Models.TrafficThrottleByJwtSignatureRule"/> instance for mocking. </returns>
+        public static TrafficThrottleByJwtSignatureRule TrafficThrottleByJwtSignatureRule(long? maxInboundMessageBytes = default, int? aggregationWindowInSeconds = default)
         {
-            return new SignalRTrafficThrottleByJwtSignatureRule(ClientTrafficControlRuleDiscriminator.TrafficThrottleByJwtSignatureRule, default, maxInboundMessageBytes, aggregationWindowInSeconds);
+            return new TrafficThrottleByJwtSignatureRule(ClientTrafficControlRuleDiscriminator.TrafficThrottleByJwtSignatureRule, default, maxInboundMessageBytes, aggregationWindowInSeconds);
         }
 
         /// <summary> Throttle the client traffic by the user ID. </summary>
         /// <param name="maxInboundMessageBytes"> Maximum accumulated inbound message bytes allowed for the same user ID within a time window. Clients with the same user ID will get disconnected if the message bytes exceeds this value. Default value is 1GB. </param>
         /// <param name="aggregationWindowInSeconds"> The aggregation window for the message bytes. The message bytes will be aggregated in this window and be reset after the window. Default value is 60 seconds. </param>
-        /// <returns> A new <see cref="Models.SignalRTrafficThrottleByUserIdRule"/> instance for mocking. </returns>
-        public static SignalRTrafficThrottleByUserIdRule SignalRTrafficThrottleByUserIdRule(long? maxInboundMessageBytes = default, int? aggregationWindowInSeconds = default)
+        /// <returns> A new <see cref="Models.TrafficThrottleByUserIdRule"/> instance for mocking. </returns>
+        public static TrafficThrottleByUserIdRule TrafficThrottleByUserIdRule(long? maxInboundMessageBytes = default, int? aggregationWindowInSeconds = default)
         {
-            return new SignalRTrafficThrottleByUserIdRule(ClientTrafficControlRuleDiscriminator.TrafficThrottleByUserIdRule, default, maxInboundMessageBytes, aggregationWindowInSeconds);
+            return new TrafficThrottleByUserIdRule(ClientTrafficControlRuleDiscriminator.TrafficThrottleByUserIdRule, default, maxInboundMessageBytes, aggregationWindowInSeconds);
         }
 
         /// <summary> Route settings for the resource. </summary>
@@ -479,10 +479,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// The default value is 0.
         /// Recommended ```255``` for replicas or app servers in different regions for disaster recovery.
         /// </param>
-        /// <returns> A new <see cref="Models.SignalRRouteSettings"/> instance for mocking. </returns>
-        public static SignalRRouteSettings SignalRRouteSettings(int? serverBalanceWeight = default, int? connectionBalanceWeight = default, int? latencyWeight = default)
+        /// <returns> A new <see cref="Models.RouteSettings"/> instance for mocking. </returns>
+        public static RouteSettings RouteSettings(int? serverBalanceWeight = default, int? connectionBalanceWeight = default, int? latencyWeight = default)
         {
-            return new SignalRRouteSettings(serverBalanceWeight, connectionBalanceWeight, latencyWeight, default);
+            return new RouteSettings(serverBalanceWeight, connectionBalanceWeight, latencyWeight, default);
         }
 
         /// <summary> The billing information of the resource. </summary>
@@ -505,16 +505,44 @@ namespace Azure.ResourceManager.SignalR.Models
         /// Premium_P1:  1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100;
         /// Premium_P2:  100,200,300,400,500,600,700,800,900,1000;
         /// </param>
-        /// <returns> A new <see cref="Models.SignalRResourceSku"/> instance for mocking. </returns>
-        public static SignalRResourceSku SignalRResourceSku(string name = default, SignalRSkuTier? tier = default, string size = default, string family = default, int? capacity = default)
+        /// <returns> A new <see cref="Models.ResourceSku"/> instance for mocking. </returns>
+        public static ResourceSku ResourceSku(string name = default, SignalRSkuTier? tier = default, string size = default, string family = default, int? capacity = default)
         {
-            return new SignalRResourceSku(
+            return new ResourceSku(
                 name,
                 tier,
                 size,
                 family,
                 capacity,
                 default);
+        }
+
+        /// <summary> A class represent managed identities used for request and response. </summary>
+        /// <param name="type"> Represents the identity type: systemAssigned, userAssigned, None. </param>
+        /// <param name="userAssignedIdentities"> Get or set the user assigned identities. </param>
+        /// <param name="principalId">
+        /// Get the principal id for the system assigned identity.
+        /// Only be used in response.
+        /// </param>
+        /// <param name="tenantId">
+        /// Get the tenant id for the system assigned identity.
+        /// Only be used in response
+        /// </param>
+        /// <returns> A new <see cref="Models.ManagedIdentity"/> instance for mocking. </returns>
+        public static ManagedIdentity ManagedIdentity(ManagedIdentityType? @type = default, IDictionary<string, UserAssignedIdentityProperty> userAssignedIdentities = default, string principalId = default, string tenantId = default)
+        {
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentityProperty>();
+
+            return new ManagedIdentity(@type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentityProperty>(), principalId, tenantId, default);
+        }
+
+        /// <summary> Properties of user assigned identity. </summary>
+        /// <param name="principalId"> Get the principal id for the user assigned identity. </param>
+        /// <param name="clientId"> Get the client id for the user assigned identity. </param>
+        /// <returns> A new <see cref="Models.UserAssignedIdentityProperty"/> instance for mocking. </returns>
+        public static UserAssignedIdentityProperty UserAssignedIdentityProperty(string principalId = default, string clientId = default)
+        {
+            return new UserAssignedIdentityProperty(principalId, clientId, default);
         }
 
         /// <summary> A class represents the access keys of the resource. </summary>
@@ -530,10 +558,24 @@ namespace Azure.ResourceManager.SignalR.Models
 
         /// <summary> Parameters describes the request to regenerate access keys. </summary>
         /// <param name="keyType"> The type of access key. </param>
-        /// <returns> A new <see cref="Models.SignalRRegenerateKeyContent"/> instance for mocking. </returns>
-        public static SignalRRegenerateKeyContent SignalRRegenerateKeyContent(SignalRKeyType? keyType = default)
+        /// <returns> A new <see cref="Models.RegenerateKeyParameters"/> instance for mocking. </returns>
+        public static RegenerateKeyParameters RegenerateKeyParameters(KeyType? keyType = default)
         {
-            return new SignalRRegenerateKeyContent(keyType, default);
+            return new RegenerateKeyParameters(keyType, default);
+        }
+
+        /// <summary> The list skus operation response. </summary>
+        /// <param name="value"> The list of skus available for the resource. </param>
+        /// <param name="nextLink">
+        /// The URL the client should use to fetch the next page (per server side paging).
+        /// It's null for now, added for future use.
+        /// </param>
+        /// <returns> A new <see cref="Models.SkuList"/> instance for mocking. </returns>
+        public static SkuList SkuList(IEnumerable<SignalRSku> value = default, string nextLink = default)
+        {
+            value ??= new ChangeTrackingList<SignalRSku>();
+
+            return new SkuList((value ?? new ChangeTrackingList<SignalRSku>()).ToList(), nextLink, default);
         }
 
         /// <summary> Describes an available sku.". </summary>
@@ -544,26 +586,6 @@ namespace Azure.ResourceManager.SignalR.Models
         public static SignalRSku SignalRSku(ResourceType? resourceType = default, SignalRResourceSku sku = default, SignalRSkuCapacity capacity = default)
         {
             return new SignalRSku(resourceType, sku, capacity, default);
-        }
-
-        /// <summary> Describes scaling information of a sku. </summary>
-        /// <param name="minimum"> The lowest permitted capacity for this resource. </param>
-        /// <param name="maximum"> The highest permitted capacity for this resource. </param>
-        /// <param name="default"> The default capacity. </param>
-        /// <param name="allowedValues"> Allows capacity value list. </param>
-        /// <param name="scaleType"> The scale type applicable to the sku. </param>
-        /// <returns> A new <see cref="Models.SignalRSkuCapacity"/> instance for mocking. </returns>
-        public static SignalRSkuCapacity SignalRSkuCapacity(int? minimum = default, int? maximum = default, int? @default = default, IEnumerable<int> allowedValues = default, SignalRScaleType? scaleType = default)
-        {
-            allowedValues ??= new ChangeTrackingList<int>();
-
-            return new SignalRSkuCapacity(
-                minimum,
-                maximum,
-                @default,
-                (allowedValues ?? new ChangeTrackingList<int>()).ToList(),
-                scaleType,
-                default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -598,11 +620,11 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <summary> Describes the properties of a resource type that has been onboarded to private link service. </summary>
         /// <param name="description"> The description of the resource type that has been onboarded to private link service. </param>
         /// <param name="groupId"> The resource provider group id for the resource that has been onboarded to private link service. </param>
-        /// <param name="shareablePrivateLinkResourcePropertiesType"> The resource provider type for the resource that has been onboarded to private link service. </param>
+        /// <param name="type"> The resource provider type for the resource that has been onboarded to private link service. </param>
         /// <returns> A new <see cref="Models.ShareablePrivateLinkResourceProperties"/> instance for mocking. </returns>
-        public static ShareablePrivateLinkResourceProperties ShareablePrivateLinkResourceProperties(string description = default, string groupId = default, string shareablePrivateLinkResourcePropertiesType = default)
+        public static ShareablePrivateLinkResourceProperties ShareablePrivateLinkResourceProperties(string description = default, string groupId = default, string @type = default)
         {
-            return new ShareablePrivateLinkResourceProperties(description, groupId, shareablePrivateLinkResourcePropertiesType, default);
+            return new ShareablePrivateLinkResourceProperties(description, groupId, @type, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -613,10 +635,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <param name="keyVaultBaseUri"> Base uri of the KeyVault that stores certificate. </param>
         /// <param name="keyVaultSecretName"> Certificate secret name. </param>
         /// <param name="keyVaultSecretVersion"> Certificate secret version. </param>
-        /// <returns> A new <see cref="SignalR.SignalRCustomCertificateData"/> instance for mocking. </returns>
-        public static SignalRCustomCertificateData SignalRCustomCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SignalRProvisioningState? provisioningState = default, Uri keyVaultBaseUri = default, string keyVaultSecretName = default, string keyVaultSecretVersion = default)
+        /// <returns> A new <see cref="SignalR.CustomCertificateData"/> instance for mocking. </returns>
+        public static CustomCertificateData CustomCertificateData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProvisioningState? provisioningState = default, string keyVaultBaseUri = default, string keyVaultSecretName = default, string keyVaultSecretVersion = default)
         {
-            return new SignalRCustomCertificateData(
+            return new CustomCertificateData(
                 id,
                 name,
                 resourceType,
@@ -632,10 +654,10 @@ namespace Azure.ResourceManager.SignalR.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="domainName"> The custom domain name. </param>
         /// <param name="customCertificateId"> Resource ID. </param>
-        /// <returns> A new <see cref="SignalR.SignalRCustomDomainData"/> instance for mocking. </returns>
-        public static SignalRCustomDomainData SignalRCustomDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SignalRProvisioningState? provisioningState = default, string domainName = default, ResourceIdentifier customCertificateId = default)
+        /// <returns> A new <see cref="SignalR.CustomDomainData"/> instance for mocking. </returns>
+        public static CustomDomainData CustomDomainData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProvisioningState? provisioningState = default, string domainName = default, string customCertificateId = default)
         {
-            return new SignalRCustomDomainData(
+            return new CustomDomainData(
                 id,
                 name,
                 resourceType,
@@ -661,12 +683,12 @@ namespace Azure.ResourceManager.SignalR.Models
         /// When it's false, the data plane of the resource is started.
         /// </param>
         /// <param name="sku"> The billing information of the resource. </param>
-        /// <returns> A new <see cref="SignalR.SignalRReplicaData"/> instance for mocking. </returns>
-        public static SignalRReplicaData SignalRReplicaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, SignalRProvisioningState? provisioningState = default, string regionEndpointEnabled = default, string resourceStopped = default, SignalRResourceSku sku = default)
+        /// <returns> A new <see cref="SignalR.ReplicaData"/> instance for mocking. </returns>
+        public static ReplicaData ReplicaData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProvisioningState? provisioningState = default, string regionEndpointEnabled = default, string resourceStopped = default, ResourceSku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new SignalRReplicaData(
+            return new ReplicaData(
                 id,
                 name,
                 resourceType,
@@ -679,22 +701,22 @@ namespace Azure.ResourceManager.SignalR.Models
         }
 
         /// <summary> Data POST-ed to the nameAvailability action. </summary>
-        /// <param name="resourceType"> The resource type. Can be "Microsoft.SignalRService/SignalR", "Microsoft.SignalRService/WebPubSub", "Microsoft.SignalRService/SignalR/replicas" or "Microsoft.SignalRService/WebPubSub/replicas". </param>
+        /// <param name="type"> The resource type. Can be "Microsoft.SignalRService/SignalR", "Microsoft.SignalRService/WebPubSub", "Microsoft.SignalRService/SignalR/replicas" or "Microsoft.SignalRService/WebPubSub/replicas". </param>
         /// <param name="name"> The resource name to validate. e.g."my-resource-name". </param>
-        /// <returns> A new <see cref="Models.SignalRNameAvailabilityContent"/> instance for mocking. </returns>
-        public static SignalRNameAvailabilityContent SignalRNameAvailabilityContent(ResourceType resourceType = default, string name = default)
+        /// <returns> A new <see cref="Models.NameAvailabilityParameters"/> instance for mocking. </returns>
+        public static NameAvailabilityParameters NameAvailabilityParameters(string @type = default, string name = default)
         {
-            return new SignalRNameAvailabilityContent(resourceType, name, default);
+            return new NameAvailabilityParameters(@type, name, default);
         }
 
         /// <summary> Result of the request to check name availability. It contains a flag and possible reason of failure. </summary>
-        /// <param name="isNameAvailable"> Indicates whether the name is available or not. </param>
+        /// <param name="nameAvailable"> Indicates whether the name is available or not. </param>
         /// <param name="reason"> The reason of the availability. Required if name is not available. </param>
         /// <param name="message"> The message of the operation. </param>
-        /// <returns> A new <see cref="Models.SignalRNameAvailabilityResult"/> instance for mocking. </returns>
-        public static SignalRNameAvailabilityResult SignalRNameAvailabilityResult(bool? isNameAvailable = default, string reason = default, string message = default)
+        /// <returns> A new <see cref="Models.NameAvailability"/> instance for mocking. </returns>
+        public static NameAvailability NameAvailability(bool? nameAvailable = default, string reason = default, string message = default)
         {
-            return new SignalRNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new NameAvailability(nameAvailable, reason, message, default);
         }
 
         /// <summary> Object that describes a specific usage of the resources. </summary>
@@ -724,105 +746,15 @@ namespace Azure.ResourceManager.SignalR.Models
             return new SignalRUsageName(value, localizedValue, default);
         }
 
-        /// <summary> A class representing a resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="sku"> The billing information of the resource. </param>
-        /// <param name="kind"> The kind of the service. </param>
-        /// <param name="identity"> A class represent managed identities used for request and response. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="externalIP"> The publicly accessible IP of the resource. </param>
-        /// <param name="hostName"> FQDN of the service instance. </param>
-        /// <param name="publicPort"> The publicly accessible port of the resource which is designed for browser/client side usage. </param>
-        /// <param name="serverPort"> The publicly accessible port of the resource which is designed for customer server side usage. </param>
-        /// <param name="version"> Version of the resource. Probably you need the same or higher version of client SDKs. </param>
-        /// <param name="privateEndpointConnections"> Private endpoint connections to the resource. </param>
-        /// <param name="sharedPrivateLinkResources"> The list of shared private link resources. </param>
-        /// <param name="isClientCertEnabled"> Request client certificate during TLS handshake if enabled. Not supported for free tier. Any input will be ignored for free tier. </param>
-        /// <param name="hostNamePrefix"> Deprecated. </param>
-        /// <param name="features">
-        /// List of the featureFlags.
-        /// FeatureFlags that are not included in the parameters for the update operation will not be modified.
-        /// And the response will only include featureFlags that are explicitly set.
-        /// When a featureFlag is not explicitly set, its globally default value will be used
-        /// But keep in mind, the default value doesn't mean "false". It varies in terms of different FeatureFlags.
-        /// </param>
-        /// <param name="liveTraceConfiguration"> Live trace configuration of a Microsoft.SignalRService resource. </param>
-        /// <param name="resourceLogCategories"> Gets or sets the list of category configurations. </param>
-        /// <param name="corsAllowedOrigins"> Gets or sets the list of origins that should be allowed to make cross-origin calls (for example: http://example.com:12345). Use "*" to allow all. If omitted, allow all by default. </param>
-        /// <param name="upstreamTemplates"> Gets or sets the list of Upstream URL templates. Order matters, and the first matching template takes effects. </param>
-        /// <param name="networkACLs"> Network ACLs for the resource. </param>
-        /// <param name="publicNetworkAccess">
-        /// Enable or disable public network access. Default to "Enabled".
-        /// When it's Enabled, network ACLs still apply.
-        /// When it's Disabled, public network access is always disabled no matter what you set in network ACLs.
-        /// </param>
-        /// <param name="disableLocalAuth">
-        /// DisableLocalAuth
-        /// Enable or disable local auth with AccessKey
-        /// When set as true, connection with AccessKey=xxx won't work.
-        /// </param>
-        /// <param name="disableAadAuth">
-        /// DisableLocalAuth
-        /// Enable or disable aad auth
-        /// When set as true, connection with AuthType=aad won't work.
-        /// </param>
-        /// <returns> A new <see cref="SignalR.SignalRData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static SignalRData SignalRData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, SignalRResourceSku sku, SignalRServiceKind? kind, ManagedServiceIdentity identity, SignalRProvisioningState? provisioningState, string externalIP, string hostName, int? publicPort, int? serverPort, string version, IEnumerable<SignalRPrivateEndpointConnectionData> privateEndpointConnections, IEnumerable<SignalRSharedPrivateLinkResourceData> sharedPrivateLinkResources, bool? isClientCertEnabled, string hostNamePrefix, IEnumerable<SignalRFeature> features, SignalRLiveTraceConfiguration liveTraceConfiguration, IEnumerable<SignalRResourceLogCategory> resourceLogCategories, IEnumerable<string> corsAllowedOrigins, IEnumerable<SignalRUpstreamTemplate> upstreamTemplates, SignalRNetworkAcls networkACLs, string publicNetworkAccess, bool? disableLocalAuth, bool? disableAadAuth)
-        {
-            return new SignalRData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                provisioningState is null && externalIP is null && hostName is null && publicPort is null && serverPort is null && version is null && privateEndpointConnections is null && sharedPrivateLinkResources is null && isClientCertEnabled is null && hostNamePrefix is null && features is null && liveTraceConfiguration is null && resourceLogCategories is null && corsAllowedOrigins is null && upstreamTemplates is null && networkACLs is null && publicNetworkAccess is null && disableLocalAuth is null && disableAadAuth is null ? default : new SignalRProperties(
-                    provisioningState,
-                    externalIP,
-                    hostName,
-                    publicPort,
-                    serverPort,
-                    version,
-                    (privateEndpointConnections ?? new ChangeTrackingList<SignalRPrivateEndpointConnectionData>()).ToList(),
-                    (sharedPrivateLinkResources ?? new ChangeTrackingList<SignalRSharedPrivateLinkResourceData>()).ToList(),
-                    isClientCertEnabled is null ? default : new SignalRTlsSettings(isClientCertEnabled, default),
-                    hostNamePrefix,
-                    (features ?? new ChangeTrackingList<SignalRFeature>()).ToList(),
-                    liveTraceConfiguration,
-                    resourceLogCategories is null ? default : new SignalRResourceLogConfiguration((resourceLogCategories ?? new ChangeTrackingList<SignalRResourceLogCategory>()).ToList(), default),
-                    corsAllowedOrigins is null ? default : new SignalRCorsSettings((corsAllowedOrigins ?? new ChangeTrackingList<string>()).ToList(), default),
-                    default,
-                    upstreamTemplates is null ? default : new ServerlessUpstreamSettings((upstreamTemplates ?? new ChangeTrackingList<SignalRUpstreamTemplate>()).ToList(), default),
-                    networkACLs,
-                    default,
-                    publicNetworkAccess,
-                    disableLocalAuth,
-                    disableAadAuth,
-                    default,
-                    default,
-                    default,
-                    default),
-                sku,
-                kind,
-                identity,
-                default);
-        }
-
         /// <summary> A private endpoint connection to an azure resource. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="privateEndpointId"> Full qualified Id of the private endpoint. </param>
+        /// <param name="provisioningState"></param>
+        /// <param name="privateEndpointId"></param>
         /// <param name="groupIds"> Group IDs. </param>
-        /// <param name="connectionState"> Connection state of the private endpoint connection. </param>
+        /// <param name="connectionState"></param>
         /// <returns> A new <see cref="SignalR.SignalRPrivateEndpointConnectionData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static SignalRPrivateEndpointConnectionData SignalRPrivateEndpointConnectionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, SignalRProvisioningState? provisioningState, ResourceIdentifier privateEndpointId, IEnumerable<string> groupIds, SignalRPrivateLinkServiceConnectionState connectionState)
@@ -832,37 +764,7 @@ namespace Azure.ResourceManager.SignalR.Models
                 name,
                 resourceType,
                 systemData,
-                provisioningState is null && privateEndpointId is null && groupIds is null && connectionState is null ? default : new PrivateEndpointConnectionProperties(provisioningState, privateEndpointId is null ? default : new PrivateEndpoint(privateEndpointId, default), (groupIds ?? new ChangeTrackingList<string>()).ToList(), connectionState, default),
-                default);
-        }
-
-        /// <summary> Describes a Shared Private Link Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="groupId"> The group id from the provider of resource the shared private link resource is for. </param>
-        /// <param name="privateLinkResourceId"> The resource id of the resource the shared private link resource is for. </param>
-        /// <param name="provisioningState"> Provisioning state of the resource. </param>
-        /// <param name="requestMessage"> The request message for requesting approval of the shared private link resource. </param>
-        /// <param name="status"> Status of the shared private link resource. </param>
-        /// <returns> A new <see cref="SignalR.SignalRSharedPrivateLinkResourceData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static SignalRSharedPrivateLinkResourceData SignalRSharedPrivateLinkResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string groupId, ResourceIdentifier privateLinkResourceId, SignalRProvisioningState? provisioningState, string requestMessage, SignalRSharedPrivateLinkResourceStatus? status)
-        {
-            return new SignalRSharedPrivateLinkResourceData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                groupId is null && privateLinkResourceId is null && provisioningState is null && requestMessage is null && status is null ? default : new SharedPrivateLinkResourceProperties(
-                    groupId,
-                    privateLinkResourceId,
-                    provisioningState,
-                    requestMessage,
-                    default,
-                    status,
-                    default),
+                groupIds is null ? default : new PrivateEndpointConnectionProperties(default, default, (groupIds ?? new ChangeTrackingList<string>()).ToList(), default, default),
                 default);
         }
     }

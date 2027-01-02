@@ -11,7 +11,6 @@ using Azure;
 using Azure.Core;
 using Azure.ResourceManager.DnsResolver.Models;
 using Azure.ResourceManager.Models;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.DnsResolver
 {
@@ -71,7 +70,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> DNS resolver policy domains lists that the DNS security rule applies to. </summary>
-        public IList<WritableSubResource> DnsResolverDomainLists
+        public IList<SubResource> DnsResolverDomainLists
         {
             get
             {
@@ -114,7 +113,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The current provisioning state of the DNS security rule. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -123,7 +122,7 @@ namespace Azure.ResourceManager.DnsResolver
         }
 
         /// <summary> The type of action to take. </summary>
-        public DnsSecurityRuleActionType? ActionType
+        public Models.DnsSecurityRuleActionType? ActionType
         {
             get
             {

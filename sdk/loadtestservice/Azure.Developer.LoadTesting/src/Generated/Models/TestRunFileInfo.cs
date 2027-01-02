@@ -25,16 +25,16 @@ namespace Azure.Developer.LoadTesting
 
         /// <summary> Initializes a new instance of <see cref="TestRunFileInfo"/>. </summary>
         /// <param name="fileName"> Name of the file. </param>
-        /// <param name="uri"> File URL. </param>
+        /// <param name="url"> File URL. </param>
         /// <param name="fileType"> File type. </param>
         /// <param name="expiresOn"> Expiry time of the file (RFC 3339 literal format). </param>
         /// <param name="validationStatus"> Validation status of the file. </param>
         /// <param name="validationFailureDetails"> Validation failure error details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TestRunFileInfo(string fileName, Uri uri, LoadTestingFileType? fileType, DateTimeOffset? expiresOn, FileValidationStatus? validationStatus, string validationFailureDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TestRunFileInfo(string fileName, Uri url, FileType? fileType, DateTimeOffset? expiresOn, FileValidationStatus? validationStatus, string validationFailureDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FileName = fileName;
-            Uri = uri;
+            Url = url;
             FileType = fileType;
             ExpiresOn = expiresOn;
             ValidationStatus = validationStatus;
@@ -46,10 +46,10 @@ namespace Azure.Developer.LoadTesting
         public string FileName { get; }
 
         /// <summary> File URL. </summary>
-        public Uri Uri { get; }
+        public Uri Url { get; }
 
         /// <summary> File type. </summary>
-        public LoadTestingFileType? FileType { get; }
+        public FileType? FileType { get; }
 
         /// <summary> Expiry time of the file (RFC 3339 literal format). </summary>
         public DateTimeOffset? ExpiresOn { get; }

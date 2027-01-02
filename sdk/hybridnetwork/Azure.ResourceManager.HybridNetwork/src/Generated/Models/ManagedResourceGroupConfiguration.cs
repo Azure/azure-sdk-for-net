@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
@@ -26,7 +25,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="name"> Managed resource group name. </param>
         /// <param name="location"> Managed resource group location. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ManagedResourceGroupConfiguration(string name, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ManagedResourceGroupConfiguration(string name, string location, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Location = location;
@@ -37,6 +36,6 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         public string Name { get; set; }
 
         /// <summary> Managed resource group location. </summary>
-        public AzureLocation? Location { get; set; }
+        public string Location { get; set; }
     }
 }

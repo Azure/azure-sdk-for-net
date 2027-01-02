@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.EdgeOrder
 {
     internal partial class ProductsAndConfigurationsOperationGroup
     {
-        internal partial class GetConfigurationsCollectionResultOfT : Pageable<ProductConfiguration>
+        internal partial class GetConfigurationsCollectionResultOfT : Pageable<Configuration>
         {
             private readonly ProductsAndConfigurationsOperationGroup _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.EdgeOrder
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetConfigurationsCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ProductConfiguration>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<Configuration>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.EdgeOrder
                     {
                         yield break;
                     }
-                    ProductConfigurations result = ProductConfigurations.FromResponse(response);
+                    Configurations result = Configurations.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ProductConfiguration>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Configuration>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.EdgeOrder
             }
         }
 
-        internal partial class GetConfigurationsAsyncCollectionResultOfT : AsyncPageable<ProductConfiguration>
+        internal partial class GetConfigurationsAsyncCollectionResultOfT : AsyncPageable<Configuration>
         {
             private readonly ProductsAndConfigurationsOperationGroup _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.EdgeOrder
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetConfigurationsAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ProductConfiguration>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<Configuration>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.EdgeOrder
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ProductConfiguration>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<Configuration>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.EdgeOrder
                     {
                         yield break;
                     }
-                    ProductConfigurations result = ProductConfigurations.FromResponse(response);
+                    Configurations result = Configurations.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ProductConfiguration>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<Configuration>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -339,7 +339,7 @@ namespace Azure.ResourceManager.EdgeOrder
             }
         }
 
-        internal partial class GetProductFamiliesMetadataCollectionResultOfT : Pageable<ProductFamiliesMetadata>
+        internal partial class GetProductFamiliesMetadataCollectionResultOfT : Pageable<ProductFamiliesMetadataDetails>
         {
             private readonly ProductsAndConfigurationsOperationGroup _client;
             private readonly Guid _subscriptionId;
@@ -366,7 +366,7 @@ namespace Azure.ResourceManager.EdgeOrder
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetProductFamiliesMetadataCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<ProductFamiliesMetadata>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ProductFamiliesMetadataDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -376,9 +376,9 @@ namespace Azure.ResourceManager.EdgeOrder
                     {
                         yield break;
                     }
-                    ProductFamiliesMetadataListResult result = ProductFamiliesMetadataListResult.FromResponse(response);
+                    ProductFamiliesMetadata result = ProductFamiliesMetadata.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ProductFamiliesMetadata>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ProductFamiliesMetadataDetails>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -406,7 +406,7 @@ namespace Azure.ResourceManager.EdgeOrder
             }
         }
 
-        internal partial class GetProductFamiliesMetadataAsyncCollectionResultOfT : AsyncPageable<ProductFamiliesMetadata>
+        internal partial class GetProductFamiliesMetadataAsyncCollectionResultOfT : AsyncPageable<ProductFamiliesMetadataDetails>
         {
             private readonly ProductsAndConfigurationsOperationGroup _client;
             private readonly Guid _subscriptionId;
@@ -433,7 +433,7 @@ namespace Azure.ResourceManager.EdgeOrder
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetProductFamiliesMetadataAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<ProductFamiliesMetadata>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ProductFamiliesMetadataDetails>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -441,7 +441,7 @@ namespace Azure.ResourceManager.EdgeOrder
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<ProductFamiliesMetadata>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ProductFamiliesMetadataDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -451,9 +451,9 @@ namespace Azure.ResourceManager.EdgeOrder
                     {
                         yield break;
                     }
-                    ProductFamiliesMetadataListResult result = ProductFamiliesMetadataListResult.FromResponse(response);
+                    ProductFamiliesMetadata result = ProductFamiliesMetadata.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<ProductFamiliesMetadata>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ProductFamiliesMetadataDetails>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

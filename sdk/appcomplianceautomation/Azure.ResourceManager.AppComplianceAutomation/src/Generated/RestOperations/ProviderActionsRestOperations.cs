@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateCheckAppComplianceReportNameAvailabilityRequest(RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             return message;
         }
 
-        internal HttpMessage CreateGetCollectionCountProviderActionRequest(RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetCollectionCountRequest(RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             return message;
         }
 
-        internal HttpMessage CreateGetOverviewStatusProviderActionRequest(RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetOverviewStatusRequest(RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             return message;
         }
 
-        internal HttpMessage CreateOnboardProviderActionRequest(RequestContent content, RequestContext context)
+        internal HttpMessage CreateOnboardRequest(RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             return message;
         }
 
-        internal HttpMessage CreateTriggerEvaluationProviderActionRequest(RequestContent content, RequestContext context)
+        internal HttpMessage CreateTriggerEvaluationRequest(RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation
             return message;
         }
 
-        internal HttpMessage CreateGetInUseStorageAccountsProviderActionRequest(RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetInUseStorageAccountsRequest(RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

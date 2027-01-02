@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             writer.WritePropertyName("clientSecret"u8);
             writer.WriteStringValue(ClientSecret);
             writer.WritePropertyName("authTokenUrl"u8);
-            writer.WriteStringValue(AuthTokenUri.AbsoluteUri);
+            writer.WriteStringValue(AuthTokenUri);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
             }
             string clientId = default;
             string clientSecret = default;
-            Uri authTokenUri = default;
+            string authTokenUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
                 }
                 if (prop.NameEquals("authTokenUrl"u8))
                 {
-                    authTokenUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    authTokenUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

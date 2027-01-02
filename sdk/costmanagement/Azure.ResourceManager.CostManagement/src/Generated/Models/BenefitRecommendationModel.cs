@@ -13,13 +13,8 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> benefit plan recommendation details. </summary>
-    public partial class BenefitRecommendationModel : BenefitDetails
+    public partial class BenefitRecommendationModel : BenefitResource
     {
-        /// <summary> Initializes a new instance of <see cref="BenefitRecommendationModel"/>. </summary>
-        public BenefitRecommendationModel()
-        {
-        }
-
         /// <summary> Initializes a new instance of <see cref="BenefitRecommendationModel"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
@@ -28,12 +23,17 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="kind"> Reservation or SavingsPlan. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> The properties of the benefit recommendations. </param>
-        internal BenefitRecommendationModel(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountBenefitKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, BenefitRecommendationProperties properties) : base(id, name, resourceType, systemData, kind, additionalBinaryDataProperties)
+        internal BenefitRecommendationModel(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BenefitKind? kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, BenefitRecommendationProperties properties) : base(id, name, resourceType, systemData, kind, additionalBinaryDataProperties)
         {
             Properties = properties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="BenefitRecommendationModel"/>. </summary>
+        public BenefitRecommendationModel()
+        {
+        }
+
         /// <summary> The properties of the benefit recommendations. </summary>
-        public BenefitRecommendationProperties Properties { get; set; }
+        public BenefitRecommendationProperties Properties { get; }
     }
 }

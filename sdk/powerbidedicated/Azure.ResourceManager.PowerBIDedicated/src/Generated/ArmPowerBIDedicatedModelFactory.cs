@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -32,7 +33,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         /// <param name="provisioningState"> The current deployment state of PowerBI Dedicated resource. The provisioningState is to indicate states for resource provisioning. </param>
         /// <param name="sku"> The SKU of the PowerBI Dedicated capacity resource. </param>
         /// <returns> A new <see cref="PowerBIDedicated.DedicatedCapacityData"/> instance for mocking. </returns>
-        public static DedicatedCapacityData DedicatedCapacityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Mode? mode = default, Guid? tenantId = default, string friendlyName = default, IEnumerable<string> administrationMembers = default, State? state = default, CapacityProvisioningState? provisioningState = default, CapacitySku sku = default)
+        public static DedicatedCapacityData DedicatedCapacityData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Mode? mode = default, string tenantId = default, string friendlyName = default, IEnumerable<string> administrationMembers = default, State? state = default, CapacityProvisioningState? provisioningState = default, CapacitySku sku = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -72,7 +73,7 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
         /// <param name="friendlyName"> Capacity name. </param>
         /// <param name="administrationMembers"> An array of administrator user identities. </param>
         /// <returns> A new <see cref="Models.DedicatedCapacityPatch"/> instance for mocking. </returns>
-        public static DedicatedCapacityPatch DedicatedCapacityPatch(CapacitySku sku = default, IDictionary<string, string> tags = default, Mode? mode = default, Guid? tenantId = default, string friendlyName = default, IEnumerable<string> administrationMembers = default)
+        public static DedicatedCapacityPatch DedicatedCapacityPatch(CapacitySku sku = default, IDictionary<string, string> tags = default, Mode? mode = default, string tenantId = default, string friendlyName = default, IEnumerable<string> administrationMembers = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -86,22 +87,42 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             return new OkResponse(default);
         }
 
+        /// <summary> An object that represents enumerating SKUs for existing resources. </summary>
+        /// <param name="value"> The collection of available SKUs for existing resources. </param>
+        /// <returns> A new <see cref="Models.SkuEnumerationForExistingResourceResult"/> instance for mocking. </returns>
+        public static SkuEnumerationForExistingResourceResult SkuEnumerationForExistingResourceResult(IEnumerable<SkuDetailsForExistingResource> value = default)
+        {
+            value ??= new ChangeTrackingList<SkuDetailsForExistingResource>();
+
+            return new SkuEnumerationForExistingResourceResult((value ?? new ChangeTrackingList<SkuDetailsForExistingResource>()).ToList(), default);
+        }
+
         /// <summary> An object that represents SKU details for existing resources. </summary>
         /// <param name="resourceType"> The resource type. </param>
         /// <param name="sku"> The SKU in SKU details for existing resources. </param>
-        /// <returns> A new <see cref="Models.SkuDetails"/> instance for mocking. </returns>
-        public static SkuDetails SkuDetails(string resourceType = default, CapacitySku sku = default)
+        /// <returns> A new <see cref="Models.SkuDetailsForExistingResource"/> instance for mocking. </returns>
+        public static SkuDetailsForExistingResource SkuDetailsForExistingResource(string resourceType = default, CapacitySku sku = default)
         {
-            return new SkuDetails(resourceType, sku, default);
+            return new SkuDetailsForExistingResource(resourceType, sku, default);
+        }
+
+        /// <summary> An object that represents enumerating SKUs for new resources. </summary>
+        /// <param name="value"> The collection of available SKUs for new resources. </param>
+        /// <returns> A new <see cref="Models.SkuEnumerationForNewResourceResult"/> instance for mocking. </returns>
+        public static SkuEnumerationForNewResourceResult SkuEnumerationForNewResourceResult(IEnumerable<CapacitySku> value = default)
+        {
+            value ??= new ChangeTrackingList<CapacitySku>();
+
+            return new SkuEnumerationForNewResourceResult((value ?? new ChangeTrackingList<CapacitySku>()).ToList(), default);
         }
 
         /// <summary> Details of capacity name request body. </summary>
         /// <param name="name"> Name for checking availability. </param>
-        /// <param name="resourceType"> The resource type of PowerBI dedicated. </param>
-        /// <returns> A new <see cref="Models.CheckCapacityNameAvailabilityContent"/> instance for mocking. </returns>
-        public static CheckCapacityNameAvailabilityContent CheckCapacityNameAvailabilityContent(string name = default, string resourceType = default)
+        /// <param name="type"> The resource type of PowerBI dedicated. </param>
+        /// <returns> A new <see cref="Models.CheckCapacityNameAvailabilityParameters"/> instance for mocking. </returns>
+        public static CheckCapacityNameAvailabilityParameters CheckCapacityNameAvailabilityParameters(string name = default, string @type = default)
         {
-            return new CheckCapacityNameAvailabilityContent(name, resourceType, default);
+            return new CheckCapacityNameAvailabilityParameters(name, @type, default);
         }
 
         /// <summary> The checking result of capacity name availability. </summary>
@@ -160,6 +181,57 @@ namespace Azure.ResourceManager.PowerBIDedicated.Models
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new AutoScaleVCorePatch(sku, tags ?? new ChangeTrackingDictionary<string, string>(), capacityLimit is null ? default : new AutoScaleVCoreMutableProperties(capacityLimit, default), default);
+        }
+
+        /// <summary> Represents an instance of a Dedicated Capacity resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="mode"> Specifies the generation of the Power BI Embedded capacity. If no value is specified, the default value 'Gen2' is used. [Learn More](https://docs.microsoft.com/power-bi/developer/embedded/power-bi-embedded-generation-2). </param>
+        /// <param name="tenantId"></param>
+        /// <param name="friendlyName"> Capacity name. </param>
+        /// <param name="administrationMembers"> An array of administrator user identities. </param>
+        /// <param name="state"> The current state of PowerBI Dedicated resource. The state is to indicate more states outside of resource provisioning. </param>
+        /// <param name="provisioningState"> The current deployment state of PowerBI Dedicated resource. The provisioningState is to indicate states for resource provisioning. </param>
+        /// <param name="sku"> The SKU of the PowerBI Dedicated capacity resource. </param>
+        /// <returns> A new <see cref="PowerBIDedicated.DedicatedCapacityData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DedicatedCapacityData DedicatedCapacityData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Mode? mode, Guid? tenantId, string friendlyName, IEnumerable<string> administrationMembers, State? state, CapacityProvisioningState? provisioningState, CapacitySku sku)
+        {
+            return new DedicatedCapacityData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                administrationMembers is null && mode is null && friendlyName is null && state is null && provisioningState is null ? default : new DedicatedCapacityProperties(
+                    administrationMembers is null ? default : new DedicatedCapacityAdministrators((administrationMembers ?? new ChangeTrackingList<string>()).ToList(), default),
+                    mode,
+                    default,
+                    friendlyName,
+                    default,
+                    state,
+                    provisioningState),
+                sku,
+                default);
+        }
+
+        /// <summary> Provision request specification. </summary>
+        /// <param name="sku"> The SKU of the Dedicated capacity resource. </param>
+        /// <param name="tags"> Key-value pairs of additional provisioning properties. </param>
+        /// <param name="mode"> Specifies the generation of the Power BI Embedded capacity. If no value is specified, the default value 'Gen2' is used. [Learn More](https://docs.microsoft.com/power-bi/developer/embedded/power-bi-embedded-generation-2). </param>
+        /// <param name="tenantId"></param>
+        /// <param name="friendlyName"> Capacity name. </param>
+        /// <param name="administrationMembers"> An array of administrator user identities. </param>
+        /// <returns> A new <see cref="Models.DedicatedCapacityPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DedicatedCapacityPatch DedicatedCapacityPatch(CapacitySku sku, IDictionary<string, string> tags, Mode? mode, Guid? tenantId, string friendlyName, IEnumerable<string> administrationMembers)
+        {
+            return new DedicatedCapacityPatch(sku, tags ?? new ChangeTrackingDictionary<string, string>(), administrationMembers is null && mode is null && friendlyName is null ? default : new DedicatedCapacityMutableProperties(administrationMembers is null ? default : new DedicatedCapacityAdministrators((administrationMembers ?? new ChangeTrackingList<string>()).ToList(), default), mode, default, friendlyName, default), default);
         }
     }
 }

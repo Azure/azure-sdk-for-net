@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         public string Kind { get; set; }
 
         /// <summary> State of the Key Vault secret. </summary>
-        public IDictionary<string, AppServiceCertificateProperties> Certificates
+        public IDictionary<string, AppServiceCertificate> Certificates
         {
             get
             {
@@ -121,32 +121,12 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
         }
 
-        /// <summary> Certificate product type. </summary>
-        public CertificateProductType? CertificateProductType
-        {
-            get
-            {
-                return Properties is null ? (CertificateProductType?)default : Properties.CertificateProductType;
-            }
-            set
-            {
-                if (value.HasValue)
-                {
-                    if (Properties is null)
-                    {
-                        Properties = new AppServiceCertificateOrderProperties();
-                    }
-                    Properties.CertificateProductType = value.Value;
-                }
-            }
-        }
-
         /// <summary> &lt;code&gt;true&lt;/code&gt; if the certificate should be automatically renewed when it expires; otherwise, &lt;code&gt;false&lt;/code&gt;. </summary>
-        public bool? IsAutoRenew
+        public bool? AutoRenew
         {
             get
             {
-                return Properties is null ? default : Properties.IsAutoRenew;
+                return Properties is null ? default : Properties.AutoRenew;
             }
             set
             {
@@ -154,12 +134,12 @@ namespace Azure.ResourceManager.CertificateRegistration
                 {
                     Properties = new AppServiceCertificateOrderProperties();
                 }
-                Properties.IsAutoRenew = value;
+                Properties.AutoRenew = value;
             }
         }
 
         /// <summary> Status of certificate order. </summary>
-        public CertificateRegistrationProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -177,7 +157,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> Signed certificate. </summary>
-        public AppServiceCertificateDetails SignedCertificate
+        public CertificateDetails SignedCertificate
         {
             get
             {
@@ -203,7 +183,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> Intermediate certificate. </summary>
-        public AppServiceCertificateDetails Intermediate
+        public CertificateDetails Intermediate
         {
             get
             {
@@ -212,7 +192,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> Root certificate. </summary>
-        public AppServiceCertificateDetails Root
+        public CertificateDetails Root
         {
             get
             {
@@ -230,11 +210,11 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> Certificate last issuance time. </summary>
-        public DateTimeOffset? LastCertificateIssuedOn
+        public DateTimeOffset? LastCertificateIssuanceOn
         {
             get
             {
-                return Properties is null ? default : Properties.LastCertificateIssuedOn;
+                return Properties is null ? default : Properties.LastCertificateIssuanceOn;
             }
         }
 
@@ -257,7 +237,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> Reasons why App Service Certificate is not renewable at the current moment. </summary>
-        public IReadOnlyList<AppServiceCertificateNotRenewableReason> AppServiceCertificateNotRenewableReasons
+        public IReadOnlyList<ResourceNotRenewableReason> AppServiceCertificateNotRenewableReasons
         {
             get
             {
@@ -270,11 +250,11 @@ namespace Azure.ResourceManager.CertificateRegistration
         }
 
         /// <summary> Time stamp when the certificate would be auto renewed next. </summary>
-        public DateTimeOffset? NextAutoRenewOn
+        public DateTimeOffset? NextAutoRenewalOn
         {
             get
             {
-                return Properties is null ? default : Properties.NextAutoRenewOn;
+                return Properties is null ? default : Properties.NextAutoRenewalOn;
             }
         }
 

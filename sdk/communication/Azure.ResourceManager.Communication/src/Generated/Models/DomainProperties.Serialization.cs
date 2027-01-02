@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.Communication.Models
             {
                 return null;
             }
-            DomainProvisioningState? provisioningState = default;
+            DomainsProvisioningState? provisioningState = default;
             string dataLocation = default;
             string fromSenderDomain = default;
             string mailFromSenderDomain = default;
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    provisioningState = new DomainProvisioningState(prop.Value.GetString());
+                    provisioningState = new DomainsProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("dataLocation"u8))

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Purview.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (PurviewKafkaConfigurationData item in Value)
+            foreach (KafkaConfigurationData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Purview.Models
             {
                 return null;
             }
-            IList<PurviewKafkaConfigurationData> value = default;
+            IList<KafkaConfigurationData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<PurviewKafkaConfigurationData> array = new List<PurviewKafkaConfigurationData>();
+                    List<KafkaConfigurationData> array = new List<KafkaConfigurationData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(PurviewKafkaConfigurationData.DeserializePurviewKafkaConfigurationData(item, options));
+                        array.Add(KafkaConfigurationData.DeserializeKafkaConfigurationData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Purview.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new KafkaConfigurationList(value ?? new ChangeTrackingList<PurviewKafkaConfigurationData>(), nextLink, additionalBinaryDataProperties);
+            return new KafkaConfigurationList(value ?? new ChangeTrackingList<KafkaConfigurationData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

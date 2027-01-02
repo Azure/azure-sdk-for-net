@@ -14,7 +14,7 @@ namespace Azure.Communication.JobRouter
     public partial class ScheduleAndSuspendMode : JobMatchingMode
     {
         /// <summary> Initializes a new instance of <see cref="ScheduleAndSuspendMode"/>. </summary>
-        internal ScheduleAndSuspendMode() : base(JobMatchingModeKind.ScheduleAndSuspend)
+        public ScheduleAndSuspendMode() : base(JobMatchingModeKind.ScheduleAndSuspend)
         {
         }
 
@@ -28,6 +28,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> Requested schedule time. </summary>
-        public DateTimeOffset ScheduleAt { get; }
+        public DateTimeOffset ScheduleAt { get; set; }
     }
 }

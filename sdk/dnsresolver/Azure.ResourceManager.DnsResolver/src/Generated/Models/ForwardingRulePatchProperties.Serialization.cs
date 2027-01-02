@@ -100,10 +100,10 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 }
                 writer.WriteEndObject();
             }
-            if (Optional.IsDefined(DnsForwardingRuleState))
+            if (Optional.IsDefined(ForwardingRuleState))
             {
                 writer.WritePropertyName("forwardingRuleState"u8);
-                writer.WriteStringValue(DnsForwardingRuleState.Value.ToString());
+                writer.WriteStringValue(ForwardingRuleState.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             }
             IList<TargetDnsServer> targetDnsServers = default;
             IDictionary<string, string> metadata = default;
-            DnsForwardingRuleState? dnsForwardingRuleState = default;
+            ForwardingRuleState? forwardingRuleState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    dnsForwardingRuleState = new DnsForwardingRuleState(prop.Value.GetString());
+                    forwardingRuleState = new ForwardingRuleState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ForwardingRulePatchProperties(targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>(), metadata ?? new ChangeTrackingDictionary<string, string>(), dnsForwardingRuleState, additionalBinaryDataProperties);
+            return new ForwardingRulePatchProperties(targetDnsServers ?? new ChangeTrackingList<TargetDnsServer>(), metadata ?? new ChangeTrackingDictionary<string, string>(), forwardingRuleState, additionalBinaryDataProperties);
         }
     }
 }

@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (EdgeOrderAddressData item in Value)
+                foreach (AddressResourceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            IReadOnlyList<EdgeOrderAddressData> value = default;
+            IReadOnlyList<AddressResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<EdgeOrderAddressData> array = new List<EdgeOrderAddressData>();
+                    List<AddressResourceData> array = new List<AddressResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EdgeOrderAddressData.DeserializeEdgeOrderAddressData(item, options));
+                        array.Add(AddressResourceData.DeserializeAddressResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new AddressResourceList(value ?? new ChangeTrackingList<EdgeOrderAddressData>(), nextLink, additionalBinaryDataProperties);
+            return new AddressResourceList(value ?? new ChangeTrackingList<AddressResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

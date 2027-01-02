@@ -156,7 +156,7 @@ namespace Azure.ResourceManager.Playwright.Models
             PlaywrightEnablementStatus? regionalAffinity = default;
             PlaywrightEnablementStatus? localAuth = default;
             string workspaceId = default;
-            PlaywrightEnablementStatus? reporting = default;
+            EnablementStatus? reporting = default;
             Uri storageUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -208,7 +208,7 @@ namespace Azure.ResourceManager.Playwright.Models
                     {
                         continue;
                     }
-                    reporting = new PlaywrightEnablementStatus(prop.Value.GetString());
+                    reporting = new EnablementStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("storageUri"u8))

@@ -74,15 +74,15 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 throw new FormatException($"The model {nameof(RedactedTranscriptContent)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(InverseTextNormalized))
+            if (Optional.IsDefined(Itn))
             {
                 writer.WritePropertyName("itn"u8);
-                writer.WriteStringValue(InverseTextNormalized);
+                writer.WriteStringValue(Itn);
             }
-            if (Optional.IsDefined(MaskedInverseTextNormalized))
+            if (Optional.IsDefined(MaskedItn))
             {
                 writer.WritePropertyName("maskedItn"u8);
-                writer.WriteStringValue(MaskedInverseTextNormalized);
+                writer.WriteStringValue(MaskedItn);
             }
             if (Optional.IsDefined(Text))
             {
@@ -146,8 +146,8 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 return null;
             }
-            string inverseTextNormalized = default;
-            string maskedInverseTextNormalized = default;
+            string itn = default;
+            string maskedItn = default;
             string text = default;
             string lexical = default;
             IList<AudioTiming> audioTimings = default;
@@ -156,12 +156,12 @@ namespace Azure.AI.Language.Conversations.Models
             {
                 if (prop.NameEquals("itn"u8))
                 {
-                    inverseTextNormalized = prop.Value.GetString();
+                    itn = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("maskedItn"u8))
                 {
-                    maskedInverseTextNormalized = prop.Value.GetString();
+                    maskedItn = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("text"u8))
@@ -194,8 +194,8 @@ namespace Azure.AI.Language.Conversations.Models
                 }
             }
             return new RedactedTranscriptContent(
-                inverseTextNormalized,
-                maskedInverseTextNormalized,
+                itn,
+                maskedItn,
                 text,
                 lexical,
                 audioTimings ?? new ChangeTrackingList<AudioTiming>(),

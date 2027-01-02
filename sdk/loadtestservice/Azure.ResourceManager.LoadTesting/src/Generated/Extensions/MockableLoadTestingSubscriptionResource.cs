@@ -39,12 +39,12 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
 
         private LoadTests LoadTestsRestClient => _loadTestsRestClient ??= new LoadTests(LoadTestsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.LoadTestService/loadTests", out string apiVersion) ? apiVersion : "2024-12-01-preview");
 
-        /// <summary> Gets a collection of LoadTestingQuota in the <see cref="SubscriptionResource"/>. </summary>
+        /// <summary> Gets a collection of QuotaResources in the <see cref="SubscriptionResource"/>. </summary>
         /// <param name="location"> The location for the resource. </param>
-        /// <returns> An object representing collection of LoadTestingQuota and their operations over a LoadTestingQuotaResource. </returns>
-        public virtual LoadTestingQuotaCollection GetAllLoadTestingQuota(AzureLocation location)
+        /// <returns> An object representing collection of QuotaResources and their operations over a QuotaResource. </returns>
+        public virtual QuotaResourceCollection GetQuotaResources(AzureLocation location)
         {
-            return new LoadTestingQuotaCollection(Client, Id, location);
+            return new QuotaResourceCollection(Client, Id, location);
         }
 
         /// <summary>
@@ -70,11 +70,11 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="quotaBucketName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="quotaBucketName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<LoadTestingQuotaResource>> GetLoadTestingQuotaAsync(AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<QuotaResource>> GetQuotaResourceAsync(AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(quotaBucketName, nameof(quotaBucketName));
 
-            return await GetAllLoadTestingQuota(location).GetAsync(quotaBucketName, cancellationToken).ConfigureAwait(false);
+            return await GetQuotaResources(location).GetAsync(quotaBucketName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -100,11 +100,11 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="quotaBucketName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="quotaBucketName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<LoadTestingQuotaResource> GetLoadTestingQuota(AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
+        public virtual Response<QuotaResource> GetQuotaResource(AzureLocation location, string quotaBucketName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(quotaBucketName, nameof(quotaBucketName));
 
-            return GetAllLoadTestingQuota(location).Get(quotaBucketName, cancellationToken);
+            return GetQuotaResources(location).Get(quotaBucketName, cancellationToken);
         }
 
         /// <summary>
@@ -125,14 +125,14 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="LoadTestingResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<LoadTestingResource> GetLoadTestingResourcesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LoadTestResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<LoadTestResource> GetLoadTestResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<LoadTestingResourceData, LoadTestingResource>(new LoadTests.GetBySubscriptionAsyncCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestingResources"), data => new LoadTestingResource(Client, data));
+            return new AsyncPageableWrapper<LoadTestResourceData, LoadTestResource>(new LoadTests.GetBySubscriptionAsyncCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestResources"), data => new LoadTestResource(Client, data));
         }
 
         /// <summary>
@@ -153,14 +153,14 @@ namespace Azure.ResourceManager.LoadTesting.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="LoadTestingResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<LoadTestingResource> GetLoadTestingResources(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LoadTestResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<LoadTestResource> GetLoadTestResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<LoadTestingResourceData, LoadTestingResource>(new LoadTests.GetBySubscriptionCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestingResources"), data => new LoadTestingResource(Client, data));
+            return new PageableWrapper<LoadTestResourceData, LoadTestResource>(new LoadTests.GetBySubscriptionCollectionResultOfT(LoadTestsRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableLoadTestingSubscriptionResource.GetLoadTestResources"), data => new LoadTestResource(Client, data));
         }
     }
 }

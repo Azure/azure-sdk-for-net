@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
 
         /// <summary> Initializes a new instance of <see cref="ThreeTierCustomResourceNames"/>. </summary>
         /// <param name="namingPatternType"> The pattern type to be used for resource naming. </param>
-        private protected ThreeTierCustomResourceNames(SapNamingPatternType namingPatternType)
+        private protected ThreeTierCustomResourceNames(NamingPatternType namingPatternType)
         {
             NamingPatternType = namingPatternType;
         }
@@ -29,13 +29,13 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
         /// <summary> Initializes a new instance of <see cref="ThreeTierCustomResourceNames"/>. </summary>
         /// <param name="namingPatternType"> The pattern type to be used for resource naming. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ThreeTierCustomResourceNames(SapNamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ThreeTierCustomResourceNames(NamingPatternType namingPatternType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             NamingPatternType = namingPatternType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The pattern type to be used for resource naming. </summary>
-        internal SapNamingPatternType NamingPatternType { get; set; }
+        internal NamingPatternType NamingPatternType { get; set; }
     }
 }

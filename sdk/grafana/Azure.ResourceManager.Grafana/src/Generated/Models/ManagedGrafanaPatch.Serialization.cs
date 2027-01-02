@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.Grafana.Models
             {
                 return null;
             }
-            ManagedGrafanaSku sku = default;
+            ResourceSku sku = default;
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
             ManagedGrafanaPatchProperties properties = default;
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Grafana.Models
                     {
                         continue;
                     }
-                    sku = ManagedGrafanaSku.DeserializeManagedGrafanaSku(prop.Value, options);
+                    sku = ResourceSku.DeserializeResourceSku(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("identity"u8))

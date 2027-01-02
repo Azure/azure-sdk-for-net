@@ -14,19 +14,22 @@ namespace Azure.AI.Agents.Persistent
     public partial class SubmitToolOutputsAction : RequiredAction
     {
         /// <summary> Initializes a new instance of <see cref="SubmitToolOutputsAction"/>. </summary>
-        /// <param name="internalDetails"> The details describing tools that should be called to submit tool outputs. </param>
-        internal SubmitToolOutputsAction(InternalSubmitToolOutputsDetails internalDetails) : base("submit_tool_outputs")
+        /// <param name="submitToolOutputs"> The details describing tools that should be called to submit tool outputs. </param>
+        internal SubmitToolOutputsAction(SubmitToolOutputsDetails submitToolOutputs) : base("submit_tool_outputs")
         {
-            InternalDetails = internalDetails;
+            SubmitToolOutputs = submitToolOutputs;
         }
 
         /// <summary> Initializes a new instance of <see cref="SubmitToolOutputsAction"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalDetails"> The details describing tools that should be called to submit tool outputs. </param>
-        internal SubmitToolOutputsAction(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalSubmitToolOutputsDetails internalDetails) : base(@type, additionalBinaryDataProperties)
+        /// <param name="submitToolOutputs"> The details describing tools that should be called to submit tool outputs. </param>
+        internal SubmitToolOutputsAction(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, SubmitToolOutputsDetails submitToolOutputs) : base(@type, additionalBinaryDataProperties)
         {
-            InternalDetails = internalDetails;
+            SubmitToolOutputs = submitToolOutputs;
         }
+
+        /// <summary> The details describing tools that should be called to submit tool outputs. </summary>
+        public SubmitToolOutputsDetails SubmitToolOutputs { get; }
     }
 }

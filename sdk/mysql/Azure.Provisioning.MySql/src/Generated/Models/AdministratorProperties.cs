@@ -5,8 +5,6 @@
 
 #nullable disable
 
-using System;
-using Azure.Core;
 using Azure.Provisioning;
 using Azure.Provisioning.Primitives;
 
@@ -15,11 +13,11 @@ namespace Azure.Provisioning.MySql
     /// <summary> The properties of an administrator. </summary>
     internal partial class AdministratorProperties : ProvisionableConstruct
     {
-        private BicepValue<MySqlFlexibleServerAdministratorType> _administratorType;
+        private BicepValue<AdministratorType> _administratorType;
         private BicepValue<string> _login;
         private BicepValue<string> _sid;
-        private BicepValue<Guid> _tenantId;
-        private BicepValue<ResourceIdentifier> _identityResourceId;
+        private BicepValue<string> _tenantId;
+        private BicepValue<string> _identityResourceId;
 
         /// <summary> Creates a new AdministratorProperties. </summary>
         public AdministratorProperties()
@@ -27,7 +25,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the AdministratorType. </summary>
-        public BicepValue<MySqlFlexibleServerAdministratorType> AdministratorType
+        public BicepValue<AdministratorType> AdministratorType
         {
             get
             {
@@ -72,7 +70,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the TenantId. </summary>
-        public BicepValue<Guid> TenantId
+        public BicepValue<string> TenantId
         {
             get
             {
@@ -87,7 +85,7 @@ namespace Azure.Provisioning.MySql
         }
 
         /// <summary> Gets or sets the IdentityResourceId. </summary>
-        public BicepValue<ResourceIdentifier> IdentityResourceId
+        public BicepValue<string> IdentityResourceId
         {
             get
             {
@@ -105,11 +103,11 @@ namespace Azure.Provisioning.MySql
         protected override void DefineProvisionableProperties()
         {
             base.DefineProvisionableProperties();
-            _administratorType = DefineProperty<MySqlFlexibleServerAdministratorType>(nameof(AdministratorType), new string[] { "administratorType" });
+            _administratorType = DefineProperty<AdministratorType>(nameof(AdministratorType), new string[] { "administratorType" });
             _login = DefineProperty<string>(nameof(Login), new string[] { "login" });
             _sid = DefineProperty<string>(nameof(Sid), new string[] { "sid" });
-            _tenantId = DefineProperty<Guid>(nameof(TenantId), new string[] { "tenantId" });
-            _identityResourceId = DefineProperty<ResourceIdentifier>(nameof(IdentityResourceId), new string[] { "identityResourceId" });
+            _tenantId = DefineProperty<string>(nameof(TenantId), new string[] { "tenantId" });
+            _identityResourceId = DefineProperty<string>(nameof(IdentityResourceId), new string[] { "identityResourceId" });
             DefineAdditionalProperties();
         }
 

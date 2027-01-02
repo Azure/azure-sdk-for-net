@@ -27,81 +27,120 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <param name="accountUri"> The URI of the artifact signing account which is used during signing files. </param>
         /// <param name="provisioningState"> Status of the current operation on artifact signing account. </param>
         /// <param name="skuName"> Name of the SKU. </param>
-        /// <returns> A new <see cref="ArtifactSigning.ArtifactSigningAccountData"/> instance for mocking. </returns>
-        public static ArtifactSigningAccountData ArtifactSigningAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, Uri accountUri = default, ArtifactSigningProvisioningState? provisioningState = default, ArtifactSigningSkuName? skuName = default)
+        /// <returns> A new <see cref="ArtifactSigning.CodeSigningAccountData"/> instance for mocking. </returns>
+        public static CodeSigningAccountData CodeSigningAccountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string accountUri = default, ProvisioningState? provisioningState = default, ArtifactSigningSkuName? skuName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ArtifactSigningAccountData(
+            return new CodeSigningAccountData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                accountUri is null && skuName is null && provisioningState is null ? default : new CodeSigningAccountProperties(accountUri, skuName is null ? default : new ArtifactSigningAccountSku(skuName.GetValueOrDefault(), default), provisioningState, default),
+                accountUri is null && skuName is null && provisioningState is null ? default : new CodeSigningAccountProperties(accountUri, skuName is null ? default : new AccountSku(skuName.GetValueOrDefault(), default), provisioningState, default),
                 default);
         }
 
         /// <param name="tags"> Resource tags. </param>
         /// <param name="skuName"> Name of the SKU. </param>
-        /// <returns> A new <see cref="Models.ArtifactSigningAccountPatch"/> instance for mocking. </returns>
-        public static ArtifactSigningAccountPatch ArtifactSigningAccountPatch(IDictionary<string, string> tags = default, ArtifactSigningSkuName? skuName = default)
+        /// <returns> A new <see cref="Models.CodeSigningAccountPatch"/> instance for mocking. </returns>
+        public static CodeSigningAccountPatch CodeSigningAccountPatch(IDictionary<string, string> tags = default, ArtifactSigningSkuName? skuName = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new ArtifactSigningAccountPatch(tags ?? new ChangeTrackingDictionary<string, string>(), skuName is null ? default : new CodeSigningAccountPatchProperties(skuName is null ? default : new AccountSkuPatch(skuName, default), default), default);
+            return new CodeSigningAccountPatch(tags ?? new ChangeTrackingDictionary<string, string>(), skuName is null ? default : new CodeSigningAccountPatchProperties(skuName is null ? default : new AccountSkuPatch(skuName, default), default), default);
         }
 
         /// <summary> The parameters used to check the availability of the artifact signing account name. </summary>
-        /// <param name="resourceType"> The type of the resource, "Microsoft.CodeSigning/codeSigningAccounts". </param>
+        /// <param name="type"> The type of the resource, "Microsoft.CodeSigning/codeSigningAccounts". </param>
         /// <param name="name"> Artifact signing account name. </param>
-        /// <returns> A new <see cref="Models.ArtifactSigningAccountNameAvailabilityContent"/> instance for mocking. </returns>
-        public static ArtifactSigningAccountNameAvailabilityContent ArtifactSigningAccountNameAvailabilityContent(ResourceType resourceType = default, string name = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailability"/> instance for mocking. </returns>
+        public static CheckNameAvailability CheckNameAvailability(string @type = default, string name = default)
         {
-            return new ArtifactSigningAccountNameAvailabilityContent(resourceType, name, default);
+            return new CheckNameAvailability(@type, name, default);
         }
 
         /// <summary> The CheckNameAvailability operation response. </summary>
-        /// <param name="isNameAvailable"> A boolean value that indicates whether the name is available for you to use. If true, the name is available. If false, the name has already been taken or is invalid and cannot be used. </param>
+        /// <param name="nameAvailable"> A boolean value that indicates whether the name is available for you to use. If true, the name is available. If false, the name has already been taken or is invalid and cannot be used. </param>
         /// <param name="reason"> The reason that an artifact signing account name could not be used. The Reason element is only returned if nameAvailable is false. </param>
         /// <param name="message"> An error message explaining the Reason value in more detail. </param>
-        /// <returns> A new <see cref="Models.ArtifactSigningAccountNameAvailabilityResult"/> instance for mocking. </returns>
-        public static ArtifactSigningAccountNameAvailabilityResult ArtifactSigningAccountNameAvailabilityResult(bool? isNameAvailable = default, ArtifactSigningAccountNameUnavailabilityReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, NameUnavailabilityReason? reason = default, string message = default)
         {
-            return new ArtifactSigningAccountNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="profileType"> Profile type of the certificate. </param>
+        /// <param name="includeStreetAddress"> Whether to include STREET in the certificate subject name. </param>
+        /// <param name="includeCity"> Whether to include L in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
+        /// <param name="includeState"> Whether to include S in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
+        /// <param name="includeCountry"> Whether to include C in the certificate subject name. Applicable only for private trust, private trust ci profile types. </param>
+        /// <param name="includePostalCode"> Whether to include PC in the certificate subject name. </param>
+        /// <param name="identityValidationId"> Identity validation id used for the certificate subject name. </param>
+        /// <param name="programType"> Indicates whether the resource is intended for a specific usage scenario. </param>
+        /// <param name="provisioningState"> Status of the current operation on certificate profile. </param>
+        /// <param name="status"> Status of the certificate profile. </param>
+        /// <param name="certificates"> List of renewed certificates. </param>
+        /// <returns> A new <see cref="ArtifactSigning.CertificateProfileData"/> instance for mocking. </returns>
+        public static CertificateProfileData CertificateProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ProfileType? profileType = default, bool? includeStreetAddress = default, bool? includeCity = default, bool? includeState = default, bool? includeCountry = default, bool? includePostalCode = default, string identityValidationId = default, string programType = default, ProvisioningState? provisioningState = default, CertificateProfileStatus? status = default, IEnumerable<Certificate> certificates = default)
+        {
+            return new CertificateProfileData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                profileType is null && includeStreetAddress is null && includeCity is null && includeState is null && includeCountry is null && includePostalCode is null && identityValidationId is null && programType is null && provisioningState is null && status is null && certificates is null ? default : new CertificateProfileProperties(
+                    profileType.GetValueOrDefault(),
+                    includeStreetAddress,
+                    includeCity,
+                    includeState,
+                    includeCountry,
+                    includePostalCode,
+                    identityValidationId,
+                    programType,
+                    provisioningState,
+                    status,
+                    (certificates ?? new ChangeTrackingList<Certificate>()).ToList(),
+                    default),
+                default);
         }
 
         /// <param name="serialNumber"> Serial number of the certificate. </param>
         /// <param name="enhancedKeyUsage"> Enhanced key usage of the certificate. </param>
         /// <param name="subjectName"> Subject name of the certificate. </param>
         /// <param name="thumbprint"> Thumbprint of the certificate. </param>
-        /// <param name="createOn"> Certificate created date. </param>
-        /// <param name="expireOn"> Certificate expiry date. </param>
+        /// <param name="createdDate"> Certificate created date. </param>
+        /// <param name="expiryDate"> Certificate expiry date. </param>
         /// <param name="status"> Status of the certificate. </param>
         /// <param name="requestedOn"> The timestamp when the revocation is requested. </param>
         /// <param name="effectiveOn"> The timestamp when the revocation is effective. </param>
         /// <param name="reason"> Reason for revocation. </param>
         /// <param name="remarks"> Remarks for the revocation. </param>
-        /// <param name="revocationStatus"> Status of the revocation. </param>
+        /// <param name="status0"> Status of the revocation. </param>
         /// <param name="failureReason"> Reason for the revocation failure. </param>
-        /// <returns> A new <see cref="Models.ArtifactSigningCertificate"/> instance for mocking. </returns>
-        public static ArtifactSigningCertificate ArtifactSigningCertificate(string serialNumber = default, string enhancedKeyUsage = default, string subjectName = default, string thumbprint = default, DateTimeOffset? createOn = default, DateTimeOffset? expireOn = default, ArtifactSigningCertificateStatus? status = default, DateTimeOffset? requestedOn = default, DateTimeOffset? effectiveOn = default, string reason = default, string remarks = default, CertificateRevocationStatus? revocationStatus = default, string failureReason = default)
+        /// <returns> A new <see cref="Models.Certificate"/> instance for mocking. </returns>
+        public static Certificate Certificate(string serialNumber = default, string enhancedKeyUsage = default, string subjectName = default, string thumbprint = default, string createdDate = default, string expiryDate = default, CertificateStatus? status = default, DateTimeOffset? requestedOn = default, DateTimeOffset? effectiveOn = default, string reason = default, string remarks = default, RevocationStatus? status0 = default, string failureReason = default)
         {
-            return new ArtifactSigningCertificate(
+            return new Certificate(
                 serialNumber,
                 enhancedKeyUsage,
                 subjectName,
                 thumbprint,
-                createOn,
-                expireOn,
+                createdDate,
+                expiryDate,
                 status,
-                requestedOn is null && effectiveOn is null && reason is null && remarks is null && revocationStatus is null && failureReason is null ? default : new Revocation(
+                requestedOn is null && effectiveOn is null && reason is null && remarks is null && failureReason is null ? default : new Revocation(
                     requestedOn,
                     effectiveOn,
                     reason,
                     remarks,
-                    revocationStatus,
+                    default,
                     failureReason,
                     default),
                 default);
@@ -110,11 +149,11 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <summary> Defines the list of certificates for revocation in certificate profile. </summary>
         /// <param name="revokeCertificates"> List of certificates to be revoked in a certificate profile. </param>
         /// <returns> A new <see cref="Models.RevokeCertificateList"/> instance for mocking. </returns>
-        public static RevokeCertificateList RevokeCertificateList(IEnumerable<RevokeCertificateContent> revokeCertificates = default)
+        public static RevokeCertificateList RevokeCertificateList(IEnumerable<RevokeCertificate> revokeCertificates = default)
         {
-            revokeCertificates ??= new ChangeTrackingList<RevokeCertificateContent>();
+            revokeCertificates ??= new ChangeTrackingList<RevokeCertificate>();
 
-            return new RevokeCertificateList((revokeCertificates ?? new ChangeTrackingList<RevokeCertificateContent>()).ToList(), default);
+            return new RevokeCertificateList((revokeCertificates ?? new ChangeTrackingList<RevokeCertificate>()).ToList(), default);
         }
 
         /// <summary> Defines the certificate revocation properties. </summary>
@@ -123,10 +162,10 @@ namespace Azure.ResourceManager.ArtifactSigning.Models
         /// <param name="effectiveOn"> The timestamp when the revocation is effective. </param>
         /// <param name="reason"> Reason for the revocation. </param>
         /// <param name="remarks"> Remarks for the revocation. </param>
-        /// <returns> A new <see cref="Models.RevokeCertificateContent"/> instance for mocking. </returns>
-        public static RevokeCertificateContent RevokeCertificateContent(string serialNumber = default, string thumbprint = default, DateTimeOffset effectiveOn = default, string reason = default, string remarks = default)
+        /// <returns> A new <see cref="Models.RevokeCertificate"/> instance for mocking. </returns>
+        public static RevokeCertificate RevokeCertificate(string serialNumber = default, string thumbprint = default, DateTimeOffset effectiveOn = default, string reason = default, string remarks = default)
         {
-            return new RevokeCertificateContent(
+            return new RevokeCertificate(
                 serialNumber,
                 thumbprint,
                 effectiveOn,

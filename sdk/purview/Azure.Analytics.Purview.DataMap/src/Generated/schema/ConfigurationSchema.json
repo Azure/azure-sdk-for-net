@@ -4,9 +4,9 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "DataMapClient": {
+        "PurviewDataMapClient": {
           "type": "object",
-          "description": "Configuration for DataMapClient.",
+          "description": "Configuration for PurviewDataMapClient.",
           "properties": {
             "Endpoint": {
               "type": "string",
@@ -17,7 +17,7 @@
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/dataMapClientOptions"
+              "$ref": "#/definitions/purviewDataMapClientOptions"
             }
           }
         }
@@ -29,7 +29,7 @@
     }
   },
   "definitions": {
-    "dataMapClientOptions": {
+    "purviewDataMapClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"

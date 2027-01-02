@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 writer.WritePropertyName("count"u8);
                 writer.WriteNumberValue(Count.Value);
             }
-            if (Optional.IsDefined(SizeInGB))
+            if (Optional.IsDefined(SizeGB))
             {
                 writer.WritePropertyName("sizeGB"u8);
-                writer.WriteNumberValue(SizeInGB.Value);
+                writer.WriteNumberValue(SizeGB.Value);
             }
             if (Optional.IsDefined(Sku))
             {
@@ -132,8 +132,8 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                 return null;
             }
             long? count = default;
-            long? sizeInGB = default;
-            SapDiskSku sku = default;
+            long? sizeGB = default;
+            DiskSku sku = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     {
                         continue;
                     }
-                    sizeInGB = prop.Value.GetInt64();
+                    sizeGB = prop.Value.GetInt64();
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     {
                         continue;
                     }
-                    sku = SapDiskSku.DeserializeSapDiskSku(prop.Value, options);
+                    sku = DiskSku.DeserializeDiskSku(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.WorkloadsSapVirtualInstance.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DiskVolumeConfiguration(count, sizeInGB, sku, additionalBinaryDataProperties);
+            return new DiskVolumeConfiguration(count, sizeGB, sku, additionalBinaryDataProperties);
         }
     }
 }

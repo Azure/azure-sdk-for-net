@@ -18,20 +18,23 @@ namespace Azure.AI.Agents.Persistent
     {
         /// <summary> Initializes a new instance of <see cref="RunStepFunctionToolCall"/>. </summary>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
-        /// <param name="internalDetails"> The detailed information about the function called by the model. </param>
-        internal RunStepFunctionToolCall(string id, InternalRunStepFunctionToolCallDetails internalDetails) : base("function", id)
+        /// <param name="function"> The detailed information about the function called by the model. </param>
+        internal RunStepFunctionToolCall(string id, RunStepFunctionToolCallDetails function) : base("function", id)
         {
-            InternalDetails = internalDetails;
+            Function = function;
         }
 
         /// <summary> Initializes a new instance of <see cref="RunStepFunctionToolCall"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when you submit tool outputs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="internalDetails"> The detailed information about the function called by the model. </param>
-        internal RunStepFunctionToolCall(string @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, InternalRunStepFunctionToolCallDetails internalDetails) : base(@type, id, additionalBinaryDataProperties)
+        /// <param name="function"> The detailed information about the function called by the model. </param>
+        internal RunStepFunctionToolCall(string @type, string id, IDictionary<string, BinaryData> additionalBinaryDataProperties, RunStepFunctionToolCallDetails function) : base(@type, id, additionalBinaryDataProperties)
         {
-            InternalDetails = internalDetails;
+            Function = function;
         }
+
+        /// <summary> The detailed information about the function called by the model. </summary>
+        public RunStepFunctionToolCallDetails Function { get; }
     }
 }

@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.DiscountData"/> instance for mocking. </returns>
-        public static DiscountData DiscountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BillingBenefitsDiscountProperties properties = default, string managedBy = default, string kind = default, string eTag = default, BillingBenefitsManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static DiscountData DiscountData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DiscountProperties properties = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -70,10 +70,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="status"> Represents the current status of the discount. </param>
         /// <param name="benefitResourceId"> Fully-qualified identifier of the benefit under applicable benefit list. </param>
         /// <param name="appliedScopeType"> List of applied scopes supported for discounts. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsDiscountProperties"/> instance for mocking. </returns>
-        public static BillingBenefitsDiscountProperties BillingBenefitsDiscountProperties(string entityType = default, string productCode = default, DateTimeOffset startsOn = default, string systemId = default, DiscountProvisioningState? provisioningState = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, ResourceIdentifier customerResourceId = default, string displayName = default, DiscountStatus? status = default, ResourceIdentifier benefitResourceId = default, DiscountAppliedScopeType? appliedScopeType = default)
+        /// <returns> A new <see cref="Models.DiscountProperties"/> instance for mocking. </returns>
+        public static DiscountProperties DiscountProperties(string entityType = default, string productCode = default, DateTimeOffset startsOn = default, string systemId = default, DiscountProvisioningState? provisioningState = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, ResourceIdentifier customerResourceId = default, string displayName = default, DiscountStatus? status = default, ResourceIdentifier benefitResourceId = default, DiscountAppliedScopeType? appliedScopeType = default)
         {
-            return new UnknownBillingBenefitsDiscountProperties(
+            return new UnknownDiscountProperties(
                 entityType is null ? default : new DiscountEntityType(entityType),
                 productCode,
                 startsOn,
@@ -389,12 +389,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="tenantId"> The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. </param>
         /// <param name="type"> Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed). </param>
         /// <param name="userAssignedIdentities"> The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsManagedServiceIdentity"/> instance for mocking. </returns>
-        public static BillingBenefitsManagedServiceIdentity BillingBenefitsManagedServiceIdentity(string principalId = default, string tenantId = default, BillingBenefitsManagedServiceIdentityType @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        /// <returns> A new <see cref="Models.ManagedServiceIdentity"/> instance for mocking. </returns>
+        public static ManagedServiceIdentity ManagedServiceIdentity(string principalId = default, string tenantId = default, ManagedServiceIdentityType @type = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
         {
             userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
 
-            return new BillingBenefitsManagedServiceIdentity(principalId, tenantId, @type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
+            return new ManagedServiceIdentity(principalId, tenantId, @type, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
         }
 
         /// <summary> The resource model definition representing SKU. </summary>
@@ -450,26 +450,26 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="userFriendlyAppliedScopeType"> The applied scope type of the savings plan for display, e.g. Shared. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="commitment"> Commitment towards the benefit. </param>
-        /// <param name="effectOn"> DateTime of the savings plan starts providing benefit from. </param>
-        /// <param name="expiresOn"> Expiry date time. </param>
+        /// <param name="effectiveOn"> DateTime of the savings plan starts providing benefit from. </param>
+        /// <param name="expiryOn"> Expiry date time. </param>
         /// <param name="purchaseOn"> Date time when the savings plan was purchased. </param>
         /// <param name="benefitStartsOn"> This is the DateTime when the savings plan benefit started. </param>
         /// <param name="extendedStatusInfo"> Gets the ExtendedStatusInfo. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="utilization"> Savings plan utilization. </param>
         /// <param name="renewSource"> SavingsPlan Id of the SavingsPlan from which this SavingsPlan is renewed. </param>
         /// <param name="renewDestination"> SavingsPlan Id of the SavingsPlan which is purchased because of renew. </param>
         /// <param name="renewPurchaseProperties"> Gets or sets the PurchaseProperties. </param>
         /// <param name="skuName"> Gets or sets the Name. </param>
-        /// <returns> A new <see cref="BillingBenefits.BillingBenefitsSavingsPlanData"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanData BillingBenefitsSavingsPlanData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, BillingBenefitsProvisioningState? provisioningState = default, string displayProvisioningState = default, ResourceIdentifier billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, string userFriendlyAppliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? effectOn = default, DateTimeOffset? expiresOn = default, DateTimeOffset? purchaseOn = default, DateTimeOffset? benefitStartsOn = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, bool? isRenewed = default, BillingBenefitsSavingsPlanUtilization utilization = default, string renewSource = default, string renewDestination = default, BillingBenefitsPurchaseContent renewPurchaseProperties = default, string skuName = default)
+        /// <returns> A new <see cref="BillingBenefits.SavingsPlanModelData"/> instance for mocking. </returns>
+        public static SavingsPlanModelData SavingsPlanModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ProvisioningState? provisioningState = default, string displayProvisioningState = default, string billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, Term? term = default, BillingPlan? billingPlan = default, AppliedScopeType? appliedScopeType = default, string userFriendlyAppliedScopeType = default, AppliedScopeProperties appliedScopeProperties = default, Commitment commitment = default, DateTimeOffset? effectiveOn = default, DateTimeOffset? expiryOn = default, DateTimeOffset? purchaseOn = default, DateTimeOffset? benefitStartsOn = default, ExtendedStatusInfo extendedStatusInfo = default, bool? renew = default, Utilization utilization = default, string renewSource = default, string renewDestination = default, PurchaseContent renewPurchaseProperties = default, string skuName = default)
         {
-            return new BillingBenefitsSavingsPlanData(
+            return new SavingsPlanModelData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                displayName is null && provisioningState is null && displayProvisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && appliedScopeType is null && userFriendlyAppliedScopeType is null && appliedScopeProperties is null && commitment is null && effectOn is null && expiresOn is null && purchaseOn is null && benefitStartsOn is null && extendedStatusInfo is null && isRenewed is null && utilization is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null ? default : new SavingsPlanModelProperties(
+                displayName is null && provisioningState is null && displayProvisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && appliedScopeType is null && userFriendlyAppliedScopeType is null && appliedScopeProperties is null && commitment is null && effectiveOn is null && expiryOn is null && purchaseOn is null && benefitStartsOn is null && extendedStatusInfo is null && renew is null && utilization is null && renewSource is null && renewDestination is null && renewPurchaseProperties is null ? default : new SavingsPlanModelProperties(
                     displayName,
                     provisioningState,
                     displayProvisioningState,
@@ -483,12 +483,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     userFriendlyAppliedScopeType,
                     appliedScopeProperties,
                     commitment,
-                    effectOn,
-                    expiresOn,
+                    effectiveOn,
+                    expiryOn,
                     purchaseOn,
                     benefitStartsOn,
                     extendedStatusInfo,
-                    isRenewed,
+                    renew,
                     utilization,
                     renewSource,
                     renewDestination,
@@ -504,10 +504,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="subscriptionId"> Fully-qualified identifier of the subscription. </param>
         /// <param name="resourceGroupId"> Fully-qualified identifier of the resource group. </param>
         /// <param name="displayName"> Display name. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsAppliedScopeProperties"/> instance for mocking. </returns>
-        public static BillingBenefitsAppliedScopeProperties BillingBenefitsAppliedScopeProperties(Guid? tenantId = default, ResourceIdentifier managementGroupId = default, ResourceIdentifier subscriptionId = default, ResourceIdentifier resourceGroupId = default, string displayName = default)
+        /// <returns> A new <see cref="Models.AppliedScopeProperties"/> instance for mocking. </returns>
+        public static AppliedScopeProperties AppliedScopeProperties(string tenantId = default, string managementGroupId = default, string subscriptionId = default, string resourceGroupId = default, string displayName = default)
         {
-            return new BillingBenefitsAppliedScopeProperties(
+            return new AppliedScopeProperties(
                 tenantId,
                 managementGroupId,
                 subscriptionId,
@@ -520,39 +520,39 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="currencyCode"> The ISO 4217 3-letter currency code for the currency used by this purchase record. </param>
         /// <param name="amount"></param>
         /// <param name="grain"> The grain of the commitment. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsCommitment"/> instance for mocking. </returns>
-        public static BillingBenefitsCommitment BillingBenefitsCommitment(string currencyCode = default, double? amount = default, BillingBenefitsCommitmentGrain? grain = default)
+        /// <returns> A new <see cref="Models.Commitment"/> instance for mocking. </returns>
+        public static Commitment Commitment(string currencyCode = default, double? amount = default, CommitmentGrain? grain = default)
         {
-            return new BillingBenefitsCommitment(currencyCode, amount, default, grain);
+            return new Commitment(currencyCode, amount, default, grain);
         }
 
-        /// <summary> The BillingBenefitsPrice. </summary>
+        /// <summary> The Price. </summary>
         /// <param name="currencyCode"> The ISO 4217 3-letter currency code for the currency used by this purchase record. </param>
         /// <param name="amount"></param>
-        /// <returns> A new <see cref="Models.BillingBenefitsPrice"/> instance for mocking. </returns>
-        public static BillingBenefitsPrice BillingBenefitsPrice(string currencyCode = default, double? amount = default)
+        /// <returns> A new <see cref="Models.Price"/> instance for mocking. </returns>
+        public static Price Price(string currencyCode = default, double? amount = default)
         {
-            return new BillingBenefitsPrice(currencyCode, amount, default);
+            return new Price(currencyCode, amount, default);
         }
 
-        /// <summary> The BillingBenefitsExtendedStatusInfo. </summary>
+        /// <summary> The ExtendedStatusInfo. </summary>
         /// <param name="statusCode"> Status code providing additional information. </param>
         /// <param name="message"> The message giving detailed information about the status code. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsExtendedStatusInfo"/> instance for mocking. </returns>
-        public static BillingBenefitsExtendedStatusInfo BillingBenefitsExtendedStatusInfo(string statusCode = default, string message = default)
+        /// <returns> A new <see cref="Models.ExtendedStatusInfo"/> instance for mocking. </returns>
+        public static ExtendedStatusInfo ExtendedStatusInfo(string statusCode = default, string message = default)
         {
-            return new BillingBenefitsExtendedStatusInfo(statusCode, message, default);
+            return new ExtendedStatusInfo(statusCode, message, default);
         }
 
         /// <summary> Savings plan utilization. </summary>
         /// <param name="trend"> The number of days trend for a savings plan. </param>
         /// <param name="aggregates"> The array of aggregates of a savings plan's utilization. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsSavingsPlanUtilization"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanUtilization BillingBenefitsSavingsPlanUtilization(string trend = default, IEnumerable<BillingBenefitsSavingsPlanUtilizationAggregate> aggregates = default)
+        /// <returns> A new <see cref="Models.Utilization"/> instance for mocking. </returns>
+        public static Utilization Utilization(string trend = default, IEnumerable<UtilizationAggregates> aggregates = default)
         {
-            aggregates ??= new ChangeTrackingList<BillingBenefitsSavingsPlanUtilizationAggregate>();
+            aggregates ??= new ChangeTrackingList<UtilizationAggregates>();
 
-            return new BillingBenefitsSavingsPlanUtilization(trend, (aggregates ?? new ChangeTrackingList<BillingBenefitsSavingsPlanUtilizationAggregate>()).ToList(), default);
+            return new Utilization(trend, (aggregates ?? new ChangeTrackingList<UtilizationAggregates>()).ToList(), default);
         }
 
         /// <summary> The aggregate values of savings plan utilization. </summary>
@@ -560,10 +560,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="grainUnit"> The grain unit of the aggregate. </param>
         /// <param name="value"> The aggregate value. </param>
         /// <param name="valueUnit"> The aggregate value unit. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsSavingsPlanUtilizationAggregate"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanUtilizationAggregate BillingBenefitsSavingsPlanUtilizationAggregate(float? grain = default, string grainUnit = default, float? value = default, string valueUnit = default)
+        /// <returns> A new <see cref="Models.UtilizationAggregates"/> instance for mocking. </returns>
+        public static UtilizationAggregates UtilizationAggregates(float? grain = default, string grainUnit = default, float? value = default, string valueUnit = default)
         {
-            return new BillingBenefitsSavingsPlanUtilizationAggregate(grain, grainUnit, value, valueUnit, default);
+            return new UtilizationAggregates(grain, grainUnit, value, valueUnit, default);
         }
 
         /// <param name="skuName"> Gets or sets the Name. </param>
@@ -573,23 +573,76 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="billingPlan"> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </param>
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="commitment"> Commitment towards the benefit. </param>
-        /// <param name="effectOn"> DateTime of the savings plan starts providing benefit from. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="effectiveOn"> DateTime of the savings plan starts providing benefit from. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsPurchaseContent"/> instance for mocking. </returns>
-        public static BillingBenefitsPurchaseContent BillingBenefitsPurchaseContent(string skuName = default, string displayName = default, ResourceIdentifier billingScopeId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? effectOn = default, bool? isRenewed = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default)
+        /// <returns> A new <see cref="Models.PurchaseContent"/> instance for mocking. </returns>
+        public static PurchaseContent PurchaseContent(string skuName = default, string displayName = default, string billingScopeId = default, Term? term = default, BillingPlan? billingPlan = default, AppliedScopeType? appliedScopeType = default, Commitment commitment = default, DateTimeOffset? effectiveOn = default, bool? renew = default, AppliedScopeProperties appliedScopeProperties = default)
         {
-            return new BillingBenefitsPurchaseContent(skuName is null ? default : new ResourceSku(skuName, default), displayName is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && commitment is null && effectOn is null && isRenewed is null && appliedScopeProperties is null ? default : new PurchaseRequestProperties(
+            return new PurchaseContent(skuName is null ? default : new ResourceSku(skuName, default), displayName is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && commitment is null && effectiveOn is null && renew is null && appliedScopeProperties is null ? default : new PurchaseRequestProperties(
                 displayName,
                 billingScopeId,
                 term,
                 billingPlan,
                 appliedScopeType,
                 commitment,
-                effectOn,
-                isRenewed,
+                effectiveOn,
+                renew,
                 appliedScopeProperties,
                 default), default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
+        /// <param name="status"> Represents the current status of the MACC. </param>
+        /// <param name="entityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="displayName"> Display name. </param>
+        /// <param name="productCode"> Represents catalog UPN. </param>
+        /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="commitment"> Commitment towards the benefit. </param>
+        /// <param name="startsOn"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>
+        /// <param name="endsOn"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>
+        /// <param name="systemId"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>
+        /// <param name="automaticShortfall"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>
+        /// <param name="automaticShortfallSuppressReason"> Optional field to record suppression reason for automatic shortfall. </param>
+        /// <param name="shortfall"> MACC shortfall. </param>
+        /// <param name="milestones"> List of milestones associated with this MACC. </param>
+        /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="allowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <returns> A new <see cref="BillingBenefits.ContributorData"/> instance for mocking. </returns>
+        public static ContributorData ContributorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, Commitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? allowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default)
+        {
+            return new ContributorData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && allowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
+                    provisioningState,
+                    status,
+                    entityType.GetValueOrDefault(),
+                    displayName,
+                    productCode,
+                    billingAccountResourceId,
+                    commitment,
+                    startsOn,
+                    endsOn,
+                    systemId,
+                    automaticShortfall,
+                    automaticShortfallSuppressReason,
+                    shortfall,
+                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),
+                    resourceId,
+                    allowContributors,
+                    primaryResourceId,
+                    primaryBillingAccountResourceId,
+                    default),
+                default);
         }
 
         /// <summary> Optional field to record suppression reason for automatic shortfall. </summary>
@@ -610,7 +663,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="balanceVersion"> Points to BalanceVersion document that indicates the remaining commitment balance when the credit was created. </param>
         /// <param name="systemId"> This is an identifier of the shortfall which will not change for its lifetime. </param>
         /// <returns> A new <see cref="Models.Shortfall"/> instance for mocking. </returns>
-        public static Shortfall Shortfall(string productCode = default, BillingBenefitsCommitment charge = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, float? balanceVersion = default, string systemId = default)
+        public static Shortfall Shortfall(string productCode = default, Commitment charge = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, float? balanceVersion = default, string systemId = default)
         {
             return new Shortfall(
                 productCode,
@@ -632,7 +685,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="status"> Represents the current status of the Milestone. </param>
         /// <param name="shortfall"> Details of the shortfall associated with this milestone. </param>
         /// <returns> A new <see cref="Models.MaccMilestone"/> instance for mocking. </returns>
-        public static MaccMilestone MaccMilestone(string milestoneId = default, BillingBenefitsPrice commitment = default, DateTimeOffset? endsOn = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, MaccMilestoneStatus? status = default, Shortfall shortfall = default)
+        public static MaccMilestone MaccMilestone(string milestoneId = default, Price commitment = default, DateTimeOffset? endsOn = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, MaccMilestoneStatus? status = default, Shortfall shortfall = default)
         {
             return new MaccMilestone(
                 milestoneId,
@@ -672,7 +725,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.CreditData"/> instance for mocking. </returns>
-        public static CreditData CreditData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, BillingBenefitsProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static CreditData CreditData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, Commitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, ProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default, string managedBy = default, string kind = default, string eTag = default, ResourceManager.Models.ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -732,7 +785,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="endsOn"> End DateTime in UTC. </param>
         /// <param name="dimensions"> Key-value pairs for additional parameters and metadata. </param>
         /// <returns> A new <see cref="Models.CreditBreakdownItem"/> instance for mocking. </returns>
-        public static CreditBreakdownItem CreditBreakdownItem(BillingBenefitsCommitment allocation = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<CreditDimension> dimensions = default)
+        public static CreditBreakdownItem CreditBreakdownItem(Commitment allocation = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, IEnumerable<CreditDimension> dimensions = default)
         {
             dimensions ??= new ChangeTrackingList<CreditDimension>();
 
@@ -753,7 +806,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="endsOn"> End DateTime in UTC. </param>
         /// <param name="breakdown"> Credit line-items/milestones/no-charge services breakdown. Entire breakdown will be replaced in a PATCH operation. </param>
         /// <returns> A new <see cref="Models.CreditPatch"/> instance for mocking. </returns>
-        public static CreditPatch CreditPatch(IDictionary<string, string> tags = default, BillingBenefitsCommitment credit = default, DateTimeOffset? endsOn = default, IEnumerable<CreditBreakdownItem> breakdown = default)
+        public static CreditPatch CreditPatch(IDictionary<string, string> tags = default, Commitment credit = default, DateTimeOffset? endsOn = default, IEnumerable<CreditBreakdownItem> breakdown = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -775,7 +828,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.ConditionalCreditData"/> instance for mocking. </returns>
-        public static ConditionalCreditData ConditionalCreditData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, BillingBenefitsConditionalCreditProperties properties = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static ConditionalCreditData ConditionalCreditData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ConditionalCreditProperties properties = default, string managedBy = default, string kind = default, string eTag = default, ResourceManager.Models.ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -810,10 +863,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="productCode"> Product code for the conditional credit. </param>
         /// <param name="benefitResourceId"> Fully-qualified identifier of the benefit under applicable benefit list. </param>
         /// <param name="resourceId"> Fully-qualified resource identifier of the resource. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/{benefitType}/{benefitName}. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsConditionalCreditProperties"/> instance for mocking. </returns>
-        public static BillingBenefitsConditionalCreditProperties BillingBenefitsConditionalCreditProperties(string entityType = default, string displayName = default, ResourceIdentifier billingAccountResourceId = default, ConditionalCreditsProvisioningState? provisioningState = default, ConditionalCreditStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string productCode = default, ResourceIdentifier benefitResourceId = default, ResourceIdentifier resourceId = default)
+        /// <returns> A new <see cref="Models.ConditionalCreditProperties"/> instance for mocking. </returns>
+        public static ConditionalCreditProperties ConditionalCreditProperties(string entityType = default, string displayName = default, ResourceIdentifier billingAccountResourceId = default, ConditionalCreditsProvisioningState? provisioningState = default, ConditionalCreditStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string productCode = default, ResourceIdentifier benefitResourceId = default, ResourceIdentifier resourceId = default)
         {
-            return new UnknownBillingBenefitsConditionalCreditProperties(
+            return new UnknownConditionalCreditProperties(
                 entityType is null ? default : new ConditionalCreditEntityType(entityType),
                 displayName,
                 billingAccountResourceId,
@@ -872,7 +925,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="spendTarget"> Spend target for this milestone. </param>
         /// <param name="award"> Award details for this milestone (only present for primary conditional credits). </param>
         /// <returns> A new <see cref="Models.ContributorConditionalCreditMilestone"/> instance for mocking. </returns>
-        public static ContributorConditionalCreditMilestone ContributorConditionalCreditMilestone(string milestoneId = default, string name = default, MilestoneStatus? status = default, DateTimeOffset? endsOn = default, BillingBenefitsPrice spendTarget = default, Award award = default)
+        public static ContributorConditionalCreditMilestone ContributorConditionalCreditMilestone(string milestoneId = default, string name = default, MilestoneStatus? status = default, DateTimeOffset? endsOn = default, Price spendTarget = default, Award award = default)
         {
             return new ContributorConditionalCreditMilestone(
                 milestoneId,
@@ -892,7 +945,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="spendTarget"> Spend target for this milestone. </param>
         /// <param name="award"> Award details for this milestone (only present for primary conditional credits). </param>
         /// <returns> A new <see cref="Models.ConditionalCreditMilestoneBase"/> instance for mocking. </returns>
-        public static ConditionalCreditMilestoneBase ConditionalCreditMilestoneBase(string milestoneId = default, string name = default, MilestoneStatus? status = default, DateTimeOffset? endsOn = default, BillingBenefitsPrice spendTarget = default, Award award = default)
+        public static ConditionalCreditMilestoneBase ConditionalCreditMilestoneBase(string milestoneId = default, string name = default, MilestoneStatus? status = default, DateTimeOffset? endsOn = default, Price spendTarget = default, Award award = default)
         {
             return new ConditionalCreditMilestoneBase(
                 milestoneId,
@@ -913,7 +966,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="balanceVersion"> Points to BalanceVersion document that indicates the remaining commitment balance when the credit was created. </param>
         /// <param name="duration"> Duration for which the benefit is active. Will be in format P{int}M or P{int}Y. Any values representing up to 12 years are valid. Upper limit examples: P144M, P12Y. </param>
         /// <returns> A new <see cref="Models.Award"/> instance for mocking. </returns>
-        public static Award Award(BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, string systemId = default, float? balanceVersion = default, BillingBenefitsTerm? duration = default)
+        public static Award Award(Commitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, string systemId = default, float? balanceVersion = default, Term? duration = default)
         {
             return new Award(
                 credit,
@@ -969,7 +1022,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="spendTarget"> Spend target for this milestone. </param>
         /// <param name="award"> Award details for this milestone (only present for primary conditional credits). </param>
         /// <returns> A new <see cref="Models.ConditionalCreditMilestone"/> instance for mocking. </returns>
-        public static ConditionalCreditMilestone ConditionalCreditMilestone(string milestoneId = default, string name = default, MilestoneStatus? status = default, DateTimeOffset? endsOn = default, BillingBenefitsPrice spendTarget = default, Award award = default)
+        public static ConditionalCreditMilestone ConditionalCreditMilestone(string milestoneId = default, string name = default, MilestoneStatus? status = default, DateTimeOffset? endsOn = default, Price spendTarget = default, Award award = default)
         {
             return new ConditionalCreditMilestone(
                 milestoneId,
@@ -1038,9 +1091,80 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 default);
         }
 
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="location"> The geo-location where the resource lives. </param>
+        /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
+        /// <param name="status"> Represents the current status of the MACC. </param>
+        /// <param name="entityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="displayName"> Display name. </param>
+        /// <param name="productCode"> Represents catalog UPN. </param>
+        /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="commitment"> Commitment towards the benefit. </param>
+        /// <param name="startsOn"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>
+        /// <param name="endsOn"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>
+        /// <param name="systemId"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>
+        /// <param name="automaticShortfall"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>
+        /// <param name="automaticShortfallSuppressReason"> Optional field to record suppression reason for automatic shortfall. </param>
+        /// <param name="shortfall"> MACC shortfall. </param>
+        /// <param name="milestones"> List of milestones associated with this MACC. </param>
+        /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="allowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="managedBy"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>
+        /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
+        /// <param name="eTag"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>
+        /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
+        /// <param name="sku"> The resource model definition representing SKU. </param>
+        /// <param name="plan"> Plan for the resource. </param>
+        /// <returns> A new <see cref="BillingBenefits.MaccData"/> instance for mocking. </returns>
+        public static MaccData MaccData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, Commitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? allowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default, string managedBy = default, string kind = default, string eTag = default, ResourceManager.Models.ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new MaccData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                location,
+                provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && allowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
+                    provisioningState,
+                    status,
+                    entityType.GetValueOrDefault(),
+                    displayName,
+                    productCode,
+                    billingAccountResourceId,
+                    commitment,
+                    startsOn,
+                    endsOn,
+                    systemId,
+                    automaticShortfall,
+                    automaticShortfallSuppressReason,
+                    shortfall,
+                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),
+                    resourceId,
+                    allowContributors,
+                    primaryResourceId,
+                    primaryBillingAccountResourceId,
+                    default),
+                managedBy,
+                kind,
+                eTag,
+                identity,
+                sku,
+                plan,
+                default);
+        }
+
         /// <param name="commitment"> Commitment towards the benefit. </param>
         /// <param name="endsOn"> End DateTime in UTC. </param>
-        /// <param name="isAllowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="allowContributors"> Setting this to true means multi-entity. </param>
         /// <param name="automaticShortfall"> Represents the enablement status of a feature or settings. </param>
         /// <param name="automaticShortfallSuppressReason"> Optional field to record suppression reason for automatic shortfall. </param>
         /// <param name="displayName"> Display name. </param>
@@ -1050,14 +1174,14 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.MaccPatch"/> instance for mocking. </returns>
-        public static MaccPatch MaccPatch(BillingBenefitsCommitment commitment = default, DateTimeOffset? endsOn = default, bool? isAllowContributors = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, string displayName = default, MaccMilestoneStatus? status = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default, IDictionary<string, string> tags = default)
+        public static MaccPatch MaccPatch(Commitment commitment = default, DateTimeOffset? endsOn = default, bool? allowContributors = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, string displayName = default, MaccMilestoneStatus? status = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new MaccPatch(commitment is null && endsOn is null && isAllowContributors is null && automaticShortfall is null && automaticShortfallSuppressReason is null && displayName is null && status is null && milestones is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccPatchRequestProperties(
+            return new MaccPatch(commitment is null && endsOn is null && allowContributors is null && automaticShortfall is null && automaticShortfallSuppressReason is null && displayName is null && status is null && milestones is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccPatchRequestProperties(
                 commitment,
                 endsOn,
-                isAllowContributors,
+                allowContributors,
                 automaticShortfall,
                 automaticShortfallSuppressReason,
                 displayName,
@@ -1076,7 +1200,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="balanceVersion"> Points to BalanceVersion document that indicates the remaining commitment balance when the credit was created. </param>
         /// <param name="systemId"> This is an identifier of the shortfall which will not change for its lifetime. </param>
         /// <returns> A new <see cref="Models.ChargeShortfallContent"/> instance for mocking. </returns>
-        public static ChargeShortfallContent ChargeShortfallContent(string productCode = default, BillingBenefitsCommitment charge = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, float? balanceVersion = default, string systemId = default)
+        public static ChargeShortfallContent ChargeShortfallContent(string productCode = default, Commitment charge = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, ResourceIdentifier resourceId = default, float? balanceVersion = default, string systemId = default)
         {
             return new ChargeShortfallContent(productCode is null && charge is null && startsOn is null && endsOn is null && resourceId is null && balanceVersion is null && systemId is null ? default : new Shortfall(
                 productCode,
@@ -1101,21 +1225,21 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="billingAccountId"> Fully-qualified identifier of the billing account where the benefit is applied. Present only for Enterprise Agreement customers. </param>
         /// <param name="term"> Represent benefit term in ISO 8601 format. </param>
         /// <param name="billingPlan"> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </param>
-        /// <param name="expiresOn"> Expiry date time. </param>
+        /// <param name="expiryOn"> Expiry date time. </param>
         /// <param name="benefitStartsOn"> This is the DateTime when the savings plan benefit started. </param>
         /// <param name="planInformation"> Information describing the type of billing plan for this savings plan. </param>
         /// <param name="savingsPlans"> Gets the SavingsPlans. </param>
         /// <param name="extendedStatusInfo"> Gets the ExtendedStatusInfo. </param>
         /// <param name="skuName"> Gets or sets the Name. </param>
-        /// <returns> A new <see cref="BillingBenefits.BillingBenefitsSavingsPlanOrderData"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanOrderData BillingBenefitsSavingsPlanOrderData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, DateTimeOffset? expiresOn = default, DateTimeOffset? benefitStartsOn = default, BillingPlanInformation planInformation = default, IEnumerable<string> savingsPlans = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, string skuName = default)
+        /// <returns> A new <see cref="BillingBenefits.SavingsPlanOrderModelData"/> instance for mocking. </returns>
+        public static SavingsPlanOrderModelData SavingsPlanOrderModelData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ProvisioningState? provisioningState = default, string billingScopeId = default, ResourceIdentifier billingProfileId = default, ResourceIdentifier customerId = default, ResourceIdentifier billingAccountId = default, Term? term = default, BillingPlan? billingPlan = default, DateTimeOffset? expiryOn = default, DateTimeOffset? benefitStartsOn = default, BillingPlanInformation planInformation = default, IEnumerable<string> savingsPlans = default, ExtendedStatusInfo extendedStatusInfo = default, string skuName = default)
         {
-            return new BillingBenefitsSavingsPlanOrderData(
+            return new SavingsPlanOrderModelData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiresOn is null && benefitStartsOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null ? default : new SavingsPlanOrderModelProperties(
+                displayName is null && provisioningState is null && billingScopeId is null && billingProfileId is null && customerId is null && billingAccountId is null && term is null && billingPlan is null && expiryOn is null && benefitStartsOn is null && planInformation is null && savingsPlans is null && extendedStatusInfo is null ? default : new SavingsPlanOrderModelProperties(
                     displayName,
                     provisioningState,
                     billingScopeId,
@@ -1124,7 +1248,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     billingAccountId,
                     term,
                     billingPlan,
-                    expiresOn,
+                    expiryOn,
                     benefitStartsOn,
                     planInformation,
                     (savingsPlans ?? new ChangeTrackingList<string>()).ToList(),
@@ -1140,27 +1264,27 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="nextPaymentDueOn"> For recurring billing plans, indicates the date when next payment will be processed. Null when total is paid off. </param>
         /// <param name="transactions"></param>
         /// <returns> A new <see cref="Models.BillingPlanInformation"/> instance for mocking. </returns>
-        public static BillingPlanInformation BillingPlanInformation(BillingBenefitsPrice pricingCurrencyTotal = default, DateTimeOffset? startsOn = default, DateTimeOffset? nextPaymentDueOn = default, IEnumerable<SavingsPlanOrderPaymentDetail> transactions = default)
+        public static BillingPlanInformation BillingPlanInformation(Price pricingCurrencyTotal = default, DateTimeOffset? startsOn = default, DateTimeOffset? nextPaymentDueOn = default, IEnumerable<PaymentDetail> transactions = default)
         {
-            transactions ??= new ChangeTrackingList<SavingsPlanOrderPaymentDetail>();
+            transactions ??= new ChangeTrackingList<PaymentDetail>();
 
-            return new BillingPlanInformation(pricingCurrencyTotal, startsOn, nextPaymentDueOn, (transactions ?? new ChangeTrackingList<SavingsPlanOrderPaymentDetail>()).ToList(), default);
+            return new BillingPlanInformation(pricingCurrencyTotal, startsOn, nextPaymentDueOn, (transactions ?? new ChangeTrackingList<PaymentDetail>()).ToList(), default);
         }
 
         /// <summary> Information about payment related to a savings plan order. </summary>
         /// <param name="dueOn"> Date when the payment needs to be done. </param>
-        /// <param name="payOn"> Date when the transaction is completed. Is null when it is scheduled. </param>
+        /// <param name="paymentOn"> Date when the transaction is completed. Is null when it is scheduled. </param>
         /// <param name="pricingCurrencyTotal"> Amount in pricing currency. Tax not included. </param>
         /// <param name="billingCurrencyTotal"> Amount charged in Billing currency. Tax not included. Is null for future payments. </param>
         /// <param name="status"> Describes whether the payment is completed, failed, cancelled or scheduled in the future. </param>
         /// <param name="extendedStatusInfo"></param>
         /// <param name="billingAccount"> Billing account. </param>
-        /// <returns> A new <see cref="Models.SavingsPlanOrderPaymentDetail"/> instance for mocking. </returns>
-        public static SavingsPlanOrderPaymentDetail SavingsPlanOrderPaymentDetail(DateTimeOffset? dueOn = default, DateTimeOffset? payOn = default, BillingBenefitsPrice pricingCurrencyTotal = default, BillingBenefitsPrice billingCurrencyTotal = default, BillingBenefitsPaymentStatus? status = default, BillingBenefitsExtendedStatusInfo extendedStatusInfo = default, string billingAccount = default)
+        /// <returns> A new <see cref="Models.PaymentDetail"/> instance for mocking. </returns>
+        public static PaymentDetail PaymentDetail(DateTimeOffset? dueOn = default, DateTimeOffset? paymentOn = default, Price pricingCurrencyTotal = default, Price billingCurrencyTotal = default, PaymentStatus? status = default, ExtendedStatusInfo extendedStatusInfo = default, string billingAccount = default)
         {
-            return new SavingsPlanOrderPaymentDetail(
+            return new PaymentDetail(
                 dueOn,
-                payOn,
+                paymentOn,
                 pricingCurrencyTotal,
                 billingCurrencyTotal,
                 status,
@@ -1174,33 +1298,33 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="principalId"> Principal Id. </param>
         /// <param name="roleDefinitionId"> Role definition id. </param>
         /// <param name="scope"> Scope of the role assignment entity. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsRoleAssignmentEntity"/> instance for mocking. </returns>
-        public static BillingBenefitsRoleAssignmentEntity BillingBenefitsRoleAssignmentEntity(ResourceIdentifier id = default, string name = default, string principalId = default, ResourceIdentifier roleDefinitionId = default, ResourceIdentifier scope = default)
+        /// <returns> A new <see cref="Models.RoleAssignmentEntity"/> instance for mocking. </returns>
+        public static RoleAssignmentEntity RoleAssignmentEntity(string id = default, string name = default, string principalId = default, string roleDefinitionId = default, string scope = default)
         {
-            return new BillingBenefitsRoleAssignmentEntity(id, name, principalId is null && roleDefinitionId is null && scope is null ? default : new RoleAssignmentEntityProperties(principalId, roleDefinitionId, scope, default), default);
+            return new RoleAssignmentEntity(id, name, principalId is null && roleDefinitionId is null && scope is null ? default : new RoleAssignmentEntityProperties(principalId, roleDefinitionId, scope, default), default);
         }
 
         /// <summary> Savings plan patch request. </summary>
         /// <param name="properties"> Savings plan patch request. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsSavingsPlanPatch"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanPatch BillingBenefitsSavingsPlanPatch(BillingBenefitsSavingsPlanPatchProperties properties = default)
+        /// <returns> A new <see cref="Models.SavingsPlanModelPatch"/> instance for mocking. </returns>
+        public static SavingsPlanModelPatch SavingsPlanModelPatch(SavingsPlanUpdateRequestProperties properties = default)
         {
-            return new BillingBenefitsSavingsPlanPatch(properties, default);
+            return new SavingsPlanModelPatch(properties, default);
         }
 
         /// <param name="displayName"> Display name. </param>
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="renewPurchaseProperties"> Gets or sets the PurchaseProperties. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsSavingsPlanPatchProperties"/> instance for mocking. </returns>
-        public static BillingBenefitsSavingsPlanPatchProperties BillingBenefitsSavingsPlanPatchProperties(string displayName = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, bool? isRenewed = default, BillingBenefitsPurchaseContent renewPurchaseProperties = default)
+        /// <returns> A new <see cref="Models.SavingsPlanUpdateRequestProperties"/> instance for mocking. </returns>
+        public static SavingsPlanUpdateRequestProperties SavingsPlanUpdateRequestProperties(string displayName = default, AppliedScopeType? appliedScopeType = default, AppliedScopeProperties appliedScopeProperties = default, bool? renew = default, PurchaseContent renewPurchaseProperties = default)
         {
-            return new BillingBenefitsSavingsPlanPatchProperties(
+            return new SavingsPlanUpdateRequestProperties(
                 displayName,
                 appliedScopeType,
                 appliedScopeProperties,
-                isRenewed,
+                renew,
                 renewPurchaseProperties is null ? default : new RenewProperties(renewPurchaseProperties, default),
                 default);
         }
@@ -1208,32 +1332,32 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> The SavingsPlanUpdateValidateContent. </summary>
         /// <param name="benefits"></param>
         /// <returns> A new <see cref="Models.SavingsPlanUpdateValidateContent"/> instance for mocking. </returns>
-        public static SavingsPlanUpdateValidateContent SavingsPlanUpdateValidateContent(IEnumerable<BillingBenefitsSavingsPlanPatchProperties> benefits = default)
+        public static SavingsPlanUpdateValidateContent SavingsPlanUpdateValidateContent(IEnumerable<SavingsPlanUpdateRequestProperties> benefits = default)
         {
-            benefits ??= new ChangeTrackingList<BillingBenefitsSavingsPlanPatchProperties>();
+            benefits ??= new ChangeTrackingList<SavingsPlanUpdateRequestProperties>();
 
-            return new SavingsPlanUpdateValidateContent((benefits ?? new ChangeTrackingList<BillingBenefitsSavingsPlanPatchProperties>()).ToList(), default);
+            return new SavingsPlanUpdateValidateContent((benefits ?? new ChangeTrackingList<SavingsPlanUpdateRequestProperties>()).ToList(), default);
         }
 
         /// <summary> The SavingsPlanValidateResult. </summary>
         /// <param name="benefits"></param>
         /// <param name="nextLink"> Url to get the next page. </param>
         /// <returns> A new <see cref="Models.SavingsPlanValidateResult"/> instance for mocking. </returns>
-        public static SavingsPlanValidateResult SavingsPlanValidateResult(IEnumerable<SavingsPlanValidationDetail> benefits = default, string nextLink = default)
+        public static SavingsPlanValidateResult SavingsPlanValidateResult(IEnumerable<SavingsPlanValidResponseProperty> benefits = default, string nextLink = default)
         {
-            benefits ??= new ChangeTrackingList<SavingsPlanValidationDetail>();
+            benefits ??= new ChangeTrackingList<SavingsPlanValidResponseProperty>();
 
-            return new SavingsPlanValidateResult((benefits ?? new ChangeTrackingList<SavingsPlanValidationDetail>()).ToList(), nextLink, default);
+            return new SavingsPlanValidateResult((benefits ?? new ChangeTrackingList<SavingsPlanValidResponseProperty>()).ToList(), nextLink, default);
         }
 
         /// <summary> Benefit scope response property. </summary>
-        /// <param name="isValid"> Indicates if the provided input was valid. </param>
+        /// <param name="valid"> Indicates if the provided input was valid. </param>
         /// <param name="reasonCode"> Failure reason code if the provided input was invalid. </param>
         /// <param name="reason"> Failure reason if the provided input was invalid. </param>
-        /// <returns> A new <see cref="Models.SavingsPlanValidationDetail"/> instance for mocking. </returns>
-        public static SavingsPlanValidationDetail SavingsPlanValidationDetail(bool? isValid = default, string reasonCode = default, string reason = default)
+        /// <returns> A new <see cref="Models.SavingsPlanValidResponseProperty"/> instance for mocking. </returns>
+        public static SavingsPlanValidResponseProperty SavingsPlanValidResponseProperty(bool? valid = default, string reasonCode = default, string reason = default)
         {
-            return new SavingsPlanValidationDetail(isValid, reasonCode, reason, default);
+            return new SavingsPlanValidResponseProperty(valid, reasonCode, reason, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1249,21 +1373,21 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="quantity"> Total Quantity of the SKUs purchased in the Reservation. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="reservedResourceType"> The type of the resource that is being reserved. </param>
         /// <param name="reviewOn"> This is the date-time when the Reservation needs to be reviewed. </param>
         /// <param name="reservedResourceInstanceFlexibility"> Turning this on will apply the reservation discount to other VMs in the same VM size group. </param>
         /// <param name="skuName"> Gets or sets the Name. </param>
         /// <param name="location"> The Azure Region where the reserved resource lives. </param>
-        /// <returns> A new <see cref="BillingBenefits.BillingBenefitsReservationOrderAliasData"/> instance for mocking. </returns>
-        public static BillingBenefitsReservationOrderAliasData BillingBenefitsReservationOrderAliasData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ResourceIdentifier reservationOrderId = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, int? quantity = default, bool? isRenewed = default, BillingBenefitsReservedResourceType? reservedResourceType = default, DateTimeOffset? reviewOn = default, BillingBenefitsInstanceFlexibility? reservedResourceInstanceFlexibility = default, string skuName = default, AzureLocation? location = default)
+        /// <returns> A new <see cref="BillingBenefits.ReservationOrderAliasResultData"/> instance for mocking. </returns>
+        public static ReservationOrderAliasResultData ReservationOrderAliasResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string reservationOrderId = default, ProvisioningState? provisioningState = default, string billingScopeId = default, Term? term = default, BillingPlan? billingPlan = default, AppliedScopeType? appliedScopeType = default, AppliedScopeProperties appliedScopeProperties = default, int? quantity = default, bool? renew = default, ReservedResourceType? reservedResourceType = default, DateTimeOffset? reviewOn = default, InstanceFlexibility? reservedResourceInstanceFlexibility = default, string skuName = default, string location = default)
         {
-            return new BillingBenefitsReservationOrderAliasData(
+            return new ReservationOrderAliasResultData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                displayName is null && reservationOrderId is null && provisioningState is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && quantity is null && isRenewed is null && reservedResourceType is null && reviewOn is null && reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponseProperties(
+                displayName is null && reservationOrderId is null && provisioningState is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && quantity is null && renew is null && reservedResourceType is null && reviewOn is null && reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponseProperties(
                     displayName,
                     reservationOrderId,
                     provisioningState,
@@ -1273,7 +1397,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     appliedScopeType,
                     appliedScopeProperties,
                     quantity,
-                    isRenewed,
+                    renew,
                     reservedResourceType,
                     reviewOn,
                     reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasResponsePropertiesReservedResourceProperties(reservedResourceInstanceFlexibility, default),
@@ -1296,21 +1420,21 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="quantity"> Total Quantity of the SKUs purchased in the Reservation. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="reservedResourceType"> The type of the resource that is being reserved. </param>
         /// <param name="reviewOn"> This is the date-time when the Azure Hybrid Benefit needs to be reviewed. </param>
         /// <param name="reservedResourceInstanceFlexibility"> Turning this on will apply the reservation discount to other VMs in the same VM size group. </param>
-        /// <returns> A new <see cref="Models.BillingBenefitsReservationOrderAliasCreateOrUpdateContent"/> instance for mocking. </returns>
-        public static BillingBenefitsReservationOrderAliasCreateOrUpdateContent BillingBenefitsReservationOrderAliasCreateOrUpdateContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string skuName = default, AzureLocation? location = default, string displayName = default, ResourceIdentifier billingScopeId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, int? quantity = default, bool? isRenewed = default, BillingBenefitsReservedResourceType? reservedResourceType = default, DateTimeOffset? reviewOn = default, BillingBenefitsInstanceFlexibility? reservedResourceInstanceFlexibility = default)
+        /// <returns> A new <see cref="Models.ReservationOrderAliasContent"/> instance for mocking. </returns>
+        public static ReservationOrderAliasContent ReservationOrderAliasContent(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string skuName = default, string location = default, string displayName = default, string billingScopeId = default, Term? term = default, BillingPlan? billingPlan = default, AppliedScopeType? appliedScopeType = default, AppliedScopeProperties appliedScopeProperties = default, int? quantity = default, bool? renew = default, ReservedResourceType? reservedResourceType = default, DateTimeOffset? reviewOn = default, InstanceFlexibility? reservedResourceInstanceFlexibility = default)
         {
-            return new BillingBenefitsReservationOrderAliasCreateOrUpdateContent(
+            return new ReservationOrderAliasContent(
                 id,
                 name,
                 resourceType,
                 systemData,
                 skuName is null ? default : new ResourceSku(skuName, default),
                 location,
-                displayName is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && quantity is null && isRenewed is null && reservedResourceType is null && reviewOn is null && reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasRequestProperties(
+                displayName is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && quantity is null && renew is null && reservedResourceType is null && reviewOn is null && reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasRequestProperties(
                     displayName,
                     billingScopeId,
                     term,
@@ -1318,7 +1442,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     appliedScopeType,
                     appliedScopeProperties,
                     quantity,
-                    isRenewed,
+                    renew,
                     reservedResourceType,
                     reviewOn,
                     reservedResourceInstanceFlexibility is null ? default : new ReservationOrderAliasRequestPropertiesReservedResourceProperties(reservedResourceInstanceFlexibility, default),
@@ -1360,7 +1484,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Conditional Credits validate model. </summary>
         /// <param name="properties"> Conditional Credits validate properties. </param>
         /// <returns> A new <see cref="Models.ConditionalCreditsValidateModel"/> instance for mocking. </returns>
-        public static ConditionalCreditsValidateModel ConditionalCreditsValidateModel(BillingBenefitsConditionalCreditProperties properties = default)
+        public static ConditionalCreditsValidateModel ConditionalCreditsValidateModel(ConditionalCreditProperties properties = default)
         {
             return new ConditionalCreditsValidateModel(BenefitType.ConditionalCredits, default, properties);
         }
@@ -1392,7 +1516,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="customerId"> Fully-qualified identifier of the customer where the savings plan is applied. Present only for Partner-led customers. Format is /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <param name="resourceId"> Fully-qualified resource identifier of the resource. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/{benefitType}/{benefitName}. </param>
         /// <returns> A new <see cref="Models.CreditsValidateModel"/> instance for mocking. </returns>
-        public static CreditsValidateModel CreditsValidateModel(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, BillingBenefitsCommitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, BillingBenefitsProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default)
+        public static CreditsValidateModel CreditsValidateModel(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation? location = default, string managedBy = default, string kind = default, string eTag = default, ResourceManager.Models.ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default, CreditStatus? status = default, string productCode = default, CreditReason reason = default, Commitment credit = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, CreditPolicies policies = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, IEnumerable<CreditBreakdownItem> breakdown = default, ProvisioningState? provisioningState = default, string systemId = default, string customerId = default, ResourceIdentifier resourceId = default)
         {
             return new CreditsValidateModel(BenefitType.Credits, default, id is null && name is null && resourceType is null && systemData is null && tags is null && location is null && status is null && productCode is null && reason is null && credit is null && startsOn is null && endsOn is null && policies is null && billingAccountResourceId is null && billingProfileResourceId is null && breakdown is null && provisioningState is null && systemId is null && customerId is null && resourceId is null && managedBy is null && kind is null && eTag is null && identity is null && sku is null && plan is null ? default : new CreditData(
                 id,
@@ -1428,7 +1552,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
 
         /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
         /// <param name="status"> Represents the current status of the MACC. </param>
-        /// <param name="maccEntityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="entityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
         /// <param name="displayName"> Display name. </param>
         /// <param name="productCode"> Represents catalog UPN. </param>
         /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
@@ -1441,16 +1565,16 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="shortfall"> MACC shortfall. </param>
         /// <param name="milestones"> List of milestones associated with this MACC. </param>
         /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
-        /// <param name="isAllowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="allowContributors"> Setting this to true means multi-entity. </param>
         /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
         /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
         /// <returns> A new <see cref="Models.MaccValidateModel"/> instance for mocking. </returns>
-        public static MaccValidateModel MaccValidateModel(string provisioningState = default, MaccStatus? status = default, MaccEntityType? maccEntityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? isAllowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default)
+        public static MaccValidateModel MaccValidateModel(string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, Commitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? allowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default)
         {
-            return new MaccValidateModel(BenefitType.MACC, default, provisioningState is null && status is null && maccEntityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && isAllowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
+            return new MaccValidateModel(BenefitType.MACC, default, provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && allowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
                 provisioningState,
                 status,
-                maccEntityType.GetValueOrDefault(),
+                entityType.GetValueOrDefault(),
                 displayName,
                 productCode,
                 billingAccountResourceId,
@@ -1463,7 +1587,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 shortfall,
                 (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),
                 resourceId,
-                isAllowContributors,
+                allowContributors,
                 primaryResourceId,
                 primaryBillingAccountResourceId,
                 default));
@@ -1481,31 +1605,84 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Benefit validate response property. </summary>
-        /// <param name="isValid"> Indicates if the provided input was valid. </param>
+        /// <param name="valid"> Indicates if the provided input was valid. </param>
         /// <param name="reasonCode"> Failure reason code if the provided input was invalid. </param>
         /// <param name="reason"> Failure reason if the provided input was invalid. </param>
         /// <param name="resourceId"> Resource identifier of the benefit that was validated. </param>
         /// <returns> A new <see cref="Models.BenefitValidateResponseProperty"/> instance for mocking. </returns>
-        public static BenefitValidateResponseProperty BenefitValidateResponseProperty(bool? isValid = default, string reasonCode = default, string reason = default, ResourceIdentifier resourceId = default)
+        public static BenefitValidateResponseProperty BenefitValidateResponseProperty(bool? valid = default, string reasonCode = default, string reason = default, ResourceIdentifier resourceId = default)
         {
-            return new BenefitValidateResponseProperty(isValid, reasonCode, reason, resourceId, default);
+            return new BenefitValidateResponseProperty(valid, reasonCode, reason, resourceId, default);
         }
 
         /// <param name="billingAccountResourceId"> Fully-qualified billing account resource identifier where the benefit is applied. Present only for Enterprise Agreement customers. </param>
         /// <param name="filter"> This is an OData expresssion to filter the list of MACCs based on the properties of MACC passed in the filter. </param>
-        /// <param name="includeContributors"> Setting it to true will return the list of contributors associated with the MACC. </param>
-        /// <param name="includeMilestones"> Setting it to true will return the list of milestones associated with the MACC. </param>
+        /// <param name="contributors"> Setting it to true will return the list of contributors associated with the MACC. </param>
+        /// <param name="milestones"> Setting it to true will return the list of milestones associated with the MACC. </param>
         /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
         /// <returns> A new <see cref="Models.SellerResourceListContent"/> instance for mocking. </returns>
-        public static SellerResourceListContent SellerResourceListContent(ResourceIdentifier billingAccountResourceId = default, string filter = default, bool? includeContributors = default, bool? includeMilestones = default, ResourceIdentifier primaryResourceId = default)
+        public static SellerResourceListContent SellerResourceListContent(ResourceIdentifier billingAccountResourceId = default, string filter = default, bool? contributors = default, bool? milestones = default, ResourceIdentifier primaryResourceId = default)
         {
-            return new SellerResourceListContent(billingAccountResourceId is null && filter is null && includeContributors is null && includeMilestones is null && primaryResourceId is null ? default : new SellerResourceListRequestProperties(
+            return new SellerResourceListContent(billingAccountResourceId is null && filter is null && contributors is null && milestones is null && primaryResourceId is null ? default : new SellerResourceListRequestProperties(
                 billingAccountResourceId,
                 filter,
-                includeContributors,
-                includeMilestones,
+                contributors,
+                milestones,
                 primaryResourceId,
                 default), default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="provisioningState"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>
+        /// <param name="status"> Represents the current status of the MACC. </param>
+        /// <param name="entityType"> Represents type of the object being operated on. Possible values are primary or contributor. </param>
+        /// <param name="displayName"> Display name. </param>
+        /// <param name="productCode"> Represents catalog UPN. </param>
+        /// <param name="billingAccountResourceId"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <param name="commitment"> Commitment towards the benefit. </param>
+        /// <param name="startsOn"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>
+        /// <param name="endsOn"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>
+        /// <param name="systemId"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>
+        /// <param name="automaticShortfall"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>
+        /// <param name="automaticShortfallSuppressReason"> Optional field to record suppression reason for automatic shortfall. </param>
+        /// <param name="shortfall"> MACC shortfall. </param>
+        /// <param name="milestones"> List of milestones associated with this MACC. </param>
+        /// <param name="resourceId"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="allowContributors"> Setting this to true means multi-entity. </param>
+        /// <param name="primaryResourceId"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>
+        /// <param name="primaryBillingAccountResourceId"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>
+        /// <returns> A new <see cref="Models.ApplicableMacc"/> instance for mocking. </returns>
+        public static ApplicableMacc ApplicableMacc(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, Commitment commitment = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? allowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default)
+        {
+            return new ApplicableMacc(
+                id,
+                name,
+                resourceType,
+                systemData,
+                provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startsOn is null && endsOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && allowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(
+                    provisioningState,
+                    status,
+                    entityType.GetValueOrDefault(),
+                    displayName,
+                    productCode,
+                    billingAccountResourceId,
+                    commitment,
+                    startsOn,
+                    endsOn,
+                    systemId,
+                    automaticShortfall,
+                    automaticShortfallSuppressReason,
+                    shortfall,
+                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),
+                    resourceId,
+                    allowContributors,
+                    primaryResourceId,
+                    primaryBillingAccountResourceId,
+                    default),
+                default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -1525,7 +1702,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.CreditSourceData"/> instance for mocking. </returns>
-        public static CreditSourceData CreditSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, ResourceIdentifier sourceResourceId = default, string impactedBillingPeriod = default, BillingBenefitsCommitment credit = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static CreditSourceData CreditSourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CreditStatus? status = default, ResourceIdentifier sourceResourceId = default, string impactedBillingPeriod = default, Commitment credit = default, string managedBy = default, string kind = default, string eTag = default, ResourceManager.Models.ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -1578,7 +1755,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <returns> A new <see cref="BillingBenefits.FreeServicesData"/> instance for mocking. </returns>
-        public static FreeServicesData FreeServicesData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string productCode = default, FreeServicesStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string provisioningState = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, ResourceIdentifier customerResourceId = default, string systemId = default, string managedBy = default, string kind = default, string eTag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
+        public static FreeServicesData FreeServicesData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string productCode = default, FreeServicesStatus? status = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, string provisioningState = default, ResourceIdentifier billingAccountResourceId = default, ResourceIdentifier billingProfileResourceId = default, ResourceIdentifier customerResourceId = default, string systemId = default, string managedBy = default, string kind = default, string eTag = default, ResourceManager.Models.ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 

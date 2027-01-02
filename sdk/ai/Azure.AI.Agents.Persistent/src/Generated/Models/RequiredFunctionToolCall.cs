@@ -15,20 +15,23 @@ namespace Azure.AI.Agents.Persistent
     {
         /// <summary> Initializes a new instance of <see cref="RequiredFunctionToolCall"/>. </summary>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when submitting tool outputs. </param>
-        /// <param name="internalDetails"> Detailed information about the function to be executed by the tool that includes name and arguments. </param>
-        internal RequiredFunctionToolCall(string id, InternalRequiredFunctionToolCallDetails internalDetails) : base(id)
+        /// <param name="function"> Detailed information about the function to be executed by the tool that includes name and arguments. </param>
+        internal RequiredFunctionToolCall(string id, RequiredFunctionToolCallDetails function) : base(id)
         {
-            InternalDetails = internalDetails;
+            Function = function;
         }
 
         /// <summary> Initializes a new instance of <see cref="RequiredFunctionToolCall"/>. </summary>
         /// <param name="type"> The object type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="id"> The ID of the tool call. This ID must be referenced when submitting tool outputs. </param>
-        /// <param name="internalDetails"> Detailed information about the function to be executed by the tool that includes name and arguments. </param>
-        internal RequiredFunctionToolCall(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id, InternalRequiredFunctionToolCallDetails internalDetails) : base(@type, additionalBinaryDataProperties, id)
+        /// <param name="function"> Detailed information about the function to be executed by the tool that includes name and arguments. </param>
+        internal RequiredFunctionToolCall(string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id, RequiredFunctionToolCallDetails function) : base(@type, additionalBinaryDataProperties, id)
         {
-            InternalDetails = internalDetails;
+            Function = function;
         }
+
+        /// <summary> Detailed information about the function to be executed by the tool that includes name and arguments. </summary>
+        public RequiredFunctionToolCallDetails Function { get; }
     }
 }

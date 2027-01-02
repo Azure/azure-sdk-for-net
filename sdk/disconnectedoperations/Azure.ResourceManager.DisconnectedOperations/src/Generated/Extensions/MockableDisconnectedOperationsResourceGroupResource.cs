@@ -11,10 +11,10 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.DisconnectedOperations;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._DisconnectedOperations;
 
-namespace Azure.ResourceManager.DisconnectedOperations.Mocking
+namespace Azure.ResourceManager._DisconnectedOperations.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableDisconnectedOperationsResourceGroupResource : ArmResource

@@ -13,7 +13,7 @@ using Azure.ResourceManager.DatabaseWatcher;
 namespace Azure.ResourceManager.DatabaseWatcher.Models
 {
     /// <summary> The properties specific to an elastic pool in Azure SQL Database. </summary>
-    public partial class SqlDBElasticPoolTargetProperties : DatabaseWatcherTargetProperties
+    public partial class SqlDBElasticPoolTargetProperties : TargetProperties
     {
         /// <summary> Initializes a new instance of <see cref="SqlDBElasticPoolTargetProperties"/>. </summary>
         /// <param name="targetAuthenticationType"> The type of authentication to use when connecting to a target. </param>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="SqlDBElasticPoolTargetProperties"/>. </summary>
-        /// <param name="targetType"> Discriminator property for DatabaseWatcherTargetProperties. </param>
+        /// <param name="targetType"> Discriminator property for TargetProperties. </param>
         /// <param name="targetAuthenticationType"> The type of authentication to use when connecting to a target. </param>
         /// <param name="targetVault"> To use SQL authentication when connecting to targets, specify the vault where the login name and password secrets are stored. </param>
         /// <param name="connectionServerName"> The FQDN host name of the server to use in the connection string when connecting to a target. For example, for an Azure SQL logical server in the Azure commercial cloud, the value might be 'sql-logical-server-22092780.database.windows.net'; for an Azure SQL managed instance in the Azure commercial cloud, the value might be 'sql-mi-39441134.767d5869f605.database.windows.net'. Port number and instance name must be specified separately. </param>
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="sqlEpResourceId"> The Azure resource ID of an Azure SQL DB elastic pool target. </param>
         /// <param name="anchorDatabaseResourceId"> The Azure resource ID of the anchor database used to connect to an elastic pool. </param>
         /// <param name="readIntent"> Set to true to monitor a high availability replica of specified target, if any. </param>
-        internal SqlDBElasticPoolTargetProperties(string targetType, TargetAuthenticationType targetAuthenticationType, TargetAuthenticationVaultSecret targetVault, string connectionServerName, DatabaseWatcherResourceProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier sqlEpResourceId, ResourceIdentifier anchorDatabaseResourceId, bool? readIntent) : base(targetType, targetAuthenticationType, targetVault, connectionServerName, provisioningState, additionalBinaryDataProperties)
+        internal SqlDBElasticPoolTargetProperties(string targetType, TargetAuthenticationType targetAuthenticationType, VaultSecret targetVault, string connectionServerName, ResourceProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier sqlEpResourceId, ResourceIdentifier anchorDatabaseResourceId, bool? readIntent) : base(targetType, targetAuthenticationType, targetVault, connectionServerName, provisioningState, additionalBinaryDataProperties)
         {
             SqlEpResourceId = sqlEpResourceId;
             AnchorDatabaseResourceId = anchorDatabaseResourceId;

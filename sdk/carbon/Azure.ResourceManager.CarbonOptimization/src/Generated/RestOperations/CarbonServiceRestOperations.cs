@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.CarbonOptimization
             return message;
         }
 
-        internal HttpMessage CreateQueryCarbonEmissionAvailableDateRangeRequest(RequestContext context)
+        internal HttpMessage CreateQueryCarbonEmissionDataAvailableDateRangeRequest(RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

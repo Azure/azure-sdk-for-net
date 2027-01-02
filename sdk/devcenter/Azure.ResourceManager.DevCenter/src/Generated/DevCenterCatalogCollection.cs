@@ -77,7 +77,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="catalogName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="catalogName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<DevCenterCatalogResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string catalogName, DevCenterCatalogData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<DevCenterCatalogResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string catalogName, CatalogData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
             Argument.AssertNotNull(data, nameof(data));
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _catalogsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, DevCenterCatalogData.ToRequestContent(data), context);
+                HttpMessage message = _catalogsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, CatalogData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 DevCenterArmOperation<DevCenterCatalogResource> operation = new DevCenterArmOperation<DevCenterCatalogResource>(
                     new DevCenterCatalogResourceOperationSource(Client),
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="catalogName"/> or <paramref name="data"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="catalogName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<DevCenterCatalogResource> CreateOrUpdate(WaitUntil waitUntil, string catalogName, DevCenterCatalogData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<DevCenterCatalogResource> CreateOrUpdate(WaitUntil waitUntil, string catalogName, CatalogData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(catalogName, nameof(catalogName));
             Argument.AssertNotNull(data, nameof(data));
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _catalogsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, DevCenterCatalogData.ToRequestContent(data), context);
+                HttpMessage message = _catalogsRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, CatalogData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 DevCenterArmOperation<DevCenterCatalogResource> operation = new DevCenterArmOperation<DevCenterCatalogResource>(
                     new DevCenterCatalogResourceOperationSource(Client),
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterCatalogData> response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                Response<CatalogData> response = Response.FromValue(CatalogData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -254,7 +254,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterCatalogData> response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                Response<CatalogData> response = Response.FromValue(CatalogData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterCatalogData, DevCenterCatalogResource>(new Catalogs.GetByDevCenterAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<CatalogData, DevCenterCatalogResource>(new Catalogs.GetByDevCenterAsyncCollectionResultOfT(
                 _catalogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -330,7 +330,7 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterCatalogData, DevCenterCatalogResource>(new Catalogs.GetByDevCenterCollectionResultOfT(
+            return new PageableWrapper<CatalogData, DevCenterCatalogResource>(new Catalogs.GetByDevCenterCollectionResultOfT(
                 _catalogsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
@@ -376,14 +376,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DevCenterCatalogData> response = default;
+                Response<CatalogData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                        response = Response.FromValue(CatalogData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterCatalogData)null, result);
+                        response = Response.FromValue((CatalogData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -433,14 +433,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DevCenterCatalogData> response = default;
+                Response<CatalogData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                        response = Response.FromValue(CatalogData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterCatalogData)null, result);
+                        response = Response.FromValue((CatalogData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -490,14 +490,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DevCenterCatalogData> response = default;
+                Response<CatalogData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                        response = Response.FromValue(CatalogData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterCatalogData)null, result);
+                        response = Response.FromValue((CatalogData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -551,14 +551,14 @@ namespace Azure.ResourceManager.DevCenter
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, catalogName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DevCenterCatalogData> response = default;
+                Response<CatalogData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                        response = Response.FromValue(CatalogData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterCatalogData)null, result);
+                        response = Response.FromValue((CatalogData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

@@ -684,11 +684,11 @@ namespace Azure.ResourceManager.Communication
             }
         }
 
-        /// <summary> Gets a collection of CommunicationDomainResources in the <see cref="EmailServiceResource"/>. </summary>
-        /// <returns> An object representing collection of CommunicationDomainResources and their operations over a CommunicationDomainResource. </returns>
-        public virtual CommunicationDomainResourceCollection GetCommunicationDomainResources()
+        /// <summary> Gets a collection of DomainResources in the <see cref="EmailServiceResource"/>. </summary>
+        /// <returns> An object representing collection of DomainResources and their operations over a DomainResource. </returns>
+        public virtual DomainResourceCollection GetDomainResources()
         {
-            return GetCachedClient(client => new CommunicationDomainResourceCollection(client, Id));
+            return GetCachedClient(client => new DomainResourceCollection(client, Id));
         }
 
         /// <summary> Get the Domains resource and its properties. </summary>
@@ -697,11 +697,11 @@ namespace Azure.ResourceManager.Communication
         /// <exception cref="ArgumentNullException"> <paramref name="domainName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="domainName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CommunicationDomainResource>> GetCommunicationDomainResourceAsync(string domainName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DomainResource>> GetDomainResourceAsync(string domainName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(domainName, nameof(domainName));
 
-            return await GetCommunicationDomainResources().GetAsync(domainName, cancellationToken).ConfigureAwait(false);
+            return await GetDomainResources().GetAsync(domainName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get the Domains resource and its properties. </summary>
@@ -710,11 +710,11 @@ namespace Azure.ResourceManager.Communication
         /// <exception cref="ArgumentNullException"> <paramref name="domainName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="domainName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CommunicationDomainResource> GetCommunicationDomainResource(string domainName, CancellationToken cancellationToken = default)
+        public virtual Response<DomainResource> GetDomainResource(string domainName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(domainName, nameof(domainName));
 
-            return GetCommunicationDomainResources().Get(domainName, cancellationToken);
+            return GetDomainResources().Get(domainName, cancellationToken);
         }
     }
 }

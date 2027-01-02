@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
                 writer.WritePropertyName("responsibilityId"u8);
                 writer.WriteStringValue(ResponsibilityId);
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
+            if (options.Format != "W" && Optional.IsDefined(Timestamp))
             {
                 writer.WritePropertyName("timestamp"u8);
-                writer.WriteStringValue(CreatedOn.Value, "O");
+                writer.WriteStringValue(Timestamp.Value, "O");
             }
             if (options.Format != "W" && Optional.IsDefined(ResourceStatus))
             {
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             }
             ResourceIdentifier resourceId = default;
             string responsibilityId = default;
-            DateTimeOffset? createdOn = default;
+            DateTimeOffset? timestamp = default;
             ReportResourceStatus? resourceStatus = default;
             string displayName = default;
             string description = default;
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
                     {
                         continue;
                     }
-                    createdOn = prop.Value.GetDateTimeOffset("O");
+                    timestamp = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("resourceStatus"u8))
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             return new QuickAssessment(
                 resourceId,
                 responsibilityId,
-                createdOn,
+                timestamp,
                 resourceStatus,
                 displayName,
                 description,

@@ -11,10 +11,10 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.NetworkFunction;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Mocking
+namespace Azure.ResourceManager._NetworkFunction.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableNetworkFunctionResourceGroupResource : ArmResource

@@ -31,7 +31,7 @@ namespace Azure.Analytics.Purview.DataMap
         /// <param name="startIndex"> The start index of the page. </param>
         /// <param name="totalCount"> The total count of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AtlasClassifications(IList<BinaryData> list, int? pageSize, string sortBy, AtlasSortType? sortType, int? startIndex, int? totalCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AtlasClassifications(IList<BinaryData> list, int? pageSize, string sortBy, SortType? sortType, int? startIndex, int? totalCount, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             List = list;
             PageSize = pageSize;
@@ -77,7 +77,7 @@ namespace Azure.Analytics.Purview.DataMap
         public string SortBy { get; }
 
         /// <summary> to specify whether the result should be sorted? If yes, whether asc or desc. </summary>
-        public AtlasSortType? SortType { get; }
+        public SortType? SortType { get; }
 
         /// <summary> The start index of the page. </summary>
         public int? StartIndex { get; }

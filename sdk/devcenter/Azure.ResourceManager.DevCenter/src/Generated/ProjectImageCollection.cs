@@ -20,13 +20,13 @@ namespace Azure.ResourceManager.DevCenter
 {
     /// <summary>
     /// A class representing a collection of <see cref="ProjectImageResource"/> and their operations.
-    /// Each <see cref="ProjectImageResource"/> in the collection will belong to the same instance of <see cref="DevCenterProjectResource"/>.
-    /// To get a <see cref="ProjectImageCollection"/> instance call the GetProjectImages method from an instance of <see cref="DevCenterProjectResource"/>.
+    /// Each <see cref="ProjectImageResource"/> in the collection will belong to the same instance of <see cref="ProjectResource"/>.
+    /// To get a <see cref="ProjectImageCollection"/> instance call the GetProjectImages method from an instance of <see cref="ProjectResource"/>.
     /// </summary>
     public partial class ProjectImageCollection : ArmCollection, IEnumerable<ProjectImageResource>, IAsyncEnumerable<ProjectImageResource>
     {
-        private readonly ClientDiagnostics _imageOperationGroupClientDiagnostics;
-        private readonly ImageOperationGroup _imageOperationGroupRestClient;
+        private readonly ClientDiagnostics _imagesClientDiagnostics;
+        private readonly Images _imagesRestClient;
 
         /// <summary> Initializes a new instance of ProjectImageCollection for mocking. </summary>
         protected ProjectImageCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.DevCenter
         internal ProjectImageCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ProjectImageResource.ResourceType, out string projectImageApiVersion);
-            _imageOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ProjectImageResource.ResourceType.Namespace, Diagnostics);
-            _imageOperationGroupRestClient = new ImageOperationGroup(_imageOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectImageApiVersion ?? "2026-01-01-preview");
+            _imagesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ProjectImageResource.ResourceType.Namespace, Diagnostics);
+            _imagesRestClient = new Images(_imagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectImageApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DevCenter
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != DevCenterProjectResource.ResourceType)
+            if (id.ResourceType != ProjectResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, DevCenterProjectResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ProjectResource.ResourceType), nameof(id));
             }
         }
 
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(imageName, nameof(imageName));
 
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageCollection.Get");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageCollection.Get");
             scope.Start();
             try
             {
@@ -87,9 +87,9 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(imageName, nameof(imageName));
 
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageCollection.Get");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageCollection.Get");
             scope.Start();
             try
             {
@@ -136,9 +136,9 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -177,8 +177,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterImageData, ProjectImageResource>(new ImageOperationGroup.ListByProjectAsyncCollectionResultOfT(
-                _imageOperationGroupRestClient,
+            return new AsyncPageableWrapper<ImageData, ProjectImageResource>(new Images.ListByProjectAsyncCollectionResultOfT(
+                _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
@@ -211,8 +211,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterImageData, ProjectImageResource>(new ImageOperationGroup.ListByProjectCollectionResultOfT(
-                _imageOperationGroupRestClient,
+            return new PageableWrapper<ImageData, ProjectImageResource>(new Images.ListByProjectCollectionResultOfT(
+                _imagesRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(imageName, nameof(imageName));
 
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageCollection.Exists");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageCollection.Exists");
             scope.Start();
             try
             {
@@ -253,17 +253,17 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -302,7 +302,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(imageName, nameof(imageName));
 
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageCollection.Exists");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageCollection.Exists");
             scope.Start();
             try
             {
@@ -310,17 +310,17 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -359,7 +359,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(imageName, nameof(imageName));
 
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageCollection.GetIfExists");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -367,17 +367,17 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);
@@ -420,7 +420,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(imageName, nameof(imageName));
 
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageCollection.GetIfExists");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -428,17 +428,17 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, imageName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
-                Response<DevCenterImageData> response = default;
+                Response<ImageData> response = default;
                 switch (result.Status)
                 {
                     case 200:
-                        response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                        response = Response.FromValue(ImageData.FromResponse(result), result);
                         break;
                     case 404:
-                        response = Response.FromValue((DevCenterImageData)null, result);
+                        response = Response.FromValue((ImageData)null, result);
                         break;
                     default:
                         throw new RequestFailedException(result);

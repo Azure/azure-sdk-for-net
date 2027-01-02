@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.EdgeOrder;
 
 namespace Azure.ResourceManager.EdgeOrder.Models
@@ -141,17 +140,17 @@ namespace Azure.ResourceManager.EdgeOrder.Models
             {
                 return null;
             }
-            EdgeOrderItemDetails orderItemDetails = default;
-            EdgeOrderItemAddressDetails addressDetails = default;
+            OrderItemDetails orderItemDetails = default;
+            AddressDetails addressDetails = default;
             DateTimeOffset? startsOn = default;
-            ResourceIdentifier orderId = default;
-            EdgeOrderProvisioningState? provisioningState = default;
+            string orderId = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("orderItemDetails"u8))
                 {
-                    orderItemDetails = EdgeOrderItemDetails.DeserializeEdgeOrderItemDetails(prop.Value, options);
+                    orderItemDetails = OrderItemDetails.DeserializeOrderItemDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("addressDetails"u8))
@@ -160,7 +159,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    addressDetails = EdgeOrderItemAddressDetails.DeserializeEdgeOrderItemAddressDetails(prop.Value, options);
+                    addressDetails = AddressDetails.DeserializeAddressDetails(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -174,7 +173,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                 }
                 if (prop.NameEquals("orderId"u8))
                 {
-                    orderId = new ResourceIdentifier(prop.Value.GetString());
+                    orderId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -183,7 +182,7 @@ namespace Azure.ResourceManager.EdgeOrder.Models
                     {
                         continue;
                     }
-                    provisioningState = new EdgeOrderProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

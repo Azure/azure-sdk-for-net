@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> An action which will take place on a Dev Box. </summary>
     public partial class DevBoxAction : IJsonModel<DevBoxAction>
@@ -46,7 +46,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DevBoxAction)} does not support writing '{options.Format}' format.");
             }
@@ -101,10 +101,10 @@ namespace Azure.Developer.DevCenter.Models
                 writer.WritePropertyName("suspendedUntil"u8);
                 writer.WriteStringValue(SuspendedUntil.Value, "O");
             }
-            if (Optional.IsDefined(NextAction))
+            if (Optional.IsDefined(Next))
             {
                 writer.WritePropertyName("next"u8);
-                writer.WriteObjectValue(NextAction, options);
+                writer.WriteObjectValue(Next, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -152,7 +152,7 @@ namespace Azure.Developer.DevCenter.Models
             DevBoxActionType actionType = default;
             string sourceId = default;
             DateTimeOffset? suspendedUntil = default;
-            DevBoxNextAction nextAction = default;
+            DevBoxNextAction next = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -186,7 +186,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    nextAction = DevBoxNextAction.DeserializeDevBoxNextAction(prop.Value, options);
+                    next = DevBoxNextAction.DeserializeDevBoxNextAction(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -199,7 +199,7 @@ namespace Azure.Developer.DevCenter.Models
                 actionType,
                 sourceId,
                 suspendedUntil,
-                nextAction,
+                next,
                 additionalBinaryDataProperties);
         }
     }

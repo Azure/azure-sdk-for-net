@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.InformaticaDataManagement
 {
     /// <summary></summary>
-    public partial class InformaticaOrganizationResource : IJsonModel<InformaticaOrganizationData>
+    public partial class InformaticaOrganizationResource : IJsonModel<InformaticaOrganizationResourceData>
     {
-        private static IJsonModel<InformaticaOrganizationData> s_dataDeserializationInstance;
+        private static IJsonModel<InformaticaOrganizationResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<InformaticaOrganizationData> DataDeserializationInstance => s_dataDeserializationInstance ??= new InformaticaOrganizationData();
+        private static IJsonModel<InformaticaOrganizationResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new InformaticaOrganizationResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<InformaticaOrganizationData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<InformaticaOrganizationData>)Data).Write(writer, options);
+        void IJsonModel<InformaticaOrganizationResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<InformaticaOrganizationResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        InformaticaOrganizationData IJsonModel<InformaticaOrganizationData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        InformaticaOrganizationResourceData IJsonModel<InformaticaOrganizationResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<InformaticaOrganizationData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<InformaticaOrganizationData>(Data, options, AzureResourceManagerInformaticaDataManagementContext.Default);
+        BinaryData IPersistableModel<InformaticaOrganizationResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<InformaticaOrganizationResourceData>(Data, options, AzureResourceManagerInformaticaDataManagementContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        InformaticaOrganizationData IPersistableModel<InformaticaOrganizationData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<InformaticaOrganizationData>(data, options, AzureResourceManagerInformaticaDataManagementContext.Default);
+        InformaticaOrganizationResourceData IPersistableModel<InformaticaOrganizationResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<InformaticaOrganizationResourceData>(data, options, AzureResourceManagerInformaticaDataManagementContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<InformaticaOrganizationData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<InformaticaOrganizationResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

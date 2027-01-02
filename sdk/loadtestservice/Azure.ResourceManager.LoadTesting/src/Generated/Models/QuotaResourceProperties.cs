@@ -11,13 +11,13 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.LoadTesting.Models
 {
     /// <summary> Quota bucket resource properties. </summary>
-    internal partial class QuotaResourceProperties
+    public partial class QuotaResourceProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="QuotaResourceProperties"/>. </summary>
-        public QuotaResourceProperties()
+        internal QuotaResourceProperties()
         {
         }
 
@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.LoadTesting.Models
         /// <param name="usage"> Current quota usage of the quota bucket. </param>
         /// <param name="provisioningState"> Resource provisioning state. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QuotaResourceProperties(int? limit, int? usage, LoadTestingProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QuotaResourceProperties(int? limit, int? usage, ResourceState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Limit = limit;
             Usage = usage;
@@ -35,12 +35,12 @@ namespace Azure.ResourceManager.LoadTesting.Models
         }
 
         /// <summary> Current quota limit of the quota bucket. </summary>
-        public int? Limit { get; set; }
+        public int? Limit { get; }
 
         /// <summary> Current quota usage of the quota bucket. </summary>
-        public int? Usage { get; set; }
+        public int? Usage { get; }
 
         /// <summary> Resource provisioning state. </summary>
-        public LoadTestingProvisioningState? ProvisioningState { get; }
+        public ResourceState? ProvisioningState { get; }
     }
 }

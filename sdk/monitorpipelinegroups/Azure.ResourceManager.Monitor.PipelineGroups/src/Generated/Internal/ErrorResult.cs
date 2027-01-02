@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups
+namespace Azure.ResourceManager.Monitor._PipelineGroups
 {
     internal partial class ErrorResult<T> : Response<T>
     {

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevTestLabs;
 
 namespace Azure.ResourceManager.DevTestLabs.Models
@@ -169,7 +168,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("artifacts"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabArtifactInstallInfo item in Artifacts)
+                foreach (ArtifactInstallProperties item in Artifacts)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -220,10 +219,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 writer.WritePropertyName("storageType"u8);
                 writer.WriteStringValue(StorageType);
             }
-            if (options.Format != "W" && Optional.IsDefined(VmCreationSource))
+            if (options.Format != "W" && Optional.IsDefined(VirtualMachineCreationSource))
             {
                 writer.WritePropertyName("virtualMachineCreationSource"u8);
-                writer.WriteStringValue(VmCreationSource.Value.ToString());
+                writer.WriteStringValue(VirtualMachineCreationSource.Value.ToString());
             }
             if (Optional.IsDefined(EnvironmentId))
             {
@@ -234,7 +233,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("dataDiskParameters"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabDataDiskProperties item in DataDiskParameters)
+                foreach (DataDiskProperties item in DataDiskParameters)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -244,7 +243,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("scheduleParameters"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabScheduleCreationParameter item in ScheduleParameters)
+                foreach (ScheduleCreationParameter item in ScheduleParameters)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -263,7 +262,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -313,7 +312,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             string createdByUserId = default;
             string createdByUser = default;
             DateTimeOffset? createdOn = default;
-            ResourceIdentifier computeId = default;
+            string computeId = default;
             string customImageId = default;
             string osType = default;
             string size = default;
@@ -323,25 +322,25 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             bool? isAuthenticationWithSshKey = default;
             string fqdn = default;
             string labSubnetName = default;
-            ResourceIdentifier labVirtualNetworkId = default;
+            string labVirtualNetworkId = default;
             bool? disallowPublicIPAddress = default;
-            IList<DevTestLabArtifactInstallInfo> artifacts = default;
-            DevTestLabArtifactDeploymentStatus artifactDeploymentStatus = default;
-            DevTestLabGalleryImageReference galleryImageReference = default;
+            IList<ArtifactInstallProperties> artifacts = default;
+            ArtifactDeploymentStatusProperties artifactDeploymentStatus = default;
+            GalleryImageReference galleryImageReference = default;
             string planId = default;
             ComputeVmProperties computeVm = default;
-            DevTestLabNetworkInterface networkInterface = default;
-            DevTestLabApplicableSchedule applicableSchedule = default;
+            NetworkInterfaceProperties networkInterface = default;
+            ApplicableSchedule applicableSchedule = default;
             DateTimeOffset? expiresOn = default;
             bool? allowClaim = default;
             string storageType = default;
-            DevTestLabVmCreationSource? vmCreationSource = default;
-            ResourceIdentifier environmentId = default;
-            IList<DevTestLabDataDiskProperties> dataDiskParameters = default;
-            IList<DevTestLabScheduleCreationParameter> scheduleParameters = default;
+            VirtualMachineCreationSource? virtualMachineCreationSource = default;
+            string environmentId = default;
+            IList<DataDiskProperties> dataDiskParameters = default;
+            IList<ScheduleCreationParameter> scheduleParameters = default;
             string lastKnownPowerState = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -381,11 +380,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("computeId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    computeId = new ResourceIdentifier(prop.Value.GetString());
+                    computeId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("customImageId"u8))
@@ -439,11 +434,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("labVirtualNetworkId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    labVirtualNetworkId = new ResourceIdentifier(prop.Value.GetString());
+                    labVirtualNetworkId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("disallowPublicIpAddress"u8))
@@ -461,10 +452,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabArtifactInstallInfo> array = new List<DevTestLabArtifactInstallInfo>();
+                    List<ArtifactInstallProperties> array = new List<ArtifactInstallProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabArtifactInstallInfo.DeserializeDevTestLabArtifactInstallInfo(item, options));
+                        array.Add(ArtifactInstallProperties.DeserializeArtifactInstallProperties(item, options));
                     }
                     artifacts = array;
                     continue;
@@ -475,7 +466,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    artifactDeploymentStatus = DevTestLabArtifactDeploymentStatus.DeserializeDevTestLabArtifactDeploymentStatus(prop.Value, options);
+                    artifactDeploymentStatus = ArtifactDeploymentStatusProperties.DeserializeArtifactDeploymentStatusProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("galleryImageReference"u8))
@@ -484,7 +475,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    galleryImageReference = DevTestLabGalleryImageReference.DeserializeDevTestLabGalleryImageReference(prop.Value, options);
+                    galleryImageReference = GalleryImageReference.DeserializeGalleryImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("planId"u8))
@@ -507,7 +498,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    networkInterface = DevTestLabNetworkInterface.DeserializeDevTestLabNetworkInterface(prop.Value, options);
+                    networkInterface = NetworkInterfaceProperties.DeserializeNetworkInterfaceProperties(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("applicableSchedule"u8))
@@ -516,7 +507,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    applicableSchedule = DevTestLabApplicableSchedule.DeserializeDevTestLabApplicableSchedule(prop.Value, options);
+                    applicableSchedule = ApplicableSchedule.DeserializeApplicableSchedule(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("expirationDate"u8))
@@ -548,16 +539,12 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    vmCreationSource = new DevTestLabVmCreationSource(prop.Value.GetString());
+                    virtualMachineCreationSource = new VirtualMachineCreationSource(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("environmentId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    environmentId = new ResourceIdentifier(prop.Value.GetString());
+                    environmentId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("dataDiskParameters"u8))
@@ -566,10 +553,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabDataDiskProperties> array = new List<DevTestLabDataDiskProperties>();
+                    List<DataDiskProperties> array = new List<DataDiskProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabDataDiskProperties.DeserializeDevTestLabDataDiskProperties(item, options));
+                        array.Add(DataDiskProperties.DeserializeDataDiskProperties(item, options));
                     }
                     dataDiskParameters = array;
                     continue;
@@ -580,10 +567,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabScheduleCreationParameter> array = new List<DevTestLabScheduleCreationParameter>();
+                    List<ScheduleCreationParameter> array = new List<ScheduleCreationParameter>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabScheduleCreationParameter.DeserializeDevTestLabScheduleCreationParameter(item, options));
+                        array.Add(ScheduleCreationParameter.DeserializeScheduleCreationParameter(item, options));
                     }
                     scheduleParameters = array;
                     continue;
@@ -600,11 +587,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -631,7 +614,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 labSubnetName,
                 labVirtualNetworkId,
                 disallowPublicIPAddress,
-                artifacts ?? new ChangeTrackingList<DevTestLabArtifactInstallInfo>(),
+                artifacts ?? new ChangeTrackingList<ArtifactInstallProperties>(),
                 artifactDeploymentStatus,
                 galleryImageReference,
                 planId,
@@ -641,10 +624,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 expiresOn,
                 allowClaim,
                 storageType,
-                vmCreationSource,
+                virtualMachineCreationSource,
                 environmentId,
-                dataDiskParameters ?? new ChangeTrackingList<DevTestLabDataDiskProperties>(),
-                scheduleParameters ?? new ChangeTrackingList<DevTestLabScheduleCreationParameter>(),
+                dataDiskParameters ?? new ChangeTrackingList<DataDiskProperties>(),
+                scheduleParameters ?? new ChangeTrackingList<ScheduleCreationParameter>(),
                 lastKnownPowerState,
                 provisioningState,
                 uniqueIdentifier,

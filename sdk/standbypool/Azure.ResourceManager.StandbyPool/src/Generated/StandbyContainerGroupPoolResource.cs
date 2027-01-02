@@ -21,15 +21,15 @@ using Azure.ResourceManager.StandbyPool.Models;
 namespace Azure.ResourceManager.StandbyPool
 {
     /// <summary>
-    /// A class representing a StandbyContainerGroupPool along with the instance operations that can be performed on it.
+    /// A class representing a StandbyContainerGroupPoolResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="StandbyContainerGroupPoolResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetStandbyContainerGroupPools method.
+    /// Otherwise you can get one from its parent resource <see cref="ResourceGroupResource"/> using the GetStandbyContainerGroupPoolResources method.
     /// </summary>
     public partial class StandbyContainerGroupPoolResource : ArmResource
     {
         private readonly ClientDiagnostics _standbyContainerGroupPoolsClientDiagnostics;
         private readonly StandbyContainerGroupPools _standbyContainerGroupPoolsRestClient;
-        private readonly StandbyContainerGroupPoolData _data;
+        private readonly StandbyContainerGroupPoolResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.StandbyPool/standbyContainerGroupPools";
 
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <summary> Initializes a new instance of <see cref="StandbyContainerGroupPoolResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal StandbyContainerGroupPoolResource(ArmClient client, StandbyContainerGroupPoolData data) : this(client, data.Id)
+        internal StandbyContainerGroupPoolResource(ArmClient client, StandbyContainerGroupPoolResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.StandbyPool
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual StandbyContainerGroupPoolData Data
+        public virtual StandbyContainerGroupPoolResourceData Data
         {
             get
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.StandbyPool
                 };
                 HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.StandbyPool
                 };
                 HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<StandbyContainerGroupPoolResource>> UpdateAsync(StandbyContainerGroupPoolPatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyContainerGroupPoolResource>> UpdateAsync(StandbyContainerGroupPoolResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -225,9 +225,9 @@ namespace Azure.ResourceManager.StandbyPool
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyContainerGroupPoolPatch.ToRequestContent(patch), context);
+                HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyContainerGroupPoolResourcePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -265,7 +265,7 @@ namespace Azure.ResourceManager.StandbyPool
         /// <param name="patch"> The resource properties to be updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<StandbyContainerGroupPoolResource> Update(StandbyContainerGroupPoolPatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<StandbyContainerGroupPoolResource> Update(StandbyContainerGroupPoolResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -277,9 +277,9 @@ namespace Azure.ResourceManager.StandbyPool
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyContainerGroupPoolPatch.ToRequestContent(patch), context);
+                HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, StandbyContainerGroupPoolResourcePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -416,13 +416,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                    Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyContainerGroupPoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyContainerGroupPoolData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    StandbyContainerGroupPoolPatch patch = new StandbyContainerGroupPoolPatch();
+                    StandbyContainerGroupPoolResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    StandbyContainerGroupPoolResourcePatch patch = new StandbyContainerGroupPoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -464,13 +464,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                    Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyContainerGroupPoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyContainerGroupPoolData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    StandbyContainerGroupPoolPatch patch = new StandbyContainerGroupPoolPatch();
+                    StandbyContainerGroupPoolResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    StandbyContainerGroupPoolResourcePatch patch = new StandbyContainerGroupPoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -510,13 +510,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                    Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyContainerGroupPoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyContainerGroupPoolData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    StandbyContainerGroupPoolPatch patch = new StandbyContainerGroupPoolPatch();
+                    StandbyContainerGroupPoolResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    StandbyContainerGroupPoolResourcePatch patch = new StandbyContainerGroupPoolResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<StandbyContainerGroupPoolResource> result = await UpdateAsync(patch, cancellationToken: cancellationToken).ConfigureAwait(false);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -552,13 +552,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                    Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyContainerGroupPoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyContainerGroupPoolData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    StandbyContainerGroupPoolPatch patch = new StandbyContainerGroupPoolPatch();
+                    StandbyContainerGroupPoolResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    StandbyContainerGroupPoolResourcePatch patch = new StandbyContainerGroupPoolResourcePatch();
                     patch.Tags.ReplaceWith(tags);
                     Response<StandbyContainerGroupPoolResource> result = Update(patch, cancellationToken: cancellationToken);
                     return Response.FromValue(result.Value, result.GetRawResponse());
@@ -594,13 +594,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                    Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                    Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyContainerGroupPoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyContainerGroupPoolData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
-                    StandbyContainerGroupPoolPatch patch = new StandbyContainerGroupPoolPatch();
+                    StandbyContainerGroupPoolResourceData current = (await GetAsync(cancellationToken: cancellationToken).ConfigureAwait(false)).Value.Data;
+                    StandbyContainerGroupPoolResourcePatch patch = new StandbyContainerGroupPoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -640,13 +640,13 @@ namespace Azure.ResourceManager.StandbyPool
                     };
                     HttpMessage message = _standbyContainerGroupPoolsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
-                    Response<StandbyContainerGroupPoolData> response = Response.FromValue(StandbyContainerGroupPoolData.FromResponse(result), result);
+                    Response<StandbyContainerGroupPoolResourceData> response = Response.FromValue(StandbyContainerGroupPoolResourceData.FromResponse(result), result);
                     return Response.FromValue(new StandbyContainerGroupPoolResource(Client, response.Value), response.GetRawResponse());
                 }
                 else
                 {
-                    StandbyContainerGroupPoolData current = Get(cancellationToken: cancellationToken).Value.Data;
-                    StandbyContainerGroupPoolPatch patch = new StandbyContainerGroupPoolPatch();
+                    StandbyContainerGroupPoolResourceData current = Get(cancellationToken: cancellationToken).Value.Data;
+                    StandbyContainerGroupPoolResourcePatch patch = new StandbyContainerGroupPoolResourcePatch();
                     foreach (KeyValuePair<string, string> tag in current.Tags)
                     {
                         patch.Tags.Add(tag);
@@ -663,11 +663,11 @@ namespace Azure.ResourceManager.StandbyPool
             }
         }
 
-        /// <summary> Gets a collection of StandbyContainerGroupPoolRuntimeViews in the <see cref="StandbyContainerGroupPoolResource"/>. </summary>
-        /// <returns> An object representing collection of StandbyContainerGroupPoolRuntimeViews and their operations over a StandbyContainerGroupPoolRuntimeViewResource. </returns>
-        public virtual StandbyContainerGroupPoolRuntimeViewCollection GetStandbyContainerGroupPoolRuntimeViews()
+        /// <summary> Gets a collection of StandbyContainerGroupPoolRuntimeViewResources in the <see cref="StandbyContainerGroupPoolResource"/>. </summary>
+        /// <returns> An object representing collection of StandbyContainerGroupPoolRuntimeViewResources and their operations over a StandbyContainerGroupPoolRuntimeViewResource. </returns>
+        public virtual StandbyContainerGroupPoolRuntimeViewResourceCollection GetStandbyContainerGroupPoolRuntimeViewResources()
         {
-            return GetCachedClient(client => new StandbyContainerGroupPoolRuntimeViewCollection(client, Id));
+            return GetCachedClient(client => new StandbyContainerGroupPoolRuntimeViewResourceCollection(client, Id));
         }
 
         /// <summary> Get a StandbyContainerGroupPoolRuntimeViewResource. </summary>
@@ -676,11 +676,11 @@ namespace Azure.ResourceManager.StandbyPool
         /// <exception cref="ArgumentNullException"> <paramref name="runtimeView"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="runtimeView"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<StandbyContainerGroupPoolRuntimeViewResource>> GetStandbyContainerGroupPoolRuntimeViewAsync(string runtimeView, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StandbyContainerGroupPoolRuntimeViewResource>> GetStandbyContainerGroupPoolRuntimeViewResourceAsync(string runtimeView, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(runtimeView, nameof(runtimeView));
 
-            return await GetStandbyContainerGroupPoolRuntimeViews().GetAsync(runtimeView, cancellationToken).ConfigureAwait(false);
+            return await GetStandbyContainerGroupPoolRuntimeViewResources().GetAsync(runtimeView, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a StandbyContainerGroupPoolRuntimeViewResource. </summary>
@@ -689,11 +689,11 @@ namespace Azure.ResourceManager.StandbyPool
         /// <exception cref="ArgumentNullException"> <paramref name="runtimeView"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="runtimeView"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<StandbyContainerGroupPoolRuntimeViewResource> GetStandbyContainerGroupPoolRuntimeView(string runtimeView, CancellationToken cancellationToken = default)
+        public virtual Response<StandbyContainerGroupPoolRuntimeViewResource> GetStandbyContainerGroupPoolRuntimeViewResource(string runtimeView, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(runtimeView, nameof(runtimeView));
 
-            return GetStandbyContainerGroupPoolRuntimeViews().Get(runtimeView, cancellationToken);
+            return GetStandbyContainerGroupPoolRuntimeViewResources().Get(runtimeView, cancellationToken);
         }
     }
 }

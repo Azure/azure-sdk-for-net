@@ -77,14 +77,14 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// </summary>
         /// <param name="skipToken"> The skip token. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PurviewAccountResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PurviewAccountResource> GetPurviewAccountsAsync(string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AccountResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<AccountResource> GetAccountsAsync(string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<PurviewAccountData, PurviewAccountResource>(new Accounts.GetBySubscriptionAsyncCollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetPurviewAccounts"), data => new PurviewAccountResource(Client, data));
+            return new AsyncPageableWrapper<AccountData, AccountResource>(new Accounts.GetBySubscriptionAsyncCollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetAccounts"), data => new AccountResource(Client, data));
         }
 
         /// <summary>
@@ -106,14 +106,14 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// </summary>
         /// <param name="skipToken"> The skip token. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PurviewAccountResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PurviewAccountResource> GetPurviewAccounts(string skipToken = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="AccountResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<AccountResource> GetAccounts(string skipToken = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<PurviewAccountData, PurviewAccountResource>(new Accounts.GetBySubscriptionCollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetPurviewAccounts"), data => new PurviewAccountResource(Client, data));
+            return new PageableWrapper<AccountData, AccountResource>(new Accounts.GetBySubscriptionCollectionResultOfT(AccountsRestClient, Id.SubscriptionId, skipToken, context, "MockablePurviewSubscriptionResource.GetAccounts"), data => new AccountResource(Client, data));
         }
 
         /// <summary>
@@ -136,11 +136,11 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<PurviewAccountNameAvailabilityResult>> CheckPurviewAccountNameAvailabilityAsync(PurviewAccountNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = AccountsClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.CheckPurviewAccountNameAvailability");
+            using DiagnosticScope scope = AccountsClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -148,9 +148,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AccountsRestClient.CreateCheckPurviewAccountNameAvailabilityRequest(Id.SubscriptionId, PurviewAccountNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = AccountsRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PurviewAccountNameAvailabilityResult> response = Response.FromValue(PurviewAccountNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -184,11 +184,11 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<PurviewAccountNameAvailabilityResult> CheckPurviewAccountNameAvailability(PurviewAccountNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = AccountsClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.CheckPurviewAccountNameAvailability");
+            using DiagnosticScope scope = AccountsClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -196,9 +196,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AccountsRestClient.CreateCheckPurviewAccountNameAvailabilityRequest(Id.SubscriptionId, PurviewAccountNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = AccountsRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PurviewAccountNameAvailabilityResult> response = Response.FromValue(PurviewAccountNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -234,12 +234,12 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="locations"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="locations"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<PurviewBatchFeatureStatus>> SubscriptionGetFeatureAsync(string locations, PurviewBatchFeatureContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BatchFeatureStatus>> SubscriptionGetAsync(string locations, BatchFeatureContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(locations, nameof(locations));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = FeaturesClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.SubscriptionGetFeature");
+            using DiagnosticScope scope = FeaturesClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.SubscriptionGet");
             scope.Start();
             try
             {
@@ -247,9 +247,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = FeaturesRestClient.CreateSubscriptionGetFeatureRequest(Id.SubscriptionId, locations, PurviewBatchFeatureContent.ToRequestContent(content), context);
+                HttpMessage message = FeaturesRestClient.CreateSubscriptionGetRequest(Id.SubscriptionId, locations, BatchFeatureContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<PurviewBatchFeatureStatus> response = Response.FromValue(PurviewBatchFeatureStatus.FromResponse(result), result);
+                Response<BatchFeatureStatus> response = Response.FromValue(BatchFeatureStatus.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -285,12 +285,12 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="locations"/> or <paramref name="content"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="locations"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<PurviewBatchFeatureStatus> SubscriptionGetFeature(string locations, PurviewBatchFeatureContent content, CancellationToken cancellationToken = default)
+        public virtual Response<BatchFeatureStatus> SubscriptionGet(string locations, BatchFeatureContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(locations, nameof(locations));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = FeaturesClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.SubscriptionGetFeature");
+            using DiagnosticScope scope = FeaturesClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.SubscriptionGet");
             scope.Start();
             try
             {
@@ -298,9 +298,9 @@ namespace Azure.ResourceManager.Purview.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = FeaturesRestClient.CreateSubscriptionGetFeatureRequest(Id.SubscriptionId, locations, PurviewBatchFeatureContent.ToRequestContent(content), context);
+                HttpMessage message = FeaturesRestClient.CreateSubscriptionGetRequest(Id.SubscriptionId, locations, BatchFeatureContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<PurviewBatchFeatureStatus> response = Response.FromValue(PurviewBatchFeatureStatus.FromResponse(result), result);
+                Response<BatchFeatureStatus> response = Response.FromValue(BatchFeatureStatus.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -334,20 +334,30 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="filter"> The filter, currently unused. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PurviewUsage"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<PurviewUsage> GetUsagesAsync(AzureLocation location, string filter = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<UsageList>> GetAsync(AzureLocation location, string filter = default, CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = UsagesClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.Get");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new Usages.GetUsagesAsyncCollectionResultOfT(
-                UsagesRestClient,
-                Id.SubscriptionId,
-                location,
-                filter,
-                context,
-                "MockablePurviewSubscriptionResource.GetUsages");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = UsagesRestClient.CreateGetRequest(Id.SubscriptionId, location, filter, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<UsageList> response = Response.FromValue(UsageList.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -370,20 +380,30 @@ namespace Azure.ResourceManager.Purview.Mocking
         /// <param name="location"> The name of the Azure region. </param>
         /// <param name="filter"> The filter, currently unused. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="PurviewUsage"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<PurviewUsage> GetUsages(AzureLocation location, string filter = default, CancellationToken cancellationToken = default)
+        public virtual Response<UsageList> Get(AzureLocation location, string filter = default, CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = UsagesClientDiagnostics.CreateScope("MockablePurviewSubscriptionResource.Get");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new Usages.GetUsagesCollectionResultOfT(
-                UsagesRestClient,
-                Id.SubscriptionId,
-                location,
-                filter,
-                context,
-                "MockablePurviewSubscriptionResource.GetUsages");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = UsagesRestClient.CreateGetRequest(Id.SubscriptionId, location, filter, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<UsageList> response = Response.FromValue(UsageList.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
     }
 }

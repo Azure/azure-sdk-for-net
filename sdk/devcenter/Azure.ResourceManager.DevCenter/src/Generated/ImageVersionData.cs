@@ -20,11 +20,6 @@ namespace Azure.ResourceManager.DevCenter
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImageVersionData"/>. </summary>
-        public ImageVersionData()
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="ImageVersionData"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -37,52 +32,12 @@ namespace Azure.ResourceManager.DevCenter
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="ImageVersionData"/>. </summary>
+        public ImageVersionData()
+        {
+        }
+
         /// <summary> Image version properties. </summary>
-        internal ImageVersionProperties Properties { get; set; }
-
-        /// <summary> The semantic version string. </summary>
-        public string NamePropertiesName
-        {
-            get
-            {
-                return Properties is null ? default : Properties.NamePropertiesName;
-            }
-        }
-
-        /// <summary> The datetime that the backing image version was published. </summary>
-        public DateTimeOffset? PublishedOn
-        {
-            get
-            {
-                return Properties is null ? default : Properties.PublishedOn;
-            }
-        }
-
-        /// <summary> If the version should be excluded from being treated as the latest version. </summary>
-        public bool? IsExcludedFromLatest
-        {
-            get
-            {
-                return Properties is null ? default : Properties.IsExcludedFromLatest;
-            }
-        }
-
-        /// <summary> The size of the OS disk image, in GB. </summary>
-        public int? OSDiskImageSizeInGB
-        {
-            get
-            {
-                return Properties is null ? default : Properties.OSDiskImageSizeInGB;
-            }
-        }
-
-        /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-        }
+        public ImageVersionProperties Properties { get; }
     }
 }

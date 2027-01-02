@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.Monitor.PipelineGroups;
+using Azure.ResourceManager.Monitor._PipelineGroups;
 
-namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
+namespace Azure.ResourceManager.Monitor._PipelineGroups.Models
 {
     /// <summary> Azure Monitor Workspace Logs specific configurations. </summary>
     public partial class AzureMonitorWorkspaceLogsExporter : IJsonModel<AzureMonitorWorkspaceLogsExporter>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitorPipelineGroupsContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManagerMonitor_PipelineGroupsContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(AzureMonitorWorkspaceLogsExporter)} does not support writing '{options.Format}' format.");
             }
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                 return null;
             }
             AzureMonitorWorkspaceLogsApiConfig api = default;
-            PipelineGroupExporterPersistenceConfiguration persistence = default;
+            ExporterPersistenceConfiguration persistence = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.Monitor.PipelineGroups.Models
                     {
                         continue;
                     }
-                    persistence = PipelineGroupExporterPersistenceConfiguration.DeserializePipelineGroupExporterPersistenceConfiguration(prop.Value, options);
+                    persistence = ExporterPersistenceConfiguration.DeserializeExporterPersistenceConfiguration(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

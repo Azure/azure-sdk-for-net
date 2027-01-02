@@ -10,10 +10,10 @@ using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
-using Azure.ResourceManager.NetworkFunction;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._NetworkFunction;
 
-namespace Azure.ResourceManager.NetworkFunction.Mocking
+namespace Azure.ResourceManager._NetworkFunction.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="SubscriptionResource"/>. </summary>
     public partial class MockableNetworkFunctionSubscriptionResource : ArmResource
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.NetworkFunction.Mocking
         {
         }
 
-        private ClientDiagnostics AzureTrafficCollectorsBySubscriptionClientDiagnostics => _azureTrafficCollectorsBySubscriptionClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.NetworkFunction.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+        private ClientDiagnostics AzureTrafficCollectorsBySubscriptionClientDiagnostics => _azureTrafficCollectorsBySubscriptionClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager._NetworkFunction.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
         private AzureTrafficCollectorsBySubscription AzureTrafficCollectorsBySubscriptionRestClient => _azureTrafficCollectorsBySubscriptionRestClient ??= new AzureTrafficCollectorsBySubscription(AzureTrafficCollectorsBySubscriptionClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.NetworkFunction/azureTrafficCollectors", out string apiVersion) ? apiVersion : "2022-11-01");
 

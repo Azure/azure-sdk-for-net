@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Nginx.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (NginxDeploymentApiKeyData item in Value)
+            foreach (NginxDeploymentApiKeyResultData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Nginx.Models
             {
                 return null;
             }
-            IList<NginxDeploymentApiKeyData> value = default;
+            IList<NginxDeploymentApiKeyResultData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<NginxDeploymentApiKeyData> array = new List<NginxDeploymentApiKeyData>();
+                    List<NginxDeploymentApiKeyResultData> array = new List<NginxDeploymentApiKeyResultData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(NginxDeploymentApiKeyData.DeserializeNginxDeploymentApiKeyData(item, options));
+                        array.Add(NginxDeploymentApiKeyResultData.DeserializeNginxDeploymentApiKeyResultData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Nginx.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new NginxDeploymentApiKeyListResult(value ?? new ChangeTrackingList<NginxDeploymentApiKeyData>(), nextLink, additionalBinaryDataProperties);
+            return new NginxDeploymentApiKeyListResult(value ?? new ChangeTrackingList<NginxDeploymentApiKeyResultData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

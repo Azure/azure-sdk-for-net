@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Grafana.Models
         /// <param name="security"> Grafana security settings. </param>
         /// <param name="unifiedAlertingScreenshots"> Grafana Unified Alerting Screenshots settings. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GrafanaConfigurations(GrafanaSmtpSettings smtp, GrafanaSnapshotsSettings snapshots, GrafanaUserSettings users, GrafanaSecuritySettings security, UnifiedAlertingScreenshots unifiedAlertingScreenshots, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GrafanaConfigurations(Smtp smtp, Snapshots snapshots, Users users, Security security, UnifiedAlertingScreenshots unifiedAlertingScreenshots, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Smtp = smtp;
             Snapshots = snapshots;
@@ -45,60 +45,60 @@ namespace Azure.ResourceManager.Grafana.Models
         /// Email server settings.
         /// https://grafana.com/docs/grafana/v9.0/setup-grafana/configure-grafana/#smtp
         /// </summary>
-        public GrafanaSmtpSettings Smtp { get; set; }
+        public Smtp Smtp { get; set; }
 
         /// <summary> Grafana Snapshots settings. </summary>
-        internal GrafanaSnapshotsSettings Snapshots { get; set; }
+        internal Snapshots Snapshots { get; set; }
 
         /// <summary> Grafana users settings. </summary>
-        public GrafanaUserSettings Users { get; set; }
+        public Users Users { get; set; }
 
         /// <summary> Grafana security settings. </summary>
-        internal GrafanaSecuritySettings Security { get; set; }
+        internal Security Security { get; set; }
 
         /// <summary> Grafana Unified Alerting Screenshots settings. </summary>
         internal UnifiedAlertingScreenshots UnifiedAlertingScreenshots { get; set; }
 
         /// <summary> Set to false to disable external snapshot publish endpoint. </summary>
-        public bool? IsExternalEnabled
+        public bool? ExternalEnabled
         {
             get
             {
-                return Snapshots is null ? default : Snapshots.IsExternalEnabled;
+                return Snapshots is null ? default : Snapshots.ExternalEnabled;
             }
             set
             {
                 if (Snapshots is null)
                 {
-                    Snapshots = new GrafanaSnapshotsSettings();
+                    Snapshots = new Snapshots();
                 }
-                Snapshots.IsExternalEnabled = value;
+                Snapshots.ExternalEnabled = value;
             }
         }
 
         /// <summary> Set to true to execute the CSRF check even if the login cookie is not in a request (default false). </summary>
-        public bool? IsCsrfAlwaysCheckEnabled
+        public bool? CsrfAlwaysCheck
         {
             get
             {
-                return Security is null ? default : Security.IsCsrfAlwaysCheckEnabled;
+                return Security is null ? default : Security.CsrfAlwaysCheck;
             }
             set
             {
                 if (Security is null)
                 {
-                    Security = new GrafanaSecuritySettings();
+                    Security = new Security();
                 }
-                Security.IsCsrfAlwaysCheckEnabled = value;
+                Security.CsrfAlwaysCheck = value;
             }
         }
 
         /// <summary> Set to false to disable capture screenshot in Unified Alert due to performance issue. </summary>
-        public bool? IsCaptureEnabled
+        public bool? CaptureEnabled
         {
             get
             {
-                return UnifiedAlertingScreenshots is null ? default : UnifiedAlertingScreenshots.IsCaptureEnabled;
+                return UnifiedAlertingScreenshots is null ? default : UnifiedAlertingScreenshots.CaptureEnabled;
             }
             set
             {
@@ -106,7 +106,7 @@ namespace Azure.ResourceManager.Grafana.Models
                 {
                     UnifiedAlertingScreenshots = new UnifiedAlertingScreenshots();
                 }
-                UnifiedAlertingScreenshots.IsCaptureEnabled = value;
+                UnifiedAlertingScreenshots.CaptureEnabled = value;
             }
         }
     }

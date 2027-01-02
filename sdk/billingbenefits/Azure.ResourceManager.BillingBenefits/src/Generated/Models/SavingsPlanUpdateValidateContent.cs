@@ -20,19 +20,19 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Initializes a new instance of <see cref="SavingsPlanUpdateValidateContent"/>. </summary>
         public SavingsPlanUpdateValidateContent()
         {
-            Benefits = new ChangeTrackingList<BillingBenefitsSavingsPlanPatchProperties>();
+            Benefits = new ChangeTrackingList<SavingsPlanUpdateRequestProperties>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SavingsPlanUpdateValidateContent"/>. </summary>
         /// <param name="benefits"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsPlanUpdateValidateContent(IList<BillingBenefitsSavingsPlanPatchProperties> benefits, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsPlanUpdateValidateContent(IList<SavingsPlanUpdateRequestProperties> benefits, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Benefits = benefits;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets the Benefits. </summary>
-        public IList<BillingBenefitsSavingsPlanPatchProperties> Benefits { get; }
+        public IList<SavingsPlanUpdateRequestProperties> Benefits { get; }
     }
 }

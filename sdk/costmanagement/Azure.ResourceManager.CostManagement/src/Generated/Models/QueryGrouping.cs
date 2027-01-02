@@ -25,23 +25,23 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             Argument.AssertNotNull(name, nameof(name));
 
-            ColumnType = columnType;
+            Type = columnType;
             Name = name;
         }
 
         /// <summary> Initializes a new instance of <see cref="QueryGrouping"/>. </summary>
-        /// <param name="columnType"> Has type of the column to group. </param>
+        /// <param name="type"> Has type of the column to group. </param>
         /// <param name="name"> The name of the column to group. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryGrouping(QueryColumnType columnType, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryGrouping(QueryColumnType @type, string name, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ColumnType = columnType;
+            Type = @type;
             Name = name;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Has type of the column to group. </summary>
-        public QueryColumnType ColumnType { get; }
+        public QueryColumnType Type { get; }
 
         /// <summary> The name of the column to group. </summary>
         public string Name { get; }

@@ -16,13 +16,13 @@ namespace Azure.AI.Language.Conversations.Models
     {
         private readonly string _value;
         /// <summary> AfterApprox temporal modifier. </summary>
-        private const string AfterApproximateValue = "AfterApprox";
+        private const string AfterApproxValue = "AfterApprox";
         /// <summary> Before temporal modifier. </summary>
         private const string BeforeValue = "Before";
         /// <summary> BeforeStart temporal modifier. </summary>
         private const string BeforeStartValue = "BeforeStart";
         /// <summary> Approx temporal modifier. </summary>
-        private const string ApproximateValue = "Approx";
+        private const string ApproxValue = "Approx";
         /// <summary> ReferenceUndefined temporal modifier. </summary>
         private const string ReferenceUndefinedValue = "ReferenceUndefined";
         /// <summary> SinceEnd temporal modifier. </summary>
@@ -46,7 +46,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> AfterStart temporal modifier. </summary>
         private const string AfterStartValue = "AfterStart";
         /// <summary> BeforeApprox temporal modifier. </summary>
-        private const string BeforeApproximateValue = "BeforeApprox";
+        private const string BeforeApproxValue = "BeforeApprox";
         /// <summary> Mid temporal modifier. </summary>
         private const string MidValue = "Mid";
         /// <summary> More temporal modifier. </summary>
@@ -63,7 +63,7 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> AfterApprox temporal modifier. </summary>
-        public static TemporalModifier AfterApproximate { get; } = new TemporalModifier(AfterApproximateValue);
+        public static TemporalModifier AfterApprox { get; } = new TemporalModifier(AfterApproxValue);
 
         /// <summary> Before temporal modifier. </summary>
         public static TemporalModifier Before { get; } = new TemporalModifier(BeforeValue);
@@ -72,7 +72,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static TemporalModifier BeforeStart { get; } = new TemporalModifier(BeforeStartValue);
 
         /// <summary> Approx temporal modifier. </summary>
-        public static TemporalModifier Approximate { get; } = new TemporalModifier(ApproximateValue);
+        public static TemporalModifier Approx { get; } = new TemporalModifier(ApproxValue);
 
         /// <summary> ReferenceUndefined temporal modifier. </summary>
         public static TemporalModifier ReferenceUndefined { get; } = new TemporalModifier(ReferenceUndefinedValue);
@@ -108,7 +108,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static TemporalModifier AfterStart { get; } = new TemporalModifier(AfterStartValue);
 
         /// <summary> BeforeApprox temporal modifier. </summary>
-        public static TemporalModifier BeforeApproximate { get; } = new TemporalModifier(BeforeApproximateValue);
+        public static TemporalModifier BeforeApprox { get; } = new TemporalModifier(BeforeApproxValue);
 
         /// <summary> Mid temporal modifier. </summary>
         public static TemporalModifier Mid { get; } = new TemporalModifier(MidValue);

@@ -33,10 +33,10 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="immutableResourceId"> The immutable resource Id of the communication service. </param>
         /// <param name="linkedDomains"> List of email Domain resource Ids. </param>
         /// <param name="publicNetworkAccess"> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </param>
-        /// <param name="isLocalAuthDisabled"> Disable local authentication for the CommunicationService. </param>
+        /// <param name="disableLocalAuth"> Disable local authentication for the CommunicationService. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <returns> A new <see cref="Communication.CommunicationServiceResourceData"/> instance for mocking. </returns>
-        public static CommunicationServiceResourceData CommunicationServiceResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CommunicationServicesProvisioningState? provisioningState = default, string hostName = default, string dataLocation = default, ResourceIdentifier notificationHubId = default, string version = default, Guid? immutableResourceId = default, IEnumerable<string> linkedDomains = default, CommunicationPublicNetworkAccess? publicNetworkAccess = default, bool? isLocalAuthDisabled = default, ManagedServiceIdentity identity = default)
+        public static CommunicationServiceResourceData CommunicationServiceResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, CommunicationServicesProvisioningState? provisioningState = default, string hostName = default, string dataLocation = default, string notificationHubId = default, string version = default, string immutableResourceId = default, IEnumerable<string> linkedDomains = default, PublicNetworkAccess? publicNetworkAccess = default, bool? disableLocalAuth = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Communication.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && hostName is null && dataLocation is null && notificationHubId is null && version is null && immutableResourceId is null && linkedDomains is null && publicNetworkAccess is null && isLocalAuthDisabled is null ? default : new CommunicationServiceProperties(
+                provisioningState is null && hostName is null && dataLocation is null && notificationHubId is null && version is null && immutableResourceId is null && linkedDomains is null && publicNetworkAccess is null && disableLocalAuth is null ? default : new CommunicationServiceProperties(
                     provisioningState,
                     hostName,
                     dataLocation,
@@ -56,7 +56,7 @@ namespace Azure.ResourceManager.Communication.Models
                     immutableResourceId,
                     (linkedDomains ?? new ChangeTrackingList<string>()).ToList(),
                     publicNetworkAccess,
-                    isLocalAuthDisabled,
+                    disableLocalAuth,
                     default),
                 identity,
                 default);
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="disableLocalAuth"> Disable local authentication for the CommunicationService. </param>
         /// <param name="identity"> Managed service identity (system assigned and/or user assigned identities). </param>
         /// <returns> A new <see cref="Models.CommunicationServiceResourcePatch"/> instance for mocking. </returns>
-        public static CommunicationServiceResourcePatch CommunicationServiceResourcePatch(IDictionary<string, string> tags = default, IEnumerable<string> linkedDomains = default, CommunicationPublicNetworkAccess? publicNetworkAccess = default, bool? disableLocalAuth = default, ManagedServiceIdentity identity = default)
+        public static CommunicationServiceResourcePatch CommunicationServiceResourcePatch(IDictionary<string, string> tags = default, IEnumerable<string> linkedDomains = default, PublicNetworkAccess? publicNetworkAccess = default, bool? disableLocalAuth = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -77,21 +77,21 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> An ARM resource with that can accept tags. </summary>
         /// <param name="tags"> Tags of the service which is a list of key value pairs that describe the resource. </param>
-        /// <returns> A new <see cref="Models.CommunicationAcceptTags"/> instance for mocking. </returns>
-        public static CommunicationAcceptTags CommunicationAcceptTags(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.TaggedResource"/> instance for mocking. </returns>
+        public static TaggedResource TaggedResource(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CommunicationAcceptTags(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new TaggedResource(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> Description of an Azure Notification Hub to link to the communication service. </summary>
         /// <param name="resourceId"> The resource ID of the notification hub. </param>
         /// <param name="connectionString"> Connection string for the notification hub. </param>
-        /// <returns> A new <see cref="Models.LinkNotificationHubContent"/> instance for mocking. </returns>
-        public static LinkNotificationHubContent LinkNotificationHubContent(ResourceIdentifier resourceId = default, string connectionString = default)
+        /// <returns> A new <see cref="Models.LinkNotificationHubParameters"/> instance for mocking. </returns>
+        public static LinkNotificationHubParameters LinkNotificationHubParameters(string resourceId = default, string connectionString = default)
         {
-            return new LinkNotificationHubContent(resourceId, connectionString, default);
+            return new LinkNotificationHubParameters(resourceId, connectionString, default);
         }
 
         /// <summary> A notification hub that has been linked to the communication service. </summary>
@@ -115,38 +115,38 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Parameters describes the request to regenerate access keys. </summary>
         /// <param name="keyType"> The keyType to regenerate. Must be either 'primary' or 'secondary'(case-insensitive). </param>
-        /// <returns> A new <see cref="Models.RegenerateCommunicationServiceKeyContent"/> instance for mocking. </returns>
-        public static RegenerateCommunicationServiceKeyContent RegenerateCommunicationServiceKeyContent(CommunicationServiceKeyType? keyType = default)
+        /// <returns> A new <see cref="Models.RegenerateKeyParameters"/> instance for mocking. </returns>
+        public static RegenerateKeyParameters RegenerateKeyParameters(KeyType? keyType = default)
         {
-            return new RegenerateCommunicationServiceKeyContent(keyType, default);
+            return new RegenerateKeyParameters(keyType, default);
         }
 
         /// <summary> Data POST-ed to the nameAvailability action. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CommunicationServiceNameAvailabilityContent"/> instance for mocking. </returns>
-        public static CommunicationServiceNameAvailabilityContent CommunicationServiceNameAvailabilityContent(string name = default, ResourceType? resourceType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.NameAvailabilityParameters"/> instance for mocking. </returns>
+        public static NameAvailabilityParameters NameAvailabilityParameters(string name = default, string @type = default)
         {
-            return new CommunicationServiceNameAvailabilityContent(name, resourceType, default);
+            return new NameAvailabilityParameters(name, @type, default);
         }
 
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CommunicationNameAvailabilityContent"/> instance for mocking. </returns>
-        public static CommunicationNameAvailabilityContent CommunicationNameAvailabilityContent(string name = default, ResourceType? resourceType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new CommunicationNameAvailabilityContent(name, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.CommunicationNameAvailabilityResult"/> instance for mocking. </returns>
-        public static CommunicationNameAvailabilityResult CommunicationNameAvailabilityResult(bool? isNameAvailable = default, CommunicationNameAvailabilityReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new CommunicationNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -163,12 +163,12 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="verificationStates"> List of VerificationStatusRecord. </param>
         /// <param name="verificationRecords"> List of DnsRecord. </param>
         /// <param name="userEngagementTracking"> Describes whether user engagement tracking is enabled or disabled. </param>
-        /// <returns> A new <see cref="Communication.CommunicationDomainResourceData"/> instance for mocking. </returns>
-        public static CommunicationDomainResourceData CommunicationDomainResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DomainProvisioningState? provisioningState = default, string dataLocation = default, string fromSenderDomain = default, string mailFromSenderDomain = default, DomainManagement? domainManagement = default, DomainPropertiesVerificationStates verificationStates = default, DomainPropertiesVerificationRecords verificationRecords = default, UserEngagementTracking? userEngagementTracking = default)
+        /// <returns> A new <see cref="Communication.DomainResourceData"/> instance for mocking. </returns>
+        public static DomainResourceData DomainResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DomainsProvisioningState? provisioningState = default, string dataLocation = default, string fromSenderDomain = default, string mailFromSenderDomain = default, DomainManagement? domainManagement = default, DomainPropertiesVerificationStates verificationStates = default, DomainPropertiesVerificationRecords verificationRecords = default, UserEngagementTracking? userEngagementTracking = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CommunicationDomainResourceData(
+            return new DomainResourceData(
                 id,
                 name,
                 resourceType,
@@ -192,16 +192,16 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="domain"> A class that represents a VerificationStatus record. </param>
         /// <param name="spf"> A class that represents a VerificationStatus record. </param>
         /// <param name="dkim"> A class that represents a VerificationStatus record. </param>
-        /// <param name="dkim2"> A class that represents a VerificationStatus record. </param>
+        /// <param name="dkiM2"> A class that represents a VerificationStatus record. </param>
         /// <param name="dmarc"> A class that represents a VerificationStatus record. </param>
         /// <returns> A new <see cref="Models.DomainPropertiesVerificationStates"/> instance for mocking. </returns>
-        public static DomainPropertiesVerificationStates DomainPropertiesVerificationStates(DomainVerificationStatusRecord domain = default, DomainVerificationStatusRecord spf = default, DomainVerificationStatusRecord dkim = default, DomainVerificationStatusRecord dkim2 = default, DomainVerificationStatusRecord dmarc = default)
+        public static DomainPropertiesVerificationStates DomainPropertiesVerificationStates(DomainVerificationStatusRecord domain = default, VerificationStatusRecord spf = default, VerificationStatusRecord dkim = default, VerificationStatusRecord dkiM2 = default, VerificationStatusRecord dmarc = default)
         {
             return new DomainPropertiesVerificationStates(
                 domain,
                 spf,
                 dkim,
-                dkim2,
+                dkiM2,
                 dmarc,
                 default);
         }
@@ -209,57 +209,57 @@ namespace Azure.ResourceManager.Communication.Models
         /// <summary> A class that represents a VerificationStatus record. </summary>
         /// <param name="status"> Status of the verification operation. </param>
         /// <param name="errorCode"> Error code. This property will only be present if the status is UnableToVerify. </param>
-        /// <returns> A new <see cref="Models.DomainVerificationStatusRecord"/> instance for mocking. </returns>
-        public static DomainVerificationStatusRecord DomainVerificationStatusRecord(DomainRecordVerificationStatus? status = default, string errorCode = default)
+        /// <returns> A new <see cref="Models.VerificationStatusRecord"/> instance for mocking. </returns>
+        public static VerificationStatusRecord VerificationStatusRecord(VerificationStatus? status = default, string errorCode = default)
         {
-            return new DomainVerificationStatusRecord(status, errorCode, default);
+            return new VerificationStatusRecord(status, errorCode, default);
         }
 
         /// <summary> List of DnsRecord. </summary>
         /// <param name="domain"> A class that represents a VerificationStatus record. </param>
         /// <param name="spf"> A class that represents a VerificationStatus record. </param>
         /// <param name="dkim"> A class that represents a VerificationStatus record. </param>
-        /// <param name="dkim2"> A class that represents a VerificationStatus record. </param>
+        /// <param name="dkiM2"> A class that represents a VerificationStatus record. </param>
         /// <param name="dmarc"> A class that represents a VerificationStatus record. </param>
         /// <returns> A new <see cref="Models.DomainPropertiesVerificationRecords"/> instance for mocking. </returns>
-        public static DomainPropertiesVerificationRecords DomainPropertiesVerificationRecords(VerificationDnsRecord domain = default, VerificationDnsRecord spf = default, VerificationDnsRecord dkim = default, VerificationDnsRecord dkim2 = default, VerificationDnsRecord dmarc = default)
+        public static DomainPropertiesVerificationRecords DomainPropertiesVerificationRecords(VerificationDnsRecord domain = default, DnsRecord spf = default, DnsRecord dkim = default, DnsRecord dkiM2 = default, DnsRecord dmarc = default)
         {
             return new DomainPropertiesVerificationRecords(
                 domain,
                 spf,
                 dkim,
-                dkim2,
+                dkiM2,
                 dmarc,
                 default);
         }
 
         /// <summary> A class that represents a VerificationStatus record. </summary>
-        /// <param name="dnsRecordType"> Type of the DNS record. Example: TXT. </param>
+        /// <param name="type"> Type of the DNS record. Example: TXT. </param>
         /// <param name="name"> Name of the DNS record. </param>
         /// <param name="value"> Value of the DNS record. </param>
-        /// <param name="timeToLiveInSeconds"> Represents an expiry time in seconds to represent how long this entry can be cached by the resolver, default = 3600sec. </param>
-        /// <returns> A new <see cref="Models.VerificationDnsRecord"/> instance for mocking. </returns>
-        public static VerificationDnsRecord VerificationDnsRecord(string dnsRecordType = default, string name = default, string value = default, int? timeToLiveInSeconds = default)
+        /// <param name="ttl"> Represents an expiry time in seconds to represent how long this entry can be cached by the resolver, default = 3600sec. </param>
+        /// <returns> A new <see cref="Models.DnsRecord"/> instance for mocking. </returns>
+        public static DnsRecord DnsRecord(string @type = default, string name = default, string value = default, int? ttl = default)
         {
-            return new VerificationDnsRecord(dnsRecordType, name, value, timeToLiveInSeconds, default);
+            return new DnsRecord(@type, name, value, ttl, default);
         }
 
         /// <param name="tags"> Tags of the service which is a list of key value pairs that describe the resource. </param>
         /// <param name="userEngagementTracking"> Describes whether user engagement tracking is enabled or disabled. </param>
-        /// <returns> A new <see cref="Models.CommunicationDomainResourcePatch"/> instance for mocking. </returns>
-        public static CommunicationDomainResourcePatch CommunicationDomainResourcePatch(IDictionary<string, string> tags = default, UserEngagementTracking? userEngagementTracking = default)
+        /// <returns> A new <see cref="Models.DomainResourcePatch"/> instance for mocking. </returns>
+        public static DomainResourcePatch DomainResourcePatch(IDictionary<string, string> tags = default, UserEngagementTracking? userEngagementTracking = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CommunicationDomainResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, userEngagementTracking is null ? default : new UpdateDomainProperties(userEngagementTracking, default));
+            return new DomainResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, userEngagementTracking is null ? default : new UpdateDomainProperties(userEngagementTracking, default));
         }
 
         /// <summary> Input parameter for verification APIs. </summary>
         /// <param name="verificationType"> Type of verification. </param>
-        /// <returns> A new <see cref="Models.DomainsRecordVerificationContent"/> instance for mocking. </returns>
-        public static DomainsRecordVerificationContent DomainsRecordVerificationContent(DomainRecordVerificationType verificationType = default)
+        /// <returns> A new <see cref="Models.VerificationParameter"/> instance for mocking. </returns>
+        public static VerificationParameter VerificationParameter(VerificationType verificationType = default)
         {
-            return new DomainsRecordVerificationContent(verificationType, default);
+            return new VerificationParameter(verificationType, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -305,7 +305,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="displayName"> The display name for the senderUsername. </param>
         /// <param name="provisioningState"> Provisioning state of the resource. Unknown is the default state for Communication Services. </param>
         /// <returns> A new <see cref="Communication.SenderUsernameResourceData"/> instance for mocking. </returns>
-        public static SenderUsernameResourceData SenderUsernameResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string dataLocation = default, string username = default, string displayName = default, CommunicationServiceProvisioningState? provisioningState = default)
+        public static SenderUsernameResourceData SenderUsernameResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string dataLocation = default, string username = default, string displayName = default, ProvisioningState? provisioningState = default)
         {
             return new SenderUsernameResourceData(
                 id,
@@ -323,15 +323,15 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="username"> The SMTP username. Could be free form or in the email address format. </param>
         /// <param name="entraApplicationId"> The application Id for the linked Entra Application. </param>
         /// <param name="tenantId"> The tenant of the linked Entra Application. </param>
-        /// <returns> A new <see cref="Communication.CommunicationSmtpUsernameData"/> instance for mocking. </returns>
-        public static CommunicationSmtpUsernameData CommunicationSmtpUsernameData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string username = default, string entraApplicationId = default, Guid? tenantId = default)
+        /// <returns> A new <see cref="Communication.SmtpUsernameResourceData"/> instance for mocking. </returns>
+        public static SmtpUsernameResourceData SmtpUsernameResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string username = default, string entraApplicationId = default, string tenantId = default)
         {
-            return new CommunicationSmtpUsernameData(
+            return new SmtpUsernameResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                username is null && entraApplicationId is null && tenantId is null ? default : new SmtpUsernameProperties(username, entraApplicationId, tenantId.GetValueOrDefault(), default),
+                username is null && entraApplicationId is null && tenantId is null ? default : new SmtpUsernameProperties(username, entraApplicationId, tenantId, default),
                 default);
         }
 
@@ -340,18 +340,18 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="listName"> The name of the suppression list. This value must match one of the valid sender usernames of the sending domain. </param>
-        /// <param name="lastUpdatedOn"> The date the resource was last updated. </param>
-        /// <param name="createdOn"> The date the resource was created. </param>
+        /// <param name="lastUpdatedTimeStamp"> The date the resource was last updated. </param>
+        /// <param name="createdTimeStamp"> The date the resource was created. </param>
         /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
-        /// <returns> A new <see cref="Communication.EmailSuppressionListData"/> instance for mocking. </returns>
-        public static EmailSuppressionListData EmailSuppressionListData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string listName = default, DateTimeOffset? lastUpdatedOn = default, DateTimeOffset? createdOn = default, string dataLocation = default)
+        /// <returns> A new <see cref="Communication.SuppressionListResourceData"/> instance for mocking. </returns>
+        public static SuppressionListResourceData SuppressionListResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string listName = default, string lastUpdatedTimeStamp = default, string createdTimeStamp = default, string dataLocation = default)
         {
-            return new EmailSuppressionListData(
+            return new SuppressionListResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                listName is null && lastUpdatedOn is null && createdOn is null && dataLocation is null ? default : new SuppressionListProperties(listName, lastUpdatedOn, createdOn, dataLocation, default),
+                listName is null && lastUpdatedTimeStamp is null && createdTimeStamp is null && dataLocation is null ? default : new SuppressionListProperties(listName, lastUpdatedTimeStamp, createdTimeStamp, dataLocation, default),
                 default);
         }
 
@@ -365,10 +365,10 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="notes"> An optional property to provide contextual notes or a description for an address. </param>
         /// <param name="lastModified"> The date the address was last updated in a suppression list. </param>
         /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
-        /// <returns> A new <see cref="Communication.EmailSuppressionListAddressData"/> instance for mocking. </returns>
-        public static EmailSuppressionListAddressData EmailSuppressionListAddressData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string email = default, string firstName = default, string lastName = default, string notes = default, DateTimeOffset? lastModified = default, string dataLocation = default)
+        /// <returns> A new <see cref="Communication.SuppressionListAddressResourceData"/> instance for mocking. </returns>
+        public static SuppressionListAddressResourceData SuppressionListAddressResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string email = default, string firstName = default, string lastName = default, string notes = default, DateTimeOffset? lastModified = default, string dataLocation = default)
         {
-            return new EmailSuppressionListAddressData(
+            return new SuppressionListAddressResourceData(
                 id,
                 name,
                 resourceType,
@@ -395,12 +395,12 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="hostName"> FQDN of the CommunicationService instance. </param>
         /// <param name="dataLocation"> The location where the communication service stores its data at rest. </param>
-        /// <param name="notificationHubId"> Resource ID of an Azure Notification Hub linked to this resource. </param>
+        /// <param name="notificationHubId"></param>
         /// <param name="version"> Version of the CommunicationService resource. Probably you need the same or higher version of client SDKs. </param>
-        /// <param name="immutableResourceId"> The immutable resource Id of the communication service. </param>
+        /// <param name="immutableResourceId"></param>
         /// <param name="linkedDomains"> List of email Domain resource Ids. </param>
-        /// <param name="publicNetworkAccess"> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </param>
-        /// <param name="isLocalAuthDisabled"> Disable local authentication for the CommunicationService. </param>
+        /// <param name="publicNetworkAccess"></param>
+        /// <param name="isLocalAuthDisabled"></param>
         /// <returns> A new <see cref="Communication.CommunicationServiceResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CommunicationServiceResourceData CommunicationServiceResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ManagedServiceIdentity identity, CommunicationServicesProvisioningState? provisioningState, string hostName, string dataLocation, ResourceIdentifier notificationHubId, string version, Guid? immutableResourceId, IEnumerable<string> linkedDomains, CommunicationPublicNetworkAccess? publicNetworkAccess, bool? isLocalAuthDisabled)
@@ -412,18 +412,40 @@ namespace Azure.ResourceManager.Communication.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && hostName is null && dataLocation is null && notificationHubId is null && version is null && immutableResourceId is null && linkedDomains is null && publicNetworkAccess is null && isLocalAuthDisabled is null ? default : new CommunicationServiceProperties(
+                provisioningState is null && hostName is null && dataLocation is null && version is null && linkedDomains is null ? default : new CommunicationServiceProperties(
                     provisioningState,
                     hostName,
                     dataLocation,
-                    notificationHubId,
+                    default,
                     version,
-                    immutableResourceId,
+                    default,
                     (linkedDomains ?? new ChangeTrackingList<string>()).ToList(),
-                    publicNetworkAccess,
-                    isLocalAuthDisabled,
+                    default,
+                    default,
                     default),
                 identity,
+                default);
+        }
+
+        /// <summary> A class representing a SenderUsername resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="dataLocation"> The location where the SenderUsername resource data is stored at rest. </param>
+        /// <param name="username"> A sender senderUsername to be used when sending emails. </param>
+        /// <param name="displayName"> The display name for the senderUsername. </param>
+        /// <param name="provisioningState"></param>
+        /// <returns> A new <see cref="Communication.SenderUsernameResourceData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SenderUsernameResourceData SenderUsernameResourceData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string dataLocation, string username, string displayName, CommunicationServiceProvisioningState? provisioningState)
+        {
+            return new SenderUsernameResourceData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                dataLocation is null && username is null && displayName is null ? default : new SenderUsernameProperties(dataLocation, username, displayName, default, default),
                 default);
         }
 
@@ -438,9 +460,9 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="hostName"> FQDN of the CommunicationService instance. </param>
         /// <param name="dataLocation"> The location where the communication service stores its data at rest. </param>
-        /// <param name="notificationHubId"> Resource ID of an Azure Notification Hub linked to this resource. </param>
+        /// <param name="notificationHubId"></param>
         /// <param name="version"> Version of the CommunicationService resource. Probably you need the same or higher version of client SDKs. </param>
-        /// <param name="immutableResourceId"> The immutable resource Id of the communication service. </param>
+        /// <param name="immutableResourceId"></param>
         /// <param name="linkedDomains"> List of email Domain resource Ids. </param>
         /// <returns> A new <see cref="Communication.CommunicationServiceResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -453,13 +475,13 @@ namespace Azure.ResourceManager.Communication.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && hostName is null && dataLocation is null && notificationHubId is null && version is null && immutableResourceId is null && linkedDomains is null ? default : new CommunicationServiceProperties(
+                provisioningState is null && hostName is null && dataLocation is null && version is null && linkedDomains is null ? default : new CommunicationServiceProperties(
                     provisioningState,
                     hostName,
                     dataLocation,
-                    notificationHubId,
+                    default,
                     version,
-                    immutableResourceId,
+                    default,
                     (linkedDomains ?? new ChangeTrackingList<string>()).ToList(),
                     default,
                     default,
@@ -478,9 +500,9 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="provisioningState"> Provisioning state of the resource. </param>
         /// <param name="hostName"> FQDN of the CommunicationService instance. </param>
         /// <param name="dataLocation"> The location where the communication service stores its data at rest. </param>
-        /// <param name="notificationHubId"> Resource ID of an Azure Notification Hub linked to this resource. </param>
+        /// <param name="notificationHubId"></param>
         /// <param name="version"> Version of the CommunicationService resource. Probably you need the same or higher version of client SDKs. </param>
-        /// <param name="immutableResourceId"> The immutable resource Id of the communication service. </param>
+        /// <param name="immutableResourceId"></param>
         /// <param name="linkedDomains"> List of email Domain resource Ids. </param>
         /// <returns> A new <see cref="Communication.CommunicationServiceResourceData"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -493,13 +515,13 @@ namespace Azure.ResourceManager.Communication.Models
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                provisioningState is null && hostName is null && dataLocation is null && notificationHubId is null && version is null && immutableResourceId is null && linkedDomains is null ? default : new CommunicationServiceProperties(
+                provisioningState is null && hostName is null && dataLocation is null && version is null && linkedDomains is null ? default : new CommunicationServiceProperties(
                     provisioningState,
                     hostName,
                     dataLocation,
-                    notificationHubId,
+                    default,
                     version,
-                    immutableResourceId,
+                    default,
                     (linkedDomains ?? new ChangeTrackingList<string>()).ToList(),
                     default,
                     default,

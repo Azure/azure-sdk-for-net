@@ -18,30 +18,30 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="GcmCredentialProperties"/>. </summary>
-        /// <param name="gcmApiKey"> Gets or sets the Google API key. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="gcmApiKey"/> is null. </exception>
-        public GcmCredentialProperties(string gcmApiKey)
+        /// <param name="googleApiKey"> Gets or sets the Google API key. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="googleApiKey"/> is null. </exception>
+        public GcmCredentialProperties(string googleApiKey)
         {
-            Argument.AssertNotNull(gcmApiKey, nameof(gcmApiKey));
+            Argument.AssertNotNull(googleApiKey, nameof(googleApiKey));
 
-            GcmApiKey = gcmApiKey;
+            GoogleApiKey = googleApiKey;
         }
 
         /// <summary> Initializes a new instance of <see cref="GcmCredentialProperties"/>. </summary>
         /// <param name="gcmEndpoint"> Gets or sets the GCM endpoint. </param>
-        /// <param name="gcmApiKey"> Gets or sets the Google API key. </param>
+        /// <param name="googleApiKey"> Gets or sets the Google API key. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GcmCredentialProperties(Uri gcmEndpoint, string gcmApiKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GcmCredentialProperties(string gcmEndpoint, string googleApiKey, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             GcmEndpoint = gcmEndpoint;
-            GcmApiKey = gcmApiKey;
+            GoogleApiKey = googleApiKey;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Gets or sets the GCM endpoint. </summary>
-        public Uri GcmEndpoint { get; set; }
+        public string GcmEndpoint { get; set; }
 
         /// <summary> Gets or sets the Google API key. </summary>
-        public string GcmApiKey { get; set; }
+        public string GoogleApiKey { get; set; }
     }
 }

@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                 writer.WriteStartArray();
                 foreach (InformaticaApplicationTypeMetadata item in ApplicationTypes)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<InformaticaApplicationTypeMetadata>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.InformaticaDataManagement.Models
                 writer.WriteStartArray();
                 foreach (InformaticaRegionsMetadata item in Regions)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<InformaticaRegionsMetadata>(item, options);
                 }
                 writer.WriteEndArray();
             }

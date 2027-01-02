@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.Playwright.Models
         /// <param name="reporting"> Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for the workspace. </param>
         /// <param name="storageUri"> The URI of the Azure storage account used to store workspace artifacts, test results, and reports. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, PlaywrightEnablementStatus? reporting, Uri storageUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PlaywrightWorkspaceUpdateProperties(PlaywrightEnablementStatus? regionalAffinity, PlaywrightEnablementStatus? localAuth, EnablementStatus? reporting, Uri storageUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             RegionalAffinity = regionalAffinity;
             LocalAuth = localAuth;
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.Playwright.Models
         public PlaywrightEnablementStatus? LocalAuth { get; set; }
 
         /// <summary> Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for the workspace. </summary>
-        public PlaywrightEnablementStatus? Reporting { get; set; }
+        public EnablementStatus? Reporting { get; set; }
 
         /// <summary> The URI of the Azure storage account used to store workspace artifacts, test results, and reports. </summary>
         public Uri StorageUri { get; set; }

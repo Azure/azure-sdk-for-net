@@ -12,12 +12,12 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Pool. </summary>
-    internal partial class PoolProperties : PoolUpdateProperties
+    public partial class PoolProperties : PoolUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="PoolProperties"/>. </summary>
         public PoolProperties()
         {
-            HealthStatusDetails = new ChangeTrackingList<DevCenterHealthStatusDetail>();
+            HealthStatusDetails = new ChangeTrackingList<HealthStatusDetail>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PoolProperties"/>. </summary>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="healthStatusDetails"> Details on the Pool health status to help diagnose issues. This is only populated when the pool status indicates the pool is in a non-healthy state. </param>
         /// <param name="devBoxCount"> Indicates the number of provisioned Dev Boxes in this pool. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
-        internal PoolProperties(DevCenterPoolDevBoxDefinitionType? devBoxDefinitionType, string devBoxDefinitionName, DevCenterPoolDevBoxDefinitionDetail devBoxDefinition, string networkConnectionName, DevCenterLicenseType? licenseType, LocalAdminStatus? localAdministrator, StopOnDisconnectConfiguration stopOnDisconnect, DevCenterStopOnNoConnectConfiguration stopOnNoConnect, DevCenterSingleSignOnStatus? singleSignOnStatus, string displayName, DevCenterVirtualNetworkType? virtualNetworkType, IList<string> managedVirtualNetworkRegions, DevCenterActiveHoursConfiguration activeHoursConfiguration, DevCenterDevBoxTunnelEnableStatus? devBoxTunnelEnableStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterHealthStatus? healthStatus, IReadOnlyList<DevCenterHealthStatusDetail> healthStatusDetails, int? devBoxCount, DevCenterProvisioningState? provisioningState) : base(devBoxDefinitionType, devBoxDefinitionName, devBoxDefinition, networkConnectionName, licenseType, localAdministrator, stopOnDisconnect, stopOnNoConnect, singleSignOnStatus, displayName, virtualNetworkType, managedVirtualNetworkRegions, activeHoursConfiguration, devBoxTunnelEnableStatus, additionalBinaryDataProperties)
+        internal PoolProperties(PoolDevBoxDefinitionType? devBoxDefinitionType, string devBoxDefinitionName, PoolDevBoxDefinition devBoxDefinition, string networkConnectionName, LicenseType? licenseType, LocalAdminStatus? localAdministrator, StopOnDisconnectConfiguration stopOnDisconnect, StopOnNoConnectConfiguration stopOnNoConnect, SingleSignOnStatus? singleSignOnStatus, string displayName, VirtualNetworkType? virtualNetworkType, IList<string> managedVirtualNetworkRegions, ActiveHoursConfiguration activeHoursConfiguration, DevBoxTunnelEnableStatus? devBoxTunnelEnableStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties, HealthStatus? healthStatus, IReadOnlyList<HealthStatusDetail> healthStatusDetails, int? devBoxCount, ProvisioningState? provisioningState) : base(devBoxDefinitionType, devBoxDefinitionName, devBoxDefinition, networkConnectionName, licenseType, localAdministrator, stopOnDisconnect, stopOnNoConnect, singleSignOnStatus, displayName, virtualNetworkType, managedVirtualNetworkRegions, activeHoursConfiguration, devBoxTunnelEnableStatus, additionalBinaryDataProperties)
         {
             HealthStatus = healthStatus;
             HealthStatusDetails = healthStatusDetails;
@@ -49,15 +49,15 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Overall health status of the Pool. Indicates whether or not the Pool is available to create Dev Boxes. </summary>
-        public DevCenterHealthStatus? HealthStatus { get; }
+        public HealthStatus? HealthStatus { get; }
 
         /// <summary> Details on the Pool health status to help diagnose issues. This is only populated when the pool status indicates the pool is in a non-healthy state. </summary>
-        public IReadOnlyList<DevCenterHealthStatusDetail> HealthStatusDetails { get; } = new ChangeTrackingList<DevCenterHealthStatusDetail>();
+        public IReadOnlyList<HealthStatusDetail> HealthStatusDetails { get; }
 
         /// <summary> Indicates the number of provisioned Dev Boxes in this pool. </summary>
         public int? DevBoxCount { get; }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

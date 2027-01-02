@@ -26,12 +26,12 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="BulkActionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="BulkActionResource"/> object. </returns>
-        public virtual BulkActionResource GetBulkActionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> object. </returns>
+        public virtual LocationBasedLaunchBulkInstancesOperationResource GetLocationBasedLaunchBulkInstancesOperationResource(ResourceIdentifier id)
         {
-            return new BulkActionResource(Client, id);
+            return new LocationBasedLaunchBulkInstancesOperationResource(Client, id);
         }
     }
 }

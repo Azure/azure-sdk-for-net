@@ -19,25 +19,25 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="PublicInternetAuthorizationRule"/>. </summary>
-        /// <param name="accessRights"> List of access rights. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="accessRights"/> is null. </exception>
-        public PublicInternetAuthorizationRule(IEnumerable<AuthorizationRuleAccessRightExt> accessRights)
+        /// <param name="rights"> List of access rights. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="rights"/> is null. </exception>
+        public PublicInternetAuthorizationRule(IEnumerable<AccessRights> rights)
         {
-            Argument.AssertNotNull(accessRights, nameof(accessRights));
+            Argument.AssertNotNull(rights, nameof(rights));
 
-            AccessRights = accessRights.ToList();
+            Rights = rights.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="PublicInternetAuthorizationRule"/>. </summary>
-        /// <param name="accessRights"> List of access rights. </param>
+        /// <param name="rights"> List of access rights. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PublicInternetAuthorizationRule(IList<AuthorizationRuleAccessRightExt> accessRights, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PublicInternetAuthorizationRule(IList<AccessRights> rights, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AccessRights = accessRights;
+            Rights = rights;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> List of access rights. </summary>
-        public IList<AuthorizationRuleAccessRightExt> AccessRights { get; } = new ChangeTrackingList<AuthorizationRuleAccessRightExt>();
+        public IList<AccessRights> Rights { get; } = new ChangeTrackingList<AccessRights>();
     }
 }

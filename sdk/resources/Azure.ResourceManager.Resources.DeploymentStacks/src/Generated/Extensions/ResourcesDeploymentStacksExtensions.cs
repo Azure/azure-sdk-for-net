@@ -11,6 +11,8 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
+using Azure.ResourceManager.ManagementGroups;
+using Azure.ResourceManager.Resources;
 using Azure.ResourceManager.Resources.DeploymentStacks.Mocking;
 
 namespace Azure.ResourceManager.Resources.DeploymentStacks
@@ -24,156 +26,460 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
             return client.GetCachedClient(client0 => new MockableResourcesDeploymentStacksArmClient(client0, ResourceIdentifier.Root));
         }
 
+        /// <param name="resourceGroupResource"></param>
+        private static MockableResourcesDeploymentStacksResourceGroupResource GetMockableResourcesDeploymentStacksResourceGroupResource(ResourceGroupResource resourceGroupResource)
+        {
+            return resourceGroupResource.GetCachedClient(client => new MockableResourcesDeploymentStacksResourceGroupResource(client, resourceGroupResource.Id));
+        }
+
+        /// <param name="subscriptionResource"></param>
+        private static MockableResourcesDeploymentStacksSubscriptionResource GetMockableResourcesDeploymentStacksSubscriptionResource(SubscriptionResource subscriptionResource)
+        {
+            return subscriptionResource.GetCachedClient(client => new MockableResourcesDeploymentStacksSubscriptionResource(client, subscriptionResource.Id));
+        }
+
+        /// <param name="managementGroupResource"></param>
+        private static MockableResourcesDeploymentStacksManagementGroupResource GetMockableResourcesDeploymentStacksManagementGroupResource(ManagementGroupResource managementGroupResource)
+        {
+            return managementGroupResource.GetCachedClient(client => new MockableResourcesDeploymentStacksManagementGroupResource(client, managementGroupResource.Id));
+        }
+
         /// <summary>
-        /// Gets an object representing a <see cref="DeploymentStackResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="DeploymentStacksAtResourceGroupResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStackResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacksAtResourceGroupResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DeploymentStackResource"/> object. </returns>
-        public static DeploymentStackResource GetDeploymentStackResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DeploymentStacksAtResourceGroupResource"/> object. </returns>
+        public static DeploymentStacksAtResourceGroupResource GetDeploymentStacksAtResourceGroupResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStackResource(id);
+            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacksAtResourceGroupResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="DeploymentStackCollection"/> objects within the specified scope.
+        /// Gets an object representing a <see cref="DeploymentStacksAtSubscriptionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacks(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="DeploymentStackResource"/> objects. </returns>
-        public static DeploymentStackCollection GetDeploymentStacks(this ArmClient client, ResourceIdentifier scope)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacks(scope);
-        }
-
-        /// <summary>
-        /// Gets the Deployment stack with the given name.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStack(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<DeploymentStackResource> GetDeploymentStack(this ArmClient client, ResourceIdentifier scope, string deploymentStackName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStack(scope, deploymentStackName, cancellationToken);
-        }
-
-        /// <summary>
-        /// Gets the Deployment stack with the given name.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStackAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<DeploymentStackResource>> GetDeploymentStackAsync(this ArmClient client, ResourceIdentifier scope, string deploymentStackName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return await GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStackAsync(scope, deploymentStackName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Gets an object representing a <see cref="DeploymentStackWhatIfResultResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStackWhatIfResultResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacksAtSubscriptionResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DeploymentStackWhatIfResultResource"/> object. </returns>
-        public static DeploymentStackWhatIfResultResource GetDeploymentStackWhatIfResultResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DeploymentStacksAtSubscriptionResource"/> object. </returns>
+        public static DeploymentStacksAtSubscriptionResource GetDeploymentStacksAtSubscriptionResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStackWhatIfResultResource(id);
+            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacksAtSubscriptionResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="DeploymentStackWhatIfResultCollection"/> objects within the specified scope.
+        /// Gets an object representing a <see cref="DeploymentStacksAtManagementGroupResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStackWhatIfResults(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacksAtManagementGroupResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="DeploymentStackWhatIfResultResource"/> objects. </returns>
-        public static DeploymentStackWhatIfResultCollection GetDeploymentStackWhatIfResults(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a <see cref="DeploymentStacksAtManagementGroupResource"/> object. </returns>
+        public static DeploymentStacksAtManagementGroupResource GetDeploymentStacksAtManagementGroupResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStackWhatIfResults(scope);
+            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacksAtManagementGroupResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="DeploymentStacksWhatIfResultsAtResourceGroupResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacksWhatIfResultsAtResourceGroupResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="DeploymentStacksWhatIfResultsAtResourceGroupResource"/> object. </returns>
+        public static DeploymentStacksWhatIfResultsAtResourceGroupResource GetDeploymentStacksWhatIfResultsAtResourceGroupResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacksWhatIfResultsAtResourceGroupResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="DeploymentStacksWhatIfResultsAtSubscriptionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacksWhatIfResultsAtSubscriptionResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="DeploymentStacksWhatIfResultsAtSubscriptionResource"/> object. </returns>
+        public static DeploymentStacksWhatIfResultsAtSubscriptionResource GetDeploymentStacksWhatIfResultsAtSubscriptionResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacksWhatIfResultsAtSubscriptionResource(id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="DeploymentStacksWhatIfResultsAtManagementGroupResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStacksWhatIfResultsAtManagementGroupResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="DeploymentStacksWhatIfResultsAtManagementGroupResource"/> object. </returns>
+        public static DeploymentStacksWhatIfResultsAtManagementGroupResource GetDeploymentStacksWhatIfResultsAtManagementGroupResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStacksWhatIfResultsAtManagementGroupResource(id);
+        }
+
+        /// <summary>
+        /// Gets a collection of DeploymentStacksAtResourceGroups in the <see cref="ResourceGroupResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksResourceGroupResource.GetDeploymentStacksAtResourceGroups()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> An object representing collection of DeploymentStacksAtResourceGroups and their operations over a DeploymentStacksAtResourceGroupResource. </returns>
+        public static DeploymentStacksAtResourceGroupCollection GetDeploymentStacksAtResourceGroups(this ResourceGroupResource resourceGroupResource)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableResourcesDeploymentStacksResourceGroupResource(resourceGroupResource).GetDeploymentStacksAtResourceGroups();
         }
 
         /// <summary>
         /// Gets the Deployment stack with the given name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStackWhatIfResult(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksResourceGroupResource.GetDeploymentStacksAtResourceGroupAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<DeploymentStackWhatIfResultResource> GetDeploymentStackWhatIfResult(this ArmClient client, ResourceIdentifier scope, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        public static async Task<Response<DeploymentStacksAtResourceGroupResource>> GetDeploymentStacksAtResourceGroupAsync(this ResourceGroupResource resourceGroupResource, string deploymentStackName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(client, nameof(client));
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStackWhatIfResult(scope, deploymentStacksWhatIfResultName, cancellationToken);
+            return await GetMockableResourcesDeploymentStacksResourceGroupResource(resourceGroupResource).GetDeploymentStacksAtResourceGroupAsync(deploymentStackName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets the Deployment stack with the given name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksArmClient.GetDeploymentStackWhatIfResultAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksResourceGroupResource.GetDeploymentStacksAtResourceGroup(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<DeploymentStacksAtResourceGroupResource> GetDeploymentStacksAtResourceGroup(this ResourceGroupResource resourceGroupResource, string deploymentStackName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableResourcesDeploymentStacksResourceGroupResource(resourceGroupResource).GetDeploymentStacksAtResourceGroup(deploymentStackName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of DeploymentStacksWhatIfResultsAtResourceGroups in the <see cref="ResourceGroupResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksResourceGroupResource.GetDeploymentStacksWhatIfResultsAtResourceGroups()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        /// <returns> An object representing collection of DeploymentStacksWhatIfResultsAtResourceGroups and their operations over a DeploymentStacksWhatIfResultsAtResourceGroupResource. </returns>
+        public static DeploymentStacksWhatIfResultsAtResourceGroupCollection GetDeploymentStacksWhatIfResultsAtResourceGroups(this ResourceGroupResource resourceGroupResource)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableResourcesDeploymentStacksResourceGroupResource(resourceGroupResource).GetDeploymentStacksWhatIfResultsAtResourceGroups();
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksResourceGroupResource.GetDeploymentStacksWhatIfResultsAtResourceGroupAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<DeploymentStackWhatIfResultResource>> GetDeploymentStackWhatIfResultAsync(this ArmClient client, ResourceIdentifier scope, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        public static async Task<Response<DeploymentStacksWhatIfResultsAtResourceGroupResource>> GetDeploymentStacksWhatIfResultsAtResourceGroupAsync(this ResourceGroupResource resourceGroupResource, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(client, nameof(client));
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableResourcesDeploymentStacksArmClient(client).GetDeploymentStackWhatIfResultAsync(scope, deploymentStacksWhatIfResultName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableResourcesDeploymentStacksResourceGroupResource(resourceGroupResource).GetDeploymentStacksWhatIfResultsAtResourceGroupAsync(deploymentStacksWhatIfResultName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksResourceGroupResource.GetDeploymentStacksWhatIfResultsAtResourceGroup(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<DeploymentStacksWhatIfResultsAtResourceGroupResource> GetDeploymentStacksWhatIfResultsAtResourceGroup(this ResourceGroupResource resourceGroupResource, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
+
+            return GetMockableResourcesDeploymentStacksResourceGroupResource(resourceGroupResource).GetDeploymentStacksWhatIfResultsAtResourceGroup(deploymentStacksWhatIfResultName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of DeploymentStacksAtSubscriptions in the <see cref="SubscriptionResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksSubscriptionResource.GetDeploymentStacksAtSubscriptions()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> An object representing collection of DeploymentStacksAtSubscriptions and their operations over a DeploymentStacksAtSubscriptionResource. </returns>
+        public static DeploymentStacksAtSubscriptionCollection GetDeploymentStacksAtSubscriptions(this SubscriptionResource subscriptionResource)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableResourcesDeploymentStacksSubscriptionResource(subscriptionResource).GetDeploymentStacksAtSubscriptions();
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksSubscriptionResource.GetDeploymentStacksAtSubscriptionAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<DeploymentStacksAtSubscriptionResource>> GetDeploymentStacksAtSubscriptionAsync(this SubscriptionResource subscriptionResource, string deploymentStackName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return await GetMockableResourcesDeploymentStacksSubscriptionResource(subscriptionResource).GetDeploymentStacksAtSubscriptionAsync(deploymentStackName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksSubscriptionResource.GetDeploymentStacksAtSubscription(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<DeploymentStacksAtSubscriptionResource> GetDeploymentStacksAtSubscription(this SubscriptionResource subscriptionResource, string deploymentStackName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableResourcesDeploymentStacksSubscriptionResource(subscriptionResource).GetDeploymentStacksAtSubscription(deploymentStackName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of DeploymentStacksWhatIfResultsAtSubscriptions in the <see cref="SubscriptionResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksSubscriptionResource.GetDeploymentStacksWhatIfResultsAtSubscriptions()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        /// <returns> An object representing collection of DeploymentStacksWhatIfResultsAtSubscriptions and their operations over a DeploymentStacksWhatIfResultsAtSubscriptionResource. </returns>
+        public static DeploymentStacksWhatIfResultsAtSubscriptionCollection GetDeploymentStacksWhatIfResultsAtSubscriptions(this SubscriptionResource subscriptionResource)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableResourcesDeploymentStacksSubscriptionResource(subscriptionResource).GetDeploymentStacksWhatIfResultsAtSubscriptions();
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksSubscriptionResource.GetDeploymentStacksWhatIfResultsAtSubscriptionAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<DeploymentStacksWhatIfResultsAtSubscriptionResource>> GetDeploymentStacksWhatIfResultsAtSubscriptionAsync(this SubscriptionResource subscriptionResource, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return await GetMockableResourcesDeploymentStacksSubscriptionResource(subscriptionResource).GetDeploymentStacksWhatIfResultsAtSubscriptionAsync(deploymentStacksWhatIfResultName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksSubscriptionResource.GetDeploymentStacksWhatIfResultsAtSubscription(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
+        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<DeploymentStacksWhatIfResultsAtSubscriptionResource> GetDeploymentStacksWhatIfResultsAtSubscription(this SubscriptionResource subscriptionResource, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
+
+            return GetMockableResourcesDeploymentStacksSubscriptionResource(subscriptionResource).GetDeploymentStacksWhatIfResultsAtSubscription(deploymentStacksWhatIfResultName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of DeploymentStacksAtManagementGroups in the <see cref="ManagementGroupResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksManagementGroupResource.GetDeploymentStacksAtManagementGroups()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="managementGroupResource"> The <see cref="ManagementGroupResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="managementGroupResource"/> is null. </exception>
+        /// <returns> An object representing collection of DeploymentStacksAtManagementGroups and their operations over a DeploymentStacksAtManagementGroupResource. </returns>
+        public static DeploymentStacksAtManagementGroupCollection GetDeploymentStacksAtManagementGroups(this ManagementGroupResource managementGroupResource)
+        {
+            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));
+
+            return GetMockableResourcesDeploymentStacksManagementGroupResource(managementGroupResource).GetDeploymentStacksAtManagementGroups();
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksManagementGroupResource.GetDeploymentStacksAtManagementGroupAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="managementGroupResource"> The <see cref="ManagementGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="managementGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<DeploymentStacksAtManagementGroupResource>> GetDeploymentStacksAtManagementGroupAsync(this ManagementGroupResource managementGroupResource, string deploymentStackName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));
+
+            return await GetMockableResourcesDeploymentStacksManagementGroupResource(managementGroupResource).GetDeploymentStacksAtManagementGroupAsync(deploymentStackName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksManagementGroupResource.GetDeploymentStacksAtManagementGroup(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="managementGroupResource"> The <see cref="ManagementGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="managementGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<DeploymentStacksAtManagementGroupResource> GetDeploymentStacksAtManagementGroup(this ManagementGroupResource managementGroupResource, string deploymentStackName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));
+
+            return GetMockableResourcesDeploymentStacksManagementGroupResource(managementGroupResource).GetDeploymentStacksAtManagementGroup(deploymentStackName, cancellationToken);
+        }
+
+        /// <summary>
+        /// Gets a collection of DeploymentStacksWhatIfResultsAtManagementGroups in the <see cref="ManagementGroupResource"/>
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksManagementGroupResource.GetDeploymentStacksWhatIfResultsAtManagementGroups()"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="managementGroupResource"> The <see cref="ManagementGroupResource"/> the method will execute against. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="managementGroupResource"/> is null. </exception>
+        /// <returns> An object representing collection of DeploymentStacksWhatIfResultsAtManagementGroups and their operations over a DeploymentStacksWhatIfResultsAtManagementGroupResource. </returns>
+        public static DeploymentStacksWhatIfResultsAtManagementGroupCollection GetDeploymentStacksWhatIfResultsAtManagementGroups(this ManagementGroupResource managementGroupResource)
+        {
+            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));
+
+            return GetMockableResourcesDeploymentStacksManagementGroupResource(managementGroupResource).GetDeploymentStacksWhatIfResultsAtManagementGroups();
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksManagementGroupResource.GetDeploymentStacksWhatIfResultsAtManagementGroupAsync(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="managementGroupResource"> The <see cref="ManagementGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="managementGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<DeploymentStacksWhatIfResultsAtManagementGroupResource>> GetDeploymentStacksWhatIfResultsAtManagementGroupAsync(this ManagementGroupResource managementGroupResource, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));
+
+            return await GetMockableResourcesDeploymentStacksManagementGroupResource(managementGroupResource).GetDeploymentStacksWhatIfResultsAtManagementGroupAsync(deploymentStacksWhatIfResultName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets the Deployment stack with the given name.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesDeploymentStacksManagementGroupResource.GetDeploymentStacksWhatIfResultsAtManagementGroup(string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="managementGroupResource"> The <see cref="ManagementGroupResource"/> the method will execute against. </param>
+        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="managementGroupResource"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<DeploymentStacksWhatIfResultsAtManagementGroupResource> GetDeploymentStacksWhatIfResultsAtManagementGroup(this ManagementGroupResource managementGroupResource, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));
+
+            return GetMockableResourcesDeploymentStacksManagementGroupResource(managementGroupResource).GetDeploymentStacksWhatIfResultsAtManagementGroup(deploymentStacksWhatIfResultName, cancellationToken);
         }
     }
 }

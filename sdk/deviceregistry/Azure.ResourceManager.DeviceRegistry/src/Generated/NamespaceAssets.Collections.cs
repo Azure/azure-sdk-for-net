@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DeviceRegistry
 {
     internal partial class NamespaceAssets
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<DeviceRegistryNamespaceAssetData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<NamespaceAssetData>
         {
             private readonly NamespaceAssets _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DeviceRegistryNamespaceAssetData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<NamespaceAssetData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    DeviceRegistryNamespaceAssetListResult result = DeviceRegistryNamespaceAssetListResult.FromResponse(response);
+                    NamespaceAssetListResult result = NamespaceAssetListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DeviceRegistryNamespaceAssetData>.FromValues((IReadOnlyList<DeviceRegistryNamespaceAssetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NamespaceAssetData>.FromValues((IReadOnlyList<NamespaceAssetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<DeviceRegistryNamespaceAssetData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<NamespaceAssetData>
         {
             private readonly NamespaceAssets _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DeviceRegistryNamespaceAssetData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<NamespaceAssetData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DeviceRegistry
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DeviceRegistryNamespaceAssetData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<NamespaceAssetData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DeviceRegistry
                     {
                         yield break;
                     }
-                    DeviceRegistryNamespaceAssetListResult result = DeviceRegistryNamespaceAssetListResult.FromResponse(response);
+                    NamespaceAssetListResult result = NamespaceAssetListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DeviceRegistryNamespaceAssetData>.FromValues((IReadOnlyList<DeviceRegistryNamespaceAssetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<NamespaceAssetData>.FromValues((IReadOnlyList<NamespaceAssetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

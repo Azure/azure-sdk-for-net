@@ -13,7 +13,7 @@ namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary>
     /// The base class for the secrets
-    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomerDiskJobSecrets"/>, <see cref="DataBoxDiskJobSecrets"/>, <see cref="DataBoxHeavyJobSecrets"/>, and <see cref="DataBoxJobSecrets"/>.
+    /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="CustomerDiskJobSecrets"/>, <see cref="DataBoxDiskJobSecrets"/>, <see cref="DataBoxHeavyJobSecrets"/>, and <see cref="DataboxJobSecrets"/>.
     /// </summary>
     public abstract partial class JobSecrets
     {
@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Initializes a new instance of <see cref="JobSecrets"/>. </summary>
         /// <param name="jobSecretsType"> Used to indicate what type of job secrets object. </param>
-        private protected JobSecrets(DataBoxOrderType jobSecretsType)
+        private protected JobSecrets(ClassDiscriminator jobSecretsType)
         {
             JobSecretsType = jobSecretsType;
         }
 
         /// <summary> Initializes a new instance of <see cref="JobSecrets"/>. </summary>
         /// <param name="jobSecretsType"> Used to indicate what type of job secrets object. </param>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal JobSecrets(DataBoxOrderType jobSecretsType, DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal JobSecrets(ClassDiscriminator jobSecretsType, DcAccessSecurityCode dcAccessSecurityCode, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             JobSecretsType = jobSecretsType;
-            DataCenterAccessSecurityCode = dataCenterAccessSecurityCode;
+            DcAccessSecurityCode = dcAccessSecurityCode;
             Error = error;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -46,10 +46,10 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Used to indicate what type of job secrets object. </summary>
-        internal DataBoxOrderType JobSecretsType { get; set; }
+        internal ClassDiscriminator JobSecretsType { get; set; }
 
         /// <summary> Dc Access Security Code for Customer Managed Shipping. </summary>
-        public DataCenterAccessSecurityCode DataCenterAccessSecurityCode { get; }
+        public DcAccessSecurityCode DcAccessSecurityCode { get; }
 
         /// <summary> Error while fetching the secrets. </summary>
         public ResponseError Error { get; }

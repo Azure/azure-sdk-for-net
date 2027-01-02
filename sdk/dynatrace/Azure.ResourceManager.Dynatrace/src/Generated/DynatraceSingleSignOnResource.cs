@@ -17,15 +17,15 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.Dynatrace
 {
     /// <summary>
-    /// A class representing a DynatraceSingleSignOn along with the instance operations that can be performed on it.
+    /// A class representing a DynatraceSingleSignOnResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="DynatraceSingleSignOnResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DynatraceMonitorResource"/> using the GetDynatraceSingleSignOns method.
+    /// Otherwise you can get one from its parent resource <see cref="MonitorResource"/> using the GetDynatraceSingleSignOnResources method.
     /// </summary>
     public partial class DynatraceSingleSignOnResource : ArmResource
     {
         private readonly ClientDiagnostics _singleSignOnClientDiagnostics;
         private readonly SingleSignOn _singleSignOnRestClient;
-        private readonly DynatraceSingleSignOnData _data;
+        private readonly DynatraceSingleSignOnResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Dynatrace.Observability/monitors/singleSignOnConfigurations";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.Dynatrace
         /// <summary> Initializes a new instance of <see cref="DynatraceSingleSignOnResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal DynatraceSingleSignOnResource(ArmClient client, DynatraceSingleSignOnData data) : this(client, data.Id)
+        internal DynatraceSingleSignOnResource(ArmClient client, DynatraceSingleSignOnResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.Dynatrace
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal DynatraceSingleSignOnResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string dynatraceSingleSignOnApiVersion);
+            TryGetApiVersion(ResourceType, out string dynatraceSingleSignOnResourceApiVersion);
             _singleSignOnClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Dynatrace", ResourceType.Namespace, Diagnostics);
-            _singleSignOnRestClient = new SingleSignOn(_singleSignOnClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dynatraceSingleSignOnApiVersion ?? "2024-04-24");
+            _singleSignOnRestClient = new SingleSignOn(_singleSignOnClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, dynatraceSingleSignOnResourceApiVersion ?? "2024-04-24");
             ValidateResourceId(id);
         }
 
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.Dynatrace
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual DynatraceSingleSignOnData Data
+        public virtual DynatraceSingleSignOnResourceData Data
         {
             get
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Dynatrace
                 };
                 HttpMessage message = _singleSignOnRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DynatraceSingleSignOnData> response = Response.FromValue(DynatraceSingleSignOnData.FromResponse(result), result);
+                Response<DynatraceSingleSignOnResourceData> response = Response.FromValue(DynatraceSingleSignOnResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.Dynatrace
                 };
                 HttpMessage message = _singleSignOnRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DynatraceSingleSignOnData> response = Response.FromValue(DynatraceSingleSignOnData.FromResponse(result), result);
+                Response<DynatraceSingleSignOnResourceData> response = Response.FromValue(DynatraceSingleSignOnResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.Dynatrace
         }
 
         /// <summary>
-        /// Update a DynatraceSingleSignOn.
+        /// Update a DynatraceSingleSignOnResource.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.Dynatrace
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual async Task<ArmOperation<DynatraceSingleSignOnResource>> UpdateAsync(WaitUntil waitUntil, DynatraceSingleSignOnData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<DynatraceSingleSignOnResource>> UpdateAsync(WaitUntil waitUntil, DynatraceSingleSignOnResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -224,7 +224,7 @@ namespace Azure.ResourceManager.Dynatrace
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _singleSignOnRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DynatraceSingleSignOnData.ToRequestContent(data), context);
+                HttpMessage message = _singleSignOnRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DynatraceSingleSignOnResourceData.ToRequestContent(data), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 DynatraceArmOperation<DynatraceSingleSignOnResource> operation = new DynatraceArmOperation<DynatraceSingleSignOnResource>(
                     new DynatraceSingleSignOnResourceOperationSource(Client),
@@ -247,7 +247,7 @@ namespace Azure.ResourceManager.Dynatrace
         }
 
         /// <summary>
-        /// Update a DynatraceSingleSignOn.
+        /// Update a DynatraceSingleSignOnResource.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
@@ -271,7 +271,7 @@ namespace Azure.ResourceManager.Dynatrace
         /// <param name="data"> Resource create parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual ArmOperation<DynatraceSingleSignOnResource> Update(WaitUntil waitUntil, DynatraceSingleSignOnData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<DynatraceSingleSignOnResource> Update(WaitUntil waitUntil, DynatraceSingleSignOnResourceData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -283,7 +283,7 @@ namespace Azure.ResourceManager.Dynatrace
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _singleSignOnRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DynatraceSingleSignOnData.ToRequestContent(data), context);
+                HttpMessage message = _singleSignOnRestClient.CreateCreateOrUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DynatraceSingleSignOnResourceData.ToRequestContent(data), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 DynatraceArmOperation<DynatraceSingleSignOnResource> operation = new DynatraceArmOperation<DynatraceSingleSignOnResource>(
                     new DynatraceSingleSignOnResourceOperationSource(Client),

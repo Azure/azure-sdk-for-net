@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> A resolution for numeric entity instances. </summary>
-    public partial class NumberResolution : ResolutionBase
+    public partial class NumberResolution : BaseResolution
     {
         /// <summary> Initializes a new instance of <see cref="NumberResolution"/>. </summary>
         /// <param name="numberKind"> The type of the extracted number entity. </param>

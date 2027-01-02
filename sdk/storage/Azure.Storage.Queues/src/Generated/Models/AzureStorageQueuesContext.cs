@@ -14,11 +14,12 @@ namespace Azure.Storage.Queues
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(AccessPolicy))]
+    [ModelReaderWriterBuildable(typeof(GeoReplication))]
     [ModelReaderWriterBuildable(typeof(KeyInfo))]
     [ModelReaderWriterBuildable(typeof(ListOfSentMessage))]
     [ModelReaderWriterBuildable(typeof(PeekedMessage))]
     [ModelReaderWriterBuildable(typeof(PeekedMessages))]
-    [ModelReaderWriterBuildable(typeof(QueueAccessPolicy))]
     [ModelReaderWriterBuildable(typeof(QueueAnalyticsLogging))]
     [ModelReaderWriterBuildable(typeof(QueueCorsRule))]
     [ModelReaderWriterBuildable(typeof(QueueGeoReplication))]
@@ -28,11 +29,14 @@ namespace Azure.Storage.Queues
     [ModelReaderWriterBuildable(typeof(QueueRetentionPolicy))]
     [ModelReaderWriterBuildable(typeof(QueueServiceProperties))]
     [ModelReaderWriterBuildable(typeof(QueueServiceStatistics))]
+    [ModelReaderWriterBuildable(typeof(QueueServiceStats))]
     [ModelReaderWriterBuildable(typeof(QueueSignedIdentifier))]
-    [ModelReaderWriterBuildable(typeof(QueueSignedIdentifiers))]
     [ModelReaderWriterBuildable(typeof(ReceivedMessage))]
     [ModelReaderWriterBuildable(typeof(ReceivedMessages))]
     [ModelReaderWriterBuildable(typeof(SendReceipt))]
+    [ModelReaderWriterBuildable(typeof(SentMessage))]
+    [ModelReaderWriterBuildable(typeof(SignedIdentifier))]
+    [ModelReaderWriterBuildable(typeof(SignedIdentifiers))]
     [ModelReaderWriterBuildable(typeof(UserDelegationKey))]
     public partial class AzureStorageQueuesContext : ModelReaderWriterContext
     {

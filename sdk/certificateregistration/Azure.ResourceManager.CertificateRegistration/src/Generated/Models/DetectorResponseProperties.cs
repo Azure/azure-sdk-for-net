@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <summary> Initializes a new instance of <see cref="DetectorResponseProperties"/>. </summary>
         internal DetectorResponseProperties()
         {
-            Dataset = new ChangeTrackingList<DiagnosticDataset>();
+            Dataset = new ChangeTrackingList<DiagnosticData>();
             DataProvidersMetadata = new ChangeTrackingList<DataProviderMetadata>();
         }
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         /// <param name="dataProvidersMetadata"> Additional configuration for different data providers to be used by the UI. </param>
         /// <param name="suggestedUtterances"> Suggested utterances where the detector can be applicable. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DetectorResponseProperties(AppServiceDetectorInfo metadata, IList<DiagnosticDataset> dataset, DetectorStatusInfo status, IList<DataProviderMetadata> dataProvidersMetadata, QueryUtterancesResults suggestedUtterances, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DetectorResponseProperties(DetectorInfo metadata, IList<DiagnosticData> dataset, Status status, IList<DataProviderMetadata> dataProvidersMetadata, QueryUtterancesResults suggestedUtterances, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Metadata = metadata;
             Dataset = dataset;
@@ -42,13 +42,13 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> metadata for the detector. </summary>
-        public AppServiceDetectorInfo Metadata { get; }
+        public DetectorInfo Metadata { get; }
 
         /// <summary> Data Set. </summary>
-        public IList<DiagnosticDataset> Dataset { get; } = new ChangeTrackingList<DiagnosticDataset>();
+        public IList<DiagnosticData> Dataset { get; } = new ChangeTrackingList<DiagnosticData>();
 
         /// <summary> Indicates status of the most severe insight. </summary>
-        public DetectorStatusInfo Status { get; }
+        public Status Status { get; }
 
         /// <summary> Additional configuration for different data providers to be used by the UI. </summary>
         public IList<DataProviderMetadata> DataProvidersMetadata { get; } = new ChangeTrackingList<DataProviderMetadata>();

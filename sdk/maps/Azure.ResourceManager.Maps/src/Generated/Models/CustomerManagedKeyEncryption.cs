@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.ResourceManager.Maps.Models
+namespace Azure.ResourceManager._Maps.Models
 {
     /// <summary> Customer-managed key encryption properties for the resource. </summary>
     public partial class CustomerManagedKeyEncryption
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.Maps.Models
         /// <param name="keyEncryptionKeyIdentity"> All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. </param>
         /// <param name="keyEncryptionKeyUri"> key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomerManagedKeyEncryption(CustomerManagedKeyEncryptionKeyIdentity keyEncryptionKeyIdentity, Uri keyEncryptionKeyUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomerManagedKeyEncryption(KeyEncryptionKeyIdentity keyEncryptionKeyIdentity, string keyEncryptionKeyUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             KeyEncryptionKeyIdentity = keyEncryptionKeyIdentity;
             KeyEncryptionKeyUri = keyEncryptionKeyUri;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.Maps.Models
         }
 
         /// <summary> All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault. </summary>
-        public CustomerManagedKeyEncryptionKeyIdentity KeyEncryptionKeyIdentity { get; set; }
+        public KeyEncryptionKeyIdentity KeyEncryptionKeyIdentity { get; set; }
 
         /// <summary> key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. </summary>
-        public Uri KeyEncryptionKeyUri { get; set; }
+        public string KeyEncryptionKeyUri { get; set; }
     }
 }

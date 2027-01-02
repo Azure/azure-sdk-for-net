@@ -88,10 +88,10 @@ namespace Azure.Developer.LoadTesting
             }
             writer.WritePropertyName("fileName"u8);
             writer.WriteStringValue(FileName);
-            if (options.Format != "W" && Optional.IsDefined(Uri))
+            if (options.Format != "W" && Optional.IsDefined(Url))
             {
                 writer.WritePropertyName("url"u8);
-                writer.WriteStringValue(Uri.AbsoluteUri);
+                writer.WriteStringValue(Url.AbsoluteUri);
             }
             if (options.Format != "W" && Optional.IsDefined(FileType))
             {
@@ -156,8 +156,8 @@ namespace Azure.Developer.LoadTesting
                 return null;
             }
             string fileName = default;
-            Uri uri = default;
-            LoadTestingFileType? fileType = default;
+            Uri url = default;
+            FileType? fileType = default;
             DateTimeOffset? expiresOn = default;
             FileValidationStatus? validationStatus = default;
             string validationFailureDetails = default;
@@ -175,7 +175,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    uri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    url = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("fileType"u8))
@@ -184,7 +184,7 @@ namespace Azure.Developer.LoadTesting
                     {
                         continue;
                     }
-                    fileType = new LoadTestingFileType(prop.Value.GetString());
+                    fileType = new FileType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("expireDateTime"u8))
@@ -217,7 +217,7 @@ namespace Azure.Developer.LoadTesting
             }
             return new TestFileInfo(
                 fileName,
-                uri,
+                url,
                 fileType,
                 expiresOn,
                 validationStatus,

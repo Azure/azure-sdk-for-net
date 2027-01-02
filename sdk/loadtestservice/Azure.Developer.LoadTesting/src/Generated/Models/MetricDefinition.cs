@@ -37,7 +37,7 @@ namespace Azure.Developer.LoadTesting
         /// frequency).
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal MetricDefinition(IList<NameAndDescription> dimensions, string description, string name, string @namespace, AggregationType? primaryAggregationType, IList<string> supportedAggregationTypes, MetricUnit? unit, IList<MetricAvailability> metricAvailabilities, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal MetricDefinition(IList<NameAndDescription> dimensions, string description, string name, string @namespace, Aggregation? primaryAggregationType, IList<string> supportedAggregationTypes, MetricUnit? unit, IList<MetricAvailability> metricAvailabilities, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Dimensions = dimensions;
             Description = description;
@@ -63,7 +63,7 @@ namespace Azure.Developer.LoadTesting
         public string Namespace { get; }
 
         /// <summary> The primary aggregation type value defining how to use the values for display. </summary>
-        public AggregationType? PrimaryAggregationType { get; }
+        public Aggregation? PrimaryAggregationType { get; }
 
         /// <summary> The collection of what all aggregation types are supported. </summary>
         public IList<string> SupportedAggregationTypes { get; }

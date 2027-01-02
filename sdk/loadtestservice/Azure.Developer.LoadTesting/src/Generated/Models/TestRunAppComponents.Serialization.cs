@@ -156,7 +156,7 @@ namespace Azure.Developer.LoadTesting
             {
                 return null;
             }
-            IDictionary<string, LoadTestingAppComponent> components = default;
+            IDictionary<string, AppComponent> components = default;
             string testRunId = default;
             DateTimeOffset? createdOn = default;
             string createdBy = default;
@@ -167,10 +167,10 @@ namespace Azure.Developer.LoadTesting
             {
                 if (prop.NameEquals("components"u8))
                 {
-                    Dictionary<string, LoadTestingAppComponent> dictionary = new Dictionary<string, LoadTestingAppComponent>();
+                    Dictionary<string, AppComponent> dictionary = new Dictionary<string, AppComponent>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, LoadTestingAppComponent.DeserializeLoadTestingAppComponent(prop0.Value, options));
+                        dictionary.Add(prop0.Name, AppComponent.DeserializeAppComponent(prop0.Value, options));
                     }
                     components = dictionary;
                     continue;
@@ -214,7 +214,7 @@ namespace Azure.Developer.LoadTesting
                 }
             }
             return new TestRunAppComponents(
-                components ?? new ChangeTrackingDictionary<string, LoadTestingAppComponent>(),
+                components ?? new ChangeTrackingDictionary<string, AppComponent>(),
                 testRunId,
                 createdOn,
                 createdBy,

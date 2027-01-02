@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WriteStartArray();
                 foreach (DataBoxDiskSecret item in DiskSecrets)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DataBoxDiskSecret>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -119,8 +119,8 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxOrderType jobSecretsType = default;
-            DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default;
+            ClassDiscriminator jobSecretsType = default;
+            DcAccessSecurityCode dcAccessSecurityCode = default;
             ResponseError error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IReadOnlyList<DataBoxDiskSecret> diskSecrets = default;
@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 if (prop.NameEquals("jobSecretsType"u8))
                 {
-                    jobSecretsType = prop.Value.GetString().ToDataBoxOrderType();
+                    jobSecretsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (prop.NameEquals("dcAccessSecurityCode"u8))
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAccessSecurityCode = DataCenterAccessSecurityCode.DeserializeDataCenterAccessSecurityCode(prop.Value, options);
+                    dcAccessSecurityCode = DcAccessSecurityCode.DeserializeDcAccessSecurityCode(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.DataBox.Models
             }
             return new CustomerDiskJobSecrets(
                 jobSecretsType,
-                dataCenterAccessSecurityCode,
+                dcAccessSecurityCode,
                 error,
                 additionalBinaryDataProperties,
                 diskSecrets ?? new ChangeTrackingList<DataBoxDiskSecret>(),

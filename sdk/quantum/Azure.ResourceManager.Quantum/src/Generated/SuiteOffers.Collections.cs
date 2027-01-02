@@ -19,19 +19,19 @@ namespace Azure.ResourceManager.Quantum
 {
     internal partial class SuiteOffers
     {
-        internal partial class GetSuiteOfferCollectionResultOfT : Pageable<QuantumSuiteOffer>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<QuantumSuiteOffer>
         {
             private readonly SuiteOffers _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetSuiteOfferCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySubscriptionCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The SuiteOffers client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSuiteOfferCollectionResultOfT(SuiteOffers client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionCollectionResultOfT(SuiteOffers client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.Quantum
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetSuiteOfferCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetSuiteOfferCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<QuantumSuiteOffer>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.Quantum
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSuiteOfferRequest(nextLink, _subscriptionId, _context) : _client.CreateGetSuiteOfferRequest(_subscriptionId, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -83,19 +83,19 @@ namespace Azure.ResourceManager.Quantum
             }
         }
 
-        internal partial class GetSuiteOfferAsyncCollectionResultOfT : AsyncPageable<QuantumSuiteOffer>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<QuantumSuiteOffer>
         {
             private readonly SuiteOffers _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetSuiteOfferAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySubscriptionAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The SuiteOffers client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetSuiteOfferAsyncCollectionResultOfT(SuiteOffers client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionAsyncCollectionResultOfT(SuiteOffers client, Guid subscriptionId, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -103,10 +103,10 @@ namespace Azure.ResourceManager.Quantum
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetSuiteOfferAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetSuiteOfferAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<QuantumSuiteOffer>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.Quantum
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetSuiteOfferRequest(nextLink, _subscriptionId, _context) : _client.CreateGetSuiteOfferRequest(_subscriptionId, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -7,6 +7,7 @@
 
 using System;
 using System.Threading;
+using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
@@ -58,14 +59,30 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// </summary>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SolutionNlpMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SolutionNlpMetadata> DiscoverSolutionsNlpAsync(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DiscoveryNlpResult>> DiscoverSolutionsBySubscriptionAsync(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = DiscoverySolutionNLPClientDiagnostics.CreateScope("MockableSelfHelpSubscriptionResource.DiscoverSolutionsBySubscription");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new DiscoverySolutionNLP.DiscoverSolutionsNlpAsyncCollectionResultOfT(DiscoverySolutionNLPRestClient, Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpSubscriptionResource.DiscoverSolutionsNlp");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = DiscoverySolutionNLPRestClient.CreateDiscoverSolutionsBySubscriptionRequest(Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<DiscoveryNlpResult> response = Response.FromValue(DiscoveryNlpResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -87,14 +104,30 @@ namespace Azure.ResourceManager.SelfHelp.Mocking
         /// </summary>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SolutionNlpMetadata"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SolutionNlpMetadata> DiscoverSolutionsNlp(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
+        public virtual Response<DiscoveryNlpResult> DiscoverSolutionsBySubscription(DiscoveryNlpContent content = default, CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = DiscoverySolutionNLPClientDiagnostics.CreateScope("MockableSelfHelpSubscriptionResource.DiscoverSolutionsBySubscription");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new DiscoverySolutionNLP.DiscoverSolutionsNlpCollectionResultOfT(DiscoverySolutionNLPRestClient, Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context, "MockableSelfHelpSubscriptionResource.DiscoverSolutionsNlp");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = DiscoverySolutionNLPRestClient.CreateDiscoverSolutionsBySubscriptionRequest(Guid.Parse(Id.SubscriptionId), DiscoveryNlpContent.ToRequestContent(content), context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<DiscoveryNlpResult> response = Response.FromValue(DiscoveryNlpResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
     }
 }

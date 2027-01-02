@@ -114,8 +114,8 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxOrderType jobSecretsType = default;
-            DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default;
+            ClassDiscriminator jobSecretsType = default;
+            DcAccessSecurityCode dcAccessSecurityCode = default;
             ResponseError error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IReadOnlyList<DataBoxHeavySecret> cabinetPodSecrets = default;
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 if (prop.NameEquals("jobSecretsType"u8))
                 {
-                    jobSecretsType = prop.Value.GetString().ToDataBoxOrderType();
+                    jobSecretsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (prop.NameEquals("dcAccessSecurityCode"u8))
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAccessSecurityCode = DataCenterAccessSecurityCode.DeserializeDataCenterAccessSecurityCode(prop.Value, options);
+                    dcAccessSecurityCode = DcAccessSecurityCode.DeserializeDcAccessSecurityCode(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DataBoxHeavyJobSecrets(jobSecretsType, dataCenterAccessSecurityCode, error, additionalBinaryDataProperties, cabinetPodSecrets ?? new ChangeTrackingList<DataBoxHeavySecret>());
+            return new DataBoxHeavyJobSecrets(jobSecretsType, dcAccessSecurityCode, error, additionalBinaryDataProperties, cabinetPodSecrets ?? new ChangeTrackingList<DataBoxHeavySecret>());
         }
     }
 }

@@ -11,10 +11,10 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.Maps;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._Maps;
 
-namespace Azure.ResourceManager.Maps.Mocking
+namespace Azure.ResourceManager._Maps.Mocking
 {
     /// <summary> A class to add extension methods to <see cref="ResourceGroupResource"/>. </summary>
     public partial class MockableMapsResourceGroupResource : ArmResource

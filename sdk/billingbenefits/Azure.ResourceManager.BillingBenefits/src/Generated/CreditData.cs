@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreditData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, CreditProperties properties, string managedBy, string kind, string eTag, ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal CreditData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, CreditProperties properties, string managedBy, string kind, string eTag, ResourceManager.Models.ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             ManagedBy = managedBy;
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.BillingBenefits
         public string ETag { get; }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
-        public ManagedServiceIdentity Identity { get; set; }
+        public ResourceManager.Models.ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The resource model definition representing SKU. </summary>
         public BillingBenefitsSku Sku { get; set; }
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> The entire investment amount for the credit contract, including currency and amount. </summary>
-        public BillingBenefitsCommitment Credit
+        public Commitment Credit
         {
             get
             {
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

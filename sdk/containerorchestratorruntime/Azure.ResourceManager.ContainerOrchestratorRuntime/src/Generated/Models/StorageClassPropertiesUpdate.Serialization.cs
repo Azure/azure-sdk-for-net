@@ -98,7 +98,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
             {
                 writer.WritePropertyName("accessModes"u8);
                 writer.WriteStartArray();
-                foreach (StorageClassAccessMode item in AccessModes)
+                foreach (AccessMode item in AccessModes)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
             }
             VolumeExpansion? allowVolumeExpansion = default;
             IList<string> mountOptions = default;
-            IList<StorageClassAccessMode> accessModes = default;
+            IList<AccessMode> accessModes = default;
             DataResilienceTier? dataResilience = default;
             FailoverTier? failoverSpeed = default;
             IList<string> limitations = default;
@@ -234,10 +234,10 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
                     {
                         continue;
                     }
-                    List<StorageClassAccessMode> array = new List<StorageClassAccessMode>();
+                    List<AccessMode> array = new List<AccessMode>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new StorageClassAccessMode(item.GetString()));
+                        array.Add(new AccessMode(item.GetString()));
                     }
                     accessModes = array;
                     continue;
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.ContainerOrchestratorRuntime.Models
             return new StorageClassPropertiesUpdate(
                 allowVolumeExpansion,
                 mountOptions ?? new ChangeTrackingList<string>(),
-                accessModes ?? new ChangeTrackingList<StorageClassAccessMode>(),
+                accessModes ?? new ChangeTrackingList<AccessMode>(),
                 dataResilience,
                 failoverSpeed,
                 limitations ?? new ChangeTrackingList<string>(),

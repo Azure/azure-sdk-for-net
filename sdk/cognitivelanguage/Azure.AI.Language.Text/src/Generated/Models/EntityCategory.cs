@@ -77,7 +77,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Particular point or place in physical space. </summary>
         private const string LocationValue = "Location";
         /// <summary> Cities, countries/regions, states. </summary>
-        private const string GeoPoliticalEntityValue = "GPE";
+        private const string GPEValue = "GPE";
         /// <summary> City-related values. </summary>
         private const string CityValue = "City";
         /// <summary> State-related values. </summary>
@@ -107,9 +107,9 @@ namespace Azure.AI.Language.Text
         /// <summary> Email addresses. </summary>
         private const string EmailValue = "Email";
         /// <summary> URLs to websites. </summary>
-        private const string UriValue = "URL";
+        private const string URLValue = "URL";
         /// <summary> network IP addresses. </summary>
-        private const string IPAddressValue = "IP";
+        private const string IPValue = "IP";
         /// <summary> Phone numbers (US and EU phone numbers only). </summary>
         private const string PhoneNumberValue = "PhoneNumber";
         /// <summary> Single or group of commercial, consumable objects, electronics, vehicles, food groups. </summary>
@@ -223,7 +223,7 @@ namespace Azure.AI.Language.Text
         public static EntityCategory Location { get; } = new EntityCategory(LocationValue);
 
         /// <summary> Cities, countries/regions, states. </summary>
-        public static EntityCategory GeoPoliticalEntity { get; } = new EntityCategory(GeoPoliticalEntityValue);
+        public static EntityCategory GPE { get; } = new EntityCategory(GPEValue);
 
         /// <summary> City-related values. </summary>
         public static EntityCategory City { get; } = new EntityCategory(CityValue);
@@ -268,10 +268,10 @@ namespace Azure.AI.Language.Text
         public static EntityCategory Email { get; } = new EntityCategory(EmailValue);
 
         /// <summary> URLs to websites. </summary>
-        public static EntityCategory Uri { get; } = new EntityCategory(UriValue);
+        public static EntityCategory URL { get; } = new EntityCategory(URLValue);
 
         /// <summary> network IP addresses. </summary>
-        public static EntityCategory IPAddress { get; } = new EntityCategory(IPAddressValue);
+        public static EntityCategory IP { get; } = new EntityCategory(IPValue);
 
         /// <summary> Phone numbers (US and EU phone numbers only). </summary>
         public static EntityCategory PhoneNumber { get; } = new EntityCategory(PhoneNumberValue);

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevTestLabVirtualNetworkData item in Value)
+            foreach (VirtualNetworkData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabVirtualNetworkData> value = default;
+            IList<VirtualNetworkData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevTestLabVirtualNetworkData> array = new List<DevTestLabVirtualNetworkData>();
+                    List<VirtualNetworkData> array = new List<VirtualNetworkData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabVirtualNetworkData.DeserializeDevTestLabVirtualNetworkData(item, options));
+                        array.Add(VirtualNetworkData.DeserializeVirtualNetworkData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new VirtualNetworkList(value ?? new ChangeTrackingList<DevTestLabVirtualNetworkData>(), nextLink, additionalBinaryDataProperties);
+            return new VirtualNetworkList(value ?? new ChangeTrackingList<VirtualNetworkData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

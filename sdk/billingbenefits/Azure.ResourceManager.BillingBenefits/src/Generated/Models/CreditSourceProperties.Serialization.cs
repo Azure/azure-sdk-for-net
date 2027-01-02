@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             CreditStatus? status = default;
             ResourceIdentifier sourceResourceId = default;
             string impactedBillingPeriod = default;
-            BillingBenefitsCommitment credit = default;
+            Commitment credit = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    credit = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    credit = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -17,7 +17,7 @@ using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources;
 
-namespace Azure.ResourceManager.AlertProcessingRules
+namespace Azure.ResourceManager._AlertProcessingRules
 {
     /// <summary>
     /// A class representing a collection of <see cref="AlertProcessingRuleResource"/> and their operations.
@@ -26,8 +26,8 @@ namespace Azure.ResourceManager.AlertProcessingRules
     /// </summary>
     public partial class AlertProcessingRuleCollection : ArmCollection, IEnumerable<AlertProcessingRuleResource>, IAsyncEnumerable<AlertProcessingRuleResource>
     {
-        private readonly ClientDiagnostics _alertProcessingRulesOperationGroupClientDiagnostics;
-        private readonly AlertProcessingRulesOperationGroup _alertProcessingRulesOperationGroupRestClient;
+        private readonly ClientDiagnostics _alertProcessingRulesClientDiagnostics;
+        private readonly AlertProcessingRules _alertProcessingRulesRestClient;
 
         /// <summary> Initializes a new instance of AlertProcessingRuleCollection for mocking. </summary>
         protected AlertProcessingRuleCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.AlertProcessingRules
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal AlertProcessingRuleCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            _alertProcessingRulesOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.AlertProcessingRules", AlertProcessingRuleResource.ResourceType.Namespace, Diagnostics);
-            _alertProcessingRulesOperationGroupRestClient = new AlertProcessingRulesOperationGroup(_alertProcessingRulesOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AlertsManagement/actionRules", out string alertProcessingRulesOperationGroupApiVersionOverride) ? alertProcessingRulesOperationGroupApiVersionOverride : "2021-08-08");
+            _alertProcessingRulesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager._AlertProcessingRules", AlertProcessingRuleResource.ResourceType.Namespace, Diagnostics);
+            _alertProcessingRulesRestClient = new AlertProcessingRules(_alertProcessingRulesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Microsoft.AlertsManagement/actionRules", out string alertProcessingRulesApiVersionOverride) ? alertProcessingRulesApiVersionOverride : "2021-08-08");
             ValidateResourceId(id);
         }
 
@@ -82,7 +82,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, AlertProcessingRuleData.ToRequestContent(data), context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, AlertProcessingRuleData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AlertProcessingRuleData> response = Response.FromValue(AlertProcessingRuleData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
             Argument.AssertNotNull(data, nameof(data));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.CreateOrUpdate");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.CreateOrUpdate");
             scope.Start();
             try
             {
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, AlertProcessingRuleData.ToRequestContent(data), context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateCreateOrUpdateRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, AlertProcessingRuleData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AlertProcessingRuleData> response = Response.FromValue(AlertProcessingRuleData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
@@ -189,7 +189,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
         {
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Get");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Get");
             scope.Start();
             try
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AlertProcessingRuleData> response = Response.FromValue(AlertProcessingRuleData.FromResponse(result), result);
                 if (response.Value == null)
@@ -238,7 +238,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
         {
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Get");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Get");
             scope.Start();
             try
             {
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AlertProcessingRuleData> response = Response.FromValue(AlertProcessingRuleData.FromResponse(result), result);
                 if (response.Value == null)
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRulesOperationGroup.GetByResourceGroupAsyncCollectionResultOfT(_alertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
+            return new AsyncPageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRules.GetByResourceGroupAsyncCollectionResultOfT(_alertProcessingRulesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRulesOperationGroup.GetByResourceGroupCollectionResultOfT(_alertProcessingRulesOperationGroupRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
+            return new PageableWrapper<AlertProcessingRuleData, AlertProcessingRuleResource>(new AlertProcessingRules.GetByResourceGroupCollectionResultOfT(_alertProcessingRulesRestClient, Id.SubscriptionId, Id.ResourceGroupName, context, "AlertProcessingRuleCollection.GetAll"), data => new AlertProcessingRuleResource(Client, data));
         }
 
         /// <summary>
@@ -343,7 +343,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
         {
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Exists");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Exists");
             scope.Start();
             try
             {
@@ -351,7 +351,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<AlertProcessingRuleData> response = default;
@@ -400,7 +400,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
         {
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Exists");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.Exists");
             scope.Start();
             try
             {
@@ -408,7 +408,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<AlertProcessingRuleData> response = default;
@@ -457,7 +457,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
         {
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.GetIfExists");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -465,7 +465,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<AlertProcessingRuleData> response = default;
@@ -518,7 +518,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
         {
             Argument.AssertNotNullOrEmpty(alertProcessingRuleName, nameof(alertProcessingRuleName));
 
-            using DiagnosticScope scope = _alertProcessingRulesOperationGroupClientDiagnostics.CreateScope("AlertProcessingRuleCollection.GetIfExists");
+            using DiagnosticScope scope = _alertProcessingRulesClientDiagnostics.CreateScope("AlertProcessingRuleCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.AlertProcessingRules
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _alertProcessingRulesOperationGroupRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
+                HttpMessage message = _alertProcessingRulesRestClient.CreateGetByNameRequest(Id.SubscriptionId, Id.ResourceGroupName, alertProcessingRuleName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<AlertProcessingRuleData> response = default;

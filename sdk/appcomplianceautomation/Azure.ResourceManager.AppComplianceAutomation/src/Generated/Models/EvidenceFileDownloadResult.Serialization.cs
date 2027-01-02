@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
             {
                 return null;
             }
-            EvidenceFileUrlInfo evidenceFile = default;
+            EvidenceFileDownloadResponseEvidenceFile evidenceFile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.AppComplianceAutomation.Models
                     {
                         continue;
                     }
-                    evidenceFile = EvidenceFileUrlInfo.DeserializeEvidenceFileUrlInfo(prop.Value, options);
+                    evidenceFile = EvidenceFileDownloadResponseEvidenceFile.DeserializeEvidenceFileDownloadResponseEvidenceFile(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -13,13 +13,13 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.Core.Pipeline;
-using Azure.ResourceManager.FileShares.Models;
+using Azure.ResourceManager._FileShares.Models;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
     internal partial class PrivateEndpointConnections
     {
-        internal partial class GetByFileShareCollectionResultOfT : Pageable<FileSharePrivateEndpointConnectionData>
+        internal partial class GetByFileShareCollectionResultOfT : Pageable<FileSharesPrivateEndpointConnectionData>
         {
             private readonly PrivateEndpointConnections _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.FileShares
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByFileShareCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<FileSharePrivateEndpointConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<FileSharesPrivateEndpointConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.FileShares
                     {
                         yield break;
                     }
-                    FileSharePrivateEndpointConnectionListResult result = FileSharePrivateEndpointConnectionListResult.FromResponse(response);
+                    FileSharesPrivateEndpointConnectionListResult result = FileSharesPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<FileSharePrivateEndpointConnectionData>.FromValues((IReadOnlyList<FileSharePrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FileSharesPrivateEndpointConnectionData>.FromValues((IReadOnlyList<FileSharesPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.FileShares
             }
         }
 
-        internal partial class GetByFileShareAsyncCollectionResultOfT : AsyncPageable<FileSharePrivateEndpointConnectionData>
+        internal partial class GetByFileShareAsyncCollectionResultOfT : AsyncPageable<FileSharesPrivateEndpointConnectionData>
         {
             private readonly PrivateEndpointConnections _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.FileShares
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByFileShareAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<FileSharePrivateEndpointConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<FileSharesPrivateEndpointConnectionData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.FileShares
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<FileSharePrivateEndpointConnectionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<FileSharesPrivateEndpointConnectionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.FileShares
                     {
                         yield break;
                     }
-                    FileSharePrivateEndpointConnectionListResult result = FileSharePrivateEndpointConnectionListResult.FromResponse(response);
+                    FileSharesPrivateEndpointConnectionListResult result = FileSharesPrivateEndpointConnectionListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<FileSharePrivateEndpointConnectionData>.FromValues((IReadOnlyList<FileSharePrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<FileSharesPrivateEndpointConnectionData>.FromValues((IReadOnlyList<FileSharesPrivateEndpointConnectionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

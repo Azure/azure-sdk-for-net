@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="GalleryImageProperties"/>. </summary>
-        public GalleryImageProperties()
+        internal GalleryImageProperties()
         {
         }
 
@@ -27,45 +27,45 @@ namespace Azure.ResourceManager.DevTestLabs.Models
         /// <param name="description"> The description of the gallery image. </param>
         /// <param name="imageReference"> The image reference of the gallery image. </param>
         /// <param name="icon"> The icon of the gallery image. </param>
-        /// <param name="isEnabled"> Indicates whether this gallery image is enabled. </param>
+        /// <param name="enabled"> Indicates whether this gallery image is enabled. </param>
         /// <param name="planId"> The third party plan that applies to this image. </param>
         /// <param name="isPlanAuthorized"> Indicates if the plan has been authorized for programmatic deployment. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GalleryImageProperties(string author, DateTimeOffset? createdOn, string description, DevTestLabGalleryImageReference imageReference, string icon, bool? isEnabled, string planId, bool? isPlanAuthorized, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GalleryImageProperties(string author, DateTimeOffset? createdOn, string description, GalleryImageReference imageReference, string icon, bool? enabled, string planId, bool? isPlanAuthorized, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Author = author;
             CreatedOn = createdOn;
             Description = description;
             ImageReference = imageReference;
             Icon = icon;
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             PlanId = planId;
             IsPlanAuthorized = isPlanAuthorized;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The author of the gallery image. </summary>
-        public string Author { get; set; }
+        public string Author { get; }
 
         /// <summary> The creation date of the gallery image. </summary>
         public DateTimeOffset? CreatedOn { get; }
 
         /// <summary> The description of the gallery image. </summary>
-        public string Description { get; set; }
+        public string Description { get; }
 
         /// <summary> The image reference of the gallery image. </summary>
-        public DevTestLabGalleryImageReference ImageReference { get; set; }
+        public GalleryImageReference ImageReference { get; }
 
         /// <summary> The icon of the gallery image. </summary>
-        public string Icon { get; set; }
+        public string Icon { get; }
 
         /// <summary> Indicates whether this gallery image is enabled. </summary>
-        public bool? IsEnabled { get; set; }
+        public bool? Enabled { get; }
 
         /// <summary> The third party plan that applies to this image. </summary>
-        public string PlanId { get; set; }
+        public string PlanId { get; }
 
         /// <summary> Indicates if the plan has been authorized for programmatic deployment. </summary>
-        public bool? IsPlanAuthorized { get; set; }
+        public bool? IsPlanAuthorized { get; }
     }
 }

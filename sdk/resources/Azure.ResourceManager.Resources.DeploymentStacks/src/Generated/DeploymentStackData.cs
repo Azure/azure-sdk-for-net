@@ -62,19 +62,15 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> The template content. You use this element when you want to pass the template syntax directly in the request rather than link to an existing template. It can be a JObject or well-formed JSON string. Use either the templateLink property or the template property, but not both. </summary>
-        public BinaryData Template
+        public IDictionary<string, BinaryData> Template
         {
             get
-            {
-                return Properties is null ? default : Properties.Template;
-            }
-            set
             {
                 if (Properties is null)
                 {
                     Properties = new DeploymentStackProperties();
                 }
-                Properties.Template = value;
+                return Properties.Template;
             }
         }
 
@@ -96,7 +92,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> Name and value pairs that define the deployment parameters for the template. Use this element when providing the parameter values directly in the request, rather than linking to an existing parameter file. Use either the parametersLink property or the parameters property, but not both. </summary>
-        public IDictionary<string, DeploymentParameterItem> Parameters
+        public IDictionary<string, DeploymentParameter> Parameters
         {
             get
             {
@@ -216,7 +212,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> Defines how resources deployed by the stack are locked. </summary>
-        public DeploymentStackDenySettings DenySettings
+        public DenySettings DenySettings
         {
             get
             {
@@ -251,7 +247,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> The validation level of the deployment stack. </summary>
-        public DeploymentStackValidationLevel? ValidationLevel
+        public ValidationLevel? ValidationLevel
         {
             get
             {
@@ -285,7 +281,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> An array of resources that were detached during the most recent Deployment stack update. Detached means that the resource was removed from the template, but no relevant deletion operations were specified. So, the resource still exists while no longer being associated with the stack. </summary>
-        public IReadOnlyList<DeploymentStackResourceReference> DetachedResources
+        public IReadOnlyList<ResourceReference> DetachedResources
         {
             get
             {
@@ -298,7 +294,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> An array of resources that were deleted during the most recent Deployment stack update. Deleted means that the resource was removed from the template and relevant deletion operations were specified. </summary>
-        public IReadOnlyList<DeploymentStackResourceReference> DeletedResources
+        public IReadOnlyList<ResourceReference> DeletedResources
         {
             get
             {
@@ -311,7 +307,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> An array of resources that failed to reach goal state during the most recent update. Each resourceId is accompanied by an error message. </summary>
-        public IReadOnlyList<DeploymentStackResourceReferenceExtended> FailedResources
+        public IReadOnlyList<ResourceReferenceExtended> FailedResources
         {
             get
             {
@@ -324,7 +320,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> An array of resources currently managed by the deployment stack. </summary>
-        public IReadOnlyList<DeploymentStackManagedResourceReference> Resources
+        public IReadOnlyList<ManagedResourceReference> Resources
         {
             get
             {
@@ -359,16 +355,20 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks
         }
 
         /// <summary> The outputs of the deployment resource created by the deployment stack. </summary>
-        public BinaryData Outputs
+        public IReadOnlyDictionary<string, BinaryData> Outputs
         {
             get
             {
-                return Properties is null ? default : Properties.Outputs;
+                if (Properties is null)
+                {
+                    Properties = new DeploymentStackProperties();
+                }
+                return Properties.Outputs;
             }
         }
 
         /// <summary> The duration of the last successful Deployment stack update. </summary>
-        public TimeSpan? Duration
+        public string Duration
         {
             get
             {

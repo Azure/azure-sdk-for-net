@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.NotificationHubs.Models
 {
@@ -25,13 +24,13 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <summary> Initializes a new instance of <see cref="RemotePrivateEndpointConnection"/>. </summary>
         /// <param name="id"> ARM resource ID of the Private Endpoint. This may belong to different subscription and resource group than a Notification Hubs namespace. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RemotePrivateEndpointConnection(ResourceIdentifier id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RemotePrivateEndpointConnection(string id, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> ARM resource ID of the Private Endpoint. This may belong to different subscription and resource group than a Notification Hubs namespace. </summary>
-        public ResourceIdentifier Id { get; }
+        public string Id { get; }
     }
 }

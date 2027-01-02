@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.BillingBenefits
             return message;
         }
 
-        internal HttpMessage CreateGetDiscountByScopeRequest(string scope, RequestContext context)
+        internal HttpMessage CreateScopeListRequest(string scope, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -207,7 +207,7 @@ namespace Azure.ResourceManager.BillingBenefits
             return message;
         }
 
-        internal HttpMessage CreateNextGetDiscountByScopeRequest(Uri nextPage, string scope, RequestContext context)
+        internal HttpMessage CreateNextScopeListRequest(Uri nextPage, string scope, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

@@ -110,7 +110,7 @@ namespace Azure.ResourceManager.HybridNetwork.Models
             if (Optional.IsDefined(NetworkFunctionDefinitionOfferingLocation))
             {
                 writer.WritePropertyName("networkFunctionDefinitionOfferingLocation"u8);
-                writer.WriteStringValue(NetworkFunctionDefinitionOfferingLocation.Value);
+                writer.WriteStringValue(NetworkFunctionDefinitionOfferingLocation);
             }
             if (Optional.IsDefined(NetworkFunctionDefinitionVersionResourceReference))
             {

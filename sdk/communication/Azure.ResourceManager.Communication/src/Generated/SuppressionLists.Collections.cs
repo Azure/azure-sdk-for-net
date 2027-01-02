@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Communication
 {
     internal partial class SuppressionLists
     {
-        internal partial class GetByDomainCollectionResultOfT : Pageable<EmailSuppressionListData>
+        internal partial class GetByDomainCollectionResultOfT : Pageable<SuppressionListResourceData>
         {
             private readonly SuppressionLists _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDomainCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<EmailSuppressionListData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SuppressionListResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -62,9 +62,9 @@ namespace Azure.ResourceManager.Communication
                     {
                         yield break;
                     }
-                    SuppressionListResourceCollection result = SuppressionListResourceCollection.FromResponse(response);
+                    Models.SuppressionListResourceCollection result = Models.SuppressionListResourceCollection.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<EmailSuppressionListData>.FromValues((IReadOnlyList<EmailSuppressionListData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SuppressionListResourceData>.FromValues((IReadOnlyList<SuppressionListResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Communication
             }
         }
 
-        internal partial class GetByDomainAsyncCollectionResultOfT : AsyncPageable<EmailSuppressionListData>
+        internal partial class GetByDomainAsyncCollectionResultOfT : AsyncPageable<SuppressionListResourceData>
         {
             private readonly SuppressionLists _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDomainAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<EmailSuppressionListData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SuppressionListResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<EmailSuppressionListData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SuppressionListResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.Communication
                     {
                         yield break;
                     }
-                    SuppressionListResourceCollection result = SuppressionListResourceCollection.FromResponse(response);
+                    Models.SuppressionListResourceCollection result = Models.SuppressionListResourceCollection.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<EmailSuppressionListData>.FromValues((IReadOnlyList<EmailSuppressionListData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SuppressionListResourceData>.FromValues((IReadOnlyList<SuppressionListResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

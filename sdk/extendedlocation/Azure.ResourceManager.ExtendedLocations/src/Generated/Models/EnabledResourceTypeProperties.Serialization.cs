@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.ExtendedLocations;
 
 namespace Azure.ResourceManager.ExtendedLocations.Models
@@ -89,7 +88,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             {
                 writer.WritePropertyName("typesMetadata"u8);
                 writer.WriteStartArray();
-                foreach (CustomLocationEnabledResourceTypeMetadata item in TypesMetadata)
+                foreach (EnabledResourceTypePropertiesTypesMetadataItem item in TypesMetadata)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -137,19 +136,15 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
             {
                 return null;
             }
-            ResourceIdentifier clusterExtensionId = default;
+            string clusterExtensionId = default;
             string extensionType = default;
-            IList<CustomLocationEnabledResourceTypeMetadata> typesMetadata = default;
+            IList<EnabledResourceTypePropertiesTypesMetadataItem> typesMetadata = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("clusterExtensionId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    clusterExtensionId = new ResourceIdentifier(prop.Value.GetString());
+                    clusterExtensionId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("extensionType"u8))
@@ -163,10 +158,10 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     {
                         continue;
                     }
-                    List<CustomLocationEnabledResourceTypeMetadata> array = new List<CustomLocationEnabledResourceTypeMetadata>();
+                    List<EnabledResourceTypePropertiesTypesMetadataItem> array = new List<EnabledResourceTypePropertiesTypesMetadataItem>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CustomLocationEnabledResourceTypeMetadata.DeserializeCustomLocationEnabledResourceTypeMetadata(item, options));
+                        array.Add(EnabledResourceTypePropertiesTypesMetadataItem.DeserializeEnabledResourceTypePropertiesTypesMetadataItem(item, options));
                     }
                     typesMetadata = array;
                     continue;
@@ -176,7 +171,7 @@ namespace Azure.ResourceManager.ExtendedLocations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EnabledResourceTypeProperties(clusterExtensionId, extensionType, typesMetadata ?? new ChangeTrackingList<CustomLocationEnabledResourceTypeMetadata>(), additionalBinaryDataProperties);
+            return new EnabledResourceTypeProperties(clusterExtensionId, extensionType, typesMetadata ?? new ChangeTrackingList<EnabledResourceTypePropertiesTypesMetadataItem>(), additionalBinaryDataProperties);
         }
     }
 }

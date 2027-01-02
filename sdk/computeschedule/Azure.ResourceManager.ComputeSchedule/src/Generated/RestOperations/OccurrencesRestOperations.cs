@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateGetAttachedResourcesRequest(Guid subscriptionId, string resourceGroupName, string scheduledActionName, string occurrenceId, RequestContext context)
+        internal HttpMessage CreateGetResourcesRequest(Guid subscriptionId, string resourceGroupName, string scheduledActionName, string occurrenceId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateNextGetAttachedResourcesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string scheduledActionName, string occurrenceId, RequestContext context)
+        internal HttpMessage CreateNextGetResourcesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string scheduledActionName, string occurrenceId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

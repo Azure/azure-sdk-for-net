@@ -9,9 +9,9 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.ResourceManager.AlertProcessingRules;
+using Azure.ResourceManager._AlertProcessingRules;
 
-namespace Azure.ResourceManager.AlertProcessingRules.Models
+namespace Azure.ResourceManager._AlertProcessingRules.Models
 {
     /// <summary> Alert processing rule properties supported by patch. </summary>
     internal partial class PatchProperties : IJsonModel<PatchProperties>
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerAlertProcessingRulesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_AlertProcessingRulesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(PatchProperties)} does not support writing '{options.Format}' format.");
             }
@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             {
                 throw new FormatException($"The model {nameof(PatchProperties)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsEnabled))
+            if (Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
             {
                 return null;
             }
-            bool? isEnabled = default;
+            bool? enabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.AlertProcessingRules.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new PatchProperties(isEnabled, additionalBinaryDataProperties);
+            return new PatchProperties(enabled, additionalBinaryDataProperties);
         }
     }
 }

@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <param name="description"> Human-friendly description. </param>
         /// <param name="actionsRequired"> Human-friendly description of required actions. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RemotePrivateLinkServiceConnectionState(NotificationHubPrivateLinkConnectionStatus? status, string description, string actionsRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RemotePrivateLinkServiceConnectionState(PrivateLinkConnectionStatus? status, string description, string actionsRequired, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             Description = description;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> State of Private Link Connection. </summary>
-        public NotificationHubPrivateLinkConnectionStatus? Status { get; set; }
+        public PrivateLinkConnectionStatus? Status { get; set; }
 
         /// <summary> Human-friendly description. </summary>
         public string Description { get; }

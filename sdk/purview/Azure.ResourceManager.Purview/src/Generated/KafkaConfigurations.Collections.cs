@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Purview
 {
     internal partial class KafkaConfigurations
     {
-        internal partial class GetByAccountCollectionResultOfT : Pageable<PurviewKafkaConfigurationData>
+        internal partial class GetByAccountCollectionResultOfT : Pageable<KafkaConfigurationData>
         {
             private readonly KafkaConfigurations _client;
             private readonly string _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.Purview
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByAccountCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<PurviewKafkaConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<KafkaConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.Purview
                     }
                     KafkaConfigurationList result = KafkaConfigurationList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<PurviewKafkaConfigurationData>.FromValues((IReadOnlyList<PurviewKafkaConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<KafkaConfigurationData>.FromValues((IReadOnlyList<KafkaConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.Purview
             }
         }
 
-        internal partial class GetByAccountAsyncCollectionResultOfT : AsyncPageable<PurviewKafkaConfigurationData>
+        internal partial class GetByAccountAsyncCollectionResultOfT : AsyncPageable<KafkaConfigurationData>
         {
             private readonly KafkaConfigurations _client;
             private readonly string _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.Purview
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByAccountAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<PurviewKafkaConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<KafkaConfigurationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.Purview
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<PurviewKafkaConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<KafkaConfigurationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.Purview
                     }
                     KafkaConfigurationList result = KafkaConfigurationList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<PurviewKafkaConfigurationData>.FromValues((IReadOnlyList<PurviewKafkaConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<KafkaConfigurationData>.FromValues((IReadOnlyList<KafkaConfigurationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsCommitment allocation = default;
+            Commitment allocation = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             IList<CreditDimension> dimensions = default;
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    allocation = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    allocation = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startAt"u8))

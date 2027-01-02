@@ -82,12 +82,12 @@ namespace Azure.ResourceManager.Dynatrace.Models
             if (Optional.IsDefined(AccountInfo))
             {
                 writer.WritePropertyName("accountInfo"u8);
-                writer.WriteObjectValue(AccountInfo, options);
+                writer.WriteObjectValue<DynatraceAccountInfo>(AccountInfo, options);
             }
             if (Optional.IsDefined(EnvironmentInfo))
             {
                 writer.WritePropertyName("environmentInfo"u8);
-                writer.WriteObjectValue(EnvironmentInfo, options);
+                writer.WriteObjectValue<DynatraceEnvironmentInfo>(EnvironmentInfo, options);
             }
             if (Optional.IsDefined(SingleSignOnProperties))
             {

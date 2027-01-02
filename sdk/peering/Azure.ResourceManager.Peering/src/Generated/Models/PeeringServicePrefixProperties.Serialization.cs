@@ -157,12 +157,12 @@ namespace Azure.ResourceManager.Peering.Models
                 return null;
             }
             string prefix = default;
-            PeeringPrefixValidationState? prefixValidationState = default;
-            PeeringLearnedType? learnedType = default;
+            PrefixValidationState? prefixValidationState = default;
+            LearnedType? learnedType = default;
             string errorMessage = default;
             IReadOnlyList<PeeringServicePrefixEvent> events = default;
             string peeringServicePrefixKey = default;
-            PeeringProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    prefixValidationState = new PeeringPrefixValidationState(prop.Value.GetString());
+                    prefixValidationState = new PrefixValidationState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("learnedType"u8))
@@ -186,7 +186,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    learnedType = new PeeringLearnedType(prop.Value.GetString());
+                    learnedType = new LearnedType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("errorMessage"u8))
@@ -219,7 +219,7 @@ namespace Azure.ResourceManager.Peering.Models
                     {
                         continue;
                     }
-                    provisioningState = new PeeringProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

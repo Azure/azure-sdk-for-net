@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.DevCenter
 {
     /// <summary></summary>
-    public partial class DevCenterImageResource : IJsonModel<DevCenterImageData>
+    public partial class DevCenterImageResource : IJsonModel<ImageData>
     {
-        private static IJsonModel<DevCenterImageData> s_dataDeserializationInstance;
+        private static IJsonModel<ImageData> s_dataDeserializationInstance;
 
-        private static IJsonModel<DevCenterImageData> DataDeserializationInstance => s_dataDeserializationInstance ??= new DevCenterImageData();
+        private static IJsonModel<ImageData> DataDeserializationInstance => s_dataDeserializationInstance ??= new ImageData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DevCenterImageData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<DevCenterImageData>)Data).Write(writer, options);
+        void IJsonModel<ImageData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<ImageData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DevCenterImageData IJsonModel<DevCenterImageData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        ImageData IJsonModel<ImageData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DevCenterImageData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<DevCenterImageData>(Data, options, AzureResourceManagerDevCenterContext.Default);
+        BinaryData IPersistableModel<ImageData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<ImageData>(Data, options, AzureResourceManagerDevCenterContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DevCenterImageData IPersistableModel<DevCenterImageData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<DevCenterImageData>(data, options, AzureResourceManagerDevCenterContext.Default);
+        ImageData IPersistableModel<ImageData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<ImageData>(data, options, AzureResourceManagerDevCenterContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DevCenterImageData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<ImageData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

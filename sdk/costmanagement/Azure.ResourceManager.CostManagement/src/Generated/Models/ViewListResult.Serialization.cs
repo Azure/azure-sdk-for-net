@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CostManagementViewData item in Value)
+                foreach (ViewData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<CostManagementViewData> value = default;
+            IReadOnlyList<ViewData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    List<CostManagementViewData> array = new List<CostManagementViewData>();
+                    List<ViewData> array = new List<ViewData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CostManagementViewData.DeserializeCostManagementViewData(item, options));
+                        array.Add(ViewData.DeserializeViewData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ViewListResult(value ?? new ChangeTrackingList<CostManagementViewData>(), nextLink, additionalBinaryDataProperties);
+            return new ViewListResult(value ?? new ChangeTrackingList<ViewData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

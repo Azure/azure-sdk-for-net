@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.HybridNetwork.Models
 {
@@ -23,12 +22,12 @@ namespace Azure.ResourceManager.HybridNetwork.Models
         /// <param name="idType"> The resource reference arm id type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="id"> Resource ID. </param>
-        internal SecretDeploymentResourceReference(IdType idType, IDictionary<string, BinaryData> additionalBinaryDataProperties, ResourceIdentifier id) : base(idType, additionalBinaryDataProperties)
+        internal SecretDeploymentResourceReference(IdType idType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string id) : base(idType, additionalBinaryDataProperties)
         {
             Id = id;
         }
 
         /// <summary> Resource ID. </summary>
-        public ResourceIdentifier Id { get; set; }
+        public string Id { get; set; }
     }
 }

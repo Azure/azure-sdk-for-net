@@ -12,9 +12,9 @@ using System.Text;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> A Dev Box. </summary>
     public partial class DevBox : IJsonModel<DevBox>
@@ -43,7 +43,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DevBox)} does not support writing '{options.Format}' format.");
             }
@@ -58,6 +58,16 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<DevBox>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+
+        /// <param name="devBox"> The <see cref="DevBox"/> to serialize into <see cref="RequestContent"/>. </param>
+        public static implicit operator RequestContent(DevBox devBox)
+        {
+            if (devBox == null)
+            {
+                return null;
+            }
+            return RequestContent.Create(devBox, ModelSerializationExtensions.WireOptions);
+        }
 
         /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="DevBox"/> from. </param>
         public static explicit operator DevBox(Response response)
@@ -136,10 +146,10 @@ namespace Azure.Developer.DevCenter.Models
                 writer.WritePropertyName("osType"u8);
                 writer.WriteStringValue(OSType.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(UserId))
+            if (options.Format != "W" && Optional.IsDefined(User))
             {
                 writer.WritePropertyName("user"u8);
-                writer.WriteStringValue(UserId.Value);
+                writer.WriteStringValue(User.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(HardwareProfile))
             {
@@ -156,15 +166,15 @@ namespace Azure.Developer.DevCenter.Models
                 writer.WritePropertyName("imageReference"u8);
                 writer.WriteObjectValue(ImageReference, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(CreatedTime))
+            if (options.Format != "W" && Optional.IsDefined(CreatedOn))
             {
                 writer.WritePropertyName("createdTime"u8);
-                writer.WriteStringValue(CreatedTime.Value, "O");
+                writer.WriteStringValue(CreatedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(LocalAdministratorStatus))
+            if (options.Format != "W" && Optional.IsDefined(LocalAdministrator))
             {
                 writer.WritePropertyName("localAdministrator"u8);
-                writer.WriteStringValue(LocalAdministratorStatus.Value.ToString());
+                writer.WriteStringValue(LocalAdministrator.Value.ToString());
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -218,13 +228,13 @@ namespace Azure.Developer.DevCenter.Models
             Guid? uniqueId = default;
             ResponseError error = default;
             AzureLocation? location = default;
-            DevBoxOSType? osType = default;
-            Guid? userId = default;
-            DevBoxHardwareProfile hardwareProfile = default;
-            DevBoxStorageProfile storageProfile = default;
-            DevBoxImageReference imageReference = default;
-            DateTimeOffset? createdTime = default;
-            LocalAdministratorStatus? localAdministratorStatus = default;
+            OSType? osType = default;
+            Guid? user = default;
+            HardwareProfile hardwareProfile = default;
+            StorageProfile storageProfile = default;
+            ImageReference imageReference = default;
+            DateTimeOffset? createdOn = default;
+            LocalAdminStatus? localAdministrator = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -290,7 +300,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options, AzureDeveloperDevCenterContext.Default);
+                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options, AzureDeveloper_DevCenterContext.Default);
                     continue;
                 }
                 if (prop.NameEquals("location"u8))
@@ -308,7 +318,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    osType = new DevBoxOSType(prop.Value.GetString());
+                    osType = new OSType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("user"u8))
@@ -317,7 +327,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    userId = new Guid(prop.Value.GetString());
+                    user = new Guid(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("hardwareProfile"u8))
@@ -326,7 +336,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    hardwareProfile = DevBoxHardwareProfile.DeserializeDevBoxHardwareProfile(prop.Value, options);
+                    hardwareProfile = HardwareProfile.DeserializeHardwareProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("storageProfile"u8))
@@ -335,7 +345,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    storageProfile = DevBoxStorageProfile.DeserializeDevBoxStorageProfile(prop.Value, options);
+                    storageProfile = StorageProfile.DeserializeStorageProfile(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imageReference"u8))
@@ -344,7 +354,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevBoxImageReference.DeserializeDevBoxImageReference(prop.Value, options);
+                    imageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("createdTime"u8))
@@ -353,7 +363,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    createdTime = prop.Value.GetDateTimeOffset("O");
+                    createdOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("localAdministrator"u8))
@@ -362,7 +372,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    localAdministratorStatus = new LocalAdministratorStatus(prop.Value.GetString());
+                    localAdministrator = new LocalAdminStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -382,12 +392,12 @@ namespace Azure.Developer.DevCenter.Models
                 error,
                 location,
                 osType,
-                userId,
+                user,
                 hardwareProfile,
                 storageProfile,
                 imageReference,
-                createdTime,
-                localAdministratorStatus,
+                createdOn,
+                localAdministrator,
                 additionalBinaryDataProperties);
         }
     }

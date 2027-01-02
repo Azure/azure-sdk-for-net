@@ -11,13 +11,13 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
-using Azure.ResourceManager.FileShares.Mocking;
-using Azure.ResourceManager.FileShares.Models;
 using Azure.ResourceManager.Resources;
+using Azure.ResourceManager._FileShares.Mocking;
+using Azure.ResourceManager._FileShares.Models;
 
-namespace Azure.ResourceManager.FileShares
+namespace Azure.ResourceManager._FileShares
 {
-    /// <summary> A class to add extension methods to Azure.ResourceManager.FileShares. </summary>
+    /// <summary> A class to add extension methods to Azure.ResourceManager._FileShares. </summary>
     public static partial class FileSharesExtensions
     {
         /// <param name="client"></param>
@@ -36,6 +36,12 @@ namespace Azure.ResourceManager.FileShares
         private static MockableFileSharesSubscriptionResource GetMockableFileSharesSubscriptionResource(SubscriptionResource subscriptionResource)
         {
             return subscriptionResource.GetCachedClient(client => new MockableFileSharesSubscriptionResource(client, subscriptionResource.Id));
+        }
+
+        /// <param name="tenantResource"></param>
+        private static MockableFileSharesTenantResource GetMockableFileSharesTenantResource(TenantResource tenantResource)
+        {
+            return tenantResource.GetCachedClient(client => new MockableFileSharesTenantResource(client, tenantResource.Id));
         }
 
         /// <summary>
@@ -75,39 +81,39 @@ namespace Azure.ResourceManager.FileShares
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="FileSharePrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="PrivateEndpointConnectionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableFileSharesArmClient.GetFileSharePrivateEndpointConnectionResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableFileSharesArmClient.GetPrivateEndpointConnectionResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="FileSharePrivateEndpointConnectionResource"/> object. </returns>
-        public static FileSharePrivateEndpointConnectionResource GetFileSharePrivateEndpointConnectionResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateEndpointConnectionResource"/> object. </returns>
+        public static PrivateEndpointConnectionResource GetPrivateEndpointConnectionResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableFileSharesArmClient(client).GetFileSharePrivateEndpointConnectionResource(id);
+            return GetMockableFileSharesArmClient(client).GetPrivateEndpointConnectionResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="FileSharePrivateLinkResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="PrivateLinkResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableFileSharesArmClient.GetFileSharePrivateLinkResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableFileSharesArmClient.GetPrivateLinkResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="FileSharePrivateLinkResource"/> object. </returns>
-        public static FileSharePrivateLinkResource GetFileSharePrivateLinkResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PrivateLinkResource"/> object. </returns>
+        public static PrivateLinkResource GetPrivateLinkResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableFileSharesArmClient(client).GetFileSharePrivateLinkResource(id);
+            return GetMockableFileSharesArmClient(client).GetPrivateLinkResource(id);
         }
 
         /// <summary>
@@ -205,7 +211,7 @@ namespace Azure.ResourceManager.FileShares
         /// Implements local CheckNameAvailability operations
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableFileSharesSubscriptionResource.CheckFileShareNameAvailabilityAsync(AzureLocation, FileShareNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableFileSharesSubscriptionResource.CheckNameAvailabilityAsync(AzureLocation, CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -213,18 +219,18 @@ namespace Azure.ResourceManager.FileShares
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<FileShareNameAvailabilityResult>> CheckFileShareNameAvailabilityAsync(this SubscriptionResource subscriptionResource, AzureLocation location, FileShareNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableFileSharesSubscriptionResource(subscriptionResource).CheckFileShareNameAvailabilityAsync(location, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableFileSharesSubscriptionResource(subscriptionResource).CheckNameAvailabilityAsync(location, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Implements local CheckNameAvailability operations
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableFileSharesSubscriptionResource.CheckFileShareNameAvailability(AzureLocation, FileShareNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableFileSharesSubscriptionResource.CheckNameAvailability(AzureLocation, CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -232,11 +238,11 @@ namespace Azure.ResourceManager.FileShares
         /// <param name="content"> The CheckAvailability request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<FileShareNameAvailabilityResult> CheckFileShareNameAvailability(this SubscriptionResource subscriptionResource, AzureLocation location, FileShareNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static Response<CheckNameAvailabilityResult> CheckNameAvailability(this SubscriptionResource subscriptionResource, AzureLocation location, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableFileSharesSubscriptionResource(subscriptionResource).CheckFileShareNameAvailability(location, content, cancellationToken);
+            return GetMockableFileSharesSubscriptionResource(subscriptionResource).CheckNameAvailability(location, content, cancellationToken);
         }
 
         /// <summary>
@@ -347,6 +353,42 @@ namespace Azure.ResourceManager.FileShares
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
             return GetMockableFileSharesSubscriptionResource(subscriptionResource).GetProvisioningRecommendation(location, content, cancellationToken);
+        }
+
+        /// <summary>
+        /// List the operations for the provider
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableFileSharesTenantResource.GetAllAsync(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="Models.Operation"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<Models.Operation> GetAllAsync(this TenantResource tenantResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return GetMockableFileSharesTenantResource(tenantResource).GetAllAsync(cancellationToken);
+        }
+
+        /// <summary>
+        /// List the operations for the provider
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableFileSharesTenantResource.GetAll(CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
+        /// <returns> A collection of <see cref="Models.Operation"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<Models.Operation> GetAll(this TenantResource tenantResource, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(tenantResource, nameof(tenantResource));
+
+            return GetMockableFileSharesTenantResource(tenantResource).GetAll(cancellationToken);
         }
     }
 }

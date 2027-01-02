@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.ResourceManager.KubernetesConfiguration.Extensions
+namespace Azure.ResourceManager.KubernetesConfiguration._Extensions
 {
     internal partial class ErrorResult<T> : Response<T>
     {

@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         /// <param name="usernamePasswordCredentials"> Defines the username and password references when UsernamePassword user authentication mode is selected. </param>
         /// <param name="x509Credentials"> Defines the certificate reference when Certificate user authentication mode is selected. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal HostAuthentication(AuthenticationMethod @method, DeviceRegistryUsernamePasswordCredentials usernamePasswordCredentials, X509CertificateCredentials x509Credentials, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal HostAuthentication(AuthenticationMethod @method, UsernamePasswordCredentials usernamePasswordCredentials, X509CertificateCredentials x509Credentials, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Method = @method;
             UsernamePasswordCredentials = usernamePasswordCredentials;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
         public AuthenticationMethod Method { get; set; }
 
         /// <summary> Defines the username and password references when UsernamePassword user authentication mode is selected. </summary>
-        public DeviceRegistryUsernamePasswordCredentials UsernamePasswordCredentials { get; set; }
+        public UsernamePasswordCredentials UsernamePasswordCredentials { get; set; }
 
         /// <summary> Defines the certificate reference when Certificate user authentication mode is selected. </summary>
         public X509CertificateCredentials X509Credentials { get; set; }

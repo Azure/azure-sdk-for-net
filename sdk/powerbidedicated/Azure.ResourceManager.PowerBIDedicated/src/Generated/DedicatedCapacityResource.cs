@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                 if (response.Value == null)
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                 if (response.Value == null)
@@ -434,20 +434,30 @@ namespace Azure.ResourceManager.PowerBIDedicated
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SkuDetails"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<SkuDetails> GetSkusForCapacityAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SkuEnumerationForExistingResourceResult>> GetSkusForCapacityAsync(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = _capacitiesClientDiagnostics.CreateScope("DedicatedCapacityResource.GetSkusForCapacity");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new Capacities.GetSkusForCapacityAsyncCollectionResultOfT(
-                _capacitiesRestClient,
-                Id.SubscriptionId,
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "DedicatedCapacityResource.GetSkusForCapacity");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _capacitiesRestClient.CreateGetSkusForCapacityRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<SkuEnumerationForExistingResourceResult> response = Response.FromValue(SkuEnumerationForExistingResourceResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -472,20 +482,30 @@ namespace Azure.ResourceManager.PowerBIDedicated
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="SkuDetails"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<SkuDetails> GetSkusForCapacity(CancellationToken cancellationToken = default)
+        public virtual Response<SkuEnumerationForExistingResourceResult> GetSkusForCapacity(CancellationToken cancellationToken = default)
         {
-            RequestContext context = new RequestContext
+            using DiagnosticScope scope = _capacitiesClientDiagnostics.CreateScope("DedicatedCapacityResource.GetSkusForCapacity");
+            scope.Start();
+            try
             {
-                CancellationToken = cancellationToken
-            };
-            return new Capacities.GetSkusForCapacityCollectionResultOfT(
-                _capacitiesRestClient,
-                Id.SubscriptionId,
-                Id.ResourceGroupName,
-                Id.Name,
-                context,
-                "DedicatedCapacityResource.GetSkusForCapacity");
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = _capacitiesRestClient.CreateGetSkusForCapacityRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<SkuEnumerationForExistingResourceResult> response = Response.FromValue(SkuEnumerationForExistingResourceResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope.Failed(e);
+                throw;
+            }
         }
 
         /// <summary>
@@ -731,7 +751,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                     Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                     return Response.FromValue(new DedicatedCapacityResource(Client, response.Value), response.GetRawResponse());
@@ -779,7 +799,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
                     Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                     return Response.FromValue(new DedicatedCapacityResource(Client, response.Value), response.GetRawResponse());
@@ -825,7 +845,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                     Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                     return Response.FromValue(new DedicatedCapacityResource(Client, response.Value), response.GetRawResponse());
@@ -867,7 +887,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
                     Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                     return Response.FromValue(new DedicatedCapacityResource(Client, response.Value), response.GetRawResponse());
@@ -909,7 +929,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                     Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                     return Response.FromValue(new DedicatedCapacityResource(Client, response.Value), response.GetRawResponse());
@@ -955,7 +975,7 @@ namespace Azure.ResourceManager.PowerBIDedicated
                     {
                         CancellationToken = cancellationToken
                     };
-                    HttpMessage message = _capacitiesRestClient.CreateGetRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
+                    HttpMessage message = _capacitiesRestClient.CreateGetDetailsRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, context);
                     Response result = Pipeline.ProcessMessage(message, context);
                     Response<DedicatedCapacityData> response = Response.FromValue(DedicatedCapacityData.FromResponse(result), result);
                     return Response.FromValue(new DedicatedCapacityResource(Client, response.Value), response.GetRawResponse());

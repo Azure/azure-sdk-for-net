@@ -15,7 +15,7 @@ using Azure.ResourceManager.CostManagement;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Result of listing the run history of an export. </summary>
-    internal partial class ExportExecutionListResult : IJsonModel<ExportExecutionListResult>
+    public partial class ExportExecutionListResult : IJsonModel<ExportExecutionListResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 writer.WritePropertyName("dataDiskStorageInfo"u8);
                 writer.WriteStartArray();
-                foreach (DevTestLabDataDiskStorageTypeInfo item in DataDiskStorageInfo)
+                foreach (DataDiskStorageTypeInfo item in DataDiskStorageInfo)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             if (options.Format != "W" && Optional.IsDefined(UniqueIdentifier))
             {
                 writer.WritePropertyName("uniqueIdentifier"u8);
-                writer.WriteStringValue(UniqueIdentifier.Value);
+                writer.WriteStringValue(UniqueIdentifier);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -181,18 +181,18 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            DevTestLabCustomImageVm vm = default;
-            DevTestLabCustomImageVhd vhd = default;
+            CustomImagePropertiesFromVm vm = default;
+            CustomImagePropertiesCustom vhd = default;
             string description = default;
             string author = default;
             DateTimeOffset? createdOn = default;
             string managedImageId = default;
             string managedSnapshotId = default;
-            IList<DevTestLabDataDiskStorageTypeInfo> dataDiskStorageInfo = default;
-            DevTestLabCustomImagePlan customImagePlan = default;
+            IList<DataDiskStorageTypeInfo> dataDiskStorageInfo = default;
+            CustomImagePropertiesFromPlan customImagePlan = default;
             bool? isPlanAuthorized = default;
             string provisioningState = default;
-            Guid? uniqueIdentifier = default;
+            string uniqueIdentifier = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    vm = DevTestLabCustomImageVm.DeserializeDevTestLabCustomImageVm(prop.Value, options);
+                    vm = CustomImagePropertiesFromVm.DeserializeCustomImagePropertiesFromVm(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("vhd"u8))
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    vhd = DevTestLabCustomImageVhd.DeserializeDevTestLabCustomImageVhd(prop.Value, options);
+                    vhd = CustomImagePropertiesCustom.DeserializeCustomImagePropertiesCustom(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -249,10 +249,10 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    List<DevTestLabDataDiskStorageTypeInfo> array = new List<DevTestLabDataDiskStorageTypeInfo>();
+                    List<DataDiskStorageTypeInfo> array = new List<DataDiskStorageTypeInfo>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabDataDiskStorageTypeInfo.DeserializeDevTestLabDataDiskStorageTypeInfo(item, options));
+                        array.Add(DataDiskStorageTypeInfo.DeserializeDataDiskStorageTypeInfo(item, options));
                     }
                     dataDiskStorageInfo = array;
                     continue;
@@ -263,7 +263,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     {
                         continue;
                     }
-                    customImagePlan = DevTestLabCustomImagePlan.DeserializeDevTestLabCustomImagePlan(prop.Value, options);
+                    customImagePlan = CustomImagePropertiesFromPlan.DeserializeCustomImagePropertiesFromPlan(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("isPlanAuthorized"u8))
@@ -282,11 +282,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 }
                 if (prop.NameEquals("uniqueIdentifier"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    uniqueIdentifier = new Guid(prop.Value.GetString());
+                    uniqueIdentifier = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -302,7 +298,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                 createdOn,
                 managedImageId,
                 managedSnapshotId,
-                dataDiskStorageInfo ?? new ChangeTrackingList<DevTestLabDataDiskStorageTypeInfo>(),
+                dataDiskStorageInfo ?? new ChangeTrackingList<DataDiskStorageTypeInfo>(),
                 customImagePlan,
                 isPlanAuthorized,
                 provisioningState,

@@ -36,15 +36,15 @@ namespace Azure.ResourceManager.DnsResolver.Models
         /// <param name="domainName"> The domain name for the forwarding rule. </param>
         /// <param name="targetDnsServers"> DNS servers to forward the DNS query to. </param>
         /// <param name="metadata"> Metadata attached to the forwarding rule. </param>
-        /// <param name="dnsForwardingRuleState"> The state of forwarding rule. </param>
+        /// <param name="forwardingRuleState"> The state of forwarding rule. </param>
         /// <param name="provisioningState"> The current provisioning state of the forwarding rule. This is a read-only property and any attempt to set this value will be ignored. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ForwardingRuleProperties(string domainName, IList<TargetDnsServer> targetDnsServers, IDictionary<string, string> metadata, DnsForwardingRuleState? dnsForwardingRuleState, DnsResolverProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ForwardingRuleProperties(string domainName, IList<TargetDnsServer> targetDnsServers, IDictionary<string, string> metadata, ForwardingRuleState? forwardingRuleState, ProvisioningState? provisioningState, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DomainName = domainName;
             TargetDnsServers = targetDnsServers;
             Metadata = metadata;
-            DnsForwardingRuleState = dnsForwardingRuleState;
+            ForwardingRuleState = forwardingRuleState;
             ProvisioningState = provisioningState;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
         public IDictionary<string, string> Metadata { get; } = new ChangeTrackingDictionary<string, string>();
 
         /// <summary> The state of forwarding rule. </summary>
-        public DnsForwardingRuleState? DnsForwardingRuleState { get; set; }
+        public ForwardingRuleState? ForwardingRuleState { get; set; }
 
         /// <summary> The current provisioning state of the forwarding rule. This is a read-only property and any attempt to set this value will be ignored. </summary>
-        public DnsResolverProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

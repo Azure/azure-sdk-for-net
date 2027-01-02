@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (DevTestLabEnvironmentData item in Value)
+            foreach (DtlEnvironmentData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevTestLabs.Models
             {
                 return null;
             }
-            IList<DevTestLabEnvironmentData> value = default;
+            IList<DtlEnvironmentData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevTestLabEnvironmentData> array = new List<DevTestLabEnvironmentData>();
+                    List<DtlEnvironmentData> array = new List<DtlEnvironmentData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevTestLabEnvironmentData.DeserializeDevTestLabEnvironmentData(item, options));
+                        array.Add(DtlEnvironmentData.DeserializeDtlEnvironmentData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.DevTestLabs.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DtlEnvironmentList(value ?? new ChangeTrackingList<DevTestLabEnvironmentData>(), nextLink, additionalBinaryDataProperties);
+            return new DtlEnvironmentList(value ?? new ChangeTrackingList<DtlEnvironmentData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

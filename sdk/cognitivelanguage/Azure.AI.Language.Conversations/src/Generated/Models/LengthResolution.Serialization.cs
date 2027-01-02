@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> Represents the length entity resolution model. </summary>
-    public partial class LengthResolution : ResolutionBase, IJsonModel<LengthResolution>
+    public partial class LengthResolution : BaseResolution, IJsonModel<LengthResolution>
     {
         /// <summary> Initializes a new instance of <see cref="LengthResolution"/> for deserialization. </summary>
         internal LengthResolution()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BaseResolution PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<LengthResolution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -92,7 +92,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BaseResolution JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<LengthResolution>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

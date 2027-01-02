@@ -39,46 +39,46 @@ namespace Azure.ResourceManager.ComputeBulkActions
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="BulkActionResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsArmClient.GetBulkActionResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsArmClient.GetLocationBasedLaunchBulkInstancesOperationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="BulkActionResource"/> object. </returns>
-        public static BulkActionResource GetBulkActionResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> object. </returns>
+        public static LocationBasedLaunchBulkInstancesOperationResource GetLocationBasedLaunchBulkInstancesOperationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableComputeBulkActionsArmClient(client).GetBulkActionResource(id);
+            return GetMockableComputeBulkActionsArmClient(client).GetLocationBasedLaunchBulkInstancesOperationResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of BulkActions in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of LocationBasedLaunchBulkInstancesOperations in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsResourceGroupResource.GetBulkActions(AzureLocation)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsResourceGroupResource.GetLocationBasedLaunchBulkInstancesOperations(AzureLocation)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <param name="location"> The location for the resource. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of BulkActions and their operations over a BulkActionResource. </returns>
-        public static BulkActionCollection GetBulkActions(this ResourceGroupResource resourceGroupResource, AzureLocation location)
+        /// <returns> An object representing collection of LocationBasedLaunchBulkInstancesOperations and their operations over a LocationBasedLaunchBulkInstancesOperationResource. </returns>
+        public static LocationBasedLaunchBulkInstancesOperationCollection GetLocationBasedLaunchBulkInstancesOperations(this ResourceGroupResource resourceGroupResource, AzureLocation location)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableComputeBulkActionsResourceGroupResource(resourceGroupResource).GetBulkActions(location);
+            return GetMockableComputeBulkActionsResourceGroupResource(resourceGroupResource).GetLocationBasedLaunchBulkInstancesOperations(location);
         }
 
         /// <summary>
         /// Gets an instance of LaunchBulkInstancesOperations.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsResourceGroupResource.GetBulkActionAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsResourceGroupResource.GetLocationBasedLaunchBulkInstancesOperationAsync(AzureLocation, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -87,18 +87,18 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<BulkActionResource>> GetBulkActionAsync(this ResourceGroupResource resourceGroupResource, AzureLocation location, string name, CancellationToken cancellationToken = default)
+        public static async Task<Response<LocationBasedLaunchBulkInstancesOperationResource>> GetLocationBasedLaunchBulkInstancesOperationAsync(this ResourceGroupResource resourceGroupResource, AzureLocation location, string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableComputeBulkActionsResourceGroupResource(resourceGroupResource).GetBulkActionAsync(location, name, cancellationToken).ConfigureAwait(false);
+            return await GetMockableComputeBulkActionsResourceGroupResource(resourceGroupResource).GetLocationBasedLaunchBulkInstancesOperationAsync(location, name, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets an instance of LaunchBulkInstancesOperations.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsResourceGroupResource.GetBulkAction(AzureLocation, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsResourceGroupResource.GetLocationBasedLaunchBulkInstancesOperation(AzureLocation, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -107,56 +107,56 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<BulkActionResource> GetBulkAction(this ResourceGroupResource resourceGroupResource, AzureLocation location, string name, CancellationToken cancellationToken = default)
+        public static Response<LocationBasedLaunchBulkInstancesOperationResource> GetLocationBasedLaunchBulkInstancesOperation(this ResourceGroupResource resourceGroupResource, AzureLocation location, string name, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableComputeBulkActionsResourceGroupResource(resourceGroupResource).GetBulkAction(location, name, cancellationToken);
+            return GetMockableComputeBulkActionsResourceGroupResource(resourceGroupResource).GetLocationBasedLaunchBulkInstancesOperation(location, name, cancellationToken);
         }
 
         /// <summary>
         /// List LaunchBulkInstancesOperation resources by subscriptionId.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.GetBulkActionsAsync(AzureLocation, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.GetLocationBasedLaunchBulkInstancesOperationsAsync(AzureLocation, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="BulkActionResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BulkActionResource> GetBulkActionsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<LocationBasedLaunchBulkInstancesOperationResource> GetLocationBasedLaunchBulkInstancesOperationsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetBulkActionsAsync(location, cancellationToken);
+            return GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetLocationBasedLaunchBulkInstancesOperationsAsync(location, cancellationToken);
         }
 
         /// <summary>
         /// List LaunchBulkInstancesOperation resources by subscriptionId.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.GetBulkActions(AzureLocation, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.GetLocationBasedLaunchBulkInstancesOperations(AzureLocation, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="BulkActionResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BulkActionResource> GetBulkActions(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<LocationBasedLaunchBulkInstancesOperationResource> GetLocationBasedLaunchBulkInstancesOperations(this SubscriptionResource subscriptionResource, AzureLocation location, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetBulkActions(location, cancellationToken);
+            return GetMockableComputeBulkActionsSubscriptionResource(subscriptionResource).GetLocationBasedLaunchBulkInstancesOperations(location, cancellationToken);
         }
 
         /// <summary>
         /// VirtualMachinesExecuteDeallocate: Execute deallocate operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDeallocateAsync(AzureLocation, BulkActionExecuteDeallocateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDeallocateAsync(AzureLocation, ExecuteDeallocateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionDeallocateResourceOperationResult>> VirtualMachinesExecuteDeallocateAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteDeallocateContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<DeallocateResourceOperationResult>> VirtualMachinesExecuteDeallocateAsync(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteDeallocate: Execute deallocate operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDeallocate(AzureLocation, BulkActionExecuteDeallocateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDeallocate(AzureLocation, ExecuteDeallocateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -183,7 +183,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionDeallocateResourceOperationResult> VirtualMachinesExecuteDeallocate(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteDeallocateContent content, CancellationToken cancellationToken = default)
+        public static Response<DeallocateResourceOperationResult> VirtualMachinesExecuteDeallocate(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteHibernate: Execute hibernate operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteHibernateAsync(AzureLocation, BulkActionExecuteHibernateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteHibernateAsync(AzureLocation, ExecuteHibernateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionHibernateResourceOperationResult>> VirtualMachinesExecuteHibernateAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteHibernateContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<HibernateResourceOperationResult>> VirtualMachinesExecuteHibernateAsync(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -213,7 +213,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteHibernate: Execute hibernate operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteHibernate(AzureLocation, BulkActionExecuteHibernateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteHibernate(AzureLocation, ExecuteHibernateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionHibernateResourceOperationResult> VirtualMachinesExecuteHibernate(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteHibernateContent content, CancellationToken cancellationToken = default)
+        public static Response<HibernateResourceOperationResult> VirtualMachinesExecuteHibernate(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteStart: Execute start operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteStartAsync(AzureLocation, BulkActionExecuteStartContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteStartAsync(AzureLocation, ExecuteStartContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -240,7 +240,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionStartResourceOperationResult>> VirtualMachinesExecuteStartAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteStartContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<StartResourceOperationResult>> VirtualMachinesExecuteStartAsync(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteStart: Execute start operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteStart(AzureLocation, BulkActionExecuteStartContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteStart(AzureLocation, ExecuteStartContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -259,7 +259,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionStartResourceOperationResult> VirtualMachinesExecuteStart(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteStartContent content, CancellationToken cancellationToken = default)
+        public static Response<StartResourceOperationResult> VirtualMachinesExecuteStart(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -270,7 +270,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteCreate: Execute create operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteCreateAsync(AzureLocation, BulkActionExecuteCreateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteCreateAsync(AzureLocation, ExecuteCreateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionCreateResourceOperationResult>> VirtualMachinesExecuteCreateAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteCreateContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CreateResourceOperationResult>> VirtualMachinesExecuteCreateAsync(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteCreateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -289,7 +289,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteCreate: Execute create operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteCreate(AzureLocation, BulkActionExecuteCreateContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteCreate(AzureLocation, ExecuteCreateContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionCreateResourceOperationResult> VirtualMachinesExecuteCreate(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteCreateContent content, CancellationToken cancellationToken = default)
+        public static Response<CreateResourceOperationResult> VirtualMachinesExecuteCreate(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteCreateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -308,7 +308,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteDelete: Execute delete operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDeleteAsync(AzureLocation, BulkActionExecuteDeleteContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDeleteAsync(AzureLocation, ExecuteDeleteContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -316,7 +316,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionDeleteResourceOperationResult>> VirtualMachinesExecuteDeleteAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteDeleteContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<DeleteResourceOperationResult>> VirtualMachinesExecuteDeleteAsync(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -327,7 +327,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesExecuteDelete: Execute delete operation for a batch of virtual machines, this operation is triggered as soon as Computeschedule receives it.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDelete(AzureLocation, BulkActionExecuteDeleteContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesExecuteDelete(AzureLocation, ExecuteDeleteContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -335,7 +335,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionDeleteResourceOperationResult> VirtualMachinesExecuteDelete(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionExecuteDeleteContent content, CancellationToken cancellationToken = default)
+        public static Response<DeleteResourceOperationResult> VirtualMachinesExecuteDelete(this SubscriptionResource subscriptionResource, AzureLocation location, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -346,7 +346,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesGetOperationStatus: Polling endpoint to read status of operations performed on virtual machines
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesGetOperationStatusAsync(AzureLocation, BulkActionGetOperationStatusContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesGetOperationStatusAsync(AzureLocation, GetOperationStatusContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -354,7 +354,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionGetOperationStatusResult>> VirtualMachinesGetOperationStatusAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionGetOperationStatusContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<GetOperationStatusResult>> VirtualMachinesGetOperationStatusAsync(this SubscriptionResource subscriptionResource, AzureLocation location, GetOperationStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -365,7 +365,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesGetOperationStatus: Polling endpoint to read status of operations performed on virtual machines
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesGetOperationStatus(AzureLocation, BulkActionGetOperationStatusContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesGetOperationStatus(AzureLocation, GetOperationStatusContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -373,7 +373,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionGetOperationStatusResult> VirtualMachinesGetOperationStatus(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionGetOperationStatusContent content, CancellationToken cancellationToken = default)
+        public static Response<GetOperationStatusResult> VirtualMachinesGetOperationStatus(this SubscriptionResource subscriptionResource, AzureLocation location, GetOperationStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -384,7 +384,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesCancelOperations: Cancel a previously submitted (start/deallocate/hibernate) request
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesCancelOperationsAsync(AzureLocation, BulkActionCancelOperationsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesCancelOperationsAsync(AzureLocation, CancelOperationsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -392,7 +392,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<BulkActionCancelOperationsResult>> VirtualMachinesCancelOperationsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionCancelOperationsContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CancelOperationsResult>> VirtualMachinesCancelOperationsAsync(this SubscriptionResource subscriptionResource, AzureLocation location, CancelOperationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// VirtualMachinesCancelOperations: Cancel a previously submitted (start/deallocate/hibernate) request
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesCancelOperations(AzureLocation, BulkActionCancelOperationsContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableComputeBulkActionsSubscriptionResource.VirtualMachinesCancelOperations(AzureLocation, CancelOperationsContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
@@ -411,7 +411,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<BulkActionCancelOperationsResult> VirtualMachinesCancelOperations(this SubscriptionResource subscriptionResource, AzureLocation location, BulkActionCancelOperationsContent content, CancellationToken cancellationToken = default)
+        public static Response<CancelOperationsResult> VirtualMachinesCancelOperations(this SubscriptionResource subscriptionResource, AzureLocation location, CancelOperationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 

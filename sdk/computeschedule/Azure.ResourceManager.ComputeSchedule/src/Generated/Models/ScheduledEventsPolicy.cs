@@ -49,11 +49,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         internal AllInstancesDown AllInstancesDown { get; set; }
 
         /// <summary> Specifies Redeploy Scheduled Event related configurations. </summary>
-        public bool? IsAutomaticallyApprovedForRedeploy
+        public bool? AutomaticallyApprove
         {
             get
             {
-                return UserInitiatedRedeploy is null ? default : UserInitiatedRedeploy.IsAutomaticallyApprovedForRedeploy;
+                return UserInitiatedRedeploy is null ? default : UserInitiatedRedeploy.AutomaticallyApprove;
             }
             set
             {
@@ -61,16 +61,16 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 {
                     UserInitiatedRedeploy = new UserInitiatedRedeploy();
                 }
-                UserInitiatedRedeploy.IsAutomaticallyApprovedForRedeploy = value;
+                UserInitiatedRedeploy.AutomaticallyApprove = value;
             }
         }
 
         /// <summary> Specifies Reboot Scheduled Event related configurations. </summary>
-        public bool? IsAutomaticallyApprovedForReboot
+        public bool? AutomaticallyApprove
         {
             get
             {
-                return UserInitiatedReboot is null ? default : UserInitiatedReboot.IsAutomaticallyApprovedForReboot;
+                return UserInitiatedReboot is null ? default : UserInitiatedReboot.AutomaticallyApprove;
             }
             set
             {
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 {
                     UserInitiatedReboot = new UserInitiatedReboot();
                 }
-                UserInitiatedReboot.IsAutomaticallyApprovedForReboot = value;
+                UserInitiatedReboot.AutomaticallyApprove = value;
             }
         }
 
@@ -100,11 +100,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> Specifies if Scheduled Events should be auto-approved when all instances are down. Its default value is true. </summary>
-        public bool? IsAutomaticallyApprovedForAllInstancesDown
+        public bool? AutomaticallyApprove
         {
             get
             {
-                return AllInstancesDown is null ? default : AllInstancesDown.IsAutomaticallyApprovedForAllInstancesDown;
+                return AllInstancesDown is null ? default : AllInstancesDown.AutomaticallyApprove;
             }
             set
             {
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 {
                     AllInstancesDown = new AllInstancesDown();
                 }
-                AllInstancesDown.IsAutomaticallyApprovedForAllInstancesDown = value;
+                AllInstancesDown.AutomaticallyApprove = value;
             }
         }
     }

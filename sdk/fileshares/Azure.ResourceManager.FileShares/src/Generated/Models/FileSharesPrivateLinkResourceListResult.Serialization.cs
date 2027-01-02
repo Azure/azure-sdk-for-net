@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.ResourceManager.FileShares;
+using Azure.ResourceManager._FileShares;
 
-namespace Azure.ResourceManager.FileShares.Models
+namespace Azure.ResourceManager._FileShares.Models
 {
     /// <summary> A list of private link resources. </summary>
     internal partial class FileSharesPrivateLinkResourceListResult : IJsonModel<FileSharesPrivateLinkResourceListResult>
@@ -46,7 +46,7 @@ namespace Azure.ResourceManager.FileShares.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureResourceManagerFileSharesContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureResourceManager_FileSharesContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(FileSharesPrivateLinkResourceListResult)} does not support writing '{options.Format}' format.");
             }
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.FileShares.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (FileSharePrivateLinkResourceData item in Value)
+            foreach (FileSharesPrivateLinkResourceData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.FileShares.Models
             {
                 return null;
             }
-            IList<FileSharePrivateLinkResourceData> value = default;
+            IList<FileSharesPrivateLinkResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<FileSharePrivateLinkResourceData> array = new List<FileSharePrivateLinkResourceData>();
+                    List<FileSharesPrivateLinkResourceData> array = new List<FileSharesPrivateLinkResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(FileSharePrivateLinkResourceData.DeserializeFileSharePrivateLinkResourceData(item, options));
+                        array.Add(FileSharesPrivateLinkResourceData.DeserializeFileSharesPrivateLinkResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.FileShares.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FileSharesPrivateLinkResourceListResult(value ?? new ChangeTrackingList<FileSharePrivateLinkResourceData>(), nextLink, additionalBinaryDataProperties);
+            return new FileSharesPrivateLinkResourceListResult(value ?? new ChangeTrackingList<FileSharesPrivateLinkResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

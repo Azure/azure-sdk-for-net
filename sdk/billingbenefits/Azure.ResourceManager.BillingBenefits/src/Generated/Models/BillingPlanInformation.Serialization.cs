@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 writer.WritePropertyName("transactions"u8);
                 writer.WriteStartArray();
-                foreach (SavingsPlanOrderPaymentDetail item in Transactions)
+                foreach (PaymentDetail item in Transactions)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -141,10 +141,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsPrice pricingCurrencyTotal = default;
+            Price pricingCurrencyTotal = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? nextPaymentDueOn = default;
-            IList<SavingsPlanOrderPaymentDetail> transactions = default;
+            IList<PaymentDetail> transactions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    pricingCurrencyTotal = BillingBenefitsPrice.DeserializeBillingBenefitsPrice(prop.Value, options);
+                    pricingCurrencyTotal = Price.DeserializePrice(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startDate"u8))
@@ -181,10 +181,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    List<SavingsPlanOrderPaymentDetail> array = new List<SavingsPlanOrderPaymentDetail>();
+                    List<PaymentDetail> array = new List<PaymentDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SavingsPlanOrderPaymentDetail.DeserializeSavingsPlanOrderPaymentDetail(item, options));
+                        array.Add(PaymentDetail.DeserializePaymentDetail(item, options));
                     }
                     transactions = array;
                     continue;
@@ -194,7 +194,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BillingPlanInformation(pricingCurrencyTotal, startsOn, nextPaymentDueOn, transactions ?? new ChangeTrackingList<SavingsPlanOrderPaymentDetail>(), additionalBinaryDataProperties);
+            return new BillingPlanInformation(pricingCurrencyTotal, startsOn, nextPaymentDueOn, transactions ?? new ChangeTrackingList<PaymentDetail>(), additionalBinaryDataProperties);
         }
     }
 }

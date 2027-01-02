@@ -18,26 +18,26 @@ namespace Azure.AI.Language.Text
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextSubmitJobContent"/>. </summary>
-        /// <param name="textInput"> Contains the input to be analyzed. </param>
-        /// <param name="actions"> List of tasks to be performed as part of the LRO. </param>
-        internal AnalyzeTextSubmitJobContent(MultiLanguageTextInput textInput, IEnumerable<AnalyzeTextOperationAction> actions)
+        /// <param name="analysisInput"> Contains the input to be analyzed. </param>
+        /// <param name="tasks"> List of tasks to be performed as part of the LRO. </param>
+        internal AnalyzeTextSubmitJobContent(MultiLanguageAnalysisInput analysisInput, IEnumerable<AnalyzeTextLROTask> tasks)
         {
-            TextInput = textInput;
-            Actions = actions.ToList();
+            AnalysisInput = analysisInput;
+            Tasks = tasks.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="AnalyzeTextSubmitJobContent"/>. </summary>
         /// <param name="displayName"> Name for the task. </param>
-        /// <param name="textInput"> Contains the input to be analyzed. </param>
-        /// <param name="actions"> List of tasks to be performed as part of the LRO. </param>
+        /// <param name="analysisInput"> Contains the input to be analyzed. </param>
+        /// <param name="tasks"> List of tasks to be performed as part of the LRO. </param>
         /// <param name="defaultLanguage"> Default language to use for records requesting automatic language detection. </param>
         /// <param name="cancelAfter"> Optional duration in seconds after which the job will be canceled if not completed. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnalyzeTextSubmitJobContent(string displayName, MultiLanguageTextInput textInput, IList<AnalyzeTextOperationAction> actions, string defaultLanguage, float? cancelAfter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnalyzeTextSubmitJobContent(string displayName, MultiLanguageAnalysisInput analysisInput, IList<AnalyzeTextLROTask> tasks, string defaultLanguage, float? cancelAfter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
-            TextInput = textInput;
-            Actions = actions;
+            AnalysisInput = analysisInput;
+            Tasks = tasks;
             DefaultLanguage = defaultLanguage;
             CancelAfter = cancelAfter;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -47,10 +47,10 @@ namespace Azure.AI.Language.Text
         public string DisplayName { get; }
 
         /// <summary> Contains the input to be analyzed. </summary>
-        public MultiLanguageTextInput TextInput { get; }
+        public MultiLanguageAnalysisInput AnalysisInput { get; }
 
         /// <summary> List of tasks to be performed as part of the LRO. </summary>
-        public IList<AnalyzeTextOperationAction> Actions { get; }
+        public IList<AnalyzeTextLROTask> Tasks { get; }
 
         /// <summary> Default language to use for records requesting automatic language detection. </summary>
         public string DefaultLanguage { get; }

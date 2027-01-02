@@ -28,14 +28,14 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// API for Carbon Emissions Reports
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionReportsAsync(CarbonEmissionQueryFilter, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionReportsAsync(QueryFilter, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<CarbonEmissionListResult>> QueryCarbonEmissionReportsAsync(this TenantResource tenantResource, CarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public static async Task<Response<CarbonEmissionDataListResult>> QueryCarbonEmissionReportsAsync(this TenantResource tenantResource, QueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
@@ -46,14 +46,14 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// API for Carbon Emissions Reports
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionReports(CarbonEmissionQueryFilter, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionReports(QueryFilter, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="queryParameters"> Query parameters. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<CarbonEmissionListResult> QueryCarbonEmissionReports(this TenantResource tenantResource, CarbonEmissionQueryFilter queryParameters, CancellationToken cancellationToken = default)
+        public static Response<CarbonEmissionDataListResult> QueryCarbonEmissionReports(this TenantResource tenantResource, QueryFilter queryParameters, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
@@ -64,34 +64,34 @@ namespace Azure.ResourceManager.CarbonOptimization
         /// API for query carbon emission data available date range
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionAvailableDateRangeAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionDataAvailableDateRangeAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<CarbonEmissionAvailableDateRange>> QueryCarbonEmissionAvailableDateRangeAsync(this TenantResource tenantResource, CancellationToken cancellationToken = default)
+        public static async Task<Response<CarbonEmissionDataAvailableDateRange>> QueryCarbonEmissionDataAvailableDateRangeAsync(this TenantResource tenantResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableCarbonOptimizationTenantResource(tenantResource).QueryCarbonEmissionAvailableDateRangeAsync(cancellationToken).ConfigureAwait(false);
+            return await GetMockableCarbonOptimizationTenantResource(tenantResource).QueryCarbonEmissionDataAvailableDateRangeAsync(cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// API for query carbon emission data available date range
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionAvailableDateRange(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCarbonOptimizationTenantResource.QueryCarbonEmissionDataAvailableDateRange(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<CarbonEmissionAvailableDateRange> QueryCarbonEmissionAvailableDateRange(this TenantResource tenantResource, CancellationToken cancellationToken = default)
+        public static Response<CarbonEmissionDataAvailableDateRange> QueryCarbonEmissionDataAvailableDateRange(this TenantResource tenantResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCarbonOptimizationTenantResource(tenantResource).QueryCarbonEmissionAvailableDateRange(cancellationToken);
+            return GetMockableCarbonOptimizationTenantResource(tenantResource).QueryCarbonEmissionDataAvailableDateRange(cancellationToken);
         }
     }
 }

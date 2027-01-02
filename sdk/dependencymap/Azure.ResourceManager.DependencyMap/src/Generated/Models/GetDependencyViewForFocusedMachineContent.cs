@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DependencyMap;
 
 namespace Azure.ResourceManager.DependencyMap.Models
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <summary> Initializes a new instance of <see cref="GetDependencyViewForFocusedMachineContent"/>. </summary>
         /// <param name="focusedMachineId"> Machine arm id. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="focusedMachineId"/> is null. </exception>
-        public GetDependencyViewForFocusedMachineContent(ResourceIdentifier focusedMachineId)
+        public GetDependencyViewForFocusedMachineContent(string focusedMachineId)
         {
             Argument.AssertNotNull(focusedMachineId, nameof(focusedMachineId));
 
@@ -32,7 +31,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="focusedMachineId"> Machine arm id. </param>
         /// <param name="filters"> Filters for GetSingleMachineDependencyView. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GetDependencyViewForFocusedMachineContent(ResourceIdentifier focusedMachineId, DependencyMapVisualizationFilter filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GetDependencyViewForFocusedMachineContent(string focusedMachineId, DependencyMapVisualizationFilter filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FocusedMachineId = focusedMachineId;
             Filters = filters;
@@ -40,7 +39,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         }
 
         /// <summary> Machine arm id. </summary>
-        public ResourceIdentifier FocusedMachineId { get; }
+        public string FocusedMachineId { get; }
 
         /// <summary> Filters for GetSingleMachineDependencyView. </summary>
         public DependencyMapVisualizationFilter Filters { get; set; }

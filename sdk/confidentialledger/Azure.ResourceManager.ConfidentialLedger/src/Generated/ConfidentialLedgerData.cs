@@ -34,13 +34,13 @@ namespace Azure.ResourceManager.ConfidentialLedger
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> Properties of Confidential Ledger Resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConfidentialLedgerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ConfidentialLedgerProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal ConfidentialLedgerData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, Models.ConfidentialLedgerProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Properties of Confidential Ledger Resource. </summary>
-        public ConfidentialLedgerProperties Properties { get; set; }
+        public Models.ConfidentialLedgerProperties Properties { get; set; }
     }
 }

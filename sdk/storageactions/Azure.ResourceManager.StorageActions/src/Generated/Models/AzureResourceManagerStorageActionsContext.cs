@@ -17,14 +17,13 @@ namespace Azure.ResourceManager.StorageActions
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
+    [ModelReaderWriterBuildable(typeof(ElseCondition))]
     [ModelReaderWriterBuildable(typeof(ManagedServiceIdentity))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(StorageTaskAction))]
+    [ModelReaderWriterBuildable(typeof(Models.StorageTaskAssignment))]
     [ModelReaderWriterBuildable(typeof(StorageTaskAssignmentsListResult))]
     [ModelReaderWriterBuildable(typeof(StorageTaskData))]
-    [ModelReaderWriterBuildable(typeof(StorageTaskElseCondition))]
-    [ModelReaderWriterBuildable(typeof(StorageTaskIfCondition))]
-    [ModelReaderWriterBuildable(typeof(StorageTaskOperationInfo))]
     [ModelReaderWriterBuildable(typeof(StorageTaskPatch))]
     [ModelReaderWriterBuildable(typeof(StorageTaskPreviewAction))]
     [ModelReaderWriterBuildable(typeof(StorageTaskPreviewActionCondition))]

@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             if (options.Format != "W" && Optional.IsDefined(DomainsUri))
             {
                 writer.WritePropertyName("domainsUrl"u8);
-                writer.WriteStringValue(DomainsUri.AbsoluteUri);
+                writer.WriteStringValue(DomainsUri);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
             if (options.Format != "W" && Optional.IsDefined(ResourceGuid))
             {
                 writer.WritePropertyName("resourceGuid"u8);
-                writer.WriteStringValue(ResourceGuid.Value);
+                writer.WriteStringValue(ResourceGuid);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -147,9 +147,9 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 return null;
             }
             IList<string> domains = default;
-            Uri domainsUri = default;
-            DnsResolverProvisioningState? provisioningState = default;
-            Guid? resourceGuid = default;
+            string domainsUri = default;
+            ProvisioningState? provisioningState = default;
+            string resourceGuid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -176,11 +176,7 @@ namespace Azure.ResourceManager.DnsResolver.Models
                 }
                 if (prop.NameEquals("domainsUrl"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    domainsUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    domainsUri = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -189,16 +185,12 @@ namespace Azure.ResourceManager.DnsResolver.Models
                     {
                         continue;
                     }
-                    provisioningState = new DnsResolverProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("resourceGuid"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    resourceGuid = new Guid(prop.Value.GetString());
+                    resourceGuid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

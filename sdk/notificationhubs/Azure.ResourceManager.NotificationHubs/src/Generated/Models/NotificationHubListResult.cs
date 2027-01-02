@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         /// <summary> Initializes a new instance of <see cref="NotificationHubListResult"/>. </summary>
         internal NotificationHubListResult()
         {
-            Value = new ChangeTrackingList<NotificationHubData>();
+            Value = new ChangeTrackingList<NotificationHubResourceData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="NotificationHubListResult"/>. </summary>
         /// <param name="value"> The NotificationHubResource items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NotificationHubListResult(IReadOnlyList<NotificationHubData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NotificationHubListResult(IReadOnlyList<NotificationHubResourceData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.NotificationHubs.Models
         }
 
         /// <summary> The NotificationHubResource items on this page. </summary>
-        public IReadOnlyList<NotificationHubData> Value { get; }
+        public IReadOnlyList<NotificationHubResourceData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

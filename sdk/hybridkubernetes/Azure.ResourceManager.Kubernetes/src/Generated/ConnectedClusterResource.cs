@@ -426,12 +426,12 @@ namespace Azure.ResourceManager.Kubernetes
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="content"> ListClusterUserCredential properties. </param>
+        /// <param name="properties"> ListClusterUserCredential properties. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ClusterUserCredentialsResult>> GetClusterUserCredentialAsync(GetClusterUserCredentialContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
+        public virtual async Task<Response<CredentialResults>> GetClusterUserCredentialAsync(ListClusterUserCredentialProperties properties, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(properties, nameof(properties));
 
             using DiagnosticScope scope = _connectedClusterClientDiagnostics.CreateScope("ConnectedClusterResource.GetClusterUserCredential");
             scope.Start();
@@ -441,9 +441,9 @@ namespace Azure.ResourceManager.Kubernetes
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _connectedClusterRestClient.CreateGetClusterUserCredentialRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, GetClusterUserCredentialContent.ToRequestContent(content), context);
+                HttpMessage message = _connectedClusterRestClient.CreateGetClusterUserCredentialRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ListClusterUserCredentialProperties.ToRequestContent(properties), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ClusterUserCredentialsResult> response = Response.FromValue(ClusterUserCredentialsResult.FromResponse(result), result);
+                Response<CredentialResults> response = Response.FromValue(CredentialResults.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -478,12 +478,12 @@ namespace Azure.ResourceManager.Kubernetes
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="content"> ListClusterUserCredential properties. </param>
+        /// <param name="properties"> ListClusterUserCredential properties. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ClusterUserCredentialsResult> GetClusterUserCredential(GetClusterUserCredentialContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="properties"/> is null. </exception>
+        public virtual Response<CredentialResults> GetClusterUserCredential(ListClusterUserCredentialProperties properties, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(properties, nameof(properties));
 
             using DiagnosticScope scope = _connectedClusterClientDiagnostics.CreateScope("ConnectedClusterResource.GetClusterUserCredential");
             scope.Start();
@@ -493,9 +493,9 @@ namespace Azure.ResourceManager.Kubernetes
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _connectedClusterRestClient.CreateGetClusterUserCredentialRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, GetClusterUserCredentialContent.ToRequestContent(content), context);
+                HttpMessage message = _connectedClusterRestClient.CreateGetClusterUserCredentialRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Name, ListClusterUserCredentialProperties.ToRequestContent(properties), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ClusterUserCredentialsResult> response = Response.FromValue(ClusterUserCredentialsResult.FromResponse(result), result);
+                Response<CredentialResults> response = Response.FromValue(CredentialResults.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

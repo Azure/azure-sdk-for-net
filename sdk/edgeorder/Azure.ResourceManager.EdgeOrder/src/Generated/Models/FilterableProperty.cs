@@ -19,30 +19,30 @@ namespace Azure.ResourceManager.EdgeOrder.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="FilterableProperty"/>. </summary>
-        /// <param name="supportedFilterType"> Type of product filter. </param>
+        /// <param name="type"> Type of product filter. </param>
         /// <param name="supportedValues"> Values to be filtered. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="supportedValues"/> is null. </exception>
-        public FilterableProperty(SupportedFilterType supportedFilterType, IEnumerable<string> supportedValues)
+        public FilterableProperty(SupportedFilterTypes @type, IEnumerable<string> supportedValues)
         {
             Argument.AssertNotNull(supportedValues, nameof(supportedValues));
 
-            SupportedFilterType = supportedFilterType;
+            Type = @type;
             SupportedValues = supportedValues.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="FilterableProperty"/>. </summary>
-        /// <param name="supportedFilterType"> Type of product filter. </param>
+        /// <param name="type"> Type of product filter. </param>
         /// <param name="supportedValues"> Values to be filtered. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FilterableProperty(SupportedFilterType supportedFilterType, IList<string> supportedValues, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal FilterableProperty(SupportedFilterTypes @type, IList<string> supportedValues, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            SupportedFilterType = supportedFilterType;
+            Type = @type;
             SupportedValues = supportedValues;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Type of product filter. </summary>
-        public SupportedFilterType SupportedFilterType { get; set; }
+        public SupportedFilterTypes Type { get; set; }
 
         /// <summary> Values to be filtered. </summary>
         public IList<string> SupportedValues { get; }

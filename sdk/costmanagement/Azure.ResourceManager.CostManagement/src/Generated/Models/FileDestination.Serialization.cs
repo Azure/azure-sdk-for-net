@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 writer.WritePropertyName("fileFormats"u8);
                 writer.WriteStartArray();
-                foreach (ScheduledActionFileFormat item in FileFormats)
+                foreach (FileFormat item in FileFormats)
                 {
                     writer.WriteStringValue(item.ToString());
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            IList<ScheduledActionFileFormat> fileFormats = default;
+            IList<FileFormat> fileFormats = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    List<ScheduledActionFileFormat> array = new List<ScheduledActionFileFormat>();
+                    List<FileFormat> array = new List<FileFormat>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new ScheduledActionFileFormat(item.GetString()));
+                        array.Add(new FileFormat(item.GetString()));
                     }
                     fileFormats = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new FileDestination(fileFormats ?? new ChangeTrackingList<ScheduledActionFileFormat>(), additionalBinaryDataProperties);
+            return new FileDestination(fileFormats ?? new ChangeTrackingList<FileFormat>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.Purview.Models
         /// <param name="eventStreamingState"> The state of the event streaming service. </param>
         /// <param name="eventStreamingType"> The event streaming service type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KafkaConfigurationProperties(string consumerGroup, PurviewCredentials credentials, string eventHubPartitionId, ResourceIdentifier eventHubResourceId, PurviewKafkaEventHubType? eventHubType, PurviewEventStreamingState? eventStreamingState, PurviewEventStreamingType? eventStreamingType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KafkaConfigurationProperties(string consumerGroup, Credentials credentials, string eventHubPartitionId, ResourceIdentifier eventHubResourceId, EventHubType? eventHubType, EventStreamingState? eventStreamingState, EventStreamingType? eventStreamingType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ConsumerGroup = consumerGroup;
             Credentials = credentials;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.Purview.Models
         public string ConsumerGroup { get; set; }
 
         /// <summary> Credentials to access the event streaming service attached to the purview account. </summary>
-        public PurviewCredentials Credentials { get; set; }
+        public Credentials Credentials { get; set; }
 
         /// <summary> Optional partition Id for notification event hub. If not set, all partitions will be leveraged. </summary>
         public string EventHubPartitionId { get; set; }
@@ -56,12 +56,12 @@ namespace Azure.ResourceManager.Purview.Models
         public ResourceIdentifier EventHubResourceId { get; set; }
 
         /// <summary> The event hub type. </summary>
-        public PurviewKafkaEventHubType? EventHubType { get; set; }
+        public EventHubType? EventHubType { get; set; }
 
         /// <summary> The state of the event streaming service. </summary>
-        public PurviewEventStreamingState? EventStreamingState { get; set; }
+        public EventStreamingState? EventStreamingState { get; set; }
 
         /// <summary> The event streaming service type. </summary>
-        public PurviewEventStreamingType? EventStreamingType { get; set; }
+        public EventStreamingType? EventStreamingType { get; set; }
     }
 }
