@@ -50,9 +50,8 @@ namespace Azure.ResourceManager.Resources
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal SingletonTrackedResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string singletonTrackedResourceApiVersion);
             _singletonClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.Resources", ResourceType.Namespace, Diagnostics);
-            _singletonRestClient = new Singleton(_singletonClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, singletonTrackedResourceApiVersion ?? "2023-12-01-preview");
+            _singletonRestClient = new Singleton(_singletonClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, TryGetApiVersion("Azure.ResourceManager.Resources/singletonTrackedResources", out string singletonApiVersionOverride) ? singletonApiVersionOverride : "2023-12-01-preview");
             ValidateResourceId(id);
         }
 

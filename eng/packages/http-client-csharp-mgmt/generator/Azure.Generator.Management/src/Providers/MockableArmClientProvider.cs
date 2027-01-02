@@ -41,6 +41,9 @@ namespace Azure.Generator.Management.Providers
             return new MockableArmClientProvider(resources, resourceMethods, nonResourceMethods);
         }
 
+        private protected override bool HostsSingletonFactory(ResourceClientProvider resource) =>
+            resource.IsSingleton && resource.IsExtensionResource && _resources.Contains(resource);
+
         protected override MethodProvider[] BuildMethods()
         {
             var methods = new List<MethodProvider>(_resources.Count + _resourceMethods.Sum(kvp => kvp.Value.Count) * 2 + _nonResourceMethods.Count * 2);
