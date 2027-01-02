@@ -5,10 +5,6 @@
 
 #nullable disable
 
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-using Azure;
 using Azure.Core;
 using Azure.ResourceManager;
 using Azure.ResourceManager.Resources.DeploymentStacks;
@@ -30,92 +26,52 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DeploymentStackResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DeploymentStacksAtResourceGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeploymentStackResource"/> object. </returns>
-        public virtual DeploymentStackResource GetDeploymentStackResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DeploymentStacksAtResourceGroupResource"/> object. </returns>
+        public virtual DeploymentStacksAtResourceGroupResource GetDeploymentStacksAtResourceGroupResource(ResourceIdentifier id)
         {
-            return new DeploymentStackResource(Client, id);
+            return new DeploymentStacksAtResourceGroupResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="DeploymentStackCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="DeploymentStackResource"/> objects. </returns>
-        public virtual DeploymentStackCollection GetDeploymentStacks(ResourceIdentifier scope)
-        {
-            return new DeploymentStackCollection(Client, scope);
-        }
-
-        /// <summary> Gets the Deployment stack with the given name. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deploymentStackName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deploymentStackName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<DeploymentStackResource> GetDeploymentStack(ResourceIdentifier scope, string deploymentStackName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(deploymentStackName, nameof(deploymentStackName));
-
-            return GetDeploymentStacks(scope).Get(deploymentStackName, cancellationToken);
-        }
-
-        /// <summary> Gets the Deployment stack with the given name. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStackName"> Name of the deployment stack. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deploymentStackName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deploymentStackName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DeploymentStackResource>> GetDeploymentStackAsync(ResourceIdentifier scope, string deploymentStackName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(deploymentStackName, nameof(deploymentStackName));
-
-            return await GetDeploymentStacks(scope).GetAsync(deploymentStackName, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary> Gets an object representing a <see cref="DeploymentStackWhatIfResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DeploymentStacksAtSubscriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DeploymentStackWhatIfResultResource"/> object. </returns>
-        public virtual DeploymentStackWhatIfResultResource GetDeploymentStackWhatIfResultResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DeploymentStacksAtSubscriptionResource"/> object. </returns>
+        public virtual DeploymentStacksAtSubscriptionResource GetDeploymentStacksAtSubscriptionResource(ResourceIdentifier id)
         {
-            return new DeploymentStackWhatIfResultResource(Client, id);
+            return new DeploymentStacksAtSubscriptionResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="DeploymentStackWhatIfResultCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="DeploymentStackWhatIfResultResource"/> objects. </returns>
-        public virtual DeploymentStackWhatIfResultCollection GetDeploymentStackWhatIfResults(ResourceIdentifier scope)
+        /// <summary> Gets an object representing a <see cref="DeploymentStacksAtManagementGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DeploymentStacksAtManagementGroupResource"/> object. </returns>
+        public virtual DeploymentStacksAtManagementGroupResource GetDeploymentStacksAtManagementGroupResource(ResourceIdentifier id)
         {
-            return new DeploymentStackWhatIfResultCollection(Client, scope);
+            return new DeploymentStacksAtManagementGroupResource(Client, id);
         }
 
-        /// <summary> Gets the Deployment stack with the given name. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deploymentStacksWhatIfResultName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deploymentStacksWhatIfResultName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<DeploymentStackWhatIfResultResource> GetDeploymentStackWhatIfResult(ResourceIdentifier scope, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        /// <summary> Gets an object representing a <see cref="DeploymentStacksWhatIfResultsAtResourceGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DeploymentStacksWhatIfResultsAtResourceGroupResource"/> object. </returns>
+        public virtual DeploymentStacksWhatIfResultsAtResourceGroupResource GetDeploymentStacksWhatIfResultsAtResourceGroupResource(ResourceIdentifier id)
         {
-            Argument.AssertNotNullOrEmpty(deploymentStacksWhatIfResultName, nameof(deploymentStacksWhatIfResultName));
-
-            return GetDeploymentStackWhatIfResults(scope).Get(deploymentStacksWhatIfResultName, cancellationToken);
+            return new DeploymentStacksWhatIfResultsAtResourceGroupResource(Client, id);
         }
 
-        /// <summary> Gets the Deployment stack with the given name. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="deploymentStacksWhatIfResultName"> Name of the deployment stack what-if result. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="deploymentStacksWhatIfResultName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="deploymentStacksWhatIfResultName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DeploymentStackWhatIfResultResource>> GetDeploymentStackWhatIfResultAsync(ResourceIdentifier scope, string deploymentStacksWhatIfResultName, CancellationToken cancellationToken = default)
+        /// <summary> Gets an object representing a <see cref="DeploymentStacksWhatIfResultsAtSubscriptionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DeploymentStacksWhatIfResultsAtSubscriptionResource"/> object. </returns>
+        public virtual DeploymentStacksWhatIfResultsAtSubscriptionResource GetDeploymentStacksWhatIfResultsAtSubscriptionResource(ResourceIdentifier id)
         {
-            Argument.AssertNotNullOrEmpty(deploymentStacksWhatIfResultName, nameof(deploymentStacksWhatIfResultName));
+            return new DeploymentStacksWhatIfResultsAtSubscriptionResource(Client, id);
+        }
 
-            return await GetDeploymentStackWhatIfResults(scope).GetAsync(deploymentStacksWhatIfResultName, cancellationToken).ConfigureAwait(false);
+        /// <summary> Gets an object representing a <see cref="DeploymentStacksWhatIfResultsAtManagementGroupResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DeploymentStacksWhatIfResultsAtManagementGroupResource"/> object. </returns>
+        public virtual DeploymentStacksWhatIfResultsAtManagementGroupResource GetDeploymentStacksWhatIfResultsAtManagementGroupResource(ResourceIdentifier id)
+        {
+            return new DeploymentStacksWhatIfResultsAtManagementGroupResource(Client, id);
         }
     }
 }

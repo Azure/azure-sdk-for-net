@@ -8,7 +8,7 @@
 namespace Azure.Data.SchemaRegistry.Models
 {
     /// <summary> Describes closed list of schema content type values. </summary>
-    internal enum SchemaContentTypeValues
+    public enum SchemaContentTypeValues
     {
         /// <summary> Avro encoding. </summary>
         Avro,

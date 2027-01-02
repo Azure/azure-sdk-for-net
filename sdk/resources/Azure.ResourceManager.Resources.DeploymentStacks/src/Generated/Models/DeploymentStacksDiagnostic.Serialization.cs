@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 writer.WriteStartArray();
                 foreach (DeploymentStackAdditionalErrorInfo item in AdditionalInfo)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DeploymentStackAdditionalErrorInfo>(item, options);
                 }
                 writer.WriteEndArray();
             }

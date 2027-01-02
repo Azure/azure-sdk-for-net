@@ -64,14 +64,14 @@ namespace Azure.ResourceManager.ResourceConnector.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ResourceConnectorApplianceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ResourceConnectorApplianceResource> GetResourceConnectorAppliancesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApplianceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ApplianceResource> GetAppliancesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ResourceConnectorApplianceData, ResourceConnectorApplianceResource>(new Appliances.GetBySubscriptionAsyncCollectionResultOfT(AppliancesRestClient, Id.SubscriptionId, context, "MockableResourceConnectorSubscriptionResource.GetResourceConnectorAppliances"), data => new ResourceConnectorApplianceResource(Client, data));
+            return new AsyncPageableWrapper<ApplianceData, ApplianceResource>(new Appliances.GetBySubscriptionAsyncCollectionResultOfT(AppliancesRestClient, Id.SubscriptionId, context, "MockableResourceConnectorSubscriptionResource.GetAppliances"), data => new ApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -92,14 +92,14 @@ namespace Azure.ResourceManager.ResourceConnector.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ResourceConnectorApplianceResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ResourceConnectorApplianceResource> GetResourceConnectorAppliances(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ApplianceResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ApplianceResource> GetAppliances(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<ResourceConnectorApplianceData, ResourceConnectorApplianceResource>(new Appliances.GetBySubscriptionCollectionResultOfT(AppliancesRestClient, Id.SubscriptionId, context, "MockableResourceConnectorSubscriptionResource.GetResourceConnectorAppliances"), data => new ResourceConnectorApplianceResource(Client, data));
+            return new PageableWrapper<ApplianceData, ApplianceResource>(new Appliances.GetBySubscriptionCollectionResultOfT(AppliancesRestClient, Id.SubscriptionId, context, "MockableResourceConnectorSubscriptionResource.GetAppliances"), data => new ApplianceResource(Client, data));
         }
 
         /// <summary>
@@ -120,9 +120,9 @@ namespace Azure.ResourceManager.ResourceConnector.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ApplianceTelemetryConfigResult>> GetApplianceTelemetryConfigAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ApplianceGetTelemetryConfigResult>> GetTelemetryConfigAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = AppliancesClientDiagnostics.CreateScope("MockableResourceConnectorSubscriptionResource.GetApplianceTelemetryConfig");
+            using DiagnosticScope scope = AppliancesClientDiagnostics.CreateScope("MockableResourceConnectorSubscriptionResource.GetTelemetryConfig");
             scope.Start();
             try
             {
@@ -130,9 +130,9 @@ namespace Azure.ResourceManager.ResourceConnector.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AppliancesRestClient.CreateGetApplianceTelemetryConfigRequest(Id.SubscriptionId, context);
+                HttpMessage message = AppliancesRestClient.CreateGetTelemetryConfigRequest(Id.SubscriptionId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ApplianceTelemetryConfigResult> response = Response.FromValue(ApplianceTelemetryConfigResult.FromResponse(result), result);
+                Response<ApplianceGetTelemetryConfigResult> response = Response.FromValue(ApplianceGetTelemetryConfigResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -164,9 +164,9 @@ namespace Azure.ResourceManager.ResourceConnector.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ApplianceTelemetryConfigResult> GetApplianceTelemetryConfig(CancellationToken cancellationToken = default)
+        public virtual Response<ApplianceGetTelemetryConfigResult> GetTelemetryConfig(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = AppliancesClientDiagnostics.CreateScope("MockableResourceConnectorSubscriptionResource.GetApplianceTelemetryConfig");
+            using DiagnosticScope scope = AppliancesClientDiagnostics.CreateScope("MockableResourceConnectorSubscriptionResource.GetTelemetryConfig");
             scope.Start();
             try
             {
@@ -174,9 +174,9 @@ namespace Azure.ResourceManager.ResourceConnector.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = AppliancesRestClient.CreateGetApplianceTelemetryConfigRequest(Id.SubscriptionId, context);
+                HttpMessage message = AppliancesRestClient.CreateGetTelemetryConfigRequest(Id.SubscriptionId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ApplianceTelemetryConfigResult> response = Response.FromValue(ApplianceTelemetryConfigResult.FromResponse(result), result);
+                Response<ApplianceGetTelemetryConfigResult> response = Response.FromValue(ApplianceGetTelemetryConfigResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

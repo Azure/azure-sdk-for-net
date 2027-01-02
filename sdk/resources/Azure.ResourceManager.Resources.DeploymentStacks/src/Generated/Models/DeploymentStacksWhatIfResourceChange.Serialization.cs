@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             if (Optional.IsDefined(ResourceConfigurationChanges))
             {
                 writer.WritePropertyName("resourceConfigurationChanges"u8);
-                writer.WriteObjectValue(ResourceConfigurationChanges, options);
+                writer.WriteObjectValue<DeploymentStacksChangeDelta>(ResourceConfigurationChanges, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

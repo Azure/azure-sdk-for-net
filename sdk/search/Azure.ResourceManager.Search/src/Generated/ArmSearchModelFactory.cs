@@ -275,24 +275,6 @@ namespace Azure.ResourceManager.Search.Models
                 default);
         }
 
-        /// <summary> Input of check name availability API. </summary>
-        /// <param name="name"> The search service name to validate. Search service names must only contain lowercase letters, digits or dashes, cannot use dash as the first two or last one characters, cannot contain consecutive dashes, and must be between 2 and 60 characters in length. </param>
-        /// <returns> A new <see cref="Models.SearchServiceNameAvailabilityContent"/> instance for mocking. </returns>
-        public static SearchServiceNameAvailabilityContent SearchServiceNameAvailabilityContent(string name = default)
-        {
-            return new SearchServiceNameAvailabilityContent(name, "searchServices", default);
-        }
-
-        /// <summary> Output of check name availability API. </summary>
-        /// <param name="isNameAvailable"> A value indicating whether the name is available. </param>
-        /// <param name="reason"> The reason why the name is not available. 'Invalid' indicates the name provided does not match the naming requirements (incorrect length, unsupported characters, etc.). 'AlreadyExists' indicates that the name is already in use and is therefore unavailable. </param>
-        /// <param name="message"> A message that explains why the name is invalid and provides resource naming requirements. Available only if 'Invalid' is returned in the 'reason' property. </param>
-        /// <returns> A new <see cref="Models.SearchServiceNameAvailabilityResult"/> instance for mocking. </returns>
-        public static SearchServiceNameAvailabilityResult SearchServiceNameAvailabilityResult(bool? isNameAvailable = default, SearchServiceNameUnavailableReason? reason = default, string message = default)
-        {
-            return new SearchServiceNameAvailabilityResult(isNameAvailable, reason, message, default);
-        }
-
         /// <summary> Network specific rules that determine how the Azure AI Search service may be reached. </summary>
         /// <param name="ipRules"> A list of IP restriction rules that defines the inbound network(s) with allowing access to the search service endpoint. At the meantime, all other public IP networks are blocked by the firewall. These restriction rules are applied only when the 'publicNetworkAccess' of the search service is 'enabled'; otherwise, traffic over public interface is not allowed even with any public IP rules, and private endpoint connections would be the exclusive access method. </param>
         /// <param name="bypass"> Possible origins of inbound traffic that can bypass the rules defined in the 'ipRules' section. </param>
@@ -327,6 +309,24 @@ namespace Azure.ResourceManager.Search.Models
         public static SearchAadAuthDataPlaneAuthOptions SearchAadAuthDataPlaneAuthOptions(BinaryData apiKeyOnly = default, SearchAadAuthFailureMode? aadAuthFailureMode = default)
         {
             return new SearchAadAuthDataPlaneAuthOptions(apiKeyOnly, aadAuthFailureMode is null ? default : new DataPlaneAadOrApiKeyAuthOption(aadAuthFailureMode, default), default);
+        }
+
+        /// <summary> Input of check name availability API. </summary>
+        /// <param name="name"> The search service name to validate. Search service names must only contain lowercase letters, digits or dashes, cannot use dash as the first two or last one characters, cannot contain consecutive dashes, and must be between 2 and 60 characters in length. </param>
+        /// <returns> A new <see cref="Models.SearchServiceNameAvailabilityContent"/> instance for mocking. </returns>
+        public static SearchServiceNameAvailabilityContent SearchServiceNameAvailabilityContent(string name = default)
+        {
+            return new SearchServiceNameAvailabilityContent(name, "searchServices", default);
+        }
+
+        /// <summary> Output of check name availability API. </summary>
+        /// <param name="isNameAvailable"> A value indicating whether the name is available. </param>
+        /// <param name="reason"> The reason why the name is not available. 'Invalid' indicates the name provided does not match the naming requirements (incorrect length, unsupported characters, etc.). 'AlreadyExists' indicates that the name is already in use and is therefore unavailable. </param>
+        /// <param name="message"> A message that explains why the name is invalid and provides resource naming requirements. Available only if 'Invalid' is returned in the 'reason' property. </param>
+        /// <returns> A new <see cref="Models.SearchServiceNameAvailabilityResult"/> instance for mocking. </returns>
+        public static SearchServiceNameAvailabilityResult SearchServiceNameAvailabilityResult(bool? isNameAvailable = default, SearchServiceNameUnavailableReason? reason = default, string message = default)
+        {
+            return new SearchServiceNameAvailabilityResult(isNameAvailable, reason, message, default);
         }
 
         /// <summary> Response containing the primary and secondary admin API keys for a given Azure AI Search service. </summary>

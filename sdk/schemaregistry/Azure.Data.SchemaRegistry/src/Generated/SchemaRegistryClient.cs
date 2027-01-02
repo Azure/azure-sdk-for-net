@@ -70,7 +70,7 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Pageable<BinaryData> GetSchemaGroups(RequestContext context)
+        public virtual Pageable<BinaryData> GetSchemaGroups(RequestContext context)
         {
             return new GetSchemaGroupsCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
         }
@@ -86,7 +86,7 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual AsyncPageable<BinaryData> GetSchemaGroupsAsync(RequestContext context)
+        public virtual AsyncPageable<BinaryData> GetSchemaGroupsAsync(RequestContext context)
         {
             return new GetSchemaGroupsAsyncCollectionResult(this, context, "SchemaRegistryClient.GetSchemaGroups");
         }
@@ -94,7 +94,7 @@ namespace Azure.Data.SchemaRegistry
         /// <summary> Gets the list of schema groups user is authorized to access. </summary>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Pageable<string> GetSchemaGroups(CancellationToken cancellationToken = default)
+        public virtual Pageable<string> GetSchemaGroups(CancellationToken cancellationToken = default)
         {
             return new GetSchemaGroupsCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
         }
@@ -102,7 +102,7 @@ namespace Azure.Data.SchemaRegistry
         /// <summary> Gets the list of schema groups user is authorized to access. </summary>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual AsyncPageable<string> GetSchemaGroupsAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<string> GetSchemaGroupsAsync(CancellationToken cancellationToken = default)
         {
             return new GetSchemaGroupsAsyncCollectionResultOfT(this, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaGroups");
         }
@@ -118,10 +118,15 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="groupName"> Name of schema group. </param>
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Pageable<BinaryData> GetSchemaVersions(string groupName, string schemaName, RequestContext context)
+        public virtual Pageable<BinaryData> GetSchemaVersions(string groupName, string schemaName, RequestContext context)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
             return new GetSchemaVersionsCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
         }
 
@@ -136,10 +141,15 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="groupName"> Name of schema group. </param>
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual AsyncPageable<BinaryData> GetSchemaVersionsAsync(string groupName, string schemaName, RequestContext context)
+        public virtual AsyncPageable<BinaryData> GetSchemaVersionsAsync(string groupName, string schemaName, RequestContext context)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
             return new GetSchemaVersionsAsyncCollectionResult(this, groupName, schemaName, context, "SchemaRegistryClient.GetSchemaVersions");
         }
 
@@ -147,9 +157,14 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="groupName"> Name of schema group. </param>
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Pageable<int> GetSchemaVersions(string groupName, string schemaName, CancellationToken cancellationToken = default)
+        public virtual Pageable<int> GetSchemaVersions(string groupName, string schemaName, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
             return new GetSchemaVersionsCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
         }
 
@@ -157,9 +172,14 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="groupName"> Name of schema group. </param>
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual AsyncPageable<int> GetSchemaVersionsAsync(string groupName, string schemaName, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<int> GetSchemaVersionsAsync(string groupName, string schemaName, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
             return new GetSchemaVersionsAsyncCollectionResultOfT(this, groupName, schemaName, cancellationToken.ToRequestContext(), "SchemaRegistryClient.GetSchemaVersions");
         }
 
@@ -173,14 +193,18 @@ namespace Azure.Data.SchemaRegistry
         /// </summary>
         /// <param name="id"> Schema ID that uniquely identifies a schema in the registry namespace. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="id"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response GetSchemaById(string id, RequestContext context)
+        public virtual Response GetSchemaById(string id, RequestContext context)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.GetSchemaById");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(id, nameof(id));
+
                 using HttpMessage message = CreateGetSchemaByIdRequest(id, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -201,14 +225,18 @@ namespace Azure.Data.SchemaRegistry
         /// </summary>
         /// <param name="id"> Schema ID that uniquely identifies a schema in the registry namespace. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="id"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> GetSchemaByIdAsync(string id, RequestContext context)
+        public virtual async Task<Response> GetSchemaByIdAsync(string id, RequestContext context)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.GetSchemaById");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(id, nameof(id));
+
                 using HttpMessage message = CreateGetSchemaByIdRequest(id, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -222,9 +250,13 @@ namespace Azure.Data.SchemaRegistry
         /// <summary> Gets a registered schema by its unique ID.  Azure Schema Registry guarantees that ID is unique within a namespace. Operation response type is based on serialization of schema requested. </summary>
         /// <param name="id"> Schema ID that uniquely identifies a schema in the registry namespace. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="id"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<BinaryData> GetSchemaById(string id, CancellationToken cancellationToken = default)
+        public virtual Response<BinaryData> GetSchemaById(string id, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(id, nameof(id));
+
             Response result = GetSchemaById(id, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
@@ -232,9 +264,13 @@ namespace Azure.Data.SchemaRegistry
         /// <summary> Gets a registered schema by its unique ID.  Azure Schema Registry guarantees that ID is unique within a namespace. Operation response type is based on serialization of schema requested. </summary>
         /// <param name="id"> Schema ID that uniquely identifies a schema in the registry namespace. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="id"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<BinaryData>> GetSchemaByIdAsync(string id, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BinaryData>> GetSchemaByIdAsync(string id, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(id, nameof(id));
+
             Response result = await GetSchemaByIdAsync(id, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
@@ -251,14 +287,19 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="schemaVersion"> Version number of specific schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response GetSchemaByVersion(string groupName, string schemaName, int schemaVersion, RequestContext context)
+        public virtual Response GetSchemaByVersion(string groupName, string schemaName, int schemaVersion, RequestContext context)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.GetSchemaByVersion");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+                Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
                 using HttpMessage message = CreateGetSchemaByVersionRequest(groupName, schemaName, schemaVersion, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -281,14 +322,19 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="schemaVersion"> Version number of specific schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> GetSchemaByVersionAsync(string groupName, string schemaName, int schemaVersion, RequestContext context)
+        public virtual async Task<Response> GetSchemaByVersionAsync(string groupName, string schemaName, int schemaVersion, RequestContext context)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.GetSchemaByVersion");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+                Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
                 using HttpMessage message = CreateGetSchemaByVersionRequest(groupName, schemaName, schemaVersion, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -304,9 +350,14 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="schemaVersion"> Version number of specific schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response<BinaryData> GetSchemaByVersion(string groupName, string schemaName, int schemaVersion, CancellationToken cancellationToken = default)
+        public virtual Response<BinaryData> GetSchemaByVersion(string groupName, string schemaName, int schemaVersion, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
             Response result = GetSchemaByVersion(groupName, schemaName, schemaVersion, cancellationToken.ToRequestContext());
             return Response.FromValue(result.Content, result);
         }
@@ -316,9 +367,14 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaName"> Name of schema. </param>
         /// <param name="schemaVersion"> Version number of specific schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response<BinaryData>> GetSchemaByVersionAsync(string groupName, string schemaName, int schemaVersion, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<BinaryData>> GetSchemaByVersionAsync(string groupName, string schemaName, int schemaVersion, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+
             Response result = await GetSchemaByVersionAsync(groupName, schemaName, schemaVersion, cancellationToken.ToRequestContext()).ConfigureAwait(false);
             return Response.FromValue(result.Content, result);
         }
@@ -336,14 +392,21 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response GetSchemaPropertiesByContent(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
+        public virtual Response GetSchemaPropertiesByContent(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.GetSchemaPropertiesByContent");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+                Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
                 using HttpMessage message = CreateGetSchemaPropertiesByContentRequest(groupName, schemaName, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -367,14 +430,21 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> GetSchemaPropertiesByContentAsync(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
+        public virtual async Task<Response> GetSchemaPropertiesByContentAsync(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.GetSchemaPropertiesByContent");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+                Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
                 using HttpMessage message = CreateGetSchemaPropertiesByContentRequest(groupName, schemaName, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -391,9 +461,15 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaContent"> String representation (UTF-8) of the schema. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="schemaContent"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response GetSchemaPropertiesByContent(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
+        public virtual Response GetSchemaPropertiesByContent(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+            Argument.AssertNotNull(schemaContent, nameof(schemaContent));
+
             return GetSchemaPropertiesByContent(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext());
         }
 
@@ -403,9 +479,15 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaContent"> String representation (UTF-8) of the schema. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="schemaContent"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response> GetSchemaPropertiesByContentAsync(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
+        public virtual async Task<Response> GetSchemaPropertiesByContentAsync(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+            Argument.AssertNotNull(schemaContent, nameof(schemaContent));
+
             return await GetSchemaPropertiesByContentAsync(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
 
@@ -422,14 +504,21 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual Response RegisterSchema(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
+        public virtual Response RegisterSchema(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.RegisterSchema");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+                Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
                 using HttpMessage message = CreateRegisterSchemaRequest(groupName, schemaName, content, contentType, context);
                 return Pipeline.ProcessMessage(message, context);
             }
@@ -453,14 +542,21 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="content"> The content to send as the body of the request. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/>, <paramref name="content"/> or <paramref name="contentType"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="contentType"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        internal virtual async Task<Response> RegisterSchemaAsync(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
+        public virtual async Task<Response> RegisterSchemaAsync(string groupName, string schemaName, RequestContent content, string contentType, RequestContext context = null)
         {
             using DiagnosticScope scope = ClientDiagnostics.CreateScope("SchemaRegistryClient.RegisterSchema");
             scope.Start();
             try
             {
+                Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+                Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+                Argument.AssertNotNull(content, nameof(content));
+                Argument.AssertNotNullOrEmpty(contentType, nameof(contentType));
+
                 using HttpMessage message = CreateRegisterSchemaRequest(groupName, schemaName, content, contentType, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
@@ -477,9 +573,15 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaContent"> String representation (UTF-8) of the schema. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="schemaContent"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual Response RegisterSchema(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
+        public virtual Response RegisterSchema(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+            Argument.AssertNotNull(schemaContent, nameof(schemaContent));
+
             return RegisterSchema(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext());
         }
 
@@ -489,9 +591,15 @@ namespace Azure.Data.SchemaRegistry
         /// <param name="schemaContent"> String representation (UTF-8) of the schema. </param>
         /// <param name="contentType"> The content type for given schema. </param>
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="groupName"/>, <paramref name="schemaName"/> or <paramref name="schemaContent"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="groupName"/> or <paramref name="schemaName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        internal virtual async Task<Response> RegisterSchemaAsync(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
+        public virtual async Task<Response> RegisterSchemaAsync(string groupName, string schemaName, BinaryData schemaContent, SchemaContentTypeValues contentType, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(groupName, nameof(groupName));
+            Argument.AssertNotNullOrEmpty(schemaName, nameof(schemaName));
+            Argument.AssertNotNull(schemaContent, nameof(schemaContent));
+
             return await RegisterSchemaAsync(groupName, schemaName, RequestContent.Create(schemaContent), contentType.ToSerialString(), cancellationToken.ToRequestContext()).ConfigureAwait(false);
         }
     }

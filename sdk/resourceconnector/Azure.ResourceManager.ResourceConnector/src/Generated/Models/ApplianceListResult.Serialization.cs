@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (ResourceConnectorApplianceData item in Value)
+                foreach (ApplianceData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.ResourceConnector.Models
             {
                 return null;
             }
-            IReadOnlyList<ResourceConnectorApplianceData> value = default;
+            IReadOnlyList<ApplianceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ResourceConnectorApplianceData> array = new List<ResourceConnectorApplianceData>();
+                    List<ApplianceData> array = new List<ApplianceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ResourceConnectorApplianceData.DeserializeResourceConnectorApplianceData(item, options));
+                        array.Add(ApplianceData.DeserializeApplianceData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ApplianceListResult(value ?? new ChangeTrackingList<ResourceConnectorApplianceData>(), nextLink, additionalBinaryDataProperties);
+            return new ApplianceListResult(value ?? new ChangeTrackingList<ApplianceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

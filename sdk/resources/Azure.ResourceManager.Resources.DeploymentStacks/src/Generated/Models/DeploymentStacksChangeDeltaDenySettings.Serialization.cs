@@ -77,12 +77,12 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             if (Optional.IsDefined(Before))
             {
                 writer.WritePropertyName("before"u8);
-                writer.WriteObjectValue(Before, options);
+                writer.WriteObjectValue<DeploymentStackDenySettings>(Before, options);
             }
             if (Optional.IsDefined(After))
             {
                 writer.WritePropertyName("after"u8);
-                writer.WriteObjectValue(After, options);
+                writer.WriteObjectValue<DeploymentStackDenySettings>(After, options);
             }
             if (Optional.IsCollectionDefined(Delta))
             {

@@ -28,36 +28,36 @@ namespace Azure.ResourceManager.Resources.Bicep
         /// Decompiles an ARM json template into a Bicep template
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesBicepSubscriptionResource.BicepDecompileAsync(DecompileOperationContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesBicepSubscriptionResource.BicepAsync(DecompileOperationContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static async Task<Response<DecompileOperationSuccessResult>> BicepDecompileAsync(this SubscriptionResource subscriptionResource, DecompileOperationContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<DecompileOperationSuccessResult>> BicepAsync(this SubscriptionResource subscriptionResource, DecompileOperationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return await GetMockableResourcesBicepSubscriptionResource(subscriptionResource).BicepDecompileAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableResourcesBicepSubscriptionResource(subscriptionResource).BicepAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Decompiles an ARM json template into a Bicep template
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableResourcesBicepSubscriptionResource.BicepDecompile(DecompileOperationContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableResourcesBicepSubscriptionResource.Bicep(DecompileOperationContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        public static Response<DecompileOperationSuccessResult> BicepDecompile(this SubscriptionResource subscriptionResource, DecompileOperationContent content, CancellationToken cancellationToken = default)
+        public static Response<DecompileOperationSuccessResult> Bicep(this SubscriptionResource subscriptionResource, DecompileOperationContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableResourcesBicepSubscriptionResource(subscriptionResource).BicepDecompile(content, cancellationToken);
+            return GetMockableResourcesBicepSubscriptionResource(subscriptionResource).Bicep(content, cancellationToken);
         }
     }
 }

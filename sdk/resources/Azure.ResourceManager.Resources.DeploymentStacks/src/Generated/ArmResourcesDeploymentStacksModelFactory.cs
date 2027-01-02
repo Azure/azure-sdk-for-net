@@ -51,7 +51,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="location"> The geo-location where the resource lives. Required for subscription and management group scoped stacks. The location is inherited from the resource group for resource group scoped stacks. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="DeploymentStacks.DeploymentStackData"/> instance for mocking. </returns>
-        public static DeploymentStackData DeploymentStackData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResponseError error = default, BinaryData template = default, DeploymentStacksTemplateLink templateLink = default, IDictionary<string, DeploymentParameterItem> parameters = default, DeploymentStacksParametersLink parametersLink = default, IDictionary<string, DeploymentExtensionConfig> extensionConfigs = default, IDictionary<string, DeploymentExternalInput> externalInputs = default, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions = default, ActionOnUnmanage actionOnUnmanage = default, string deploymentScope = default, string description = default, DeploymentStackDenySettings denySettings = default, DeploymentStackProvisioningState? provisioningState = default, string correlationId = default, DeploymentStackValidationLevel? validationLevel = default, bool? bypassStackOutOfSyncError = default, IEnumerable<DeploymentStackResourceReference> detachedResources = default, IEnumerable<DeploymentStackResourceReference> deletedResources = default, IEnumerable<DeploymentStackResourceReferenceExtended> failedResources = default, IEnumerable<DeploymentStackManagedResourceReference> resources = default, IEnumerable<DeploymentExtension> deploymentExtensions = default, string deploymentId = default, BinaryData outputs = default, TimeSpan? duration = default, string debugSettingDetailLevel = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
+        public static DeploymentStackData DeploymentStackData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ResponseError error = default, IDictionary<string, BinaryData> template = default, DeploymentStacksTemplateLink templateLink = default, IDictionary<string, DeploymentParameter> parameters = default, DeploymentStacksParametersLink parametersLink = default, IDictionary<string, DeploymentExtensionConfig> extensionConfigs = default, IDictionary<string, DeploymentExternalInput> externalInputs = default, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions = default, ActionOnUnmanage actionOnUnmanage = default, string deploymentScope = default, string description = default, DenySettings denySettings = default, DeploymentStackProvisioningState? provisioningState = default, string correlationId = default, ValidationLevel? validationLevel = default, bool? bypassStackOutOfSyncError = default, IEnumerable<ResourceReference> detachedResources = default, IEnumerable<ResourceReference> deletedResources = default, IEnumerable<ResourceReferenceExtended> failedResources = default, IEnumerable<ManagedResourceReference> resources = default, IEnumerable<DeploymentExtension> deploymentExtensions = default, string deploymentId = default, IReadOnlyDictionary<string, BinaryData> outputs = default, string duration = default, string debugSettingDetailLevel = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -62,9 +62,9 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 systemData,
                 error is null && template is null && templateLink is null && parameters is null && parametersLink is null && extensionConfigs is null && externalInputs is null && externalInputDefinitions is null && actionOnUnmanage is null && debugSettingDetailLevel is null && deploymentScope is null && description is null && denySettings is null && provisioningState is null && correlationId is null && validationLevel is null && bypassStackOutOfSyncError is null && detachedResources is null && deletedResources is null && failedResources is null && resources is null && deploymentExtensions is null && deploymentId is null && outputs is null && duration is null ? default : new DeploymentStackProperties(
                     error,
-                    template,
+                    template ?? new ChangeTrackingDictionary<string, BinaryData>(),
                     templateLink,
-                    parameters ?? new ChangeTrackingDictionary<string, DeploymentParameterItem>(),
+                    parameters ?? new ChangeTrackingDictionary<string, DeploymentParameter>(),
                     parametersLink,
                     extensionConfigs ?? new ChangeTrackingDictionary<string, DeploymentExtensionConfig>(),
                     externalInputs ?? new ChangeTrackingDictionary<string, DeploymentExternalInput>(),
@@ -78,27 +78,18 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                     correlationId,
                     validationLevel,
                     bypassStackOutOfSyncError,
-                    (detachedResources ?? new ChangeTrackingList<DeploymentStackResourceReference>()).ToList(),
-                    (deletedResources ?? new ChangeTrackingList<DeploymentStackResourceReference>()).ToList(),
-                    (failedResources ?? new ChangeTrackingList<DeploymentStackResourceReferenceExtended>()).ToList(),
-                    (resources ?? new ChangeTrackingList<DeploymentStackManagedResourceReference>()).ToList(),
+                    (detachedResources ?? new ChangeTrackingList<ResourceReference>()).ToList(),
+                    (deletedResources ?? new ChangeTrackingList<ResourceReference>()).ToList(),
+                    (failedResources ?? new ChangeTrackingList<ResourceReferenceExtended>()).ToList(),
+                    (resources ?? new ChangeTrackingList<ManagedResourceReference>()).ToList(),
                     (deploymentExtensions ?? new ChangeTrackingList<DeploymentExtension>()).ToList(),
                     deploymentId,
-                    outputs,
+                    outputs ?? new ChangeTrackingDictionary<string, BinaryData>(),
                     duration,
                     default),
                 location,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 default);
-        }
-
-        /// <summary> The resource management error additional info. </summary>
-        /// <param name="type"> The additional info type. </param>
-        /// <param name="info"> The additional info. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackAdditionalErrorInfo"/> instance for mocking. </returns>
-        public static DeploymentStackAdditionalErrorInfo DeploymentStackAdditionalErrorInfo(string @type = default, BinaryData info = default)
-        {
-            return new DeploymentStackAdditionalErrorInfo(@type, info, default);
         }
 
         /// <summary> Entity representing the reference to the template. </summary>
@@ -124,10 +115,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="type"> Type of the value. </param>
         /// <param name="reference"> Azure Key Vault parameter reference. </param>
         /// <param name="expression"> Input expression to the parameter. </param>
-        /// <returns> A new <see cref="Models.DeploymentParameterItem"/> instance for mocking. </returns>
-        public static DeploymentParameterItem DeploymentParameterItem(BinaryData value = default, string @type = default, KeyVaultParameterReference reference = default, string expression = default)
+        /// <returns> A new <see cref="Models.DeploymentParameter"/> instance for mocking. </returns>
+        public static DeploymentParameter DeploymentParameter(BinaryData value = default, string @type = default, KeyVaultParameterReference reference = default, string expression = default)
         {
-            return new DeploymentParameterItem(value, @type, reference, expression, default);
+            return new DeploymentParameter(value, @type, reference, expression, default);
         }
 
         /// <param name="keyVaultId"> Azure Key Vault resourceId. </param>
@@ -135,7 +126,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="secretVersion"> Azure Key Vault secret version. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="keyVaultId"/> is null. </exception>
         /// <returns> A new <see cref="Models.KeyVaultParameterReference"/> instance for mocking. </returns>
-        public static KeyVaultParameterReference KeyVaultParameterReference(ResourceIdentifier keyVaultId = default, string secretName = default, string secretVersion = default)
+        public static KeyVaultParameterReference KeyVaultParameterReference(string keyVaultId = default, string secretName = default, string secretVersion = default)
         {
             return new KeyVaultParameterReference(keyVaultId is null ? default : new KeyVaultReference(keyVaultId, default), secretName, secretVersion, default);
         }
@@ -192,13 +183,13 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="excludedPrincipals"> List of AAD principal IDs excluded from the lock. Up to 5 principals are permitted. </param>
         /// <param name="excludedActions"> List of role-based management operations that are excluded from the denySettings. Up to 200 actions are permitted. If the denySetting mode is set to 'denyWriteAndDelete', then the following actions are automatically appended to 'excludedActions': '*\/read' and 'Microsoft.Authorization/locks/delete'. If the denySetting mode is set to 'denyDelete', then the following actions are automatically appended to 'excludedActions': 'Microsoft.Authorization/locks/delete'. Duplicate actions will be removed. </param>
         /// <param name="applyToChildScopes"> DenySettings will be applied to child resource scopes of every managed resource with a deny assignment. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackDenySettings"/> instance for mocking. </returns>
-        public static DeploymentStackDenySettings DeploymentStackDenySettings(DeploymentStackDenySettingsMode mode = default, IEnumerable<string> excludedPrincipals = default, IEnumerable<string> excludedActions = default, bool? applyToChildScopes = default)
+        /// <returns> A new <see cref="Models.DenySettings"/> instance for mocking. </returns>
+        public static DenySettings DenySettings(DenySettingsMode mode = default, IEnumerable<string> excludedPrincipals = default, IEnumerable<string> excludedActions = default, bool? applyToChildScopes = default)
         {
             excludedPrincipals ??= new ChangeTrackingList<string>();
             excludedActions ??= new ChangeTrackingList<string>();
 
-            return new DeploymentStackDenySettings(mode, (excludedPrincipals ?? new ChangeTrackingList<string>()).ToList(), (excludedActions ?? new ChangeTrackingList<string>()).ToList(), applyToChildScopes, default);
+            return new DenySettings(mode, (excludedPrincipals ?? new ChangeTrackingList<string>()).ToList(), (excludedActions ?? new ChangeTrackingList<string>()).ToList(), applyToChildScopes, default);
         }
 
         /// <summary> The resourceId model. </summary>
@@ -207,14 +198,16 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="type"> The resource type. </param>
         /// <param name="identifiers"> The extensible resource identifiers. </param>
         /// <param name="apiVersion"> The API version the resource was deployed with. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackResourceReference"/> instance for mocking. </returns>
-        public static DeploymentStackResourceReference DeploymentStackResourceReference(ResourceIdentifier id = default, DeploymentExtension extension = default, ResourceType? @type = default, BinaryData identifiers = default, string apiVersion = default)
+        /// <returns> A new <see cref="Models.ResourceReference"/> instance for mocking. </returns>
+        public static ResourceReference ResourceReference(string id = default, DeploymentExtension extension = default, string @type = default, IReadOnlyDictionary<string, BinaryData> identifiers = default, string apiVersion = default)
         {
-            return new DeploymentStackResourceReference(
+            identifiers ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ResourceReference(
                 id,
                 extension,
                 @type,
-                identifiers,
+                identifiers ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 apiVersion,
                 default);
         }
@@ -237,14 +230,16 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="identifiers"> The extensible resource identifiers. </param>
         /// <param name="apiVersion"> The API version the resource was deployed with. </param>
         /// <param name="error"> The error detail. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackResourceReferenceExtended"/> instance for mocking. </returns>
-        public static DeploymentStackResourceReferenceExtended DeploymentStackResourceReferenceExtended(ResourceIdentifier id = default, DeploymentExtension extension = default, ResourceType? @type = default, BinaryData identifiers = default, string apiVersion = default, ResponseError error = default)
+        /// <returns> A new <see cref="Models.ResourceReferenceExtended"/> instance for mocking. </returns>
+        public static ResourceReferenceExtended ResourceReferenceExtended(string id = default, DeploymentExtension extension = default, string @type = default, IReadOnlyDictionary<string, BinaryData> identifiers = default, string apiVersion = default, ResponseError error = default)
         {
-            return new DeploymentStackResourceReferenceExtended(
+            identifiers ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ResourceReferenceExtended(
                 id,
                 extension,
                 @type,
-                identifiers,
+                identifiers ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 apiVersion,
                 error,
                 default);
@@ -258,14 +253,16 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="apiVersion"> The API version the resource was deployed with. </param>
         /// <param name="status"> Current management state of the resource in the deployment stack. </param>
         /// <param name="denyStatus"> denyAssignment settings applied to the resource. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackManagedResourceReference"/> instance for mocking. </returns>
-        public static DeploymentStackManagedResourceReference DeploymentStackManagedResourceReference(ResourceIdentifier id = default, DeploymentExtension extension = default, ResourceType? @type = default, BinaryData identifiers = default, string apiVersion = default, ResourceStatusMode? status = default, DeploymentStackDenyStatusMode? denyStatus = default)
+        /// <returns> A new <see cref="Models.ManagedResourceReference"/> instance for mocking. </returns>
+        public static ManagedResourceReference ManagedResourceReference(string id = default, DeploymentExtension extension = default, string @type = default, IReadOnlyDictionary<string, BinaryData> identifiers = default, string apiVersion = default, ResourceStatusMode? status = default, DenyStatusMode? denyStatus = default)
         {
-            return new DeploymentStackManagedResourceReference(
+            identifiers ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new ManagedResourceReference(
                 id,
                 extension,
                 @type,
-                identifiers,
+                identifiers ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 apiVersion,
                 default,
                 status,
@@ -273,10 +270,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         }
 
         /// <summary> The Deployment stack validation result. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="name"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
         /// <param name="error"> The error detail. </param>
         /// <param name="properties"> The validation result details. </param>
         /// <returns> A new <see cref="Models.DeploymentStackValidateResult"/> instance for mocking. </returns>
@@ -327,10 +324,12 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <summary> Export Template specific properties of the Deployment stack. </summary>
         /// <param name="template"> The template content. Use this element to pass the template syntax directly in the request rather than link to an existing template. It can be a JObject or well-formed JSON string. Use either the templateLink property or the template property, but not both. </param>
         /// <param name="templateLink"> The URI of the template. Use either the templateLink property or the template property, but not both. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackTemplateExportResult"/> instance for mocking. </returns>
-        public static DeploymentStackTemplateExportResult DeploymentStackTemplateExportResult(BinaryData template = default, DeploymentStacksTemplateLink templateLink = default)
+        /// <returns> A new <see cref="Models.DeploymentStackTemplateDefinition"/> instance for mocking. </returns>
+        public static DeploymentStackTemplateDefinition DeploymentStackTemplateDefinition(IDictionary<string, BinaryData> template = default, DeploymentStacksTemplateLink templateLink = default)
         {
-            return new DeploymentStackTemplateExportResult(template, templateLink, default);
+            template ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new DeploymentStackTemplateDefinition(template ?? new ChangeTrackingDictionary<string, BinaryData>(), templateLink, default);
         }
 
         /// <summary> Deployment stack object. </summary>
@@ -341,12 +340,12 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="location"> The geo-location where the resource lives. Required for subscription and management group scoped stacks. The location is inherited from the resource group for resource group scoped stacks. </param>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="DeploymentStacks.DeploymentStackWhatIfResultData"/> instance for mocking. </returns>
-        public static DeploymentStackWhatIfResultData DeploymentStackWhatIfResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeploymentStackWhatIfResultProperties properties = default, AzureLocation? location = default, IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="DeploymentStacks.DeploymentStacksWhatIfResultData"/> instance for mocking. </returns>
+        public static DeploymentStacksWhatIfResultData DeploymentStacksWhatIfResultData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DeploymentStacksWhatIfResultProperties properties = default, string location = default, IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DeploymentStackWhatIfResultData(
+            return new DeploymentStacksWhatIfResultData(
                 id,
                 name,
                 resourceType,
@@ -374,24 +373,25 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         /// <param name="correlationId"> The correlation id of the last Deployment stack upsert or delete operation. It is in GUID format and is used for tracing. </param>
         /// <param name="validationLevel"> The validation level of the deployment stack. </param>
         /// <param name="deploymentStackResourceId"> The deployment stack id to use as the basis for comparison. </param>
-        /// <param name="deploymentStackLastModifiedOn"> The timestamp for when the deployment stack was last modified. This can be used to determine if the what-if data is still current. </param>
+        /// <param name="deploymentStackLastModified"> The timestamp for when the deployment stack was last modified. This can be used to determine if the what-if data is still current. </param>
         /// <param name="retentionInterval"> The interval to persist the deployment stack what-if result in ISO 8601 format. </param>
         /// <param name="changes"> All of the changes predicted by the deployment stack what-if operation. </param>
         /// <param name="diagnostics"> List of resource diagnostics detected by What-If operation. </param>
-        /// <returns> A new <see cref="Models.DeploymentStackWhatIfResultProperties"/> instance for mocking. </returns>
-        public static DeploymentStackWhatIfResultProperties DeploymentStackWhatIfResultProperties(ResponseError error = default, BinaryData template = default, DeploymentStacksTemplateLink templateLink = default, IDictionary<string, DeploymentParameterItem> parameters = default, DeploymentStacksParametersLink parametersLink = default, IDictionary<string, DeploymentExtensionConfig> extensionConfigs = default, IDictionary<string, DeploymentExternalInput> externalInputs = default, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions = default, ActionOnUnmanage actionOnUnmanage = default, string debugSettingDetailLevel = default, string deploymentScope = default, string description = default, DeploymentStackDenySettings denySettings = default, DeploymentStackProvisioningState? provisioningState = default, string correlationId = default, DeploymentStackValidationLevel? validationLevel = default, ResourceIdentifier deploymentStackResourceId = default, DateTimeOffset? deploymentStackLastModifiedOn = default, TimeSpan retentionInterval = default, DeploymentStacksWhatIfChange changes = default, IEnumerable<DeploymentStacksDiagnostic> diagnostics = default)
+        /// <returns> A new <see cref="Models.DeploymentStacksWhatIfResultProperties"/> instance for mocking. </returns>
+        public static DeploymentStacksWhatIfResultProperties DeploymentStacksWhatIfResultProperties(ResponseError error = default, IDictionary<string, BinaryData> template = default, DeploymentStacksTemplateLink templateLink = default, IDictionary<string, DeploymentParameter> parameters = default, DeploymentStacksParametersLink parametersLink = default, IDictionary<string, DeploymentExtensionConfig> extensionConfigs = default, IDictionary<string, DeploymentExternalInput> externalInputs = default, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions = default, ActionOnUnmanage actionOnUnmanage = default, string debugSettingDetailLevel = default, string deploymentScope = default, string description = default, DenySettings denySettings = default, DeploymentStackProvisioningState? provisioningState = default, string correlationId = default, ValidationLevel? validationLevel = default, string deploymentStackResourceId = default, DateTimeOffset? deploymentStackLastModified = default, TimeSpan retentionInterval = default, DeploymentStacksWhatIfChange changes = default, IEnumerable<DeploymentStacksDiagnostic> diagnostics = default)
         {
-            parameters ??= new ChangeTrackingDictionary<string, DeploymentParameterItem>();
+            template ??= new ChangeTrackingDictionary<string, BinaryData>();
+            parameters ??= new ChangeTrackingDictionary<string, DeploymentParameter>();
             extensionConfigs ??= new ChangeTrackingDictionary<string, DeploymentExtensionConfig>();
             externalInputs ??= new ChangeTrackingDictionary<string, DeploymentExternalInput>();
             externalInputDefinitions ??= new ChangeTrackingDictionary<string, DeploymentExternalInputDefinition>();
             diagnostics ??= new ChangeTrackingList<DeploymentStacksDiagnostic>();
 
-            return new DeploymentStackWhatIfResultProperties(
+            return new DeploymentStacksWhatIfResultProperties(
                 error,
-                template,
+                template ?? new ChangeTrackingDictionary<string, BinaryData>(),
                 templateLink,
-                parameters ?? new ChangeTrackingDictionary<string, DeploymentParameterItem>(),
+                parameters ?? new ChangeTrackingDictionary<string, DeploymentParameter>(),
                 parametersLink,
                 extensionConfigs ?? new ChangeTrackingDictionary<string, DeploymentExtensionConfig>(),
                 externalInputs ?? new ChangeTrackingDictionary<string, DeploymentExternalInput>(),
@@ -405,7 +405,7 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 correlationId,
                 validationLevel,
                 deploymentStackResourceId,
-                deploymentStackLastModifiedOn,
+                deploymentStackLastModified,
                 retentionInterval,
                 changes,
                 (diagnostics ?? new ChangeTrackingList<DeploymentStacksDiagnostic>()).ToList(),
@@ -476,18 +476,6 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
             return new DeploymentStacksChangeBaseDenyStatusMode(before, after, default);
         }
 
-        /// <summary> Model to show the before-and-after property values, along with the delta between them. </summary>
-        /// <param name="before"> The predicted value before the deployment is executed. </param>
-        /// <param name="after"> The predicted value after the deployment is executed. </param>
-        /// <param name="delta"> The predicted changes to the properties.". </param>
-        /// <returns> A new <see cref="Models.DeploymentStacksChangeDelta"/> instance for mocking. </returns>
-        public static DeploymentStacksChangeDelta DeploymentStacksChangeDelta(BinaryData before = default, BinaryData after = default, IEnumerable<DeploymentStacksWhatIfPropertyChange> delta = default)
-        {
-            delta ??= new ChangeTrackingList<DeploymentStacksWhatIfPropertyChange>();
-
-            return new DeploymentStacksChangeDelta(before, after, (delta ?? new ChangeTrackingList<DeploymentStacksWhatIfPropertyChange>()).ToList(), default);
-        }
-
         /// <summary> The predicted change to the resource property. </summary>
         /// <param name="before"> The predicted value before the deployment is executed. </param>
         /// <param name="after"> The predicted value after the deployment is executed. </param>
@@ -549,6 +537,90 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
                 default);
         }
 
+        /// <summary> Deployment stack object. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="error"> The error detail. </param>
+        /// <param name="template"></param>
+        /// <param name="templateLink"> The URI of the template. Use either the templateLink property or the template property, but not both. </param>
+        /// <param name="parameters"></param>
+        /// <param name="parametersLink"> The URI of parameters file. Use this element to link to an existing parameters file. Use either the parametersLink property or the parameters property, but not both. </param>
+        /// <param name="extensionConfigs"> The deployment extension configs. Keys of this object are extension aliases as defined in the deployment template. </param>
+        /// <param name="externalInputs"> External input values, used by external tooling for parameter evaluation. </param>
+        /// <param name="externalInputDefinitions"> External input definitions, used by external tooling to define expected external input values. </param>
+        /// <param name="actionOnUnmanage"> Defines the behavior of resources that are no longer managed after the Deployment stack is updated or deleted. </param>
+        /// <param name="deploymentScope"> The scope at which the initial deployment should be created. If a scope is not specified, it will default to the scope of the deployment stack. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroupId}'), subscription (format: '/subscriptions/{subscriptionId}'), resource group (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}'). </param>
+        /// <param name="description"> Deployment stack description. Max length of 4096 characters. </param>
+        /// <param name="denySettings"></param>
+        /// <param name="provisioningState"> State of the deployment stack. </param>
+        /// <param name="correlationId"> The correlation id of the last Deployment stack upsert or delete operation. It is in GUID format and is used for tracing. </param>
+        /// <param name="validationLevel"></param>
+        /// <param name="bypassStackOutOfSyncError"> Flag to bypass service errors that indicate the stack resource list is not correctly synchronized. </param>
+        /// <param name="detachedResources"></param>
+        /// <param name="deletedResources"></param>
+        /// <param name="failedResources"></param>
+        /// <param name="resources"></param>
+        /// <param name="deploymentExtensions"> The extensions used during deployment. Contains extension data for all extensible resources managed by the stack. </param>
+        /// <param name="deploymentId"> The resourceId of the deployment resource created by the deployment stack. </param>
+        /// <param name="outputs"></param>
+        /// <param name="duration"></param>
+        /// <param name="debugSettingDetailLevel"> Specifies the type of information to log for debugging. The permitted values are none, requestContent, responseContent, or both requestContent and responseContent separated by a comma. The default is none. When setting this value, carefully consider the type of information that is being passed in during deployment. By logging information about the request or response, sensitive data that is retrieved through the deployment operations could potentially be exposed. </param>
+        /// <param name="location"> The geo-location where the resource lives. Required for subscription and management group scoped stacks. The location is inherited from the resource group for resource group scoped stacks. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="DeploymentStacks.DeploymentStackData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DeploymentStackData DeploymentStackData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ResponseError error, BinaryData template, DeploymentStacksTemplateLink templateLink, IDictionary<string, DeploymentParameterItem> parameters, DeploymentStacksParametersLink parametersLink, IDictionary<string, DeploymentExtensionConfig> extensionConfigs, IDictionary<string, DeploymentExternalInput> externalInputs, IDictionary<string, DeploymentExternalInputDefinition> externalInputDefinitions, ActionOnUnmanage actionOnUnmanage, string deploymentScope, string description, DeploymentStackDenySettings denySettings, DeploymentStackProvisioningState? provisioningState, string correlationId, DeploymentStackValidationLevel? validationLevel, bool? bypassStackOutOfSyncError, IEnumerable<DeploymentStackResourceReference> detachedResources, IEnumerable<DeploymentStackResourceReference> deletedResources, IEnumerable<DeploymentStackResourceReferenceExtended> failedResources, IEnumerable<DeploymentStackManagedResourceReference> resources, IEnumerable<DeploymentExtension> deploymentExtensions, string deploymentId, BinaryData outputs, TimeSpan? duration, string debugSettingDetailLevel, AzureLocation? location, IDictionary<string, string> tags)
+        {
+            return new DeploymentStackData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                error is null && templateLink is null && parametersLink is null && extensionConfigs is null && externalInputs is null && externalInputDefinitions is null && actionOnUnmanage is null && debugSettingDetailLevel is null && deploymentScope is null && description is null && provisioningState is null && correlationId is null && bypassStackOutOfSyncError is null && deploymentExtensions is null && deploymentId is null ? default : new DeploymentStackProperties(
+                    error,
+                    default,
+                    templateLink,
+                    default,
+                    parametersLink,
+                    extensionConfigs ?? new ChangeTrackingDictionary<string, DeploymentExtensionConfig>(),
+                    externalInputs ?? new ChangeTrackingDictionary<string, DeploymentExternalInput>(),
+                    externalInputDefinitions ?? new ChangeTrackingDictionary<string, DeploymentExternalInputDefinition>(),
+                    actionOnUnmanage,
+                    debugSettingDetailLevel is null ? default : new DeploymentStacksDebugSetting(debugSettingDetailLevel, default),
+                    deploymentScope,
+                    description,
+                    default,
+                    provisioningState,
+                    correlationId,
+                    default,
+                    bypassStackOutOfSyncError,
+                    default,
+                    default,
+                    default,
+                    default,
+                    (deploymentExtensions ?? new ChangeTrackingList<DeploymentExtension>()).ToList(),
+                    deploymentId,
+                    default,
+                    default,
+                    default),
+                location,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <summary> Azure Key Vault parameter reference. </summary>
+        /// <param name="keyVaultId"></param>
+        /// <param name="secretName"> Azure Key Vault secret name. </param>
+        /// <param name="secretVersion"> Azure Key Vault secret version. </param>
+        /// <returns> A new <see cref="Models.KeyVaultParameterReference"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static KeyVaultParameterReference KeyVaultParameterReference(ResourceIdentifier keyVaultId, string secretName, string secretVersion)
+        {
+            return new KeyVaultParameterReference(default, secretName, secretVersion, default);
+        }
+
         /// <summary> Details about the usage of a deployment extension. </summary>
         /// <param name="name"> The extension name. </param>
         /// <param name="version"> The extension version. </param>
@@ -562,10 +634,10 @@ namespace Azure.ResourceManager.Resources.DeploymentStacks.Models
         }
 
         /// <summary> The Deployment stack validation result. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"></param>
+        /// <param name="resourceType"></param>
+        /// <param name="name"></param>
+        /// <param name="systemData"></param>
         /// <param name="error"> The error detail. </param>
         /// <param name="properties"> The validation result details. </param>
         /// <returns> A new <see cref="Models.DeploymentStackValidateResult"/> instance for mocking. </returns>

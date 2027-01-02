@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
             {
                 return null;
             }
-            ApplianceProvider? provider = default;
+            Provider? provider = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                     {
                         continue;
                     }
-                    provider = new ApplianceProvider(prop.Value.GetString());
+                    provider = new Provider(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

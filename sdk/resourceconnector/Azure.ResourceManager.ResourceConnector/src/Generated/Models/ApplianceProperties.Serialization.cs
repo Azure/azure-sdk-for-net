@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
             {
                 writer.WritePropertyName("events"u8);
                 writer.WriteStartArray();
-                foreach (ApplianceEvent item in Events)
+                foreach (Event item in Events)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -161,14 +161,14 @@ namespace Azure.ResourceManager.ResourceConnector.Models
             {
                 return null;
             }
-            ApplianceDistro? distro = default;
+            Distro? distro = default;
             AppliancePropertiesInfrastructureConfig infrastructureConfig = default;
             string provisioningState = default;
             string publicKey = default;
-            ApplianceStatus? status = default;
+            Status? status = default;
             string version = default;
-            IReadOnlyList<ApplianceEvent> events = default;
-            ApplianceNetworkProfile networkProfile = default;
+            IReadOnlyList<Event> events = default;
+            NetworkProfile networkProfile = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                     {
                         continue;
                     }
-                    distro = new ApplianceDistro(prop.Value.GetString());
+                    distro = new Distro(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("infrastructureConfig"u8))
@@ -206,7 +206,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                     {
                         continue;
                     }
-                    status = new ApplianceStatus(prop.Value.GetString());
+                    status = new Status(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("version"u8))
@@ -220,10 +220,10 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                     {
                         continue;
                     }
-                    List<ApplianceEvent> array = new List<ApplianceEvent>();
+                    List<Event> array = new List<Event>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ApplianceEvent.DeserializeApplianceEvent(item, options));
+                        array.Add(Event.DeserializeEvent(item, options));
                     }
                     events = array;
                     continue;
@@ -234,7 +234,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                     {
                         continue;
                     }
-                    networkProfile = ApplianceNetworkProfile.DeserializeApplianceNetworkProfile(prop.Value, options);
+                    networkProfile = NetworkProfile.DeserializeNetworkProfile(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.ResourceConnector.Models
                 publicKey,
                 status,
                 version,
-                events ?? new ChangeTrackingList<ApplianceEvent>(),
+                events ?? new ChangeTrackingList<Event>(),
                 networkProfile,
                 additionalBinaryDataProperties);
         }
