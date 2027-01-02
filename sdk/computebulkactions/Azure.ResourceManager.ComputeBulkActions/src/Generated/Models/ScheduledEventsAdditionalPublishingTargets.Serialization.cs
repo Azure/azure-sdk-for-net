@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            ComputeBulkActionsEventGridAndResourceGraph eventGridAndResourceGraph = default;
+            EventGridAndResourceGraph eventGridAndResourceGraph = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    eventGridAndResourceGraph = ComputeBulkActionsEventGridAndResourceGraph.DeserializeComputeBulkActionsEventGridAndResourceGraph(prop.Value, options);
+                    eventGridAndResourceGraph = EventGridAndResourceGraph.DeserializeEventGridAndResourceGraph(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

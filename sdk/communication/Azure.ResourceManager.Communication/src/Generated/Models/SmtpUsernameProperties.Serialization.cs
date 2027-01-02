@@ -129,7 +129,7 @@ namespace Azure.ResourceManager.Communication.Models
             }
             string username = default;
             string entraApplicationId = default;
-            Guid tenantId = default;
+            string tenantId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.Communication.Models
                 }
                 if (prop.NameEquals("tenantId"u8))
                 {
-                    tenantId = new Guid(prop.Value.GetString());
+                    tenantId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

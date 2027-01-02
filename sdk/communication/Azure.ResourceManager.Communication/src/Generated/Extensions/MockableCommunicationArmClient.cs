@@ -34,12 +34,12 @@ namespace Azure.ResourceManager.Communication.Mocking
             return new CommunicationServiceResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CommunicationDomainResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DomainResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CommunicationDomainResource"/> object. </returns>
-        public virtual CommunicationDomainResource GetCommunicationDomainResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DomainResource"/> object. </returns>
+        public virtual DomainResource GetDomainResource(ResourceIdentifier id)
         {
-            return new CommunicationDomainResource(Client, id);
+            return new DomainResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="EmailServiceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -58,28 +58,28 @@ namespace Azure.ResourceManager.Communication.Mocking
             return new SenderUsernameResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="CommunicationSmtpUsernameResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SmtpUsernameResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CommunicationSmtpUsernameResource"/> object. </returns>
-        public virtual CommunicationSmtpUsernameResource GetCommunicationSmtpUsernameResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SmtpUsernameResource"/> object. </returns>
+        public virtual SmtpUsernameResource GetSmtpUsernameResource(ResourceIdentifier id)
         {
-            return new CommunicationSmtpUsernameResource(Client, id);
+            return new SmtpUsernameResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EmailSuppressionListResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SuppressionListResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EmailSuppressionListResource"/> object. </returns>
-        public virtual EmailSuppressionListResource GetEmailSuppressionListResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SuppressionListResource"/> object. </returns>
+        public virtual SuppressionListResource GetSuppressionListResource(ResourceIdentifier id)
         {
-            return new EmailSuppressionListResource(Client, id);
+            return new SuppressionListResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="EmailSuppressionListAddressResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SuppressionListAddressResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="EmailSuppressionListAddressResource"/> object. </returns>
-        public virtual EmailSuppressionListAddressResource GetEmailSuppressionListAddressResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SuppressionListAddressResource"/> object. </returns>
+        public virtual SuppressionListAddressResource GetSuppressionListAddressResource(ResourceIdentifier id)
         {
-            return new EmailSuppressionListAddressResource(Client, id);
+            return new SuppressionListAddressResource(Client, id);
         }
     }
 }

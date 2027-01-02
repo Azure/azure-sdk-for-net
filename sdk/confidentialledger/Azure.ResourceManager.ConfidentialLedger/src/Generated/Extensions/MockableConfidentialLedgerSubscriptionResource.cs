@@ -124,11 +124,11 @@ namespace Azure.ResourceManager.ConfidentialLedger.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ConfidentialLedgerNameAvailabilityResult>> CheckConfidentialLedgerNameAvailabilityAsync(ConfidentialLedgerNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ConfidentialLedgerClientClientDiagnostics.CreateScope("MockableConfidentialLedgerSubscriptionResource.CheckConfidentialLedgerNameAvailability");
+            using DiagnosticScope scope = ConfidentialLedgerClientClientDiagnostics.CreateScope("MockableConfidentialLedgerSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -136,9 +136,9 @@ namespace Azure.ResourceManager.ConfidentialLedger.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ConfidentialLedgerClientRestClient.CreateCheckConfidentialLedgerNameAvailabilityRequest(Id.SubscriptionId, ConfidentialLedgerNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ConfidentialLedgerClientRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ConfidentialLedgerNameAvailabilityResult> response = Response.FromValue(ConfidentialLedgerNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -172,11 +172,11 @@ namespace Azure.ResourceManager.ConfidentialLedger.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ConfidentialLedgerNameAvailabilityResult> CheckConfidentialLedgerNameAvailability(ConfidentialLedgerNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ConfidentialLedgerClientClientDiagnostics.CreateScope("MockableConfidentialLedgerSubscriptionResource.CheckConfidentialLedgerNameAvailability");
+            using DiagnosticScope scope = ConfidentialLedgerClientClientDiagnostics.CreateScope("MockableConfidentialLedgerSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -184,9 +184,9 @@ namespace Azure.ResourceManager.ConfidentialLedger.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ConfidentialLedgerClientRestClient.CreateCheckConfidentialLedgerNameAvailabilityRequest(Id.SubscriptionId, ConfidentialLedgerNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ConfidentialLedgerClientRestClient.CreateCheckNameAvailabilityRequest(Id.SubscriptionId, CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ConfidentialLedgerNameAvailabilityResult> response = Response.FromValue(ConfidentialLedgerNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

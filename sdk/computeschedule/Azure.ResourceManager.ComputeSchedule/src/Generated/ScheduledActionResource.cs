@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         private readonly ScheduledActions _scheduledActionsRestClient;
         private readonly ScheduledActionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
-        public static readonly ResourceType ResourceType = "Microsoft.ComputeSchedule/scheduledActions";
+        public static readonly Core.ResourceType ResourceType = "Microsoft.ComputeSchedule/scheduledActions";
 
         /// <summary> Initializes a new instance of ScheduledActionResource for mocking. </summary>
         protected ScheduledActionResource()
@@ -422,7 +422,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ScheduledActionResourceOperationResult>> AttachResourcesAsync(ScheduledActionResourceAttachContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ResourceOperationResult>> AttachResourcesAsync(ResourceAttachContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -434,9 +434,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreateAttachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ScheduledActionResourceAttachContent.ToRequestContent(content), context);
+                HttpMessage message = _scheduledActionsRestClient.CreateAttachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ResourceAttachContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -474,7 +474,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ScheduledActionResourceOperationResult> AttachResources(ScheduledActionResourceAttachContent content, CancellationToken cancellationToken = default)
+        public virtual Response<ResourceOperationResult> AttachResources(ResourceAttachContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -486,9 +486,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreateAttachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ScheduledActionResourceAttachContent.ToRequestContent(content), context);
+                HttpMessage message = _scheduledActionsRestClient.CreateAttachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ResourceAttachContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -526,7 +526,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ScheduledActionResourceOperationResult>> CancelNextOccurrenceAsync(OccurrenceCancelContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ResourceOperationResult>> CancelNextOccurrenceAsync(CancelOccurrenceContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -538,9 +538,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreateCancelNextOccurrenceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, OccurrenceCancelContent.ToRequestContent(content), context);
+                HttpMessage message = _scheduledActionsRestClient.CreateCancelNextOccurrenceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, CancelOccurrenceContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -578,7 +578,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ScheduledActionResourceOperationResult> CancelNextOccurrence(OccurrenceCancelContent content, CancellationToken cancellationToken = default)
+        public virtual Response<ResourceOperationResult> CancelNextOccurrence(CancelOccurrenceContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -590,9 +590,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreateCancelNextOccurrenceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, OccurrenceCancelContent.ToRequestContent(content), context);
+                HttpMessage message = _scheduledActionsRestClient.CreateCancelNextOccurrenceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, CancelOccurrenceContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -630,7 +630,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ScheduledActionResourceOperationResult>> DetachResourcesAsync(ScheduledActionResourceDetachContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ResourceOperationResult>> DetachResourcesAsync(ResourceDetachContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -642,9 +642,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreateDetachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ScheduledActionResourceDetachContent.ToRequestContent(content), context);
+                HttpMessage message = _scheduledActionsRestClient.CreateDetachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ResourceDetachContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -682,7 +682,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ScheduledActionResourceOperationResult> DetachResources(ScheduledActionResourceDetachContent content, CancellationToken cancellationToken = default)
+        public virtual Response<ResourceOperationResult> DetachResources(ResourceDetachContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -694,9 +694,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreateDetachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ScheduledActionResourceDetachContent.ToRequestContent(content), context);
+                HttpMessage message = _scheduledActionsRestClient.CreateDetachResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ResourceDetachContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -904,20 +904,20 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ScheduledActionResourceDetails"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ScheduledActionResourceDetails> GetAttachedResourcesAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Models.ScheduledActionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Models.ScheduledActionResource> GetResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActions.GetAttachedResourcesAsyncCollectionResultOfT(
+            return new ScheduledActions.GetResourcesAsyncCollectionResultOfT(
                 _scheduledActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "ScheduledActionResource.GetAttachedResources");
+                "ScheduledActionResource.GetResources");
         }
 
         /// <summary>
@@ -942,20 +942,20 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="ScheduledActionResourceDetails"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ScheduledActionResourceDetails> GetAttachedResources(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Models.ScheduledActionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Models.ScheduledActionResource> GetResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActions.GetAttachedResourcesCollectionResultOfT(
+            return new ScheduledActions.GetResourcesCollectionResultOfT(
                 _scheduledActionsRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
                 context,
-                "ScheduledActionResource.GetAttachedResources");
+                "ScheduledActionResource.GetResources");
         }
 
         /// <summary>
@@ -979,12 +979,12 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="patch"> The content of the action request. </param>
+        /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<ScheduledActionResourceOperationResult>> PatchResourcesAsync(ScheduledActionResourcePatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual async Task<Response<ResourceOperationResult>> PatchResourcesAsync(ResourcePatchContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(content, nameof(content));
 
             using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionResource.PatchResources");
             scope.Start();
@@ -994,9 +994,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreatePatchResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ScheduledActionResourcePatch.ToRequestContent(patch), context);
+                HttpMessage message = _scheduledActionsRestClient.CreatePatchResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ResourcePatchContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1031,12 +1031,12 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// </item>
         /// </list>
         /// </summary>
-        /// <param name="patch"> The content of the action request. </param>
+        /// <param name="content"> The content of the action request. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<ScheduledActionResourceOperationResult> PatchResources(ScheduledActionResourcePatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
+        public virtual Response<ResourceOperationResult> PatchResources(ResourcePatchContent content, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(content, nameof(content));
 
             using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionResource.PatchResources");
             scope.Start();
@@ -1046,9 +1046,9 @@ namespace Azure.ResourceManager.ComputeSchedule
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _scheduledActionsRestClient.CreatePatchResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ScheduledActionResourcePatch.ToRequestContent(patch), context);
+                HttpMessage message = _scheduledActionsRestClient.CreatePatchResourcesRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, ResourcePatchContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ScheduledActionResourceOperationResult> response = Response.FromValue(ScheduledActionResourceOperationResult.FromResponse(result), result);
+                Response<ResourceOperationResult> response = Response.FromValue(ResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -1084,7 +1084,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<ScheduledActionOccurrenceResource>> TriggerManualOccurrenceAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OccurrenceResource>> TriggerManualOccurrenceAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionResource.TriggerManualOccurrence");
             scope.Start();
@@ -1096,12 +1096,12 @@ namespace Azure.ResourceManager.ComputeSchedule
                 };
                 HttpMessage message = _scheduledActionsRestClient.CreateTriggerManualOccurrenceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ScheduledActionOccurrenceData> response = Response.FromValue(ScheduledActionOccurrenceData.FromResponse(result), result);
+                Response<OccurrenceData> response = Response.FromValue(OccurrenceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ScheduledActionOccurrenceResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new OccurrenceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -1132,7 +1132,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<ScheduledActionOccurrenceResource> TriggerManualOccurrence(CancellationToken cancellationToken = default)
+        public virtual Response<OccurrenceResource> TriggerManualOccurrence(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _scheduledActionsClientDiagnostics.CreateScope("ScheduledActionResource.TriggerManualOccurrence");
             scope.Start();
@@ -1144,12 +1144,12 @@ namespace Azure.ResourceManager.ComputeSchedule
                 };
                 HttpMessage message = _scheduledActionsRestClient.CreateTriggerManualOccurrenceRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ScheduledActionOccurrenceData> response = Response.FromValue(ScheduledActionOccurrenceData.FromResponse(result), result);
+                Response<OccurrenceData> response = Response.FromValue(OccurrenceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
                 }
-                return Response.FromValue(new ScheduledActionOccurrenceResource(Client, response.Value), response.GetRawResponse());
+                return Response.FromValue(new OccurrenceResource(Client, response.Value), response.GetRawResponse());
             }
             catch (Exception e)
             {
@@ -1430,11 +1430,11 @@ namespace Azure.ResourceManager.ComputeSchedule
             }
         }
 
-        /// <summary> Gets a collection of ScheduledActionOccurrences in the <see cref="ScheduledActionResource"/>. </summary>
-        /// <returns> An object representing collection of ScheduledActionOccurrences and their operations over a ScheduledActionOccurrenceResource. </returns>
-        public virtual ScheduledActionOccurrenceCollection GetScheduledActionOccurrences()
+        /// <summary> Gets a collection of Occurrences in the <see cref="ScheduledActionResource"/>. </summary>
+        /// <returns> An object representing collection of Occurrences and their operations over a OccurrenceResource. </returns>
+        public virtual OccurrenceCollection GetOccurrences()
         {
-            return GetCachedClient(client => new ScheduledActionOccurrenceCollection(client, Id));
+            return GetCachedClient(client => new OccurrenceCollection(client, Id));
         }
 
         /// <summary> Get a Occurrence. </summary>
@@ -1443,11 +1443,11 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <exception cref="ArgumentNullException"> <paramref name="occurrenceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="occurrenceId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<ScheduledActionOccurrenceResource>> GetScheduledActionOccurrenceAsync(string occurrenceId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OccurrenceResource>> GetOccurrenceAsync(string occurrenceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(occurrenceId, nameof(occurrenceId));
 
-            return await GetScheduledActionOccurrences().GetAsync(occurrenceId, cancellationToken).ConfigureAwait(false);
+            return await GetOccurrences().GetAsync(occurrenceId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a Occurrence. </summary>
@@ -1456,11 +1456,11 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <exception cref="ArgumentNullException"> <paramref name="occurrenceId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="occurrenceId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<ScheduledActionOccurrenceResource> GetScheduledActionOccurrence(string occurrenceId, CancellationToken cancellationToken = default)
+        public virtual Response<OccurrenceResource> GetOccurrence(string occurrenceId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(occurrenceId, nameof(occurrenceId));
 
-            return GetScheduledActionOccurrences().Get(occurrenceId, cancellationToken);
+            return GetOccurrences().Get(occurrenceId, cancellationToken);
         }
     }
 }

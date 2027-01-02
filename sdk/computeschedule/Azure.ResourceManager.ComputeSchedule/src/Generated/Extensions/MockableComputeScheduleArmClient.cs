@@ -52,12 +52,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             return new ScheduledActionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="ScheduledActionOccurrenceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="OccurrenceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ScheduledActionOccurrenceResource"/> object. </returns>
-        public virtual ScheduledActionOccurrenceResource GetScheduledActionOccurrenceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="OccurrenceResource"/> object. </returns>
+        public virtual OccurrenceResource GetOccurrenceResource(ResourceIdentifier id)
         {
-            return new ScheduledActionOccurrenceResource(Client, id);
+            return new OccurrenceResource(Client, id);
         }
 
         /// <summary>
@@ -81,7 +81,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="ScheduledActionResources"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ScheduledActionResources> GetAssociatedScheduledActionsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<ScheduledActionResources> GetByVmsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionExtension.GetAssociatedScheduledActionsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedScheduledActions");
+            return new ScheduledActionExtension.GetByVmsAsyncCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetByVms");
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="ScheduledActionResources"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ScheduledActionResources> GetAssociatedScheduledActions(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual Pageable<ScheduledActionResources> GetByVms(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new ScheduledActionExtension.GetAssociatedScheduledActionsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedScheduledActions");
+            return new ScheduledActionExtension.GetByVmsCollectionResultOfT(ScheduledActionExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetByVms");
         }
 
         /// <summary>
@@ -144,8 +144,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="OccurrenceExtensionData"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<OccurrenceExtensionData> GetAssociatedOccurrencesAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OccurrenceExtensionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<OccurrenceExtensionResource> GetOccurrenceByVmsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtension.GetAssociatedOccurrencesAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedOccurrences");
+            return new OccurrenceExtension.GetOccurrenceByVmsAsyncCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetOccurrenceByVms");
         }
 
         /// <summary>
@@ -176,8 +176,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="OccurrenceExtensionData"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<OccurrenceExtensionData> GetAssociatedOccurrences(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="OccurrenceExtensionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<OccurrenceExtensionResource> GetOccurrenceByVms(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new OccurrenceExtension.GetAssociatedOccurrencesCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetAssociatedOccurrences");
+            return new OccurrenceExtension.GetOccurrenceByVmsCollectionResultOfT(OccurrenceExtensionRestClient, scope.ToString(), context, "MockableComputeScheduleArmClient.GetOccurrenceByVms");
         }
     }
 }

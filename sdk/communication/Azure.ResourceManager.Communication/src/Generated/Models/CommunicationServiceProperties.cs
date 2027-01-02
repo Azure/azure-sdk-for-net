@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.Communication;
 
 namespace Azure.ResourceManager.Communication.Models
@@ -38,9 +37,9 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="immutableResourceId"> The immutable resource Id of the communication service. </param>
         /// <param name="linkedDomains"> List of email Domain resource Ids. </param>
         /// <param name="publicNetworkAccess"> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </param>
-        /// <param name="isLocalAuthDisabled"> Disable local authentication for the CommunicationService. </param>
+        /// <param name="disableLocalAuth"> Disable local authentication for the CommunicationService. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CommunicationServiceProperties(CommunicationServicesProvisioningState? provisioningState, string hostName, string dataLocation, ResourceIdentifier notificationHubId, string version, Guid? immutableResourceId, IList<string> linkedDomains, CommunicationPublicNetworkAccess? publicNetworkAccess, bool? isLocalAuthDisabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CommunicationServiceProperties(CommunicationServicesProvisioningState? provisioningState, string hostName, string dataLocation, string notificationHubId, string version, string immutableResourceId, IList<string> linkedDomains, PublicNetworkAccess? publicNetworkAccess, bool? disableLocalAuth, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             HostName = hostName;
@@ -50,7 +49,7 @@ namespace Azure.ResourceManager.Communication.Models
             ImmutableResourceId = immutableResourceId;
             LinkedDomains = linkedDomains;
             PublicNetworkAccess = publicNetworkAccess;
-            IsLocalAuthDisabled = isLocalAuthDisabled;
+            DisableLocalAuth = disableLocalAuth;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -68,7 +67,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Resource ID of an Azure Notification Hub linked to this resource. </summary>
         [WirePath("notificationHubId")]
-        public ResourceIdentifier NotificationHubId { get; }
+        public string NotificationHubId { get; }
 
         /// <summary> Version of the CommunicationService resource. Probably you need the same or higher version of client SDKs. </summary>
         [WirePath("version")]
@@ -76,7 +75,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> The immutable resource Id of the communication service. </summary>
         [WirePath("immutableResourceId")]
-        public Guid? ImmutableResourceId { get; }
+        public string ImmutableResourceId { get; }
 
         /// <summary> List of email Domain resource Ids. </summary>
         [WirePath("linkedDomains")]
@@ -84,10 +83,10 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. </summary>
         [WirePath("publicNetworkAccess")]
-        public CommunicationPublicNetworkAccess? PublicNetworkAccess { get; set; }
+        public PublicNetworkAccess? PublicNetworkAccess { get; set; }
 
         /// <summary> Disable local authentication for the CommunicationService. </summary>
         [WirePath("disableLocalAuth")]
-        public bool? IsLocalAuthDisabled { get; set; }
+        public bool? DisableLocalAuth { get; set; }
     }
 }

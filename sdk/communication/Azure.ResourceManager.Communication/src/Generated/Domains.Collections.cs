@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.Communication
 {
     internal partial class Domains
     {
-        internal partial class GetByEmailServiceResourceCollectionResultOfT : Pageable<CommunicationDomainResourceData>
+        internal partial class GetByEmailServiceResourceCollectionResultOfT : Pageable<DomainResourceData>
         {
             private readonly Domains _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByEmailServiceResourceCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CommunicationDomainResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<DomainResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.Communication
                     }
                     DomainResourceList result = DomainResourceList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CommunicationDomainResourceData>.FromValues((IReadOnlyList<CommunicationDomainResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DomainResourceData>.FromValues((IReadOnlyList<DomainResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Communication
             }
         }
 
-        internal partial class GetByEmailServiceResourceAsyncCollectionResultOfT : AsyncPageable<CommunicationDomainResourceData>
+        internal partial class GetByEmailServiceResourceAsyncCollectionResultOfT : AsyncPageable<DomainResourceData>
         {
             private readonly Domains _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByEmailServiceResourceAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CommunicationDomainResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<DomainResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CommunicationDomainResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DomainResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.Communication
                     }
                     DomainResourceList result = DomainResourceList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<CommunicationDomainResourceData>.FromValues((IReadOnlyList<CommunicationDomainResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DomainResourceData>.FromValues((IReadOnlyList<DomainResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.Communication;
 
 namespace Azure.ResourceManager.Communication.Models
@@ -105,7 +104,7 @@ namespace Azure.ResourceManager.Communication.Models
             if (options.Format != "W" && Optional.IsDefined(ImmutableResourceId))
             {
                 writer.WritePropertyName("immutableResourceId"u8);
-                writer.WriteStringValue(ImmutableResourceId.Value);
+                writer.WriteStringValue(ImmutableResourceId);
             }
             if (Optional.IsCollectionDefined(LinkedDomains))
             {
@@ -127,10 +126,10 @@ namespace Azure.ResourceManager.Communication.Models
                 writer.WritePropertyName("publicNetworkAccess"u8);
                 writer.WriteStringValue(PublicNetworkAccess.Value.ToString());
             }
-            if (Optional.IsDefined(IsLocalAuthDisabled))
+            if (Optional.IsDefined(DisableLocalAuth))
             {
                 writer.WritePropertyName("disableLocalAuth"u8);
-                writer.WriteBooleanValue(IsLocalAuthDisabled.Value);
+                writer.WriteBooleanValue(DisableLocalAuth.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -177,12 +176,12 @@ namespace Azure.ResourceManager.Communication.Models
             CommunicationServicesProvisioningState? provisioningState = default;
             string hostName = default;
             string dataLocation = default;
-            ResourceIdentifier notificationHubId = default;
+            string notificationHubId = default;
             string version = default;
-            Guid? immutableResourceId = default;
+            string immutableResourceId = default;
             IList<string> linkedDomains = default;
-            CommunicationPublicNetworkAccess? publicNetworkAccess = default;
-            bool? isLocalAuthDisabled = default;
+            PublicNetworkAccess? publicNetworkAccess = default;
+            bool? disableLocalAuth = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -207,11 +206,7 @@ namespace Azure.ResourceManager.Communication.Models
                 }
                 if (prop.NameEquals("notificationHubId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    notificationHubId = new ResourceIdentifier(prop.Value.GetString());
+                    notificationHubId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("version"u8))
@@ -221,11 +216,7 @@ namespace Azure.ResourceManager.Communication.Models
                 }
                 if (prop.NameEquals("immutableResourceId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    immutableResourceId = new Guid(prop.Value.GetString());
+                    immutableResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("linkedDomains"u8))
@@ -255,7 +246,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    publicNetworkAccess = new CommunicationPublicNetworkAccess(prop.Value.GetString());
+                    publicNetworkAccess = new PublicNetworkAccess(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("disableLocalAuth"u8))
@@ -264,7 +255,7 @@ namespace Azure.ResourceManager.Communication.Models
                     {
                         continue;
                     }
-                    isLocalAuthDisabled = prop.Value.GetBoolean();
+                    disableLocalAuth = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -281,7 +272,7 @@ namespace Azure.ResourceManager.Communication.Models
                 immutableResourceId,
                 linkedDomains ?? new ChangeTrackingList<string>(),
                 publicNetworkAccess,
-                isLocalAuthDisabled,
+                disableLocalAuth,
                 additionalBinaryDataProperties);
         }
     }

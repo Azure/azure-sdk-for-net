@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             VirtualMachinePublicIPAddressDnsSettingsConfiguration dnsSettings = default;
             IList<VirtualMachineIPTag> ipTags = default;
             SubResource publicIPPrefix = default;
-            IPVersion? publicIPAddressVersion = default;
+            IPVersions? publicIPAddressVersion = default;
             PublicIPAllocationMethod? publicIPAllocationMethod = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -222,7 +222,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    publicIPAddressVersion = new IPVersion(prop.Value.GetString());
+                    publicIPAddressVersion = new IPVersions(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("publicIPAllocationMethod"u8))

@@ -21,11 +21,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourceCount"> Number of VMs to be created. </param>
         /// <param name="flexProperties"> The flex properties for flexible VM creation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="flexProperties"/> is null. </exception>
-        public ResourceProvisionFlexPayload(int resourceCount, ComputeScheduleFlexProperties flexProperties)
+        public ResourceProvisionFlexPayload(int resourceCount, FlexProperties flexProperties)
         {
             Argument.AssertNotNull(flexProperties, nameof(flexProperties));
 
-            VirtualMachineOverrides = new ChangeTrackingList<BulkVmConfiguration>();
+            VirtualMachineOverrides = new ChangeTrackingList<BulkVMConfiguration>();
             ResourceCount = resourceCount;
             FlexProperties = flexProperties;
         }
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="resourcePrefix"> If resourceOverrides doesn't contain name, service will create name based on prefix and resourceCount. </param>
         /// <param name="flexProperties"> The flex properties for flexible VM creation. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceProvisionFlexPayload(BulkVmConfiguration virtualMachineBaseProfile, IList<BulkVmConfiguration> virtualMachineOverrides, int resourceCount, string resourcePrefix, ComputeScheduleFlexProperties flexProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceProvisionFlexPayload(BulkVMConfiguration virtualMachineBaseProfile, IList<BulkVMConfiguration> virtualMachineOverrides, int resourceCount, string resourcePrefix, FlexProperties flexProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             VirtualMachineBaseProfile = virtualMachineBaseProfile;
             VirtualMachineOverrides = virtualMachineOverrides;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> JSON object that contains VM properties that are common across all VMs in this batch. </summary>
-        public BulkVmConfiguration VirtualMachineBaseProfile { get; set; }
+        public BulkVMConfiguration VirtualMachineBaseProfile { get; set; }
 
         /// <summary> JSON array that contains VM properties that should be overridden for each VM in the batch. </summary>
-        public IList<BulkVmConfiguration> VirtualMachineOverrides { get; }
+        public IList<BulkVMConfiguration> VirtualMachineOverrides { get; }
 
         /// <summary> Number of VMs to be created. </summary>
         public int ResourceCount { get; }
@@ -60,6 +60,6 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public string ResourcePrefix { get; set; }
 
         /// <summary> The flex properties for flexible VM creation. </summary>
-        public ComputeScheduleFlexProperties FlexProperties { get; }
+        public FlexProperties FlexProperties { get; }
     }
 }

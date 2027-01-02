@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.ConfidentialLedger
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateCheckConfidentialLedgerNameAvailabilityRequest(string subscriptionId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(string subscriptionId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

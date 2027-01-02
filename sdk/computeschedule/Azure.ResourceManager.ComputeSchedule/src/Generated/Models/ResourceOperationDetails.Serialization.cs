@@ -117,10 +117,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 writer.WritePropertyName("timezone"u8);
                 writer.WriteStringValue(Timezone);
             }
-            if (Optional.IsDefined(OperationTimezone))
+            if (Optional.IsDefined(TimeZone))
             {
                 writer.WritePropertyName("timeZone"u8);
-                writer.WriteStringValue(OperationTimezone);
+                writer.WriteStringValue(TimeZone);
             }
             if (Optional.IsDefined(ResourceOperationError))
             {
@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             if (Optional.IsDefined(RetryPolicy))
             {
                 writer.WritePropertyName("retryPolicy"u8);
-                writer.WriteObjectValue(RetryPolicy, options);
+                writer.WriteObjectValue<UserRequestRetryPolicy>(RetryPolicy, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -192,9 +192,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             ScheduledActionDeadlineType? deadlineType = default;
             ScheduledActionOperationState? state = default;
             string timezone = default;
-            string operationTimezone = default;
+            string timeZone = default;
             ResourceOperationError resourceOperationError = default;
-            ScheduledActionFallbackInfo fallbackOperationInfo = default;
+            FallbackOperationInfo fallbackOperationInfo = default;
             DateTimeOffset? completedOn = default;
             UserRequestRetryPolicy retryPolicy = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("timeZone"u8))
                 {
-                    operationTimezone = prop.Value.GetString();
+                    timeZone = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("resourceOperationError"u8))
@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    fallbackOperationInfo = ScheduledActionFallbackInfo.DeserializeScheduledActionFallbackInfo(prop.Value, options);
+                    fallbackOperationInfo = FallbackOperationInfo.DeserializeFallbackOperationInfo(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("completedAt"u8))
@@ -315,7 +315,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 deadlineType,
                 state,
                 timezone,
-                operationTimezone,
+                timeZone,
                 resourceOperationError,
                 fallbackOperationInfo,
                 completedOn,

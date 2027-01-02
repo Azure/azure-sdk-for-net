@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             writer.WritePropertyName("description"u8);
             writer.WriteStringValue(Description);
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(ResourceType);
+            writer.WriteStringValue(Type);
             writer.WritePropertyName("location"u8);
             writer.WriteStringValue(Location);
             if (Optional.IsCollectionDefined(Results))
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 return null;
             }
             string description = default;
-            string resourceType = default;
+            string @type = default;
             AzureLocation location = default;
             IReadOnlyList<ResourceOperationResult> results = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("type"u8))
                 {
-                    resourceType = prop.Value.GetString();
+                    @type = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("location"u8))
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HibernateResourceOperationResult(description, resourceType, location, results ?? new ChangeTrackingList<ResourceOperationResult>(), additionalBinaryDataProperties);
+            return new HibernateResourceOperationResult(description, @type, location, results ?? new ChangeTrackingList<ResourceOperationResult>(), additionalBinaryDataProperties);
         }
     }
 }

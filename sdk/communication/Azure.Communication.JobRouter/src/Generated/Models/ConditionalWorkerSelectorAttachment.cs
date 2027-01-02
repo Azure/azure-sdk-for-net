@@ -17,8 +17,12 @@ namespace Azure.Communication.JobRouter
         /// <summary> Initializes a new instance of <see cref="ConditionalWorkerSelectorAttachment"/>. </summary>
         /// <param name="condition"> The condition that must be true for the worker selectors to be attached. </param>
         /// <param name="workerSelectors"> The worker selectors to attach. </param>
-        internal ConditionalWorkerSelectorAttachment(RouterRule condition, IEnumerable<RouterWorkerSelector> workerSelectors) : base(WorkerSelectorAttachmentKind.Conditional)
+        /// <exception cref="ArgumentNullException"> <paramref name="condition"/> or <paramref name="workerSelectors"/> is null. </exception>
+        public ConditionalWorkerSelectorAttachment(RouterRule condition, IEnumerable<RouterWorkerSelector> workerSelectors) : base(WorkerSelectorAttachmentKind.Conditional)
         {
+            Argument.AssertNotNull(condition, nameof(condition));
+            Argument.AssertNotNull(workerSelectors, nameof(workerSelectors));
+
             Condition = condition;
             WorkerSelectors = workerSelectors.ToList();
         }
@@ -35,6 +39,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> The condition that must be true for the worker selectors to be attached. </summary>
-        public RouterRule Condition { get; }
+        public RouterRule Condition { get; set; }
     }
 }

@@ -16,6 +16,7 @@ namespace Azure.Communication.Messages
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class CommunicationMessagesModelFactory
     {
+
         /// <summary> A request to send a Reaction notification. </summary>
         /// <param name="channelRegistrationId"> The Channel Registration ID for the Business Identifier. </param>
         /// <param name="to"> The native external platform user identifiers of the recipient. </param>
@@ -134,11 +135,11 @@ namespace Azure.Communication.Messages
 
         /// <summary> The message content of type Url information. </summary>
         /// <param name="title"> Title of the url content. </param>
-        /// <param name="uri"> The url in the content. </param>
+        /// <param name="url"> The url in the content. </param>
         /// <returns> A new <see cref="Messages.LinkContent"/> instance for mocking. </returns>
-        public static LinkContent LinkContent(string title = default, Uri uri = default)
+        public static LinkContent LinkContent(string title = default, Uri url = default)
         {
-            return new LinkContent(MessageContentKind.Uri, additionalBinaryDataProperties: null, title, uri);
+            return new LinkContent(MessageContentKind.Uri, additionalBinaryDataProperties: null, title, url);
         }
 
         /// <summary> The action content of type ActionGroup. </summary>
@@ -369,6 +370,55 @@ namespace Azure.Communication.Messages
             return new ConversationMessage(content, additionalBinaryDataProperties: null);
         }
 
+        /// <summary> Request payload for adding participants to a conversation. </summary>
+        /// <param name="participants"> List of participants to add. </param>
+        /// <returns> A new <see cref="Messages.AddParticipantsOptions"/> instance for mocking. </returns>
+        public static AddParticipantsOptions AddParticipantsOptions(IEnumerable<ConversationParticipant> participants = default)
+        {
+            participants ??= new ChangeTrackingList<ConversationParticipant>();
+
+            return new AddParticipantsOptions(participants.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Response for the add participants operation. </summary>
+        /// <param name="invalidParticipants"> List of Ids with Errors if failed to be added. </param>
+        /// <returns> A new <see cref="Messages.AddParticipantsResult"/> instance for mocking. </returns>
+        public static AddParticipantsResult AddParticipantsResult(IEnumerable<UpdateParticipantsResult> invalidParticipants = default)
+        {
+            invalidParticipants ??= new ChangeTrackingList<UpdateParticipantsResult>();
+
+            return new AddParticipantsResult(invalidParticipants.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Response for the remove participants operation. </summary>
+        /// <param name="id"> Participant User Id. </param>
+        /// <param name="error"> Error of the participant operation. </param>
+        /// <returns> A new <see cref="Messages.UpdateParticipantsResult"/> instance for mocking. </returns>
+        public static UpdateParticipantsResult UpdateParticipantsResult(string id = default, ResponseError error = default)
+        {
+            return new UpdateParticipantsResult(id, error, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Request payload for removing participants from a conversation. </summary>
+        /// <param name="participantIds"> The participant IDs to remove. </param>
+        /// <returns> A new <see cref="Messages.RemoveParticipantsOptions"/> instance for mocking. </returns>
+        public static RemoveParticipantsOptions RemoveParticipantsOptions(IEnumerable<string> participantIds = default)
+        {
+            participantIds ??= new ChangeTrackingList<string>();
+
+            return new RemoveParticipantsOptions(participantIds.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Response for the remove participants operation. </summary>
+        /// <param name="invalidParticipants"> List of Ids with Errors if failed to be added. </param>
+        /// <returns> A new <see cref="Messages.RemoveParticipantsResult"/> instance for mocking. </returns>
+        public static RemoveParticipantsResult RemoveParticipantsResult(IEnumerable<UpdateParticipantsResult> invalidParticipants = default)
+        {
+            invalidParticipants ??= new ChangeTrackingList<UpdateParticipantsResult>();
+
+            return new RemoveParticipantsResult(invalidParticipants.ToList(), additionalBinaryDataProperties: null);
+        }
+
         /// <summary> The conversation message as returned from the service. </summary>
         /// <param name="id"> Message ID. </param>
         /// <param name="sequenceId"> Message sequence ID. </param>
@@ -452,63 +502,6 @@ namespace Azure.Communication.Messages
             return new TemplateConversationMessageContent(CommunicationMessageKind.Template, additionalBinaryDataProperties: null, template);
         }
 
-        /// <summary> Request payload for adding participants to a conversation. </summary>
-        /// <param name="participants"> List of participants to add. </param>
-        /// <returns> A new <see cref="Messages.AddParticipantsOptions"/> instance for mocking. </returns>
-        public static AddParticipantsOptions AddParticipantsOptions(IEnumerable<ConversationParticipant> participants = default)
-        {
-            participants ??= new ChangeTrackingList<ConversationParticipant>();
-
-            return new AddParticipantsOptions(participants.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Response for the add participants operation. </summary>
-        /// <param name="invalidParticipants"> List of Ids with Errors if failed to be added. </param>
-        /// <returns> A new <see cref="Messages.AddParticipantsResult"/> instance for mocking. </returns>
-        public static AddParticipantsResult AddParticipantsResult(IEnumerable<UpdateParticipantsResult> invalidParticipants = default)
-        {
-            invalidParticipants ??= new ChangeTrackingList<UpdateParticipantsResult>();
-
-            return new AddParticipantsResult(invalidParticipants.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Response for the remove participants operation. </summary>
-        /// <param name="id"> Participant User Id. </param>
-        /// <param name="error"> Error of the participant operation. </param>
-        /// <returns> A new <see cref="Messages.UpdateParticipantsResult"/> instance for mocking. </returns>
-        public static UpdateParticipantsResult UpdateParticipantsResult(string id = default, ResponseError error = default)
-        {
-            return new UpdateParticipantsResult(id, error, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Request payload for removing participants from a conversation. </summary>
-        /// <param name="participantIds"> The participant IDs to remove. </param>
-        /// <returns> A new <see cref="Messages.RemoveParticipantsOptions"/> instance for mocking. </returns>
-        public static RemoveParticipantsOptions RemoveParticipantsOptions(IEnumerable<string> participantIds = default)
-        {
-            participantIds ??= new ChangeTrackingList<string>();
-
-            return new RemoveParticipantsOptions(participantIds.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Response for the remove participants operation. </summary>
-        /// <param name="invalidParticipants"> List of Ids with Errors if failed to be added. </param>
-        /// <returns> A new <see cref="Messages.RemoveParticipantsResult"/> instance for mocking. </returns>
-        public static RemoveParticipantsResult RemoveParticipantsResult(IEnumerable<UpdateParticipantsResult> invalidParticipants = default)
-        {
-            invalidParticipants ??= new ChangeTrackingList<UpdateParticipantsResult>();
-
-            return new RemoveParticipantsResult(invalidParticipants.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Result of the get conversation messages AI Analysis operation. </summary>
-        /// <param name="summary"> The AI summary of the conversation messages. </param>
-        /// <returns> A new <see cref="Messages.GetConversationThreadAnalysisResult"/> instance for mocking. </returns>
-        public static GetConversationThreadAnalysisResult GetConversationThreadAnalysisResult(string summary = default)
-        {
-            return new GetConversationThreadAnalysisResult(summary, additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Request payload for sending a conversation message. </summary>
         /// <param name="request"> Details of a send conversation message request. </param>
         /// <param name="outboundDeliveryStrategy">
@@ -527,6 +520,14 @@ namespace Azure.Communication.Messages
         public static SendConversationMessageResult SendConversationMessageResult(string messageId = default)
         {
             return new SendConversationMessageResult(messageId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Result of the get conversation messages AI Analysis operation. </summary>
+        /// <param name="summary"> The AI summary of the conversation messages. </param>
+        /// <returns> A new <see cref="Messages.GetConversationThreadAnalysisResult"/> instance for mocking. </returns>
+        public static GetConversationThreadAnalysisResult GetConversationThreadAnalysisResult(string summary = default)
+        {
+            return new GetConversationThreadAnalysisResult(summary, additionalBinaryDataProperties: null);
         }
     }
 }

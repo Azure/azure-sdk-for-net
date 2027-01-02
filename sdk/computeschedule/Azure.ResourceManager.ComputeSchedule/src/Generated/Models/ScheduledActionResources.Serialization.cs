@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             ResourceIdentifier id = default;
             string name = default;
-            ResourceType resourceType = default;
+            Core.ResourceType resourceType = default;
             SystemData systemData = default;
             ScheduledActionsExtensionProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    resourceType = new ResourceType(prop.Value.GetString());
+                    resourceType = new Core.ResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("systemData"u8))

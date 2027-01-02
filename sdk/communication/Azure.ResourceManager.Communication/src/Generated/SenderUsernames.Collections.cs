@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.Communication
                     {
                         yield break;
                     }
-                    SenderUsernameResourceListResult result = SenderUsernameResourceListResult.FromResponse(response);
+                    Models.SenderUsernameResourceCollection result = Models.SenderUsernameResourceCollection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SenderUsernameResourceData>.FromValues((IReadOnlyList<SenderUsernameResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.Communication
                     {
                         yield break;
                     }
-                    SenderUsernameResourceListResult result = SenderUsernameResourceListResult.FromResponse(response);
+                    Models.SenderUsernameResourceCollection result = Models.SenderUsernameResourceCollection.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<SenderUsernameResourceData>.FromValues((IReadOnlyList<SenderUsernameResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)

@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="startsOn"> The time which the scheduled action is supposed to start running. </param>
         /// <param name="schedule"> The schedule the scheduled action is supposed to follow. </param>
         /// <param name="notificationSettings"> The notification settings for the scheduled action. </param>
-        internal ScheduledActionsExtensionProperties(ScheduledActionResourceType resourceType, ScheduledActionType actionType, DateTimeOffset startsOn, ScheduledActionsSchedule schedule, IEnumerable<NotificationSettings> notificationSettings)
+        internal ScheduledActionsExtensionProperties(ResourceType resourceType, ActionType actionType, DateTimeOffset startsOn, ScheduledActionsSchedule schedule, IEnumerable<NotificationProperties> notificationSettings)
         {
             ResourceType = resourceType;
             ActionType = actionType;
             StartsOn = startsOn;
             Schedule = schedule;
             NotificationSettings = notificationSettings.ToList();
-            ResourceNotificationSettings = new ChangeTrackingList<NotificationSettings>();
+            ResourceNotificationSettings = new ChangeTrackingList<NotificationProperties>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ScheduledActionsExtensionProperties"/>. </summary>
@@ -45,7 +45,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="provisioningState"> The status of the last provisioning operation performed on the resource. </param>
         /// <param name="resourceNotificationSettings"> The notification settings for the scheduled action at a resource level. Resource level notification settings are scope to specific resources only and submitted through attach requests. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduledActionsExtensionProperties(ScheduledActionResourceType resourceType, ScheduledActionType actionType, DateTimeOffset startsOn, DateTimeOffset? endsOn, ScheduledActionsSchedule schedule, IList<NotificationSettings> notificationSettings, bool? disabled, ScheduledActionResourceProvisioningState? provisioningState, IReadOnlyList<NotificationSettings> resourceNotificationSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduledActionsExtensionProperties(ResourceType resourceType, ActionType actionType, DateTimeOffset startsOn, DateTimeOffset? endsOn, ScheduledActionsSchedule schedule, IList<NotificationProperties> notificationSettings, bool? disabled, ProvisioningState? provisioningState, IReadOnlyList<NotificationProperties> resourceNotificationSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceType = resourceType;
             ActionType = actionType;
@@ -60,10 +60,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> The type of resource the scheduled action is targeting. </summary>
-        public ScheduledActionResourceType ResourceType { get; }
+        public ResourceType ResourceType { get; }
 
         /// <summary> The action the scheduled action should perform in the resources. </summary>
-        public ScheduledActionType ActionType { get; }
+        public ActionType ActionType { get; }
 
         /// <summary> The time which the scheduled action is supposed to start running. </summary>
         public DateTimeOffset StartsOn { get; }
@@ -75,15 +75,15 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ScheduledActionsSchedule Schedule { get; }
 
         /// <summary> The notification settings for the scheduled action. </summary>
-        public IList<NotificationSettings> NotificationSettings { get; }
+        public IList<NotificationProperties> NotificationSettings { get; }
 
         /// <summary> Tell if the scheduled action is disabled or not. </summary>
         public bool? Disabled { get; }
 
         /// <summary> The status of the last provisioning operation performed on the resource. </summary>
-        public ScheduledActionResourceProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The notification settings for the scheduled action at a resource level. Resource level notification settings are scope to specific resources only and submitted through attach requests. </summary>
-        public IReadOnlyList<NotificationSettings> ResourceNotificationSettings { get; }
+        public IReadOnlyList<NotificationProperties> ResourceNotificationSettings { get; }
     }
 }

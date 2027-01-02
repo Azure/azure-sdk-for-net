@@ -7,46 +7,40 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
+using System.Linq;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
 {
-    /// <summary> High level response from an operation on a resource. </summary>
+    /// <summary> The response from scheduled action resource requests, which contains the status of each resource. </summary>
     public partial class ResourceOperationResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ResourceOperationResult"/>. </summary>
-        internal ResourceOperationResult()
+        /// <param name="totalResources"> The total number of resources operated on. </param>
+        /// <param name="resourcesStatuses"> The resource status of for each resource. </param>
+        internal ResourceOperationResult(int totalResources, IEnumerable<ResourceStatus> resourcesStatuses)
         {
+            TotalResources = totalResources;
+            ResourcesStatuses = resourcesStatuses.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="ResourceOperationResult"/>. </summary>
-        /// <param name="resourceId"> Unique identifier for the resource involved in the operation, eg ArmId. </param>
-        /// <param name="errorCode"> Resource level error code if it exists. </param>
-        /// <param name="errorDetails"> Resource level error details if they exist. </param>
-        /// <param name="operation"> Details of the operation performed on a resource. </param>
+        /// <param name="totalResources"> The total number of resources operated on. </param>
+        /// <param name="resourcesStatuses"> The resource status of for each resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResourceOperationResult(ResourceIdentifier resourceId, string errorCode, string errorDetails, ResourceOperationDetails operation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResourceOperationResult(int totalResources, IList<ResourceStatus> resourcesStatuses, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ResourceId = resourceId;
-            ErrorCode = errorCode;
-            ErrorDetails = errorDetails;
-            Operation = operation;
+            TotalResources = totalResources;
+            ResourcesStatuses = resourcesStatuses;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
-        /// <summary> Unique identifier for the resource involved in the operation, eg ArmId. </summary>
-        public ResourceIdentifier ResourceId { get; }
+        /// <summary> The total number of resources operated on. </summary>
+        public int TotalResources { get; }
 
-        /// <summary> Resource level error code if it exists. </summary>
-        public string ErrorCode { get; }
-
-        /// <summary> Resource level error details if they exist. </summary>
-        public string ErrorDetails { get; }
-
-        /// <summary> Details of the operation performed on a resource. </summary>
-        public ResourceOperationDetails Operation { get; }
+        /// <summary> The resource status of for each resource. </summary>
+        public IList<ResourceStatus> ResourcesStatuses { get; }
     }
 }

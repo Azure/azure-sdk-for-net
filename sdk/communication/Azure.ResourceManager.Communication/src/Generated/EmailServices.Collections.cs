@@ -318,19 +318,19 @@ namespace Azure.ResourceManager.Communication
             }
         }
 
-        internal partial class GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT : AsyncPageable<string>
+        internal partial class GetVerifiedExchangeOnlineDomainsAsyncCollectionResultOfT : AsyncPageable<string>
         {
             private readonly EmailServices _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVerifiedExchangeOnlineDomainsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EmailServices client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT(EmailServices client, Guid subscriptionId, RequestContext context, string diagnosticScope)
+            public GetVerifiedExchangeOnlineDomainsAsyncCollectionResultOfT(EmailServices client, Guid subscriptionId, RequestContext context, string diagnosticScope)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -338,10 +338,10 @@ namespace Azure.ResourceManager.Communication
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVerifiedExchangeOnlineDomainsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetVerifiedExchangeOnlineDomainsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -367,7 +367,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = _client.CreateGetVerifiedExchangeOnlineDomainsEmailServicesRequest(_subscriptionId, _context);
+                HttpMessage message = _client.CreateGetVerifiedExchangeOnlineDomainsRequest(_subscriptionId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -403,19 +403,19 @@ namespace Azure.ResourceManager.Communication
             }
         }
 
-        internal partial class GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT : Pageable<string>
+        internal partial class GetVerifiedExchangeOnlineDomainsCollectionResultOfT : Pageable<string>
         {
             private readonly EmailServices _client;
             private readonly Guid _subscriptionId;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetVerifiedExchangeOnlineDomainsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The EmailServices client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT(EmailServices client, Guid subscriptionId, RequestContext context, string diagnosticScope)
+            public GetVerifiedExchangeOnlineDomainsCollectionResultOfT(EmailServices client, Guid subscriptionId, RequestContext context, string diagnosticScope)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -423,10 +423,10 @@ namespace Azure.ResourceManager.Communication
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetVerifiedExchangeOnlineDomainsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetVerifiedExchangeOnlineDomainsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<string>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
@@ -443,7 +443,7 @@ namespace Azure.ResourceManager.Communication
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = _client.CreateGetVerifiedExchangeOnlineDomainsEmailServicesRequest(_subscriptionId, _context);
+                HttpMessage message = _client.CreateGetVerifiedExchangeOnlineDomainsRequest(_subscriptionId, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

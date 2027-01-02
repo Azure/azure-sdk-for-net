@@ -24,15 +24,15 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Initializes a new instance of <see cref="SuppressionListProperties"/>. </summary>
         /// <param name="listName"> The name of the suppression list. This value must match one of the valid sender usernames of the sending domain. </param>
-        /// <param name="lastUpdatedOn"> The date the resource was last updated. </param>
-        /// <param name="createdOn"> The date the resource was created. </param>
+        /// <param name="lastUpdatedTimeStamp"> The date the resource was last updated. </param>
+        /// <param name="createdTimeStamp"> The date the resource was created. </param>
         /// <param name="dataLocation"> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SuppressionListProperties(string listName, DateTimeOffset? lastUpdatedOn, DateTimeOffset? createdOn, string dataLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SuppressionListProperties(string listName, string lastUpdatedTimeStamp, string createdTimeStamp, string dataLocation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ListName = listName;
-            LastUpdatedOn = lastUpdatedOn;
-            CreatedOn = createdOn;
+            LastUpdatedTimeStamp = lastUpdatedTimeStamp;
+            CreatedTimeStamp = createdTimeStamp;
             DataLocation = dataLocation;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,11 +43,11 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> The date the resource was last updated. </summary>
         [WirePath("lastUpdatedTimeStamp")]
-        public DateTimeOffset? LastUpdatedOn { get; }
+        public string LastUpdatedTimeStamp { get; }
 
         /// <summary> The date the resource was created. </summary>
         [WirePath("createdTimeStamp")]
-        public DateTimeOffset? CreatedOn { get; }
+        public string CreatedTimeStamp { get; }
 
         /// <summary> The location where the SuppressionListAddress data is stored at rest. This value is inherited from the parent Domains resource. </summary>
         [WirePath("dataLocation")]

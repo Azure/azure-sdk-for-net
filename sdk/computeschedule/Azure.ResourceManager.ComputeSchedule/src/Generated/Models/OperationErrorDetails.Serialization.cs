@@ -88,10 +88,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 writer.WritePropertyName("timestamp"u8);
                 writer.WriteStringValue(Timestamp.Value, "O");
             }
-            if (Optional.IsDefined(ErrorDetailsTimestamp))
+            if (Optional.IsDefined(TimeStamp))
             {
                 writer.WritePropertyName("timeStamp"u8);
-                writer.WriteStringValue(ErrorDetailsTimestamp.Value, "O");
+                writer.WriteStringValue(TimeStamp.Value, "O");
             }
             if (Optional.IsDefined(AzureOperationName))
             {
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             string errorCode = default;
             string errorDetails = default;
             DateTimeOffset? timestamp = default;
-            DateTimeOffset? errorDetailsTimestamp = default;
+            DateTimeOffset? timeStamp = default;
             string azureOperationName = default;
             string crpOperationId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    errorDetailsTimestamp = prop.Value.GetDateTimeOffset("O");
+                    timeStamp = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("azureOperationName"u8))
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 errorCode,
                 errorDetails,
                 timestamp,
-                errorDetailsTimestamp,
+                timeStamp,
                 azureOperationName,
                 crpOperationId,
                 additionalBinaryDataProperties);

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
 {
     internal partial class BulkActions
     {
-        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<BulkActionData>
+        internal partial class GetByResourceGroupCollectionResultOfT : Pageable<LocationBasedLaunchBulkInstancesOperationData>
         {
             private readonly BulkActions _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<BulkActionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LocationBasedLaunchBulkInstancesOperationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
                     LaunchBulkInstancesOperationListResult result = LaunchBulkInstancesOperationListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<BulkActionData>.FromValues((IReadOnlyList<BulkActionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LocationBasedLaunchBulkInstancesOperationData>.FromValues((IReadOnlyList<LocationBasedLaunchBulkInstancesOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             }
         }
 
-        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<BulkActionData>
+        internal partial class GetByResourceGroupAsyncCollectionResultOfT : AsyncPageable<LocationBasedLaunchBulkInstancesOperationData>
         {
             private readonly BulkActions _client;
             private readonly Guid _subscriptionId;
@@ -120,7 +120,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<BulkActionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LocationBasedLaunchBulkInstancesOperationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BulkActionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LocationBasedLaunchBulkInstancesOperationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
                     LaunchBulkInstancesOperationListResult result = LaunchBulkInstancesOperationListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<BulkActionData>.FromValues((IReadOnlyList<BulkActionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LocationBasedLaunchBulkInstancesOperationData>.FromValues((IReadOnlyList<LocationBasedLaunchBulkInstancesOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             }
         }
 
-        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<BulkActionData>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<LocationBasedLaunchBulkInstancesOperationData>
         {
             private readonly BulkActions _client;
             private readonly Guid _subscriptionId;
@@ -205,7 +205,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<BulkActionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<LocationBasedLaunchBulkInstancesOperationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
                     LaunchBulkInstancesOperationListResult result = LaunchBulkInstancesOperationListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<BulkActionData>.FromValues((IReadOnlyList<BulkActionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LocationBasedLaunchBulkInstancesOperationData>.FromValues((IReadOnlyList<LocationBasedLaunchBulkInstancesOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -246,7 +246,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             }
         }
 
-        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<BulkActionData>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<LocationBasedLaunchBulkInstancesOperationData>
         {
             private readonly BulkActions _client;
             private readonly Guid _subscriptionId;
@@ -273,7 +273,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<BulkActionData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<LocationBasedLaunchBulkInstancesOperationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -281,7 +281,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BulkActionData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<LocationBasedLaunchBulkInstancesOperationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -294,7 +294,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
                     LaunchBulkInstancesOperationListResult result = LaunchBulkInstancesOperationListResult.FromResponse(response);
                     string nextPageString = result.NextLink;
                     nextPage = string.IsNullOrEmpty(nextPageString) ? null : new Uri(nextPageString, UriKind.RelativeOrAbsolute);
-                    yield return Page<BulkActionData>.FromValues((IReadOnlyList<BulkActionData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<LocationBasedLaunchBulkInstancesOperationData>.FromValues((IReadOnlyList<LocationBasedLaunchBulkInstancesOperationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             }
         }
 
-        internal partial class GetVirtualMachinesCollectionResultOfT : Pageable<BulkActionVirtualMachineResult>
+        internal partial class GetVirtualMachinesCollectionResultOfT : Pageable<VirtualMachine>
         {
             private readonly BulkActions _client;
             private readonly Guid _subscriptionId;
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetVirtualMachinesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<BulkActionVirtualMachineResult>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<VirtualMachine>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -382,7 +382,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
                     }
                     VirtualMachineListResult result = VirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<BulkActionVirtualMachineResult>.FromValues((IReadOnlyList<BulkActionVirtualMachineResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<VirtualMachine>.FromValues((IReadOnlyList<VirtualMachine>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -410,7 +410,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             }
         }
 
-        internal partial class GetVirtualMachinesAsyncCollectionResultOfT : AsyncPageable<BulkActionVirtualMachineResult>
+        internal partial class GetVirtualMachinesAsyncCollectionResultOfT : AsyncPageable<VirtualMachine>
         {
             private readonly BulkActions _client;
             private readonly Guid _subscriptionId;
@@ -449,7 +449,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetVirtualMachinesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<BulkActionVirtualMachineResult>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<VirtualMachine>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -457,7 +457,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BulkActionVirtualMachineResult>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<VirtualMachine>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -469,7 +469,7 @@ namespace Azure.ResourceManager.ComputeBulkActions
                     }
                     VirtualMachineListResult result = VirtualMachineListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<BulkActionVirtualMachineResult>.FromValues((IReadOnlyList<BulkActionVirtualMachineResult>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<VirtualMachine>.FromValues((IReadOnlyList<VirtualMachine>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

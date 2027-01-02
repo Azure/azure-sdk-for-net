@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Communication.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (EmailSuppressionListAddressData item in Value)
+            foreach (SuppressionListAddressResourceData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Communication.Models
             {
                 return null;
             }
-            IList<EmailSuppressionListAddressData> value = default;
+            IList<SuppressionListAddressResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<EmailSuppressionListAddressData> array = new List<EmailSuppressionListAddressData>();
+                    List<SuppressionListAddressResourceData> array = new List<SuppressionListAddressResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmailSuppressionListAddressData.DeserializeEmailSuppressionListAddressData(item, options));
+                        array.Add(SuppressionListAddressResourceData.DeserializeSuppressionListAddressResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Communication.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SuppressionListAddressResourceCollection(value ?? new ChangeTrackingList<EmailSuppressionListAddressData>(), nextLink, additionalBinaryDataProperties);
+            return new SuppressionListAddressResourceCollection(value ?? new ChangeTrackingList<SuppressionListAddressResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

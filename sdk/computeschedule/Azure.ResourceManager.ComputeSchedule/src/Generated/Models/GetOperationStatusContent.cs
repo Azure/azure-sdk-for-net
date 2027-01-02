@@ -28,17 +28,17 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             Argument.AssertNotNull(correlationId, nameof(correlationId));
 
             OperationIds = operationIds.ToList();
-            CorrelationId = correlationId;
+            Correlationid = correlationId;
         }
 
         /// <summary> Initializes a new instance of <see cref="GetOperationStatusContent"/>. </summary>
         /// <param name="operationIds"> The list of operation ids to get the status of. </param>
-        /// <param name="correlationId"> CorrelationId item. </param>
+        /// <param name="correlationid"> CorrelationId item. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GetOperationStatusContent(IList<string> operationIds, string correlationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GetOperationStatusContent(IList<string> operationIds, string correlationid, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             OperationIds = operationIds;
-            CorrelationId = correlationId;
+            Correlationid = correlationid;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -46,6 +46,6 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public IList<string> OperationIds { get; }
 
         /// <summary> CorrelationId item. </summary>
-        public string CorrelationId { get; }
+        public string Correlationid { get; }
     }
 }

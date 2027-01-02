@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <summary> Initializes a new instance of <see cref="ScheduledActionPatchProperties"/>. </summary>
         public ScheduledActionPatchProperties()
         {
-            NotificationSettings = new ChangeTrackingList<NotificationSettings>();
+            NotificationSettings = new ChangeTrackingList<NotificationProperties>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ScheduledActionPatchProperties"/>. </summary>
@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="notificationSettings"> The notification settings for the scheduled action. </param>
         /// <param name="disabled"> Tell if the scheduled action is disabled or not. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduledActionPatchProperties(ScheduledActionResourceType? resourceType, ScheduledActionType? actionType, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ScheduledActionsSchedule schedule, IList<NotificationSettings> notificationSettings, bool? disabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduledActionPatchProperties(ResourceType? resourceType, ActionType? actionType, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ScheduledActionsSchedule schedule, IList<NotificationProperties> notificationSettings, bool? disabled, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ResourceType = resourceType;
             ActionType = actionType;
@@ -45,10 +45,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> The type of resource the scheduled action is targeting. </summary>
-        public ScheduledActionResourceType? ResourceType { get; set; }
+        public ResourceType? ResourceType { get; set; }
 
         /// <summary> The action the scheduled action should perform in the resources. </summary>
-        public ScheduledActionType? ActionType { get; set; }
+        public ActionType? ActionType { get; set; }
 
         /// <summary> The time which the scheduled action is supposed to start running. </summary>
         public DateTimeOffset? StartsOn { get; set; }
@@ -60,7 +60,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public ScheduledActionsSchedule Schedule { get; set; }
 
         /// <summary> The notification settings for the scheduled action. </summary>
-        public IList<NotificationSettings> NotificationSettings { get; }
+        public IList<NotificationProperties> NotificationSettings { get; }
 
         /// <summary> Tell if the scheduled action is disabled or not. </summary>
         public bool? Disabled { get; set; }

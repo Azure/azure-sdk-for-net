@@ -26,16 +26,16 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="domain"> A class that represents a VerificationStatus record. </param>
         /// <param name="spf"> A class that represents a VerificationStatus record. </param>
         /// <param name="dkim"> A class that represents a VerificationStatus record. </param>
-        /// <param name="dkim2"> A class that represents a VerificationStatus record. </param>
+        /// <param name="dkiM2"> A class that represents a VerificationStatus record. </param>
         /// <param name="dmarc"> A class that represents a VerificationStatus record. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DomainPropertiesVerificationRecords(VerificationDnsRecord domain, VerificationDnsRecord spf, VerificationDnsRecord dkim, VerificationDnsRecord dkim2, VerificationDnsRecord dmarc, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DomainPropertiesVerificationRecords(VerificationDnsRecord domain, DnsRecord spf, DnsRecord dkim, DnsRecord dkiM2, DnsRecord dmarc, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Domain = domain;
-            Spf = spf;
-            Dkim = dkim;
-            Dkim2 = dkim2;
-            Dmarc = dmarc;
+            SPF = spf;
+            DKIM = dkim;
+            DKIM2 = dkiM2;
+            DMARC = dmarc;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -45,18 +45,18 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> A class that represents a VerificationStatus record. </summary>
         [WirePath("SPF")]
-        public VerificationDnsRecord Spf { get; }
+        public DnsRecord SPF { get; }
 
         /// <summary> A class that represents a VerificationStatus record. </summary>
         [WirePath("DKIM")]
-        public VerificationDnsRecord Dkim { get; }
+        public DnsRecord DKIM { get; }
 
         /// <summary> A class that represents a VerificationStatus record. </summary>
         [WirePath("DKIM2")]
-        public VerificationDnsRecord Dkim2 { get; }
+        public DnsRecord DKIM2 { get; }
 
         /// <summary> A class that represents a VerificationStatus record. </summary>
         [WirePath("DMARC")]
-        public VerificationDnsRecord Dmarc { get; }
+        public DnsRecord DMARC { get; }
     }
 }

@@ -16,84 +16,41 @@ namespace Microsoft.Extensions.Azure
     /// <summary> Extension methods to add clients to <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
     public static partial class CommunicationMessagesClientBuilderExtensions
     {
-        /// <summary> Registers a <see cref="NotificationMessagesClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="MessagesServiceClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
-        /// <param name="connectionString"></param>
-        public static IAzureClientBuilder<NotificationMessagesClient, CommunicationMessagesClientOptions> AddNotificationMessagesClient<TBuilder>(this TBuilder builder, string connectionString)
+        /// <param name="endpoint"> Service endpoint. </param>
+        /// <param name="credential"> A credential used to authenticate to the service. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> or <paramref name="credential"/> is null. </exception>
+        public static IAzureClientBuilder<MessagesServiceClient, MessagesServiceClientOptions> AddMessagesServiceClient<TBuilder>(this TBuilder builder, Uri endpoint, AzureKeyCredential credential)
             where TBuilder : IAzureClientFactoryBuilder
         {
-            return builder.RegisterClientFactory<NotificationMessagesClient, CommunicationMessagesClientOptions>(options => new NotificationMessagesClient(connectionString, options));
+            Argument.AssertNotNull(endpoint, nameof(endpoint));
+            Argument.AssertNotNull(credential, nameof(credential));
+
+            return builder.RegisterClientFactory<MessagesServiceClient, MessagesServiceClientOptions>(options => new MessagesServiceClient(endpoint, credential, options));
         }
 
-        /// <summary> Registers a <see cref="MessageTemplateClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
-        /// <param name="builder"> The builder to register with. </param>
-        /// <param name="connectionString"></param>
-        public static IAzureClientBuilder<MessageTemplateClient, CommunicationMessagesClientOptions> AddMessageTemplateClient<TBuilder>(this TBuilder builder, string connectionString)
-            where TBuilder : IAzureClientFactoryBuilder
-        {
-            return builder.RegisterClientFactory<MessageTemplateClient, CommunicationMessagesClientOptions>(options => new MessageTemplateClient(connectionString, options));
-        }
-
-        /// <summary> Registers a <see cref="ConversationAdministrationClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
-        /// <param name="builder"> The builder to register with. </param>
-        /// <param name="connectionString"></param>
-        public static IAzureClientBuilder<ConversationAdministrationClient, CommunicationMessagesClientOptions> AddConversationAdministrationClient<TBuilder>(this TBuilder builder, string connectionString)
-            where TBuilder : IAzureClientFactoryBuilder
-        {
-            return builder.RegisterClientFactory<ConversationAdministrationClient, CommunicationMessagesClientOptions>(options => new ConversationAdministrationClient(connectionString, options));
-        }
-
-        /// <summary> Registers a <see cref="ConversationAdministrationClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
-        /// <param name="builder"> The builder to register with. </param>
-        /// <param name="endpoint"></param>
-        /// <param name="credential"></param>
-        public static IAzureClientBuilder<ConversationAdministrationClient, CommunicationMessagesClientOptions> AddConversationAdministrationClient<TBuilder>(this TBuilder builder, Uri endpoint, AzureKeyCredential credential)
-            where TBuilder : IAzureClientFactoryBuilder
-        {
-            return builder.RegisterClientFactory<ConversationAdministrationClient, CommunicationMessagesClientOptions>(options => new ConversationAdministrationClient(endpoint, credential, options));
-        }
-
-        /// <summary> Registers a <see cref="ConversationAdministrationClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
-        /// <param name="builder"> The builder to register with. </param>
-        /// <param name="endpoint"></param>
-        public static IAzureClientBuilder<ConversationAdministrationClient, CommunicationMessagesClientOptions> AddConversationAdministrationClient<TBuilder>(this TBuilder builder, Uri endpoint)
-            where TBuilder : IAzureClientFactoryBuilderWithCredential
-        {
-            return builder.RegisterClientFactory<ConversationAdministrationClient, CommunicationMessagesClientOptions>((options, credential) => new ConversationAdministrationClient(endpoint, credential, options));
-        }
-
-        /// <summary> Registers a <see cref="ConversationAdministrationClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
-        /// <param name="builder"> The builder to register with. </param>
-        /// <param name="configuration"> The configuration to use for the client. </param>
-        [RequiresUnreferencedCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
-        [RequiresDynamicCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
-        public static IAzureClientBuilder<ConversationAdministrationClient, CommunicationMessagesClientOptions> AddConversationAdministrationClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
-            where TBuilder : IAzureClientFactoryBuilderWithConfiguration<TConfiguration>
-        {
-            return builder.RegisterClientFactory<ConversationAdministrationClient, CommunicationMessagesClientOptions>(configuration);
-        }
-
-        /// <summary> Registers a <see cref="ConversationThreadClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="MessagesServiceClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
         /// <param name="endpoint"> Service endpoint. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
-        public static IAzureClientBuilder<ConversationThreadClient, CommunicationMessagesClientOptions> AddConversationThreadClient<TBuilder>(this TBuilder builder, Uri endpoint)
+        public static IAzureClientBuilder<MessagesServiceClient, MessagesServiceClientOptions> AddMessagesServiceClient<TBuilder>(this TBuilder builder, Uri endpoint)
             where TBuilder : IAzureClientFactoryBuilderWithCredential
         {
             Argument.AssertNotNull(endpoint, nameof(endpoint));
 
-            return builder.RegisterClientFactory<ConversationThreadClient, CommunicationMessagesClientOptions>((options, credential) => new ConversationThreadClient(endpoint, credential, options));
+            return builder.RegisterClientFactory<MessagesServiceClient, MessagesServiceClientOptions>((options, credential) => new MessagesServiceClient(endpoint, credential, options));
         }
 
-        /// <summary> Registers a <see cref="ConversationThreadClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <summary> Registers a <see cref="MessagesServiceClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
         /// <param name="builder"> The builder to register with. </param>
         /// <param name="configuration"> The configuration to use for the client. </param>
         [RequiresUnreferencedCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
         [RequiresDynamicCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
-        public static IAzureClientBuilder<ConversationThreadClient, CommunicationMessagesClientOptions> AddConversationThreadClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
+        public static IAzureClientBuilder<MessagesServiceClient, MessagesServiceClientOptions> AddMessagesServiceClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
             where TBuilder : IAzureClientFactoryBuilderWithConfiguration<TConfiguration>
         {
-            return builder.RegisterClientFactory<ConversationThreadClient, CommunicationMessagesClientOptions>(configuration);
+            return builder.RegisterClientFactory<MessagesServiceClient, MessagesServiceClientOptions>(configuration);
         }
     }
 }

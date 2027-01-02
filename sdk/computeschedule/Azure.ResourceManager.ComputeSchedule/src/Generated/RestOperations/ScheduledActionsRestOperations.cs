@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.ComputeSchedule
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateSubmitVirtualMachineDeallocateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesSubmitDeallocateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -71,7 +71,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateSubmitVirtualMachineHibernateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesSubmitHibernateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateSubmitVirtualMachineStartRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesSubmitStartRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateExecuteVirtualMachineDeallocateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesExecuteDeallocateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateExecuteVirtualMachineHibernateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesExecuteHibernateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateExecuteVirtualMachineStartRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesExecuteStartRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateExecuteVirtualMachineCreateFlexOperationRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesExecuteCreateFlexRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateExecuteVirtualMachineCreateOperationRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesExecuteCreateRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -239,7 +239,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateExecuteVirtualMachineDeleteOperationRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesExecuteDeleteRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -263,7 +263,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateGetVirtualMachineOperationStatusRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesGetOperationStatusRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -287,7 +287,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateCancelVirtualMachineOperationsRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesCancelOperationsRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -311,7 +311,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateGetVirtualMachineOperationErrorsRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
+        internal HttpMessage CreateVirtualMachinesGetOperationErrorsRequest(Guid subscriptionId, AzureLocation locationparameter, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -496,7 +496,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateGetAttachedResourcesRequest(Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context)
+        internal HttpMessage CreateGetResourcesRequest(Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -517,7 +517,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             return message;
         }
 
-        internal HttpMessage CreateNextGetAttachedResourcesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context)
+        internal HttpMessage CreateNextGetResourcesRequest(Uri nextPage, Guid subscriptionId, string resourceGroupName, string scheduledActionName, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            WindowsVmGuestPatchMode? patchMode = default;
+            WindowsVMGuestPatchMode? patchMode = default;
             bool? enableHotpatching = default;
             WindowsPatchAssessmentMode? assessmentMode = default;
-            WindowsVmGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default;
+            WindowsVMGuestPatchAutomaticByPlatformSettings automaticByPlatformSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    patchMode = new WindowsVmGuestPatchMode(prop.Value.GetString());
+                    patchMode = new WindowsVMGuestPatchMode(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("enableHotpatching"u8))
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    automaticByPlatformSettings = WindowsVmGuestPatchAutomaticByPlatformSettings.DeserializeWindowsVmGuestPatchAutomaticByPlatformSettings(prop.Value, options);
+                    automaticByPlatformSettings = WindowsVMGuestPatchAutomaticByPlatformSettings.DeserializeWindowsVMGuestPatchAutomaticByPlatformSettings(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

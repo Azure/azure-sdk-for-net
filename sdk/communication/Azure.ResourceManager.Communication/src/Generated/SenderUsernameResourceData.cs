@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Communication
 
         /// <summary> Provisioning state of the resource. Unknown is the default state for Communication Services. </summary>
         [WirePath("properties.provisioningState")]
-        public CommunicationServiceProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

@@ -10,7 +10,8 @@ using System.Collections.Generic;
 
 namespace Azure.Communication.JobRouter
 {
-    internal partial class DeclineJobOfferResult
+    /// <summary> Response payload from declining a job. </summary>
+    public partial class DeclineJobOfferResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

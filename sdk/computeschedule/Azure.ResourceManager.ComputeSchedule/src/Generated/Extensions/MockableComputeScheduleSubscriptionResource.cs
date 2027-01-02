@@ -123,11 +123,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DeallocateResourceOperationResult>> SubmitVirtualMachineDeallocateAsync(AzureLocation locationparameter, SubmitDeallocateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DeallocateResourceOperationResult>> VirtualMachinesSubmitDeallocateAsync(AzureLocation locationparameter, SubmitDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.SubmitVirtualMachineDeallocate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesSubmitDeallocate");
             scope.Start();
             try
             {
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateSubmitVirtualMachineDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitDeallocateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesSubmitDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitDeallocateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DeallocateResourceOperationResult> response = Response.FromValue(DeallocateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -172,11 +172,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DeallocateResourceOperationResult> SubmitVirtualMachineDeallocate(AzureLocation locationparameter, SubmitDeallocateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<DeallocateResourceOperationResult> VirtualMachinesSubmitDeallocate(AzureLocation locationparameter, SubmitDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.SubmitVirtualMachineDeallocate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesSubmitDeallocate");
             scope.Start();
             try
             {
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateSubmitVirtualMachineDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitDeallocateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesSubmitDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitDeallocateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DeallocateResourceOperationResult> response = Response.FromValue(DeallocateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -221,11 +221,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<HibernateResourceOperationResult>> SubmitVirtualMachineHibernateAsync(AzureLocation locationparameter, SubmitHibernateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HibernateResourceOperationResult>> VirtualMachinesSubmitHibernateAsync(AzureLocation locationparameter, SubmitHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.SubmitVirtualMachineHibernate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesSubmitHibernate");
             scope.Start();
             try
             {
@@ -233,7 +233,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateSubmitVirtualMachineHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitHibernateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesSubmitHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitHibernateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<HibernateResourceOperationResult> response = Response.FromValue(HibernateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -270,11 +270,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<HibernateResourceOperationResult> SubmitVirtualMachineHibernate(AzureLocation locationparameter, SubmitHibernateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<HibernateResourceOperationResult> VirtualMachinesSubmitHibernate(AzureLocation locationparameter, SubmitHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.SubmitVirtualMachineHibernate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesSubmitHibernate");
             scope.Start();
             try
             {
@@ -282,7 +282,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateSubmitVirtualMachineHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitHibernateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesSubmitHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitHibernateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<HibernateResourceOperationResult> response = Response.FromValue(HibernateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -319,11 +319,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<StartResourceOperationResult>> SubmitVirtualMachineStartAsync(AzureLocation locationparameter, SubmitStartContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StartResourceOperationResult>> VirtualMachinesSubmitStartAsync(AzureLocation locationparameter, SubmitStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.SubmitVirtualMachineStart");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesSubmitStart");
             scope.Start();
             try
             {
@@ -331,7 +331,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateSubmitVirtualMachineStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitStartContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesSubmitStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitStartContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<StartResourceOperationResult> response = Response.FromValue(StartResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -368,11 +368,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<StartResourceOperationResult> SubmitVirtualMachineStart(AzureLocation locationparameter, SubmitStartContent content, CancellationToken cancellationToken = default)
+        public virtual Response<StartResourceOperationResult> VirtualMachinesSubmitStart(AzureLocation locationparameter, SubmitStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.SubmitVirtualMachineStart");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesSubmitStart");
             scope.Start();
             try
             {
@@ -380,7 +380,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateSubmitVirtualMachineStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitStartContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesSubmitStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, SubmitStartContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<StartResourceOperationResult> response = Response.FromValue(StartResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -417,11 +417,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DeallocateResourceOperationResult>> ExecuteVirtualMachineDeallocateAsync(AzureLocation locationparameter, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DeallocateResourceOperationResult>> VirtualMachinesExecuteDeallocateAsync(AzureLocation locationparameter, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineDeallocate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteDeallocate");
             scope.Start();
             try
             {
@@ -429,7 +429,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeallocateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeallocateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DeallocateResourceOperationResult> response = Response.FromValue(DeallocateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -466,11 +466,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DeallocateResourceOperationResult> ExecuteVirtualMachineDeallocate(AzureLocation locationparameter, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<DeallocateResourceOperationResult> VirtualMachinesExecuteDeallocate(AzureLocation locationparameter, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineDeallocate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteDeallocate");
             scope.Start();
             try
             {
@@ -478,7 +478,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeallocateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteDeallocateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeallocateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DeallocateResourceOperationResult> response = Response.FromValue(DeallocateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -515,11 +515,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<HibernateResourceOperationResult>> ExecuteVirtualMachineHibernateAsync(AzureLocation locationparameter, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HibernateResourceOperationResult>> VirtualMachinesExecuteHibernateAsync(AzureLocation locationparameter, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineHibernate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteHibernate");
             scope.Start();
             try
             {
@@ -527,7 +527,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteHibernateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteHibernateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<HibernateResourceOperationResult> response = Response.FromValue(HibernateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -564,11 +564,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<HibernateResourceOperationResult> ExecuteVirtualMachineHibernate(AzureLocation locationparameter, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<HibernateResourceOperationResult> VirtualMachinesExecuteHibernate(AzureLocation locationparameter, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineHibernate");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteHibernate");
             scope.Start();
             try
             {
@@ -576,7 +576,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteHibernateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteHibernateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteHibernateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<HibernateResourceOperationResult> response = Response.FromValue(HibernateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -613,11 +613,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<StartResourceOperationResult>> ExecuteVirtualMachineStartAsync(AzureLocation locationparameter, ExecuteStartContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StartResourceOperationResult>> VirtualMachinesExecuteStartAsync(AzureLocation locationparameter, ExecuteStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineStart");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteStart");
             scope.Start();
             try
             {
@@ -625,7 +625,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteStartContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteStartContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<StartResourceOperationResult> response = Response.FromValue(StartResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -662,11 +662,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<StartResourceOperationResult> ExecuteVirtualMachineStart(AzureLocation locationparameter, ExecuteStartContent content, CancellationToken cancellationToken = default)
+        public virtual Response<StartResourceOperationResult> VirtualMachinesExecuteStart(AzureLocation locationparameter, ExecuteStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineStart");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteStart");
             scope.Start();
             try
             {
@@ -674,7 +674,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteStartContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteStartRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteStartContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<StartResourceOperationResult> response = Response.FromValue(StartResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -711,11 +711,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<ScheduledActionCreateFlexResult>> ExecuteVirtualMachineCreateFlexOperationAsync(AzureLocation locationparameter, ExecuteCreateFlexContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CreateFlexResourceOperationResult>> VirtualMachinesExecuteCreateFlexAsync(AzureLocation locationparameter, ExecuteCreateFlexContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineCreateFlexOperation");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteCreateFlex");
             scope.Start();
             try
             {
@@ -723,9 +723,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineCreateFlexOperationRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateFlexContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteCreateFlexRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateFlexContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<ScheduledActionCreateFlexResult> response = Response.FromValue(ScheduledActionCreateFlexResult.FromResponse(result), result);
+                Response<CreateFlexResourceOperationResult> response = Response.FromValue(CreateFlexResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -760,11 +760,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<ScheduledActionCreateFlexResult> ExecuteVirtualMachineCreateFlexOperation(AzureLocation locationparameter, ExecuteCreateFlexContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CreateFlexResourceOperationResult> VirtualMachinesExecuteCreateFlex(AzureLocation locationparameter, ExecuteCreateFlexContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineCreateFlexOperation");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteCreateFlex");
             scope.Start();
             try
             {
@@ -772,9 +772,9 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineCreateFlexOperationRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateFlexContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteCreateFlexRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateFlexContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<ScheduledActionCreateFlexResult> response = Response.FromValue(ScheduledActionCreateFlexResult.FromResponse(result), result);
+                Response<CreateFlexResourceOperationResult> response = Response.FromValue(CreateFlexResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -809,11 +809,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CreateResourceOperationResult>> ExecuteVirtualMachineCreateOperationAsync(AzureLocation locationparameter, ExecuteCreateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CreateResourceOperationResult>> VirtualMachinesExecuteCreateAsync(AzureLocation locationparameter, ExecuteCreateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineCreateOperation");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteCreate");
             scope.Start();
             try
             {
@@ -821,7 +821,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineCreateOperationRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteCreateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CreateResourceOperationResult> response = Response.FromValue(CreateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -858,11 +858,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CreateResourceOperationResult> ExecuteVirtualMachineCreateOperation(AzureLocation locationparameter, ExecuteCreateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CreateResourceOperationResult> VirtualMachinesExecuteCreate(AzureLocation locationparameter, ExecuteCreateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineCreateOperation");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteCreate");
             scope.Start();
             try
             {
@@ -870,7 +870,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineCreateOperationRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteCreateRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteCreateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CreateResourceOperationResult> response = Response.FromValue(CreateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -907,11 +907,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DeleteResourceOperationResult>> ExecuteVirtualMachineDeleteOperationAsync(AzureLocation locationparameter, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DeleteResourceOperationResult>> VirtualMachinesExecuteDeleteAsync(AzureLocation locationparameter, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineDeleteOperation");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteDelete");
             scope.Start();
             try
             {
@@ -919,7 +919,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineDeleteOperationRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeleteContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteDeleteRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeleteContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<DeleteResourceOperationResult> response = Response.FromValue(DeleteResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -956,11 +956,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DeleteResourceOperationResult> ExecuteVirtualMachineDeleteOperation(AzureLocation locationparameter, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
+        public virtual Response<DeleteResourceOperationResult> VirtualMachinesExecuteDelete(AzureLocation locationparameter, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.ExecuteVirtualMachineDeleteOperation");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesExecuteDelete");
             scope.Start();
             try
             {
@@ -968,7 +968,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateExecuteVirtualMachineDeleteOperationRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeleteContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesExecuteDeleteRequest(Guid.Parse(Id.SubscriptionId), locationparameter, ExecuteDeleteContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<DeleteResourceOperationResult> response = Response.FromValue(DeleteResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -1005,11 +1005,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<GetOperationStatusResult>> GetVirtualMachineOperationStatusAsync(AzureLocation locationparameter, GetOperationStatusContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GetOperationStatusResult>> VirtualMachinesGetOperationStatusAsync(AzureLocation locationparameter, GetOperationStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.GetVirtualMachineOperationStatus");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesGetOperationStatus");
             scope.Start();
             try
             {
@@ -1017,7 +1017,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateGetVirtualMachineOperationStatusRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationStatusContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationStatusContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<GetOperationStatusResult> response = Response.FromValue(GetOperationStatusResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -1054,11 +1054,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<GetOperationStatusResult> GetVirtualMachineOperationStatus(AzureLocation locationparameter, GetOperationStatusContent content, CancellationToken cancellationToken = default)
+        public virtual Response<GetOperationStatusResult> VirtualMachinesGetOperationStatus(AzureLocation locationparameter, GetOperationStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.GetVirtualMachineOperationStatus");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesGetOperationStatus");
             scope.Start();
             try
             {
@@ -1066,7 +1066,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateGetVirtualMachineOperationStatusRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationStatusContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationStatusContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<GetOperationStatusResult> response = Response.FromValue(GetOperationStatusResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -1103,11 +1103,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CancelOperationsResult>> CancelVirtualMachineOperationsAsync(AzureLocation locationparameter, CancelOperationsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CancelOperationsResult>> VirtualMachinesCancelOperationsAsync(AzureLocation locationparameter, CancelOperationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.CancelVirtualMachineOperations");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesCancelOperations");
             scope.Start();
             try
             {
@@ -1115,7 +1115,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateCancelVirtualMachineOperationsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, CancelOperationsContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesCancelOperationsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, CancelOperationsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CancelOperationsResult> response = Response.FromValue(CancelOperationsResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -1152,11 +1152,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CancelOperationsResult> CancelVirtualMachineOperations(AzureLocation locationparameter, CancelOperationsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CancelOperationsResult> VirtualMachinesCancelOperations(AzureLocation locationparameter, CancelOperationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.CancelVirtualMachineOperations");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesCancelOperations");
             scope.Start();
             try
             {
@@ -1164,7 +1164,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateCancelVirtualMachineOperationsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, CancelOperationsContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesCancelOperationsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, CancelOperationsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CancelOperationsResult> response = Response.FromValue(CancelOperationsResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -1201,11 +1201,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<GetOperationErrorsResult>> GetVirtualMachineOperationErrorsAsync(AzureLocation locationparameter, GetOperationErrorsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GetOperationErrorsResult>> VirtualMachinesGetOperationErrorsAsync(AzureLocation locationparameter, GetOperationErrorsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.GetVirtualMachineOperationErrors");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesGetOperationErrors");
             scope.Start();
             try
             {
@@ -1213,7 +1213,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateGetVirtualMachineOperationErrorsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationErrorsContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesGetOperationErrorsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationErrorsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<GetOperationErrorsResult> response = Response.FromValue(GetOperationErrorsResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -1250,11 +1250,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<GetOperationErrorsResult> GetVirtualMachineOperationErrors(AzureLocation locationparameter, GetOperationErrorsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<GetOperationErrorsResult> VirtualMachinesGetOperationErrors(AzureLocation locationparameter, GetOperationErrorsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.GetVirtualMachineOperationErrors");
+            using DiagnosticScope scope = ScheduledActionsClientDiagnostics.CreateScope("MockableComputeScheduleSubscriptionResource.VirtualMachinesGetOperationErrors");
             scope.Start();
             try
             {
@@ -1262,7 +1262,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateGetVirtualMachineOperationErrorsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationErrorsContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateVirtualMachinesGetOperationErrorsRequest(Guid.Parse(Id.SubscriptionId), locationparameter, GetOperationErrorsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<GetOperationErrorsResult> response = Response.FromValue(GetOperationErrorsResult.FromResponse(result), result);
                 if (response.Value == null)

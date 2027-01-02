@@ -19,19 +19,19 @@ namespace Azure.ResourceManager.ComputeSchedule
 {
     internal partial class ScheduledActionExtension
     {
-        internal partial class GetAssociatedScheduledActionsCollectionResultOfT : Pageable<ScheduledActionResources>
+        internal partial class GetByVmsCollectionResultOfT : Pageable<ScheduledActionResources>
         {
             private readonly ScheduledActionExtension _client;
             private readonly string _resourceUri;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAssociatedScheduledActionsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByVmsCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ScheduledActionExtension client used to send requests. </param>
             /// <param name="resourceUri"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssociatedScheduledActionsCollectionResultOfT(ScheduledActionExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByVmsCollectionResultOfT(ScheduledActionExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _resourceUri = resourceUri;
@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.ComputeSchedule
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAssociatedScheduledActionsCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByVmsCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAssociatedScheduledActionsCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByVmsCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ScheduledActionResources>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -68,7 +68,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssociatedScheduledActionsRequest(nextLink, _resourceUri, _context) : _client.CreateGetAssociatedScheduledActionsRequest(_resourceUri, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByVmsRequest(nextLink, _resourceUri, _context) : _client.CreateGetByVmsRequest(_resourceUri, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -83,19 +83,19 @@ namespace Azure.ResourceManager.ComputeSchedule
             }
         }
 
-        internal partial class GetAssociatedScheduledActionsAsyncCollectionResultOfT : AsyncPageable<ScheduledActionResources>
+        internal partial class GetByVmsAsyncCollectionResultOfT : AsyncPageable<ScheduledActionResources>
         {
             private readonly ScheduledActionExtension _client;
             private readonly string _resourceUri;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAssociatedScheduledActionsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetByVmsAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ScheduledActionExtension client used to send requests. </param>
             /// <param name="resourceUri"> The fully qualified Azure Resource manager identifier of the resource. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAssociatedScheduledActionsAsyncCollectionResultOfT(ScheduledActionExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetByVmsAsyncCollectionResultOfT(ScheduledActionExtension client, string resourceUri, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _resourceUri = resourceUri;
@@ -103,10 +103,10 @@ namespace Azure.ResourceManager.ComputeSchedule
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAssociatedScheduledActionsAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetByVmsAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAssociatedScheduledActionsAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetByVmsAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ScheduledActionResources>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -141,7 +141,7 @@ namespace Azure.ResourceManager.ComputeSchedule
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAssociatedScheduledActionsRequest(nextLink, _resourceUri, _context) : _client.CreateGetAssociatedScheduledActionsRequest(_resourceUri, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetByVmsRequest(nextLink, _resourceUri, _context) : _client.CreateGetByVmsRequest(_resourceUri, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

@@ -9,14 +9,19 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
+using Azure;
 using Azure.ResourceManager.ComputeSchedule;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
 {
-    /// <summary> High level response from an operation on a resource. </summary>
+    /// <summary> The response from scheduled action resource requests, which contains the status of each resource. </summary>
     public partial class ResourceOperationResult : IJsonModel<ResourceOperationResult>
     {
+        /// <summary> Initializes a new instance of <see cref="ResourceOperationResult"/> for deserialization. </summary>
+        internal ResourceOperationResult()
+        {
+        }
+
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         protected virtual ResourceOperationResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
@@ -57,6 +62,13 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="options"> The client options for reading and writing models. </param>
         string IPersistableModel<ResourceOperationResult>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
+        /// <param name="response"> The <see cref="Response"/> to deserialize the <see cref="ResourceOperationResult"/> from. </param>
+        internal static ResourceOperationResult FromResponse(Response response)
+        {
+            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);
+            return DeserializeResourceOperationResult(document.RootElement, ModelSerializationExtensions.WireOptions);
+        }
+
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
         void IJsonModel<ResourceOperationResult>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
@@ -75,26 +87,15 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 throw new FormatException($"The model {nameof(ResourceOperationResult)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(ResourceId))
+            writer.WritePropertyName("totalResources"u8);
+            writer.WriteNumberValue(TotalResources);
+            writer.WritePropertyName("resourcesStatuses"u8);
+            writer.WriteStartArray();
+            foreach (ResourceStatus item in ResourcesStatuses)
             {
-                writer.WritePropertyName("resourceId"u8);
-                writer.WriteStringValue(ResourceId);
+                writer.WriteObjectValue(item, options);
             }
-            if (Optional.IsDefined(ErrorCode))
-            {
-                writer.WritePropertyName("errorCode"u8);
-                writer.WriteStringValue(ErrorCode);
-            }
-            if (Optional.IsDefined(ErrorDetails))
-            {
-                writer.WritePropertyName("errorDetails"u8);
-                writer.WriteStringValue(ErrorDetails);
-            }
-            if (Optional.IsDefined(Operation))
-            {
-                writer.WritePropertyName("operation"u8);
-                writer.WriteObjectValue(Operation, options);
-            }
+            writer.WriteEndArray();
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -137,39 +138,24 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            ResourceIdentifier resourceId = default;
-            string errorCode = default;
-            string errorDetails = default;
-            ResourceOperationDetails operation = default;
+            int totalResources = default;
+            IList<ResourceStatus> resourcesStatuses = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("resourceId"u8))
+                if (prop.NameEquals("totalResources"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
+                    totalResources = prop.Value.GetInt32();
+                    continue;
+                }
+                if (prop.NameEquals("resourcesStatuses"u8))
+                {
+                    List<ResourceStatus> array = new List<ResourceStatus>();
+                    foreach (var item in prop.Value.EnumerateArray())
                     {
-                        continue;
+                        array.Add(ResourceStatus.DeserializeResourceStatus(item, options));
                     }
-                    resourceId = new ResourceIdentifier(prop.Value.GetString());
-                    continue;
-                }
-                if (prop.NameEquals("errorCode"u8))
-                {
-                    errorCode = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("errorDetails"u8))
-                {
-                    errorDetails = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("operation"u8))
-                {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    operation = ResourceOperationDetails.DeserializeResourceOperationDetails(prop.Value, options);
+                    resourcesStatuses = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -177,7 +163,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResourceOperationResult(resourceId, errorCode, errorDetails, operation, additionalBinaryDataProperties);
+            return new ResourceOperationResult(totalResources, resourcesStatuses ?? new ChangeTrackingList<ResourceStatus>(), additionalBinaryDataProperties);
         }
     }
 }

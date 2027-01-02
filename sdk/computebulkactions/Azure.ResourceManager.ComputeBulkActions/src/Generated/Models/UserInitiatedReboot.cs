@@ -22,15 +22,15 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="UserInitiatedReboot"/>. </summary>
-        /// <param name="isRebootAutomaticallyApproved"> Specifies Reboot Scheduled Event related configurations. </param>
+        /// <param name="automaticallyApprove"> Specifies Reboot Scheduled Event related configurations. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UserInitiatedReboot(bool? isRebootAutomaticallyApproved, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal UserInitiatedReboot(bool? automaticallyApprove, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsRebootAutomaticallyApproved = isRebootAutomaticallyApproved;
+            AutomaticallyApprove = automaticallyApprove;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies Reboot Scheduled Event related configurations. </summary>
-        public bool? IsRebootAutomaticallyApproved { get; set; }
+        public bool? AutomaticallyApprove { get; set; }
     }
 }

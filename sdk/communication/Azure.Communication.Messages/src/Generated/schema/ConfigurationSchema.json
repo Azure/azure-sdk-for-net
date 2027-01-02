@@ -4,83 +4,20 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "NotificationMessagesClient": {
+        "MessagesServiceClient": {
           "type": "object",
-          "description": "Configuration for NotificationMessagesClient.",
+          "description": "Configuration for MessagesServiceClient.",
           "properties": {
             "Endpoint": {
               "type": "string",
               "format": "uri",
               "description": "Gets or sets the Endpoint."
             },
-            "ConnectionString": {
-              "type": "string"
-            },
             "Credential": {
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/communicationMessagesClientOptions"
-            }
-          }
-        },
-        "MessageTemplateClient": {
-          "type": "object",
-          "description": "Configuration for MessageTemplateClient.",
-          "properties": {
-            "Endpoint": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the Endpoint."
-            },
-            "ConnectionString": {
-              "type": "string"
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/communicationMessagesClientOptions"
-            }
-          }
-        },
-        "ConversationAdministrationClient": {
-          "type": "object",
-          "description": "Configuration for ConversationAdministrationClient.",
-          "properties": {
-            "Endpoint": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the Endpoint."
-            },
-            "ConnectionString": {
-              "type": "string"
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/communicationMessagesClientOptions"
-            }
-          }
-        },
-        "ConversationThreadClient": {
-          "type": "object",
-          "description": "Configuration for ConversationThreadClient.",
-          "properties": {
-            "Endpoint": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the Endpoint."
-            },
-            "CommunicationTokenCredential": {
-              "type": "object"
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/communicationMessagesClientOptions"
+              "$ref": "#/definitions/messagesServiceClientOptions"
             }
           }
         }
@@ -92,7 +29,7 @@
     }
   },
   "definitions": {
-    "communicationMessagesClientOptions": {
+    "messagesServiceClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"

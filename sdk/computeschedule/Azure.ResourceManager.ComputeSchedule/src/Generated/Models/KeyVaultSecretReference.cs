@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using Azure.ResourceManager.ComputeSchedule;
-using Azure.ResourceManager.Resources.Models;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
 {
@@ -20,22 +19,19 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
 
         /// <summary> Initializes a new instance of <see cref="KeyVaultSecretReference"/>. </summary>
         /// <param name="secretUri"> The URL referencing a secret in a Key Vault. </param>
-        /// <param name="sourceVault"> The relative URL of the Key Vault containing the secret. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="secretUri"/> or <paramref name="sourceVault"/> is null. </exception>
-        public KeyVaultSecretReference(Uri secretUri, WritableSubResource sourceVault)
+        /// <exception cref="ArgumentNullException"> <paramref name="secretUri"/> is null. </exception>
+        public KeyVaultSecretReference(string secretUri)
         {
             Argument.AssertNotNull(secretUri, nameof(secretUri));
-            Argument.AssertNotNull(sourceVault, nameof(sourceVault));
 
             SecretUri = secretUri;
-            SourceVault = sourceVault;
         }
 
         /// <summary> Initializes a new instance of <see cref="KeyVaultSecretReference"/>. </summary>
         /// <param name="secretUri"> The URL referencing a secret in a Key Vault. </param>
         /// <param name="sourceVault"> The relative URL of the Key Vault containing the secret. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KeyVaultSecretReference(Uri secretUri, WritableSubResource sourceVault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KeyVaultSecretReference(string secretUri, SubResource sourceVault, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             SecretUri = secretUri;
             SourceVault = sourceVault;
@@ -43,9 +39,18 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         }
 
         /// <summary> The URL referencing a secret in a Key Vault. </summary>
-        public Uri SecretUri { get; }
+        public string SecretUri { get; }
 
         /// <summary> The relative URL of the Key Vault containing the secret. </summary>
-        public WritableSubResource SourceVault { get; }
+        internal SubResource SourceVault { get; }
+
+        /// <summary> The ID of the sub-resource. </summary>
+        public string SourceVaultId
+        {
+            get
+            {
+                return SourceVault.Id;
+            }
+        }
     }
 }

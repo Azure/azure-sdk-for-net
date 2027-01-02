@@ -29,16 +29,16 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="errorCode"> The error code of the operation. </param>
         /// <param name="errorDetails"> The error details of the operation. </param>
         /// <param name="timestamp"> The timestamp of the error occurence. </param>
-        /// <param name="errorDetailsTimestamp"> The timestamp of the error occurence. </param>
+        /// <param name="timeStamp"> The timestamp of the error occurence. </param>
         /// <param name="azureOperationName"> The compute operationid of the Start/Deallocate/Hibernate request. </param>
         /// <param name="crpOperationId"> The compute operationid of the Start/Deallocate/Hibernate request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OperationErrorDetails(string errorCode, string errorDetails, DateTimeOffset? timestamp, DateTimeOffset? errorDetailsTimestamp, string azureOperationName, string crpOperationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OperationErrorDetails(string errorCode, string errorDetails, DateTimeOffset? timestamp, DateTimeOffset? timeStamp, string azureOperationName, string crpOperationId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ErrorCode = errorCode;
             ErrorDetails = errorDetails;
             Timestamp = timestamp;
-            ErrorDetailsTimestamp = errorDetailsTimestamp;
+            TimeStamp = timeStamp;
             AzureOperationName = azureOperationName;
             CrpOperationId = crpOperationId;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -54,7 +54,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public DateTimeOffset? Timestamp { get; }
 
         /// <summary> The timestamp of the error occurence. </summary>
-        public DateTimeOffset? ErrorDetailsTimestamp { get; }
+        public DateTimeOffset? TimeStamp { get; }
 
         /// <summary> The compute operationid of the Start/Deallocate/Hibernate request. </summary>
         public string AzureOperationName { get; }

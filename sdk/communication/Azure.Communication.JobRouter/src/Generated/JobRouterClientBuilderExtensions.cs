@@ -5,6 +5,8 @@
 
 #nullable disable
 
+using System;
+using System.Diagnostics.CodeAnalysis;
 using Azure.Core.Extensions;
 
 namespace Azure.Communication.JobRouter
@@ -12,5 +14,27 @@ namespace Azure.Communication.JobRouter
     /// <summary> Extension methods to add clients to <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
     public static partial class JobRouterClientBuilderExtensions
     {
+        /// <summary> Registers a <see cref="AzureCommunicationRoutingServiceClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <param name="builder"> The builder to register with. </param>
+        /// <param name="endpoint"> Service endpoint. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="endpoint"/> is null. </exception>
+        public static IAzureClientBuilder<AzureCommunicationRoutingServiceClient, AzureCommunicationRoutingServiceClientOptions> AddAzureCommunicationRoutingServiceClient<TBuilder>(this TBuilder builder, Uri endpoint)
+            where TBuilder : IAzureClientFactoryBuilderWithCredential
+        {
+            Argument.AssertNotNull(endpoint, nameof(endpoint));
+
+            return builder.RegisterClientFactory<AzureCommunicationRoutingServiceClient, AzureCommunicationRoutingServiceClientOptions>((options, credential) => new AzureCommunicationRoutingServiceClient(endpoint, credential, options));
+        }
+
+        /// <summary> Registers a <see cref="AzureCommunicationRoutingServiceClient"/> client with the specified <see cref="IAzureClientBuilder{TClient,TOptions}"/>. </summary>
+        /// <param name="builder"> The builder to register with. </param>
+        /// <param name="configuration"> The configuration to use for the client. </param>
+        [RequiresUnreferencedCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
+        [RequiresDynamicCode("Requires unreferenced code until we opt into EnableConfigurationBindingGenerator.")]
+        public static IAzureClientBuilder<AzureCommunicationRoutingServiceClient, AzureCommunicationRoutingServiceClientOptions> AddAzureCommunicationRoutingServiceClient<TBuilder, TConfiguration>(this TBuilder builder, TConfiguration configuration)
+            where TBuilder : IAzureClientFactoryBuilderWithConfiguration<TConfiguration>
+        {
+            return builder.RegisterClientFactory<AzureCommunicationRoutingServiceClient, AzureCommunicationRoutingServiceClientOptions>(configuration);
+        }
     }
 }

@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (ScheduledActionResourceDetails item in Value)
+            foreach (ScheduledActionResource item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            IList<ScheduledActionResourceDetails> value = default;
+            IList<ScheduledActionResource> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<ScheduledActionResourceDetails> array = new List<ScheduledActionResourceDetails>();
+                    List<ScheduledActionResource> array = new List<ScheduledActionResource>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ScheduledActionResourceDetails.DeserializeScheduledActionResourceDetails(item, options));
+                        array.Add(ScheduledActionResource.DeserializeScheduledActionResource(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ResourceListResult(value ?? new ChangeTrackingList<ScheduledActionResourceDetails>(), nextLink, additionalBinaryDataProperties);
+            return new ResourceListResult(value ?? new ChangeTrackingList<ScheduledActionResource>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

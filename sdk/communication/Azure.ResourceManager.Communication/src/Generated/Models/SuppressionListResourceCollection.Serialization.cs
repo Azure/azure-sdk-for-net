@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.Communication.Models
             }
             writer.WritePropertyName("value"u8);
             writer.WriteStartArray();
-            foreach (EmailSuppressionListData item in Value)
+            foreach (SuppressionListResourceData item in Value)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.Communication.Models
             {
                 return null;
             }
-            IList<EmailSuppressionListData> value = default;
+            IList<SuppressionListResourceData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<EmailSuppressionListData> array = new List<EmailSuppressionListData>();
+                    List<SuppressionListResourceData> array = new List<SuppressionListResourceData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EmailSuppressionListData.DeserializeEmailSuppressionListData(item, options));
+                        array.Add(SuppressionListResourceData.DeserializeSuppressionListResourceData(item, options));
                     }
                     value = array;
                     continue;
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.Communication.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SuppressionListResourceCollection(value ?? new ChangeTrackingList<EmailSuppressionListData>(), nextLink, additionalBinaryDataProperties);
+            return new SuppressionListResourceCollection(value ?? new ChangeTrackingList<SuppressionListResourceData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

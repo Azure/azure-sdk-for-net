@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 throw new FormatException($"The model {nameof(UserInitiatedReboot)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsRebootAutomaticallyApproved))
+            if (Optional.IsDefined(AutomaticallyApprove))
             {
                 writer.WritePropertyName("automaticallyApprove"u8);
-                writer.WriteBooleanValue(IsRebootAutomaticallyApproved.Value);
+                writer.WriteBooleanValue(AutomaticallyApprove.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            bool? isRebootAutomaticallyApproved = default;
+            bool? automaticallyApprove = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    isRebootAutomaticallyApproved = prop.Value.GetBoolean();
+                    automaticallyApprove = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UserInitiatedReboot(isRebootAutomaticallyApproved, additionalBinaryDataProperties);
+            return new UserInitiatedReboot(automaticallyApprove, additionalBinaryDataProperties);
         }
     }
 }

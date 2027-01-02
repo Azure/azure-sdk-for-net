@@ -74,10 +74,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 throw new FormatException($"The model {nameof(UserInitiatedRedeploy)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsAutomaticallyApprovedForRedeploy))
+            if (Optional.IsDefined(AutomaticallyApprove))
             {
                 writer.WritePropertyName("automaticallyApprove"u8);
-                writer.WriteBooleanValue(IsAutomaticallyApprovedForRedeploy.Value);
+                writer.WriteBooleanValue(AutomaticallyApprove.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            bool? isAutomaticallyApprovedForRedeploy = default;
+            bool? automaticallyApprove = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isAutomaticallyApprovedForRedeploy = prop.Value.GetBoolean();
+                    automaticallyApprove = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UserInitiatedRedeploy(isAutomaticallyApprovedForRedeploy, additionalBinaryDataProperties);
+            return new UserInitiatedRedeploy(automaticallyApprove, additionalBinaryDataProperties);
         }
     }
 }

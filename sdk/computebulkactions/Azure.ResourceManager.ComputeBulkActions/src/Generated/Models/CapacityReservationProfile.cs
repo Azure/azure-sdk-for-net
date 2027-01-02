@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.ComputeBulkActions.Models
 {
@@ -25,17 +24,17 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
         /// <summary> Initializes a new instance of <see cref="CapacityReservationProfile"/>. </summary>
         /// <param name="capacityReservationGroup"> Specifies the capacity reservation group resource id that should be used for allocating the virtual machine provided enough capacity has been reserved. Please refer to https://aka.ms/CapacityReservation for more details. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CapacityReservationProfile(ComputeBulkActionsSubResource capacityReservationGroup, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CapacityReservationProfile(SubResource capacityReservationGroup, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             CapacityReservationGroup = capacityReservationGroup;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Specifies the capacity reservation group resource id that should be used for allocating the virtual machine provided enough capacity has been reserved. Please refer to https://aka.ms/CapacityReservation for more details. </summary>
-        internal ComputeBulkActionsSubResource CapacityReservationGroup { get; set; }
+        internal SubResource CapacityReservationGroup { get; set; }
 
         /// <summary> The ID of the sub-resource. </summary>
-        public ResourceIdentifier CapacityReservationGroupId
+        public string CapacityReservationGroupId
         {
             get
             {
@@ -45,7 +44,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 if (CapacityReservationGroup is null)
                 {
-                    CapacityReservationGroup = new ComputeBulkActionsSubResource();
+                    CapacityReservationGroup = new SubResource();
                 }
                 CapacityReservationGroup.Id = value;
             }

@@ -74,15 +74,15 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 throw new FormatException($"The model {nameof(UefiSettings)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsSecureBootEnabled))
+            if (Optional.IsDefined(SecureBootEnabled))
             {
                 writer.WritePropertyName("secureBootEnabled"u8);
-                writer.WriteBooleanValue(IsSecureBootEnabled.Value);
+                writer.WriteBooleanValue(SecureBootEnabled.Value);
             }
-            if (Optional.IsDefined(IsVirtualTpmEnabled))
+            if (Optional.IsDefined(VTpmEnabled))
             {
                 writer.WritePropertyName("vTpmEnabled"u8);
-                writer.WriteBooleanValue(IsVirtualTpmEnabled.Value);
+                writer.WriteBooleanValue(VTpmEnabled.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -126,8 +126,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            bool? isSecureBootEnabled = default;
-            bool? isVirtualTpmEnabled = default;
+            bool? secureBootEnabled = default;
+            bool? vTpmEnabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isSecureBootEnabled = prop.Value.GetBoolean();
+                    secureBootEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("vTpmEnabled"u8))
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    isVirtualTpmEnabled = prop.Value.GetBoolean();
+                    vTpmEnabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UefiSettings(isSecureBootEnabled, isVirtualTpmEnabled, additionalBinaryDataProperties);
+            return new UefiSettings(secureBootEnabled, vTpmEnabled, additionalBinaryDataProperties);
         }
     }
 }

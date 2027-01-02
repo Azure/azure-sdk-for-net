@@ -16,15 +16,13 @@ namespace Azure.ResourceManager.ConfidentialLedger
     /// Context class which will be filled in by the System.ClientModel.SourceGeneration.
     /// For more information <see href='https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/System.ClientModel/src/docs/ModelReaderWriterContext.md' />
     /// </summary>
-    [ModelReaderWriterBuildable(typeof(AadBasedSecurityPrincipal))]
     [ModelReaderWriterBuildable(typeof(CertBasedSecurityPrincipal))]
+    [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityContent))]
+    [ModelReaderWriterBuildable(typeof(CheckNameAvailabilityResult))]
     [ModelReaderWriterBuildable(typeof(ConfidentialLedgerData))]
-    [ModelReaderWriterBuildable(typeof(ConfidentialLedgerFilesExportContent))]
+    [ModelReaderWriterBuildable(typeof(ConfidentialLedgerFilesExport))]
     [ModelReaderWriterBuildable(typeof(ConfidentialLedgerFilesExportResult))]
     [ModelReaderWriterBuildable(typeof(ConfidentialLedgerList))]
-    [ModelReaderWriterBuildable(typeof(ConfidentialLedgerNameAvailabilityContent))]
-    [ModelReaderWriterBuildable(typeof(ConfidentialLedgerNameAvailabilityResult))]
-    [ModelReaderWriterBuildable(typeof(ConfidentialLedgerProperties))]
     [ModelReaderWriterBuildable(typeof(ConfidentialLedgerResource))]
     [ModelReaderWriterBuildable(typeof(ResponseError))]
     [ModelReaderWriterBuildable(typeof(SystemData))]

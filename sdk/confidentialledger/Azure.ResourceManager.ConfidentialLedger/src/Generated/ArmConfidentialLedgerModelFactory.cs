@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.ConfidentialLedger;
 using Azure.ResourceManager.Models;
@@ -19,21 +18,21 @@ namespace Azure.ResourceManager.ConfidentialLedger.Models
     {
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.ConfidentialLedgerNameAvailabilityContent"/> instance for mocking. </returns>
-        public static ConfidentialLedgerNameAvailabilityContent ConfidentialLedgerNameAvailabilityContent(string name = default, ResourceType? resourceType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new ConfidentialLedgerNameAvailabilityContent(name, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
-        /// <param name="isNameAvailable"> Indicates if the resource name is available. </param>
+        /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.ConfidentialLedgerNameAvailabilityResult"/> instance for mocking. </returns>
-        public static ConfidentialLedgerNameAvailabilityResult ConfidentialLedgerNameAvailabilityResult(bool? isNameAvailable = default, ConfidentialLedgerNameUnavailableReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new ConfidentialLedgerNameAvailabilityResult(isNameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <summary> Confidential Ledger. Contains the properties of Confidential Ledger Resource. </summary>
@@ -60,65 +59,6 @@ namespace Azure.ResourceManager.ConfidentialLedger.Models
                 default);
         }
 
-        /// <summary> Additional Confidential Ledger properties. </summary>
-        /// <param name="ledgerName"> Unique name for the Confidential Ledger. </param>
-        /// <param name="ledgerUri"> Endpoint for calling Ledger Service. </param>
-        /// <param name="identityServiceUri"> Endpoint for accessing network identity. </param>
-        /// <param name="ledgerInternalNamespace"> Internal namespace for the Ledger. </param>
-        /// <param name="runningState"> Object representing RunningState for Ledger. </param>
-        /// <param name="ledgerType"> Type of Confidential Ledger. </param>
-        /// <param name="provisioningState"> Provisioning state of Ledger Resource. </param>
-        /// <param name="ledgerSku"> SKU associated with the ledger. </param>
-        /// <param name="aadBasedSecurityPrincipals"> Array of all AAD based Security Principals. </param>
-        /// <param name="certBasedSecurityPrincipals"> Array of all cert based Security Principals. </param>
-        /// <param name="hostLevel"> CCF Property for the logging level for the untrusted host: Trace, Debug, Info, Fail, Fatal. </param>
-        /// <param name="maxBodySizeInMb"> CCF Property for the maximum size of the http request body: 1MB, 5MB, 10MB. </param>
-        /// <param name="subjectName"> CCF Property for the subject name to include in the node certificate. Default: CN=CCF Node. </param>
-        /// <param name="nodeCount"> Number of CCF nodes in the ACC Ledger. </param>
-        /// <param name="writeLBAddressPrefix"> Prefix for the write load balancer. Example: write. </param>
-        /// <param name="workerThreads"> Number of additional threads processing incoming client requests in the enclave (modify with care!). </param>
-        /// <param name="enclavePlatform"> Enclave platform of the Confidential Ledger. </param>
-        /// <param name="applicationType"> Application type of the Confidential Ledger. </param>
-        /// <param name="scittConfiguration"> The SCITT Configuration that needs to be set for the Confidential Ledger. </param>
-        /// <returns> A new <see cref="Models.ConfidentialLedgerProperties"/> instance for mocking. </returns>
-        public static ConfidentialLedgerProperties ConfidentialLedgerProperties(string ledgerName = default, Uri ledgerUri = default, Uri identityServiceUri = default, string ledgerInternalNamespace = default, ConfidentialLedgerRunningState? runningState = default, ConfidentialLedgerType? ledgerType = default, ConfidentialLedgerProvisioningState? provisioningState = default, ConfidentialLedgerSku? ledgerSku = default, IEnumerable<AadBasedSecurityPrincipal> aadBasedSecurityPrincipals = default, IEnumerable<CertBasedSecurityPrincipal> certBasedSecurityPrincipals = default, string hostLevel = default, int? maxBodySizeInMb = default, string subjectName = default, int? nodeCount = default, string writeLBAddressPrefix = default, int? workerThreads = default, ConfidentialLedgerEnclavePlatform? enclavePlatform = default, ConfidentialLedgerApplicationType? applicationType = default, string scittConfiguration = default)
-        {
-            aadBasedSecurityPrincipals ??= new ChangeTrackingList<AadBasedSecurityPrincipal>();
-            certBasedSecurityPrincipals ??= new ChangeTrackingList<CertBasedSecurityPrincipal>();
-
-            return new ConfidentialLedgerProperties(
-                ledgerName,
-                ledgerUri,
-                identityServiceUri,
-                ledgerInternalNamespace,
-                runningState,
-                ledgerType,
-                provisioningState,
-                ledgerSku,
-                (aadBasedSecurityPrincipals ?? new ChangeTrackingList<AadBasedSecurityPrincipal>()).ToList(),
-                (certBasedSecurityPrincipals ?? new ChangeTrackingList<CertBasedSecurityPrincipal>()).ToList(),
-                hostLevel,
-                maxBodySizeInMb,
-                subjectName,
-                nodeCount,
-                writeLBAddressPrefix,
-                workerThreads,
-                enclavePlatform,
-                applicationType,
-                scittConfiguration,
-                default);
-        }
-
-        /// <summary> AAD based security principal with associated Ledger RoleName. </summary>
-        /// <param name="principalId"> UUID/GUID based Principal Id of the Security Principal. </param>
-        /// <param name="tenantId"> UUID/GUID based Tenant Id of the Security Principal. </param>
-        /// <param name="ledgerRoleName"> LedgerRole associated with the Security Principal of Ledger. </param>
-        /// <returns> A new <see cref="Models.AadBasedSecurityPrincipal"/> instance for mocking. </returns>
-        public static AadBasedSecurityPrincipal AadBasedSecurityPrincipal(Guid? principalId = default, Guid? tenantId = default, ConfidentialLedgerRoleName? ledgerRoleName = default)
-        {
-            return new AadBasedSecurityPrincipal(principalId, tenantId, ledgerRoleName, default);
-        }
-
         /// <summary> Cert based security principal with Ledger RoleName. </summary>
         /// <param name="cert"> Public key of the user cert (.pem or .cer). </param>
         /// <param name="ledgerRoleName"> LedgerRole associated with the Security Principal of Ledger. </param>
@@ -131,10 +71,10 @@ namespace Azure.ResourceManager.ConfidentialLedger.Models
         /// <summary> Object representing Files Export properties of a Confidential Ledger Resource. </summary>
         /// <param name="restoreRegion"> The region where the exported ledger files will eventually be restored to. </param>
         /// <param name="uri"> SAS URI used to access the Fileshare for exporting ledger files. </param>
-        /// <returns> A new <see cref="Models.ConfidentialLedgerFilesExportContent"/> instance for mocking. </returns>
-        public static ConfidentialLedgerFilesExportContent ConfidentialLedgerFilesExportContent(string restoreRegion = default, Uri uri = default)
+        /// <returns> A new <see cref="Models.ConfidentialLedgerFilesExport"/> instance for mocking. </returns>
+        public static ConfidentialLedgerFilesExport ConfidentialLedgerFilesExport(string restoreRegion = default, string uri = default)
         {
-            return new ConfidentialLedgerFilesExportContent(restoreRegion, uri, default);
+            return new ConfidentialLedgerFilesExport(restoreRegion, uri, default);
         }
 
         /// <summary> Object representing the files export response of a Confidential Ledger Resource. </summary>

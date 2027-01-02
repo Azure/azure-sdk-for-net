@@ -14,7 +14,7 @@ namespace Azure.Communication.JobRouter
     public partial class ExpressionRouterRule : RouterRule
     {
         /// <summary> Initializes a new instance of <see cref="ExpressionRouterRule"/>. </summary>
-        internal ExpressionRouterRule() : base(RouterRuleKind.Expression)
+        public ExpressionRouterRule() : base(RouterRuleKind.Expression)
         {
         }
 
@@ -30,6 +30,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> An expression to evaluate. Should contain return statement with calculated values. </summary>
-        public string Expression { get; }
+        public string Expression { get; set; }
     }
 }

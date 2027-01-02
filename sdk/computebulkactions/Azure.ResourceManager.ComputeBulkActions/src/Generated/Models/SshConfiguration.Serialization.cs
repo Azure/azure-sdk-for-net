@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 writer.WritePropertyName("publicKeys"u8);
                 writer.WriteStartArray();
-                foreach (ComputeBulkActionsSshPublicKey item in PublicKeys)
+                foreach (SshPublicKey item in PublicKeys)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
             {
                 return null;
             }
-            IList<ComputeBulkActionsSshPublicKey> publicKeys = default;
+            IList<SshPublicKey> publicKeys = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     {
                         continue;
                     }
-                    List<ComputeBulkActionsSshPublicKey> array = new List<ComputeBulkActionsSshPublicKey>();
+                    List<SshPublicKey> array = new List<SshPublicKey>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ComputeBulkActionsSshPublicKey.DeserializeComputeBulkActionsSshPublicKey(item, options));
+                        array.Add(SshPublicKey.DeserializeSshPublicKey(item, options));
                     }
                     publicKeys = array;
                     continue;
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SshConfiguration(publicKeys ?? new ChangeTrackingList<ComputeBulkActionsSshPublicKey>(), additionalBinaryDataProperties);
+            return new SshConfiguration(publicKeys ?? new ChangeTrackingList<SshPublicKey>(), additionalBinaryDataProperties);
         }
     }
 }

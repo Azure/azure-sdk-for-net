@@ -65,14 +65,14 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// </summary>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="BulkActionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BulkActionResource> GetBulkActionsAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<LocationBasedLaunchBulkInstancesOperationResource> GetLocationBasedLaunchBulkInstancesOperationsAsync(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BulkActionData, BulkActionResource>(new BulkActions.GetBySubscriptionAsyncCollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetBulkActions"), data => new BulkActionResource(Client, data));
+            return new AsyncPageableWrapper<LocationBasedLaunchBulkInstancesOperationData, LocationBasedLaunchBulkInstancesOperationResource>(new BulkActions.GetBySubscriptionAsyncCollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedLaunchBulkInstancesOperations"), data => new LocationBasedLaunchBulkInstancesOperationResource(Client, data));
         }
 
         /// <summary>
@@ -94,14 +94,14 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// </summary>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="BulkActionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BulkActionResource> GetBulkActions(AzureLocation location, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="LocationBasedLaunchBulkInstancesOperationResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<LocationBasedLaunchBulkInstancesOperationResource> GetLocationBasedLaunchBulkInstancesOperations(AzureLocation location, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BulkActionData, BulkActionResource>(new BulkActions.GetBySubscriptionCollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetBulkActions"), data => new BulkActionResource(Client, data));
+            return new PageableWrapper<LocationBasedLaunchBulkInstancesOperationData, LocationBasedLaunchBulkInstancesOperationResource>(new BulkActions.GetBySubscriptionCollectionResultOfT(BulkActionsRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableComputeBulkActionsSubscriptionResource.GetLocationBasedLaunchBulkInstancesOperations"), data => new LocationBasedLaunchBulkInstancesOperationResource(Client, data));
         }
 
         /// <summary>
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionDeallocateResourceOperationResult>> VirtualMachinesExecuteDeallocateAsync(AzureLocation location, BulkActionExecuteDeallocateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DeallocateResourceOperationResult>> VirtualMachinesExecuteDeallocateAsync(AzureLocation location, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeallocateRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteDeallocateContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeallocateRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteDeallocateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionDeallocateResourceOperationResult> response = Response.FromValue(BulkActionDeallocateResourceOperationResult.FromResponse(result), result);
+                Response<DeallocateResourceOperationResult> response = Response.FromValue(DeallocateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionDeallocateResourceOperationResult> VirtualMachinesExecuteDeallocate(AzureLocation location, BulkActionExecuteDeallocateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<DeallocateResourceOperationResult> VirtualMachinesExecuteDeallocate(AzureLocation location, ExecuteDeallocateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -186,9 +186,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeallocateRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteDeallocateContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeallocateRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteDeallocateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionDeallocateResourceOperationResult> response = Response.FromValue(BulkActionDeallocateResourceOperationResult.FromResponse(result), result);
+                Response<DeallocateResourceOperationResult> response = Response.FromValue(DeallocateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -223,7 +223,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionHibernateResourceOperationResult>> VirtualMachinesExecuteHibernateAsync(AzureLocation location, BulkActionExecuteHibernateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<HibernateResourceOperationResult>> VirtualMachinesExecuteHibernateAsync(AzureLocation location, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -235,9 +235,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteHibernateRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteHibernateContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteHibernateRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteHibernateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionHibernateResourceOperationResult> response = Response.FromValue(BulkActionHibernateResourceOperationResult.FromResponse(result), result);
+                Response<HibernateResourceOperationResult> response = Response.FromValue(HibernateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -272,7 +272,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionHibernateResourceOperationResult> VirtualMachinesExecuteHibernate(AzureLocation location, BulkActionExecuteHibernateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<HibernateResourceOperationResult> VirtualMachinesExecuteHibernate(AzureLocation location, ExecuteHibernateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -284,9 +284,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteHibernateRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteHibernateContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteHibernateRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteHibernateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionHibernateResourceOperationResult> response = Response.FromValue(BulkActionHibernateResourceOperationResult.FromResponse(result), result);
+                Response<HibernateResourceOperationResult> response = Response.FromValue(HibernateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -321,7 +321,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionStartResourceOperationResult>> VirtualMachinesExecuteStartAsync(AzureLocation location, BulkActionExecuteStartContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<StartResourceOperationResult>> VirtualMachinesExecuteStartAsync(AzureLocation location, ExecuteStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -333,9 +333,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteStartRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteStartContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteStartRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteStartContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionStartResourceOperationResult> response = Response.FromValue(BulkActionStartResourceOperationResult.FromResponse(result), result);
+                Response<StartResourceOperationResult> response = Response.FromValue(StartResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -370,7 +370,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionStartResourceOperationResult> VirtualMachinesExecuteStart(AzureLocation location, BulkActionExecuteStartContent content, CancellationToken cancellationToken = default)
+        public virtual Response<StartResourceOperationResult> VirtualMachinesExecuteStart(AzureLocation location, ExecuteStartContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -382,9 +382,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteStartRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteStartContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteStartRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteStartContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionStartResourceOperationResult> response = Response.FromValue(BulkActionStartResourceOperationResult.FromResponse(result), result);
+                Response<StartResourceOperationResult> response = Response.FromValue(StartResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -419,7 +419,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionCreateResourceOperationResult>> VirtualMachinesExecuteCreateAsync(AzureLocation location, BulkActionExecuteCreateContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CreateResourceOperationResult>> VirtualMachinesExecuteCreateAsync(AzureLocation location, ExecuteCreateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -431,9 +431,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteCreateRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteCreateContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteCreateRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteCreateContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionCreateResourceOperationResult> response = Response.FromValue(BulkActionCreateResourceOperationResult.FromResponse(result), result);
+                Response<CreateResourceOperationResult> response = Response.FromValue(CreateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -468,7 +468,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionCreateResourceOperationResult> VirtualMachinesExecuteCreate(AzureLocation location, BulkActionExecuteCreateContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CreateResourceOperationResult> VirtualMachinesExecuteCreate(AzureLocation location, ExecuteCreateContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -480,9 +480,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteCreateRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteCreateContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteCreateRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteCreateContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionCreateResourceOperationResult> response = Response.FromValue(BulkActionCreateResourceOperationResult.FromResponse(result), result);
+                Response<CreateResourceOperationResult> response = Response.FromValue(CreateResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -517,7 +517,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionDeleteResourceOperationResult>> VirtualMachinesExecuteDeleteAsync(AzureLocation location, BulkActionExecuteDeleteContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<DeleteResourceOperationResult>> VirtualMachinesExecuteDeleteAsync(AzureLocation location, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -529,9 +529,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeleteRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteDeleteContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeleteRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteDeleteContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionDeleteResourceOperationResult> response = Response.FromValue(BulkActionDeleteResourceOperationResult.FromResponse(result), result);
+                Response<DeleteResourceOperationResult> response = Response.FromValue(DeleteResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -566,7 +566,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionDeleteResourceOperationResult> VirtualMachinesExecuteDelete(AzureLocation location, BulkActionExecuteDeleteContent content, CancellationToken cancellationToken = default)
+        public virtual Response<DeleteResourceOperationResult> VirtualMachinesExecuteDelete(AzureLocation location, ExecuteDeleteContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -578,9 +578,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeleteRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionExecuteDeleteContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesExecuteDeleteRequest(Guid.Parse(Id.SubscriptionId), location, ExecuteDeleteContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionDeleteResourceOperationResult> response = Response.FromValue(BulkActionDeleteResourceOperationResult.FromResponse(result), result);
+                Response<DeleteResourceOperationResult> response = Response.FromValue(DeleteResourceOperationResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -615,7 +615,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionGetOperationStatusResult>> VirtualMachinesGetOperationStatusAsync(AzureLocation location, BulkActionGetOperationStatusContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GetOperationStatusResult>> VirtualMachinesGetOperationStatusAsync(AzureLocation location, GetOperationStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -627,9 +627,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionGetOperationStatusContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), location, GetOperationStatusContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionGetOperationStatusResult> response = Response.FromValue(BulkActionGetOperationStatusResult.FromResponse(result), result);
+                Response<GetOperationStatusResult> response = Response.FromValue(GetOperationStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -664,7 +664,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionGetOperationStatusResult> VirtualMachinesGetOperationStatus(AzureLocation location, BulkActionGetOperationStatusContent content, CancellationToken cancellationToken = default)
+        public virtual Response<GetOperationStatusResult> VirtualMachinesGetOperationStatus(AzureLocation location, GetOperationStatusContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -676,9 +676,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionGetOperationStatusContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesGetOperationStatusRequest(Guid.Parse(Id.SubscriptionId), location, GetOperationStatusContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionGetOperationStatusResult> response = Response.FromValue(BulkActionGetOperationStatusResult.FromResponse(result), result);
+                Response<GetOperationStatusResult> response = Response.FromValue(GetOperationStatusResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -713,7 +713,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BulkActionCancelOperationsResult>> VirtualMachinesCancelOperationsAsync(AzureLocation location, BulkActionCancelOperationsContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CancelOperationsResult>> VirtualMachinesCancelOperationsAsync(AzureLocation location, CancelOperationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -725,9 +725,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesCancelOperationsRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionCancelOperationsContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesCancelOperationsRequest(Guid.Parse(Id.SubscriptionId), location, CancelOperationsContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BulkActionCancelOperationsResult> response = Response.FromValue(BulkActionCancelOperationsResult.FromResponse(result), result);
+                Response<CancelOperationsResult> response = Response.FromValue(CancelOperationsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -762,7 +762,7 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BulkActionCancelOperationsResult> VirtualMachinesCancelOperations(AzureLocation location, BulkActionCancelOperationsContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CancelOperationsResult> VirtualMachinesCancelOperations(AzureLocation location, CancelOperationsContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -774,9 +774,9 @@ namespace Azure.ResourceManager.ComputeBulkActions.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesCancelOperationsRequest(Guid.Parse(Id.SubscriptionId), location, BulkActionCancelOperationsContent.ToRequestContent(content), context);
+                HttpMessage message = BulkActionsRestClient.CreateVirtualMachinesCancelOperationsRequest(Guid.Parse(Id.SubscriptionId), location, CancelOperationsContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<BulkActionCancelOperationsResult> response = Response.FromValue(BulkActionCancelOperationsResult.FromResponse(result), result);
+                Response<CancelOperationsResult> response = Response.FromValue(CancelOperationsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

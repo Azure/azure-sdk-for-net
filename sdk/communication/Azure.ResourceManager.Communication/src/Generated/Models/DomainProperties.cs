@@ -34,7 +34,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="verificationRecords"> List of DnsRecord. </param>
         /// <param name="userEngagementTracking"> Describes whether user engagement tracking is enabled or disabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DomainProperties(DomainProvisioningState? provisioningState, string dataLocation, string fromSenderDomain, string mailFromSenderDomain, DomainManagement domainManagement, DomainPropertiesVerificationStates verificationStates, DomainPropertiesVerificationRecords verificationRecords, UserEngagementTracking? userEngagementTracking, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DomainProperties(DomainsProvisioningState? provisioningState, string dataLocation, string fromSenderDomain, string mailFromSenderDomain, DomainManagement domainManagement, DomainPropertiesVerificationStates verificationStates, DomainPropertiesVerificationRecords verificationRecords, UserEngagementTracking? userEngagementTracking, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DataLocation = dataLocation;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> Provisioning state of the resource. </summary>
         [WirePath("provisioningState")]
-        public DomainProvisioningState? ProvisioningState { get; }
+        public DomainsProvisioningState? ProvisioningState { get; }
 
         /// <summary> The location where the Domains resource data is stored at rest. </summary>
         [WirePath("dataLocation")]

@@ -21,11 +21,12 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="username"> The SMTP username. Could be free form or in the email address format. </param>
         /// <param name="entraApplicationId"> The application Id for the linked Entra Application. </param>
         /// <param name="tenantId"> The tenant of the linked Entra Application. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="username"/> or <paramref name="entraApplicationId"/> is null. </exception>
-        public SmtpUsernameProperties(string username, string entraApplicationId, Guid tenantId)
+        /// <exception cref="ArgumentNullException"> <paramref name="username"/>, <paramref name="entraApplicationId"/> or <paramref name="tenantId"/> is null. </exception>
+        public SmtpUsernameProperties(string username, string entraApplicationId, string tenantId)
         {
             Argument.AssertNotNull(username, nameof(username));
             Argument.AssertNotNull(entraApplicationId, nameof(entraApplicationId));
+            Argument.AssertNotNull(tenantId, nameof(tenantId));
 
             Username = username;
             EntraApplicationId = entraApplicationId;
@@ -37,7 +38,7 @@ namespace Azure.ResourceManager.Communication.Models
         /// <param name="entraApplicationId"> The application Id for the linked Entra Application. </param>
         /// <param name="tenantId"> The tenant of the linked Entra Application. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SmtpUsernameProperties(string username, string entraApplicationId, Guid tenantId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SmtpUsernameProperties(string username, string entraApplicationId, string tenantId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Username = username;
             EntraApplicationId = entraApplicationId;
@@ -55,6 +56,6 @@ namespace Azure.ResourceManager.Communication.Models
 
         /// <summary> The tenant of the linked Entra Application. </summary>
         [WirePath("tenantId")]
-        public Guid TenantId { get; set; }
+        public string TenantId { get; set; }
     }
 }

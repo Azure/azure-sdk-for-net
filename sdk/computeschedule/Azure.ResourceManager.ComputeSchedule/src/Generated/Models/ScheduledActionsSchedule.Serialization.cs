@@ -85,14 +85,14 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             writer.WriteStringValue(TimeZone);
             writer.WritePropertyName("requestedWeekDays"u8);
             writer.WriteStartArray();
-            foreach (ScheduledActionsScheduleWeekDay item in RequestedWeekDays)
+            foreach (WeekDay item in RequestedWeekDays)
             {
                 writer.WriteStringValue(item.ToString());
             }
             writer.WriteEndArray();
             writer.WritePropertyName("requestedMonths"u8);
             writer.WriteStartArray();
-            foreach (ScheduledActionsScheduleMonth item in RequestedMonths)
+            foreach (Month item in RequestedMonths)
             {
                 writer.WriteStringValue(item.ToString());
             }
@@ -158,11 +158,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             TimeSpan scheduledTime = default;
             string timeZone = default;
-            IList<ScheduledActionsScheduleWeekDay> requestedWeekDays = default;
-            IList<ScheduledActionsScheduleMonth> requestedMonths = default;
+            IList<WeekDay> requestedWeekDays = default;
+            IList<Month> requestedMonths = default;
             IList<int> requestedDaysOfTheMonth = default;
-            ScheduledActionExecutionParameterDetail executionParameters = default;
-            ScheduledActionDeadlineType? deadlineType = default;
+            ExecutionParameters executionParameters = default;
+            DeadlineType? deadlineType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -178,20 +178,20 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("requestedWeekDays"u8))
                 {
-                    List<ScheduledActionsScheduleWeekDay> array = new List<ScheduledActionsScheduleWeekDay>();
+                    List<WeekDay> array = new List<WeekDay>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new ScheduledActionsScheduleWeekDay(item.GetString()));
+                        array.Add(new WeekDay(item.GetString()));
                     }
                     requestedWeekDays = array;
                     continue;
                 }
                 if (prop.NameEquals("requestedMonths"u8))
                 {
-                    List<ScheduledActionsScheduleMonth> array = new List<ScheduledActionsScheduleMonth>();
+                    List<Month> array = new List<Month>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(new ScheduledActionsScheduleMonth(item.GetString()));
+                        array.Add(new Month(item.GetString()));
                     }
                     requestedMonths = array;
                     continue;
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    executionParameters = ScheduledActionExecutionParameterDetail.DeserializeScheduledActionExecutionParameterDetail(prop.Value, options);
+                    executionParameters = ExecutionParameters.DeserializeExecutionParameters(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deadlineType"u8))
@@ -221,7 +221,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    deadlineType = new ScheduledActionDeadlineType(prop.Value.GetString());
+                    deadlineType = new DeadlineType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -232,8 +232,8 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             return new ScheduledActionsSchedule(
                 scheduledTime,
                 timeZone,
-                requestedWeekDays ?? new ChangeTrackingList<ScheduledActionsScheduleWeekDay>(),
-                requestedMonths ?? new ChangeTrackingList<ScheduledActionsScheduleMonth>(),
+                requestedWeekDays ?? new ChangeTrackingList<WeekDay>(),
+                requestedMonths ?? new ChangeTrackingList<Month>(),
                 requestedDaysOfTheMonth ?? new ChangeTrackingList<int>(),
                 executionParameters,
                 deadlineType,

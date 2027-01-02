@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             writer.WriteEndArray();
             writer.WritePropertyName("correlationid"u8);
-            writer.WriteStringValue(CorrelationId);
+            writer.WriteStringValue(Correlationid);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -147,7 +147,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 return null;
             }
             IList<string> operationIds = default;
-            string correlationId = default;
+            string correlationid = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -170,7 +170,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("correlationid"u8))
                 {
-                    correlationId = prop.Value.GetString();
+                    correlationid = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GetOperationStatusContent(operationIds ?? new ChangeTrackingList<string>(), correlationId, additionalBinaryDataProperties);
+            return new GetOperationStatusContent(operationIds ?? new ChangeTrackingList<string>(), correlationid, additionalBinaryDataProperties);
         }
     }
 }

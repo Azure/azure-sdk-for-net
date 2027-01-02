@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 writer.WritePropertyName("notificationSettings"u8);
                 writer.WriteStartArray();
-                foreach (NotificationSettings item in NotificationSettings)
+                foreach (NotificationProperties item in NotificationSettings)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -156,12 +156,12 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            ScheduledActionResourceType? resourceType = default;
-            ScheduledActionType? actionType = default;
+            ResourceType? resourceType = default;
+            ActionType? actionType = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             ScheduledActionsSchedule schedule = default;
-            IList<NotificationSettings> notificationSettings = default;
+            IList<NotificationProperties> notificationSettings = default;
             bool? disabled = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    resourceType = new ScheduledActionResourceType(prop.Value.GetString());
+                    resourceType = new ResourceType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("actionType"u8))
@@ -181,7 +181,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    actionType = new ScheduledActionType(prop.Value.GetString());
+                    actionType = new ActionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -217,10 +217,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    List<NotificationSettings> array = new List<NotificationSettings>();
+                    List<NotificationProperties> array = new List<NotificationProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(Models.NotificationSettings.DeserializeNotificationSettings(item, options));
+                        array.Add(NotificationProperties.DeserializeNotificationProperties(item, options));
                     }
                     notificationSettings = array;
                     continue;
@@ -245,7 +245,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 startsOn,
                 endsOn,
                 schedule,
-                notificationSettings ?? new ChangeTrackingList<NotificationSettings>(),
+                notificationSettings ?? new ChangeTrackingList<NotificationProperties>(),
                 disabled,
                 additionalBinaryDataProperties);
         }

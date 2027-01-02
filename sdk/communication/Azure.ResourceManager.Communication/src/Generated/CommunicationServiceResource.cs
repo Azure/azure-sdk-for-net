@@ -421,7 +421,7 @@ namespace Azure.ResourceManager.Communication
         /// </summary>
         /// <param name="content"> Parameters supplied to the operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<LinkedNotificationHub>> LinkNotificationHubAsync(LinkNotificationHubContent content = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<LinkedNotificationHub>> LinkNotificationHubAsync(LinkNotificationHubParameters content = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _communicationServicesClientDiagnostics.CreateScope("CommunicationServiceResource.LinkNotificationHub");
             scope.Start();
@@ -431,7 +431,7 @@ namespace Azure.ResourceManager.Communication
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _communicationServicesRestClient.CreateLinkNotificationHubRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotificationHubContent.ToRequestContent(content), context);
+                HttpMessage message = _communicationServicesRestClient.CreateLinkNotificationHubRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotificationHubParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<LinkedNotificationHub> response = Response.FromValue(LinkedNotificationHub.FromResponse(result), result);
                 if (response.Value == null)
@@ -470,7 +470,7 @@ namespace Azure.ResourceManager.Communication
         /// </summary>
         /// <param name="content"> Parameters supplied to the operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<LinkedNotificationHub> LinkNotificationHub(LinkNotificationHubContent content = default, CancellationToken cancellationToken = default)
+        public virtual Response<LinkedNotificationHub> LinkNotificationHub(LinkNotificationHubParameters content = default, CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _communicationServicesClientDiagnostics.CreateScope("CommunicationServiceResource.LinkNotificationHub");
             scope.Start();
@@ -480,7 +480,7 @@ namespace Azure.ResourceManager.Communication
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _communicationServicesRestClient.CreateLinkNotificationHubRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotificationHubContent.ToRequestContent(content), context);
+                HttpMessage message = _communicationServicesRestClient.CreateLinkNotificationHubRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, LinkNotificationHubParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<LinkedNotificationHub> response = Response.FromValue(LinkedNotificationHub.FromResponse(result), result);
                 if (response.Value == null)
@@ -616,7 +616,7 @@ namespace Azure.ResourceManager.Communication
         /// <param name="content"> Parameter that describes the Regenerate Key Operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CommunicationServiceKeys>> RegenerateKeyAsync(RegenerateCommunicationServiceKeyContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CommunicationServiceKeys>> RegenerateKeyAsync(RegenerateKeyParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -628,7 +628,7 @@ namespace Azure.ResourceManager.Communication
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _communicationServicesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, RegenerateCommunicationServiceKeyContent.ToRequestContent(content), context);
+                HttpMessage message = _communicationServicesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, RegenerateKeyParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<CommunicationServiceKeys> response = Response.FromValue(CommunicationServiceKeys.FromResponse(result), result);
                 if (response.Value == null)
@@ -668,7 +668,7 @@ namespace Azure.ResourceManager.Communication
         /// <param name="content"> Parameter that describes the Regenerate Key Operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CommunicationServiceKeys> RegenerateKey(RegenerateCommunicationServiceKeyContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CommunicationServiceKeys> RegenerateKey(RegenerateKeyParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -680,7 +680,7 @@ namespace Azure.ResourceManager.Communication
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _communicationServicesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, RegenerateCommunicationServiceKeyContent.ToRequestContent(content), context);
+                HttpMessage message = _communicationServicesRestClient.CreateRegenerateKeyRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, RegenerateKeyParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<CommunicationServiceKeys> response = Response.FromValue(CommunicationServiceKeys.FromResponse(result), result);
                 if (response.Value == null)
@@ -968,11 +968,11 @@ namespace Azure.ResourceManager.Communication
             }
         }
 
-        /// <summary> Gets a collection of CommunicationSmtpUsernames in the <see cref="CommunicationServiceResource"/>. </summary>
-        /// <returns> An object representing collection of CommunicationSmtpUsernames and their operations over a CommunicationSmtpUsernameResource. </returns>
-        public virtual CommunicationSmtpUsernameCollection GetCommunicationSmtpUsernames()
+        /// <summary> Gets a collection of SmtpUsernameResources in the <see cref="CommunicationServiceResource"/>. </summary>
+        /// <returns> An object representing collection of SmtpUsernameResources and their operations over a SmtpUsernameResource. </returns>
+        public virtual SmtpUsernameResourceCollection GetSmtpUsernameResources()
         {
-            return GetCachedClient(client => new CommunicationSmtpUsernameCollection(client, Id));
+            return GetCachedClient(client => new SmtpUsernameResourceCollection(client, Id));
         }
 
         /// <summary> Get a SmtpUsernameResource. </summary>
@@ -981,11 +981,11 @@ namespace Azure.ResourceManager.Communication
         /// <exception cref="ArgumentNullException"> <paramref name="smtpUsername"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="smtpUsername"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CommunicationSmtpUsernameResource>> GetCommunicationSmtpUsernameAsync(string smtpUsername, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SmtpUsernameResource>> GetSmtpUsernameResourceAsync(string smtpUsername, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(smtpUsername, nameof(smtpUsername));
 
-            return await GetCommunicationSmtpUsernames().GetAsync(smtpUsername, cancellationToken).ConfigureAwait(false);
+            return await GetSmtpUsernameResources().GetAsync(smtpUsername, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Get a SmtpUsernameResource. </summary>
@@ -994,11 +994,11 @@ namespace Azure.ResourceManager.Communication
         /// <exception cref="ArgumentNullException"> <paramref name="smtpUsername"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="smtpUsername"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CommunicationSmtpUsernameResource> GetCommunicationSmtpUsername(string smtpUsername, CancellationToken cancellationToken = default)
+        public virtual Response<SmtpUsernameResource> GetSmtpUsernameResource(string smtpUsername, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(smtpUsername, nameof(smtpUsername));
 
-            return GetCommunicationSmtpUsernames().Get(smtpUsername, cancellationToken);
+            return GetSmtpUsernameResources().Get(smtpUsername, cancellationToken);
         }
     }
 }

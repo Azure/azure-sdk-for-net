@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.Communication
             return message;
         }
 
-        internal HttpMessage CreateCheckCommunicationNameAvailabilityRequest(Guid subscriptionId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateCheckNameAvailabilityRequest(Guid subscriptionId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

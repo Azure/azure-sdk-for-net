@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 writer.WritePropertyName("virtualMachineOverrides"u8);
                 writer.WriteStartArray();
-                foreach (BulkVmConfiguration item in VirtualMachineOverrides)
+                foreach (BulkVMConfiguration item in VirtualMachineOverrides)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -145,11 +145,11 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            BulkVmConfiguration virtualMachineBaseProfile = default;
-            IList<BulkVmConfiguration> virtualMachineOverrides = default;
+            BulkVMConfiguration virtualMachineBaseProfile = default;
+            IList<BulkVMConfiguration> virtualMachineOverrides = default;
             int resourceCount = default;
             string resourcePrefix = default;
-            ComputeScheduleFlexProperties flexProperties = default;
+            FlexProperties flexProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    virtualMachineBaseProfile = BulkVmConfiguration.DeserializeBulkVmConfiguration(prop.Value, options);
+                    virtualMachineBaseProfile = BulkVMConfiguration.DeserializeBulkVMConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("virtualMachineOverrides"u8))
@@ -168,10 +168,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    List<BulkVmConfiguration> array = new List<BulkVmConfiguration>();
+                    List<BulkVMConfiguration> array = new List<BulkVMConfiguration>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BulkVmConfiguration.DeserializeBulkVmConfiguration(item, options));
+                        array.Add(BulkVMConfiguration.DeserializeBulkVMConfiguration(item, options));
                     }
                     virtualMachineOverrides = array;
                     continue;
@@ -188,7 +188,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("flexProperties"u8))
                 {
-                    flexProperties = ComputeScheduleFlexProperties.DeserializeComputeScheduleFlexProperties(prop.Value, options);
+                    flexProperties = FlexProperties.DeserializeFlexProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -198,7 +198,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             }
             return new ResourceProvisionFlexPayload(
                 virtualMachineBaseProfile,
-                virtualMachineOverrides ?? new ChangeTrackingList<BulkVmConfiguration>(),
+                virtualMachineOverrides ?? new ChangeTrackingList<BulkVMConfiguration>(),
                 resourceCount,
                 resourcePrefix,
                 flexProperties,

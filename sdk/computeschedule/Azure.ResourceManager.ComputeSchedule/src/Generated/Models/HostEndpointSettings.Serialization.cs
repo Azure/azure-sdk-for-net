@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            HostEndpointSettingsMode? mode = default;
+            Modes? mode = default;
             string inVMAccessControlProfileReferenceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                     {
                         continue;
                     }
-                    mode = new HostEndpointSettingsMode(prop.Value.GetString());
+                    mode = new Modes(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("inVMAccessControlProfileReferenceId"u8))

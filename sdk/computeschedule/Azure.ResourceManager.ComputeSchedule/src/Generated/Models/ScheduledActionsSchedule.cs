@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="requestedMonths"> The months the scheduled action is supposed to run on. </param>
         /// <param name="requestedDaysOfTheMonth"> The days of the month the scheduled action is supposed to run on. If empty, it means it will run on every day of the month. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="timeZone"/>, <paramref name="requestedWeekDays"/>, <paramref name="requestedMonths"/> or <paramref name="requestedDaysOfTheMonth"/> is null. </exception>
-        public ScheduledActionsSchedule(TimeSpan scheduledTime, string timeZone, IEnumerable<ScheduledActionsScheduleWeekDay> requestedWeekDays, IEnumerable<ScheduledActionsScheduleMonth> requestedMonths, IEnumerable<int> requestedDaysOfTheMonth)
+        public ScheduledActionsSchedule(TimeSpan scheduledTime, string timeZone, IEnumerable<WeekDay> requestedWeekDays, IEnumerable<Month> requestedMonths, IEnumerable<int> requestedDaysOfTheMonth)
         {
             Argument.AssertNotNull(timeZone, nameof(timeZone));
             Argument.AssertNotNull(requestedWeekDays, nameof(requestedWeekDays));
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         /// <param name="executionParameters"> The execution parameters the scheduled action is supposed to follow. </param>
         /// <param name="deadlineType"> The type of deadline the scheduled action is supposed to follow for the schedule. If no value is passed, it will default to InitiateAt. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduledActionsSchedule(TimeSpan scheduledTime, string timeZone, IList<ScheduledActionsScheduleWeekDay> requestedWeekDays, IList<ScheduledActionsScheduleMonth> requestedMonths, IList<int> requestedDaysOfTheMonth, ScheduledActionExecutionParameterDetail executionParameters, ScheduledActionDeadlineType? deadlineType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduledActionsSchedule(TimeSpan scheduledTime, string timeZone, IList<WeekDay> requestedWeekDays, IList<Month> requestedMonths, IList<int> requestedDaysOfTheMonth, ExecutionParameters executionParameters, DeadlineType? deadlineType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ScheduledTime = scheduledTime;
             TimeZone = timeZone;
@@ -67,18 +67,18 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
         public string TimeZone { get; set; }
 
         /// <summary> The week days the scheduled action is supposed to run on. </summary>
-        public IList<ScheduledActionsScheduleWeekDay> RequestedWeekDays { get; }
+        public IList<WeekDay> RequestedWeekDays { get; }
 
         /// <summary> The months the scheduled action is supposed to run on. </summary>
-        public IList<ScheduledActionsScheduleMonth> RequestedMonths { get; }
+        public IList<Month> RequestedMonths { get; }
 
         /// <summary> The days of the month the scheduled action is supposed to run on. If empty, it means it will run on every day of the month. </summary>
         public IList<int> RequestedDaysOfTheMonth { get; }
 
         /// <summary> The execution parameters the scheduled action is supposed to follow. </summary>
-        public ScheduledActionExecutionParameterDetail ExecutionParameters { get; set; }
+        public ExecutionParameters ExecutionParameters { get; set; }
 
         /// <summary> The type of deadline the scheduled action is supposed to follow for the schedule. If no value is passed, it will default to InitiateAt. </summary>
-        public ScheduledActionDeadlineType? DeadlineType { get; set; }
+        public DeadlineType? DeadlineType { get; set; }
     }
 }

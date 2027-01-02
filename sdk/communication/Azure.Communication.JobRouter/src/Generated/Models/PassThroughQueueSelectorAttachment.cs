@@ -25,6 +25,6 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> The label key to query against. </summary>
-        public string Key { get; }
+        public string Key { get; set; }
     }
 }

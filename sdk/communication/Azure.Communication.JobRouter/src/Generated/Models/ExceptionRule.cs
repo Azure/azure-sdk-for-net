@@ -21,8 +21,13 @@ namespace Azure.Communication.JobRouter
         /// <param name="id"> Id of an exception rule. </param>
         /// <param name="trigger"> The trigger for this exception rule. </param>
         /// <param name="actions"> A collection of actions to perform once the exception is triggered. </param>
-        internal ExceptionRule(string id, ExceptionTrigger trigger, IEnumerable<ExceptionAction> actions)
+        /// <exception cref="ArgumentNullException"> <paramref name="id"/>, <paramref name="trigger"/> or <paramref name="actions"/> is null. </exception>
+        public ExceptionRule(string id, ExceptionTrigger trigger, IEnumerable<ExceptionAction> actions)
         {
+            Argument.AssertNotNull(id, nameof(id));
+            Argument.AssertNotNull(trigger, nameof(trigger));
+            Argument.AssertNotNull(actions, nameof(actions));
+
             Id = id;
             Trigger = trigger;
             Actions = actions.ToList();
@@ -42,9 +47,9 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> Id of an exception rule. </summary>
-        public string Id { get; }
+        public string Id { get; set; }
 
         /// <summary> The trigger for this exception rule. </summary>
-        public ExceptionTrigger Trigger { get; }
+        public ExceptionTrigger Trigger { get; set; }
     }
 }

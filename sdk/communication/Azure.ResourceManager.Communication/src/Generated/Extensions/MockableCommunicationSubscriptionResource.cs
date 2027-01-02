@@ -190,11 +190,11 @@ namespace Azure.ResourceManager.Communication.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CommunicationNameAvailabilityResult>> CheckCommunicationNameAvailabilityAsync(CommunicationServiceNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(NameAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = CommunicationServicesClientDiagnostics.CreateScope("MockableCommunicationSubscriptionResource.CheckCommunicationNameAvailability");
+            using DiagnosticScope scope = CommunicationServicesClientDiagnostics.CreateScope("MockableCommunicationSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -202,9 +202,9 @@ namespace Azure.ResourceManager.Communication.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CommunicationServicesRestClient.CreateCheckCommunicationNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CommunicationServiceNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CommunicationServicesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), NameAvailabilityParameters.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CommunicationNameAvailabilityResult> response = Response.FromValue(CommunicationNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -238,11 +238,11 @@ namespace Azure.ResourceManager.Communication.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<CommunicationNameAvailabilityResult> CheckCommunicationNameAvailability(CommunicationServiceNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailability(NameAvailabilityParameters content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = CommunicationServicesClientDiagnostics.CreateScope("MockableCommunicationSubscriptionResource.CheckCommunicationNameAvailability");
+            using DiagnosticScope scope = CommunicationServicesClientDiagnostics.CreateScope("MockableCommunicationSubscriptionResource.CheckNameAvailability");
             scope.Start();
             try
             {
@@ -250,9 +250,9 @@ namespace Azure.ResourceManager.Communication.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CommunicationServicesRestClient.CreateCheckCommunicationNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), CommunicationServiceNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CommunicationServicesRestClient.CreateCheckNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), NameAvailabilityParameters.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CommunicationNameAvailabilityResult> response = Response.FromValue(CommunicationNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -285,13 +285,13 @@ namespace Azure.ResourceManager.Communication.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="string"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<string> GetVerifiedExchangeOnlineDomainsEmailServicesAsync(CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<string> GetVerifiedExchangeOnlineDomainsAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new EmailServices.GetVerifiedExchangeOnlineDomainsEmailServicesAsyncCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomainsEmailServices");
+            return new EmailServices.GetVerifiedExchangeOnlineDomainsAsyncCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomains");
         }
 
         /// <summary>
@@ -313,13 +313,13 @@ namespace Azure.ResourceManager.Communication.Mocking
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <returns> A collection of <see cref="string"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<string> GetVerifiedExchangeOnlineDomainsEmailServices(CancellationToken cancellationToken = default)
+        public virtual Pageable<string> GetVerifiedExchangeOnlineDomains(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new EmailServices.GetVerifiedExchangeOnlineDomainsEmailServicesCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomainsEmailServices");
+            return new EmailServices.GetVerifiedExchangeOnlineDomainsCollectionResultOfT(EmailServicesRestClient, Guid.Parse(Id.SubscriptionId), context, "MockableCommunicationSubscriptionResource.GetVerifiedExchangeOnlineDomains");
         }
     }
 }

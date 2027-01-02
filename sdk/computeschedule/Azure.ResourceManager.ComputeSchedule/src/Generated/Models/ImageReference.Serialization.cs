@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.ComputeSchedule;
 
 namespace Azure.ResourceManager.ComputeSchedule.Models
@@ -96,10 +95,10 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 writer.WritePropertyName("version"u8);
                 writer.WriteStringValue(Version);
             }
-            if (Optional.IsDefined(SharedGalleryImageUniqueId))
+            if (Optional.IsDefined(SharedGalleryImageId))
             {
                 writer.WritePropertyName("sharedGalleryImageId"u8);
-                writer.WriteStringValue(SharedGalleryImageUniqueId);
+                writer.WriteStringValue(SharedGalleryImageId);
             }
             if (Optional.IsDefined(CommunityGalleryImageId))
             {
@@ -133,23 +132,19 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
             {
                 return null;
             }
-            ResourceIdentifier id = default;
+            string id = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string publisher = default;
             string offer = default;
             string sku = default;
             string version = default;
-            string sharedGalleryImageUniqueId = default;
+            string sharedGalleryImageId = default;
             string communityGalleryImageId = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("id"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    id = new ResourceIdentifier(prop.Value.GetString());
+                    id = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("publisher"u8))
@@ -174,7 +169,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 }
                 if (prop.NameEquals("sharedGalleryImageId"u8))
                 {
-                    sharedGalleryImageUniqueId = prop.Value.GetString();
+                    sharedGalleryImageId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("communityGalleryImageId"u8))
@@ -194,7 +189,7 @@ namespace Azure.ResourceManager.ComputeSchedule.Models
                 offer,
                 sku,
                 version,
-                sharedGalleryImageUniqueId,
+                sharedGalleryImageId,
                 communityGalleryImageId);
         }
     }

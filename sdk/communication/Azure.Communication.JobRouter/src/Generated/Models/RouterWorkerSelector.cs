@@ -19,8 +19,11 @@ namespace Azure.Communication.JobRouter
         /// <summary> Initializes a new instance of <see cref="RouterWorkerSelector"/>. </summary>
         /// <param name="key"> The label key to query against. </param>
         /// <param name="labelOperator"> Describes how the value of the label is compared to the value defined on the worker selector. </param>
-        internal RouterWorkerSelector(string key, LabelOperator labelOperator)
+        /// <exception cref="ArgumentNullException"> <paramref name="key"/> is null. </exception>
+        public RouterWorkerSelector(string key, LabelOperator labelOperator)
         {
+            Argument.AssertNotNull(key, nameof(key));
+
             Key = key;
             LabelOperator = labelOperator;
         }
@@ -47,10 +50,10 @@ namespace Azure.Communication.JobRouter
         }
 
         /// <summary> The label key to query against. </summary>
-        public string Key { get; }
+        public string Key { get; set; }
 
         /// <summary> Describes how the value of the label is compared to the value defined on the worker selector. </summary>
-        public LabelOperator LabelOperator { get; }
+        public LabelOperator LabelOperator { get; set; }
 
         /// <summary> Status of the worker selector. </summary>
         public RouterWorkerSelectorStatus? Status { get; }
