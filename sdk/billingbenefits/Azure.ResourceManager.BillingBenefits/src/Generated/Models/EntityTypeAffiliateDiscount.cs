@@ -13,7 +13,7 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Entity type for affiliate discounts. </summary>
-    public partial class EntityTypeAffiliateDiscount : BillingBenefitsDiscountProperties
+    public partial class EntityTypeAffiliateDiscount : DiscountProperties
     {
         /// <summary> Initializes a new instance of <see cref="EntityTypeAffiliateDiscount"/>. </summary>
         /// <param name="productCode"> This is the catalog UPN for the product. </param>

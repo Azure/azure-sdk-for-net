@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="endsOn"> End DateTime in UTC. </param>
         /// <param name="dimensions"> Key-value pairs for additional parameters and metadata. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CreditBreakdownItem(BillingBenefitsCommitment allocation, DateTimeOffset? startsOn, DateTimeOffset? endsOn, IList<CreditDimension> dimensions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CreditBreakdownItem(Commitment allocation, DateTimeOffset? startsOn, DateTimeOffset? endsOn, IList<CreditDimension> dimensions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Allocation = allocation;
             StartsOn = startsOn;
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Allocation details including currency and amount for this breakdown item. </summary>
-        public BillingBenefitsCommitment Allocation { get; set; }
+        public Commitment Allocation { get; set; }
 
         /// <summary> Start DateTime. </summary>
         public DateTimeOffset? StartsOn { get; set; }

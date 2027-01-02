@@ -15,33 +15,33 @@ namespace Azure.AI.Language.Text
     {
         private readonly string _value;
         /// <summary> ABA Routing number. </summary>
-        private const string AbaRoutingNumberValue = "ABARoutingNumber";
+        private const string ABARoutingNumberValue = "ABARoutingNumber";
         /// <summary> AR National Identity Number. </summary>
-        private const string ArNationalIdentityNumberValue = "ARNationalIdentityNumber";
+        private const string ARNationalIdentityNumberValue = "ARNationalIdentityNumber";
         /// <summary> AT Bank Account Number. </summary>
-        private const string AuBankAccountNumberValue = "AUBankAccountNumber";
+        private const string AUBankAccountNumberValue = "AUBankAccountNumber";
         /// <summary> AU Driver's License Number. </summary>
-        private const string AuDriversLicenseNumberValue = "AUDriversLicenseNumber";
+        private const string AUDriversLicenseNumberValue = "AUDriversLicenseNumber";
         /// <summary> AU Medical Account Number. </summary>
-        private const string AuMedicalAccountNumberValue = "AUMedicalAccountNumber";
+        private const string AUMedicalAccountNumberValue = "AUMedicalAccountNumber";
         /// <summary> AU Passport Number. </summary>
-        private const string AuPassportNumberValue = "AUPassportNumber";
+        private const string AUPassportNumberValue = "AUPassportNumber";
         /// <summary> AU Tax File Number. </summary>
-        private const string AuTaxFileNumberValue = "AUTaxFileNumber";
+        private const string AUTaxFileNumberValue = "AUTaxFileNumber";
         /// <summary> AU Business Number. </summary>
-        private const string AuBusinessNumberValue = "AUBusinessNumber";
+        private const string AUBusinessNumberValue = "AUBusinessNumber";
         /// <summary> AU Company Number. </summary>
-        private const string AuCompanyNumberValue = "AUCompanyNumber";
+        private const string AUCompanyNumberValue = "AUCompanyNumber";
         /// <summary> AT Identity Card. </summary>
-        private const string AtIdentityCardValue = "ATIdentityCard";
+        private const string ATIdentityCardValue = "ATIdentityCard";
         /// <summary> AT Tax Identification Number. </summary>
-        private const string AtTaxIdentificationNumberValue = "ATTaxIdentificationNumber";
+        private const string ATTaxIdentificationNumberValue = "ATTaxIdentificationNumber";
         /// <summary> AT Value Added Tax Number. </summary>
-        private const string AtValueAddedTaxNumberValue = "ATValueAddedTaxNumber";
+        private const string ATValueAddedTaxNumberValue = "ATValueAddedTaxNumber";
         /// <summary> Azure Document DB Auth Key. </summary>
-        private const string AzureDocumentDbauthKeyValue = "AzureDocumentDBAuthKey";
+        private const string AzureDocumentDBAuthKeyValue = "AzureDocumentDBAuthKey";
         /// <summary> Azure IAAS Database Connection And SQL String. </summary>
-        private const string AzureIaasDatabaseConnectionAndSqlStringValue = "AzureIAASDatabaseConnectionAndSQLString";
+        private const string AzureIAASDatabaseConnectionAndSQLStringValue = "AzureIAASDatabaseConnectionAndSQLString";
         /// <summary> Azure IoT Connection String. </summary>
         private const string AzureIoTConnectionStringValue = "AzureIoTConnectionString";
         /// <summary> Azure Publish Setting Password. </summary>
@@ -49,7 +49,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Azure Redis Cache String. </summary>
         private const string AzureRedisCacheStringValue = "AzureRedisCacheString";
         /// <summary> Azure SAS. </summary>
-        private const string AzureSasValue = "AzureSAS";
+        private const string AzureSASValue = "AzureSAS";
         /// <summary> Azure Service Bus String. </summary>
         private const string AzureServiceBusStringValue = "AzureServiceBusString";
         /// <summary> Azure Storage Account Key. </summary>
@@ -57,287 +57,287 @@ namespace Azure.AI.Language.Text
         /// <summary> Azure Storage Account Generic. </summary>
         private const string AzureStorageAccountGenericValue = "AzureStorageAccountGeneric";
         /// <summary> BE National Number. </summary>
-        private const string BeNationalNumberValue = "BENationalNumber";
+        private const string BENationalNumberValue = "BENationalNumber";
         /// <summary> BE National Number V2. </summary>
-        private const string BeNationalNumberV2Value = "BENationalNumberV2";
+        private const string BENationalNumberV2Value = "BENationalNumberV2";
         /// <summary> BE Value Added Tax Number. </summary>
-        private const string BeValueAddedTaxNumberValue = "BEValueAddedTaxNumber";
+        private const string BEValueAddedTaxNumberValue = "BEValueAddedTaxNumber";
         /// <summary> BR CPF Number. </summary>
-        private const string BrCpfNumberValue = "BRCPFNumber";
+        private const string BRCPFNumberValue = "BRCPFNumber";
         /// <summary> BR Legal Entity Number. </summary>
-        private const string BrLegalEntityNumberValue = "BRLegalEntityNumber";
+        private const string BRLegalEntityNumberValue = "BRLegalEntityNumber";
         /// <summary> BR National ID RG. </summary>
-        private const string BrNationalIdRgValue = "BRNationalIDRG";
+        private const string BRNationalIDRGValue = "BRNationalIDRG";
         /// <summary> BG Uniform Civil Number. </summary>
-        private const string BgUniformCivilNumberValue = "BGUniformCivilNumber";
+        private const string BGUniformCivilNumberValue = "BGUniformCivilNumber";
         /// <summary> CA Bank Account Number. </summary>
-        private const string CaBankAccountNumberValue = "CABankAccountNumber";
+        private const string CABankAccountNumberValue = "CABankAccountNumber";
         /// <summary> CA Driver's License Number. </summary>
-        private const string CaDriversLicenseNumberValue = "CADriversLicenseNumber";
+        private const string CADriversLicenseNumberValue = "CADriversLicenseNumber";
         /// <summary> CA Health Service Number. </summary>
-        private const string CaHealthServiceNumberValue = "CAHealthServiceNumber";
+        private const string CAHealthServiceNumberValue = "CAHealthServiceNumber";
         /// <summary> CA Passport Number. </summary>
-        private const string CaPassportNumberValue = "CAPassportNumber";
+        private const string CAPassportNumberValue = "CAPassportNumber";
         /// <summary> CA Personal Health Identification. </summary>
-        private const string CaPersonalHealthIdentificationValue = "CAPersonalHealthIdentification";
+        private const string CAPersonalHealthIdentificationValue = "CAPersonalHealthIdentification";
         /// <summary> CA Social Insurance Number. </summary>
-        private const string CaSocialInsuranceNumberValue = "CASocialInsuranceNumber";
+        private const string CASocialInsuranceNumberValue = "CASocialInsuranceNumber";
         /// <summary> CL Identity Card Number. </summary>
-        private const string ClIdentityCardNumberValue = "CLIdentityCardNumber";
+        private const string CLIdentityCardNumberValue = "CLIdentityCardNumber";
         /// <summary> CN Resident Identity Card Number. </summary>
-        private const string CnResidentIdentityCardNumberValue = "CNResidentIdentityCardNumber";
+        private const string CNResidentIdentityCardNumberValue = "CNResidentIdentityCardNumber";
         /// <summary> Credit Card Number. </summary>
         private const string CreditCardNumberValue = "CreditCardNumber";
         /// <summary> HR Identity Card Number. </summary>
-        private const string HrIdentityCardNumberValue = "HRIdentityCardNumber";
+        private const string HRIdentityCardNumberValue = "HRIdentityCardNumber";
         /// <summary> HR National ID Number. </summary>
-        private const string HrNationalIdNumberValue = "HRNationalIDNumber";
+        private const string HRNationalIDNumberValue = "HRNationalIDNumber";
         /// <summary> HR Personal Identification Number. </summary>
-        private const string HrPersonalIdentificationNumberValue = "HRPersonalIdentificationNumber";
+        private const string HRPersonalIdentificationNumberValue = "HRPersonalIdentificationNumber";
         /// <summary> HR Personal Identification OIB Number V2. </summary>
-        private const string HrPersonalIdentificationOIBNumberV2Value = "HRPersonalIdentificationOIBNumberV2";
+        private const string HRPersonalIdentificationOIBNumberV2Value = "HRPersonalIdentificationOIBNumberV2";
         /// <summary> CY Identity Card. </summary>
-        private const string CyIdentityCardValue = "CYIdentityCard";
+        private const string CYIdentityCardValue = "CYIdentityCard";
         /// <summary> CY Tax Identification Number. </summary>
-        private const string CyTaxIdentificationNumberValue = "CYTaxIdentificationNumber";
+        private const string CYTaxIdentificationNumberValue = "CYTaxIdentificationNumber";
         /// <summary> CZ Personal Identity Number. </summary>
-        private const string CzPersonalIdentityNumberValue = "CZPersonalIdentityNumber";
+        private const string CZPersonalIdentityNumberValue = "CZPersonalIdentityNumber";
         /// <summary> CZ Personal Identity V2. </summary>
-        private const string CzPersonalIdentityV2Value = "CZPersonalIdentityV2";
+        private const string CZPersonalIdentityV2Value = "CZPersonalIdentityV2";
         /// <summary> DK Personal Identification Number. </summary>
-        private const string DkPersonalIdentificationNumberValue = "DKPersonalIdentificationNumber";
+        private const string DKPersonalIdentificationNumberValue = "DKPersonalIdentificationNumber";
         /// <summary> DK Personal Identification V2. </summary>
-        private const string DkPersonalIdentificationV2Value = "DKPersonalIdentificationV2";
+        private const string DKPersonalIdentificationV2Value = "DKPersonalIdentificationV2";
         /// <summary> Drug Enforcement Agency Number. </summary>
         private const string DrugEnforcementAgencyNumberValue = "DrugEnforcementAgencyNumber";
         /// <summary> EE Personal Identification Code. </summary>
-        private const string EePersonalIdentificationCodeValue = "EEPersonalIdentificationCode";
+        private const string EEPersonalIdentificationCodeValue = "EEPersonalIdentificationCode";
         /// <summary> EU Debit Card Number. </summary>
-        private const string EuDebitCardNumberValue = "EUDebitCardNumber";
+        private const string EUDebitCardNumberValue = "EUDebitCardNumber";
         /// <summary> EU Driver's License Number. </summary>
-        private const string EuDriversLicenseNumberValue = "EUDriversLicenseNumber";
+        private const string EUDriversLicenseNumberValue = "EUDriversLicenseNumber";
         /// <summary> EU GPS Coordinates. </summary>
-        private const string EuGpsCoordinatesValue = "EUGPSCoordinates";
+        private const string EUGPSCoordinatesValue = "EUGPSCoordinates";
         /// <summary> EU National Identification Number. </summary>
-        private const string EuNationalIdentificationNumberValue = "EUNationalIdentificationNumber";
+        private const string EUNationalIdentificationNumberValue = "EUNationalIdentificationNumber";
         /// <summary> EU Passport Number. </summary>
-        private const string EuPassportNumberValue = "EUPassportNumber";
+        private const string EUPassportNumberValue = "EUPassportNumber";
         /// <summary> EU Social Security Number. </summary>
-        private const string EuSocialSecurityNumberValue = "EUSocialSecurityNumber";
+        private const string EUSocialSecurityNumberValue = "EUSocialSecurityNumber";
         /// <summary> EU Tax Identification Number. </summary>
-        private const string EuTaxIdentificationNumberValue = "EUTaxIdentificationNumber";
+        private const string EUTaxIdentificationNumberValue = "EUTaxIdentificationNumber";
         /// <summary> FI European Health Number. </summary>
-        private const string FiEuropeanHealthNumberValue = "FIEuropeanHealthNumber";
+        private const string FIEuropeanHealthNumberValue = "FIEuropeanHealthNumber";
         /// <summary> FI National ID. </summary>
-        private const string FiNationalIdValue = "FINationalID";
+        private const string FINationalIDValue = "FINationalID";
         /// <summary> FI National ID V2. </summary>
-        private const string FiNationalIdV2Value = "FINationalIDV2";
+        private const string FINationalIDV2Value = "FINationalIDV2";
         /// <summary> FI Passport Number. </summary>
-        private const string FiPassportNumberValue = "FIPassportNumber";
+        private const string FIPassportNumberValue = "FIPassportNumber";
         /// <summary> FR Driver's License Number. </summary>
-        private const string FrDriversLicenseNumberValue = "FRDriversLicenseNumber";
+        private const string FRDriversLicenseNumberValue = "FRDriversLicenseNumber";
         /// <summary> FR Health Insurance Number. </summary>
-        private const string FrHealthInsuranceNumberValue = "FRHealthInsuranceNumber";
+        private const string FRHealthInsuranceNumberValue = "FRHealthInsuranceNumber";
         /// <summary> FR National ID. </summary>
-        private const string FrNationalIdValue = "FRNationalID";
+        private const string FRNationalIDValue = "FRNationalID";
         /// <summary> FR Passport Number. </summary>
-        private const string FrPassportNumberValue = "FRPassportNumber";
+        private const string FRPassportNumberValue = "FRPassportNumber";
         /// <summary> FR Social Security Number. </summary>
-        private const string FrSocialSecurityNumberValue = "FRSocialSecurityNumber";
+        private const string FRSocialSecurityNumberValue = "FRSocialSecurityNumber";
         /// <summary> FR Tax Identification Number. </summary>
-        private const string FrTaxIdentificationNumberValue = "FRTaxIdentificationNumber";
+        private const string FRTaxIdentificationNumberValue = "FRTaxIdentificationNumber";
         /// <summary> FR Value Added Tax Number. </summary>
-        private const string FrValueAddedTaxNumberValue = "FRValueAddedTaxNumber";
+        private const string FRValueAddedTaxNumberValue = "FRValueAddedTaxNumber";
         /// <summary> DE Driver's License Number. </summary>
-        private const string DeDriversLicenseNumberValue = "DEDriversLicenseNumber";
+        private const string DEDriversLicenseNumberValue = "DEDriversLicenseNumber";
         /// <summary> DE Passport Number. </summary>
-        private const string DePassportNumberValue = "DEPassportNumber";
+        private const string DEPassportNumberValue = "DEPassportNumber";
         /// <summary> DE Identity Card Number. </summary>
-        private const string DeIdentityCardNumberValue = "DEIdentityCardNumber";
+        private const string DEIdentityCardNumberValue = "DEIdentityCardNumber";
         /// <summary> DE Tax Identification Number. </summary>
-        private const string DeTaxIdentificationNumberValue = "DETaxIdentificationNumber";
+        private const string DETaxIdentificationNumberValue = "DETaxIdentificationNumber";
         /// <summary> DE Value Added Number. </summary>
-        private const string DeValueAddedNumberValue = "DEValueAddedNumber";
+        private const string DEValueAddedNumberValue = "DEValueAddedNumber";
         /// <summary> GR National ID Card. </summary>
-        private const string GrNationalIdCardValue = "GRNationalIDCard";
+        private const string GRNationalIDCardValue = "GRNationalIDCard";
         /// <summary> GR National ID V2. </summary>
-        private const string GrNationalIdV2Value = "GRNationalIDV2";
+        private const string GRNationalIDV2Value = "GRNationalIDV2";
         /// <summary> GR Tax Identification Number. </summary>
-        private const string GrTaxIdentificationNumberValue = "GRTaxIdentificationNumber";
+        private const string GRTaxIdentificationNumberValue = "GRTaxIdentificationNumber";
         /// <summary> HK Identity Card Number. </summary>
-        private const string HkIdentityCardNumberValue = "HKIdentityCardNumber";
+        private const string HKIdentityCardNumberValue = "HKIdentityCardNumber";
         /// <summary> HU Value Added Number. </summary>
-        private const string HuValueAddedNumberValue = "HUValueAddedNumber";
+        private const string HUValueAddedNumberValue = "HUValueAddedNumber";
         /// <summary> HU Personal Identification Number. </summary>
-        private const string HuPersonalIdentificationNumberValue = "HUPersonalIdentificationNumber";
+        private const string HUPersonalIdentificationNumberValue = "HUPersonalIdentificationNumber";
         /// <summary> HU Tax Identification Number. </summary>
-        private const string HuTaxIdentificationNumberValue = "HUTaxIdentificationNumber";
+        private const string HUTaxIdentificationNumberValue = "HUTaxIdentificationNumber";
         /// <summary> IN Permanent Account. </summary>
-        private const string InPermanentAccountValue = "INPermanentAccount";
+        private const string INPermanentAccountValue = "INPermanentAccount";
         /// <summary> IN Unique Identification Number. </summary>
-        private const string InUniqueIdentificationNumberValue = "INUniqueIdentificationNumber";
+        private const string INUniqueIdentificationNumberValue = "INUniqueIdentificationNumber";
         /// <summary> ID Identity Card Number. </summary>
-        private const string IdIdentityCardNumberValue = "IDIdentityCardNumber";
+        private const string IDIdentityCardNumberValue = "IDIdentityCardNumber";
         /// <summary> International Banking Account Number. </summary>
         private const string InternationalBankingAccountNumberValue = "InternationalBankingAccountNumber";
         /// <summary> IE Personal Public Service Number. </summary>
-        private const string IePersonalPublicServiceNumberValue = "IEPersonalPublicServiceNumber";
+        private const string IEPersonalPublicServiceNumberValue = "IEPersonalPublicServiceNumber";
         /// <summary> IE Personal Public Service Number V2. </summary>
-        private const string IePersonalPublicServiceNumberV2Value = "IEPersonalPublicServiceNumberV2";
+        private const string IEPersonalPublicServiceNumberV2Value = "IEPersonalPublicServiceNumberV2";
         /// <summary> IL Bank Account Number. </summary>
-        private const string IlBankAccountNumberValue = "ILBankAccountNumber";
+        private const string ILBankAccountNumberValue = "ILBankAccountNumber";
         /// <summary> IL National ID. </summary>
-        private const string IlNationalIdValue = "ILNationalID";
+        private const string ILNationalIDValue = "ILNationalID";
         /// <summary> IT Driver's License Number. </summary>
-        private const string ItDriversLicenseNumberValue = "ITDriversLicenseNumber";
+        private const string ITDriversLicenseNumberValue = "ITDriversLicenseNumber";
         /// <summary> IT Fiscal Code. </summary>
-        private const string ItFiscalCodeValue = "ITFiscalCode";
+        private const string ITFiscalCodeValue = "ITFiscalCode";
         /// <summary> IT Value Added Tax Number. </summary>
-        private const string ItValueAddedTaxNumberValue = "ITValueAddedTaxNumber";
+        private const string ITValueAddedTaxNumberValue = "ITValueAddedTaxNumber";
         /// <summary> JP Bank Account Number. </summary>
-        private const string JpBankAccountNumberValue = "JPBankAccountNumber";
+        private const string JPBankAccountNumberValue = "JPBankAccountNumber";
         /// <summary> JP Driver's License Number. </summary>
-        private const string JpDriversLicenseNumberValue = "JPDriversLicenseNumber";
+        private const string JPDriversLicenseNumberValue = "JPDriversLicenseNumber";
         /// <summary> JP Passport Number. </summary>
-        private const string JpPassportNumberValue = "JPPassportNumber";
+        private const string JPPassportNumberValue = "JPPassportNumber";
         /// <summary> JP Resident Registration Number. </summary>
-        private const string JpResidentRegistrationNumberValue = "JPResidentRegistrationNumber";
+        private const string JPResidentRegistrationNumberValue = "JPResidentRegistrationNumber";
         /// <summary> JP Social Insurance Number. </summary>
-        private const string JpSocialInsuranceNumberValue = "JPSocialInsuranceNumber";
+        private const string JPSocialInsuranceNumberValue = "JPSocialInsuranceNumber";
         /// <summary> JP My Number Corporate. </summary>
-        private const string JpMyNumberCorporateValue = "JPMyNumberCorporate";
+        private const string JPMyNumberCorporateValue = "JPMyNumberCorporate";
         /// <summary> JP My Number Personal. </summary>
-        private const string JpMyNumberPersonalValue = "JPMyNumberPersonal";
+        private const string JPMyNumberPersonalValue = "JPMyNumberPersonal";
         /// <summary> JP Residence Card Number. </summary>
-        private const string JpResidenceCardNumberValue = "JPResidenceCardNumber";
+        private const string JPResidenceCardNumberValue = "JPResidenceCardNumber";
         /// <summary> LV Personal Code. </summary>
-        private const string LvPersonalCodeValue = "LVPersonalCode";
+        private const string LVPersonalCodeValue = "LVPersonalCode";
         /// <summary> LT Personal Code. </summary>
-        private const string LtPersonalCodeValue = "LTPersonalCode";
+        private const string LTPersonalCodeValue = "LTPersonalCode";
         /// <summary> LU National Identification Number Natural. </summary>
-        private const string LuNationalIdentificationNumberNaturalValue = "LUNationalIdentificationNumberNatural";
+        private const string LUNationalIdentificationNumberNaturalValue = "LUNationalIdentificationNumberNatural";
         /// <summary> LU National Identification Number Non Natural. </summary>
-        private const string LuNationalIdentificationNumberNonNaturalValue = "LUNationalIdentificationNumberNonNatural";
+        private const string LUNationalIdentificationNumberNonNaturalValue = "LUNationalIdentificationNumberNonNatural";
         /// <summary> MY Identity Card Number. </summary>
-        private const string MyIdentityCardNumberValue = "MYIdentityCardNumber";
+        private const string MYIdentityCardNumberValue = "MYIdentityCardNumber";
         /// <summary> MT Identity Card Number. </summary>
-        private const string MtIdentityCardNumberValue = "MTIdentityCardNumber";
+        private const string MTIdentityCardNumberValue = "MTIdentityCardNumber";
         /// <summary> MT Tax ID Number. </summary>
-        private const string MtTaxIdNumberValue = "MTTaxIDNumber";
+        private const string MTTaxIDNumberValue = "MTTaxIDNumber";
         /// <summary> NL Citizens Service Number. </summary>
-        private const string NlCitizensServiceNumberValue = "NLCitizensServiceNumber";
+        private const string NLCitizensServiceNumberValue = "NLCitizensServiceNumber";
         /// <summary> NL Citizens Service Number V2. </summary>
-        private const string NlCitizensServiceNumberV2Value = "NLCitizensServiceNumberV2";
+        private const string NLCitizensServiceNumberV2Value = "NLCitizensServiceNumberV2";
         /// <summary> NL Tax Identification Number. </summary>
-        private const string NlTaxIdentificationNumberValue = "NLTaxIdentificationNumber";
+        private const string NLTaxIdentificationNumberValue = "NLTaxIdentificationNumber";
         /// <summary> NL Value Added Tax Number. </summary>
-        private const string NlValueAddedTaxNumberValue = "NLValueAddedTaxNumber";
+        private const string NLValueAddedTaxNumberValue = "NLValueAddedTaxNumber";
         /// <summary> NZ Bank Account Number. </summary>
-        private const string NzBankAccountNumberValue = "NZBankAccountNumber";
+        private const string NZBankAccountNumberValue = "NZBankAccountNumber";
         /// <summary> NZ Driver's License Number. </summary>
-        private const string NzDriversLicenseNumberValue = "NZDriversLicenseNumber";
+        private const string NZDriversLicenseNumberValue = "NZDriversLicenseNumber";
         /// <summary> NZ Inland Revenue Number. </summary>
-        private const string NzInlandRevenueNumberValue = "NZInlandRevenueNumber";
+        private const string NZInlandRevenueNumberValue = "NZInlandRevenueNumber";
         /// <summary> NZ Ministry Of Health Number. </summary>
-        private const string NzMinistryOfHealthNumberValue = "NZMinistryOfHealthNumber";
+        private const string NZMinistryOfHealthNumberValue = "NZMinistryOfHealthNumber";
         /// <summary> NZ Social Welfare Number. </summary>
-        private const string NzSocialWelfareNumberValue = "NZSocialWelfareNumber";
+        private const string NZSocialWelfareNumberValue = "NZSocialWelfareNumber";
         /// <summary> NO Identity Number. </summary>
-        private const string NoIdentityNumberValue = "NOIdentityNumber";
+        private const string NOIdentityNumberValue = "NOIdentityNumber";
         /// <summary> PH Unified Multi Purpose ID Number. </summary>
-        private const string PhUnifiedMultiPurposeIdNumberValue = "PHUnifiedMultiPurposeIDNumber";
+        private const string PHUnifiedMultiPurposeIDNumberValue = "PHUnifiedMultiPurposeIDNumber";
         /// <summary> PL Identity Card. </summary>
-        private const string PlIdentityCardValue = "PLIdentityCard";
+        private const string PLIdentityCardValue = "PLIdentityCard";
         /// <summary> PL National ID. </summary>
-        private const string PlNationalIdValue = "PLNationalID";
+        private const string PLNationalIDValue = "PLNationalID";
         /// <summary> PL National ID V2. </summary>
-        private const string PlNationalIdV2Value = "PLNationalIDV2";
+        private const string PLNationalIDV2Value = "PLNationalIDV2";
         /// <summary> PL Passport Number. </summary>
-        private const string PlPassportNumberValue = "PLPassportNumber";
+        private const string PLPassportNumberValue = "PLPassportNumber";
         /// <summary> PL Tax Identification Number. </summary>
-        private const string PlTaxIdentificationNumberValue = "PLTaxIdentificationNumber";
+        private const string PLTaxIdentificationNumberValue = "PLTaxIdentificationNumber";
         /// <summary> PL REGON Number. </summary>
-        private const string PlRegonNumberValue = "PLREGONNumber";
+        private const string PLREGONNumberValue = "PLREGONNumber";
         /// <summary> PT Citizen Card Number. </summary>
-        private const string PtCitizenCardNumberValue = "PTCitizenCardNumber";
+        private const string PTCitizenCardNumberValue = "PTCitizenCardNumber";
         /// <summary> PT Citizen Card Number V2. </summary>
-        private const string PtCitizenCardNumberV2Value = "PTCitizenCardNumberV2";
+        private const string PTCitizenCardNumberV2Value = "PTCitizenCardNumberV2";
         /// <summary> PT Tax Identification Number. </summary>
-        private const string PtTaxIdentificationNumberValue = "PTTaxIdentificationNumber";
+        private const string PTTaxIdentificationNumberValue = "PTTaxIdentificationNumber";
         /// <summary> RO Personal Numerical Code. </summary>
-        private const string RoPersonalNumericalCodeValue = "ROPersonalNumericalCode";
+        private const string ROPersonalNumericalCodeValue = "ROPersonalNumericalCode";
         /// <summary> RU Passport Number Domestic. </summary>
-        private const string RuPassportNumberDomesticValue = "RUPassportNumberDomestic";
+        private const string RUPassportNumberDomesticValue = "RUPassportNumberDomestic";
         /// <summary> RU Passport Number International. </summary>
-        private const string RuPassportNumberInternationalValue = "RUPassportNumberInternational";
+        private const string RUPassportNumberInternationalValue = "RUPassportNumberInternational";
         /// <summary> SA National ID. </summary>
-        private const string SaNationalIdValue = "SANationalID";
+        private const string SANationalIDValue = "SANationalID";
         /// <summary> SG National Registration Identity Card Number. </summary>
-        private const string SgNationalRegistrationIdentityCardNumberValue = "SGNationalRegistrationIdentityCardNumber";
+        private const string SGNationalRegistrationIdentityCardNumberValue = "SGNationalRegistrationIdentityCardNumber";
         /// <summary> SK Personal Number. </summary>
-        private const string SkPersonalNumberValue = "SKPersonalNumber";
+        private const string SKPersonalNumberValue = "SKPersonalNumber";
         /// <summary> SI Tax Identification Number. </summary>
-        private const string SiTaxIdentificationNumberValue = "SITaxIdentificationNumber";
+        private const string SITaxIdentificationNumberValue = "SITaxIdentificationNumber";
         /// <summary> SI Unique Master Citizen Number. </summary>
-        private const string SiUniqueMasterCitizenNumberValue = "SIUniqueMasterCitizenNumber";
+        private const string SIUniqueMasterCitizenNumberValue = "SIUniqueMasterCitizenNumber";
         /// <summary> ZA Identification Number. </summary>
-        private const string ZaIdentificationNumberValue = "ZAIdentificationNumber";
+        private const string ZAIdentificationNumberValue = "ZAIdentificationNumber";
         /// <summary> KR Resident Registration Number. </summary>
-        private const string KrResidentRegistrationNumberValue = "KRResidentRegistrationNumber";
+        private const string KRResidentRegistrationNumberValue = "KRResidentRegistrationNumber";
         /// <summary> ES DNI. </summary>
-        private const string EsDniValue = "ESDNI";
+        private const string ESDNIValue = "ESDNI";
         /// <summary> ES Social Security Number. </summary>
-        private const string EsSocialSecurityNumberValue = "ESSocialSecurityNumber";
+        private const string ESSocialSecurityNumberValue = "ESSocialSecurityNumber";
         /// <summary> ES Tax Identification Number. </summary>
-        private const string EsTaxIdentificationNumberValue = "ESTaxIdentificationNumber";
+        private const string ESTaxIdentificationNumberValue = "ESTaxIdentificationNumber";
         /// <summary> SQL Server Connection String. </summary>
-        private const string SqlServerConnectionStringValue = "SQLServerConnectionString";
+        private const string SQLServerConnectionStringValue = "SQLServerConnectionString";
         /// <summary> SE National ID. </summary>
-        private const string SeNationalIdValue = "SENationalID";
+        private const string SENationalIDValue = "SENationalID";
         /// <summary> SE National ID V2. </summary>
-        private const string SeNationalIdV2Value = "SENationalIDV2";
+        private const string SENationalIDV2Value = "SENationalIDV2";
         /// <summary> SE Passport Number. </summary>
-        private const string SePassportNumberValue = "SEPassportNumber";
+        private const string SEPassportNumberValue = "SEPassportNumber";
         /// <summary> SE Tax Identification Number. </summary>
-        private const string SeTaxIdentificationNumberValue = "SETaxIdentificationNumber";
+        private const string SETaxIdentificationNumberValue = "SETaxIdentificationNumber";
         /// <summary> SWIFT Code. </summary>
-        private const string SwiftCodeValue = "SWIFTCode";
+        private const string SWIFTCodeValue = "SWIFTCode";
         /// <summary> CH Social Security Number. </summary>
-        private const string ChSocialSecurityNumberValue = "CHSocialSecurityNumber";
+        private const string CHSocialSecurityNumberValue = "CHSocialSecurityNumber";
         /// <summary> TW National ID. </summary>
-        private const string TwNationalIdValue = "TWNationalID";
+        private const string TWNationalIDValue = "TWNationalID";
         /// <summary> TW Passport Number. </summary>
-        private const string TwPassportNumberValue = "TWPassportNumber";
+        private const string TWPassportNumberValue = "TWPassportNumber";
         /// <summary> TW Resident Certificate. </summary>
-        private const string TwResidentCertificateValue = "TWResidentCertificate";
+        private const string TWResidentCertificateValue = "TWResidentCertificate";
         /// <summary> TH Population Identification Code. </summary>
-        private const string ThPopulationIdentificationCodeValue = "THPopulationIdentificationCode";
+        private const string THPopulationIdentificationCodeValue = "THPopulationIdentificationCode";
         /// <summary> TR National Identification Number. </summary>
-        private const string TrNationalIdentificationNumberValue = "TRNationalIdentificationNumber";
+        private const string TRNationalIdentificationNumberValue = "TRNationalIdentificationNumber";
         /// <summary> UK Driver's License Number. </summary>
-        private const string UkDriversLicenseNumberValue = "UKDriversLicenseNumber";
+        private const string UKDriversLicenseNumberValue = "UKDriversLicenseNumber";
         /// <summary> UK Electoral Roll Number. </summary>
-        private const string UkElectoralRollNumberValue = "UKElectoralRollNumber";
+        private const string UKElectoralRollNumberValue = "UKElectoralRollNumber";
         /// <summary> UK National Health Number. </summary>
-        private const string UkNationalHealthNumberValue = "UKNationalHealthNumber";
+        private const string UKNationalHealthNumberValue = "UKNationalHealthNumber";
         /// <summary> UK National Insurance Number. </summary>
-        private const string UkNationalInsuranceNumberValue = "UKNationalInsuranceNumber";
+        private const string UKNationalInsuranceNumberValue = "UKNationalInsuranceNumber";
         /// <summary> UK Unique Taxpayer Number. </summary>
-        private const string UkUniqueTaxpayerNumberValue = "UKUniqueTaxpayerNumber";
+        private const string UKUniqueTaxpayerNumberValue = "UKUniqueTaxpayerNumber";
         /// <summary> US UK Passport Number. </summary>
-        private const string UsUkPassportNumberValue = "USUKPassportNumber";
+        private const string USUKPassportNumberValue = "USUKPassportNumber";
         /// <summary> US Bank Account Number. </summary>
-        private const string UsBankAccountNumberValue = "USBankAccountNumber";
+        private const string USBankAccountNumberValue = "USBankAccountNumber";
         /// <summary> US Driver's License Number. </summary>
-        private const string UsDriversLicenseNumberValue = "USDriversLicenseNumber";
+        private const string USDriversLicenseNumberValue = "USDriversLicenseNumber";
         /// <summary> US Individual Taxpayer Identification. </summary>
-        private const string UsIndividualTaxpayerIdentificationValue = "USIndividualTaxpayerIdentification";
+        private const string USIndividualTaxpayerIdentificationValue = "USIndividualTaxpayerIdentification";
         /// <summary> US Social Security Number. </summary>
-        private const string UsSocialSecurityNumberValue = "USSocialSecurityNumber";
+        private const string USSocialSecurityNumberValue = "USSocialSecurityNumber";
         /// <summary> UA Passport Number Domestic. </summary>
-        private const string UaPassportNumberDomesticValue = "UAPassportNumberDomestic";
+        private const string UAPassportNumberDomesticValue = "UAPassportNumberDomestic";
         /// <summary> UA Passport Number International. </summary>
-        private const string UaPassportNumberInternationalValue = "UAPassportNumberInternational";
+        private const string UAPassportNumberInternationalValue = "UAPassportNumberInternational";
         /// <summary> Organization. </summary>
         private const string OrganizationValue = "Organization";
         /// <summary> Email. </summary>
@@ -420,46 +420,46 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> ABA Routing number. </summary>
-        public static PiiCategoriesExclude AbaRoutingNumber { get; } = new PiiCategoriesExclude(AbaRoutingNumberValue);
+        public static PiiCategoriesExclude ABARoutingNumber { get; } = new PiiCategoriesExclude(ABARoutingNumberValue);
 
         /// <summary> AR National Identity Number. </summary>
-        public static PiiCategoriesExclude ArNationalIdentityNumber { get; } = new PiiCategoriesExclude(ArNationalIdentityNumberValue);
+        public static PiiCategoriesExclude ARNationalIdentityNumber { get; } = new PiiCategoriesExclude(ARNationalIdentityNumberValue);
 
         /// <summary> AT Bank Account Number. </summary>
-        public static PiiCategoriesExclude AuBankAccountNumber { get; } = new PiiCategoriesExclude(AuBankAccountNumberValue);
+        public static PiiCategoriesExclude AUBankAccountNumber { get; } = new PiiCategoriesExclude(AUBankAccountNumberValue);
 
         /// <summary> AU Driver's License Number. </summary>
-        public static PiiCategoriesExclude AuDriversLicenseNumber { get; } = new PiiCategoriesExclude(AuDriversLicenseNumberValue);
+        public static PiiCategoriesExclude AUDriversLicenseNumber { get; } = new PiiCategoriesExclude(AUDriversLicenseNumberValue);
 
         /// <summary> AU Medical Account Number. </summary>
-        public static PiiCategoriesExclude AuMedicalAccountNumber { get; } = new PiiCategoriesExclude(AuMedicalAccountNumberValue);
+        public static PiiCategoriesExclude AUMedicalAccountNumber { get; } = new PiiCategoriesExclude(AUMedicalAccountNumberValue);
 
         /// <summary> AU Passport Number. </summary>
-        public static PiiCategoriesExclude AuPassportNumber { get; } = new PiiCategoriesExclude(AuPassportNumberValue);
+        public static PiiCategoriesExclude AUPassportNumber { get; } = new PiiCategoriesExclude(AUPassportNumberValue);
 
         /// <summary> AU Tax File Number. </summary>
-        public static PiiCategoriesExclude AuTaxFileNumber { get; } = new PiiCategoriesExclude(AuTaxFileNumberValue);
+        public static PiiCategoriesExclude AUTaxFileNumber { get; } = new PiiCategoriesExclude(AUTaxFileNumberValue);
 
         /// <summary> AU Business Number. </summary>
-        public static PiiCategoriesExclude AuBusinessNumber { get; } = new PiiCategoriesExclude(AuBusinessNumberValue);
+        public static PiiCategoriesExclude AUBusinessNumber { get; } = new PiiCategoriesExclude(AUBusinessNumberValue);
 
         /// <summary> AU Company Number. </summary>
-        public static PiiCategoriesExclude AuCompanyNumber { get; } = new PiiCategoriesExclude(AuCompanyNumberValue);
+        public static PiiCategoriesExclude AUCompanyNumber { get; } = new PiiCategoriesExclude(AUCompanyNumberValue);
 
         /// <summary> AT Identity Card. </summary>
-        public static PiiCategoriesExclude AtIdentityCard { get; } = new PiiCategoriesExclude(AtIdentityCardValue);
+        public static PiiCategoriesExclude ATIdentityCard { get; } = new PiiCategoriesExclude(ATIdentityCardValue);
 
         /// <summary> AT Tax Identification Number. </summary>
-        public static PiiCategoriesExclude AtTaxIdentificationNumber { get; } = new PiiCategoriesExclude(AtTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude ATTaxIdentificationNumber { get; } = new PiiCategoriesExclude(ATTaxIdentificationNumberValue);
 
         /// <summary> AT Value Added Tax Number. </summary>
-        public static PiiCategoriesExclude AtValueAddedTaxNumber { get; } = new PiiCategoriesExclude(AtValueAddedTaxNumberValue);
+        public static PiiCategoriesExclude ATValueAddedTaxNumber { get; } = new PiiCategoriesExclude(ATValueAddedTaxNumberValue);
 
         /// <summary> Azure Document DB Auth Key. </summary>
-        public static PiiCategoriesExclude AzureDocumentDbauthKey { get; } = new PiiCategoriesExclude(AzureDocumentDbauthKeyValue);
+        public static PiiCategoriesExclude AzureDocumentDBAuthKey { get; } = new PiiCategoriesExclude(AzureDocumentDBAuthKeyValue);
 
         /// <summary> Azure IAAS Database Connection And SQL String. </summary>
-        public static PiiCategoriesExclude AzureIaasDatabaseConnectionAndSqlString { get; } = new PiiCategoriesExclude(AzureIaasDatabaseConnectionAndSqlStringValue);
+        public static PiiCategoriesExclude AzureIAASDatabaseConnectionAndSQLString { get; } = new PiiCategoriesExclude(AzureIAASDatabaseConnectionAndSQLStringValue);
 
         /// <summary> Azure IoT Connection String. </summary>
         public static PiiCategoriesExclude AzureIoTConnectionString { get; } = new PiiCategoriesExclude(AzureIoTConnectionStringValue);
@@ -471,7 +471,7 @@ namespace Azure.AI.Language.Text
         public static PiiCategoriesExclude AzureRedisCacheString { get; } = new PiiCategoriesExclude(AzureRedisCacheStringValue);
 
         /// <summary> Azure SAS. </summary>
-        public static PiiCategoriesExclude AzureSas { get; } = new PiiCategoriesExclude(AzureSasValue);
+        public static PiiCategoriesExclude AzureSAS { get; } = new PiiCategoriesExclude(AzureSASValue);
 
         /// <summary> Azure Service Bus String. </summary>
         public static PiiCategoriesExclude AzureServiceBusString { get; } = new PiiCategoriesExclude(AzureServiceBusStringValue);
@@ -483,427 +483,427 @@ namespace Azure.AI.Language.Text
         public static PiiCategoriesExclude AzureStorageAccountGeneric { get; } = new PiiCategoriesExclude(AzureStorageAccountGenericValue);
 
         /// <summary> BE National Number. </summary>
-        public static PiiCategoriesExclude BeNationalNumber { get; } = new PiiCategoriesExclude(BeNationalNumberValue);
+        public static PiiCategoriesExclude BENationalNumber { get; } = new PiiCategoriesExclude(BENationalNumberValue);
 
         /// <summary> BE National Number V2. </summary>
-        public static PiiCategoriesExclude BeNationalNumberV2 { get; } = new PiiCategoriesExclude(BeNationalNumberV2Value);
+        public static PiiCategoriesExclude BENationalNumberV2 { get; } = new PiiCategoriesExclude(BENationalNumberV2Value);
 
         /// <summary> BE Value Added Tax Number. </summary>
-        public static PiiCategoriesExclude BeValueAddedTaxNumber { get; } = new PiiCategoriesExclude(BeValueAddedTaxNumberValue);
+        public static PiiCategoriesExclude BEValueAddedTaxNumber { get; } = new PiiCategoriesExclude(BEValueAddedTaxNumberValue);
 
         /// <summary> BR CPF Number. </summary>
-        public static PiiCategoriesExclude BrCpfNumber { get; } = new PiiCategoriesExclude(BrCpfNumberValue);
+        public static PiiCategoriesExclude BRCPFNumber { get; } = new PiiCategoriesExclude(BRCPFNumberValue);
 
         /// <summary> BR Legal Entity Number. </summary>
-        public static PiiCategoriesExclude BrLegalEntityNumber { get; } = new PiiCategoriesExclude(BrLegalEntityNumberValue);
+        public static PiiCategoriesExclude BRLegalEntityNumber { get; } = new PiiCategoriesExclude(BRLegalEntityNumberValue);
 
         /// <summary> BR National ID RG. </summary>
-        public static PiiCategoriesExclude BrNationalIdRg { get; } = new PiiCategoriesExclude(BrNationalIdRgValue);
+        public static PiiCategoriesExclude BRNationalIDRG { get; } = new PiiCategoriesExclude(BRNationalIDRGValue);
 
         /// <summary> BG Uniform Civil Number. </summary>
-        public static PiiCategoriesExclude BgUniformCivilNumber { get; } = new PiiCategoriesExclude(BgUniformCivilNumberValue);
+        public static PiiCategoriesExclude BGUniformCivilNumber { get; } = new PiiCategoriesExclude(BGUniformCivilNumberValue);
 
         /// <summary> CA Bank Account Number. </summary>
-        public static PiiCategoriesExclude CaBankAccountNumber { get; } = new PiiCategoriesExclude(CaBankAccountNumberValue);
+        public static PiiCategoriesExclude CABankAccountNumber { get; } = new PiiCategoriesExclude(CABankAccountNumberValue);
 
         /// <summary> CA Driver's License Number. </summary>
-        public static PiiCategoriesExclude CaDriversLicenseNumber { get; } = new PiiCategoriesExclude(CaDriversLicenseNumberValue);
+        public static PiiCategoriesExclude CADriversLicenseNumber { get; } = new PiiCategoriesExclude(CADriversLicenseNumberValue);
 
         /// <summary> CA Health Service Number. </summary>
-        public static PiiCategoriesExclude CaHealthServiceNumber { get; } = new PiiCategoriesExclude(CaHealthServiceNumberValue);
+        public static PiiCategoriesExclude CAHealthServiceNumber { get; } = new PiiCategoriesExclude(CAHealthServiceNumberValue);
 
         /// <summary> CA Passport Number. </summary>
-        public static PiiCategoriesExclude CaPassportNumber { get; } = new PiiCategoriesExclude(CaPassportNumberValue);
+        public static PiiCategoriesExclude CAPassportNumber { get; } = new PiiCategoriesExclude(CAPassportNumberValue);
 
         /// <summary> CA Personal Health Identification. </summary>
-        public static PiiCategoriesExclude CaPersonalHealthIdentification { get; } = new PiiCategoriesExclude(CaPersonalHealthIdentificationValue);
+        public static PiiCategoriesExclude CAPersonalHealthIdentification { get; } = new PiiCategoriesExclude(CAPersonalHealthIdentificationValue);
 
         /// <summary> CA Social Insurance Number. </summary>
-        public static PiiCategoriesExclude CaSocialInsuranceNumber { get; } = new PiiCategoriesExclude(CaSocialInsuranceNumberValue);
+        public static PiiCategoriesExclude CASocialInsuranceNumber { get; } = new PiiCategoriesExclude(CASocialInsuranceNumberValue);
 
         /// <summary> CL Identity Card Number. </summary>
-        public static PiiCategoriesExclude ClIdentityCardNumber { get; } = new PiiCategoriesExclude(ClIdentityCardNumberValue);
+        public static PiiCategoriesExclude CLIdentityCardNumber { get; } = new PiiCategoriesExclude(CLIdentityCardNumberValue);
 
         /// <summary> CN Resident Identity Card Number. </summary>
-        public static PiiCategoriesExclude CnResidentIdentityCardNumber { get; } = new PiiCategoriesExclude(CnResidentIdentityCardNumberValue);
+        public static PiiCategoriesExclude CNResidentIdentityCardNumber { get; } = new PiiCategoriesExclude(CNResidentIdentityCardNumberValue);
 
         /// <summary> Credit Card Number. </summary>
         public static PiiCategoriesExclude CreditCardNumber { get; } = new PiiCategoriesExclude(CreditCardNumberValue);
 
         /// <summary> HR Identity Card Number. </summary>
-        public static PiiCategoriesExclude HrIdentityCardNumber { get; } = new PiiCategoriesExclude(HrIdentityCardNumberValue);
+        public static PiiCategoriesExclude HRIdentityCardNumber { get; } = new PiiCategoriesExclude(HRIdentityCardNumberValue);
 
         /// <summary> HR National ID Number. </summary>
-        public static PiiCategoriesExclude HrNationalIdNumber { get; } = new PiiCategoriesExclude(HrNationalIdNumberValue);
+        public static PiiCategoriesExclude HRNationalIDNumber { get; } = new PiiCategoriesExclude(HRNationalIDNumberValue);
 
         /// <summary> HR Personal Identification Number. </summary>
-        public static PiiCategoriesExclude HrPersonalIdentificationNumber { get; } = new PiiCategoriesExclude(HrPersonalIdentificationNumberValue);
+        public static PiiCategoriesExclude HRPersonalIdentificationNumber { get; } = new PiiCategoriesExclude(HRPersonalIdentificationNumberValue);
 
         /// <summary> HR Personal Identification OIB Number V2. </summary>
-        public static PiiCategoriesExclude HrPersonalIdentificationOIBNumberV2 { get; } = new PiiCategoriesExclude(HrPersonalIdentificationOIBNumberV2Value);
+        public static PiiCategoriesExclude HRPersonalIdentificationOIBNumberV2 { get; } = new PiiCategoriesExclude(HRPersonalIdentificationOIBNumberV2Value);
 
         /// <summary> CY Identity Card. </summary>
-        public static PiiCategoriesExclude CyIdentityCard { get; } = new PiiCategoriesExclude(CyIdentityCardValue);
+        public static PiiCategoriesExclude CYIdentityCard { get; } = new PiiCategoriesExclude(CYIdentityCardValue);
 
         /// <summary> CY Tax Identification Number. </summary>
-        public static PiiCategoriesExclude CyTaxIdentificationNumber { get; } = new PiiCategoriesExclude(CyTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude CYTaxIdentificationNumber { get; } = new PiiCategoriesExclude(CYTaxIdentificationNumberValue);
 
         /// <summary> CZ Personal Identity Number. </summary>
-        public static PiiCategoriesExclude CzPersonalIdentityNumber { get; } = new PiiCategoriesExclude(CzPersonalIdentityNumberValue);
+        public static PiiCategoriesExclude CZPersonalIdentityNumber { get; } = new PiiCategoriesExclude(CZPersonalIdentityNumberValue);
 
         /// <summary> CZ Personal Identity V2. </summary>
-        public static PiiCategoriesExclude CzPersonalIdentityV2 { get; } = new PiiCategoriesExclude(CzPersonalIdentityV2Value);
+        public static PiiCategoriesExclude CZPersonalIdentityV2 { get; } = new PiiCategoriesExclude(CZPersonalIdentityV2Value);
 
         /// <summary> DK Personal Identification Number. </summary>
-        public static PiiCategoriesExclude DkPersonalIdentificationNumber { get; } = new PiiCategoriesExclude(DkPersonalIdentificationNumberValue);
+        public static PiiCategoriesExclude DKPersonalIdentificationNumber { get; } = new PiiCategoriesExclude(DKPersonalIdentificationNumberValue);
 
         /// <summary> DK Personal Identification V2. </summary>
-        public static PiiCategoriesExclude DkPersonalIdentificationV2 { get; } = new PiiCategoriesExclude(DkPersonalIdentificationV2Value);
+        public static PiiCategoriesExclude DKPersonalIdentificationV2 { get; } = new PiiCategoriesExclude(DKPersonalIdentificationV2Value);
 
         /// <summary> Drug Enforcement Agency Number. </summary>
         public static PiiCategoriesExclude DrugEnforcementAgencyNumber { get; } = new PiiCategoriesExclude(DrugEnforcementAgencyNumberValue);
 
         /// <summary> EE Personal Identification Code. </summary>
-        public static PiiCategoriesExclude EePersonalIdentificationCode { get; } = new PiiCategoriesExclude(EePersonalIdentificationCodeValue);
+        public static PiiCategoriesExclude EEPersonalIdentificationCode { get; } = new PiiCategoriesExclude(EEPersonalIdentificationCodeValue);
 
         /// <summary> EU Debit Card Number. </summary>
-        public static PiiCategoriesExclude EuDebitCardNumber { get; } = new PiiCategoriesExclude(EuDebitCardNumberValue);
+        public static PiiCategoriesExclude EUDebitCardNumber { get; } = new PiiCategoriesExclude(EUDebitCardNumberValue);
 
         /// <summary> EU Driver's License Number. </summary>
-        public static PiiCategoriesExclude EuDriversLicenseNumber { get; } = new PiiCategoriesExclude(EuDriversLicenseNumberValue);
+        public static PiiCategoriesExclude EUDriversLicenseNumber { get; } = new PiiCategoriesExclude(EUDriversLicenseNumberValue);
 
         /// <summary> EU GPS Coordinates. </summary>
-        public static PiiCategoriesExclude EuGpsCoordinates { get; } = new PiiCategoriesExclude(EuGpsCoordinatesValue);
+        public static PiiCategoriesExclude EUGPSCoordinates { get; } = new PiiCategoriesExclude(EUGPSCoordinatesValue);
 
         /// <summary> EU National Identification Number. </summary>
-        public static PiiCategoriesExclude EuNationalIdentificationNumber { get; } = new PiiCategoriesExclude(EuNationalIdentificationNumberValue);
+        public static PiiCategoriesExclude EUNationalIdentificationNumber { get; } = new PiiCategoriesExclude(EUNationalIdentificationNumberValue);
 
         /// <summary> EU Passport Number. </summary>
-        public static PiiCategoriesExclude EuPassportNumber { get; } = new PiiCategoriesExclude(EuPassportNumberValue);
+        public static PiiCategoriesExclude EUPassportNumber { get; } = new PiiCategoriesExclude(EUPassportNumberValue);
 
         /// <summary> EU Social Security Number. </summary>
-        public static PiiCategoriesExclude EuSocialSecurityNumber { get; } = new PiiCategoriesExclude(EuSocialSecurityNumberValue);
+        public static PiiCategoriesExclude EUSocialSecurityNumber { get; } = new PiiCategoriesExclude(EUSocialSecurityNumberValue);
 
         /// <summary> EU Tax Identification Number. </summary>
-        public static PiiCategoriesExclude EuTaxIdentificationNumber { get; } = new PiiCategoriesExclude(EuTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude EUTaxIdentificationNumber { get; } = new PiiCategoriesExclude(EUTaxIdentificationNumberValue);
 
         /// <summary> FI European Health Number. </summary>
-        public static PiiCategoriesExclude FiEuropeanHealthNumber { get; } = new PiiCategoriesExclude(FiEuropeanHealthNumberValue);
+        public static PiiCategoriesExclude FIEuropeanHealthNumber { get; } = new PiiCategoriesExclude(FIEuropeanHealthNumberValue);
 
         /// <summary> FI National ID. </summary>
-        public static PiiCategoriesExclude FiNationalId { get; } = new PiiCategoriesExclude(FiNationalIdValue);
+        public static PiiCategoriesExclude FINationalID { get; } = new PiiCategoriesExclude(FINationalIDValue);
 
         /// <summary> FI National ID V2. </summary>
-        public static PiiCategoriesExclude FiNationalIdV2 { get; } = new PiiCategoriesExclude(FiNationalIdV2Value);
+        public static PiiCategoriesExclude FINationalIDV2 { get; } = new PiiCategoriesExclude(FINationalIDV2Value);
 
         /// <summary> FI Passport Number. </summary>
-        public static PiiCategoriesExclude FiPassportNumber { get; } = new PiiCategoriesExclude(FiPassportNumberValue);
+        public static PiiCategoriesExclude FIPassportNumber { get; } = new PiiCategoriesExclude(FIPassportNumberValue);
 
         /// <summary> FR Driver's License Number. </summary>
-        public static PiiCategoriesExclude FrDriversLicenseNumber { get; } = new PiiCategoriesExclude(FrDriversLicenseNumberValue);
+        public static PiiCategoriesExclude FRDriversLicenseNumber { get; } = new PiiCategoriesExclude(FRDriversLicenseNumberValue);
 
         /// <summary> FR Health Insurance Number. </summary>
-        public static PiiCategoriesExclude FrHealthInsuranceNumber { get; } = new PiiCategoriesExclude(FrHealthInsuranceNumberValue);
+        public static PiiCategoriesExclude FRHealthInsuranceNumber { get; } = new PiiCategoriesExclude(FRHealthInsuranceNumberValue);
 
         /// <summary> FR National ID. </summary>
-        public static PiiCategoriesExclude FrNationalId { get; } = new PiiCategoriesExclude(FrNationalIdValue);
+        public static PiiCategoriesExclude FRNationalID { get; } = new PiiCategoriesExclude(FRNationalIDValue);
 
         /// <summary> FR Passport Number. </summary>
-        public static PiiCategoriesExclude FrPassportNumber { get; } = new PiiCategoriesExclude(FrPassportNumberValue);
+        public static PiiCategoriesExclude FRPassportNumber { get; } = new PiiCategoriesExclude(FRPassportNumberValue);
 
         /// <summary> FR Social Security Number. </summary>
-        public static PiiCategoriesExclude FrSocialSecurityNumber { get; } = new PiiCategoriesExclude(FrSocialSecurityNumberValue);
+        public static PiiCategoriesExclude FRSocialSecurityNumber { get; } = new PiiCategoriesExclude(FRSocialSecurityNumberValue);
 
         /// <summary> FR Tax Identification Number. </summary>
-        public static PiiCategoriesExclude FrTaxIdentificationNumber { get; } = new PiiCategoriesExclude(FrTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude FRTaxIdentificationNumber { get; } = new PiiCategoriesExclude(FRTaxIdentificationNumberValue);
 
         /// <summary> FR Value Added Tax Number. </summary>
-        public static PiiCategoriesExclude FrValueAddedTaxNumber { get; } = new PiiCategoriesExclude(FrValueAddedTaxNumberValue);
+        public static PiiCategoriesExclude FRValueAddedTaxNumber { get; } = new PiiCategoriesExclude(FRValueAddedTaxNumberValue);
 
         /// <summary> DE Driver's License Number. </summary>
-        public static PiiCategoriesExclude DeDriversLicenseNumber { get; } = new PiiCategoriesExclude(DeDriversLicenseNumberValue);
+        public static PiiCategoriesExclude DEDriversLicenseNumber { get; } = new PiiCategoriesExclude(DEDriversLicenseNumberValue);
 
         /// <summary> DE Passport Number. </summary>
-        public static PiiCategoriesExclude DePassportNumber { get; } = new PiiCategoriesExclude(DePassportNumberValue);
+        public static PiiCategoriesExclude DEPassportNumber { get; } = new PiiCategoriesExclude(DEPassportNumberValue);
 
         /// <summary> DE Identity Card Number. </summary>
-        public static PiiCategoriesExclude DeIdentityCardNumber { get; } = new PiiCategoriesExclude(DeIdentityCardNumberValue);
+        public static PiiCategoriesExclude DEIdentityCardNumber { get; } = new PiiCategoriesExclude(DEIdentityCardNumberValue);
 
         /// <summary> DE Tax Identification Number. </summary>
-        public static PiiCategoriesExclude DeTaxIdentificationNumber { get; } = new PiiCategoriesExclude(DeTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude DETaxIdentificationNumber { get; } = new PiiCategoriesExclude(DETaxIdentificationNumberValue);
 
         /// <summary> DE Value Added Number. </summary>
-        public static PiiCategoriesExclude DeValueAddedNumber { get; } = new PiiCategoriesExclude(DeValueAddedNumberValue);
+        public static PiiCategoriesExclude DEValueAddedNumber { get; } = new PiiCategoriesExclude(DEValueAddedNumberValue);
 
         /// <summary> GR National ID Card. </summary>
-        public static PiiCategoriesExclude GrNationalIdCard { get; } = new PiiCategoriesExclude(GrNationalIdCardValue);
+        public static PiiCategoriesExclude GRNationalIDCard { get; } = new PiiCategoriesExclude(GRNationalIDCardValue);
 
         /// <summary> GR National ID V2. </summary>
-        public static PiiCategoriesExclude GrNationalIdV2 { get; } = new PiiCategoriesExclude(GrNationalIdV2Value);
+        public static PiiCategoriesExclude GRNationalIDV2 { get; } = new PiiCategoriesExclude(GRNationalIDV2Value);
 
         /// <summary> GR Tax Identification Number. </summary>
-        public static PiiCategoriesExclude GrTaxIdentificationNumber { get; } = new PiiCategoriesExclude(GrTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude GRTaxIdentificationNumber { get; } = new PiiCategoriesExclude(GRTaxIdentificationNumberValue);
 
         /// <summary> HK Identity Card Number. </summary>
-        public static PiiCategoriesExclude HkIdentityCardNumber { get; } = new PiiCategoriesExclude(HkIdentityCardNumberValue);
+        public static PiiCategoriesExclude HKIdentityCardNumber { get; } = new PiiCategoriesExclude(HKIdentityCardNumberValue);
 
         /// <summary> HU Value Added Number. </summary>
-        public static PiiCategoriesExclude HuValueAddedNumber { get; } = new PiiCategoriesExclude(HuValueAddedNumberValue);
+        public static PiiCategoriesExclude HUValueAddedNumber { get; } = new PiiCategoriesExclude(HUValueAddedNumberValue);
 
         /// <summary> HU Personal Identification Number. </summary>
-        public static PiiCategoriesExclude HuPersonalIdentificationNumber { get; } = new PiiCategoriesExclude(HuPersonalIdentificationNumberValue);
+        public static PiiCategoriesExclude HUPersonalIdentificationNumber { get; } = new PiiCategoriesExclude(HUPersonalIdentificationNumberValue);
 
         /// <summary> HU Tax Identification Number. </summary>
-        public static PiiCategoriesExclude HuTaxIdentificationNumber { get; } = new PiiCategoriesExclude(HuTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude HUTaxIdentificationNumber { get; } = new PiiCategoriesExclude(HUTaxIdentificationNumberValue);
 
         /// <summary> IN Permanent Account. </summary>
-        public static PiiCategoriesExclude InPermanentAccount { get; } = new PiiCategoriesExclude(InPermanentAccountValue);
+        public static PiiCategoriesExclude INPermanentAccount { get; } = new PiiCategoriesExclude(INPermanentAccountValue);
 
         /// <summary> IN Unique Identification Number. </summary>
-        public static PiiCategoriesExclude InUniqueIdentificationNumber { get; } = new PiiCategoriesExclude(InUniqueIdentificationNumberValue);
+        public static PiiCategoriesExclude INUniqueIdentificationNumber { get; } = new PiiCategoriesExclude(INUniqueIdentificationNumberValue);
 
         /// <summary> ID Identity Card Number. </summary>
-        public static PiiCategoriesExclude IdIdentityCardNumber { get; } = new PiiCategoriesExclude(IdIdentityCardNumberValue);
+        public static PiiCategoriesExclude IDIdentityCardNumber { get; } = new PiiCategoriesExclude(IDIdentityCardNumberValue);
 
         /// <summary> International Banking Account Number. </summary>
         public static PiiCategoriesExclude InternationalBankingAccountNumber { get; } = new PiiCategoriesExclude(InternationalBankingAccountNumberValue);
 
         /// <summary> IE Personal Public Service Number. </summary>
-        public static PiiCategoriesExclude IePersonalPublicServiceNumber { get; } = new PiiCategoriesExclude(IePersonalPublicServiceNumberValue);
+        public static PiiCategoriesExclude IEPersonalPublicServiceNumber { get; } = new PiiCategoriesExclude(IEPersonalPublicServiceNumberValue);
 
         /// <summary> IE Personal Public Service Number V2. </summary>
-        public static PiiCategoriesExclude IePersonalPublicServiceNumberV2 { get; } = new PiiCategoriesExclude(IePersonalPublicServiceNumberV2Value);
+        public static PiiCategoriesExclude IEPersonalPublicServiceNumberV2 { get; } = new PiiCategoriesExclude(IEPersonalPublicServiceNumberV2Value);
 
         /// <summary> IL Bank Account Number. </summary>
-        public static PiiCategoriesExclude IlBankAccountNumber { get; } = new PiiCategoriesExclude(IlBankAccountNumberValue);
+        public static PiiCategoriesExclude ILBankAccountNumber { get; } = new PiiCategoriesExclude(ILBankAccountNumberValue);
 
         /// <summary> IL National ID. </summary>
-        public static PiiCategoriesExclude IlNationalId { get; } = new PiiCategoriesExclude(IlNationalIdValue);
+        public static PiiCategoriesExclude ILNationalID { get; } = new PiiCategoriesExclude(ILNationalIDValue);
 
         /// <summary> IT Driver's License Number. </summary>
-        public static PiiCategoriesExclude ItDriversLicenseNumber { get; } = new PiiCategoriesExclude(ItDriversLicenseNumberValue);
+        public static PiiCategoriesExclude ITDriversLicenseNumber { get; } = new PiiCategoriesExclude(ITDriversLicenseNumberValue);
 
         /// <summary> IT Fiscal Code. </summary>
-        public static PiiCategoriesExclude ItFiscalCode { get; } = new PiiCategoriesExclude(ItFiscalCodeValue);
+        public static PiiCategoriesExclude ITFiscalCode { get; } = new PiiCategoriesExclude(ITFiscalCodeValue);
 
         /// <summary> IT Value Added Tax Number. </summary>
-        public static PiiCategoriesExclude ItValueAddedTaxNumber { get; } = new PiiCategoriesExclude(ItValueAddedTaxNumberValue);
+        public static PiiCategoriesExclude ITValueAddedTaxNumber { get; } = new PiiCategoriesExclude(ITValueAddedTaxNumberValue);
 
         /// <summary> JP Bank Account Number. </summary>
-        public static PiiCategoriesExclude JpBankAccountNumber { get; } = new PiiCategoriesExclude(JpBankAccountNumberValue);
+        public static PiiCategoriesExclude JPBankAccountNumber { get; } = new PiiCategoriesExclude(JPBankAccountNumberValue);
 
         /// <summary> JP Driver's License Number. </summary>
-        public static PiiCategoriesExclude JpDriversLicenseNumber { get; } = new PiiCategoriesExclude(JpDriversLicenseNumberValue);
+        public static PiiCategoriesExclude JPDriversLicenseNumber { get; } = new PiiCategoriesExclude(JPDriversLicenseNumberValue);
 
         /// <summary> JP Passport Number. </summary>
-        public static PiiCategoriesExclude JpPassportNumber { get; } = new PiiCategoriesExclude(JpPassportNumberValue);
+        public static PiiCategoriesExclude JPPassportNumber { get; } = new PiiCategoriesExclude(JPPassportNumberValue);
 
         /// <summary> JP Resident Registration Number. </summary>
-        public static PiiCategoriesExclude JpResidentRegistrationNumber { get; } = new PiiCategoriesExclude(JpResidentRegistrationNumberValue);
+        public static PiiCategoriesExclude JPResidentRegistrationNumber { get; } = new PiiCategoriesExclude(JPResidentRegistrationNumberValue);
 
         /// <summary> JP Social Insurance Number. </summary>
-        public static PiiCategoriesExclude JpSocialInsuranceNumber { get; } = new PiiCategoriesExclude(JpSocialInsuranceNumberValue);
+        public static PiiCategoriesExclude JPSocialInsuranceNumber { get; } = new PiiCategoriesExclude(JPSocialInsuranceNumberValue);
 
         /// <summary> JP My Number Corporate. </summary>
-        public static PiiCategoriesExclude JpMyNumberCorporate { get; } = new PiiCategoriesExclude(JpMyNumberCorporateValue);
+        public static PiiCategoriesExclude JPMyNumberCorporate { get; } = new PiiCategoriesExclude(JPMyNumberCorporateValue);
 
         /// <summary> JP My Number Personal. </summary>
-        public static PiiCategoriesExclude JpMyNumberPersonal { get; } = new PiiCategoriesExclude(JpMyNumberPersonalValue);
+        public static PiiCategoriesExclude JPMyNumberPersonal { get; } = new PiiCategoriesExclude(JPMyNumberPersonalValue);
 
         /// <summary> JP Residence Card Number. </summary>
-        public static PiiCategoriesExclude JpResidenceCardNumber { get; } = new PiiCategoriesExclude(JpResidenceCardNumberValue);
+        public static PiiCategoriesExclude JPResidenceCardNumber { get; } = new PiiCategoriesExclude(JPResidenceCardNumberValue);
 
         /// <summary> LV Personal Code. </summary>
-        public static PiiCategoriesExclude LvPersonalCode { get; } = new PiiCategoriesExclude(LvPersonalCodeValue);
+        public static PiiCategoriesExclude LVPersonalCode { get; } = new PiiCategoriesExclude(LVPersonalCodeValue);
 
         /// <summary> LT Personal Code. </summary>
-        public static PiiCategoriesExclude LtPersonalCode { get; } = new PiiCategoriesExclude(LtPersonalCodeValue);
+        public static PiiCategoriesExclude LTPersonalCode { get; } = new PiiCategoriesExclude(LTPersonalCodeValue);
 
         /// <summary> LU National Identification Number Natural. </summary>
-        public static PiiCategoriesExclude LuNationalIdentificationNumberNatural { get; } = new PiiCategoriesExclude(LuNationalIdentificationNumberNaturalValue);
+        public static PiiCategoriesExclude LUNationalIdentificationNumberNatural { get; } = new PiiCategoriesExclude(LUNationalIdentificationNumberNaturalValue);
 
         /// <summary> LU National Identification Number Non Natural. </summary>
-        public static PiiCategoriesExclude LuNationalIdentificationNumberNonNatural { get; } = new PiiCategoriesExclude(LuNationalIdentificationNumberNonNaturalValue);
+        public static PiiCategoriesExclude LUNationalIdentificationNumberNonNatural { get; } = new PiiCategoriesExclude(LUNationalIdentificationNumberNonNaturalValue);
 
         /// <summary> MY Identity Card Number. </summary>
-        public static PiiCategoriesExclude MyIdentityCardNumber { get; } = new PiiCategoriesExclude(MyIdentityCardNumberValue);
+        public static PiiCategoriesExclude MYIdentityCardNumber { get; } = new PiiCategoriesExclude(MYIdentityCardNumberValue);
 
         /// <summary> MT Identity Card Number. </summary>
-        public static PiiCategoriesExclude MtIdentityCardNumber { get; } = new PiiCategoriesExclude(MtIdentityCardNumberValue);
+        public static PiiCategoriesExclude MTIdentityCardNumber { get; } = new PiiCategoriesExclude(MTIdentityCardNumberValue);
 
         /// <summary> MT Tax ID Number. </summary>
-        public static PiiCategoriesExclude MtTaxIdNumber { get; } = new PiiCategoriesExclude(MtTaxIdNumberValue);
+        public static PiiCategoriesExclude MTTaxIDNumber { get; } = new PiiCategoriesExclude(MTTaxIDNumberValue);
 
         /// <summary> NL Citizens Service Number. </summary>
-        public static PiiCategoriesExclude NlCitizensServiceNumber { get; } = new PiiCategoriesExclude(NlCitizensServiceNumberValue);
+        public static PiiCategoriesExclude NLCitizensServiceNumber { get; } = new PiiCategoriesExclude(NLCitizensServiceNumberValue);
 
         /// <summary> NL Citizens Service Number V2. </summary>
-        public static PiiCategoriesExclude NlCitizensServiceNumberV2 { get; } = new PiiCategoriesExclude(NlCitizensServiceNumberV2Value);
+        public static PiiCategoriesExclude NLCitizensServiceNumberV2 { get; } = new PiiCategoriesExclude(NLCitizensServiceNumberV2Value);
 
         /// <summary> NL Tax Identification Number. </summary>
-        public static PiiCategoriesExclude NlTaxIdentificationNumber { get; } = new PiiCategoriesExclude(NlTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude NLTaxIdentificationNumber { get; } = new PiiCategoriesExclude(NLTaxIdentificationNumberValue);
 
         /// <summary> NL Value Added Tax Number. </summary>
-        public static PiiCategoriesExclude NlValueAddedTaxNumber { get; } = new PiiCategoriesExclude(NlValueAddedTaxNumberValue);
+        public static PiiCategoriesExclude NLValueAddedTaxNumber { get; } = new PiiCategoriesExclude(NLValueAddedTaxNumberValue);
 
         /// <summary> NZ Bank Account Number. </summary>
-        public static PiiCategoriesExclude NzBankAccountNumber { get; } = new PiiCategoriesExclude(NzBankAccountNumberValue);
+        public static PiiCategoriesExclude NZBankAccountNumber { get; } = new PiiCategoriesExclude(NZBankAccountNumberValue);
 
         /// <summary> NZ Driver's License Number. </summary>
-        public static PiiCategoriesExclude NzDriversLicenseNumber { get; } = new PiiCategoriesExclude(NzDriversLicenseNumberValue);
+        public static PiiCategoriesExclude NZDriversLicenseNumber { get; } = new PiiCategoriesExclude(NZDriversLicenseNumberValue);
 
         /// <summary> NZ Inland Revenue Number. </summary>
-        public static PiiCategoriesExclude NzInlandRevenueNumber { get; } = new PiiCategoriesExclude(NzInlandRevenueNumberValue);
+        public static PiiCategoriesExclude NZInlandRevenueNumber { get; } = new PiiCategoriesExclude(NZInlandRevenueNumberValue);
 
         /// <summary> NZ Ministry Of Health Number. </summary>
-        public static PiiCategoriesExclude NzMinistryOfHealthNumber { get; } = new PiiCategoriesExclude(NzMinistryOfHealthNumberValue);
+        public static PiiCategoriesExclude NZMinistryOfHealthNumber { get; } = new PiiCategoriesExclude(NZMinistryOfHealthNumberValue);
 
         /// <summary> NZ Social Welfare Number. </summary>
-        public static PiiCategoriesExclude NzSocialWelfareNumber { get; } = new PiiCategoriesExclude(NzSocialWelfareNumberValue);
+        public static PiiCategoriesExclude NZSocialWelfareNumber { get; } = new PiiCategoriesExclude(NZSocialWelfareNumberValue);
 
         /// <summary> NO Identity Number. </summary>
-        public static PiiCategoriesExclude NoIdentityNumber { get; } = new PiiCategoriesExclude(NoIdentityNumberValue);
+        public static PiiCategoriesExclude NOIdentityNumber { get; } = new PiiCategoriesExclude(NOIdentityNumberValue);
 
         /// <summary> PH Unified Multi Purpose ID Number. </summary>
-        public static PiiCategoriesExclude PhUnifiedMultiPurposeIdNumber { get; } = new PiiCategoriesExclude(PhUnifiedMultiPurposeIdNumberValue);
+        public static PiiCategoriesExclude PHUnifiedMultiPurposeIDNumber { get; } = new PiiCategoriesExclude(PHUnifiedMultiPurposeIDNumberValue);
 
         /// <summary> PL Identity Card. </summary>
-        public static PiiCategoriesExclude PlIdentityCard { get; } = new PiiCategoriesExclude(PlIdentityCardValue);
+        public static PiiCategoriesExclude PLIdentityCard { get; } = new PiiCategoriesExclude(PLIdentityCardValue);
 
         /// <summary> PL National ID. </summary>
-        public static PiiCategoriesExclude PlNationalId { get; } = new PiiCategoriesExclude(PlNationalIdValue);
+        public static PiiCategoriesExclude PLNationalID { get; } = new PiiCategoriesExclude(PLNationalIDValue);
 
         /// <summary> PL National ID V2. </summary>
-        public static PiiCategoriesExclude PlNationalIdV2 { get; } = new PiiCategoriesExclude(PlNationalIdV2Value);
+        public static PiiCategoriesExclude PLNationalIDV2 { get; } = new PiiCategoriesExclude(PLNationalIDV2Value);
 
         /// <summary> PL Passport Number. </summary>
-        public static PiiCategoriesExclude PlPassportNumber { get; } = new PiiCategoriesExclude(PlPassportNumberValue);
+        public static PiiCategoriesExclude PLPassportNumber { get; } = new PiiCategoriesExclude(PLPassportNumberValue);
 
         /// <summary> PL Tax Identification Number. </summary>
-        public static PiiCategoriesExclude PlTaxIdentificationNumber { get; } = new PiiCategoriesExclude(PlTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude PLTaxIdentificationNumber { get; } = new PiiCategoriesExclude(PLTaxIdentificationNumberValue);
 
         /// <summary> PL REGON Number. </summary>
-        public static PiiCategoriesExclude PlRegonNumber { get; } = new PiiCategoriesExclude(PlRegonNumberValue);
+        public static PiiCategoriesExclude PLREGONNumber { get; } = new PiiCategoriesExclude(PLREGONNumberValue);
 
         /// <summary> PT Citizen Card Number. </summary>
-        public static PiiCategoriesExclude PtCitizenCardNumber { get; } = new PiiCategoriesExclude(PtCitizenCardNumberValue);
+        public static PiiCategoriesExclude PTCitizenCardNumber { get; } = new PiiCategoriesExclude(PTCitizenCardNumberValue);
 
         /// <summary> PT Citizen Card Number V2. </summary>
-        public static PiiCategoriesExclude PtCitizenCardNumberV2 { get; } = new PiiCategoriesExclude(PtCitizenCardNumberV2Value);
+        public static PiiCategoriesExclude PTCitizenCardNumberV2 { get; } = new PiiCategoriesExclude(PTCitizenCardNumberV2Value);
 
         /// <summary> PT Tax Identification Number. </summary>
-        public static PiiCategoriesExclude PtTaxIdentificationNumber { get; } = new PiiCategoriesExclude(PtTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude PTTaxIdentificationNumber { get; } = new PiiCategoriesExclude(PTTaxIdentificationNumberValue);
 
         /// <summary> RO Personal Numerical Code. </summary>
-        public static PiiCategoriesExclude RoPersonalNumericalCode { get; } = new PiiCategoriesExclude(RoPersonalNumericalCodeValue);
+        public static PiiCategoriesExclude ROPersonalNumericalCode { get; } = new PiiCategoriesExclude(ROPersonalNumericalCodeValue);
 
         /// <summary> RU Passport Number Domestic. </summary>
-        public static PiiCategoriesExclude RuPassportNumberDomestic { get; } = new PiiCategoriesExclude(RuPassportNumberDomesticValue);
+        public static PiiCategoriesExclude RUPassportNumberDomestic { get; } = new PiiCategoriesExclude(RUPassportNumberDomesticValue);
 
         /// <summary> RU Passport Number International. </summary>
-        public static PiiCategoriesExclude RuPassportNumberInternational { get; } = new PiiCategoriesExclude(RuPassportNumberInternationalValue);
+        public static PiiCategoriesExclude RUPassportNumberInternational { get; } = new PiiCategoriesExclude(RUPassportNumberInternationalValue);
 
         /// <summary> SA National ID. </summary>
-        public static PiiCategoriesExclude SaNationalId { get; } = new PiiCategoriesExclude(SaNationalIdValue);
+        public static PiiCategoriesExclude SANationalID { get; } = new PiiCategoriesExclude(SANationalIDValue);
 
         /// <summary> SG National Registration Identity Card Number. </summary>
-        public static PiiCategoriesExclude SgNationalRegistrationIdentityCardNumber { get; } = new PiiCategoriesExclude(SgNationalRegistrationIdentityCardNumberValue);
+        public static PiiCategoriesExclude SGNationalRegistrationIdentityCardNumber { get; } = new PiiCategoriesExclude(SGNationalRegistrationIdentityCardNumberValue);
 
         /// <summary> SK Personal Number. </summary>
-        public static PiiCategoriesExclude SkPersonalNumber { get; } = new PiiCategoriesExclude(SkPersonalNumberValue);
+        public static PiiCategoriesExclude SKPersonalNumber { get; } = new PiiCategoriesExclude(SKPersonalNumberValue);
 
         /// <summary> SI Tax Identification Number. </summary>
-        public static PiiCategoriesExclude SiTaxIdentificationNumber { get; } = new PiiCategoriesExclude(SiTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude SITaxIdentificationNumber { get; } = new PiiCategoriesExclude(SITaxIdentificationNumberValue);
 
         /// <summary> SI Unique Master Citizen Number. </summary>
-        public static PiiCategoriesExclude SiUniqueMasterCitizenNumber { get; } = new PiiCategoriesExclude(SiUniqueMasterCitizenNumberValue);
+        public static PiiCategoriesExclude SIUniqueMasterCitizenNumber { get; } = new PiiCategoriesExclude(SIUniqueMasterCitizenNumberValue);
 
         /// <summary> ZA Identification Number. </summary>
-        public static PiiCategoriesExclude ZaIdentificationNumber { get; } = new PiiCategoriesExclude(ZaIdentificationNumberValue);
+        public static PiiCategoriesExclude ZAIdentificationNumber { get; } = new PiiCategoriesExclude(ZAIdentificationNumberValue);
 
         /// <summary> KR Resident Registration Number. </summary>
-        public static PiiCategoriesExclude KrResidentRegistrationNumber { get; } = new PiiCategoriesExclude(KrResidentRegistrationNumberValue);
+        public static PiiCategoriesExclude KRResidentRegistrationNumber { get; } = new PiiCategoriesExclude(KRResidentRegistrationNumberValue);
 
         /// <summary> ES DNI. </summary>
-        public static PiiCategoriesExclude EsDni { get; } = new PiiCategoriesExclude(EsDniValue);
+        public static PiiCategoriesExclude ESDNI { get; } = new PiiCategoriesExclude(ESDNIValue);
 
         /// <summary> ES Social Security Number. </summary>
-        public static PiiCategoriesExclude EsSocialSecurityNumber { get; } = new PiiCategoriesExclude(EsSocialSecurityNumberValue);
+        public static PiiCategoriesExclude ESSocialSecurityNumber { get; } = new PiiCategoriesExclude(ESSocialSecurityNumberValue);
 
         /// <summary> ES Tax Identification Number. </summary>
-        public static PiiCategoriesExclude EsTaxIdentificationNumber { get; } = new PiiCategoriesExclude(EsTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude ESTaxIdentificationNumber { get; } = new PiiCategoriesExclude(ESTaxIdentificationNumberValue);
 
         /// <summary> SQL Server Connection String. </summary>
-        public static PiiCategoriesExclude SqlServerConnectionString { get; } = new PiiCategoriesExclude(SqlServerConnectionStringValue);
+        public static PiiCategoriesExclude SQLServerConnectionString { get; } = new PiiCategoriesExclude(SQLServerConnectionStringValue);
 
         /// <summary> SE National ID. </summary>
-        public static PiiCategoriesExclude SeNationalId { get; } = new PiiCategoriesExclude(SeNationalIdValue);
+        public static PiiCategoriesExclude SENationalID { get; } = new PiiCategoriesExclude(SENationalIDValue);
 
         /// <summary> SE National ID V2. </summary>
-        public static PiiCategoriesExclude SeNationalIdV2 { get; } = new PiiCategoriesExclude(SeNationalIdV2Value);
+        public static PiiCategoriesExclude SENationalIDV2 { get; } = new PiiCategoriesExclude(SENationalIDV2Value);
 
         /// <summary> SE Passport Number. </summary>
-        public static PiiCategoriesExclude SePassportNumber { get; } = new PiiCategoriesExclude(SePassportNumberValue);
+        public static PiiCategoriesExclude SEPassportNumber { get; } = new PiiCategoriesExclude(SEPassportNumberValue);
 
         /// <summary> SE Tax Identification Number. </summary>
-        public static PiiCategoriesExclude SeTaxIdentificationNumber { get; } = new PiiCategoriesExclude(SeTaxIdentificationNumberValue);
+        public static PiiCategoriesExclude SETaxIdentificationNumber { get; } = new PiiCategoriesExclude(SETaxIdentificationNumberValue);
 
         /// <summary> SWIFT Code. </summary>
-        public static PiiCategoriesExclude SwiftCode { get; } = new PiiCategoriesExclude(SwiftCodeValue);
+        public static PiiCategoriesExclude SWIFTCode { get; } = new PiiCategoriesExclude(SWIFTCodeValue);
 
         /// <summary> CH Social Security Number. </summary>
-        public static PiiCategoriesExclude ChSocialSecurityNumber { get; } = new PiiCategoriesExclude(ChSocialSecurityNumberValue);
+        public static PiiCategoriesExclude CHSocialSecurityNumber { get; } = new PiiCategoriesExclude(CHSocialSecurityNumberValue);
 
         /// <summary> TW National ID. </summary>
-        public static PiiCategoriesExclude TwNationalId { get; } = new PiiCategoriesExclude(TwNationalIdValue);
+        public static PiiCategoriesExclude TWNationalID { get; } = new PiiCategoriesExclude(TWNationalIDValue);
 
         /// <summary> TW Passport Number. </summary>
-        public static PiiCategoriesExclude TwPassportNumber { get; } = new PiiCategoriesExclude(TwPassportNumberValue);
+        public static PiiCategoriesExclude TWPassportNumber { get; } = new PiiCategoriesExclude(TWPassportNumberValue);
 
         /// <summary> TW Resident Certificate. </summary>
-        public static PiiCategoriesExclude TwResidentCertificate { get; } = new PiiCategoriesExclude(TwResidentCertificateValue);
+        public static PiiCategoriesExclude TWResidentCertificate { get; } = new PiiCategoriesExclude(TWResidentCertificateValue);
 
         /// <summary> TH Population Identification Code. </summary>
-        public static PiiCategoriesExclude ThPopulationIdentificationCode { get; } = new PiiCategoriesExclude(ThPopulationIdentificationCodeValue);
+        public static PiiCategoriesExclude THPopulationIdentificationCode { get; } = new PiiCategoriesExclude(THPopulationIdentificationCodeValue);
 
         /// <summary> TR National Identification Number. </summary>
-        public static PiiCategoriesExclude TrNationalIdentificationNumber { get; } = new PiiCategoriesExclude(TrNationalIdentificationNumberValue);
+        public static PiiCategoriesExclude TRNationalIdentificationNumber { get; } = new PiiCategoriesExclude(TRNationalIdentificationNumberValue);
 
         /// <summary> UK Driver's License Number. </summary>
-        public static PiiCategoriesExclude UkDriversLicenseNumber { get; } = new PiiCategoriesExclude(UkDriversLicenseNumberValue);
+        public static PiiCategoriesExclude UKDriversLicenseNumber { get; } = new PiiCategoriesExclude(UKDriversLicenseNumberValue);
 
         /// <summary> UK Electoral Roll Number. </summary>
-        public static PiiCategoriesExclude UkElectoralRollNumber { get; } = new PiiCategoriesExclude(UkElectoralRollNumberValue);
+        public static PiiCategoriesExclude UKElectoralRollNumber { get; } = new PiiCategoriesExclude(UKElectoralRollNumberValue);
 
         /// <summary> UK National Health Number. </summary>
-        public static PiiCategoriesExclude UkNationalHealthNumber { get; } = new PiiCategoriesExclude(UkNationalHealthNumberValue);
+        public static PiiCategoriesExclude UKNationalHealthNumber { get; } = new PiiCategoriesExclude(UKNationalHealthNumberValue);
 
         /// <summary> UK National Insurance Number. </summary>
-        public static PiiCategoriesExclude UkNationalInsuranceNumber { get; } = new PiiCategoriesExclude(UkNationalInsuranceNumberValue);
+        public static PiiCategoriesExclude UKNationalInsuranceNumber { get; } = new PiiCategoriesExclude(UKNationalInsuranceNumberValue);
 
         /// <summary> UK Unique Taxpayer Number. </summary>
-        public static PiiCategoriesExclude UkUniqueTaxpayerNumber { get; } = new PiiCategoriesExclude(UkUniqueTaxpayerNumberValue);
+        public static PiiCategoriesExclude UKUniqueTaxpayerNumber { get; } = new PiiCategoriesExclude(UKUniqueTaxpayerNumberValue);
 
         /// <summary> US UK Passport Number. </summary>
-        public static PiiCategoriesExclude UsUkPassportNumber { get; } = new PiiCategoriesExclude(UsUkPassportNumberValue);
+        public static PiiCategoriesExclude USUKPassportNumber { get; } = new PiiCategoriesExclude(USUKPassportNumberValue);
 
         /// <summary> US Bank Account Number. </summary>
-        public static PiiCategoriesExclude UsBankAccountNumber { get; } = new PiiCategoriesExclude(UsBankAccountNumberValue);
+        public static PiiCategoriesExclude USBankAccountNumber { get; } = new PiiCategoriesExclude(USBankAccountNumberValue);
 
         /// <summary> US Driver's License Number. </summary>
-        public static PiiCategoriesExclude UsDriversLicenseNumber { get; } = new PiiCategoriesExclude(UsDriversLicenseNumberValue);
+        public static PiiCategoriesExclude USDriversLicenseNumber { get; } = new PiiCategoriesExclude(USDriversLicenseNumberValue);
 
         /// <summary> US Individual Taxpayer Identification. </summary>
-        public static PiiCategoriesExclude UsIndividualTaxpayerIdentification { get; } = new PiiCategoriesExclude(UsIndividualTaxpayerIdentificationValue);
+        public static PiiCategoriesExclude USIndividualTaxpayerIdentification { get; } = new PiiCategoriesExclude(USIndividualTaxpayerIdentificationValue);
 
         /// <summary> US Social Security Number. </summary>
-        public static PiiCategoriesExclude UsSocialSecurityNumber { get; } = new PiiCategoriesExclude(UsSocialSecurityNumberValue);
+        public static PiiCategoriesExclude USSocialSecurityNumber { get; } = new PiiCategoriesExclude(USSocialSecurityNumberValue);
 
         /// <summary> UA Passport Number Domestic. </summary>
-        public static PiiCategoriesExclude UaPassportNumberDomestic { get; } = new PiiCategoriesExclude(UaPassportNumberDomesticValue);
+        public static PiiCategoriesExclude UAPassportNumberDomestic { get; } = new PiiCategoriesExclude(UAPassportNumberDomesticValue);
 
         /// <summary> UA Passport Number International. </summary>
-        public static PiiCategoriesExclude UaPassportNumberInternational { get; } = new PiiCategoriesExclude(UaPassportNumberInternationalValue);
+        public static PiiCategoriesExclude UAPassportNumberInternational { get; } = new PiiCategoriesExclude(UAPassportNumberInternationalValue);
 
         /// <summary> Organization. </summary>
         public static PiiCategoriesExclude Organization { get; } = new PiiCategoriesExclude(OrganizationValue);

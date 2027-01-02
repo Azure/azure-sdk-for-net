@@ -146,7 +146,7 @@ namespace Azure.AI.Language.Conversations.Models
             string participantId = default;
             string language = default;
             InputModality? modality = default;
-            ParticipantRole? role = default;
+            Role? role = default;
             string text = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -181,7 +181,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    role = new ParticipantRole(prop.Value.GetString());
+                    role = new Role(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("text"u8))

@@ -29,25 +29,25 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="question"> User question to query against the knowledge base. </param>
         /// <param name="size"> Max number of answers to be returned for the question. </param>
         /// <param name="userId"> Unique identifier for the user. </param>
-        /// <param name="confidenceThreshold"> Minimum threshold score for answers, value ranges from 0 to 1. </param>
-        /// <param name="answerContext"> Context object with previous QnA's information. </param>
-        /// <param name="rankerKind"> Type of ranker to be used. </param>
+        /// <param name="confidenceScoreThreshold"> Minimum threshold score for answers, value ranges from 0 to 1. </param>
+        /// <param name="context"> Context object with previous QnA's information. </param>
+        /// <param name="rankerType"> Type of ranker to be used. </param>
         /// <param name="filters"> Filter QnAs based on given metadata list and knowledge base sources. </param>
-        /// <param name="shortAnswerOptions"> To configure Answer span prediction feature. </param>
+        /// <param name="answerSpanRequest"> To configure Answer span prediction feature. </param>
         /// <param name="includeUnstructuredSources"> (Optional) Flag to enable Query over Unstructured Sources. </param>
         /// <param name="queryPreferences"> To fine tune query results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnswersOptions(int? qnaId, string question, int? size, string userId, double? confidenceThreshold, KnowledgeBaseAnswerContext answerContext, RankerKind? rankerKind, QueryFilters filters, ShortAnswerOptions shortAnswerOptions, bool? includeUnstructuredSources, QueryPreferences queryPreferences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnswersOptions(int? qnaId, string question, int? size, string userId, double? confidenceScoreThreshold, KnowledgeBaseAnswerContext context, RankerKind? rankerType, QueryFilters filters, ShortAnswerOptions answerSpanRequest, bool? includeUnstructuredSources, QueryPreferences queryPreferences, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             QnaId = qnaId;
             Question = question;
             Size = size;
             UserId = userId;
-            ConfidenceThreshold = confidenceThreshold;
-            AnswerContext = answerContext;
-            RankerKind = rankerKind;
+            ConfidenceScoreThreshold = confidenceScoreThreshold;
+            Context = context;
+            RankerType = rankerType;
             Filters = filters;
-            ShortAnswerOptions = shortAnswerOptions;
+            AnswerSpanRequest = answerSpanRequest;
             IncludeUnstructuredSources = includeUnstructuredSources;
             QueryPreferences = queryPreferences;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -66,19 +66,19 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         public string UserId { get; set; }
 
         /// <summary> Minimum threshold score for answers, value ranges from 0 to 1. </summary>
-        public double? ConfidenceThreshold { get; set; }
+        public double? ConfidenceScoreThreshold { get; set; }
 
         /// <summary> Context object with previous QnA's information. </summary>
-        public KnowledgeBaseAnswerContext AnswerContext { get; set; }
+        public KnowledgeBaseAnswerContext Context { get; set; }
 
         /// <summary> Type of ranker to be used. </summary>
-        public RankerKind? RankerKind { get; set; }
+        public RankerKind? RankerType { get; set; }
 
         /// <summary> Filter QnAs based on given metadata list and knowledge base sources. </summary>
         public QueryFilters Filters { get; set; }
 
         /// <summary> To configure Answer span prediction feature. </summary>
-        public ShortAnswerOptions ShortAnswerOptions { get; set; }
+        public ShortAnswerOptions AnswerSpanRequest { get; set; }
 
         /// <summary> (Optional) Flag to enable Query over Unstructured Sources. </summary>
         public bool? IncludeUnstructuredSources { get; set; }

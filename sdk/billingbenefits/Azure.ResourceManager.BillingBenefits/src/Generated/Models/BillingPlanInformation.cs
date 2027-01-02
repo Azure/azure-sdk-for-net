@@ -18,9 +18,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="BillingPlanInformation"/>. </summary>
-        public BillingPlanInformation()
+        internal BillingPlanInformation()
         {
-            Transactions = new ChangeTrackingList<SavingsPlanOrderPaymentDetail>();
+            Transactions = new ChangeTrackingList<PaymentDetail>();
         }
 
         /// <summary> Initializes a new instance of <see cref="BillingPlanInformation"/>. </summary>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="nextPaymentDueOn"> For recurring billing plans, indicates the date when next payment will be processed. Null when total is paid off. </param>
         /// <param name="transactions"></param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BillingPlanInformation(BillingBenefitsPrice pricingCurrencyTotal, DateTimeOffset? startsOn, DateTimeOffset? nextPaymentDueOn, IList<SavingsPlanOrderPaymentDetail> transactions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BillingPlanInformation(Price pricingCurrencyTotal, DateTimeOffset? startsOn, DateTimeOffset? nextPaymentDueOn, IList<PaymentDetail> transactions, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PricingCurrencyTotal = pricingCurrencyTotal;
             StartsOn = startsOn;
@@ -39,15 +39,15 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Amount of money to be paid for the Order. Tax is not included. </summary>
-        public BillingBenefitsPrice PricingCurrencyTotal { get; set; }
+        public Price PricingCurrencyTotal { get; }
 
         /// <summary> Date when the billing plan has started. </summary>
-        public DateTimeOffset? StartsOn { get; set; }
+        public DateTimeOffset? StartsOn { get; }
 
         /// <summary> For recurring billing plans, indicates the date when next payment will be processed. Null when total is paid off. </summary>
-        public DateTimeOffset? NextPaymentDueOn { get; set; }
+        public DateTimeOffset? NextPaymentDueOn { get; }
 
         /// <summary> Gets the Transactions. </summary>
-        public IList<SavingsPlanOrderPaymentDetail> Transactions { get; }
+        public IList<PaymentDetail> Transactions { get; }
     }
 }

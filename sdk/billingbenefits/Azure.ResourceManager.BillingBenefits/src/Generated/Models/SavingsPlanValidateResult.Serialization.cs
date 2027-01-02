@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 writer.WritePropertyName("benefits"u8);
                 writer.WriteStartArray();
-                foreach (SavingsPlanValidationDetail item in Benefits)
+                foreach (SavingsPlanValidResponseProperty item in Benefits)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            IList<SavingsPlanValidationDetail> benefits = default;
+            IList<SavingsPlanValidResponseProperty> benefits = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    List<SavingsPlanValidationDetail> array = new List<SavingsPlanValidationDetail>();
+                    List<SavingsPlanValidResponseProperty> array = new List<SavingsPlanValidResponseProperty>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(SavingsPlanValidationDetail.DeserializeSavingsPlanValidationDetail(item, options));
+                        array.Add(SavingsPlanValidResponseProperty.DeserializeSavingsPlanValidResponseProperty(item, options));
                     }
                     benefits = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SavingsPlanValidateResult(benefits ?? new ChangeTrackingList<SavingsPlanValidationDetail>(), nextLink, additionalBinaryDataProperties);
+            return new SavingsPlanValidateResult(benefits ?? new ChangeTrackingList<SavingsPlanValidResponseProperty>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

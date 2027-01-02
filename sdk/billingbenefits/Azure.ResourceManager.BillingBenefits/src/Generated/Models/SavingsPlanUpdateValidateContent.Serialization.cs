@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 writer.WritePropertyName("benefits"u8);
                 writer.WriteStartArray();
-                foreach (BillingBenefitsSavingsPlanPatchProperties item in Benefits)
+                foreach (SavingsPlanUpdateRequestProperties item in Benefits)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            IList<BillingBenefitsSavingsPlanPatchProperties> benefits = default;
+            IList<SavingsPlanUpdateRequestProperties> benefits = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -147,10 +147,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    List<BillingBenefitsSavingsPlanPatchProperties> array = new List<BillingBenefitsSavingsPlanPatchProperties>();
+                    List<SavingsPlanUpdateRequestProperties> array = new List<SavingsPlanUpdateRequestProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BillingBenefitsSavingsPlanPatchProperties.DeserializeBillingBenefitsSavingsPlanPatchProperties(item, options));
+                        array.Add(SavingsPlanUpdateRequestProperties.DeserializeSavingsPlanUpdateRequestProperties(item, options));
                     }
                     benefits = array;
                     continue;
@@ -160,7 +160,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SavingsPlanUpdateValidateContent(benefits ?? new ChangeTrackingList<BillingBenefitsSavingsPlanPatchProperties>(), additionalBinaryDataProperties);
+            return new SavingsPlanUpdateValidateContent(benefits ?? new ChangeTrackingList<SavingsPlanUpdateRequestProperties>(), additionalBinaryDataProperties);
         }
     }
 }

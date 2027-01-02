@@ -16,6 +16,39 @@ namespace Azure.AI.Language.Conversations.Authoring
     public static partial class ConversationAnalysisAuthoringModelFactory
     {
 
+        /// <summary> Represents a project deployment. </summary>
+        /// <param name="deploymentName"> Represents deployment name. </param>
+        /// <param name="modelId"> Represents deployment modelId. </param>
+        /// <param name="lastTrainedOn"> Represents deployment last trained time. </param>
+        /// <param name="lastDeployedOn"> Represents deployment last deployed time. </param>
+        /// <param name="deploymentExpiresOn"> Represents deployment expiration date in the runtime. </param>
+        /// <param name="modelTrainingConfigVersion"> Represents model training config version. </param>
+        /// <param name="assignedResources"> Represents the metadata of the assigned Azure resources. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectDeployment"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectDeployment AnalyzeConversationAuthoringProjectDeployment(string deploymentName = default, string modelId = default, DateTimeOffset lastTrainedOn = default, DateTimeOffset lastDeployedOn = default, DateTimeOffset deploymentExpiresOn = default, string modelTrainingConfigVersion = default, IEnumerable<AnalyzeConversationAuthoringProjectResourceInfo> assignedResources = default)
+        {
+            assignedResources ??= new ChangeTrackingList<AnalyzeConversationAuthoringProjectResourceInfo>();
+
+            return new AnalyzeConversationAuthoringProjectDeployment(
+                deploymentName,
+                modelId,
+                lastTrainedOn,
+                lastDeployedOn,
+                deploymentExpiresOn,
+                modelTrainingConfigVersion,
+                assignedResources.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents the assigned project resource. </summary>
+        /// <param name="azureResourceId"> The Azure resource ID of the language or AI resource. </param>
+        /// <param name="region"> The Azure resource region. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectResourceInfo"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectResourceInfo AnalyzeConversationAuthoringProjectResourceInfo(string azureResourceId = default, string region = default)
+        {
+            return new AnalyzeConversationAuthoringProjectResourceInfo(azureResourceId, region, additionalBinaryDataProperties: null);
+        }
+
         /// <summary> Represents the metadata of a project. </summary>
         /// <param name="createdOn"> Represents the project creation datetime. </param>
         /// <param name="lastModifiedOn"> Represents the project creation datetime. </param>
@@ -28,10 +61,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="multilingual"> Whether the project would be used for multiple languages or not. </param>
         /// <param name="description"> The project description. </param>
         /// <param name="language"> The project language. This is BCP-47 representation of a language. For example, use "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringProjectMetadata"/> instance for mocking. </returns>
-        public static ConversationAuthoringProjectMetadata ConversationAuthoringProjectMetadata(DateTimeOffset createdOn = default, DateTimeOffset lastModifiedOn = default, DateTimeOffset? lastTrainedOn = default, DateTimeOffset? lastDeployedOn = default, ConversationAuthoringProjectKind projectKind = default, ConversationAuthoringProjectSettings settings = default, string storageInputContainerName = default, string projectName = default, bool? multilingual = default, string description = default, string language = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectMetadata"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectMetadata AnalyzeConversationAuthoringProjectMetadata(DateTimeOffset createdOn = default, DateTimeOffset lastModifiedOn = default, DateTimeOffset? lastTrainedOn = default, DateTimeOffset? lastDeployedOn = default, ProjectKind projectKind = default, AnalyzeConversationAuthoringProjectSettings settings = default, string storageInputContainerName = default, string projectName = default, bool? multilingual = default, string description = default, string language = default)
         {
-            return new ConversationAuthoringProjectMetadata(
+            return new AnalyzeConversationAuthoringProjectMetadata(
                 createdOn,
                 lastModifiedOn,
                 lastTrainedOn,
@@ -48,81 +81,59 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Represents the settings used to define the project behavior. </summary>
         /// <param name="confidenceThreshold"> The threshold of the intent with the highest confidence, at which the prediction will automatically be changed to "None". The value of the threshold should be between 0 and 1 inclusive. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringProjectSettings"/> instance for mocking. </returns>
-        public static ConversationAuthoringProjectSettings ConversationAuthoringProjectSettings(float confidenceThreshold = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectSettings"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectSettings AnalyzeConversationAuthoringProjectSettings(float confidenceThreshold = default)
         {
-            return new ConversationAuthoringProjectSettings(confidenceThreshold, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringProjectSettings(confidenceThreshold, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a supported language. </summary>
         /// <param name="languageName"> The language name. </param>
         /// <param name="languageCode"> The language code. This is BCP-47 representation of a language. For example, "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringSupportedLanguage"/> instance for mocking. </returns>
-        public static ConversationAuthoringSupportedLanguage ConversationAuthoringSupportedLanguage(string languageName = default, string languageCode = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringSupportedLanguage"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringSupportedLanguage AnalyzeConversationAuthoringSupportedLanguage(string languageName = default, string languageCode = default)
         {
-            return new ConversationAuthoringSupportedLanguage(languageName, languageCode, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringSupportedLanguage(languageName, languageCode, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the metadata for assigned deployments for a project. </summary>
         /// <param name="projectName"> Represents the project name. </param>
         /// <param name="deploymentsMetadata"> Represents the resource region. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringAssignedProjectDeploymentsMetadata"/> instance for mocking. </returns>
-        public static ConversationAuthoringAssignedProjectDeploymentsMetadata ConversationAuthoringAssignedProjectDeploymentsMetadata(string projectName = default, IEnumerable<ConversationAuthoringAssignedProjectDeploymentMetadata> deploymentsMetadata = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata(string projectName = default, IEnumerable<AnalyzeConversationAuthoringAssignedProjectDeploymentMetadata> deploymentsMetadata = default)
         {
-            deploymentsMetadata ??= new ChangeTrackingList<ConversationAuthoringAssignedProjectDeploymentMetadata>();
+            deploymentsMetadata ??= new ChangeTrackingList<AnalyzeConversationAuthoringAssignedProjectDeploymentMetadata>();
 
-            return new ConversationAuthoringAssignedProjectDeploymentsMetadata(projectName, deploymentsMetadata.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringAssignedProjectDeploymentsMetadata(projectName, deploymentsMetadata.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the metadata for an assigned deployment. </summary>
         /// <param name="deploymentName"> Represents the deployment name. </param>
         /// <param name="lastDeployedOn"> Represents deployment last deployed time. </param>
         /// <param name="deploymentExpiresOn"> Represents deployment expiration date in the runtime. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringAssignedProjectDeploymentMetadata"/> instance for mocking. </returns>
-        public static ConversationAuthoringAssignedProjectDeploymentMetadata ConversationAuthoringAssignedProjectDeploymentMetadata(string deploymentName = default, DateTimeOffset lastDeployedOn = default, DateTimeOffset deploymentExpiresOn = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringAssignedProjectDeploymentMetadata"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringAssignedProjectDeploymentMetadata AnalyzeConversationAuthoringAssignedProjectDeploymentMetadata(string deploymentName = default, DateTimeOffset lastDeployedOn = default, DateTimeOffset deploymentExpiresOn = default)
         {
-            return new ConversationAuthoringAssignedProjectDeploymentMetadata(deploymentName, lastDeployedOn, deploymentExpiresOn, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringAssignedProjectDeploymentMetadata(deploymentName, lastDeployedOn, deploymentExpiresOn, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a supported prebuilt entity. </summary>
         /// <param name="category"> The prebuilt entity category. </param>
         /// <param name="description"> The description. </param>
         /// <param name="examples"> English examples for the entity. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringPrebuiltEntity"/> instance for mocking. </returns>
-        public static ConversationAuthoringPrebuiltEntity ConversationAuthoringPrebuiltEntity(string category = default, string description = default, string examples = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringPrebuiltEntity"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringPrebuiltEntity AnalyzeConversationAuthoringPrebuiltEntity(string category = default, string description = default, string examples = default)
         {
-            return new ConversationAuthoringPrebuiltEntity(category, description, examples, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringPrebuiltEntity(category, description, examples, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a training config version. </summary>
         /// <param name="trainingConfigVersion"> Represents the version of the config. </param>
         /// <param name="modelExpiresOn"> Represents the training config version expiration date. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringTrainingConfigVersion"/> instance for mocking. </returns>
-        public static ConversationAuthoringTrainingConfigVersion ConversationAuthoringTrainingConfigVersion(string trainingConfigVersion = default, DateTimeOffset modelExpiresOn = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringTrainingConfigVersion"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringTrainingConfigVersion AnalyzeConversationAuthoringTrainingConfigVersion(string trainingConfigVersion = default, DateTimeOffset modelExpiresOn = default)
         {
-            return new ConversationAuthoringTrainingConfigVersion(trainingConfigVersion, modelExpiresOn, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a trained model. </summary>
-        /// <param name="label"> The trained model label. </param>
-        /// <param name="modelId"> The model ID. </param>
-        /// <param name="lastTrainedOn"> The last trained date time of the model. </param>
-        /// <param name="lastTrainingDurationInSeconds"> The duration of the model's last training request in seconds. </param>
-        /// <param name="modelExpiredOn"> The model expiration date. </param>
-        /// <param name="modelTrainingConfigVersion"> The model training config version. </param>
-        /// <param name="hasSnapshot"> The flag to indicate if the trained model has a snapshot ready. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringProjectTrainedModel"/> instance for mocking. </returns>
-        public static ConversationAuthoringProjectTrainedModel ConversationAuthoringProjectTrainedModel(string label = default, string modelId = default, DateTimeOffset lastTrainedOn = default, int lastTrainingDurationInSeconds = default, DateTimeOffset modelExpiredOn = default, string modelTrainingConfigVersion = default, bool hasSnapshot = default)
-        {
-            return new ConversationAuthoringProjectTrainedModel(
-                label,
-                modelId,
-                lastTrainedOn,
-                lastTrainingDurationInSeconds,
-                modelExpiredOn,
-                modelTrainingConfigVersion,
-                hasSnapshot,
-                additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringTrainingConfigVersion(trainingConfigVersion, modelExpiresOn, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the state of a training job. </summary>
@@ -134,13 +145,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
         /// <param name="result"> Represents training tasks detailed result. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringTrainingState"/> instance for mocking. </returns>
-        public static ConversationAuthoringTrainingState ConversationAuthoringTrainingState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, ConversationAuthoringTrainingJobResult result = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringTrainingJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringTrainingJobState AnalyzeConversationAuthoringTrainingJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, AnalyzeConversationAuthoringTrainingJobResult result = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringTrainingState(
+            return new AnalyzeConversationAuthoringTrainingJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -160,10 +171,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="dataGenerationStatus"> Represents the model data generation status. </param>
         /// <param name="evaluationStatus"> Represents model evaluation status. </param>
         /// <param name="estimatedEndsOn"> Represents the estimated end date time for training and evaluation. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringTrainingJobResult"/> instance for mocking. </returns>
-        public static ConversationAuthoringTrainingJobResult ConversationAuthoringTrainingJobResult(string modelLabel = default, string trainingConfigVersion = default, ConversationAuthoringTrainingMode? trainingMode = default, ConversationAuthoringSubTrainingState trainingStatus = default, ConversationAuthoringSubTrainingState dataGenerationStatus = default, ConversationAuthoringSubTrainingState evaluationStatus = default, DateTimeOffset? estimatedEndsOn = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringTrainingJobResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringTrainingJobResult AnalyzeConversationAuthoringTrainingJobResult(string modelLabel = default, string trainingConfigVersion = default, TrainingMode? trainingMode = default, AnalyzeConversationAuthoringSubTrainingJobState trainingStatus = default, AnalyzeConversationAuthoringSubTrainingJobState dataGenerationStatus = default, AnalyzeConversationAuthoringSubTrainingJobState evaluationStatus = default, DateTimeOffset? estimatedEndsOn = default)
         {
-            return new ConversationAuthoringTrainingJobResult(
+            return new AnalyzeConversationAuthoringTrainingJobResult(
                 modelLabel,
                 trainingConfigVersion,
                 trainingMode,
@@ -176,45 +187,34 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Represents the detailed state of a training sub-operation. </summary>
         /// <param name="percentComplete"> Represents progress percentage. </param>
-        /// <param name="startedOn"> Represents the start date time. </param>
-        /// <param name="endedOn"> Represents the end date time. </param>
+        /// <param name="startsOn"> Represents the start date time. </param>
+        /// <param name="endsOn"> Represents the end date time. </param>
         /// <param name="status"> Represents the status of the sub-operation. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringSubTrainingState"/> instance for mocking. </returns>
-        public static ConversationAuthoringSubTrainingState ConversationAuthoringSubTrainingState(int percentComplete = default, DateTimeOffset? startedOn = default, DateTimeOffset? endedOn = default, ConversationAuthoringOperationStatus status = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringSubTrainingJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringSubTrainingJobState AnalyzeConversationAuthoringSubTrainingJobState(int percentComplete = default, DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default, JobStatus status = default)
         {
-            return new ConversationAuthoringSubTrainingState(percentComplete, startedOn, endedOn, status, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringSubTrainingJobState(percentComplete, startsOn, endsOn, status, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Represents the assigned project resource. </summary>
-        /// <param name="resourceId"> The Azure resource ID of the language or AI resource. </param>
-        /// <param name="region"> The Azure resource region. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringAssignedDeploymentResource"/> instance for mocking. </returns>
-        public static ConversationAuthoringAssignedDeploymentResource ConversationAuthoringAssignedDeploymentResource(string resourceId = default, string region = default)
+        /// <summary> Represents a trained model. </summary>
+        /// <param name="label"> The trained model label. </param>
+        /// <param name="modelId"> The model ID. </param>
+        /// <param name="lastTrainedOn"> The last trained date time of the model. </param>
+        /// <param name="lastTrainingDurationInSeconds"> The duration of the model's last training request in seconds. </param>
+        /// <param name="modelExpiresOn"> The model expiration date. </param>
+        /// <param name="modelTrainingConfigVersion"> The model training config version. </param>
+        /// <param name="hasSnapshot"> The flag to indicate if the trained model has a snapshot ready. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectTrainedModel"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectTrainedModel AnalyzeConversationAuthoringProjectTrainedModel(string label = default, string modelId = default, DateTimeOffset lastTrainedOn = default, int lastTrainingDurationInSeconds = default, DateTimeOffset modelExpiresOn = default, string modelTrainingConfigVersion = default, bool hasSnapshot = default)
         {
-            return new ConversationAuthoringAssignedDeploymentResource(resourceId, region, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents a project deployment. </summary>
-        /// <param name="deploymentName"> Represents deployment name. </param>
-        /// <param name="modelId"> Represents deployment modelId. </param>
-        /// <param name="lastTrainedOn"> Represents deployment last trained time. </param>
-        /// <param name="lastDeployedOn"> Represents deployment last deployed time. </param>
-        /// <param name="deploymentExpiredOn"> Represents deployment expiration date in the runtime. </param>
-        /// <param name="modelTrainingConfigVersion"> Represents model training config version. </param>
-        /// <param name="assignedResources"> Represents the metadata of the assigned Azure resources. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringProjectDeployment"/> instance for mocking. </returns>
-        public static ConversationAuthoringProjectDeployment ConversationAuthoringProjectDeployment(string deploymentName = default, string modelId = default, DateTimeOffset lastTrainedOn = default, DateTimeOffset lastDeployedOn = default, DateTimeOffset deploymentExpiredOn = default, string modelTrainingConfigVersion = default, IEnumerable<ConversationAuthoringAssignedDeploymentResource> assignedResources = default)
-        {
-            assignedResources ??= new ChangeTrackingList<ConversationAuthoringAssignedDeploymentResource>();
-
-            return new ConversationAuthoringProjectDeployment(
-                deploymentName,
+            return new AnalyzeConversationAuthoringProjectTrainedModel(
+                label,
                 modelId,
                 lastTrainedOn,
-                lastDeployedOn,
-                deploymentExpiredOn,
+                lastTrainingDurationInSeconds,
+                modelExpiresOn,
                 modelTrainingConfigVersion,
-                assignedResources.ToList(),
+                hasSnapshot,
                 additionalBinaryDataProperties: null);
         }
 
@@ -223,42 +223,56 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="modelId"> The model ID. </param>
         /// <param name="lastTrainedOn"> The last trained date time of the model. </param>
         /// <param name="lastExportedModelOn"> The last exported date time of the model. </param>
-        /// <param name="modelExpiredOn"> The model expiration date. </param>
+        /// <param name="modelExpiresOn"> The model expiration date. </param>
         /// <param name="modelTrainingConfigVersion"> The model training config version. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedTrainedModel"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedTrainedModel ConversationAuthoringExportedTrainedModel(string exportedModelName = default, string modelId = default, DateTimeOffset lastTrainedOn = default, DateTimeOffset lastExportedModelOn = default, DateTimeOffset modelExpiredOn = default, string modelTrainingConfigVersion = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedTrainedModel"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedTrainedModel AnalyzeConversationAuthoringExportedTrainedModel(string exportedModelName = default, string modelId = default, DateTimeOffset lastTrainedOn = default, DateTimeOffset lastExportedModelOn = default, DateTimeOffset modelExpiresOn = default, string modelTrainingConfigVersion = default)
         {
-            return new ConversationAuthoringExportedTrainedModel(
+            return new AnalyzeConversationAuthoringExportedTrainedModel(
                 exportedModelName,
                 modelId,
                 lastTrainedOn,
                 lastExportedModelOn,
-                modelExpiredOn,
+                modelExpiresOn,
                 modelTrainingConfigVersion,
                 additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Represents the payload for assigning Azure resources to a project. </summary>
-        /// <param name="metadata"> Represents the metadata for the project resources to be assigned. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringAssignDeploymentResourcesDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringAssignDeploymentResourcesDetails ConversationAuthoringAssignDeploymentResourcesDetails(IEnumerable<ConversationAuthoringResourceMetadata> metadata = default)
+        /// <summary> Represents the options for creating or updating a project deployment. </summary>
+        /// <param name="trainedModelLabel"> Represents the trained model label. </param>
+        /// <param name="assignedResources"> Represents the resources to be assigned to the deployment. If provided, the deployment will be rolled out to the resources provided here as well as the original resource in which the project is created. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringCreateDeploymentOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringCreateDeploymentOptions AnalyzeConversationAuthoringCreateDeploymentOptions(string trainedModelLabel = default, IEnumerable<AnalyzeConversationAuthoringDeploymentResource> assignedResources = default)
         {
-            metadata ??= new ChangeTrackingList<ConversationAuthoringResourceMetadata>();
+            assignedResources ??= new ChangeTrackingList<AnalyzeConversationAuthoringDeploymentResource>();
 
-            return new ConversationAuthoringAssignDeploymentResourcesDetails(metadata.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringCreateDeploymentOptions(trainedModelLabel, assignedResources.ToList(), additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Represents metadata for the Azure resource.. </summary>
-        /// <param name="azureResourceId"> Represents the Azure resource ID. </param>
-        /// <param name="customDomain"> Represents the Azure resource custom domain. </param>
-        /// <param name="region"> Represents the Azure resource region. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringResourceMetadata"/> instance for mocking. </returns>
-        public static ConversationAuthoringResourceMetadata ConversationAuthoringResourceMetadata(string azureResourceId = default, string customDomain = default, string region = default)
+        /// <summary> Represents an Azure resource assigned to a deployment. </summary>
+        /// <param name="resourceId"> Represents the Azure resource Id. </param>
+        /// <param name="region"> Represents the resource region. </param>
+        /// <param name="assignedAoaiResource"> Represents the AOAI resource assigned for data generation. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringDeploymentResource"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringDeploymentResource AnalyzeConversationAuthoringDeploymentResource(string resourceId = default, string region = default, AnalyzeConversationAuthoringDataGenerationConnectionInfo assignedAoaiResource = default)
         {
-            return new ConversationAuthoringResourceMetadata(azureResourceId, customDomain, region, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringDeploymentResource(resourceId, region, assignedAoaiResource, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Represents the state of a project resources job. </summary>
+        /// <summary> Represents the connection info for the Azure resource to use during data generation. </summary>
+        /// <param name="kind"> Connection type for data generation settings. Currently only supports Azure OpenAI. </param>
+        /// <param name="deploymentName"> Deployment name of model to be used for synthetic data generation. </param>
+        /// <param name="resourceId">
+        /// Resource ID for the data generation resource. Looks something like
+        /// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{resourceName}".
+        /// </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringDataGenerationConnectionInfo"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringDataGenerationConnectionInfo AnalyzeConversationAuthoringDataGenerationConnectionInfo(AnalyzeConversationAuthoringDataGenerationConnectionKind kind = default, string deploymentName = default, string resourceId = default)
+        {
+            return new AnalyzeConversationAuthoringDataGenerationConnectionInfo(kind, deploymentName, resourceId, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents the state of a deployment job. </summary>
         /// <param name="jobId"> The job ID. </param>
         /// <param name="createdOn"> The creation date time of the job. </param>
         /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
@@ -266,13 +280,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringDeploymentResourcesState"/> instance for mocking. </returns>
-        public static ConversationAuthoringDeploymentResourcesState ConversationAuthoringDeploymentResourcesState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringDeploymentJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringDeploymentJobState AnalyzeConversationAuthoringDeploymentJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringDeploymentResourcesState(
+            return new AnalyzeConversationAuthoringDeploymentJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -285,21 +299,91 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Represents the payload for deleting a project deployment. </summary>
         /// <param name="assignedResourceIds"> Represents the Language or AIService resource IDs to unassign from the project or delete the deployment from. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringDeleteDeploymentDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringDeleteDeploymentDetails ConversationAuthoringDeleteDeploymentDetails(IEnumerable<string> assignedResourceIds = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectAzureResourceIds"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectAzureResourceIds AnalyzeConversationAuthoringProjectAzureResourceIds(IEnumerable<string> assignedResourceIds = default)
         {
             assignedResourceIds ??= new ChangeTrackingList<string>();
 
-            return new ConversationAuthoringDeleteDeploymentDetails(assignedResourceIds.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringProjectAzureResourceIds(assignedResourceIds.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents the state of an existing delete deployment from specific resources job. </summary>
+        /// <param name="jobId"> The job ID. </param>
+        /// <param name="createdOn"> The creation date time of the job. </param>
+        /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
+        /// <param name="expiresOn"> The expiration date time of the job. </param>
+        /// <param name="status"> The job status. </param>
+        /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
+        /// <param name="errors"> The errors encountered while executing the job. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringDeploymentDeleteFromResourcesJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringDeploymentDeleteFromResourcesJobState AnalyzeConversationAuthoringDeploymentDeleteFromResourcesJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        {
+            warnings ??= new ChangeTrackingList<ResponseError>();
+            errors ??= new ChangeTrackingList<ResponseError>();
+
+            return new AnalyzeConversationAuthoringDeploymentDeleteFromResourcesJobState(
+                jobId,
+                createdOn,
+                lastUpdatedOn,
+                expiresOn,
+                status,
+                warnings.ToList(),
+                errors.ToList(),
+                additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents the payload for assigning Azure resources to a project. </summary>
+        /// <param name="projectResources"> Represents the metadata for the project resources to be assigned. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectResourceAssignments"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectResourceAssignments AnalyzeConversationAuthoringProjectResourceAssignments(IEnumerable<AnalyzeConversationAuthoringProjectResourceAssignmentInfo> projectResources = default)
+        {
+            projectResources ??= new ChangeTrackingList<AnalyzeConversationAuthoringProjectResourceAssignmentInfo>();
+
+            return new AnalyzeConversationAuthoringProjectResourceAssignments(projectResources.ToList(), additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents metadata for the Azure resource.. </summary>
+        /// <param name="azureResourceId"> Represents the Azure resource ID. </param>
+        /// <param name="customDomain"> Represents the Azure resource custom domain. </param>
+        /// <param name="region"> Represents the Azure resource region. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectResourceAssignmentInfo"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectResourceAssignmentInfo AnalyzeConversationAuthoringProjectResourceAssignmentInfo(string azureResourceId = default, string customDomain = default, string region = default)
+        {
+            return new AnalyzeConversationAuthoringProjectResourceAssignmentInfo(azureResourceId, customDomain, region, additionalBinaryDataProperties: null);
+        }
+
+        /// <summary> Represents the state of a project resources job. </summary>
+        /// <param name="jobId"> The job ID. </param>
+        /// <param name="createdOn"> The creation date time of the job. </param>
+        /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
+        /// <param name="expiresOn"> The expiration date time of the job. </param>
+        /// <param name="status"> The job status. </param>
+        /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
+        /// <param name="errors"> The errors encountered while executing the job. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectResourcesJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectResourcesJobState AnalyzeConversationAuthoringProjectResourcesJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        {
+            warnings ??= new ChangeTrackingList<ResponseError>();
+            errors ??= new ChangeTrackingList<ResponseError>();
+
+            return new AnalyzeConversationAuthoringProjectResourcesJobState(
+                jobId,
+                createdOn,
+                lastUpdatedOn,
+                expiresOn,
+                status,
+                warnings.ToList(),
+                errors.ToList(),
+                additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the options for swapping two deployments together. </summary>
         /// <param name="firstDeploymentName"> Represents the first deployment name. </param>
         /// <param name="secondDeploymentName"> Represents the second deployment name. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringSwapDeploymentsDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringSwapDeploymentsDetails ConversationAuthoringSwapDeploymentsDetails(string firstDeploymentName = default, string secondDeploymentName = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringSwapDeploymentsOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringSwapDeploymentsOptions AnalyzeConversationAuthoringSwapDeploymentsOptions(string firstDeploymentName = default, string secondDeploymentName = default)
         {
-            return new ConversationAuthoringSwapDeploymentsDetails(firstDeploymentName, secondDeploymentName, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringSwapDeploymentsOptions(firstDeploymentName, secondDeploymentName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the state of a deployment job. </summary>
@@ -310,13 +394,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringSwapDeploymentsState"/> instance for mocking. </returns>
-        public static ConversationAuthoringSwapDeploymentsState ConversationAuthoringSwapDeploymentsState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringSwapDeploymentsJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringSwapDeploymentsJobState AnalyzeConversationAuthoringSwapDeploymentsJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringSwapDeploymentsState(
+            return new AnalyzeConversationAuthoringSwapDeploymentsJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -335,10 +419,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="multilingual"> Whether the project would be used for multiple languages or not. </param>
         /// <param name="description"> The project description. </param>
         /// <param name="language"> The project language. This is BCP-47 representation of a language. For example, use "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringCreateProjectDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringCreateProjectDetails ConversationAuthoringCreateProjectDetails(ConversationAuthoringProjectKind projectKind = default, ConversationAuthoringProjectSettings settings = default, string storageInputContainerName = default, string projectName = default, bool? multilingual = default, string description = default, string language = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringCreateProjectOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringCreateProjectOptions AnalyzeConversationAuthoringCreateProjectOptions(ProjectKind projectKind = default, AnalyzeConversationAuthoringProjectSettings settings = default, string storageInputContainerName = default, string projectName = default, bool? multilingual = default, string description = default, string language = default)
         {
-            return new ConversationAuthoringCreateProjectDetails(
+            return new AnalyzeConversationAuthoringCreateProjectOptions(
                 projectKind,
                 settings,
                 storageInputContainerName,
@@ -357,13 +441,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringProjectDeletionState"/> instance for mocking. </returns>
-        public static ConversationAuthoringProjectDeletionState ConversationAuthoringProjectDeletionState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringProjectDeletionJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringProjectDeletionJobState AnalyzeConversationAuthoringProjectDeletionJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringProjectDeletionState(
+            return new AnalyzeConversationAuthoringProjectDeletionJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -382,14 +466,14 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <param name="resultUri"> The URL to use in order to download the exported project. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportProjectState"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportProjectState ConversationAuthoringExportProjectState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, string resultUri = default)
+        /// <param name="resultUrl"> The URL to use in order to download the exported project. </param>
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportProjectJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportProjectJobState AnalyzeConversationAuthoringExportProjectJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, string resultUrl = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringExportProjectState(
+            return new AnalyzeConversationAuthoringExportProjectJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -397,7 +481,7 @@ namespace Azure.AI.Language.Conversations.Authoring
                 status,
                 warnings.ToList(),
                 errors.ToList(),
-                resultUri,
+                resultUrl,
                 additionalBinaryDataProperties: null);
         }
 
@@ -406,75 +490,75 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="stringIndexType"> Specifies the method used to interpret string offsets. For additional information see https://aka.ms/text-analytics-offsets. </param>
         /// <param name="metadata"> Represents the project metadata. </param>
         /// <param name="assets"> Represents the project assets. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedProject"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedProject ConversationAuthoringExportedProject(string projectFileVersion = default, StringIndexType stringIndexType = default, ConversationAuthoringCreateProjectDetails metadata = default, ConversationAuthoringExportedProjectAsset assets = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedProject"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedProject AnalyzeConversationAuthoringExportedProject(string projectFileVersion = default, StringIndexType stringIndexType = default, AnalyzeConversationAuthoringCreateProjectOptions metadata = default, AnalyzeConversationAuthoringExportedProjectAssets assets = default)
         {
-            return new ConversationAuthoringExportedProject(projectFileVersion, stringIndexType, metadata, assets, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedProject(projectFileVersion, stringIndexType, metadata, assets, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
         /// Represents the assets of an exported project.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.ConversationExportedProjectAsset"/> and <see cref="Authoring.OrchestrationExportedProjectAsset"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.AnalyzeConversationAuthoringConversationExportedProjectAsset"/> and <see cref="Authoring.AnalyzeConversationAuthoringOrchestrationExportedProjectAsset"/>.
         /// </summary>
         /// <param name="projectKind"> The type of project containing the assets. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedProjectAsset"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedProjectAsset ConversationAuthoringExportedProjectAsset(string projectKind = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedProjectAssets"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedProjectAssets AnalyzeConversationAuthoringExportedProjectAssets(string projectKind = default)
         {
-            return new UnknownConversationAuthoringExportedProjectAsset(new ConversationAuthoringProjectKind(projectKind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeConversationAuthoringExportedProjectAssets(new ProjectKind(projectKind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the exported assets of a conversational project. </summary>
         /// <param name="intents"> The intents defined in the project. </param>
         /// <param name="entities"> The entities defined in the project. </param>
         /// <param name="utterances"> The utterances defined in the project. </param>
-        /// <returns> A new <see cref="Authoring.ConversationExportedProjectAsset"/> instance for mocking. </returns>
-        public static ConversationExportedProjectAsset ConversationExportedProjectAsset(IEnumerable<ConversationExportedIntent> intents = default, IEnumerable<ConversationExportedEntity> entities = default, IEnumerable<ConversationExportedUtterance> utterances = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringConversationExportedProjectAsset"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringConversationExportedProjectAsset AnalyzeConversationAuthoringConversationExportedProjectAsset(IEnumerable<AnalyzeConversationAuthoringConversationExportedIntent> intents = default, IEnumerable<AnalyzeConversationAuthoringConversationExportedEntity> entities = default, IEnumerable<AnalyzeConversationAuthoringConversationExportedUtterance> utterances = default)
         {
-            intents ??= new ChangeTrackingList<ConversationExportedIntent>();
-            entities ??= new ChangeTrackingList<ConversationExportedEntity>();
-            utterances ??= new ChangeTrackingList<ConversationExportedUtterance>();
+            intents ??= new ChangeTrackingList<AnalyzeConversationAuthoringConversationExportedIntent>();
+            entities ??= new ChangeTrackingList<AnalyzeConversationAuthoringConversationExportedEntity>();
+            utterances ??= new ChangeTrackingList<AnalyzeConversationAuthoringConversationExportedUtterance>();
 
-            return new ConversationExportedProjectAsset(ConversationAuthoringProjectKind.Conversation, additionalBinaryDataProperties: null, intents.ToList(), entities.ToList(), utterances.ToList());
+            return new AnalyzeConversationAuthoringConversationExportedProjectAsset(ProjectKind.Conversation, additionalBinaryDataProperties: null, intents.ToList(), entities.ToList(), utterances.ToList());
         }
 
         /// <summary> Represents an exported intent of a conversational project. </summary>
         /// <param name="category"> The intent category. </param>
         /// <param name="description"> The intent description. </param>
         /// <param name="associatedEntities"> The list of associated entities. </param>
-        /// <returns> A new <see cref="Authoring.ConversationExportedIntent"/> instance for mocking. </returns>
-        public static ConversationExportedIntent ConversationExportedIntent(string category = default, string description = default, IEnumerable<ConversationExportedAssociatedEntityLabel> associatedEntities = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringConversationExportedIntent"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringConversationExportedIntent AnalyzeConversationAuthoringConversationExportedIntent(string category = default, string description = default, IEnumerable<AnalyzeConversationExportedAssociatedEntityLabel> associatedEntities = default)
         {
-            associatedEntities ??= new ChangeTrackingList<ConversationExportedAssociatedEntityLabel>();
+            associatedEntities ??= new ChangeTrackingList<AnalyzeConversationExportedAssociatedEntityLabel>();
 
-            return new ConversationExportedIntent(category, description, associatedEntities.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringConversationExportedIntent(category, description, associatedEntities.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents an associated entity label for an intent. </summary>
         /// <param name="category"> The category of the entity label. </param>
-        /// <returns> A new <see cref="Authoring.ConversationExportedAssociatedEntityLabel"/> instance for mocking. </returns>
-        public static ConversationExportedAssociatedEntityLabel ConversationExportedAssociatedEntityLabel(string category = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationExportedAssociatedEntityLabel"/> instance for mocking. </returns>
+        public static AnalyzeConversationExportedAssociatedEntityLabel AnalyzeConversationExportedAssociatedEntityLabel(string category = default)
         {
-            return new ConversationExportedAssociatedEntityLabel(category, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationExportedAssociatedEntityLabel(category, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents an entity with its components. </summary>
         /// <param name="category"> The category of the entity. </param>
         /// <param name="description"> The entity description. </param>
-        /// <param name="compositionMode"> The behavior to follow when the entity's components overlap with each other. </param>
+        /// <param name="compositionSetting"> The behavior to follow when the entity's components overlap with each other. </param>
         /// <param name="entities"> The list component of the entity. </param>
         /// <param name="prebuilts"> The prebuilt entities components. </param>
         /// <param name="regex"> The regex component of the entity. </param>
         /// <param name="requiredComponents"> The required components. Allowed values are 'learned', 'list', 'prebuilts' and 'regex'. </param>
-        /// <returns> A new <see cref="Authoring.ConversationExportedEntity"/> instance for mocking. </returns>
-        public static ConversationExportedEntity ConversationExportedEntity(string category = default, string description = default, ConversationAuthoringCompositionMode? compositionMode = default, ConversationAuthoringExportedEntityList entities = default, IEnumerable<ConversationAuthoringExportedPrebuiltEntity> prebuilts = default, ExportedEntityRegex regex = default, IEnumerable<string> requiredComponents = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringConversationExportedEntity"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringConversationExportedEntity AnalyzeConversationAuthoringConversationExportedEntity(string category = default, string description = default, CompositionSetting? compositionSetting = default, AnalyzeConversationAuthoringExportedEntityList entities = default, IEnumerable<AnalyzeConversationAuthoringExportedPrebuiltEntity> prebuilts = default, AnalyzeConversationAuthoringExportedEntityRegex regex = default, IEnumerable<string> requiredComponents = default)
         {
-            prebuilts ??= new ChangeTrackingList<ConversationAuthoringExportedPrebuiltEntity>();
+            prebuilts ??= new ChangeTrackingList<AnalyzeConversationAuthoringExportedPrebuiltEntity>();
             requiredComponents ??= new ChangeTrackingList<string>();
 
-            return new ConversationExportedEntity(
+            return new AnalyzeConversationAuthoringConversationExportedEntity(
                 category,
                 description,
-                compositionMode,
+                compositionSetting,
                 entities,
                 prebuilts.ToList(),
                 regex,
@@ -484,62 +568,62 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Represents a list component of an entity. </summary>
         /// <param name="sublists"> The sub-lists of the list component. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedEntityList"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedEntityList ConversationAuthoringExportedEntityList(IEnumerable<ConversationAuthoringExportedEntitySublist> sublists = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedEntityList"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedEntityList AnalyzeConversationAuthoringExportedEntityList(IEnumerable<AnalyzeConversationAuthoringExportedEntitySublist> sublists = default)
         {
-            sublists ??= new ChangeTrackingList<ConversationAuthoringExportedEntitySublist>();
+            sublists ??= new ChangeTrackingList<AnalyzeConversationAuthoringExportedEntitySublist>();
 
-            return new ConversationAuthoringExportedEntityList(sublists.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedEntityList(sublists.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a sub-list inside a list component. </summary>
         /// <param name="listKey"> The key of the sub-list. </param>
         /// <param name="synonyms"> The phrases of that correspond to the sub-list. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedEntitySublist"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedEntitySublist ConversationAuthoringExportedEntitySublist(string listKey = default, IEnumerable<ConversationAuthoringExportedEntityListSynonym> synonyms = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedEntitySublist"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedEntitySublist AnalyzeConversationAuthoringExportedEntitySublist(string listKey = default, IEnumerable<AnalyzeConversationAuthoringExportedEntityListSynonym> synonyms = default)
         {
-            synonyms ??= new ChangeTrackingList<ConversationAuthoringExportedEntityListSynonym>();
+            synonyms ??= new ChangeTrackingList<AnalyzeConversationAuthoringExportedEntityListSynonym>();
 
-            return new ConversationAuthoringExportedEntitySublist(listKey, synonyms.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedEntitySublist(listKey, synonyms.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a list of synonyms inside a list component. </summary>
         /// <param name="language"> Represents the language of the synonyms. This is BCP-47 representation of a language. For example, use "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
         /// <param name="values"> The list of synonyms. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedEntityListSynonym"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedEntityListSynonym ConversationAuthoringExportedEntityListSynonym(string language = default, IEnumerable<string> values = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedEntityListSynonym"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedEntityListSynonym AnalyzeConversationAuthoringExportedEntityListSynonym(string language = default, IEnumerable<string> values = default)
         {
             values ??= new ChangeTrackingList<string>();
 
-            return new ConversationAuthoringExportedEntityListSynonym(language, values.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedEntityListSynonym(language, values.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents an exported prebuilt entity component. </summary>
         /// <param name="category"> The prebuilt entity category. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedPrebuiltEntity"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedPrebuiltEntity ConversationAuthoringExportedPrebuiltEntity(string category = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedPrebuiltEntity"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedPrebuiltEntity AnalyzeConversationAuthoringExportedPrebuiltEntity(string category = default)
         {
-            return new ConversationAuthoringExportedPrebuiltEntity(category, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedPrebuiltEntity(category, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a regex component of an entity. </summary>
         /// <param name="expressions"> The regex expressions of the regex component. These expressions follow the .NET regex syntax. For reference, check here: https://learn.microsoft.com/dotnet/standard/base-types/regular-expressions. </param>
-        /// <returns> A new <see cref="Authoring.ExportedEntityRegex"/> instance for mocking. </returns>
-        public static ExportedEntityRegex ExportedEntityRegex(IEnumerable<ExportedEntityRegexExpression> expressions = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedEntityRegex"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedEntityRegex AnalyzeConversationAuthoringExportedEntityRegex(IEnumerable<AnalyzeConversationAuthoringExportedEntityRegexExpression> expressions = default)
         {
-            expressions ??= new ChangeTrackingList<ExportedEntityRegexExpression>();
+            expressions ??= new ChangeTrackingList<AnalyzeConversationAuthoringExportedEntityRegexExpression>();
 
-            return new ExportedEntityRegex(expressions.ToList(), additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedEntityRegex(expressions.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents a regex expression inside a regex component. This expression follows the .NET regex syntax. For reference, check here: https://learn.microsoft.com/dotnet/standard/base-types/regular-expressions. </summary>
         /// <param name="regexKey"> The key of the regex expression. </param>
         /// <param name="language"> Represents the language of the regex expression. This is BCP-47 representation of a language. For example, use "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
         /// <param name="regexPattern"> The regex pattern. </param>
-        /// <returns> A new <see cref="Authoring.ExportedEntityRegexExpression"/> instance for mocking. </returns>
-        public static ExportedEntityRegexExpression ExportedEntityRegexExpression(string regexKey = default, string language = default, string regexPattern = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedEntityRegexExpression"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedEntityRegexExpression AnalyzeConversationAuthoringExportedEntityRegexExpression(string regexKey = default, string language = default, string regexPattern = default)
         {
-            return new ExportedEntityRegexExpression(regexKey, language, regexPattern, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedEntityRegexExpression(regexKey, language, regexPattern, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents an exported utterance for a conversational project. </summary>
@@ -548,12 +632,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="language"> Represents the utterance's language. This is BCP-47 representation of a language. For example, use "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
         /// <param name="intent"> The intent of the utterance. </param>
         /// <param name="dataset"> The dataset for this utterance. Allowed values are 'Train' and 'Test'. </param>
-        /// <returns> A new <see cref="Authoring.ConversationExportedUtterance"/> instance for mocking. </returns>
-        public static ConversationExportedUtterance ConversationExportedUtterance(IEnumerable<ExportedUtteranceEntityLabel> entities = default, string text = default, string language = default, string intent = default, DatasetType? dataset = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringConversationExportedUtterance"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringConversationExportedUtterance AnalyzeConversationAuthoringConversationExportedUtterance(IEnumerable<AnalyzeConversationAuthoringExportedUtteranceEntityLabel> entities = default, string text = default, string language = default, string intent = default, DatasetType? dataset = default)
         {
-            entities ??= new ChangeTrackingList<ExportedUtteranceEntityLabel>();
+            entities ??= new ChangeTrackingList<AnalyzeConversationAuthoringExportedUtteranceEntityLabel>();
 
-            return new ConversationExportedUtterance(
+            return new AnalyzeConversationAuthoringConversationExportedUtterance(
                 entities.ToList(),
                 text,
                 language,
@@ -566,94 +650,94 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="category"> The category of the entity label. </param>
         /// <param name="offset"> Start position for the entity text. </param>
         /// <param name="length"> Length for the entity text. </param>
-        /// <returns> A new <see cref="Authoring.ExportedUtteranceEntityLabel"/> instance for mocking. </returns>
-        public static ExportedUtteranceEntityLabel ExportedUtteranceEntityLabel(string category = default, int offset = default, int length = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedUtteranceEntityLabel"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedUtteranceEntityLabel AnalyzeConversationAuthoringExportedUtteranceEntityLabel(string category = default, int offset = default, int length = default)
         {
-            return new ExportedUtteranceEntityLabel(category, offset, length, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedUtteranceEntityLabel(category, offset, length, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the assets of an orchestration project. </summary>
         /// <param name="intents"> Represents the intents of the project. </param>
         /// <param name="utterances"> Represents the utterances of the project. </param>
-        /// <returns> A new <see cref="Authoring.OrchestrationExportedProjectAsset"/> instance for mocking. </returns>
-        public static OrchestrationExportedProjectAsset OrchestrationExportedProjectAsset(IEnumerable<OrchestrationExportedIntent> intents = default, IEnumerable<OrchestrationExportedUtterance> utterances = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringOrchestrationExportedProjectAsset"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringOrchestrationExportedProjectAsset AnalyzeConversationAuthoringOrchestrationExportedProjectAsset(IEnumerable<AnalyzeConversationAuthoringOrchestrationExportedIntent> intents = default, IEnumerable<AnalyzeConversationAuthoringOrchestrationExportedUtterance> utterances = default)
         {
-            intents ??= new ChangeTrackingList<OrchestrationExportedIntent>();
-            utterances ??= new ChangeTrackingList<OrchestrationExportedUtterance>();
+            intents ??= new ChangeTrackingList<AnalyzeConversationAuthoringOrchestrationExportedIntent>();
+            utterances ??= new ChangeTrackingList<AnalyzeConversationAuthoringOrchestrationExportedUtterance>();
 
-            return new OrchestrationExportedProjectAsset(ConversationAuthoringProjectKind.Orchestration, additionalBinaryDataProperties: null, intents.ToList(), utterances.ToList());
+            return new AnalyzeConversationAuthoringOrchestrationExportedProjectAsset(ProjectKind.Orchestration, additionalBinaryDataProperties: null, intents.ToList(), utterances.ToList());
         }
 
         /// <summary> Represents an exported intent for an orchestration project. </summary>
         /// <param name="orchestration"> Specifies the behavior of this intent in the orchestration flow. </param>
         /// <param name="category"> The intent category. </param>
         /// <param name="description"> The intent description. </param>
-        /// <returns> A new <see cref="Authoring.OrchestrationExportedIntent"/> instance for mocking. </returns>
-        public static OrchestrationExportedIntent OrchestrationExportedIntent(ExportedOrchestrationDetails orchestration = default, string category = default, string description = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringOrchestrationExportedIntent"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringOrchestrationExportedIntent AnalyzeConversationAuthoringOrchestrationExportedIntent(AnalyzeConversationAuthoringExportedOrchestrationOptions orchestration = default, string category = default, string description = default)
         {
-            return new OrchestrationExportedIntent(orchestration, category, description, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringOrchestrationExportedIntent(orchestration, category, description, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
         /// Represents the options used to define the orchestration behavior of an intent.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.ExportedConversationOrchestrationDetails"/>, <see cref="Authoring.ExportedLuisOrchestrationDetails"/>, and <see cref="Authoring.ExportedQuestionAnsweringOrchestrationDetails"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Authoring.AnalyzeConversationAuthoringExportedConversationOrchestrationOptions"/>, <see cref="Authoring.AnalyzeConversationAuthoringExportedLuisOrchestrationOptions"/>, and <see cref="Authoring.AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestrationOptions"/>.
         /// </summary>
         /// <param name="targetProjectKind"></param>
-        /// <returns> A new <see cref="Authoring.ExportedOrchestrationDetails"/> instance for mocking. </returns>
-        public static ExportedOrchestrationDetails ExportedOrchestrationDetails(string targetProjectKind = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedOrchestrationOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedOrchestrationOptions AnalyzeConversationAuthoringExportedOrchestrationOptions(string targetProjectKind = default)
         {
-            return new UnknownExportedOrchestrationDetails(new OrchestrationTargetProjectKind(targetProjectKind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeConversationAuthoringExportedOrchestrationOptions(new OrchestrationTargetProjectKind(targetProjectKind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the orchestration options for a Conversational project target. </summary>
         /// <param name="conversationOrchestration"> The Conversational project target details. </param>
-        /// <returns> A new <see cref="Authoring.ExportedConversationOrchestrationDetails"/> instance for mocking. </returns>
-        public static ExportedConversationOrchestrationDetails ExportedConversationOrchestrationDetails(ExportedConversationOrchestration conversationOrchestration = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedConversationOrchestrationOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedConversationOrchestrationOptions AnalyzeConversationAuthoringExportedConversationOrchestrationOptions(AnalyzeConversationAuthoringExportedConversationOrchestration conversationOrchestration = default)
         {
-            return new ExportedConversationOrchestrationDetails(OrchestrationTargetProjectKind.Conversation, additionalBinaryDataProperties: null, conversationOrchestration);
+            return new AnalyzeConversationAuthoringExportedConversationOrchestrationOptions(OrchestrationTargetProjectKind.Conversation, additionalBinaryDataProperties: null, conversationOrchestration);
         }
 
         /// <summary> Defines the orchestration details for a Conversational project target. </summary>
         /// <param name="projectName"> The name of the targeted project. </param>
         /// <param name="deploymentName"> The name of the targeted deployment. </param>
-        /// <returns> A new <see cref="Authoring.ExportedConversationOrchestration"/> instance for mocking. </returns>
-        public static ExportedConversationOrchestration ExportedConversationOrchestration(string projectName = default, string deploymentName = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedConversationOrchestration"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedConversationOrchestration AnalyzeConversationAuthoringExportedConversationOrchestration(string projectName = default, string deploymentName = default)
         {
-            return new ExportedConversationOrchestration(projectName, deploymentName, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedConversationOrchestration(projectName, deploymentName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the orchestration options for a LUIS application target. </summary>
         /// <param name="luisOrchestration"> The LUIS application target details. </param>
-        /// <returns> A new <see cref="Authoring.ExportedLuisOrchestrationDetails"/> instance for mocking. </returns>
-        public static ExportedLuisOrchestrationDetails ExportedLuisOrchestrationDetails(ExportedLuisOrchestration luisOrchestration = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedLuisOrchestrationOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedLuisOrchestrationOptions AnalyzeConversationAuthoringExportedLuisOrchestrationOptions(AnalyzeConversationAuthoringExportedLuisOrchestration luisOrchestration = default)
         {
-            return new ExportedLuisOrchestrationDetails(OrchestrationTargetProjectKind.Luis, additionalBinaryDataProperties: null, luisOrchestration);
+            return new AnalyzeConversationAuthoringExportedLuisOrchestrationOptions(OrchestrationTargetProjectKind.Luis, additionalBinaryDataProperties: null, luisOrchestration);
         }
 
         /// <summary> Defines the orchestration details for a LUIS application target. </summary>
         /// <param name="appId"> The LUIS application ID. </param>
         /// <param name="appVersion"> The targeted version Id. </param>
         /// <param name="slotName"> The targeted slot name. </param>
-        /// <returns> A new <see cref="Authoring.ExportedLuisOrchestration"/> instance for mocking. </returns>
-        public static ExportedLuisOrchestration ExportedLuisOrchestration(Guid appId = default, string appVersion = default, string slotName = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedLuisOrchestration"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedLuisOrchestration AnalyzeConversationAuthoringExportedLuisOrchestration(Guid appId = default, string appVersion = default, string slotName = default)
         {
-            return new ExportedLuisOrchestration(appId, appVersion, slotName, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedLuisOrchestration(appId, appVersion, slotName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the orchestration options for a Question Answering project target. </summary>
         /// <param name="questionAnsweringOrchestration"> The Question Answering project details. </param>
-        /// <returns> A new <see cref="Authoring.ExportedQuestionAnsweringOrchestrationDetails"/> instance for mocking. </returns>
-        public static ExportedQuestionAnsweringOrchestrationDetails ExportedQuestionAnsweringOrchestrationDetails(ExportedQuestionAnsweringOrchestration questionAnsweringOrchestration = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestrationOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestrationOptions AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestrationOptions(AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestration questionAnsweringOrchestration = default)
         {
-            return new ExportedQuestionAnsweringOrchestrationDetails(OrchestrationTargetProjectKind.QuestionAnswering, additionalBinaryDataProperties: null, questionAnsweringOrchestration);
+            return new AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestrationOptions(OrchestrationTargetProjectKind.QuestionAnswering, additionalBinaryDataProperties: null, questionAnsweringOrchestration);
         }
 
         /// <summary> Defines the orchestration details for a Question Answering project target. </summary>
         /// <param name="projectName"> The name of the target project. </param>
-        /// <returns> A new <see cref="Authoring.ExportedQuestionAnsweringOrchestration"/> instance for mocking. </returns>
-        public static ExportedQuestionAnsweringOrchestration ExportedQuestionAnsweringOrchestration(string projectName = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestration"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestration AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestration(string projectName = default)
         {
-            return new ExportedQuestionAnsweringOrchestration(projectName, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringExportedQuestionAnsweringOrchestration(projectName, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents an utterance of an orchestration project. </summary>
@@ -661,10 +745,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="language"> Represents the utterance's language. This is BCP-47 representation of a language. For example, use "en" for English, "en-gb" for English (UK), "es" for Spanish etc. </param>
         /// <param name="intent"> The intent of the utterance. </param>
         /// <param name="dataset"> The dataset for this utterance. Allowed values are 'Train' and 'Test'. </param>
-        /// <returns> A new <see cref="Authoring.OrchestrationExportedUtterance"/> instance for mocking. </returns>
-        public static OrchestrationExportedUtterance OrchestrationExportedUtterance(string text = default, string language = default, string intent = default, string dataset = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringOrchestrationExportedUtterance"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringOrchestrationExportedUtterance AnalyzeConversationAuthoringOrchestrationExportedUtterance(string text = default, string language = default, string intent = default, string dataset = default)
         {
-            return new OrchestrationExportedUtterance(text, language, intent, dataset, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringOrchestrationExportedUtterance(text, language, intent, dataset, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the state of an import job. </summary>
@@ -675,13 +759,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringImportProjectState"/> instance for mocking. </returns>
-        public static ConversationAuthoringImportProjectState ConversationAuthoringImportProjectState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringImportProjectJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringImportProjectJobState AnalyzeConversationAuthoringImportProjectJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringImportProjectState(
+            return new AnalyzeConversationAuthoringImportProjectJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -699,10 +783,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="expiresOn"> The expiration of the access token. </param>
         /// <param name="targetResourceId"> Represents the target Azure resource ID. </param>
         /// <param name="targetResourceRegion"> Represents the target Azure resource region. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringCopyProjectDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringCopyProjectDetails ConversationAuthoringCopyProjectDetails(ConversationAuthoringProjectKind projectKind = default, string targetProjectName = default, string accessToken = default, DateTimeOffset expiresOn = default, string targetResourceId = default, string targetResourceRegion = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringCopiedProjectOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringCopiedProjectOptions AnalyzeConversationAuthoringCopiedProjectOptions(ProjectKind projectKind = default, string targetProjectName = default, string accessToken = default, DateTimeOffset expiresOn = default, string targetResourceId = default, string targetResourceRegion = default)
         {
-            return new ConversationAuthoringCopyProjectDetails(
+            return new AnalyzeConversationAuthoringCopiedProjectOptions(
                 projectKind,
                 targetProjectName,
                 accessToken,
@@ -720,13 +804,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringCopyProjectState"/> instance for mocking. </returns>
-        public static ConversationAuthoringCopyProjectState ConversationAuthoringCopyProjectState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringCopiedProjectJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringCopiedProjectJobState AnalyzeConversationAuthoringCopiedProjectJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringCopyProjectState(
+            return new AnalyzeConversationAuthoringCopiedProjectJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -743,10 +827,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="trainingMode"> Represents the mode of the training operation. </param>
         /// <param name="evaluationOptions"> Represents the evaluation options. By default, the evaluation kind is percentage, with training split percentage as 80, and testing split percentage as 20. </param>
         /// <param name="dataGenerationSettings"> For customers to populate if they wish to use data generation for their model training job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringTrainingJobDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringTrainingJobDetails ConversationAuthoringTrainingJobDetails(string modelLabel = default, string trainingConfigVersion = default, ConversationAuthoringTrainingMode trainingMode = default, ConversationAuthoringEvaluationDetails evaluationOptions = default, AnalyzeConversationAuthoringDataGenerationSettings dataGenerationSettings = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringTrainingJobOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringTrainingJobOptions AnalyzeConversationAuthoringTrainingJobOptions(string modelLabel = default, string trainingConfigVersion = default, TrainingMode trainingMode = default, AnalyzeConversationAuthoringEvaluationOptions evaluationOptions = default, AnalyzeConversationAuthoringDataGenerationSettings dataGenerationSettings = default)
         {
-            return new ConversationAuthoringTrainingJobDetails(
+            return new AnalyzeConversationAuthoringTrainingJobOptions(
                 modelLabel,
                 trainingConfigVersion,
                 trainingMode,
@@ -759,10 +843,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="kind"> Represents the evaluation kind. By default, the evaluation kind is set to percentage. </param>
         /// <param name="trainingSplitPercentage"> Represents the training dataset split percentage. Only needed in case the evaluation kind is percentage. </param>
         /// <param name="testingSplitPercentage"> Represents the testing dataset split percentage. Only needed in case the evaluation kind is percentage. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringEvaluationDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringEvaluationDetails ConversationAuthoringEvaluationDetails(ConversationAuthoringEvaluationKind? kind = default, int? trainingSplitPercentage = default, int? testingSplitPercentage = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringEvaluationOptions"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringEvaluationOptions AnalyzeConversationAuthoringEvaluationOptions(EvaluationKind? kind = default, int? trainingSplitPercentage = default, int? testingSplitPercentage = default)
         {
-            return new ConversationAuthoringEvaluationDetails(kind, trainingSplitPercentage, testingSplitPercentage, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringEvaluationOptions(kind, trainingSplitPercentage, testingSplitPercentage, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Settings to enable data generation for training augmentation. </summary>
@@ -774,90 +858,6 @@ namespace Azure.AI.Language.Conversations.Authoring
             return new AnalyzeConversationAuthoringDataGenerationSettings(enableDataGeneration, dataGenerationConnectionInfo, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> Represents the connection info for the Azure resource to use during data generation. </summary>
-        /// <param name="kind"> Connection type for data generation settings. Currently only supports Azure OpenAI. </param>
-        /// <param name="deploymentName"> Deployment name of model to be used for synthetic data generation. </param>
-        /// <param name="resourceId">
-        /// Resource ID for the data generation resource. Looks something like
-        /// "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CognitiveServices/accounts/{resourceName}".
-        /// </param>
-        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringDataGenerationConnectionInfo"/> instance for mocking. </returns>
-        public static AnalyzeConversationAuthoringDataGenerationConnectionInfo AnalyzeConversationAuthoringDataGenerationConnectionInfo(AnalyzeConversationAuthoringDataGenerationConnectionKind kind = default, string deploymentName = default, string resourceId = default)
-        {
-            return new AnalyzeConversationAuthoringDataGenerationConnectionInfo(kind, deploymentName, resourceId, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the options for creating or updating a project deployment. </summary>
-        /// <param name="trainedModelLabel"> Represents the trained model label. </param>
-        /// <param name="assignedResources"> Represents the resources to be assigned to the deployment. If provided, the deployment will be rolled out to the resources provided here as well as the original resource in which the project is created. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringCreateDeploymentDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringCreateDeploymentDetails ConversationAuthoringCreateDeploymentDetails(string trainedModelLabel = default, IEnumerable<ConversationAuthoringDeploymentResource> assignedResources = default)
-        {
-            assignedResources ??= new ChangeTrackingList<ConversationAuthoringDeploymentResource>();
-
-            return new ConversationAuthoringCreateDeploymentDetails(trainedModelLabel, assignedResources.ToList(), additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents an Azure resource assigned to a deployment. </summary>
-        /// <param name="resourceId"> Represents the Azure resource Id. </param>
-        /// <param name="region"> Represents the resource region. </param>
-        /// <param name="assignedAoaiResource"> Represents the AOAI resource assigned for data generation. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringDeploymentResource"/> instance for mocking. </returns>
-        public static ConversationAuthoringDeploymentResource ConversationAuthoringDeploymentResource(string resourceId = default, string region = default, AnalyzeConversationAuthoringDataGenerationConnectionInfo assignedAoaiResource = default)
-        {
-            return new ConversationAuthoringDeploymentResource(resourceId, region, assignedAoaiResource, additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the state of a deployment job. </summary>
-        /// <param name="jobId"> The job ID. </param>
-        /// <param name="createdOn"> The creation date time of the job. </param>
-        /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
-        /// <param name="expiresOn"> The expiration date time of the job. </param>
-        /// <param name="status"> The job status. </param>
-        /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
-        /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringDeploymentState"/> instance for mocking. </returns>
-        public static ConversationAuthoringDeploymentState ConversationAuthoringDeploymentState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
-        {
-            warnings ??= new ChangeTrackingList<ResponseError>();
-            errors ??= new ChangeTrackingList<ResponseError>();
-
-            return new ConversationAuthoringDeploymentState(
-                jobId,
-                createdOn,
-                lastUpdatedOn,
-                expiresOn,
-                status,
-                warnings.ToList(),
-                errors.ToList(),
-                additionalBinaryDataProperties: null);
-        }
-
-        /// <summary> Represents the state of an existing delete deployment from specific resources job. </summary>
-        /// <param name="jobId"> The job ID. </param>
-        /// <param name="createdOn"> The creation date time of the job. </param>
-        /// <param name="lastUpdatedOn"> The last date time the job was updated. </param>
-        /// <param name="expiresOn"> The expiration date time of the job. </param>
-        /// <param name="status"> The job status. </param>
-        /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
-        /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringDeploymentDeleteFromResourcesState"/> instance for mocking. </returns>
-        public static ConversationAuthoringDeploymentDeleteFromResourcesState ConversationAuthoringDeploymentDeleteFromResourcesState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
-        {
-            warnings ??= new ChangeTrackingList<ResponseError>();
-            errors ??= new ChangeTrackingList<ResponseError>();
-
-            return new ConversationAuthoringDeploymentDeleteFromResourcesState(
-                jobId,
-                createdOn,
-                lastUpdatedOn,
-                expiresOn,
-                status,
-                warnings.ToList(),
-                errors.ToList(),
-                additionalBinaryDataProperties: null);
-        }
-
         /// <summary> Represents the state of a job to create or updated an exported model. </summary>
         /// <param name="jobId"> The job ID. </param>
         /// <param name="createdOn"> The creation date time of the job. </param>
@@ -866,13 +866,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedModelState"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedModelState ConversationAuthoringExportedModelState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringExportedModelJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringExportedModelJobState AnalyzeConversationAuthoringExportedModelJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringExportedModelState(
+            return new AnalyzeConversationAuthoringExportedModelJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -885,21 +885,21 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Represents the options for creating or replacing an exported model. </summary>
         /// <param name="trainedModelLabel"> The trained model label. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringExportedModelDetails"/> instance for mocking. </returns>
-        public static ConversationAuthoringExportedModelDetails ConversationAuthoringExportedModelDetails(string trainedModelLabel = default)
+        /// <returns> A new <see cref="Authoring.ExportedModelOptions"/> instance for mocking. </returns>
+        public static ExportedModelOptions ExportedModelOptions(string trainedModelLabel = default)
         {
-            return new ConversationAuthoringExportedModelDetails(trainedModelLabel, additionalBinaryDataProperties: null);
+            return new ExportedModelOptions(trainedModelLabel, additionalBinaryDataProperties: null);
         }
 
-        /// <summary> The ConversationAuthoringEvaluationJobResult. </summary>
-        /// <param name="evaluationDetails"> Represents the options used running the evaluation. </param>
+        /// <summary> The AnalyzeConversationAuthoringEvaluationJobResult. </summary>
+        /// <param name="evaluationOptions"> Represents the options used running the evaluation. </param>
         /// <param name="modelLabel"> Represents trained model label. </param>
         /// <param name="trainingConfigVersion"> Represents training config version. </param>
         /// <param name="percentComplete"> Represents progress percentage. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringEvaluationJobResult"/> instance for mocking. </returns>
-        public static ConversationAuthoringEvaluationJobResult ConversationAuthoringEvaluationJobResult(ConversationAuthoringEvaluationDetails evaluationDetails = default, string modelLabel = default, string trainingConfigVersion = default, int percentComplete = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringEvaluationJobResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringEvaluationJobResult AnalyzeConversationAuthoringEvaluationJobResult(AnalyzeConversationAuthoringEvaluationOptions evaluationOptions = default, string modelLabel = default, string trainingConfigVersion = default, int percentComplete = default)
         {
-            return new ConversationAuthoringEvaluationJobResult(evaluationDetails, modelLabel, trainingConfigVersion, percentComplete, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringEvaluationJobResult(evaluationOptions, modelLabel, trainingConfigVersion, percentComplete, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the state of a evaluation job. </summary>
@@ -911,13 +911,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
         /// <param name="result"> Represents evaluation task detailed result. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringEvaluationState"/> instance for mocking. </returns>
-        public static ConversationAuthoringEvaluationState ConversationAuthoringEvaluationState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, ConversationAuthoringEvaluationJobResult result = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringEvaluationJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringEvaluationJobState AnalyzeConversationAuthoringEvaluationJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default, AnalyzeConversationAuthoringEvaluationJobResult result = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringEvaluationState(
+            return new AnalyzeConversationAuthoringEvaluationJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -937,13 +937,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="status"> The job status. </param>
         /// <param name="warnings"> The warnings that were encountered while executing the job. </param>
         /// <param name="errors"> The errors encountered while executing the job. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringLoadSnapshotState"/> instance for mocking. </returns>
-        public static ConversationAuthoringLoadSnapshotState ConversationAuthoringLoadSnapshotState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, ConversationAuthoringOperationStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringLoadSnapshotJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringLoadSnapshotJobState AnalyzeConversationAuthoringLoadSnapshotJobState(string jobId = default, DateTimeOffset createdOn = default, DateTimeOffset lastUpdatedOn = default, DateTimeOffset? expiresOn = default, JobStatus status = default, IEnumerable<ResponseError> warnings = default, IEnumerable<ResponseError> errors = default)
         {
             warnings ??= new ChangeTrackingList<ResponseError>();
             errors ??= new ChangeTrackingList<ResponseError>();
 
-            return new ConversationAuthoringLoadSnapshotState(
+            return new AnalyzeConversationAuthoringLoadSnapshotJobState(
                 jobId,
                 createdOn,
                 lastUpdatedOn,
@@ -969,10 +969,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="expectedEntities"> Represents the expected entity labels. </param>
         /// <param name="predictedEntities"> Represents the predicted entity labels. </param>
         /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult"/> instance for mocking. </returns>
-        public static AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult(IEnumerable<UtteranceEntityEvaluationResult> expectedEntities = default, IEnumerable<UtteranceEntityEvaluationResult> predictedEntities = default)
+        public static AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult(IEnumerable<AnalyzeConversationAuthoringUtteranceEntityEvaluationResult> expectedEntities = default, IEnumerable<AnalyzeConversationAuthoringUtteranceEntityEvaluationResult> predictedEntities = default)
         {
-            expectedEntities ??= new ChangeTrackingList<UtteranceEntityEvaluationResult>();
-            predictedEntities ??= new ChangeTrackingList<UtteranceEntityEvaluationResult>();
+            expectedEntities ??= new ChangeTrackingList<AnalyzeConversationAuthoringUtteranceEntityEvaluationResult>();
+            predictedEntities ??= new ChangeTrackingList<AnalyzeConversationAuthoringUtteranceEntityEvaluationResult>();
 
             return new AnalyzeConversationAuthoringUtteranceEntitiesEvaluationResult(expectedEntities.ToList(), predictedEntities.ToList(), additionalBinaryDataProperties: null);
         }
@@ -981,10 +981,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="category"> Represents the entity category. </param>
         /// <param name="offset"> Represents the entity offset index relative to the original text. </param>
         /// <param name="length"> Represents the entity length. </param>
-        /// <returns> A new <see cref="Authoring.UtteranceEntityEvaluationResult"/> instance for mocking. </returns>
-        public static UtteranceEntityEvaluationResult UtteranceEntityEvaluationResult(string category = default, int offset = default, int length = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringUtteranceEntityEvaluationResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringUtteranceEntityEvaluationResult AnalyzeConversationAuthoringUtteranceEntityEvaluationResult(string category = default, int offset = default, int length = default)
         {
-            return new UtteranceEntityEvaluationResult(category, offset, length, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringUtteranceEntityEvaluationResult(category, offset, length, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the comparison between the expected and the predicted intent for an utterance. </summary>
@@ -1000,10 +1000,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="entitiesEvaluation"> Contains the data related to entities evaluation. </param>
         /// <param name="intentsEvaluation"> Contains the data related to intents evaluation. </param>
         /// <param name="evaluationOptions"> The options that were used while running the evaluation. </param>
-        /// <returns> A new <see cref="Authoring.ConversationAuthoringEvalSummary"/> instance for mocking. </returns>
-        public static ConversationAuthoringEvalSummary ConversationAuthoringEvalSummary(EntitiesEvaluationSummary entitiesEvaluation = default, IntentsEvaluationSummary intentsEvaluation = default, ConversationAuthoringEvaluationDetails evaluationOptions = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringEvaluationSummary"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringEvaluationSummary AnalyzeConversationAuthoringEvaluationSummary(AnalyzeConversationAuthoringEntitiesEvaluationSummary entitiesEvaluation = default, AnalyzeConversationAuthoringIntentsEvaluationSummary intentsEvaluation = default, AnalyzeConversationAuthoringEvaluationOptions evaluationOptions = default)
         {
-            return new ConversationAuthoringEvalSummary(entitiesEvaluation, intentsEvaluation, evaluationOptions, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationAuthoringEvaluationSummary(entitiesEvaluation, intentsEvaluation, evaluationOptions, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the evaluation result summary for the project's entities. </summary>
@@ -1015,13 +1015,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="macroF1"> Represents the macro F1. Expected value is a float between 0 and 1 inclusive. </param>
         /// <param name="macroPrecision"> Represents the macro precision. Expected value is a float between 0 and 1 inclusive. </param>
         /// <param name="macroRecall"> Represents the macro recall. Expected value is a float between 0 and 1 inclusive. </param>
-        /// <returns> A new <see cref="Authoring.EntitiesEvaluationSummary"/> instance for mocking. </returns>
-        public static EntitiesEvaluationSummary EntitiesEvaluationSummary(IDictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow> confusionMatrix = default, IDictionary<string, AnalyzeConversationAuthoringEntityEvaluationSummary> entities = default, float microF1 = default, float microPrecision = default, float microRecall = default, float macroF1 = default, float macroPrecision = default, float macroRecall = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringEntitiesEvaluationSummary"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringEntitiesEvaluationSummary AnalyzeConversationAuthoringEntitiesEvaluationSummary(IDictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow> confusionMatrix = default, IDictionary<string, AnalyzeConversationAuthoringEntityEvaluationSummary> entities = default, float microF1 = default, float microPrecision = default, float microRecall = default, float macroF1 = default, float macroPrecision = default, float macroRecall = default)
         {
             confusionMatrix ??= new ChangeTrackingDictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow>();
             entities ??= new ChangeTrackingDictionary<string, AnalyzeConversationAuthoringEntityEvaluationSummary>();
 
-            return new EntitiesEvaluationSummary(
+            return new AnalyzeConversationAuthoringEntitiesEvaluationSummary(
                 confusionMatrix,
                 entities,
                 microF1,
@@ -1074,13 +1074,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="macroF1"> Represents the macro F1. Expected value is a float between 0 and 1 inclusive. </param>
         /// <param name="macroPrecision"> Represents the macro precision. Expected value is a float between 0 and 1 inclusive. </param>
         /// <param name="macroRecall"> Represents the macro recall. Expected value is a float between 0 and 1 inclusive. </param>
-        /// <returns> A new <see cref="Authoring.IntentsEvaluationSummary"/> instance for mocking. </returns>
-        public static IntentsEvaluationSummary IntentsEvaluationSummary(IDictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow> confusionMatrix = default, IDictionary<string, IntentEvaluationSummary> intents = default, float microF1 = default, float microPrecision = default, float microRecall = default, float macroF1 = default, float macroPrecision = default, float macroRecall = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringIntentsEvaluationSummary"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringIntentsEvaluationSummary AnalyzeConversationAuthoringIntentsEvaluationSummary(IDictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow> confusionMatrix = default, IDictionary<string, AnalyzeConversationAuthoringIntentEvaluationSummary> intents = default, float microF1 = default, float microPrecision = default, float microRecall = default, float macroF1 = default, float macroPrecision = default, float macroRecall = default)
         {
             confusionMatrix ??= new ChangeTrackingDictionary<string, AnalyzeConversationAuthoringConfusionMatrixRow>();
-            intents ??= new ChangeTrackingDictionary<string, IntentEvaluationSummary>();
+            intents ??= new ChangeTrackingDictionary<string, AnalyzeConversationAuthoringIntentEvaluationSummary>();
 
-            return new IntentsEvaluationSummary(
+            return new AnalyzeConversationAuthoringIntentsEvaluationSummary(
                 confusionMatrix,
                 intents,
                 microF1,
@@ -1100,10 +1100,10 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="trueNegativeCount"> Represents the count of true negative. </param>
         /// <param name="falsePositiveCount"> Represents the count of false positive. </param>
         /// <param name="falseNegativeCount"> Represents the count of false negative. </param>
-        /// <returns> A new <see cref="Authoring.IntentEvaluationSummary"/> instance for mocking. </returns>
-        public static IntentEvaluationSummary IntentEvaluationSummary(double f1 = default, double precision = default, double recall = default, int truePositiveCount = default, int trueNegativeCount = default, int falsePositiveCount = default, int falseNegativeCount = default)
+        /// <returns> A new <see cref="Authoring.AnalyzeConversationAuthoringIntentEvaluationSummary"/> instance for mocking. </returns>
+        public static AnalyzeConversationAuthoringIntentEvaluationSummary AnalyzeConversationAuthoringIntentEvaluationSummary(double f1 = default, double precision = default, double recall = default, int truePositiveCount = default, int trueNegativeCount = default, int falsePositiveCount = default, int falseNegativeCount = default)
         {
-            return new IntentEvaluationSummary(
+            return new AnalyzeConversationAuthoringIntentEvaluationSummary(
                 f1,
                 precision,
                 recall,

@@ -96,7 +96,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(DeploymentName);
             writer.WritePropertyName("documents"u8);
             writer.WriteStartArray();
-            foreach (ClassificationActionResult item in Documents)
+            foreach (ClassificationDocumentResultWithDetectedLanguage item in Documents)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -147,7 +147,7 @@ namespace Azure.AI.Language.Text
             RequestStatistics statistics = default;
             string projectName = default;
             string deploymentName = default;
-            IList<ClassificationActionResult> documents = default;
+            IList<ClassificationDocumentResultWithDetectedLanguage> documents = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -182,10 +182,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    List<ClassificationActionResult> array = new List<ClassificationActionResult>();
+                    List<ClassificationDocumentResultWithDetectedLanguage> array = new List<ClassificationDocumentResultWithDetectedLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ClassificationActionResult.DeserializeClassificationActionResult(item, options));
+                        array.Add(ClassificationDocumentResultWithDetectedLanguage.DeserializeClassificationDocumentResultWithDetectedLanguage(item, options));
                     }
                     documents = array;
                     continue;
@@ -200,7 +200,7 @@ namespace Azure.AI.Language.Text
                 statistics,
                 projectName,
                 deploymentName,
-                documents ?? new ChangeTrackingList<ClassificationActionResult>(),
+                documents ?? new ChangeTrackingList<ClassificationDocumentResultWithDetectedLanguage>(),
                 additionalBinaryDataProperties);
         }
     }

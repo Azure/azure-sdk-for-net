@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 writer.WriteStartArray();
                 foreach (DataProviderKeyValuePair item in PropertyBag)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DataProviderKeyValuePair>(item, options);
                 }
                 writer.WriteEndArray();
             }

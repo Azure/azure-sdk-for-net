@@ -85,10 +85,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("endAt"u8);
                 writer.WriteStringValue(EndsOn.Value, "O");
             }
-            if (Optional.IsDefined(IsAllowContributors))
+            if (Optional.IsDefined(AllowContributors))
             {
                 writer.WritePropertyName("allowContributors"u8);
-                writer.WriteBooleanValue(IsAllowContributors.Value);
+                writer.WriteBooleanValue(AllowContributors.Value);
             }
             if (Optional.IsDefined(AutomaticShortfall))
             {
@@ -172,9 +172,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            BillingBenefitsCommitment commitment = default;
+            Commitment commitment = default;
             DateTimeOffset? endsOn = default;
-            bool? isAllowContributors = default;
+            bool? allowContributors = default;
             EnablementMode? automaticShortfall = default;
             AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default;
             string displayName = default;
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    commitment = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    commitment = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("endAt"u8))
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    isAllowContributors = prop.Value.GetBoolean();
+                    allowContributors = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("automaticShortfall"u8))
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new MaccPatchRequestProperties(
                 commitment,
                 endsOn,
-                isAllowContributors,
+                allowContributors,
                 automaticShortfall,
                 automaticShortfallSuppressReason,
                 displayName,

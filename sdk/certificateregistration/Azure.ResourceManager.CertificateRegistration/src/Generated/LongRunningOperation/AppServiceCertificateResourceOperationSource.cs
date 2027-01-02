@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         AppServiceCertificateResource IOperationSource<AppServiceCertificateResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            AppServiceCertificateData data = AppServiceCertificateData.DeserializeAppServiceCertificateData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            AppServiceCertificateResourceData data = AppServiceCertificateResourceData.DeserializeAppServiceCertificateResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new AppServiceCertificateResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         async ValueTask<AppServiceCertificateResource> IOperationSource<AppServiceCertificateResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            AppServiceCertificateData data = AppServiceCertificateData.DeserializeAppServiceCertificateData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            AppServiceCertificateResourceData data = AppServiceCertificateResourceData.DeserializeAppServiceCertificateResourceData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new AppServiceCertificateResource(_client, data);
         }
     }

@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Text
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> The sentiment analysis results for each document in the input. </param>
-        internal SentimentResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<SentimentActionResult> documents)
+        internal SentimentResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<SentimentDocumentResultWithDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> The sentiment analysis results for each document in the input. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SentimentResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<SentimentActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SentimentResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<SentimentDocumentResultWithDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Text
         public string ModelVersion { get; }
 
         /// <summary> The sentiment analysis results for each document in the input. </summary>
-        public IList<SentimentActionResult> Documents { get; }
+        public IList<SentimentDocumentResultWithDetectedLanguage> Documents { get; }
     }
 }

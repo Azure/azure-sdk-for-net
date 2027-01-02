@@ -17,22 +17,22 @@ namespace Azure.AI.Language.Conversations
     {
         /// <summary>
         /// The base class of a conversation input task.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationLanguageUnderstandingInput"/> and <see cref="Models.ConversationalAITask"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationalAITask"/> and <see cref="Models.ConversationalTask"/>.
         /// </summary>
         /// <param name="kind"> The base class of a conversation input task. </param>
-        /// <returns> A new <see cref="Models.AnalyzeConversationInput"/> instance for mocking. </returns>
-        public static AnalyzeConversationInput AnalyzeConversationInput(string kind = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationTask"/> instance for mocking. </returns>
+        public static AnalyzeConversationTask AnalyzeConversationTask(string kind = default)
         {
-            return new UnknownAnalyzeConversationInput(new AnalyzeConversationInputKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeConversationTask(new AnalyzeConversationTaskKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> A conversational AI task. </summary>
         /// <param name="analysisInput"> The input ConversationItem and its optional parameters. </param>
         /// <param name="parameters"> Input parameters necessary for a Conversation language understanding task. </param>
         /// <returns> A new <see cref="Models.ConversationalAITask"/> instance for mocking. </returns>
-        public static ConversationalAITask ConversationalAITask(ConversationalAIAnalysisInput analysisInput = default, AIConversationLanguageUnderstandingActionContent parameters = default)
+        public static ConversationalAITask ConversationalAITask(ConversationalAIAnalysisInput analysisInput = default, ConversationalAIInputParameters parameters = default)
         {
-            return new ConversationalAITask(AnalyzeConversationInputKind.ConversationalAI, additionalBinaryDataProperties: null, analysisInput, parameters);
+            return new ConversationalAITask(AnalyzeConversationTaskKind.ConversationalAI, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> The input ConversationItem and its optional parameters. </summary>
@@ -72,7 +72,7 @@ namespace Azure.AI.Language.Conversations
         /// <param name="role"> Role of the participant. </param>
         /// <param name="text"> The text input. </param>
         /// <returns> A new <see cref="Models.TextConversationItem"/> instance for mocking. </returns>
-        public static TextConversationItem TextConversationItem(string id = default, string participantId = default, string language = default, InputModality? modality = default, ParticipantRole? role = default, string text = default)
+        public static TextConversationItem TextConversationItem(string id = default, string participantId = default, string language = default, InputModality? modality = default, Role? role = default, string text = default)
         {
             return new TextConversationItem(
                 id,
@@ -92,10 +92,10 @@ namespace Azure.AI.Language.Conversations
         /// <param name="language"> Language of the conversation item in BCP-47 format. </param>
         /// <param name="modality"> modality. </param>
         /// <param name="domain"> domain. </param>
-        /// <returns> A new <see cref="Models.ConversationInput"/> instance for mocking. </returns>
-        public static ConversationInput ConversationInput(string id = default, string language = default, string modality = default, ConversationDomain? domain = default)
+        /// <returns> A new <see cref="Models.Conversation"/> instance for mocking. </returns>
+        public static Conversation Conversation(string id = default, string language = default, string modality = default, ConversationDomain? domain = default)
         {
-            return new UnknownConversationInput(id, language, new InputModality(modality), domain, additionalBinaryDataProperties: null);
+            return new UnknownConversation(id, language, new InputModality(modality), domain, additionalBinaryDataProperties: null);
         }
 
         /// <summary> model for transcript conversation. </summary>
@@ -123,14 +123,14 @@ namespace Azure.AI.Language.Conversations
         /// <param name="language"> The override language of a conversation item in BCP 47 language representation. </param>
         /// <param name="modality"> Enumeration of supported conversational modalities. </param>
         /// <param name="role"> Role of the participant. </param>
-        /// <param name="inverseTextNormalized"> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </param>
-        /// <param name="maskedInverseTextNormalized"> Inverse-text-normalized format with profanity masking applied. </param>
+        /// <param name="itn"> Inverse text normalization (ITN) representation of input. The inverse-text-normalized form is the recognized text from Microsoft's speech-to-text API, with phone numbers, numbers, abbreviations, and other transformations applied. </param>
+        /// <param name="maskedItn"> Inverse-text-normalized format with profanity masking applied. </param>
         /// <param name="text"> Display form of the recognized text from the speech-to-text API, with punctuation and capitalization added. </param>
         /// <param name="lexical"> Lexical form of the recognized text from the speech-to-text API, with the actual words recognized. </param>
         /// <param name="wordLevelTimings"> List of word-level audio timing information. </param>
         /// <param name="conversationItemLevelTiming"> Audio timing at the conversation item level. This still can help with AI quality if word-level audio timings are not available. </param>
         /// <returns> A new <see cref="Models.TranscriptConversationItem"/> instance for mocking. </returns>
-        public static TranscriptConversationItem TranscriptConversationItem(string id = default, string participantId = default, string language = default, InputModality? modality = default, ParticipantRole? role = default, string inverseTextNormalized = default, string maskedInverseTextNormalized = default, string text = default, string lexical = default, IEnumerable<WordLevelTiming> wordLevelTimings = default, ConversationItemLevelTiming conversationItemLevelTiming = default)
+        public static TranscriptConversationItem TranscriptConversationItem(string id = default, string participantId = default, string language = default, InputModality? modality = default, Role? role = default, string itn = default, string maskedItn = default, string text = default, string lexical = default, IEnumerable<WordLevelTiming> wordLevelTimings = default, ConversationItemLevelTiming conversationItemLevelTiming = default)
         {
             wordLevelTimings ??= new ChangeTrackingList<WordLevelTiming>();
 
@@ -140,8 +140,8 @@ namespace Azure.AI.Language.Conversations
                 language,
                 modality,
                 role,
-                inverseTextNormalized,
-                maskedInverseTextNormalized,
+                itn,
+                maskedItn,
                 text,
                 lexical,
                 wordLevelTimings.ToList(),
@@ -172,27 +172,27 @@ namespace Azure.AI.Language.Conversations
         /// <param name="projectName"> The name of the project to use. </param>
         /// <param name="deploymentName"> The name of the deployment to use. </param>
         /// <param name="stringIndexType"> Specifies the method used to interpret string offsets.  Defaults to Text Elements (Graphemes) according to Unicode v8.0.0. For additional information see https://aka.ms/text-analytics-offsets. </param>
-        /// <returns> A new <see cref="Models.AIConversationLanguageUnderstandingActionContent"/> instance for mocking. </returns>
-        public static AIConversationLanguageUnderstandingActionContent AIConversationLanguageUnderstandingActionContent(string projectName = default, string deploymentName = default, StringIndexType? stringIndexType = default)
+        /// <returns> A new <see cref="Models.ConversationalAIInputParameters"/> instance for mocking. </returns>
+        public static ConversationalAIInputParameters ConversationalAIInputParameters(string projectName = default, string deploymentName = default, StringIndexType? stringIndexType = default)
         {
-            return new AIConversationLanguageUnderstandingActionContent(projectName, deploymentName, stringIndexType, additionalBinaryDataProperties: null);
+            return new ConversationalAIInputParameters(projectName, deploymentName, stringIndexType, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The input for a conversation language understanding task. </summary>
-        /// <param name="conversationInput"> The input ConversationItem and its optional parameters. </param>
-        /// <param name="actionContent"> Input parameters necessary for a Conversation language understanding task. </param>
-        /// <returns> A new <see cref="Models.ConversationLanguageUnderstandingInput"/> instance for mocking. </returns>
-        public static ConversationLanguageUnderstandingInput ConversationLanguageUnderstandingInput(ConversationAnalysisInput conversationInput = default, ConversationLanguageUnderstandingActionContent actionContent = default)
+        /// <param name="analysisInput"> The input ConversationItem and its optional parameters. </param>
+        /// <param name="parameters"> Input parameters necessary for a Conversation language understanding task. </param>
+        /// <returns> A new <see cref="Models.ConversationalTask"/> instance for mocking. </returns>
+        public static ConversationalTask ConversationalTask(ConversationAnalysisOptions analysisInput = default, ConversationTaskParameters parameters = default)
         {
-            return new ConversationLanguageUnderstandingInput(AnalyzeConversationInputKind.Conversation, additionalBinaryDataProperties: null, conversationInput, actionContent);
+            return new ConversationalTask(AnalyzeConversationTaskKind.Conversation, additionalBinaryDataProperties: null, analysisInput, parameters);
         }
 
         /// <summary> The input ConversationItem and its optional parameters. </summary>
         /// <param name="conversationItem"> The abstract base for a user input formatted conversation (e.g., Text, Transcript). </param>
-        /// <returns> A new <see cref="Models.ConversationAnalysisInput"/> instance for mocking. </returns>
-        public static ConversationAnalysisInput ConversationAnalysisInput(TextConversationItem conversationItem = default)
+        /// <returns> A new <see cref="Models.ConversationAnalysisOptions"/> instance for mocking. </returns>
+        public static ConversationAnalysisOptions ConversationAnalysisOptions(TextConversationItem conversationItem = default)
         {
-            return new ConversationAnalysisInput(conversationItem, additionalBinaryDataProperties: null);
+            return new ConversationAnalysisOptions(conversationItem, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Input parameters necessary for a Conversation task. </summary>
@@ -203,12 +203,12 @@ namespace Azure.AI.Language.Conversations
         /// <param name="stringIndexType"> Specifies the method used to interpret string offsets.  Defaults to Text Elements (Graphemes) according to Unicode v8.0.0. For additional information see https://aka.ms/text-analytics-offsets. </param>
         /// <param name="directTarget"> The name of a target project to forward the request to. </param>
         /// <param name="targetProjectParameters"> A dictionary representing the parameters for each target project. </param>
-        /// <returns> A new <see cref="Models.ConversationLanguageUnderstandingActionContent"/> instance for mocking. </returns>
-        public static ConversationLanguageUnderstandingActionContent ConversationLanguageUnderstandingActionContent(string projectName = default, string deploymentName = default, bool? verbose = default, bool? isLoggingEnabled = default, StringIndexType? stringIndexType = default, string directTarget = default, IDictionary<string, AnalysisConfig> targetProjectParameters = default)
+        /// <returns> A new <see cref="Models.ConversationTaskParameters"/> instance for mocking. </returns>
+        public static ConversationTaskParameters ConversationTaskParameters(string projectName = default, string deploymentName = default, bool? verbose = default, bool? isLoggingEnabled = default, StringIndexType? stringIndexType = default, string directTarget = default, IDictionary<string, AnalysisParameters> targetProjectParameters = default)
         {
-            targetProjectParameters ??= new ChangeTrackingDictionary<string, AnalysisConfig>();
+            targetProjectParameters ??= new ChangeTrackingDictionary<string, AnalysisParameters>();
 
-            return new ConversationLanguageUnderstandingActionContent(
+            return new ConversationTaskParameters(
                 projectName,
                 deploymentName,
                 verbose,
@@ -221,24 +221,24 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// This is the parameter set of either the Orchestration project itself or one of the target services.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationConfig"/>, <see cref="Models.LuisConfig"/>, and <see cref="Models.QuestionAnsweringConfig"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationParameters"/>, <see cref="Models.LuisParameters"/>, and <see cref="Models.QuestionAnsweringParameters"/>.
         /// </summary>
         /// <param name="targetProjectKind"> The type of a target service. </param>
         /// <param name="apiVersion"> The API version to use when call a specific target service. </param>
-        /// <returns> A new <see cref="Models.AnalysisConfig"/> instance for mocking. </returns>
-        public static AnalysisConfig AnalysisConfig(string targetProjectKind = default, string apiVersion = default)
+        /// <returns> A new <see cref="Models.AnalysisParameters"/> instance for mocking. </returns>
+        public static AnalysisParameters AnalysisParameters(string targetProjectKind = default, string apiVersion = default)
         {
-            return new UnknownAnalysisConfig(new TargetProjectKind(targetProjectKind), apiVersion, additionalBinaryDataProperties: null);
+            return new UnknownAnalysisParameters(new TargetProjectKind(targetProjectKind), apiVersion, additionalBinaryDataProperties: null);
         }
 
         /// <summary> This is a set of request parameters for LUIS Generally Available projects. </summary>
         /// <param name="apiVersion"> The API version to use when call a specific target service. </param>
         /// <param name="query"> The utterance to predict. </param>
         /// <param name="callingOptions"> This customizes how the service calls LUIS Generally Available projects. </param>
-        /// <returns> A new <see cref="Models.LuisConfig"/> instance for mocking. </returns>
-        public static LuisConfig LuisConfig(string apiVersion = default, string query = default, LuisCallingConfig callingOptions = default)
+        /// <returns> A new <see cref="Models.LuisParameters"/> instance for mocking. </returns>
+        public static LuisParameters LuisParameters(string apiVersion = default, string query = default, LuisCallingOptions callingOptions = default)
         {
-            return new LuisConfig(TargetProjectKind.Luis, apiVersion, additionalBinaryDataProperties: null, query, callingOptions);
+            return new LuisParameters(TargetProjectKind.Luis, apiVersion, additionalBinaryDataProperties: null, query, callingOptions);
         }
 
         /// <summary> This customizes how the service calls LUIS Generally Available projects. </summary>
@@ -248,10 +248,10 @@ namespace Azure.AI.Language.Conversations
         /// <param name="timezoneOffset"> The timezone offset for the location of the request. </param>
         /// <param name="spellCheck"> Enable spell checking. </param>
         /// <param name="bingSpellCheckSubscriptionKey"> The subscription key to use when enabling Bing spell check. </param>
-        /// <returns> A new <see cref="Models.LuisCallingConfig"/> instance for mocking. </returns>
-        public static LuisCallingConfig LuisCallingConfig(bool? verbose = default, bool? log = default, bool? showAllIntents = default, int? timezoneOffset = default, bool? spellCheck = default, string bingSpellCheckSubscriptionKey = default)
+        /// <returns> A new <see cref="Models.LuisCallingOptions"/> instance for mocking. </returns>
+        public static LuisCallingOptions LuisCallingOptions(bool? verbose = default, bool? log = default, bool? showAllIntents = default, int? timezoneOffset = default, bool? spellCheck = default, string bingSpellCheckSubscriptionKey = default)
         {
-            return new LuisCallingConfig(
+            return new LuisCallingOptions(
                 verbose,
                 log,
                 showAllIntents,
@@ -264,10 +264,10 @@ namespace Azure.AI.Language.Conversations
         /// <summary> This is a set of request parameters for Question Answering knowledge bases. </summary>
         /// <param name="apiVersion"> The API version to use when call a specific target service. </param>
         /// <param name="callingOptions"> The options sent to a Question Answering KB. </param>
-        /// <returns> A new <see cref="Models.QuestionAnsweringConfig"/> instance for mocking. </returns>
-        public static QuestionAnsweringConfig QuestionAnsweringConfig(string apiVersion = default, QuestionAnswersConfig callingOptions = default)
+        /// <returns> A new <see cref="Models.QuestionAnsweringParameters"/> instance for mocking. </returns>
+        public static QuestionAnsweringParameters QuestionAnsweringParameters(string apiVersion = default, AnswersOptions callingOptions = default)
         {
-            return new QuestionAnsweringConfig(TargetProjectKind.QuestionAnswering, apiVersion, additionalBinaryDataProperties: null, callingOptions);
+            return new QuestionAnsweringParameters(TargetProjectKind.QuestionAnswering, apiVersion, additionalBinaryDataProperties: null, callingOptions);
         }
 
         /// <summary> Parameters to query a knowledge base. </summary>
@@ -275,36 +275,36 @@ namespace Azure.AI.Language.Conversations
         /// <param name="question"> User question to query against the knowledge base. </param>
         /// <param name="top"> Max number of answers to be returned for the question. </param>
         /// <param name="userId"> Unique identifier for the user. </param>
-        /// <param name="confidenceThreshold"> Minimum threshold score for answers, value ranges from 0 to 1. </param>
-        /// <param name="answerContext"> Context object with previous QnA's information. </param>
-        /// <param name="rankerKind"> Type of ranker to be used. </param>
+        /// <param name="confidenceScoreThreshold"> Minimum threshold score for answers, value ranges from 0 to 1. </param>
+        /// <param name="context"> Context object with previous QnA's information. </param>
+        /// <param name="rankerType"> Type of ranker to be used. </param>
         /// <param name="filters"> Filter QnAs based on given metadata list and knowledge base sources. </param>
-        /// <param name="shortAnswerOptions"> To configure Answer span prediction feature. </param>
+        /// <param name="answerSpanRequest"> To configure Answer span prediction feature. </param>
         /// <param name="includeUnstructuredSources"> (Optional) Flag to enable Query over Unstructured Sources. </param>
-        /// <returns> A new <see cref="Models.QuestionAnswersConfig"/> instance for mocking. </returns>
-        public static QuestionAnswersConfig QuestionAnswersConfig(int? qnaId = default, string question = default, int? top = default, string userId = default, double? confidenceThreshold = default, KnowledgeBaseAnswerContext answerContext = default, RankerKind? rankerKind = default, QueryFilters filters = default, ShortAnswerConfig shortAnswerOptions = default, bool? includeUnstructuredSources = default)
+        /// <returns> A new <see cref="Models.AnswersOptions"/> instance for mocking. </returns>
+        public static AnswersOptions AnswersOptions(int? qnaId = default, string question = default, int? top = default, string userId = default, double? confidenceScoreThreshold = default, KnowledgeBaseAnswerContext context = default, RankerKind? rankerType = default, QueryFilters filters = default, ShortAnswerOptions answerSpanRequest = default, bool? includeUnstructuredSources = default)
         {
-            return new QuestionAnswersConfig(
+            return new AnswersOptions(
                 qnaId,
                 question,
                 top,
                 userId,
-                confidenceThreshold,
-                answerContext,
-                rankerKind,
+                confidenceScoreThreshold,
+                context,
+                rankerType,
                 filters,
-                shortAnswerOptions,
+                answerSpanRequest,
                 includeUnstructuredSources,
                 additionalBinaryDataProperties: null);
         }
 
         /// <summary> Context object with previous QnA's information. </summary>
         /// <param name="previousQnaId"> Previous turn top answer result QnA ID. </param>
-        /// <param name="previousQuestion"> Previous user query. </param>
+        /// <param name="previousUserQuery"> Previous user query. </param>
         /// <returns> A new <see cref="Models.KnowledgeBaseAnswerContext"/> instance for mocking. </returns>
-        public static KnowledgeBaseAnswerContext KnowledgeBaseAnswerContext(int previousQnaId = default, string previousQuestion = default)
+        public static KnowledgeBaseAnswerContext KnowledgeBaseAnswerContext(int previousQnaId = default, string previousUserQuery = default)
         {
-            return new KnowledgeBaseAnswerContext(previousQnaId, previousQuestion, additionalBinaryDataProperties: null);
+            return new KnowledgeBaseAnswerContext(previousQnaId, previousUserQuery, additionalBinaryDataProperties: null);
         }
 
         /// <summary> filters over knowledge base. </summary>
@@ -341,42 +341,42 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> To configure Answer span prediction feature. </summary>
         /// <param name="enable"> Enable or disable Answer Span prediction. </param>
-        /// <param name="confidenceThreshold"> Minimum threshold score required to include an answer span, value ranges from 0 to 1. </param>
-        /// <param name="top"> Number of Top answers to be considered for span prediction from 1 to 10. </param>
-        /// <returns> A new <see cref="Models.ShortAnswerConfig"/> instance for mocking. </returns>
-        public static ShortAnswerConfig ShortAnswerConfig(bool? enable = default, double? confidenceThreshold = default, int? top = default)
+        /// <param name="confidenceScoreThreshold"> Minimum threshold score required to include an answer span, value ranges from 0 to 1. </param>
+        /// <param name="topAnswersWithSpan"> Number of Top answers to be considered for span prediction from 1 to 10. </param>
+        /// <returns> A new <see cref="Models.ShortAnswerOptions"/> instance for mocking. </returns>
+        public static ShortAnswerOptions ShortAnswerOptions(bool? enable = default, double? confidenceScoreThreshold = default, int? topAnswersWithSpan = default)
         {
-            return new ShortAnswerConfig(enable, confidenceThreshold, top, additionalBinaryDataProperties: null);
+            return new ShortAnswerOptions(enable, confidenceScoreThreshold, topAnswersWithSpan, additionalBinaryDataProperties: null);
         }
 
         /// <summary> This is a set of request parameters for Customized Conversation projects. </summary>
         /// <param name="apiVersion"> The API version to use when call a specific target service. </param>
         /// <param name="callingOptions"> The option to set to call a Conversation project. </param>
-        /// <returns> A new <see cref="Models.ConversationConfig"/> instance for mocking. </returns>
-        public static ConversationConfig ConversationConfig(string apiVersion = default, ConversationCallingConfig callingOptions = default)
+        /// <returns> A new <see cref="Models.ConversationParameters"/> instance for mocking. </returns>
+        public static ConversationParameters ConversationParameters(string apiVersion = default, ConversationCallingOptions callingOptions = default)
         {
-            return new ConversationConfig(TargetProjectKind.Conversation, apiVersion, additionalBinaryDataProperties: null, callingOptions);
+            return new ConversationParameters(TargetProjectKind.Conversation, apiVersion, additionalBinaryDataProperties: null, callingOptions);
         }
 
         /// <summary> The option to set to call a Conversation project. </summary>
         /// <param name="language"> The language of the query in BCP 47 language representation. </param>
         /// <param name="verbose"> If true, the service will return more detailed information. </param>
         /// <param name="isLoggingEnabled"> If true, the query will be saved for customers to further review in authoring, to improve the model quality. </param>
-        /// <returns> A new <see cref="Models.ConversationCallingConfig"/> instance for mocking. </returns>
-        public static ConversationCallingConfig ConversationCallingConfig(string language = default, bool? verbose = default, bool? isLoggingEnabled = default)
+        /// <returns> A new <see cref="Models.ConversationCallingOptions"/> instance for mocking. </returns>
+        public static ConversationCallingOptions ConversationCallingOptions(string language = default, bool? verbose = default, bool? isLoggingEnabled = default)
         {
-            return new ConversationCallingConfig(language, verbose, isLoggingEnabled, additionalBinaryDataProperties: null);
+            return new ConversationCallingOptions(language, verbose, isLoggingEnabled, additionalBinaryDataProperties: null);
         }
 
         /// <summary>
         /// The base class of a conversation input task result.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationActionResult"/> and <see cref="Models.ConversationalAITaskResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationalAITaskResult"/> and <see cref="Models.ConversationalTaskResult"/>.
         /// </summary>
         /// <param name="kind"> The base class of a conversation input task result. </param>
-        /// <returns> A new <see cref="Models.AnalyzeConversationActionResult"/> instance for mocking. </returns>
-        public static AnalyzeConversationActionResult AnalyzeConversationActionResult(string kind = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationTaskResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationTaskResult AnalyzeConversationTaskResult(string kind = default)
         {
-            return new UnknownAnalyzeConversationActionResult(new AnalyzeConversationResultKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeConversationTaskResult(new AnalyzeConversationTaskResultsKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The results of a ConversationalAI task. </summary>
@@ -384,7 +384,7 @@ namespace Azure.AI.Language.Conversations
         /// <returns> A new <see cref="Models.ConversationalAITaskResult"/> instance for mocking. </returns>
         public static ConversationalAITaskResult ConversationalAITaskResult(ConversationalAIResult result = default)
         {
-            return new ConversationalAITaskResult(AnalyzeConversationResultKind.ConversationalAIResult, additionalBinaryDataProperties: null, result);
+            return new ConversationalAITaskResult(AnalyzeConversationTaskResultsKind.ConversationalAIResult, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> Represents the conversational analysis response. </summary>
@@ -446,10 +446,10 @@ namespace Azure.AI.Language.Conversations
         /// <param name="resolutions"> Entity resolution details, if available. </param>
         /// <param name="extraInformation"> Additional entity metadata. </param>
         /// <returns> A new <see cref="Models.ConversationalAIEntity"/> instance for mocking. </returns>
-        public static ConversationalAIEntity ConversationalAIEntity(string name = default, string text = default, float confidenceScore = default, int offset = default, int length = default, string conversationItemId = default, int? conversationItemIndex = default, IEnumerable<ResolutionBase> resolutions = default, IEnumerable<ConversationEntityExtraInformation> extraInformation = default)
+        public static ConversationalAIEntity ConversationalAIEntity(string name = default, string text = default, float confidenceScore = default, int offset = default, int length = default, string conversationItemId = default, int? conversationItemIndex = default, IEnumerable<BaseResolution> resolutions = default, IEnumerable<BaseExtraInformation> extraInformation = default)
         {
-            resolutions ??= new ChangeTrackingList<ResolutionBase>();
-            extraInformation ??= new ChangeTrackingList<ConversationEntityExtraInformation>();
+            resolutions ??= new ChangeTrackingList<BaseResolution>();
+            extraInformation ??= new ChangeTrackingList<BaseExtraInformation>();
 
             return new ConversationalAIEntity(
                 name,
@@ -469,10 +469,10 @@ namespace Azure.AI.Language.Conversations
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AgeResolution"/>, <see cref="Models.AreaResolution"/>, <see cref="Models.BooleanResolution"/>, <see cref="Models.CurrencyResolution"/>, <see cref="Models.DateTimeResolution"/>, <see cref="Models.InformationResolution"/>, <see cref="Models.LengthResolution"/>, <see cref="Models.NumberResolution"/>, <see cref="Models.NumericRangeResolution"/>, <see cref="Models.OrdinalResolution"/>, <see cref="Models.SpeedResolution"/>, <see cref="Models.TemperatureResolution"/>, <see cref="Models.TemporalSpanResolution"/>, <see cref="Models.VolumeResolution"/>, and <see cref="Models.WeightResolution"/>.
         /// </summary>
         /// <param name="resolutionKind"> The entity resolution object kind. </param>
-        /// <returns> A new <see cref="Models.ResolutionBase"/> instance for mocking. </returns>
-        public static ResolutionBase ResolutionBase(string resolutionKind = default)
+        /// <returns> A new <see cref="Models.BaseResolution"/> instance for mocking. </returns>
+        public static BaseResolution BaseResolution(string resolutionKind = default)
         {
-            return new UnknownResolutionBase(new ResolutionKind(resolutionKind), additionalBinaryDataProperties: null);
+            return new UnknownBaseResolution(new ResolutionKind(resolutionKind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the Age entity resolution model. </summary>
@@ -635,10 +635,10 @@ namespace Azure.AI.Language.Conversations
         /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.EntitySubtype"/>, <see cref="Models.ListKey"/>, and <see cref="Models.RegexKey"/>.
         /// </summary>
         /// <param name="extraInformationKind"> The extra information object kind. </param>
-        /// <returns> A new <see cref="Models.ConversationEntityExtraInformation"/> instance for mocking. </returns>
-        public static ConversationEntityExtraInformation ConversationEntityExtraInformation(string extraInformationKind = default)
+        /// <returns> A new <see cref="Models.BaseExtraInformation"/> instance for mocking. </returns>
+        public static BaseExtraInformation BaseExtraInformation(string extraInformationKind = default)
         {
-            return new UnknownConversationEntityExtraInformation(new ExtraInformationKind(extraInformationKind), additionalBinaryDataProperties: null);
+            return new UnknownBaseExtraInformation(new ExtraInformationKind(extraInformationKind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The concrete entity Subtype model of extra information. </summary>
@@ -680,10 +680,10 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> The results of a Conversation task. </summary>
         /// <param name="result"> Represents a conversation analysis response. </param>
-        /// <returns> A new <see cref="Models.ConversationActionResult"/> instance for mocking. </returns>
-        public static ConversationActionResult ConversationActionResult(AnalyzeConversationResult result = default)
+        /// <returns> A new <see cref="Models.ConversationalTaskResult"/> instance for mocking. </returns>
+        public static ConversationalTaskResult ConversationalTaskResult(AnalyzeConversationResult result = default)
         {
-            return new ConversationActionResult(AnalyzeConversationResultKind.ConversationResult, additionalBinaryDataProperties: null, result);
+            return new ConversationalTaskResult(AnalyzeConversationTaskResultsKind.ConversationResult, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> Represents a conversation analysis response. </summary>
@@ -691,7 +691,7 @@ namespace Azure.AI.Language.Conversations
         /// <param name="detectedLanguage"> The system detected language for the query in BCP 47 language representation.. </param>
         /// <param name="prediction"> The prediction result of a conversation project. </param>
         /// <returns> A new <see cref="Models.AnalyzeConversationResult"/> instance for mocking. </returns>
-        public static AnalyzeConversationResult AnalyzeConversationResult(string query = default, string detectedLanguage = default, PredictionBase prediction = default)
+        public static AnalyzeConversationResult AnalyzeConversationResult(string query = default, string detectedLanguage = default, BasePrediction prediction = default)
         {
             return new AnalyzeConversationResult(query, detectedLanguage, prediction, additionalBinaryDataProperties: null);
         }
@@ -702,10 +702,10 @@ namespace Azure.AI.Language.Conversations
         /// </summary>
         /// <param name="projectKind"> The type of the project. </param>
         /// <param name="topIntent"> The intent with the highest score. </param>
-        /// <returns> A new <see cref="Models.PredictionBase"/> instance for mocking. </returns>
-        public static PredictionBase PredictionBase(string projectKind = default, string topIntent = default)
+        /// <returns> A new <see cref="Models.BasePrediction"/> instance for mocking. </returns>
+        public static BasePrediction BasePrediction(string projectKind = default, string topIntent = default)
         {
-            return new UnknownPredictionBase(new ProjectKind(projectKind), topIntent, additionalBinaryDataProperties: null);
+            return new UnknownBasePrediction(new ProjectKind(projectKind), topIntent, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represents the prediction section of a Conversation project. </summary>
@@ -723,11 +723,11 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> The intent classification result of a Conversation project. </summary>
         /// <param name="category"> A predicted class. </param>
-        /// <param name="confidence"> The confidence score of the class from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The confidence score of the class from 0.0 to 1.0. </param>
         /// <returns> A new <see cref="Models.ConversationIntent"/> instance for mocking. </returns>
-        public static ConversationIntent ConversationIntent(string category = default, float confidence = default)
+        public static ConversationIntent ConversationIntent(string category = default, float confidenceScore = default)
         {
-            return new ConversationIntent(category, confidence, additionalBinaryDataProperties: null);
+            return new ConversationIntent(category, confidenceScore, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The entity extraction result of a Conversation project. </summary>
@@ -735,21 +735,21 @@ namespace Azure.AI.Language.Conversations
         /// <param name="text"> The predicted entity text. </param>
         /// <param name="offset"> The starting index of this entity in the query. </param>
         /// <param name="length"> The length of the text. </param>
-        /// <param name="confidence"> The entity confidence score. </param>
+        /// <param name="confidenceScore"> The entity confidence score. </param>
         /// <param name="resolutions"> The collection of entity resolution objects. </param>
         /// <param name="extraInformation"> The collection of entity extra information objects. </param>
         /// <returns> A new <see cref="Models.ConversationEntity"/> instance for mocking. </returns>
-        public static ConversationEntity ConversationEntity(string category = default, string text = default, int offset = default, int length = default, float confidence = default, IEnumerable<ResolutionBase> resolutions = default, IEnumerable<ConversationEntityExtraInformation> extraInformation = default)
+        public static ConversationEntity ConversationEntity(string category = default, string text = default, int offset = default, int length = default, float confidenceScore = default, IEnumerable<BaseResolution> resolutions = default, IEnumerable<BaseExtraInformation> extraInformation = default)
         {
-            resolutions ??= new ChangeTrackingList<ResolutionBase>();
-            extraInformation ??= new ChangeTrackingList<ConversationEntityExtraInformation>();
+            resolutions ??= new ChangeTrackingList<BaseResolution>();
+            extraInformation ??= new ChangeTrackingList<BaseExtraInformation>();
 
             return new ConversationEntity(
                 category,
                 text,
                 offset,
                 length,
-                confidence,
+                confidenceScore,
                 resolutions.ToList(),
                 extraInformation.ToList(),
                 additionalBinaryDataProperties: null);
@@ -772,21 +772,21 @@ namespace Azure.AI.Language.Conversations
         /// </summary>
         /// <param name="targetProjectKind"> This is the base class of an intent prediction. </param>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <returns> A new <see cref="Models.TargetIntentResult"/> instance for mocking. </returns>
-        public static TargetIntentResult TargetIntentResult(string targetProjectKind = default, string apiVersion = default, double confidence = default)
+        public static TargetIntentResult TargetIntentResult(string targetProjectKind = default, string apiVersion = default, double confidenceScore = default)
         {
-            return new UnknownTargetIntentResult(new TargetProjectKind(targetProjectKind), apiVersion, confidence, additionalBinaryDataProperties: null);
+            return new UnknownTargetIntentResult(new TargetProjectKind(targetProjectKind), apiVersion, confidenceScore, additionalBinaryDataProperties: null);
         }
 
         /// <summary> It is a wrap up of LUIS Generally Available response. </summary>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="result"> The actual response from a LUIS Generally Available application. </param>
         /// <returns> A new <see cref="Models.LuisTargetIntentResult"/> instance for mocking. </returns>
-        public static LuisTargetIntentResult LuisTargetIntentResult(string apiVersion = default, double confidence = default, LuisResult result = default)
+        public static LuisTargetIntentResult LuisTargetIntentResult(string apiVersion = default, double confidenceScore = default, LuisResult result = default)
         {
-            return new LuisTargetIntentResult(TargetProjectKind.Luis, apiVersion, confidence, additionalBinaryDataProperties: null, result);
+            return new LuisTargetIntentResult(TargetProjectKind.Luis, apiVersion, confidenceScore, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> It is the response from a LUIS Generally Available application. </summary>
@@ -801,12 +801,12 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> It is a wrap up a Question Answering KB response. </summary>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="result"> The generated answer by a Question Answering KB. </param>
         /// <returns> A new <see cref="Models.QuestionAnsweringTargetIntentResult"/> instance for mocking. </returns>
-        public static QuestionAnsweringTargetIntentResult QuestionAnsweringTargetIntentResult(string apiVersion = default, double confidence = default, AnswersResult result = default)
+        public static QuestionAnsweringTargetIntentResult QuestionAnsweringTargetIntentResult(string apiVersion = default, double confidenceScore = default, AnswersResult result = default)
         {
-            return new QuestionAnsweringTargetIntentResult(TargetProjectKind.QuestionAnswering, apiVersion, confidence, additionalBinaryDataProperties: null, result);
+            return new QuestionAnsweringTargetIntentResult(TargetProjectKind.QuestionAnswering, apiVersion, confidenceScore, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> Represents List of Question Answers. </summary>
@@ -822,14 +822,14 @@ namespace Azure.AI.Language.Conversations
         /// <summary> Represents knowledge base answer. </summary>
         /// <param name="questions"> List of questions associated with the answer. </param>
         /// <param name="answer"> Answer text. </param>
-        /// <param name="confidence"> Answer confidence score, value ranges from 0 to 1. </param>
-        /// <param name="qnaId"> ID of the QnA result. </param>
+        /// <param name="confidenceScore"> Answer confidence score, value ranges from 0 to 1. </param>
+        /// <param name="id"> ID of the QnA result. </param>
         /// <param name="source"> Source of QnA result. </param>
         /// <param name="metadata"> Metadata associated with the answer, useful to categorize or filter question answers. </param>
         /// <param name="dialog"> Dialog associated with Answer. </param>
-        /// <param name="shortAnswer"> Answer span object of QnA with respect to user's question. </param>
+        /// <param name="answerSpan"> Answer span object of QnA with respect to user's question. </param>
         /// <returns> A new <see cref="Models.KnowledgeBaseAnswer"/> instance for mocking. </returns>
-        public static KnowledgeBaseAnswer KnowledgeBaseAnswer(IEnumerable<string> questions = default, string answer = default, double? confidence = default, int? qnaId = default, string source = default, IDictionary<string, string> metadata = default, KnowledgeBaseAnswerDialog dialog = default, AnswerSpan shortAnswer = default)
+        public static KnowledgeBaseAnswer KnowledgeBaseAnswer(IEnumerable<string> questions = default, string answer = default, double? confidenceScore = default, int? id = default, string source = default, IDictionary<string, string> metadata = default, KnowledgeBaseAnswerDialog dialog = default, AnswerSpan answerSpan = default)
         {
             questions ??= new ChangeTrackingList<string>();
             metadata ??= new ChangeTrackingDictionary<string, string>();
@@ -837,12 +837,12 @@ namespace Azure.AI.Language.Conversations
             return new KnowledgeBaseAnswer(
                 questions.ToList(),
                 answer,
-                confidence,
-                qnaId,
+                confidenceScore,
+                id,
                 source,
                 metadata,
                 dialog,
-                shortAnswer,
+                answerSpan,
                 additionalBinaryDataProperties: null);
         }
 
@@ -880,12 +880,12 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> A wrap up of non-linked intent response. </summary>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="result"> The actual response from a Conversation project. </param>
         /// <returns> A new <see cref="Models.NoneLinkedTargetIntentResult"/> instance for mocking. </returns>
-        public static NoneLinkedTargetIntentResult NoneLinkedTargetIntentResult(string apiVersion = default, double confidence = default, ConversationResult result = default)
+        public static NoneLinkedTargetIntentResult NoneLinkedTargetIntentResult(string apiVersion = default, double confidenceScore = default, ConversationResult result = default)
         {
-            return new NoneLinkedTargetIntentResult(TargetProjectKind.NonLinked, apiVersion, confidence, additionalBinaryDataProperties: null, result);
+            return new NoneLinkedTargetIntentResult(TargetProjectKind.NonLinked, apiVersion, confidenceScore, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> The response returned by a Conversation project. </summary>
@@ -900,12 +900,12 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> A wrap up of Conversation project response. </summary>
         /// <param name="apiVersion"> The API version used to call a target service. </param>
-        /// <param name="confidence"> The prediction score and it ranges from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The prediction score and it ranges from 0.0 to 1.0. </param>
         /// <param name="result"> The actual response from a Conversation project. </param>
         /// <returns> A new <see cref="Models.ConversationTargetIntentResult"/> instance for mocking. </returns>
-        public static ConversationTargetIntentResult ConversationTargetIntentResult(string apiVersion = default, double confidence = default, ConversationResult result = default)
+        public static ConversationTargetIntentResult ConversationTargetIntentResult(string apiVersion = default, double confidenceScore = default, ConversationResult result = default)
         {
-            return new ConversationTargetIntentResult(TargetProjectKind.Conversation, apiVersion, confidence, additionalBinaryDataProperties: null, result);
+            return new ConversationTargetIntentResult(TargetProjectKind.Conversation, apiVersion, confidenceScore, additionalBinaryDataProperties: null, result);
         }
 
         /// <summary> The error object. </summary>
@@ -914,12 +914,12 @@ namespace Azure.AI.Language.Conversations
         /// <param name="target"> The target of the error. </param>
         /// <param name="details"> An array of details about specific errors that led to this reported error. </param>
         /// <param name="innererror"> An object containing more specific information than the current object about the error. </param>
-        /// <returns> A new <see cref="Models.ConversationError"/> instance for mocking. </returns>
-        public static ConversationError ConversationError(ConversationErrorCode code = default, string message = default, string target = default, IEnumerable<ConversationError> details = default, InnerErrorModel innererror = default)
+        /// <returns> A new <see cref="Models.Error"/> instance for mocking. </returns>
+        public static Error Error(ErrorCode code = default, string message = default, string target = default, IEnumerable<Error> details = default, InnerErrorModel innererror = default)
         {
-            details ??= new ChangeTrackingList<ConversationError>();
+            details ??= new ChangeTrackingList<Error>();
 
-            return new ConversationError(
+            return new Error(
                 code,
                 message,
                 target,
@@ -957,14 +957,14 @@ namespace Azure.AI.Language.Conversations
         /// <param name="status"> status. </param>
         /// <param name="errors"> errors. </param>
         /// <param name="nextLink"> next link. </param>
-        /// <param name="actions"> Contains the state for the tasks that are being executed as part of the submitted job for analyzing a conversation. </param>
+        /// <param name="tasks"> Contains the state for the tasks that are being executed as part of the submitted job for analyzing a conversation. </param>
         /// <param name="statistics"> Contains the statistics for the submitted job. </param>
-        /// <returns> A new <see cref="Models.AnalyzeConversationOperationState"/> instance for mocking. </returns>
-        public static AnalyzeConversationOperationState AnalyzeConversationOperationState(string displayName = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, Guid jobId = default, DateTimeOffset lastUpdatedOn = default, ConversationActionState status = default, IEnumerable<ConversationError> errors = default, string nextLink = default, ConversationActions actions = default, ConversationRequestStatistics statistics = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationJobState"/> instance for mocking. </returns>
+        public static AnalyzeConversationJobState AnalyzeConversationJobState(string displayName = default, DateTimeOffset createdOn = default, DateTimeOffset? expiresOn = default, Guid jobId = default, DateTimeOffset lastUpdatedOn = default, State status = default, IEnumerable<Error> errors = default, string nextLink = default, Tasks tasks = default, ConversationRequestStatistics statistics = default)
         {
-            errors ??= new ChangeTrackingList<ConversationError>();
+            errors ??= new ChangeTrackingList<Error>();
 
-            return new AnalyzeConversationOperationState(
+            return new AnalyzeConversationJobState(
                 displayName,
                 createdOn,
                 expiresOn,
@@ -973,7 +973,7 @@ namespace Azure.AI.Language.Conversations
                 status,
                 errors.ToList(),
                 nextLink,
-                actions,
+                tasks,
                 statistics,
                 additionalBinaryDataProperties: null);
         }
@@ -984,12 +984,12 @@ namespace Azure.AI.Language.Conversations
         /// <param name="inProgress"> Count of tasks that are currently in progress. </param>
         /// <param name="total"> Total count of tasks submitted as part of the job. </param>
         /// <param name="items"> List of results from tasks (if available). </param>
-        /// <returns> A new <see cref="Models.ConversationActions"/> instance for mocking. </returns>
-        public static ConversationActions ConversationActions(int completed = default, int failed = default, int inProgress = default, int total = default, IEnumerable<AnalyzeConversationOperationResult> items = default)
+        /// <returns> A new <see cref="Models.Tasks"/> instance for mocking. </returns>
+        public static Tasks Tasks(int completed = default, int failed = default, int inProgress = default, int total = default, IEnumerable<AnalyzeConversationJobResult> items = default)
         {
-            items ??= new ChangeTrackingList<AnalyzeConversationOperationResult>();
+            items ??= new ChangeTrackingList<AnalyzeConversationJobResult>();
 
-            return new ConversationActions(
+            return new Tasks(
                 completed,
                 failed,
                 inProgress,
@@ -1000,31 +1000,31 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary>
         /// Container for results of all tasks in the conversation job.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ConversationPiiOperationResult"/>, <see cref="Models.CustomSummarizationOperationResult"/>, and <see cref="Models.SummarizationOperationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AnalyzeConversationConversationPiiResult"/>, <see cref="Models.AnalyzeConversationSummarizationResult"/>, and <see cref="Models.AnalyzeCustomConversationSummarizationResult"/>.
         /// </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="kind"> discriminator kind. </param>
-        /// <returns> A new <see cref="Models.AnalyzeConversationOperationResult"/> instance for mocking. </returns>
-        public static AnalyzeConversationOperationResult AnalyzeConversationOperationResult(DateTimeOffset lastUpdateOn = default, ConversationActionState status = default, string name = default, string kind = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationJobResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationJobResult AnalyzeConversationJobResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, string kind = default)
         {
-            return new UnknownAnalyzeConversationOperationResult(lastUpdateOn, status, name, new AnalyzeConversationOperationResultsKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeConversationJobResult(lastUpdateOn, status, taskName, new AnalyzeConversationResultsKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Result for the summarization task on the conversation. </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="results"> results. </param>
-        /// <returns> A new <see cref="Models.SummarizationOperationResult"/> instance for mocking. </returns>
-        public static SummarizationOperationResult SummarizationOperationResult(DateTimeOffset lastUpdateOn = default, ConversationActionState status = default, string name = default, SummaryResult results = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationSummarizationResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationSummarizationResult AnalyzeConversationSummarizationResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, SummaryResult results = default)
         {
-            return new SummarizationOperationResult(
+            return new AnalyzeConversationSummarizationResult(
                 lastUpdateOn,
                 status,
-                name,
-                AnalyzeConversationOperationResultsKind.SummarizationOperationResults,
+                taskName,
+                AnalyzeConversationResultsKind.ConversationalSummarizationResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1101,7 +1101,7 @@ namespace Azure.AI.Language.Conversations
         /// <param name="id"> The ID of the input document. </param>
         /// <param name="error"> Error encountered. </param>
         /// <returns> A new <see cref="Models.DocumentError"/> instance for mocking. </returns>
-        public static DocumentError DocumentError(string id = default, ConversationError error = default)
+        public static DocumentError DocumentError(string id = default, Error error = default)
         {
             return new DocumentError(id, error, additionalBinaryDataProperties: null);
         }
@@ -1120,16 +1120,16 @@ namespace Azure.AI.Language.Conversations
         /// <summary> Result for the custom summarization task on the conversation. </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="results"> Custom Summary Result. </param>
-        /// <returns> A new <see cref="Models.CustomSummarizationOperationResult"/> instance for mocking. </returns>
-        public static CustomSummarizationOperationResult CustomSummarizationOperationResult(DateTimeOffset lastUpdateOn = default, ConversationActionState status = default, string name = default, CustomSummaryResult results = default)
+        /// <returns> A new <see cref="Models.AnalyzeCustomConversationSummarizationResult"/> instance for mocking. </returns>
+        public static AnalyzeCustomConversationSummarizationResult AnalyzeCustomConversationSummarizationResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, CustomSummaryResult results = default)
         {
-            return new CustomSummarizationOperationResult(
+            return new AnalyzeCustomConversationSummarizationResult(
                 lastUpdateOn,
                 status,
-                name,
-                AnalyzeConversationOperationResultsKind.CustomSummarizationOperationResults,
+                taskName,
+                AnalyzeConversationResultsKind.CustomConversationalSummarizationResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1158,16 +1158,16 @@ namespace Azure.AI.Language.Conversations
         /// <summary> Result from the personally identifiable information detection and redaction operation performed on a list of conversations. </summary>
         /// <param name="lastUpdateOn"> The last updated time in UTC for the task. </param>
         /// <param name="status"> The status of the task at the mentioned last update time. </param>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="results"> results. </param>
-        /// <returns> A new <see cref="Models.ConversationPiiOperationResult"/> instance for mocking. </returns>
-        public static ConversationPiiOperationResult ConversationPiiOperationResult(DateTimeOffset lastUpdateOn = default, ConversationActionState status = default, string name = default, ConversationPiiResults results = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationConversationPiiResult"/> instance for mocking. </returns>
+        public static AnalyzeConversationConversationPiiResult AnalyzeConversationConversationPiiResult(DateTimeOffset lastUpdateOn = default, State status = default, string taskName = default, ConversationPiiResults results = default)
         {
-            return new ConversationPiiOperationResult(
+            return new AnalyzeConversationConversationPiiResult(
                 lastUpdateOn,
                 status,
-                name,
-                AnalyzeConversationOperationResultsKind.PiiOperationResults,
+                taskName,
+                AnalyzeConversationResultsKind.ConversationalPIIResults,
                 additionalBinaryDataProperties: null,
                 results);
         }
@@ -1178,10 +1178,10 @@ namespace Azure.AI.Language.Conversations
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="conversations"> array of conversations. </param>
         /// <returns> A new <see cref="Models.ConversationPiiResults"/> instance for mocking. </returns>
-        public static ConversationPiiResults ConversationPiiResults(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<ConversationalPiiResult> conversations = default)
+        public static ConversationPiiResults ConversationPiiResults(IEnumerable<DocumentError> errors = default, RequestStatistics statistics = default, string modelVersion = default, IEnumerable<ConversationalPiiResultWithResultBase> conversations = default)
         {
             errors ??= new ChangeTrackingList<DocumentError>();
-            conversations ??= new ChangeTrackingList<ConversationalPiiResult>();
+            conversations ??= new ChangeTrackingList<ConversationalPiiResultWithResultBase>();
 
             return new ConversationPiiResults(errors.ToList(), statistics, modelVersion, conversations.ToList(), additionalBinaryDataProperties: null);
         }
@@ -1191,13 +1191,13 @@ namespace Azure.AI.Language.Conversations
         /// <param name="warnings"> Warnings encountered in processing the document. </param>
         /// <param name="statistics"> If showStats=true was specified in the request this field will contain information about the conversation payload. </param>
         /// <param name="conversationItems"> List of conversationItems. </param>
-        /// <returns> A new <see cref="Models.ConversationalPiiResult"/> instance for mocking. </returns>
-        public static ConversationalPiiResult ConversationalPiiResult(string id = default, IEnumerable<InputWarning> warnings = default, ConversationStatistics statistics = default, IEnumerable<ConversationPiiItemResult> conversationItems = default)
+        /// <returns> A new <see cref="Models.ConversationalPiiResultWithResultBase"/> instance for mocking. </returns>
+        public static ConversationalPiiResultWithResultBase ConversationalPiiResultWithResultBase(string id = default, IEnumerable<InputWarning> warnings = default, ConversationStatistics statistics = default, IEnumerable<ConversationPiiItemResult> conversationItems = default)
         {
             warnings ??= new ChangeTrackingList<InputWarning>();
             conversationItems ??= new ChangeTrackingList<ConversationPiiItemResult>();
 
-            return new ConversationalPiiResult(id, warnings.ToList(), statistics, conversationItems.ToList(), additionalBinaryDataProperties: null);
+            return new ConversationalPiiResultWithResultBase(id, warnings.ToList(), statistics, conversationItems.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> The result from PII detection and redaction operation for each conversation. </summary>
@@ -1205,27 +1205,27 @@ namespace Azure.AI.Language.Conversations
         /// <param name="redactedContent"> Transcript content response that the service generates, with all necessary personally identifiable information redacted. </param>
         /// <param name="entities"> Array of Entities. </param>
         /// <returns> A new <see cref="Models.ConversationPiiItemResult"/> instance for mocking. </returns>
-        public static ConversationPiiItemResult ConversationPiiItemResult(string id = default, RedactedTranscriptContent redactedContent = default, IEnumerable<NamedEntity> entities = default)
+        public static ConversationPiiItemResult ConversationPiiItemResult(string id = default, RedactedTranscriptContent redactedContent = default, IEnumerable<Entity> entities = default)
         {
-            entities ??= new ChangeTrackingList<NamedEntity>();
+            entities ??= new ChangeTrackingList<Entity>();
 
             return new ConversationPiiItemResult(id, redactedContent, entities.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Transcript content response that the service generates, with all necessary personally identifiable information redacted. </summary>
-        /// <param name="inverseTextNormalized"> Redacted output for input in inverse-text-normalized format. </param>
-        /// <param name="maskedInverseTextNormalized"> Redacted output for input in masked inverse-text-normalized format. </param>
+        /// <param name="itn"> Redacted output for input in inverse-text-normalized format. </param>
+        /// <param name="maskedItn"> Redacted output for input in masked inverse-text-normalized format. </param>
         /// <param name="text"> Redacted output for input in text (Microsoft's speech-to-text 'display') format. </param>
         /// <param name="lexical"> Redacted output for input in lexical format. </param>
         /// <param name="audioTimings"> List of redacted audio segments. </param>
         /// <returns> A new <see cref="Models.RedactedTranscriptContent"/> instance for mocking. </returns>
-        public static RedactedTranscriptContent RedactedTranscriptContent(string inverseTextNormalized = default, string maskedInverseTextNormalized = default, string text = default, string lexical = default, IEnumerable<AudioTiming> audioTimings = default)
+        public static RedactedTranscriptContent RedactedTranscriptContent(string itn = default, string maskedItn = default, string text = default, string lexical = default, IEnumerable<AudioTiming> audioTimings = default)
         {
             audioTimings ??= new ChangeTrackingList<AudioTiming>();
 
             return new RedactedTranscriptContent(
-                inverseTextNormalized,
-                maskedInverseTextNormalized,
+                itn,
+                maskedItn,
                 text,
                 lexical,
                 audioTimings.ToList(),
@@ -1251,10 +1251,10 @@ namespace Azure.AI.Language.Conversations
         /// <param name="mask"> Exact mask text to mask the PII entity. </param>
         /// <param name="maskOffset"> Offset of the mask text. </param>
         /// <param name="maskLength"> Length of the mask text. </param>
-        /// <returns> A new <see cref="Models.NamedEntity"/> instance for mocking. </returns>
-        public static NamedEntity NamedEntity(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default, string mask = default, int? maskOffset = default, int? maskLength = default)
+        /// <returns> A new <see cref="Models.Entity"/> instance for mocking. </returns>
+        public static Entity Entity(string text = default, string category = default, string subcategory = default, int offset = default, int length = default, double confidenceScore = default, string mask = default, int? maskOffset = default, int? maskLength = default)
         {
-            return new NamedEntity(
+            return new Entity(
                 text,
                 category,
                 subcategory,
@@ -1291,46 +1291,46 @@ namespace Azure.AI.Language.Conversations
 
         /// <summary> It is a wrap up a Question Answering KB response. </summary>
         /// <param name="displayName"> Display name for the analysis job. </param>
-        /// <param name="conversationInput"> Analysis Input. </param>
-        /// <param name="actions"> Set of tasks to execute on the input conversation. </param>
+        /// <param name="analysisInput"> Analysis Input. </param>
+        /// <param name="tasks"> Set of tasks to execute on the input conversation. </param>
         /// <param name="cancelAfter"> Optional duration in seconds after which the job will be canceled if not completed. </param>
-        /// <returns> A new <see cref="Models.AnalyzeConversationOperationInput"/> instance for mocking. </returns>
-        public static AnalyzeConversationOperationInput AnalyzeConversationOperationInput(string displayName = default, MultiLanguageConversationInput conversationInput = default, IEnumerable<AnalyzeConversationOperationAction> actions = default, float? cancelAfter = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationJobsInput"/> instance for mocking. </returns>
+        public static AnalyzeConversationJobsInput AnalyzeConversationJobsInput(string displayName = default, MultiLanguageConversationAnalysisInput analysisInput = default, IEnumerable<AnalyzeConversationLROTask> tasks = default, float? cancelAfter = default)
         {
-            actions ??= new ChangeTrackingList<AnalyzeConversationOperationAction>();
+            tasks ??= new ChangeTrackingList<AnalyzeConversationLROTask>();
 
-            return new AnalyzeConversationOperationInput(displayName, conversationInput, actions.ToList(), cancelAfter, additionalBinaryDataProperties: null);
+            return new AnalyzeConversationJobsInput(displayName, analysisInput, tasks.ToList(), cancelAfter, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Multi Language Conversation Analysis Input. </summary>
         /// <param name="conversations"> Array of conversation items. </param>
-        /// <returns> A new <see cref="Models.MultiLanguageConversationInput"/> instance for mocking. </returns>
-        public static MultiLanguageConversationInput MultiLanguageConversationInput(IEnumerable<ConversationInput> conversations = default)
+        /// <returns> A new <see cref="Models.MultiLanguageConversationAnalysisInput"/> instance for mocking. </returns>
+        public static MultiLanguageConversationAnalysisInput MultiLanguageConversationAnalysisInput(IEnumerable<Conversation> conversations = default)
         {
-            conversations ??= new ChangeTrackingList<ConversationInput>();
+            conversations ??= new ChangeTrackingList<Conversation>();
 
-            return new MultiLanguageConversationInput(conversations.ToList(), additionalBinaryDataProperties: null);
+            return new MultiLanguageConversationAnalysisInput(conversations.ToList(), additionalBinaryDataProperties: null);
         }
 
         /// <summary>
         /// Base class for a long-running conversation input task.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CustomSummarizationOperationAction"/>, <see cref="Models.PiiOperationAction"/>, and <see cref="Models.SummarizationOperationAction"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AnalyzeConversationPiiTask"/>, <see cref="Models.AnalyzeConversationSummarizationTask"/>, and <see cref="Models.AnalyzeCustomConversationSummarizationTask"/>.
         /// </summary>
-        /// <param name="name"> task name. </param>
+        /// <param name="taskName"> task name. </param>
         /// <param name="kind"> Enumeration of supported analysis tasks on a collection of conversations. </param>
-        /// <returns> A new <see cref="Models.AnalyzeConversationOperationAction"/> instance for mocking. </returns>
-        public static AnalyzeConversationOperationAction AnalyzeConversationOperationAction(string name = default, string kind = default)
+        /// <returns> A new <see cref="Models.AnalyzeConversationLROTask"/> instance for mocking. </returns>
+        public static AnalyzeConversationLROTask AnalyzeConversationLROTask(string taskName = default, string kind = default)
         {
-            return new UnknownAnalyzeConversationOperationAction(name, new AnalyzeConversationOperationActionKind(kind), additionalBinaryDataProperties: null);
+            return new UnknownAnalyzeConversationLROTask(taskName, new AnalyzeConversationLROTaskKind(kind), additionalBinaryDataProperties: null);
         }
 
         /// <summary> Task definition for custom conversational summarization. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> parameters. </param>
-        /// <returns> A new <see cref="Models.CustomSummarizationOperationAction"/> instance for mocking. </returns>
-        public static CustomSummarizationOperationAction CustomSummarizationOperationAction(string name = default, CustomConversationSummarizationActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> parameters. </param>
+        /// <returns> A new <see cref="Models.AnalyzeCustomConversationSummarizationTask"/> instance for mocking. </returns>
+        public static AnalyzeCustomConversationSummarizationTask AnalyzeCustomConversationSummarizationTask(string taskName = default, CustomConversationSummarizationTaskParameters parameters = default)
         {
-            return new CustomSummarizationOperationAction(name, AnalyzeConversationOperationActionKind.CustomConversationalSummarizationTask, additionalBinaryDataProperties: null, actionContent);
+            return new AnalyzeCustomConversationSummarizationTask(taskName, AnalyzeConversationLROTaskKind.CustomConversationalSummarizationTask, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for a custom conversation summarization task. </summary>
@@ -1341,12 +1341,12 @@ namespace Azure.AI.Language.Conversations
         /// <param name="stringIndexType"> String index type. </param>
         /// <param name="summaryLength"> Controls the approximate length of the output summaries. Recommended to use summaryLength over sentenceCount. </param>
         /// <param name="summaryAspects"> Array of Summary Aspects. </param>
-        /// <returns> A new <see cref="Models.CustomConversationSummarizationActionContent"/> instance for mocking. </returns>
-        public static CustomConversationSummarizationActionContent CustomConversationSummarizationActionContent(bool? loggingOptOut = default, string projectName = default, string deploymentName = default, int? sentenceCount = default, StringIndexType? stringIndexType = default, SummaryLengthBucket? summaryLength = default, IEnumerable<SummaryAspect> summaryAspects = default)
+        /// <returns> A new <see cref="Models.CustomConversationSummarizationTaskParameters"/> instance for mocking. </returns>
+        public static CustomConversationSummarizationTaskParameters CustomConversationSummarizationTaskParameters(bool? loggingOptOut = default, string projectName = default, string deploymentName = default, int? sentenceCount = default, StringIndexType? stringIndexType = default, SummaryLengthBucket? summaryLength = default, IEnumerable<SummaryAspect> summaryAspects = default)
         {
             summaryAspects ??= new ChangeTrackingList<SummaryAspect>();
 
-            return new CustomConversationSummarizationActionContent(
+            return new CustomConversationSummarizationTaskParameters(
                 loggingOptOut,
                 projectName,
                 deploymentName,
@@ -1358,12 +1358,12 @@ namespace Azure.AI.Language.Conversations
         }
 
         /// <summary> Task definition for conversational summarization. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> parameters. </param>
-        /// <returns> A new <see cref="Models.SummarizationOperationAction"/> instance for mocking. </returns>
-        public static SummarizationOperationAction SummarizationOperationAction(string name = default, ConversationSummarizationActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> parameters. </param>
+        /// <returns> A new <see cref="Models.AnalyzeConversationSummarizationTask"/> instance for mocking. </returns>
+        public static AnalyzeConversationSummarizationTask AnalyzeConversationSummarizationTask(string taskName = default, ConversationSummarizationTaskParameters parameters = default)
         {
-            return new SummarizationOperationAction(name, AnalyzeConversationOperationActionKind.ConversationalSummarizationTask, additionalBinaryDataProperties: null, actionContent);
+            return new AnalyzeConversationSummarizationTask(taskName, AnalyzeConversationLROTaskKind.ConversationalSummarizationTask, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for pre-build conversational summarization task. </summary>
@@ -1374,12 +1374,12 @@ namespace Azure.AI.Language.Conversations
         /// <param name="summaryLength"> (NOTE: Recommended to use summaryLength over sentenceCount) Controls the approximate length of the output summaries. </param>
         /// <param name="summaryAspects"> Array of Summary Aspects. </param>
         /// <param name="instruction"> a text field to allow customers to use natural language to describe their needs for summarization. </param>
-        /// <returns> A new <see cref="Models.ConversationSummarizationActionContent"/> instance for mocking. </returns>
-        public static ConversationSummarizationActionContent ConversationSummarizationActionContent(bool? loggingOptOut = default, string modelVersion = default, int? sentenceCount = default, StringIndexType? stringIndexType = default, SummaryLengthBucket? summaryLength = default, IEnumerable<SummaryAspect> summaryAspects = default, string instruction = default)
+        /// <returns> A new <see cref="Models.ConversationSummarizationTaskParameters"/> instance for mocking. </returns>
+        public static ConversationSummarizationTaskParameters ConversationSummarizationTaskParameters(bool? loggingOptOut = default, string modelVersion = default, int? sentenceCount = default, StringIndexType? stringIndexType = default, SummaryLengthBucket? summaryLength = default, IEnumerable<SummaryAspect> summaryAspects = default, string instruction = default)
         {
             summaryAspects ??= new ChangeTrackingList<SummaryAspect>();
 
-            return new ConversationSummarizationActionContent(
+            return new ConversationSummarizationTaskParameters(
                 loggingOptOut,
                 modelVersion,
                 sentenceCount,
@@ -1391,12 +1391,12 @@ namespace Azure.AI.Language.Conversations
         }
 
         /// <summary> Task definition for a PII redaction in conversations. </summary>
-        /// <param name="name"> task name. </param>
-        /// <param name="actionContent"> parameters. </param>
-        /// <returns> A new <see cref="Models.PiiOperationAction"/> instance for mocking. </returns>
-        public static PiiOperationAction PiiOperationAction(string name = default, ConversationPiiActionContent actionContent = default)
+        /// <param name="taskName"> task name. </param>
+        /// <param name="parameters"> parameters. </param>
+        /// <returns> A new <see cref="Models.AnalyzeConversationPiiTask"/> instance for mocking. </returns>
+        public static AnalyzeConversationPiiTask AnalyzeConversationPiiTask(string taskName = default, ConversationPiiTaskParameters parameters = default)
         {
-            return new PiiOperationAction(name, AnalyzeConversationOperationActionKind.ConversationalPIITask, additionalBinaryDataProperties: null, actionContent);
+            return new AnalyzeConversationPiiTask(taskName, AnalyzeConversationLROTaskKind.ConversationalPIITask, additionalBinaryDataProperties: null, parameters);
         }
 
         /// <summary> Supported parameters for a conversational pii task. </summary>
@@ -1408,13 +1408,13 @@ namespace Azure.AI.Language.Conversations
         /// <param name="redactionCharacter"> Optional parameter to use a Custom Character to be used for redaction in PII responses. Default character will be * as before. We allow specific ascii characters for redaction. </param>
         /// <param name="excludePiiCategories"> List of categories that need to be excluded instead of included. </param>
         /// <param name="redactionPolicy"> Optional parameter determine what type of redaction to use. </param>
-        /// <returns> A new <see cref="Models.ConversationPiiActionContent"/> instance for mocking. </returns>
-        public static ConversationPiiActionContent ConversationPiiActionContent(bool? loggingOptOut = default, string modelVersion = default, IEnumerable<ConversationPiiCategories> piiCategories = default, bool? redactAudioTiming = default, TranscriptContentType? redactionSource = default, RedactionCharacter? redactionCharacter = default, IEnumerable<ConversationPiiCategoryExclusions> excludePiiCategories = default, BaseRedactionPolicy redactionPolicy = default)
+        /// <returns> A new <see cref="Models.ConversationPiiTaskParameters"/> instance for mocking. </returns>
+        public static ConversationPiiTaskParameters ConversationPiiTaskParameters(bool? loggingOptOut = default, string modelVersion = default, IEnumerable<ConversationPiiCategories> piiCategories = default, bool? redactAudioTiming = default, TranscriptContentType? redactionSource = default, RedactionCharacter? redactionCharacter = default, IEnumerable<ConversationPiiCategoriesExclude> excludePiiCategories = default, BaseRedactionPolicy redactionPolicy = default)
         {
             piiCategories ??= new ChangeTrackingList<ConversationPiiCategories>();
-            excludePiiCategories ??= new ChangeTrackingList<ConversationPiiCategoryExclusions>();
+            excludePiiCategories ??= new ChangeTrackingList<ConversationPiiCategoriesExclude>();
 
-            return new ConversationPiiActionContent(
+            return new ConversationPiiTaskParameters(
                 loggingOptOut,
                 modelVersion,
                 piiCategories.ToList(),

@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Text
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
-        internal EntityLinkingResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<EntityLinkingActionResult> documents)
+        internal EntityLinkingResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<EntityLinkingResultWithDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EntityLinkingResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<EntityLinkingActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EntityLinkingResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<EntityLinkingResultWithDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Text
         public string ModelVersion { get; }
 
         /// <summary> Response by document. </summary>
-        public IList<EntityLinkingActionResult> Documents { get; }
+        public IList<EntityLinkingResultWithDetectedLanguage> Documents { get; }
     }
 }

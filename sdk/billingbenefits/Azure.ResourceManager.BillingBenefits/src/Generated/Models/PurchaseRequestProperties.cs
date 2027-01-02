@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
@@ -29,11 +28,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="billingPlan"> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </param>
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="commitment"> Commitment towards the benefit. </param>
-        /// <param name="effectOn"> DateTime of the savings plan starts providing benefit from. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="effectiveOn"> DateTime of the savings plan starts providing benefit from. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PurchaseRequestProperties(string displayName, ResourceIdentifier billingScopeId, BillingBenefitsTerm? term, BillingBenefitsBillingPlan? billingPlan, BillingBenefitsAppliedScopeType? appliedScopeType, BillingBenefitsCommitment commitment, DateTimeOffset? effectOn, bool? isRenewed, BillingBenefitsAppliedScopeProperties appliedScopeProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PurchaseRequestProperties(string displayName, string billingScopeId, Term? term, BillingPlan? billingPlan, AppliedScopeType? appliedScopeType, Commitment commitment, DateTimeOffset? effectiveOn, bool? renew, AppliedScopeProperties appliedScopeProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             BillingScopeId = billingScopeId;
@@ -41,8 +40,8 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             BillingPlan = billingPlan;
             AppliedScopeType = appliedScopeType;
             Commitment = commitment;
-            EffectOn = effectOn;
-            IsRenewed = isRenewed;
+            EffectiveOn = effectiveOn;
+            Renew = renew;
             AppliedScopeProperties = appliedScopeProperties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -51,27 +50,27 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string DisplayName { get; set; }
 
         /// <summary> Subscription that will be charged for purchasing the benefit. </summary>
-        public ResourceIdentifier BillingScopeId { get; set; }
+        public string BillingScopeId { get; set; }
 
         /// <summary> Represent benefit term in ISO 8601 format. </summary>
-        public BillingBenefitsTerm? Term { get; set; }
+        public Term? Term { get; set; }
 
         /// <summary> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </summary>
-        public BillingBenefitsBillingPlan? BillingPlan { get; set; }
+        public BillingPlan? BillingPlan { get; set; }
 
         /// <summary> Type of the Applied Scope. </summary>
-        public BillingBenefitsAppliedScopeType? AppliedScopeType { get; set; }
+        public AppliedScopeType? AppliedScopeType { get; set; }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment { get; set; }
+        public Commitment Commitment { get; set; }
 
         /// <summary> DateTime of the savings plan starts providing benefit from. </summary>
-        public DateTimeOffset? EffectOn { get; }
+        public DateTimeOffset? EffectiveOn { get; }
 
         /// <summary> Setting this to true will automatically purchase a new benefit on the expiration date time. </summary>
-        public bool? IsRenewed { get; set; }
+        public bool? Renew { get; set; }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
-        public BillingBenefitsAppliedScopeProperties AppliedScopeProperties { get; set; }
+        public AppliedScopeProperties AppliedScopeProperties { get; set; }
     }
 }

@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
-        public ManagedServiceIdentity Identity
+        public ResourceManager.Models.ManagedServiceIdentity Identity
         {
             get
             {
@@ -248,7 +248,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> The entire investment amount for the credit contract, including currency and amount. </summary>
-        public BillingBenefitsCommitment Credit
+        public Commitment Credit
         {
             get
             {
@@ -355,7 +355,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {

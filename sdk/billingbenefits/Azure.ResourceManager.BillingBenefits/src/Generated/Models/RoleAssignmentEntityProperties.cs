@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
@@ -27,7 +26,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="roleDefinitionId"> Role definition id. </param>
         /// <param name="scope"> Scope of the role assignment entity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RoleAssignmentEntityProperties(string principalId, ResourceIdentifier roleDefinitionId, ResourceIdentifier scope, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RoleAssignmentEntityProperties(string principalId, string roleDefinitionId, string scope, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PrincipalId = principalId;
             RoleDefinitionId = roleDefinitionId;
@@ -39,9 +38,9 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string PrincipalId { get; }
 
         /// <summary> Role definition id. </summary>
-        public ResourceIdentifier RoleDefinitionId { get; }
+        public string RoleDefinitionId { get; }
 
         /// <summary> Scope of the role assignment entity. </summary>
-        public ResourceIdentifier Scope { get; }
+        public string Scope { get; }
     }
 }

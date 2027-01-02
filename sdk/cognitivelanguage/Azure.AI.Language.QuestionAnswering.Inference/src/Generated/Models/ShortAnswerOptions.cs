@@ -25,17 +25,17 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Initializes a new instance of <see cref="ShortAnswerOptions"/>. </summary>
         /// <param name="enable"> Enable or disable Answer Span prediction. </param>
-        /// <param name="confidenceThreshold">
+        /// <param name="confidenceScoreThreshold">
         /// Minimum threshold score required to include an answer span, value ranges from 0
         /// to 1.
         /// </param>
-        /// <param name="size"> Number of Top answers to be considered for span prediction from 1 to 10. </param>
+        /// <param name="topAnswersWithSpan"> Number of Top answers to be considered for span prediction from 1 to 10. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ShortAnswerOptions(bool enable, double? confidenceThreshold, int? size, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ShortAnswerOptions(bool enable, double? confidenceScoreThreshold, int? topAnswersWithSpan, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Enable = enable;
-            ConfidenceThreshold = confidenceThreshold;
-            Size = size;
+            ConfidenceScoreThreshold = confidenceScoreThreshold;
+            TopAnswersWithSpan = topAnswersWithSpan;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -46,6 +46,9 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// Minimum threshold score required to include an answer span, value ranges from 0
         /// to 1.
         /// </summary>
-        public double? ConfidenceThreshold { get; set; }
+        public double? ConfidenceScoreThreshold { get; set; }
+
+        /// <summary> Number of Top answers to be considered for span prediction from 1 to 10. </summary>
+        public int? TopAnswersWithSpan { get; set; }
     }
 }

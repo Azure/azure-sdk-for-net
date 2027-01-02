@@ -16,19 +16,19 @@ namespace Azure.AI.Language.Text
         /// <summary> Initializes a new instance of <see cref="DateTimeMetadata"/>. </summary>
         internal DateTimeMetadata() : base(MetadataKind.DateTimeMetadata)
         {
-            Dates = new ChangeTrackingList<DateValue>();
+            DateValues = new ChangeTrackingList<DateValue>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DateTimeMetadata"/>. </summary>
         /// <param name="metadataKind"> The entity Metadata object kind. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        /// <param name="dates"> List of date values. </param>
-        internal DateTimeMetadata(MetadataKind metadataKind, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<DateValue> dates) : base(metadataKind, additionalBinaryDataProperties)
+        /// <param name="dateValues"> List of date values. </param>
+        internal DateTimeMetadata(MetadataKind metadataKind, IDictionary<string, BinaryData> additionalBinaryDataProperties, IList<DateValue> dateValues) : base(metadataKind, additionalBinaryDataProperties)
         {
-            Dates = dates;
+            DateValues = dateValues;
         }
 
         /// <summary> List of date values. </summary>
-        public IList<DateValue> Dates { get; }
+        public IList<DateValue> DateValues { get; }
     }
 }

@@ -27,23 +27,23 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseAnswer"/>. </summary>
         /// <param name="questions"> List of questions associated with the answer. </param>
         /// <param name="answer"> Answer text. </param>
-        /// <param name="confidence"> Answer confidence score, value ranges from 0 to 1. </param>
-        /// <param name="qnaId"> ID of the QnA result. </param>
+        /// <param name="confidenceScore"> Answer confidence score, value ranges from 0 to 1. </param>
+        /// <param name="id"> ID of the QnA result. </param>
         /// <param name="source"> Source of QnA result. </param>
         /// <param name="metadata"> Metadata associated with the answer, useful to categorize or filter question answers. </param>
         /// <param name="dialog"> Dialog associated with Answer. </param>
-        /// <param name="shortAnswer"> Answer span object of QnA with respect to user's question. </param>
+        /// <param name="answerSpan"> Answer span object of QnA with respect to user's question. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KnowledgeBaseAnswer(IList<string> questions, string answer, double? confidence, int? qnaId, string source, IDictionary<string, string> metadata, KnowledgeBaseAnswerDialog dialog, AnswerSpan shortAnswer, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KnowledgeBaseAnswer(IList<string> questions, string answer, double? confidenceScore, int? id, string source, IDictionary<string, string> metadata, KnowledgeBaseAnswerDialog dialog, AnswerSpan answerSpan, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Questions = questions;
             Answer = answer;
-            Confidence = confidence;
-            QnaId = qnaId;
+            ConfidenceScore = confidenceScore;
+            Id = id;
             Source = source;
             Metadata = metadata;
             Dialog = dialog;
-            ShortAnswer = shortAnswer;
+            AnswerSpan = answerSpan;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -54,10 +54,10 @@ namespace Azure.AI.Language.Conversations.Models
         public string Answer { get; }
 
         /// <summary> Answer confidence score, value ranges from 0 to 1. </summary>
-        public double? Confidence { get; }
+        public double? ConfidenceScore { get; }
 
         /// <summary> ID of the QnA result. </summary>
-        public int? QnaId { get; }
+        public int? Id { get; }
 
         /// <summary> Source of QnA result. </summary>
         public string Source { get; }
@@ -69,6 +69,6 @@ namespace Azure.AI.Language.Conversations.Models
         public KnowledgeBaseAnswerDialog Dialog { get; }
 
         /// <summary> Answer span object of QnA with respect to user's question. </summary>
-        public AnswerSpan ShortAnswer { get; }
+        public AnswerSpan AnswerSpan { get; }
     }
 }

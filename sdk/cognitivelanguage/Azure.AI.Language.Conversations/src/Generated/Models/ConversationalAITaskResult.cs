@@ -11,11 +11,11 @@ using System.Collections.Generic;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> The results of a ConversationalAI task. </summary>
-    public partial class ConversationalAITaskResult : AnalyzeConversationActionResult
+    public partial class ConversationalAITaskResult : AnalyzeConversationTaskResult
     {
         /// <summary> Initializes a new instance of <see cref="ConversationalAITaskResult"/>. </summary>
         /// <param name="result"> Represents the conversational analysis response. </param>
-        internal ConversationalAITaskResult(ConversationalAIResult result) : base(AnalyzeConversationResultKind.ConversationalAIResult)
+        internal ConversationalAITaskResult(ConversationalAIResult result) : base(AnalyzeConversationTaskResultsKind.ConversationalAIResult)
         {
             Result = result;
         }
@@ -24,7 +24,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="kind"> The base class of a conversation input task result. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="result"> Represents the conversational analysis response. </param>
-        internal ConversationalAITaskResult(AnalyzeConversationResultKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, ConversationalAIResult result) : base(kind, additionalBinaryDataProperties)
+        internal ConversationalAITaskResult(AnalyzeConversationTaskResultsKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, ConversationalAIResult result) : base(kind, additionalBinaryDataProperties)
         {
             Result = result;
         }

@@ -141,7 +141,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
             {
                 return null;
             }
-            QuestionAnsweringProject metadata = default;
+            QuestionAnsweringProjectMetadata metadata = default;
             QuestionAnsweringAuthoringAssets assets = default;
             Uri fileUri = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -153,7 +153,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
                     {
                         continue;
                     }
-                    metadata = QuestionAnsweringProject.DeserializeQuestionAnsweringProject(prop.Value, options);
+                    metadata = QuestionAnsweringProjectMetadata.DeserializeQuestionAnsweringProjectMetadata(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("assets"u8))

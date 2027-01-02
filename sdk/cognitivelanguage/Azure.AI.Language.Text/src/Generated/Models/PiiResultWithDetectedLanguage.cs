@@ -22,7 +22,7 @@ namespace Azure.AI.Language.Text
         /// <param name="warnings"> Warnings encountered while processing document. </param>
         /// <param name="redactedText"> Returns redacted text. </param>
         /// <param name="entities"> Recognized entities in the document. </param>
-        internal PiiResultWithDetectedLanguage(string id, IEnumerable<DocumentWarning> warnings, string redactedText, IEnumerable<PiiEntity> entities)
+        internal PiiResultWithDetectedLanguage(string id, IEnumerable<DocumentWarning> warnings, string redactedText, IEnumerable<PiiEntityWithTags> entities)
         {
             Id = id;
             Warnings = warnings.ToList();
@@ -38,7 +38,7 @@ namespace Azure.AI.Language.Text
         /// <param name="entities"> Recognized entities in the document. </param>
         /// <param name="detectedLanguage"> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PiiResultWithDetectedLanguage(string id, IList<DocumentWarning> warnings, DocumentStatistics statistics, string redactedText, IList<PiiEntity> entities, DetectedLanguage detectedLanguage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PiiResultWithDetectedLanguage(string id, IList<DocumentWarning> warnings, DocumentStatistics statistics, string redactedText, IList<PiiEntityWithTags> entities, DetectedLanguage detectedLanguage, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Warnings = warnings;
@@ -62,7 +62,7 @@ namespace Azure.AI.Language.Text
         public string RedactedText { get; }
 
         /// <summary> Recognized entities in the document. </summary>
-        public IList<PiiEntity> Entities { get; }
+        public IList<PiiEntityWithTags> Entities { get; }
 
         /// <summary> If 'language' is set to 'auto' for the document in the request this field will contain a 2 letter ISO 639-1 representation of the language detected for this document. </summary>
         public DetectedLanguage DetectedLanguage { get; }

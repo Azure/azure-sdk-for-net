@@ -95,7 +95,7 @@ namespace Azure.AI.Language.Conversations.Models
             writer.WriteStringValue(ModelVersion);
             writer.WritePropertyName("conversations"u8);
             writer.WriteStartArray();
-            foreach (ConversationalPiiResult item in Conversations)
+            foreach (ConversationalPiiResultWithResultBase item in Conversations)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -145,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Models
             IList<DocumentError> errors = default;
             RequestStatistics statistics = default;
             string modelVersion = default;
-            IList<ConversationalPiiResult> conversations = default;
+            IList<ConversationalPiiResultWithResultBase> conversations = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -175,10 +175,10 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("conversations"u8))
                 {
-                    List<ConversationalPiiResult> array = new List<ConversationalPiiResult>();
+                    List<ConversationalPiiResultWithResultBase> array = new List<ConversationalPiiResultWithResultBase>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ConversationalPiiResult.DeserializeConversationalPiiResult(item, options));
+                        array.Add(ConversationalPiiResultWithResultBase.DeserializeConversationalPiiResultWithResultBase(item, options));
                     }
                     conversations = array;
                     continue;
@@ -188,7 +188,7 @@ namespace Azure.AI.Language.Conversations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConversationPiiResults(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, conversations ?? new ChangeTrackingList<ConversationalPiiResult>(), additionalBinaryDataProperties);
+            return new ConversationPiiResults(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, conversations ?? new ChangeTrackingList<ConversationalPiiResultWithResultBase>(), additionalBinaryDataProperties);
         }
     }
 }

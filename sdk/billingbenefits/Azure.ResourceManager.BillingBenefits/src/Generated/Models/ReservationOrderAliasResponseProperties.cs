@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
@@ -18,7 +17,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ReservationOrderAliasResponseProperties"/>. </summary>
-        public ReservationOrderAliasResponseProperties()
+        internal ReservationOrderAliasResponseProperties()
         {
         }
 
@@ -32,12 +31,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="appliedScopeType"> Type of the Applied Scope. </param>
         /// <param name="appliedScopeProperties"> Properties specific to applied scope type. Not required if not applicable. </param>
         /// <param name="quantity"> Total Quantity of the SKUs purchased in the Reservation. </param>
-        /// <param name="isRenewed"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
+        /// <param name="renew"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>
         /// <param name="reservedResourceType"> The type of the resource that is being reserved. </param>
         /// <param name="reviewOn"> This is the date-time when the Reservation needs to be reviewed. </param>
         /// <param name="reservedResourceProperties"> Properties specific to each reserved resource type. Not required if not applicable. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ReservationOrderAliasResponseProperties(string displayName, ResourceIdentifier reservationOrderId, BillingBenefitsProvisioningState? provisioningState, ResourceIdentifier billingScopeId, BillingBenefitsTerm? term, BillingBenefitsBillingPlan? billingPlan, BillingBenefitsAppliedScopeType? appliedScopeType, BillingBenefitsAppliedScopeProperties appliedScopeProperties, int? quantity, bool? isRenewed, BillingBenefitsReservedResourceType? reservedResourceType, DateTimeOffset? reviewOn, ReservationOrderAliasResponsePropertiesReservedResourceProperties reservedResourceProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ReservationOrderAliasResponseProperties(string displayName, string reservationOrderId, ProvisioningState? provisioningState, string billingScopeId, Term? term, BillingPlan? billingPlan, AppliedScopeType? appliedScopeType, AppliedScopeProperties appliedScopeProperties, int? quantity, bool? renew, ReservedResourceType? reservedResourceType, DateTimeOffset? reviewOn, ReservationOrderAliasResponsePropertiesReservedResourceProperties reservedResourceProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             ReservationOrderId = reservationOrderId;
@@ -48,7 +47,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             AppliedScopeType = appliedScopeType;
             AppliedScopeProperties = appliedScopeProperties;
             Quantity = quantity;
-            IsRenewed = isRenewed;
+            Renew = renew;
             ReservedResourceType = reservedResourceType;
             ReviewOn = reviewOn;
             ReservedResourceProperties = reservedResourceProperties;
@@ -56,58 +55,50 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Display name. </summary>
-        public string DisplayName { get; set; }
+        public string DisplayName { get; }
 
         /// <summary> Identifier of the reservation order created. </summary>
-        public ResourceIdentifier ReservationOrderId { get; }
+        public string ReservationOrderId { get; }
 
         /// <summary> Provisioning state. </summary>
-        public BillingBenefitsProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Subscription that will be charged for purchasing the benefit. </summary>
-        public ResourceIdentifier BillingScopeId { get; set; }
+        public string BillingScopeId { get; }
 
         /// <summary> Represent benefit term in ISO 8601 format. </summary>
-        public BillingBenefitsTerm? Term { get; set; }
+        public Term? Term { get; }
 
         /// <summary> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </summary>
-        public BillingBenefitsBillingPlan? BillingPlan { get; set; }
+        public BillingPlan? BillingPlan { get; }
 
         /// <summary> Type of the Applied Scope. </summary>
-        public BillingBenefitsAppliedScopeType? AppliedScopeType { get; set; }
+        public AppliedScopeType? AppliedScopeType { get; }
 
         /// <summary> Properties specific to applied scope type. Not required if not applicable. </summary>
-        public BillingBenefitsAppliedScopeProperties AppliedScopeProperties { get; set; }
+        public AppliedScopeProperties AppliedScopeProperties { get; }
 
         /// <summary> Total Quantity of the SKUs purchased in the Reservation. </summary>
-        public int? Quantity { get; set; }
+        public int? Quantity { get; }
 
         /// <summary> Setting this to true will automatically purchase a new benefit on the expiration date time. </summary>
-        public bool? IsRenewed { get; set; }
+        public bool? Renew { get; }
 
         /// <summary> The type of the resource that is being reserved. </summary>
-        public BillingBenefitsReservedResourceType? ReservedResourceType { get; set; }
+        public ReservedResourceType? ReservedResourceType { get; }
 
         /// <summary> This is the date-time when the Reservation needs to be reviewed. </summary>
-        public DateTimeOffset? ReviewOn { get; set; }
+        public DateTimeOffset? ReviewOn { get; }
 
         /// <summary> Properties specific to each reserved resource type. Not required if not applicable. </summary>
-        internal ReservationOrderAliasResponsePropertiesReservedResourceProperties ReservedResourceProperties { get; set; }
+        internal ReservationOrderAliasResponsePropertiesReservedResourceProperties ReservedResourceProperties { get; }
 
         /// <summary> Turning this on will apply the reservation discount to other VMs in the same VM size group. </summary>
-        public BillingBenefitsInstanceFlexibility? ReservedResourceInstanceFlexibility
+        public InstanceFlexibility? ReservedResourceInstanceFlexibility
         {
             get
             {
                 return ReservedResourceProperties is null ? default : ReservedResourceProperties.InstanceFlexibility;
-            }
-            set
-            {
-                if (ReservedResourceProperties is null)
-                {
-                    ReservedResourceProperties = new ReservationOrderAliasResponsePropertiesReservedResourceProperties();
-                }
-                ReservedResourceProperties.InstanceFlexibility = value;
             }
         }
     }

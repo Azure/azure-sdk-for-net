@@ -21,12 +21,12 @@ namespace Azure.AI.Language.Text
         /// <param name="lastUpdatedOn"> last updated date and time. </param>
         /// <param name="status"> status. </param>
         /// <param name="tasks"> List of tasks. </param>
-        internal AnalyzeTextJobState(DateTimeOffset createdOn, DateTimeOffset lastUpdatedOn, TextActionState status, TextActions tasks)
+        internal AnalyzeTextJobState(DateTimeOffset createdOn, DateTimeOffset lastUpdatedOn, State status, Tasks tasks)
         {
             CreatedOn = createdOn;
             LastUpdatedOn = lastUpdatedOn;
             Status = status;
-            Errors = new ChangeTrackingList<AnalyzeTextError>();
+            Errors = new ChangeTrackingList<Error>();
             Tasks = tasks;
         }
 
@@ -42,7 +42,7 @@ namespace Azure.AI.Language.Text
         /// <param name="tasks"> List of tasks. </param>
         /// <param name="statistics"> if showStats=true was specified in the request this field will contain information about the request payload. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnalyzeTextJobState(string displayName, DateTimeOffset createdOn, DateTimeOffset? expiresOn, Guid jobId, DateTimeOffset lastUpdatedOn, TextActionState status, IList<AnalyzeTextError> errors, string nextLink, TextActions tasks, RequestStatistics statistics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnalyzeTextJobState(string displayName, DateTimeOffset createdOn, DateTimeOffset? expiresOn, Guid jobId, DateTimeOffset lastUpdatedOn, State status, IList<Error> errors, string nextLink, Tasks tasks, RequestStatistics statistics, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             CreatedOn = createdOn;
@@ -73,16 +73,16 @@ namespace Azure.AI.Language.Text
         public DateTimeOffset LastUpdatedOn { get; }
 
         /// <summary> status. </summary>
-        public TextActionState Status { get; }
+        public State Status { get; }
 
         /// <summary> errors. </summary>
-        public IList<AnalyzeTextError> Errors { get; }
+        public IList<Error> Errors { get; }
 
         /// <summary> next link. </summary>
         public string NextLink { get; }
 
         /// <summary> List of tasks. </summary>
-        public TextActions Tasks { get; }
+        public Tasks Tasks { get; }
 
         /// <summary> if showStats=true was specified in the request this field will contain information about the request payload. </summary>
         public RequestStatistics Statistics { get; }

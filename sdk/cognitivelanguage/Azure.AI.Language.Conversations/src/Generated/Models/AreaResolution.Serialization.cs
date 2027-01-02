@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> Represents the area entity resolution model. </summary>
-    public partial class AreaResolution : ResolutionBase, IJsonModel<AreaResolution>
+    public partial class AreaResolution : BaseResolution, IJsonModel<AreaResolution>
     {
         /// <summary> Initializes a new instance of <see cref="AreaResolution"/> for deserialization. </summary>
         internal AreaResolution()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BaseResolution PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AreaResolution>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -92,7 +92,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override ResolutionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BaseResolution JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<AreaResolution>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

@@ -74,11 +74,11 @@ namespace Azure.AI.Language.Text
                 throw new FormatException($"The model {nameof(TemporalSetMetadata)} does not support writing '{format}' format.");
             }
             base.JsonModelWriteCore(writer, options);
-            if (Optional.IsCollectionDefined(Dates))
+            if (Optional.IsCollectionDefined(DateValues))
             {
                 writer.WritePropertyName("dateValues"u8);
                 writer.WriteStartArray();
-                foreach (DateValue item in Dates)
+                foreach (DateValue item in DateValues)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -113,7 +113,7 @@ namespace Azure.AI.Language.Text
             }
             MetadataKind metadataKind = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            IList<DateValue> dates = default;
+            IList<DateValue> dateValues = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("metadataKind"u8))
@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Text
                     {
                         array.Add(DateValue.DeserializeDateValue(item, options));
                     }
-                    dates = array;
+                    dateValues = array;
                     continue;
                 }
                 if (options.Format != "W")
@@ -140,7 +140,7 @@ namespace Azure.AI.Language.Text
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new TemporalSetMetadata(metadataKind, additionalBinaryDataProperties, dates ?? new ChangeTrackingList<DateValue>());
+            return new TemporalSetMetadata(metadataKind, additionalBinaryDataProperties, dateValues ?? new ChangeTrackingList<DateValue>());
         }
     }
 }

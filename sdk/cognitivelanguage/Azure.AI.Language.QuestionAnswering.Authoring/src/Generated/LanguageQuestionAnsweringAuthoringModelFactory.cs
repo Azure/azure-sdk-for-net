@@ -32,10 +32,10 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="lastModifiedOn"> Represents the project last modified date-time. </param>
         /// <param name="lastDeployedOn"> Represents the project last deployment date-time. </param>
         /// <param name="configureSemanticRanking"> Represents if semantic ranking is configured. </param>
-        /// <returns> A new <see cref="Authoring.QuestionAnsweringProject"/> instance for mocking. </returns>
-        public static QuestionAnsweringProject QuestionAnsweringProject(string projectName = default, string description = default, string language = default, bool? multilingualResource = default, ProjectSettings settings = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? lastDeployedOn = default, bool? configureSemanticRanking = default)
+        /// <returns> A new <see cref="Authoring.QuestionAnsweringProjectMetadata"/> instance for mocking. </returns>
+        public static QuestionAnsweringProjectMetadata QuestionAnsweringProjectMetadata(string projectName = default, string description = default, string language = default, bool? multilingualResource = default, ProjectSettings settings = default, DateTimeOffset? createdOn = default, DateTimeOffset? lastModifiedOn = default, DateTimeOffset? lastDeployedOn = default, bool? configureSemanticRanking = default)
         {
-            return new QuestionAnsweringProject(
+            return new QuestionAnsweringProjectMetadata(
                 projectName,
                 description,
                 language,
@@ -107,7 +107,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="assets"> All assets for this project. </param>
         /// <param name="fileUri"> Import data File URI. </param>
         /// <returns> A new <see cref="Authoring.ImportJobOptions"/> instance for mocking. </returns>
-        public static ImportJobOptions ImportJobOptions(QuestionAnsweringProject metadata = default, QuestionAnsweringAuthoringAssets assets = default, Uri fileUri = default)
+        public static ImportJobOptions ImportJobOptions(QuestionAnsweringProjectMetadata metadata = default, QuestionAnsweringAuthoringAssets assets = default, Uri fileUri = default)
         {
             return new ImportJobOptions(metadata, assets, fileUri, additionalBinaryDataProperties: null);
         }

@@ -7,45 +7,34 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.CertificateRegistration.Models
 {
     /// <summary> ARM resource for a certificate order that is purchased through Azure. </summary>
-    public partial class AppServiceCertificateOrderPatch : ResourceData
+    public partial class AppServiceCertificateOrderPatch : ProxyOnlyResource
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
         /// <summary> Initializes a new instance of <see cref="AppServiceCertificateOrderPatch"/>. </summary>
         public AppServiceCertificateOrderPatch()
         {
         }
 
         /// <summary> Initializes a new instance of <see cref="AppServiceCertificateOrderPatch"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> AppServiceCertificateOrderPatchResource resource specific properties. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource Name. </param>
         /// <param name="kind"> Kind of resource. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AppServiceCertificateOrderPatch(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, AppServiceCertificateOrderPatchResourceProperties properties, string kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        /// <param name="properties"> AppServiceCertificateOrderPatchResource resource specific properties. </param>
+        internal AppServiceCertificateOrderPatch(string id, string name, string kind, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties, AppServiceCertificateOrderPatchResourceProperties properties) : base(id, name, kind, @type, additionalBinaryDataProperties)
         {
             Properties = properties;
-            Kind = kind;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> AppServiceCertificateOrderPatchResource resource specific properties. </summary>
         internal AppServiceCertificateOrderPatchResourceProperties Properties { get; set; }
 
-        /// <summary> Kind of resource. </summary>
-        public string Kind { get; set; }
-
         /// <summary> State of the Key Vault secret. </summary>
-        public IDictionary<string, AppServiceCertificateProperties> Certificates
+        public IDictionary<string, AppServiceCertificate> Certificates
         {
             get
             {
@@ -117,21 +106,12 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
             }
         }
 
-        /// <summary> Certificate product type. </summary>
-        public CertificateProductType? CertificateProductType
-        {
-            get
-            {
-                return Properties is null ? (CertificateProductType?)default : Properties.CertificateProductType;
-            }
-        }
-
         /// <summary> &lt;code&gt;true&lt;/code&gt; if the certificate should be automatically renewed when it expires; otherwise, &lt;code&gt;false&lt;/code&gt;. </summary>
-        public bool? IsAutoRenew
+        public bool? AutoRenew
         {
             get
             {
-                return Properties is null ? default : Properties.IsAutoRenew;
+                return Properties is null ? default : Properties.AutoRenew;
             }
             set
             {
@@ -139,12 +119,12 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
                 {
                     Properties = new AppServiceCertificateOrderPatchResourceProperties();
                 }
-                Properties.IsAutoRenew = value;
+                Properties.AutoRenew = value;
             }
         }
 
         /// <summary> Status of certificate order. </summary>
-        public CertificateRegistrationProvisioningState? ProvisioningState
+        public ProvisioningState? ProvisioningState
         {
             get
             {
@@ -162,7 +142,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Signed certificate. </summary>
-        public AppServiceCertificateDetails SignedCertificate
+        public CertificateDetails SignedCertificate
         {
             get
             {
@@ -188,7 +168,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Intermediate certificate. </summary>
-        public AppServiceCertificateDetails Intermediate
+        public CertificateDetails Intermediate
         {
             get
             {
@@ -197,7 +177,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Root certificate. </summary>
-        public AppServiceCertificateDetails Root
+        public CertificateDetails Root
         {
             get
             {
@@ -215,11 +195,11 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Certificate last issuance time. </summary>
-        public DateTimeOffset? LastCertificateIssuedOn
+        public DateTimeOffset? LastCertificateIssuanceOn
         {
             get
             {
-                return Properties is null ? default : Properties.LastCertificateIssuedOn;
+                return Properties is null ? default : Properties.LastCertificateIssuanceOn;
             }
         }
 
@@ -242,7 +222,7 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Reasons why App Service Certificate is not renewable at the current moment. </summary>
-        public IReadOnlyList<AppServiceCertificateNotRenewableReason> AppServiceCertificateNotRenewableReasons
+        public IReadOnlyList<ResourceNotRenewableReason> AppServiceCertificateNotRenewableReasons
         {
             get
             {
@@ -255,11 +235,11 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Time stamp when the certificate would be auto renewed next. </summary>
-        public DateTimeOffset? NextAutoRenewOn
+        public DateTimeOffset? NextAutoRenewalOn
         {
             get
             {
-                return Properties is null ? default : Properties.NextAutoRenewOn;
+                return Properties is null ? default : Properties.NextAutoRenewalOn;
             }
         }
 

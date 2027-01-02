@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="balanceVersion"> Points to BalanceVersion document that indicates the remaining commitment balance when the credit was created. </param>
         /// <param name="systemId"> This is an identifier of the shortfall which will not change for its lifetime. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal Shortfall(string productCode, BillingBenefitsCommitment charge, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ResourceIdentifier resourceId, float? balanceVersion, string systemId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal Shortfall(string productCode, Commitment charge, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ResourceIdentifier resourceId, float? balanceVersion, string systemId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProductCode = productCode;
             Charge = charge;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public string ProductCode { get; set; }
 
         /// <summary> Shortfall amount with grain. </summary>
-        public BillingBenefitsCommitment Charge { get; set; }
+        public Commitment Charge { get; set; }
 
         /// <summary> Start DateTime. </summary>
         public DateTimeOffset? StartsOn { get; set; }

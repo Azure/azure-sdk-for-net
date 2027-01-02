@@ -57,26 +57,6 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
         }
 
-        /// <summary> Represents type of the object being operated on. Possible values are primary or contributor. </summary>
-        public MaccEntityType? MaccEntityType
-        {
-            get
-            {
-                return Properties is null ? (MaccEntityType?)default : Properties.MaccEntityType;
-            }
-            set
-            {
-                if (value.HasValue)
-                {
-                    if (Properties is null)
-                    {
-                        Properties = new MaccModelProperties();
-                    }
-                    Properties.MaccEntityType = value.Value;
-                }
-            }
-        }
-
         /// <summary> Display name. </summary>
         public string DisplayName
         {
@@ -129,7 +109,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Commitment towards the benefit. </summary>
-        public BillingBenefitsCommitment Commitment
+        public Commitment Commitment
         {
             get
             {
@@ -278,11 +258,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Setting this to true means multi-entity. </summary>
-        public bool? IsAllowContributors
+        public bool? AllowContributors
         {
             get
             {
-                return Properties is null ? default : Properties.IsAllowContributors;
+                return Properties is null ? default : Properties.AllowContributors;
             }
             set
             {
@@ -290,7 +270,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 {
                     Properties = new MaccModelProperties();
                 }
-                Properties.IsAllowContributors = value;
+                Properties.AllowContributors = value;
             }
         }
 

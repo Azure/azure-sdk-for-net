@@ -18,21 +18,21 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Initializes a new instance of <see cref="ConversationIntent"/>. </summary>
         /// <param name="category"> A predicted class. </param>
-        /// <param name="confidence"> The confidence score of the class from 0.0 to 1.0. </param>
-        internal ConversationIntent(string category, float confidence)
+        /// <param name="confidenceScore"> The confidence score of the class from 0.0 to 1.0. </param>
+        internal ConversationIntent(string category, float confidenceScore)
         {
             Category = category;
-            Confidence = confidence;
+            ConfidenceScore = confidenceScore;
         }
 
         /// <summary> Initializes a new instance of <see cref="ConversationIntent"/>. </summary>
         /// <param name="category"> A predicted class. </param>
-        /// <param name="confidence"> The confidence score of the class from 0.0 to 1.0. </param>
+        /// <param name="confidenceScore"> The confidence score of the class from 0.0 to 1.0. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConversationIntent(string category, float confidence, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConversationIntent(string category, float confidenceScore, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Category = category;
-            Confidence = confidence;
+            ConfidenceScore = confidenceScore;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -40,6 +40,6 @@ namespace Azure.AI.Language.Conversations.Models
         public string Category { get; }
 
         /// <summary> The confidence score of the class from 0.0 to 1.0. </summary>
-        public float Confidence { get; }
+        public float ConfidenceScore { get; }
     }
 }

@@ -80,15 +80,15 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             }
             writer.WritePropertyName("enable"u8);
             writer.WriteBooleanValue(Enable);
-            if (Optional.IsDefined(ConfidenceThreshold))
+            if (Optional.IsDefined(ConfidenceScoreThreshold))
             {
                 writer.WritePropertyName("confidenceScoreThreshold"u8);
-                writer.WriteNumberValue(ConfidenceThreshold.Value);
+                writer.WriteNumberValue(ConfidenceScoreThreshold.Value);
             }
-            if (Optional.IsDefined(Size))
+            if (Optional.IsDefined(TopAnswersWithSpan))
             {
                 writer.WritePropertyName("topAnswersWithSpan"u8);
-                writer.WriteNumberValue(Size.Value);
+                writer.WriteNumberValue(TopAnswersWithSpan.Value);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -133,8 +133,8 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                 return null;
             }
             bool enable = default;
-            double? confidenceThreshold = default;
-            int? size = default;
+            double? confidenceScoreThreshold = default;
+            int? topAnswersWithSpan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,7 +149,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    confidenceThreshold = prop.Value.GetDouble();
+                    confidenceScoreThreshold = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("topAnswersWithSpan"u8))
@@ -158,7 +158,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     {
                         continue;
                     }
-                    size = prop.Value.GetInt32();
+                    topAnswersWithSpan = prop.Value.GetInt32();
                     continue;
                 }
                 if (options.Format != "W")
@@ -166,7 +166,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ShortAnswerOptions(enable, confidenceThreshold, size, additionalBinaryDataProperties);
+            return new ShortAnswerOptions(enable, confidenceScoreThreshold, topAnswersWithSpan, additionalBinaryDataProperties);
         }
     }
 }

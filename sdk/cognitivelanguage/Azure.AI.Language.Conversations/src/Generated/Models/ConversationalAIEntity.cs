@@ -32,8 +32,8 @@ namespace Azure.AI.Language.Conversations.Models
             Offset = offset;
             Length = length;
             ConversationItemId = conversationItemId;
-            Resolutions = new ChangeTrackingList<ResolutionBase>();
-            ExtraInformation = new ChangeTrackingList<ConversationEntityExtraInformation>();
+            Resolutions = new ChangeTrackingList<BaseResolution>();
+            ExtraInformation = new ChangeTrackingList<BaseExtraInformation>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ConversationalAIEntity"/>. </summary>
@@ -47,7 +47,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="resolutions"> Entity resolution details, if available. </param>
         /// <param name="extraInformation"> Additional entity metadata. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConversationalAIEntity(string name, string text, float confidenceScore, int offset, int length, string conversationItemId, int? conversationItemIndex, IList<ResolutionBase> resolutions, IList<ConversationEntityExtraInformation> extraInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConversationalAIEntity(string name, string text, float confidenceScore, int offset, int length, string conversationItemId, int? conversationItemIndex, IList<BaseResolution> resolutions, IList<BaseExtraInformation> extraInformation, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Text = text;
@@ -83,9 +83,9 @@ namespace Azure.AI.Language.Conversations.Models
         public int? ConversationItemIndex { get; }
 
         /// <summary> Entity resolution details, if available. </summary>
-        public IList<ResolutionBase> Resolutions { get; }
+        public IList<BaseResolution> Resolutions { get; }
 
         /// <summary> Additional entity metadata. </summary>
-        public IList<ConversationEntityExtraInformation> ExtraInformation { get; }
+        public IList<BaseExtraInformation> ExtraInformation { get; }
     }
 }

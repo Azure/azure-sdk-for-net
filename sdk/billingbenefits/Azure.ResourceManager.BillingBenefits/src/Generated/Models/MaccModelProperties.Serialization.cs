@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WriteStringValue(Status.Value.ToString());
             }
             writer.WritePropertyName("entityType"u8);
-            writer.WriteStringValue(MaccEntityType.ToString());
+            writer.WriteStringValue(EntityType.ToString());
             if (Optional.IsDefined(DisplayName))
             {
                 writer.WritePropertyName("displayName"u8);
@@ -157,10 +157,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("resourceId"u8);
                 writer.WriteStringValue(ResourceId);
             }
-            if (Optional.IsDefined(IsAllowContributors))
+            if (Optional.IsDefined(AllowContributors))
             {
                 writer.WritePropertyName("allowContributors"u8);
-                writer.WriteBooleanValue(IsAllowContributors.Value);
+                writer.WriteBooleanValue(AllowContributors.Value);
             }
             if (Optional.IsDefined(PrimaryResourceId))
             {
@@ -216,11 +216,11 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             }
             string provisioningState = default;
             MaccStatus? status = default;
-            MaccEntityType maccEntityType = default;
+            MaccEntityType entityType = default;
             string displayName = default;
             string productCode = default;
             ResourceIdentifier billingAccountResourceId = default;
-            BillingBenefitsCommitment commitment = default;
+            Commitment commitment = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             string systemId = default;
@@ -229,7 +229,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             Shortfall shortfall = default;
             IList<MaccMilestone> milestones = default;
             ResourceIdentifier resourceId = default;
-            bool? isAllowContributors = default;
+            bool? allowContributors = default;
             ResourceIdentifier primaryResourceId = default;
             ResourceIdentifier primaryBillingAccountResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 }
                 if (prop.NameEquals("entityType"u8))
                 {
-                    maccEntityType = new MaccEntityType(prop.Value.GetString());
+                    entityType = new MaccEntityType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))
@@ -279,7 +279,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    commitment = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    commitment = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startAt"u8))
@@ -361,7 +361,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    isAllowContributors = prop.Value.GetBoolean();
+                    allowContributors = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("primaryResourceId"u8))
@@ -390,7 +390,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             return new MaccModelProperties(
                 provisioningState,
                 status,
-                maccEntityType,
+                entityType,
                 displayName,
                 productCode,
                 billingAccountResourceId,
@@ -403,7 +403,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 shortfall,
                 milestones ?? new ChangeTrackingList<MaccMilestone>(),
                 resourceId,
-                isAllowContributors,
+                allowContributors,
                 primaryResourceId,
                 primaryBillingAccountResourceId,
                 additionalBinaryDataProperties);

@@ -143,7 +143,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 return null;
             }
-            ConversationAuthoringProjectKind projectKind = default;
+            ProjectKind projectKind = default;
             string storageInputContainerName = default;
             bool? allowOverwrite = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -151,7 +151,7 @@ namespace Azure.AI.Language.Conversations.Authoring
             {
                 if (prop.NameEquals("projectKind"u8))
                 {
-                    projectKind = new ConversationAuthoringProjectKind(prop.Value.GetString());
+                    projectKind = new ProjectKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("storageInputContainerName"u8))

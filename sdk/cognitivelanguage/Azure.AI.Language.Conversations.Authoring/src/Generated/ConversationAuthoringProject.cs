@@ -105,7 +105,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation AssignProjectResources(WaitUntil waitUntil, string projectName, ConversationAuthoringAssignDeploymentResourcesDetails details, CancellationToken cancellationToken = default)
+        public virtual Operation AssignProjectResources(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringProjectResourceAssignments details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -120,7 +120,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation> AssignProjectResourcesAsync(WaitUntil waitUntil, string projectName, ConversationAuthoringAssignDeploymentResourcesDetails details, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation> AssignProjectResourcesAsync(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringProjectResourceAssignments details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -189,7 +189,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation UnassignProjectResources(WaitUntil waitUntil, string projectName, ConversationAuthoringDeleteDeploymentDetails details, CancellationToken cancellationToken = default)
+        public virtual Operation UnassignProjectResources(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringProjectAzureResourceIds details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -204,7 +204,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation> UnassignProjectResourcesAsync(WaitUntil waitUntil, string projectName, ConversationAuthoringDeleteDeploymentDetails details, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation> UnassignProjectResourcesAsync(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringProjectAzureResourceIds details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -287,13 +287,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringDeploymentResourcesState> GetAssignProjectResourcesStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringProjectResourcesJobState> GetAssignProjectResourcesStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetAssignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectResourcesJobState)result, result);
         }
 
         /// <summary> Gets the status of an existing assign project resources job. </summary>
@@ -303,13 +303,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringDeploymentResourcesState>> GetAssignProjectResourcesStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringProjectResourcesJobState>> GetAssignProjectResourcesStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetAssignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectResourcesJobState)result, result);
         }
 
         /// <summary>
@@ -387,13 +387,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringDeploymentResourcesState> GetUnassignProjectResourcesStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringProjectResourcesJobState> GetUnassignProjectResourcesStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetUnassignProjectResourcesStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectResourcesJobState)result, result);
         }
 
         /// <summary> Gets the status of an existing unassign project resources job. </summary>
@@ -403,13 +403,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringDeploymentResourcesState>> GetUnassignProjectResourcesStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringProjectResourcesJobState>> GetUnassignProjectResourcesStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetUnassignProjectResourcesStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringDeploymentResourcesState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectResourcesJobState)result, result);
         }
 
         /// <summary> Swaps two existing deployments with each other. </summary>
@@ -473,7 +473,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation SwapDeployments(WaitUntil waitUntil, string projectName, ConversationAuthoringSwapDeploymentsDetails details, CancellationToken cancellationToken = default)
+        public virtual Operation SwapDeployments(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringSwapDeploymentsOptions details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -488,7 +488,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation> SwapDeploymentsAsync(WaitUntil waitUntil, string projectName, ConversationAuthoringSwapDeploymentsDetails details, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation> SwapDeploymentsAsync(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringSwapDeploymentsOptions details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -571,13 +571,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringSwapDeploymentsState> GetSwapDeploymentsStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringSwapDeploymentsJobState> GetSwapDeploymentsStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetSwapDeploymentsStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringSwapDeploymentsState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringSwapDeploymentsJobState)result, result);
         }
 
         /// <summary> Gets the status of an existing swap deployment job. </summary>
@@ -587,13 +587,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringSwapDeploymentsState>> GetSwapDeploymentsStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringSwapDeploymentsJobState>> GetSwapDeploymentsStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetSwapDeploymentsStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringSwapDeploymentsState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringSwapDeploymentsJobState)result, result);
         }
 
         /// <summary>
@@ -666,12 +666,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringProjectMetadata> GetProject(string projectName, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringProjectMetadata> GetProject(string projectName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = GetProject(projectName, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectMetadata)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectMetadata)result, result);
         }
 
         /// <summary> Gets the details of a project. </summary>
@@ -680,12 +680,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringProjectMetadata>> GetProjectAsync(string projectName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringProjectMetadata>> GetProjectAsync(string projectName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             Response result = await GetProjectAsync(projectName, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectMetadata)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectMetadata)result, result);
         }
 
         /// <summary>
@@ -902,12 +902,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringProjectDeletionState> GetProjectDeletionStatus(string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringProjectDeletionJobState> GetProjectDeletionStatus(string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetProjectDeletionStatus(jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringProjectDeletionState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectDeletionJobState)result, result);
         }
 
         /// <summary> Gets the status for a project deletion job. </summary>
@@ -916,12 +916,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringProjectDeletionState>> GetProjectDeletionStatusAsync(string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringProjectDeletionJobState>> GetProjectDeletionStatusAsync(string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetProjectDeletionStatusAsync(jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringProjectDeletionState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringProjectDeletionJobState)result, result);
         }
 
         /// <summary> Triggers a job to export a project's data. </summary>
@@ -992,7 +992,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation Export(WaitUntil waitUntil, string projectName, StringIndexType stringIndexType, ConversationAuthoringExportedProjectFormat? exportedProjectFormat = default, string assetKind = default, string trainedModelLabel = default, CancellationToken cancellationToken = default)
+        public virtual Operation Export(WaitUntil waitUntil, string projectName, StringIndexType stringIndexType, ExportedProjectFormat? exportedProjectFormat = default, string assetKind = default, string trainedModelLabel = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
@@ -1009,7 +1009,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation> ExportAsync(WaitUntil waitUntil, string projectName, StringIndexType stringIndexType, ConversationAuthoringExportedProjectFormat? exportedProjectFormat = default, string assetKind = default, string trainedModelLabel = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation> ExportAsync(WaitUntil waitUntil, string projectName, StringIndexType stringIndexType, ExportedProjectFormat? exportedProjectFormat = default, string assetKind = default, string trainedModelLabel = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
@@ -1080,7 +1080,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="exportedProject"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation Import(WaitUntil waitUntil, string projectName, ConversationAuthoringExportedProject exportedProject, ConversationAuthoringExportedProjectFormat? exportedProjectFormat = default, CancellationToken cancellationToken = default)
+        public virtual Operation Import(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringExportedProject exportedProject, ExportedProjectFormat? exportedProjectFormat = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(exportedProject, nameof(exportedProject));
@@ -1096,7 +1096,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="exportedProject"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation> ImportAsync(WaitUntil waitUntil, string projectName, ConversationAuthoringExportedProject exportedProject, ConversationAuthoringExportedProjectFormat? exportedProjectFormat = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation> ImportAsync(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringExportedProject exportedProject, ExportedProjectFormat? exportedProjectFormat = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(exportedProject, nameof(exportedProject));
@@ -1179,13 +1179,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringExportProjectState> GetExportStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringExportProjectJobState> GetExportStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetExportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringExportProjectState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringExportProjectJobState)result, result);
         }
 
         /// <summary> Gets the status of an export job. Once job completes, returns the project metadata, and assets. </summary>
@@ -1195,13 +1195,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringExportProjectState>> GetExportStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringExportProjectJobState>> GetExportStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetExportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringExportProjectState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringExportProjectJobState)result, result);
         }
 
         /// <summary>
@@ -1279,13 +1279,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringImportProjectState> GetImportStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringImportProjectJobState> GetImportStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetImportStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringImportProjectState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringImportProjectJobState)result, result);
         }
 
         /// <summary> Gets the status for an import. </summary>
@@ -1295,13 +1295,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringImportProjectState>> GetImportStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringImportProjectJobState>> GetImportStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetImportStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringImportProjectState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringImportProjectJobState)result, result);
         }
 
         /// <summary>
@@ -1319,16 +1319,16 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual Response AuthorizeProjectCopy(string projectName, RequestContent content, RequestContext context = null)
+        public virtual Response CopyProjectAuthorization(string projectName, RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConversationAuthoringProject.AuthorizeProjectCopy");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConversationAuthoringProject.CopyProjectAuthorization");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeProjectCopyRequest(projectName, content, context);
+                using HttpMessage message = CreateCopyProjectAuthorizationRequest(projectName, content, context);
                 return Pipeline.ProcessMessage(message, context);
             }
             catch (Exception e)
@@ -1353,16 +1353,16 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
         /// <returns> The response returned from the service. </returns>
-        public virtual async Task<Response> AuthorizeProjectCopyAsync(string projectName, RequestContent content, RequestContext context = null)
+        public virtual async Task<Response> CopyProjectAuthorizationAsync(string projectName, RequestContent content, RequestContext context = null)
         {
-            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConversationAuthoringProject.AuthorizeProjectCopy");
+            using DiagnosticScope scope = ClientDiagnostics.CreateScope("ConversationAuthoringProject.CopyProjectAuthorization");
             scope.Start();
             try
             {
                 Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
                 Argument.AssertNotNull(content, nameof(content));
 
-                using HttpMessage message = CreateAuthorizeProjectCopyRequest(projectName, content, context);
+                using HttpMessage message = CreateCopyProjectAuthorizationRequest(projectName, content, context);
                 return await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
             }
             catch (Exception e)
@@ -1381,13 +1381,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringCopyProjectDetails> AuthorizeProjectCopy(string projectName, ConversationAuthoringProjectKind projectKind, string storageInputContainerName = default, bool? allowOverwrite = default, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringCopiedProjectOptions> CopyProjectAuthorization(string projectName, ProjectKind projectKind, string storageInputContainerName = default, bool? allowOverwrite = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CopyProjectAuthorizationContent spreadModel = new CopyProjectAuthorizationContent(projectKind, storageInputContainerName, allowOverwrite, default);
-            Response result = AuthorizeProjectCopy(projectName, spreadModel, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringCopyProjectDetails)result, result);
+            Response result = CopyProjectAuthorization(projectName, spreadModel, cancellationToken.ToRequestContext());
+            return Response.FromValue((AnalyzeConversationAuthoringCopiedProjectOptions)result, result);
         }
 
         /// <summary> Generates a copy project operation authorization to the current target Azure resource. </summary>
@@ -1399,13 +1399,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringCopyProjectDetails>> AuthorizeProjectCopyAsync(string projectName, ConversationAuthoringProjectKind projectKind, string storageInputContainerName = default, bool? allowOverwrite = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringCopiedProjectOptions>> CopyProjectAuthorizationAsync(string projectName, ProjectKind projectKind, string storageInputContainerName = default, bool? allowOverwrite = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
             CopyProjectAuthorizationContent spreadModel = new CopyProjectAuthorizationContent(projectKind, storageInputContainerName, allowOverwrite, default);
-            Response result = await AuthorizeProjectCopyAsync(projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringCopyProjectDetails)result, result);
+            Response result = await CopyProjectAuthorizationAsync(projectName, spreadModel, cancellationToken.ToRequestContext()).ConfigureAwait(false);
+            return Response.FromValue((AnalyzeConversationAuthoringCopiedProjectOptions)result, result);
         }
 
         /// <summary> Copies an existing project to another Azure resource. </summary>
@@ -1469,7 +1469,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation CopyProject(WaitUntil waitUntil, string projectName, ConversationAuthoringCopyProjectDetails details, CancellationToken cancellationToken = default)
+        public virtual Operation CopyProject(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringCopiedProjectOptions details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -1484,7 +1484,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation> CopyProjectAsync(WaitUntil waitUntil, string projectName, ConversationAuthoringCopyProjectDetails details, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation> CopyProjectAsync(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringCopiedProjectOptions details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
@@ -1567,13 +1567,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringCopyProjectState> GetCopyProjectStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringCopiedProjectJobState> GetCopyProjectStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetCopyProjectStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringCopyProjectState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringCopiedProjectJobState)result, result);
         }
 
         /// <summary> Gets the status of an existing copy project job. </summary>
@@ -1583,13 +1583,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringCopyProjectState>> GetCopyProjectStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringCopiedProjectJobState>> GetCopyProjectStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetCopyProjectStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringCopyProjectState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringCopiedProjectJobState)result, result);
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -1653,12 +1653,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation<ConversationAuthoringTrainingJobResult> Train(WaitUntil waitUntil, string projectName, ConversationAuthoringTrainingJobDetails details, CancellationToken cancellationToken = default)
+        public virtual Operation<AnalyzeConversationAuthoringTrainingJobResult> Train(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringTrainingJobOptions details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(Train(waitUntil, projectName, details, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(Train(waitUntil, projectName, details, cancellationToken.ToRequestContext()), response => AnalyzeConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
         }
 
         /// <summary> Triggers a training job for a project. </summary>
@@ -1668,12 +1668,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="details"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation<ConversationAuthoringTrainingJobResult>> TrainAsync(WaitUntil waitUntil, string projectName, ConversationAuthoringTrainingJobDetails details, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation<AnalyzeConversationAuthoringTrainingJobResult>> TrainAsync(WaitUntil waitUntil, string projectName, AnalyzeConversationAuthoringTrainingJobOptions details, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNull(details, nameof(details));
 
-            return ProtocolOperationHelpers.Convert(await TrainAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
+            return ProtocolOperationHelpers.Convert(await TrainAsync(waitUntil, projectName, details, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => AnalyzeConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.Train");
         }
 
         /// <summary>
@@ -1751,13 +1751,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual Response<ConversationAuthoringTrainingState> GetTrainingStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Response<AnalyzeConversationAuthoringTrainingJobState> GetTrainingStatus(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = GetTrainingStatus(projectName, jobId, cancellationToken.ToRequestContext());
-            return Response.FromValue((ConversationAuthoringTrainingState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringTrainingJobState)result, result);
         }
 
         /// <summary> Gets the status for a training job. </summary>
@@ -1767,13 +1767,13 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
         /// <exception cref="RequestFailedException"> Service returned a non-success status code. </exception>
-        public virtual async Task<Response<ConversationAuthoringTrainingState>> GetTrainingStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AnalyzeConversationAuthoringTrainingJobState>> GetTrainingStatusAsync(string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
             Response result = await GetTrainingStatusAsync(projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false);
-            return Response.FromValue((ConversationAuthoringTrainingState)result, result);
+            return Response.FromValue((AnalyzeConversationAuthoringTrainingJobState)result, result);
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -1837,12 +1837,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Operation<ConversationAuthoringTrainingJobResult> CancelTrainingJob(WaitUntil waitUntil, string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual Operation<AnalyzeConversationAuthoringTrainingJobResult> CancelTrainingJob(WaitUntil waitUntil, string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return ProtocolOperationHelpers.Convert(CancelTrainingJob(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(CancelTrainingJob(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()), response => AnalyzeConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
         }
 
         /// <summary> Triggers a cancellation for a running training job. </summary>
@@ -1852,12 +1852,12 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="cancellationToken"> The cancellation token that can be used to cancel the operation. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> or <paramref name="jobId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> or <paramref name="jobId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Operation<ConversationAuthoringTrainingJobResult>> CancelTrainingJobAsync(WaitUntil waitUntil, string projectName, string jobId, CancellationToken cancellationToken = default)
+        public virtual async Task<Operation<AnalyzeConversationAuthoringTrainingJobResult>> CancelTrainingJobAsync(WaitUntil waitUntil, string projectName, string jobId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
             Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));
 
-            return ProtocolOperationHelpers.Convert(await CancelTrainingJobAsync(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => ConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
+            return ProtocolOperationHelpers.Convert(await CancelTrainingJobAsync(waitUntil, projectName, jobId, cancellationToken.ToRequestContext()).ConfigureAwait(false), response => AnalyzeConversationAuthoringTrainingJobResult.FromLroResponse(response), ClientDiagnostics, "ConversationAuthoringProject.CancelTrainingJob");
         }
     }
 }

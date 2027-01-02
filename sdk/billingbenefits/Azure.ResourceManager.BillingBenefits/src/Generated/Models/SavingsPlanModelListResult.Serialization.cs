@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (BillingBenefitsSavingsPlanData item in Value)
+                foreach (SavingsPlanModelData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            IReadOnlyList<BillingBenefitsSavingsPlanData> value = default;
+            IReadOnlyList<SavingsPlanModelData> value = default;
             string nextLink = default;
             IReadOnlyList<SavingsPlanSummary> additionalProperties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -161,10 +161,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    List<BillingBenefitsSavingsPlanData> array = new List<BillingBenefitsSavingsPlanData>();
+                    List<SavingsPlanModelData> array = new List<SavingsPlanModelData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(BillingBenefitsSavingsPlanData.DeserializeBillingBenefitsSavingsPlanData(item, options));
+                        array.Add(SavingsPlanModelData.DeserializeSavingsPlanModelData(item, options));
                     }
                     value = array;
                     continue;
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new SavingsPlanModelListResult(value ?? new ChangeTrackingList<BillingBenefitsSavingsPlanData>(), nextLink, additionalProperties ?? new ChangeTrackingList<SavingsPlanSummary>(), additionalBinaryDataProperties);
+            return new SavingsPlanModelListResult(value ?? new ChangeTrackingList<SavingsPlanModelData>(), nextLink, additionalProperties ?? new ChangeTrackingList<SavingsPlanSummary>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -22,18 +22,18 @@ namespace Azure.ResourceManager.CertificateRegistration.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="SiteSealContent"/>. </summary>
-        /// <param name="isLightTheme"> If &lt;code&gt;true&lt;/code&gt; use the light color theme for site seal; otherwise, use the default color theme. </param>
+        /// <param name="lightTheme"> If &lt;code&gt;true&lt;/code&gt; use the light color theme for site seal; otherwise, use the default color theme. </param>
         /// <param name="locale"> Locale of site seal. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SiteSealContent(bool? isLightTheme, string locale, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SiteSealContent(bool? lightTheme, string locale, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsLightTheme = isLightTheme;
+            LightTheme = lightTheme;
             Locale = locale;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> If &lt;code&gt;true&lt;/code&gt; use the light color theme for site seal; otherwise, use the default color theme. </summary>
-        public bool? IsLightTheme { get; set; }
+        public bool? LightTheme { get; set; }
 
         /// <summary> Locale of site seal. </summary>
         public string Locale { get; set; }

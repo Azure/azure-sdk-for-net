@@ -12,7 +12,6 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.BillingBenefits;
-using Azure.ResourceManager.BillingBenefits.Models;
 
 namespace Azure.ResourceManager.BillingBenefits.Mocking
 {
@@ -126,36 +125,36 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             return new MaccResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="BillingBenefitsSavingsPlanOrderAliasResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SavingsPlanOrderAliasModelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanOrderAliasResource"/> object. </returns>
-        public virtual BillingBenefitsSavingsPlanOrderAliasResource GetBillingBenefitsSavingsPlanOrderAliasResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SavingsPlanOrderAliasModelResource"/> object. </returns>
+        public virtual SavingsPlanOrderAliasModelResource GetSavingsPlanOrderAliasModelResource(ResourceIdentifier id)
         {
-            return new BillingBenefitsSavingsPlanOrderAliasResource(Client, id);
+            return new SavingsPlanOrderAliasModelResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="BillingBenefitsSavingsPlanOrderResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SavingsPlanOrderModelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanOrderResource"/> object. </returns>
-        public virtual BillingBenefitsSavingsPlanOrderResource GetBillingBenefitsSavingsPlanOrderResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SavingsPlanOrderModelResource"/> object. </returns>
+        public virtual SavingsPlanOrderModelResource GetSavingsPlanOrderModelResource(ResourceIdentifier id)
         {
-            return new BillingBenefitsSavingsPlanOrderResource(Client, id);
+            return new SavingsPlanOrderModelResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="BillingBenefitsSavingsPlanResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SavingsPlanModelResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="BillingBenefitsSavingsPlanResource"/> object. </returns>
-        public virtual BillingBenefitsSavingsPlanResource GetBillingBenefitsSavingsPlanResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SavingsPlanModelResource"/> object. </returns>
+        public virtual SavingsPlanModelResource GetSavingsPlanModelResource(ResourceIdentifier id)
         {
-            return new BillingBenefitsSavingsPlanResource(Client, id);
+            return new SavingsPlanModelResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="BillingBenefitsReservationOrderAliasResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ReservationOrderAliasResponseResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="BillingBenefitsReservationOrderAliasResource"/> object. </returns>
-        public virtual BillingBenefitsReservationOrderAliasResource GetBillingBenefitsReservationOrderAliasResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ReservationOrderAliasResponseResource"/> object. </returns>
+        public virtual ReservationOrderAliasResponseResource GetReservationOrderAliasResponseResource(ResourceIdentifier id)
         {
-            return new BillingBenefitsReservationOrderAliasResource(Client, id);
+            return new ReservationOrderAliasResponseResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DiscountResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -203,7 +202,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="DiscountResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DiscountResource> GetDiscountByScopeAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<DiscountResource> ScopeListAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -211,7 +210,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DiscountData, DiscountResource>(new Discounts.GetDiscountByScopeAsyncCollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetDiscountByScope"), data => new DiscountResource(Client, data));
+            return new AsyncPageableWrapper<DiscountData, DiscountResource>(new Discounts.ScopeListAsyncCollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.ScopeList"), data => new DiscountResource(Client, data));
         }
 
         /// <summary>
@@ -235,7 +234,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="DiscountResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DiscountResource> GetDiscountByScope(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual Pageable<DiscountResource> ScopeList(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -243,7 +242,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DiscountData, DiscountResource>(new Discounts.GetDiscountByScopeCollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetDiscountByScope"), data => new DiscountResource(Client, data));
+            return new PageableWrapper<DiscountData, DiscountResource>(new Discounts.ScopeListCollectionResultOfT(DiscountsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.ScopeList"), data => new DiscountResource(Client, data));
         }
 
         /// <summary>
@@ -311,15 +310,15 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         }
 
         /// <summary>
-        /// List applicable credits for the provided scope. Currently supported scopes: BillingAccountResourceId
+        /// List conditional credits that are applicable for a given scope. Currently supported scopes: billing accounts
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /{scope}/providers/Microsoft.BillingBenefits/applicableCredits. </description>
+        /// <description> /{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> CreditsOperationGroup_ListApplicable. </description>
+        /// <description> ConditionalCreditsOperationGroup_ScopeList. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -330,8 +329,8 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="CreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CreditResource> GetApplicableCreditsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ConditionalCreditResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ConditionalCreditResource> ScopeListAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -339,39 +338,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<CreditData, CreditResource>(new Credits.GetApplicableCreditsAsyncCollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
-        }
-
-        /// <summary>
-        /// List applicable credits for the provided scope. Currently supported scopes: BillingAccountResourceId
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /{scope}/providers/Microsoft.BillingBenefits/applicableCredits. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> CreditsOperationGroup_ListApplicable. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="CreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CreditResource> GetApplicableCredits(ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(scope, nameof(scope));
-
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<CreditData, CreditResource>(new Credits.GetApplicableCreditsCollectionResultOfT(CreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetApplicableCredits"), data => new CreditResource(Client, data));
+            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.ScopeListAsyncCollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.ScopeList"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -395,7 +362,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="ConditionalCreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ConditionalCreditResource> GetConditionalCreditByScopeAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual Pageable<ConditionalCreditResource> ScopeList(ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -403,39 +370,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetConditionalCreditByScopeAsyncCollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetConditionalCreditByScope"), data => new ConditionalCreditResource(Client, data));
-        }
-
-        /// <summary>
-        /// List conditional credits that are applicable for a given scope. Currently supported scopes: billing accounts
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ConditionalCreditsOperationGroup_ScopeList. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="ConditionalCreditResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ConditionalCreditResource> GetConditionalCreditByScope(ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(scope, nameof(scope));
-
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.GetConditionalCreditByScopeCollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.GetConditionalCreditByScope"), data => new ConditionalCreditResource(Client, data));
+            return new PageableWrapper<ConditionalCreditData, ConditionalCreditResource>(new ConditionalCredits.ScopeListCollectionResultOfT(ConditionalCreditsRestClient, scope.ToString(), context, "MockableBillingBenefitsArmClient.ScopeList"), data => new ConditionalCreditResource(Client, data));
         }
 
         /// <summary>
@@ -500,70 +435,6 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
                 CancellationToken = cancellationToken
             };
             return new PageableWrapper<ConditionalCreditContributorData, ConditionalCreditContributorResource>(new ConditionalCreditContributors.GetFromApplicableConditionalCreditCollectionResultOfT(ConditionalCreditContributorsRestClient, scope.Parent.Name, scope.Name, context, "MockableBillingBenefitsArmClient.GetFromApplicableConditionalCredit"), data => new ConditionalCreditContributorResource(Client, data));
-        }
-
-        /// <summary>
-        /// List maccs that are applicable for a given billing account.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ApplicableMaccsOperationGroup_List. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="ApplicableMacc"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<ApplicableMacc> GetApplicableMaccsAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(scope, nameof(scope));
-
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new ApplicableMaccs.GetApplicableMaccsAsyncCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
-        }
-
-        /// <summary>
-        /// List maccs that are applicable for a given billing account.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ApplicableMaccsOperationGroup_List. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="ApplicableMacc"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<ApplicableMacc> GetApplicableMaccs(ResourceIdentifier scope, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(scope, nameof(scope));
-
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new ApplicableMaccs.GetApplicableMaccsCollectionResultOfT(ApplicableMaccsRestClient, scope.Name, context, "MockableBillingBenefitsArmClient.GetApplicableMaccs");
         }
     }
 }

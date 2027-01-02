@@ -24,16 +24,16 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="RedactedTranscriptContent"/>. </summary>
-        /// <param name="inverseTextNormalized"> Redacted output for input in inverse-text-normalized format. </param>
-        /// <param name="maskedInverseTextNormalized"> Redacted output for input in masked inverse-text-normalized format. </param>
+        /// <param name="itn"> Redacted output for input in inverse-text-normalized format. </param>
+        /// <param name="maskedItn"> Redacted output for input in masked inverse-text-normalized format. </param>
         /// <param name="text"> Redacted output for input in text (Microsoft's speech-to-text 'display') format. </param>
         /// <param name="lexical"> Redacted output for input in lexical format. </param>
         /// <param name="audioTimings"> List of redacted audio segments. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RedactedTranscriptContent(string inverseTextNormalized, string maskedInverseTextNormalized, string text, string lexical, IList<AudioTiming> audioTimings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RedactedTranscriptContent(string itn, string maskedItn, string text, string lexical, IList<AudioTiming> audioTimings, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            InverseTextNormalized = inverseTextNormalized;
-            MaskedInverseTextNormalized = maskedInverseTextNormalized;
+            Itn = itn;
+            MaskedItn = maskedItn;
             Text = text;
             Lexical = lexical;
             AudioTimings = audioTimings;
@@ -41,10 +41,10 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> Redacted output for input in inverse-text-normalized format. </summary>
-        public string InverseTextNormalized { get; }
+        public string Itn { get; }
 
         /// <summary> Redacted output for input in masked inverse-text-normalized format. </summary>
-        public string MaskedInverseTextNormalized { get; }
+        public string MaskedItn { get; }
 
         /// <summary> Redacted output for input in text (Microsoft's speech-to-text 'display') format. </summary>
         public string Text { get; }

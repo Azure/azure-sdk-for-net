@@ -90,7 +90,7 @@ namespace Azure.AI.Language.Conversations.Models
                 writer.WriteStringValue(ApiVersion);
             }
             writer.WritePropertyName("confidenceScore"u8);
-            writer.WriteNumberValue(Confidence);
+            writer.WriteNumberValue(ConfidenceScore);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)

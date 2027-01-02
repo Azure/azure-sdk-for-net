@@ -82,7 +82,7 @@ namespace Azure.AI.Language.Conversations.Models
             writer.WritePropertyName("category"u8);
             writer.WriteStringValue(Category);
             writer.WritePropertyName("confidenceScore"u8);
-            writer.WriteNumberValue(Confidence);
+            writer.WriteNumberValue(ConfidenceScore);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -126,7 +126,7 @@ namespace Azure.AI.Language.Conversations.Models
                 return null;
             }
             string category = default;
-            float confidence = default;
+            float confidenceScore = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("confidenceScore"u8))
                 {
-                    confidence = prop.Value.GetSingle();
+                    confidenceScore = prop.Value.GetSingle();
                     continue;
                 }
                 if (options.Format != "W")
@@ -145,7 +145,7 @@ namespace Azure.AI.Language.Conversations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ConversationIntent(category, confidence, additionalBinaryDataProperties);
+            return new ConversationIntent(category, confidenceScore, additionalBinaryDataProperties);
         }
     }
 }

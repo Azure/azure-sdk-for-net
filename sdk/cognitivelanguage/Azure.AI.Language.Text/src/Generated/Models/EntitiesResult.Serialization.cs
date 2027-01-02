@@ -94,7 +94,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(ModelVersion);
             writer.WritePropertyName("documents"u8);
             writer.WriteStartArray();
-            foreach (EntityActionResultWithMetadata item in Documents)
+            foreach (EntitiesDocumentResultWithMetadata item in Documents)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Text
             IList<DocumentError> errors = default;
             RequestStatistics statistics = default;
             string modelVersion = default;
-            IList<EntityActionResultWithMetadata> documents = default;
+            IList<EntitiesDocumentResultWithMetadata> documents = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -174,10 +174,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    List<EntityActionResultWithMetadata> array = new List<EntityActionResultWithMetadata>();
+                    List<EntitiesDocumentResultWithMetadata> array = new List<EntitiesDocumentResultWithMetadata>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityActionResultWithMetadata.DeserializeEntityActionResultWithMetadata(item, options));
+                        array.Add(EntitiesDocumentResultWithMetadata.DeserializeEntitiesDocumentResultWithMetadata(item, options));
                     }
                     documents = array;
                     continue;
@@ -187,7 +187,7 @@ namespace Azure.AI.Language.Text
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EntitiesResult(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, documents ?? new ChangeTrackingList<EntityActionResultWithMetadata>(), additionalBinaryDataProperties);
+            return new EntitiesResult(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, documents ?? new ChangeTrackingList<EntitiesDocumentResultWithMetadata>(), additionalBinaryDataProperties);
         }
     }
 }

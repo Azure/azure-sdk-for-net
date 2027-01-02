@@ -13,7 +13,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> model for transcript conversation. </summary>
-    public partial class TranscriptConversation : ConversationInput
+    public partial class TranscriptConversation : Conversation
     {
         /// <summary> Initializes a new instance of <see cref="TranscriptConversation"/>. </summary>
         /// <param name="id"> Unique identifier for the conversation. </param>

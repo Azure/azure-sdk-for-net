@@ -21,26 +21,26 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <param name="question"> User question to query against the knowledge base. </param>
         /// <param name="size"> Max number of answers to be returned for the question. </param>
         /// <param name="userId"> Unique identifier for the user. </param>
-        /// <param name="confidenceThreshold"> Minimum threshold score for answers, value ranges from 0 to 1. </param>
-        /// <param name="answerContext"> Context object with previous QnA's information. </param>
-        /// <param name="rankerKind"> Type of ranker to be used. </param>
+        /// <param name="confidenceScoreThreshold"> Minimum threshold score for answers, value ranges from 0 to 1. </param>
+        /// <param name="context"> Context object with previous QnA's information. </param>
+        /// <param name="rankerType"> Type of ranker to be used. </param>
         /// <param name="filters"> Filter QnAs based on given metadata list and knowledge base sources. </param>
-        /// <param name="shortAnswerOptions"> To configure Answer span prediction feature. </param>
+        /// <param name="answerSpanRequest"> To configure Answer span prediction feature. </param>
         /// <param name="includeUnstructuredSources"> (Optional) Flag to enable Query over Unstructured Sources. </param>
         /// <param name="queryPreferences"> To fine tune query results. </param>
         /// <returns> A new <see cref="Inference.AnswersOptions"/> instance for mocking. </returns>
-        public static AnswersOptions AnswersOptions(int? qnaId = default, string question = default, int? size = default, string userId = default, double? confidenceThreshold = default, KnowledgeBaseAnswerContext answerContext = default, RankerKind? rankerKind = default, QueryFilters filters = default, ShortAnswerOptions shortAnswerOptions = default, bool? includeUnstructuredSources = default, QueryPreferences queryPreferences = default)
+        public static AnswersOptions AnswersOptions(int? qnaId = default, string question = default, int? size = default, string userId = default, double? confidenceScoreThreshold = default, KnowledgeBaseAnswerContext context = default, RankerKind? rankerType = default, QueryFilters filters = default, ShortAnswerOptions answerSpanRequest = default, bool? includeUnstructuredSources = default, QueryPreferences queryPreferences = default)
         {
             return new AnswersOptions(
                 qnaId,
                 question,
                 size,
                 userId,
-                confidenceThreshold,
-                answerContext,
-                rankerKind,
+                confidenceScoreThreshold,
+                context,
+                rankerType,
                 filters,
-                shortAnswerOptions,
+                answerSpanRequest,
                 includeUnstructuredSources,
                 queryPreferences,
                 additionalBinaryDataProperties: null);
@@ -48,11 +48,11 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Context object with previous QnA's information. </summary>
         /// <param name="previousQnaId"> Previous turn top answer result QnA ID. </param>
-        /// <param name="previousQuestion"> Previous user query. </param>
+        /// <param name="previousUserQuery"> Previous user query. </param>
         /// <returns> A new <see cref="Inference.KnowledgeBaseAnswerContext"/> instance for mocking. </returns>
-        public static KnowledgeBaseAnswerContext KnowledgeBaseAnswerContext(int previousQnaId = default, string previousQuestion = default)
+        public static KnowledgeBaseAnswerContext KnowledgeBaseAnswerContext(int previousQnaId = default, string previousUserQuery = default)
         {
-            return new KnowledgeBaseAnswerContext(previousQnaId, previousQuestion, additionalBinaryDataProperties: null);
+            return new KnowledgeBaseAnswerContext(previousQnaId, previousUserQuery, additionalBinaryDataProperties: null);
         }
 
         /// <summary> filters over knowledge base. </summary>
@@ -92,15 +92,15 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> To configure Answer span prediction feature. </summary>
         /// <param name="enable"> Enable or disable Answer Span prediction. </param>
-        /// <param name="confidenceThreshold">
+        /// <param name="confidenceScoreThreshold">
         /// Minimum threshold score required to include an answer span, value ranges from 0
         /// to 1.
         /// </param>
-        /// <param name="size"> Number of Top answers to be considered for span prediction from 1 to 10. </param>
+        /// <param name="topAnswersWithSpan"> Number of Top answers to be considered for span prediction from 1 to 10. </param>
         /// <returns> A new <see cref="Inference.ShortAnswerOptions"/> instance for mocking. </returns>
-        public static ShortAnswerOptions ShortAnswerOptions(bool enable = default, double? confidenceThreshold = default, int? size = default)
+        public static ShortAnswerOptions ShortAnswerOptions(bool enable = default, double? confidenceScoreThreshold = default, int? topAnswersWithSpan = default)
         {
-            return new ShortAnswerOptions(enable, confidenceThreshold, size, additionalBinaryDataProperties: null);
+            return new ShortAnswerOptions(enable, confidenceScoreThreshold, topAnswersWithSpan, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Additional properties to fine tune query results. </summary>
@@ -147,17 +147,17 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// <summary> Represents knowledge base answer. </summary>
         /// <param name="questions"> List of questions associated with the answer. </param>
         /// <param name="answer"> Answer text. </param>
-        /// <param name="confidence"> Answer confidence score, value ranges from 0 to 1. </param>
-        /// <param name="qnaId"> ID of the QnA result. </param>
+        /// <param name="confidenceScore"> Answer confidence score, value ranges from 0 to 1. </param>
+        /// <param name="id"> ID of the QnA result. </param>
         /// <param name="source"> Source of QnA result. </param>
         /// <param name="metadata">
         /// Metadata associated with the answer, useful to categorize or filter question
         /// answers.
         /// </param>
         /// <param name="dialog"> Dialog associated with Answer. </param>
-        /// <param name="shortAnswer"> Answer span object of QnA with respect to user's question. </param>
+        /// <param name="answerSpan"> Answer span object of QnA with respect to user's question. </param>
         /// <returns> A new <see cref="Inference.KnowledgeBaseAnswer"/> instance for mocking. </returns>
-        public static KnowledgeBaseAnswer KnowledgeBaseAnswer(IEnumerable<string> questions = default, string answer = default, double? confidence = default, int? qnaId = default, string source = default, IDictionary<string, string> metadata = default, KnowledgeBaseAnswerDialog dialog = default, AnswerSpan shortAnswer = default)
+        public static KnowledgeBaseAnswer KnowledgeBaseAnswer(IEnumerable<string> questions = default, string answer = default, double? confidenceScore = default, int? id = default, string source = default, IDictionary<string, string> metadata = default, KnowledgeBaseAnswerDialog dialog = default, AnswerSpan answerSpan = default)
         {
             questions ??= new ChangeTrackingList<string>();
             metadata ??= new ChangeTrackingDictionary<string, string>();
@@ -165,12 +165,12 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
             return new KnowledgeBaseAnswer(
                 questions.ToList(),
                 answer,
-                confidence,
-                qnaId,
+                confidenceScore,
+                id,
                 source,
                 metadata,
                 dialog,
-                shortAnswer,
+                answerSpan,
                 additionalBinaryDataProperties: null);
         }
 
@@ -201,18 +201,18 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Answer span object of QnA. </summary>
         /// <param name="text"> Predicted text of answer span. </param>
-        /// <param name="confidence"> Predicted score of answer span, value ranges from 0 to 1. </param>
+        /// <param name="confidenceScore"> Predicted score of answer span, value ranges from 0 to 1. </param>
         /// <param name="offset"> The answer span offset from the start of answer. </param>
         /// <param name="length"> The length of the answer span. </param>
         /// <returns> A new <see cref="Inference.AnswerSpan"/> instance for mocking. </returns>
-        public static AnswerSpan AnswerSpan(string text = default, double? confidence = default, int? offset = default, int? length = default)
+        public static AnswerSpan AnswerSpan(string text = default, double? confidenceScore = default, int? offset = default, int? length = default)
         {
-            return new AnswerSpan(text, confidence, offset, length, additionalBinaryDataProperties: null);
+            return new AnswerSpan(text, confidenceScore, offset, length, additionalBinaryDataProperties: null);
         }
 
         /// <summary> The question and text record parameters to answer. </summary>
         /// <param name="question"> User question to query against the given text records. </param>
-        /// <param name="textDocuments"> Text records to be searched for given question. </param>
+        /// <param name="records"> Text records to be searched for given question. </param>
         /// <param name="language">
         /// Language of the text records. This is BCP-47 representation of a language. For
         /// example, use "en" for English; "es" for Spanish etc. If not set, use "en" for
@@ -224,11 +224,11 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// see https://aka.ms/text-analytics-offsets.
         /// </param>
         /// <returns> A new <see cref="Inference.AnswersFromTextOptions"/> instance for mocking. </returns>
-        public static AnswersFromTextOptions AnswersFromTextOptions(string question = default, IEnumerable<TextDocument> textDocuments = default, string language = default, StringIndexType? stringIndexType = default)
+        public static AnswersFromTextOptions AnswersFromTextOptions(string question = default, IEnumerable<TextDocument> records = default, string language = default, StringIndexType? stringIndexType = default)
         {
-            textDocuments ??= new ChangeTrackingList<TextDocument>();
+            records ??= new ChangeTrackingList<TextDocument>();
 
-            return new AnswersFromTextOptions(question, textDocuments.ToList(), language, stringIndexType, additionalBinaryDataProperties: null);
+            return new AnswersFromTextOptions(question, records.ToList(), language, stringIndexType, additionalBinaryDataProperties: null);
         }
 
         /// <summary> Represent input text record to be queried. </summary>
@@ -252,19 +252,19 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Represents answer result. </summary>
         /// <param name="answer"> Answer. </param>
-        /// <param name="confidence"> answer confidence score, value ranges from 0 to 1. </param>
+        /// <param name="confidenceScore"> answer confidence score, value ranges from 0 to 1. </param>
         /// <param name="id"> record ID. </param>
-        /// <param name="shortAnswer"> Answer span object with respect to user's question. </param>
+        /// <param name="answerSpan"> Answer span object with respect to user's question. </param>
         /// <param name="offset"> The sentence offset from the start of the document. </param>
         /// <param name="length"> The length of the sentence. </param>
         /// <returns> A new <see cref="Inference.TextAnswer"/> instance for mocking. </returns>
-        public static TextAnswer TextAnswer(string answer = default, double? confidence = default, string id = default, AnswerSpan shortAnswer = default, int? offset = default, int? length = default)
+        public static TextAnswer TextAnswer(string answer = default, double? confidenceScore = default, string id = default, AnswerSpan answerSpan = default, int? offset = default, int? length = default)
         {
             return new TextAnswer(
                 answer,
-                confidence,
+                confidenceScore,
                 id,
-                shortAnswer,
+                answerSpan,
                 offset,
                 length,
                 additionalBinaryDataProperties: null);

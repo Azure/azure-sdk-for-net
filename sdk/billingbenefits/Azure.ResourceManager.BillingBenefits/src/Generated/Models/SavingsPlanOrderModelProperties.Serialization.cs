@@ -115,10 +115,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 writer.WritePropertyName("billingPlan"u8);
                 writer.WriteStringValue(BillingPlan.Value.ToString());
             }
-            if (options.Format != "W" && Optional.IsDefined(ExpiresOn))
+            if (options.Format != "W" && Optional.IsDefined(ExpiryOn))
             {
                 writer.WritePropertyName("expiryDateTime"u8);
-                writer.WriteStringValue(ExpiresOn.Value, "O");
+                writer.WriteStringValue(ExpiryOn.Value, "O");
             }
             if (Optional.IsDefined(BenefitStartsOn))
             {
@@ -193,18 +193,18 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string displayName = default;
-            BillingBenefitsProvisioningState? provisioningState = default;
-            ResourceIdentifier billingScopeId = default;
+            ProvisioningState? provisioningState = default;
+            string billingScopeId = default;
             ResourceIdentifier billingProfileId = default;
             ResourceIdentifier customerId = default;
             ResourceIdentifier billingAccountId = default;
-            BillingBenefitsTerm? term = default;
-            BillingBenefitsBillingPlan? billingPlan = default;
-            DateTimeOffset? expiresOn = default;
+            Term? term = default;
+            BillingPlan? billingPlan = default;
+            DateTimeOffset? expiryOn = default;
             DateTimeOffset? benefitStartsOn = default;
             BillingPlanInformation planInformation = default;
             IList<string> savingsPlans = default;
-            BillingBenefitsExtendedStatusInfo extendedStatusInfo = default;
+            ExtendedStatusInfo extendedStatusInfo = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -219,16 +219,12 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    provisioningState = new BillingBenefitsProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingScopeId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    billingScopeId = new ResourceIdentifier(prop.Value.GetString());
+                    billingScopeId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("billingProfileId"u8))
@@ -264,7 +260,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    term = new BillingBenefitsTerm(prop.Value.GetString());
+                    term = new Term(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("billingPlan"u8))
@@ -273,7 +269,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    billingPlan = new BillingBenefitsBillingPlan(prop.Value.GetString());
+                    billingPlan = new BillingPlan(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("expiryDateTime"u8))
@@ -282,7 +278,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    expiresOn = prop.Value.GetDateTimeOffset("O");
+                    expiryOn = prop.Value.GetDateTimeOffset("O");
                     continue;
                 }
                 if (prop.NameEquals("benefitStartTime"u8))
@@ -330,7 +326,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    extendedStatusInfo = BillingBenefitsExtendedStatusInfo.DeserializeBillingBenefitsExtendedStatusInfo(prop.Value, options);
+                    extendedStatusInfo = ExtendedStatusInfo.DeserializeExtendedStatusInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -347,7 +343,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 billingAccountId,
                 term,
                 billingPlan,
-                expiresOn,
+                expiryOn,
                 benefitStartsOn,
                 planInformation,
                 savingsPlans ?? new ChangeTrackingList<string>(),

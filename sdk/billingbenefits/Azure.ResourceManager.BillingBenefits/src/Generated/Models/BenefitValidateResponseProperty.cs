@@ -23,14 +23,14 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="BenefitValidateResponseProperty"/>. </summary>
-        /// <param name="isValid"> Indicates if the provided input was valid. </param>
+        /// <param name="valid"> Indicates if the provided input was valid. </param>
         /// <param name="reasonCode"> Failure reason code if the provided input was invalid. </param>
         /// <param name="reason"> Failure reason if the provided input was invalid. </param>
         /// <param name="resourceId"> Resource identifier of the benefit that was validated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BenefitValidateResponseProperty(bool? isValid, string reasonCode, string reason, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BenefitValidateResponseProperty(bool? valid, string reasonCode, string reason, ResourceIdentifier resourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            IsValid = isValid;
+            Valid = valid;
             ReasonCode = reasonCode;
             Reason = reason;
             ResourceId = resourceId;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Indicates if the provided input was valid. </summary>
-        public bool? IsValid { get; }
+        public bool? Valid { get; }
 
         /// <summary> Failure reason code if the provided input was invalid. </summary>
         public string ReasonCode { get; }

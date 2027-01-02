@@ -14,7 +14,7 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> Represents the prediction section of a Conversation project. </summary>
-    public partial class ConversationPrediction : PredictionBase, IJsonModel<ConversationPrediction>
+    public partial class ConversationPrediction : BasePrediction, IJsonModel<ConversationPrediction>
     {
         /// <summary> Initializes a new instance of <see cref="ConversationPrediction"/> for deserialization. </summary>
         internal ConversationPrediction()
@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override PredictionBase PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override BasePrediction PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ConversationPrediction>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -102,7 +102,7 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override PredictionBase JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override BasePrediction JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<ConversationPrediction>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

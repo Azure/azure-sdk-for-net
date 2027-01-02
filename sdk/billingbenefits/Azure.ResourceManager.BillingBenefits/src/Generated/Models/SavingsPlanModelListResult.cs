@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Initializes a new instance of <see cref="SavingsPlanModelListResult"/>. </summary>
         internal SavingsPlanModelListResult()
         {
-            Value = new ChangeTrackingList<BillingBenefitsSavingsPlanData>();
+            Value = new ChangeTrackingList<SavingsPlanModelData>();
             AdditionalProperties = new ChangeTrackingList<SavingsPlanSummary>();
         }
 
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="nextLink"> Url to get the next page. </param>
         /// <param name="additionalProperties"> The roll out count summary of the savings plans. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsPlanModelListResult(IReadOnlyList<BillingBenefitsSavingsPlanData> value, string nextLink, IReadOnlyList<SavingsPlanSummary> additionalProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsPlanModelListResult(IReadOnlyList<SavingsPlanModelData> value, string nextLink, IReadOnlyList<SavingsPlanSummary> additionalProperties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> The list of savings plans. </summary>
-        public IReadOnlyList<BillingBenefitsSavingsPlanData> Value { get; }
+        public IReadOnlyList<SavingsPlanModelData> Value { get; }
 
         /// <summary> Url to get the next page. </summary>
         public string NextLink { get; }

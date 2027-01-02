@@ -75,10 +75,10 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 throw new FormatException($"The model {nameof(BenefitValidateResponseProperty)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(IsValid))
+            if (Optional.IsDefined(Valid))
             {
                 writer.WritePropertyName("valid"u8);
-                writer.WriteBooleanValue(IsValid.Value);
+                writer.WriteBooleanValue(Valid.Value);
             }
             if (Optional.IsDefined(ReasonCode))
             {
@@ -137,7 +137,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
             {
                 return null;
             }
-            bool? isValid = default;
+            bool? valid = default;
             string reasonCode = default;
             string reason = default;
             ResourceIdentifier resourceId = default;
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    isValid = prop.Value.GetBoolean();
+                    valid = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("reasonCode"u8))
@@ -177,7 +177,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new BenefitValidateResponseProperty(isValid, reasonCode, reason, resourceId, additionalBinaryDataProperties);
+            return new BenefitValidateResponseProperty(valid, reasonCode, reason, resourceId, additionalBinaryDataProperties);
         }
     }
 }

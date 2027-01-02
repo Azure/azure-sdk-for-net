@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <summary> Initializes a new instance of <see cref="SavingsPlanValidateResult"/>. </summary>
         internal SavingsPlanValidateResult()
         {
-            Benefits = new ChangeTrackingList<SavingsPlanValidationDetail>();
+            Benefits = new ChangeTrackingList<SavingsPlanValidResponseProperty>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SavingsPlanValidateResult"/>. </summary>
         /// <param name="benefits"></param>
         /// <param name="nextLink"> Url to get the next page. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SavingsPlanValidateResult(IList<SavingsPlanValidationDetail> benefits, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SavingsPlanValidateResult(IList<SavingsPlanValidResponseProperty> benefits, string nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Benefits = benefits;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         }
 
         /// <summary> Gets the Benefits. </summary>
-        public IList<SavingsPlanValidationDetail> Benefits { get; }
+        public IList<SavingsPlanValidResponseProperty> Benefits { get; }
 
         /// <summary> Url to get the next page. </summary>
         public string NextLink { get; }

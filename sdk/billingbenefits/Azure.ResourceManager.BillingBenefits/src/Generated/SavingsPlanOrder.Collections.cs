@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.BillingBenefits
 {
     internal partial class SavingsPlanOrder
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<BillingBenefitsSavingsPlanOrderData>
+        internal partial class GetAllCollectionResultOfT : Pageable<SavingsPlanOrderModelData>
         {
             private readonly SavingsPlanOrder _client;
             private readonly RequestContext _context;
@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<BillingBenefitsSavingsPlanOrderData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SavingsPlanOrderModelData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     }
                     SavingsPlanOrderModelList result = SavingsPlanOrderModelList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<BillingBenefitsSavingsPlanOrderData>.FromValues((IReadOnlyList<BillingBenefitsSavingsPlanOrderData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SavingsPlanOrderModelData>.FromValues((IReadOnlyList<SavingsPlanOrderModelData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.BillingBenefits
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<BillingBenefitsSavingsPlanOrderData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SavingsPlanOrderModelData>
         {
             private readonly SavingsPlanOrder _client;
             private readonly RequestContext _context;
@@ -101,7 +101,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<BillingBenefitsSavingsPlanOrderData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SavingsPlanOrderModelData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<BillingBenefitsSavingsPlanOrderData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SavingsPlanOrderModelData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.BillingBenefits
                     }
                     SavingsPlanOrderModelList result = SavingsPlanOrderModelList.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<BillingBenefitsSavingsPlanOrderData>.FromValues((IReadOnlyList<BillingBenefitsSavingsPlanOrderData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SavingsPlanOrderModelData>.FromValues((IReadOnlyList<SavingsPlanOrderModelData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

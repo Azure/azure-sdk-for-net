@@ -12,13 +12,13 @@ using Azure.AI.Language.Conversations;
 namespace Azure.AI.Language.Conversations.Models
 {
     /// <summary> A conversational AI task. </summary>
-    public partial class ConversationalAITask : AnalyzeConversationInput
+    public partial class ConversationalAITask : AnalyzeConversationTask
     {
         /// <summary> Initializes a new instance of <see cref="ConversationalAITask"/>. </summary>
         /// <param name="analysisInput"> The input ConversationItem and its optional parameters. </param>
         /// <param name="parameters"> Input parameters necessary for a Conversation language understanding task. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="analysisInput"/> or <paramref name="parameters"/> is null. </exception>
-        public ConversationalAITask(ConversationalAIAnalysisInput analysisInput, AIConversationLanguageUnderstandingActionContent parameters) : base(AnalyzeConversationInputKind.ConversationalAI)
+        public ConversationalAITask(ConversationalAIAnalysisInput analysisInput, ConversationalAIInputParameters parameters) : base(AnalyzeConversationTaskKind.ConversationalAI)
         {
             Argument.AssertNotNull(analysisInput, nameof(analysisInput));
             Argument.AssertNotNull(parameters, nameof(parameters));
@@ -32,7 +32,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="analysisInput"> The input ConversationItem and its optional parameters. </param>
         /// <param name="parameters"> Input parameters necessary for a Conversation language understanding task. </param>
-        internal ConversationalAITask(AnalyzeConversationInputKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, ConversationalAIAnalysisInput analysisInput, AIConversationLanguageUnderstandingActionContent parameters) : base(kind, additionalBinaryDataProperties)
+        internal ConversationalAITask(AnalyzeConversationTaskKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, ConversationalAIAnalysisInput analysisInput, ConversationalAIInputParameters parameters) : base(kind, additionalBinaryDataProperties)
         {
             AnalysisInput = analysisInput;
             Parameters = parameters;
@@ -42,6 +42,6 @@ namespace Azure.AI.Language.Conversations.Models
         public ConversationalAIAnalysisInput AnalysisInput { get; }
 
         /// <summary> Input parameters necessary for a Conversation language understanding task. </summary>
-        public AIConversationLanguageUnderstandingActionContent Parameters { get; }
+        public ConversationalAIInputParameters Parameters { get; }
     }
 }

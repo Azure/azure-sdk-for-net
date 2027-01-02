@@ -48,7 +48,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <summary> Light year length unit. </summary>
         private const string LightYearValue = "LightYear";
         /// <summary> Point length unit. </summary>
-        private const string PointValue = "Pt";
+        private const string PtValue = "Pt";
 
         /// <summary> Initializes a new instance of <see cref="LengthUnit"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -109,7 +109,7 @@ namespace Azure.AI.Language.Conversations.Models
         public static LengthUnit LightYear { get; } = new LengthUnit(LightYearValue);
 
         /// <summary> Point length unit. </summary>
-        public static LengthUnit Point { get; } = new LengthUnit(PointValue);
+        public static LengthUnit Pt { get; } = new LengthUnit(PtValue);
 
         /// <summary> Determines if two <see cref="LengthUnit"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

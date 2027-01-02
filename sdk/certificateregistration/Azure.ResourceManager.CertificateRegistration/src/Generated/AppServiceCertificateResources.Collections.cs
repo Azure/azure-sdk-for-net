@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CertificateRegistration
 {
     internal partial class AppServiceCertificateResources
     {
-        internal partial class GetCertificatesCollectionResultOfT : Pageable<AppServiceCertificateData>
+        internal partial class GetCertificatesCollectionResultOfT : Pageable<AppServiceCertificateResourceData>
         {
             private readonly AppServiceCertificateResources _client;
             private readonly string _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetCertificatesCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<AppServiceCertificateData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<AppServiceCertificateResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.CertificateRegistration
                     {
                         yield break;
                     }
-                    AppServiceCertificateListResult result = AppServiceCertificateListResult.FromResponse(response);
+                    AppServiceCertificateCollection result = AppServiceCertificateCollection.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AppServiceCertificateData>.FromValues((IReadOnlyList<AppServiceCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AppServiceCertificateResourceData>.FromValues((IReadOnlyList<AppServiceCertificateResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             }
         }
 
-        internal partial class GetCertificatesAsyncCollectionResultOfT : AsyncPageable<AppServiceCertificateData>
+        internal partial class GetCertificatesAsyncCollectionResultOfT : AsyncPageable<AppServiceCertificateResourceData>
         {
             private readonly AppServiceCertificateResources _client;
             private readonly string _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetCertificatesAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<AppServiceCertificateData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<AppServiceCertificateResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.CertificateRegistration
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<AppServiceCertificateData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AppServiceCertificateResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.CertificateRegistration
                     {
                         yield break;
                     }
-                    AppServiceCertificateListResult result = AppServiceCertificateListResult.FromResponse(response);
+                    AppServiceCertificateCollection result = AppServiceCertificateCollection.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<AppServiceCertificateData>.FromValues((IReadOnlyList<AppServiceCertificateData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AppServiceCertificateResourceData>.FromValues((IReadOnlyList<AppServiceCertificateResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

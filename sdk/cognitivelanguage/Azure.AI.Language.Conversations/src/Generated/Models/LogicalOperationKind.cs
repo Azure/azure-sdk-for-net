@@ -16,9 +16,9 @@ namespace Azure.AI.Language.Conversations.Models
     {
         private readonly string _value;
         /// <summary> Logical AND. </summary>
-        private const string AndValue = "AND";
+        private const string ANDValue = "AND";
         /// <summary> Logical OR. </summary>
-        private const string OrValue = "OR";
+        private const string ORValue = "OR";
 
         /// <summary> Initializes a new instance of <see cref="LogicalOperationKind"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -31,10 +31,10 @@ namespace Azure.AI.Language.Conversations.Models
         }
 
         /// <summary> Logical AND. </summary>
-        public static LogicalOperationKind And { get; } = new LogicalOperationKind(AndValue);
+        public static LogicalOperationKind AND { get; } = new LogicalOperationKind(ANDValue);
 
         /// <summary> Logical OR. </summary>
-        public static LogicalOperationKind Or { get; } = new LogicalOperationKind(OrValue);
+        public static LogicalOperationKind OR { get; } = new LogicalOperationKind(ORValue);
 
         /// <summary> Determines if two <see cref="LogicalOperationKind"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

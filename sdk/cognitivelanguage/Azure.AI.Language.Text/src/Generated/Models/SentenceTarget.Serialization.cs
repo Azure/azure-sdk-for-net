@@ -137,7 +137,7 @@ namespace Azure.AI.Language.Text
             {
                 return null;
             }
-            TokenSentiment sentiment = default;
+            TokenSentimentValue sentiment = default;
             TargetConfidenceScoreLabel confidenceScores = default;
             int offset = default;
             int length = default;
@@ -148,7 +148,7 @@ namespace Azure.AI.Language.Text
             {
                 if (prop.NameEquals("sentiment"u8))
                 {
-                    sentiment = prop.Value.GetString().ToTokenSentiment();
+                    sentiment = prop.Value.GetString().ToTokenSentimentValue();
                     continue;
                 }
                 if (prop.NameEquals("confidenceScores"u8))

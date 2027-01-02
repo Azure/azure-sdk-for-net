@@ -39,9 +39,9 @@ namespace Azure.AI.Language.Text
         /// <summary> Weight unit in long tons (British). </summary>
         private const string LongTonBritishValue = "LongTonBritish";
         /// <summary> Weight unit in short tons (US). </summary>
-        private const string ShortTonUsValue = "ShortTonUS";
+        private const string ShortTonUSValue = "ShortTonUS";
         /// <summary> Weight unit in short hundredweights (US). </summary>
-        private const string ShortHundredWeightUsValue = "ShortHundredWeightUS";
+        private const string ShortHundredWeightUSValue = "ShortHundredWeightUS";
         /// <summary> Weight unit in stones. </summary>
         private const string StoneValue = "Stone";
         /// <summary> Weight unit in drams. </summary>
@@ -94,10 +94,10 @@ namespace Azure.AI.Language.Text
         public static WeightUnit LongTonBritish { get; } = new WeightUnit(LongTonBritishValue);
 
         /// <summary> Weight unit in short tons (US). </summary>
-        public static WeightUnit ShortTonUs { get; } = new WeightUnit(ShortTonUsValue);
+        public static WeightUnit ShortTonUS { get; } = new WeightUnit(ShortTonUSValue);
 
         /// <summary> Weight unit in short hundredweights (US). </summary>
-        public static WeightUnit ShortHundredWeightUs { get; } = new WeightUnit(ShortHundredWeightUsValue);
+        public static WeightUnit ShortHundredWeightUS { get; } = new WeightUnit(ShortHundredWeightUSValue);
 
         /// <summary> Weight unit in stones. </summary>
         public static WeightUnit Stone { get; } = new WeightUnit(StoneValue);

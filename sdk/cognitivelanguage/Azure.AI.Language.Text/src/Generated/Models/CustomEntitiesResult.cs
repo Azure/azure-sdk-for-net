@@ -22,7 +22,7 @@ namespace Azure.AI.Language.Text
         /// <param name="projectName"> This field indicates the project name for the model. </param>
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="documents"> Enumeration of the document results. </param>
-        internal CustomEntitiesResult(IEnumerable<DocumentError> errors, string projectName, string deploymentName, IEnumerable<CustomEntityActionResult> documents)
+        internal CustomEntitiesResult(IEnumerable<DocumentError> errors, string projectName, string deploymentName, IEnumerable<EntitiesDocumentResultWithDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ProjectName = projectName;
@@ -37,7 +37,7 @@ namespace Azure.AI.Language.Text
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="documents"> Enumeration of the document results. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomEntitiesResult(IList<DocumentError> errors, RequestStatistics statistics, string projectName, string deploymentName, IList<CustomEntityActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomEntitiesResult(IList<DocumentError> errors, RequestStatistics statistics, string projectName, string deploymentName, IList<EntitiesDocumentResultWithDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -60,6 +60,6 @@ namespace Azure.AI.Language.Text
         public string DeploymentName { get; }
 
         /// <summary> Enumeration of the document results. </summary>
-        public IList<CustomEntityActionResult> Documents { get; }
+        public IList<EntitiesDocumentResultWithDetectedLanguage> Documents { get; }
     }
 }

@@ -94,15 +94,15 @@ namespace Azure.AI.Language.Conversations.Models
                 writer.WritePropertyName("answer"u8);
                 writer.WriteStringValue(Answer);
             }
-            if (Optional.IsDefined(Confidence))
+            if (Optional.IsDefined(ConfidenceScore))
             {
                 writer.WritePropertyName("confidenceScore"u8);
-                writer.WriteNumberValue(Confidence.Value);
+                writer.WriteNumberValue(ConfidenceScore.Value);
             }
-            if (Optional.IsDefined(QnaId))
+            if (Optional.IsDefined(Id))
             {
                 writer.WritePropertyName("id"u8);
-                writer.WriteNumberValue(QnaId.Value);
+                writer.WriteNumberValue(Id.Value);
             }
             if (Optional.IsDefined(Source))
             {
@@ -130,10 +130,10 @@ namespace Azure.AI.Language.Conversations.Models
                 writer.WritePropertyName("dialog"u8);
                 writer.WriteObjectValue(Dialog, options);
             }
-            if (Optional.IsDefined(ShortAnswer))
+            if (Optional.IsDefined(AnswerSpan))
             {
                 writer.WritePropertyName("answerSpan"u8);
-                writer.WriteObjectValue(ShortAnswer, options);
+                writer.WriteObjectValue(AnswerSpan, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -179,12 +179,12 @@ namespace Azure.AI.Language.Conversations.Models
             }
             IList<string> questions = default;
             string answer = default;
-            double? confidence = default;
-            int? qnaId = default;
+            double? confidenceScore = default;
+            int? id = default;
             string source = default;
             IDictionary<string, string> metadata = default;
             KnowledgeBaseAnswerDialog dialog = default;
-            AnswerSpan shortAnswer = default;
+            AnswerSpan answerSpan = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -220,7 +220,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    confidence = prop.Value.GetDouble();
+                    confidenceScore = prop.Value.GetDouble();
                     continue;
                 }
                 if (prop.NameEquals("id"u8))
@@ -229,7 +229,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    qnaId = prop.Value.GetInt32();
+                    id = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("source"u8))
@@ -273,7 +273,7 @@ namespace Azure.AI.Language.Conversations.Models
                     {
                         continue;
                     }
-                    shortAnswer = AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
+                    answerSpan = AnswerSpan.DeserializeAnswerSpan(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -284,12 +284,12 @@ namespace Azure.AI.Language.Conversations.Models
             return new KnowledgeBaseAnswer(
                 questions ?? new ChangeTrackingList<string>(),
                 answer,
-                confidence,
-                qnaId,
+                confidenceScore,
+                id,
                 source,
                 metadata ?? new ChangeTrackingDictionary<string, string>(),
                 dialog,
-                shortAnswer,
+                answerSpan,
                 additionalBinaryDataProperties);
         }
     }

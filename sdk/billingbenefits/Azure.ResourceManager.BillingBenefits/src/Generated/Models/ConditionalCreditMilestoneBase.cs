@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         /// <param name="spendTarget"> Spend target for this milestone. </param>
         /// <param name="award"> Award details for this milestone (only present for primary conditional credits). </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConditionalCreditMilestoneBase(string milestoneId, string name, MilestoneStatus? status, DateTimeOffset? endsOn, BillingBenefitsPrice spendTarget, Award award, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConditionalCreditMilestoneBase(string milestoneId, string name, MilestoneStatus? status, DateTimeOffset? endsOn, Price spendTarget, Award award, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             MilestoneId = milestoneId;
             Name = name;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
         public DateTimeOffset? EndsOn { get; set; }
 
         /// <summary> Spend target for this milestone. </summary>
-        public BillingBenefitsPrice SpendTarget { get; set; }
+        public Price SpendTarget { get; set; }
 
         /// <summary> Award details for this milestone (only present for primary conditional credits). </summary>
         public Award Award { get; set; }

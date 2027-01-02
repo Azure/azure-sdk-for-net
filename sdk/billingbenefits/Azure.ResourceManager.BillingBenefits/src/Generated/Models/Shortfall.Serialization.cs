@@ -153,7 +153,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                 return null;
             }
             string productCode = default;
-            BillingBenefitsCommitment charge = default;
+            Commitment charge = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
             ResourceIdentifier resourceId = default;
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
                     {
                         continue;
                     }
-                    charge = BillingBenefitsCommitment.DeserializeBillingBenefitsCommitment(prop.Value, options);
+                    charge = Commitment.DeserializeCommitment(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startAt"u8))

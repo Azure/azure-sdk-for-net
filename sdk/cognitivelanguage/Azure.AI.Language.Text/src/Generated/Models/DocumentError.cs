@@ -19,7 +19,7 @@ namespace Azure.AI.Language.Text
         /// <summary> Initializes a new instance of <see cref="DocumentError"/>. </summary>
         /// <param name="id"> The ID of the input document. </param>
         /// <param name="error"> Error encountered. </param>
-        internal DocumentError(string id, AnalyzeTextError error)
+        internal DocumentError(string id, Error error)
         {
             Id = id;
             Error = error;
@@ -29,7 +29,7 @@ namespace Azure.AI.Language.Text
         /// <param name="id"> The ID of the input document. </param>
         /// <param name="error"> Error encountered. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DocumentError(string id, AnalyzeTextError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DocumentError(string id, Error error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Error = error;
@@ -40,6 +40,6 @@ namespace Azure.AI.Language.Text
         public string Id { get; }
 
         /// <summary> Error encountered. </summary>
-        public AnalyzeTextError Error { get; }
+        public Error Error { get; }
     }
 }

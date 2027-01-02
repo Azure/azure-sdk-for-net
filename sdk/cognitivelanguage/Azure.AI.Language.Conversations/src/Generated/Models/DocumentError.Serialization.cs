@@ -126,7 +126,7 @@ namespace Azure.AI.Language.Conversations.Models
                 return null;
             }
             string id = default;
-            ConversationError error = default;
+            Error error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,7 +137,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("error"u8))
                 {
-                    error = ConversationError.DeserializeConversationError(prop.Value, options);
+                    error = Error.DeserializeError(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

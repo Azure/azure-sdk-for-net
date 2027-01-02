@@ -18,7 +18,7 @@ namespace Azure.AI.Language.Conversations.Authoring
 
         /// <summary> Initializes a new instance of <see cref="CopyProjectAuthorizationContent"/>. </summary>
         /// <param name="projectKind"> Represents the project kind. </param>
-        internal CopyProjectAuthorizationContent(ConversationAuthoringProjectKind projectKind)
+        internal CopyProjectAuthorizationContent(ProjectKind projectKind)
         {
             ProjectKind = projectKind;
         }
@@ -28,7 +28,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         /// <param name="storageInputContainerName"> The name of the storage container. </param>
         /// <param name="allowOverwrite"> Whether to allow an existing project to be overwritten using the resulting copy authorization. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CopyProjectAuthorizationContent(ConversationAuthoringProjectKind projectKind, string storageInputContainerName, bool? allowOverwrite, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CopyProjectAuthorizationContent(ProjectKind projectKind, string storageInputContainerName, bool? allowOverwrite, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProjectKind = projectKind;
             StorageInputContainerName = storageInputContainerName;
@@ -37,7 +37,7 @@ namespace Azure.AI.Language.Conversations.Authoring
         }
 
         /// <summary> Represents the project kind. </summary>
-        public ConversationAuthoringProjectKind ProjectKind { get; }
+        public ProjectKind ProjectKind { get; }
 
         /// <summary> The name of the storage container. </summary>
         public string StorageInputContainerName { get; }

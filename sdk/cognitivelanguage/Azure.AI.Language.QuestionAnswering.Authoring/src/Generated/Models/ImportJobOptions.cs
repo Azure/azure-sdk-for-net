@@ -26,7 +26,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         /// <param name="assets"> All assets for this project. </param>
         /// <param name="fileUri"> Import data File URI. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImportJobOptions(QuestionAnsweringProject metadata, QuestionAnsweringAuthoringAssets assets, Uri fileUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImportJobOptions(QuestionAnsweringProjectMetadata metadata, QuestionAnsweringAuthoringAssets assets, Uri fileUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Metadata = metadata;
             Assets = assets;
@@ -35,7 +35,7 @@ namespace Azure.AI.Language.QuestionAnswering.Authoring
         }
 
         /// <summary> Parameters needed to create the project. </summary>
-        public QuestionAnsweringProject Metadata { get; set; }
+        public QuestionAnsweringProjectMetadata Metadata { get; set; }
 
         /// <summary> All assets for this project. </summary>
         public QuestionAnsweringAuthoringAssets Assets { get; set; }

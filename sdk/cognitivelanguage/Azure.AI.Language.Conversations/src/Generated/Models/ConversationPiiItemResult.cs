@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="id"> Id of the result. </param>
         /// <param name="redactedContent"> Transcript content response that the service generates, with all necessary personally identifiable information redacted. </param>
         /// <param name="entities"> Array of Entities. </param>
-        internal ConversationPiiItemResult(string id, RedactedTranscriptContent redactedContent, IEnumerable<NamedEntity> entities)
+        internal ConversationPiiItemResult(string id, RedactedTranscriptContent redactedContent, IEnumerable<Entity> entities)
         {
             Id = id;
             RedactedContent = redactedContent;
@@ -33,7 +33,7 @@ namespace Azure.AI.Language.Conversations.Models
         /// <param name="redactedContent"> Transcript content response that the service generates, with all necessary personally identifiable information redacted. </param>
         /// <param name="entities"> Array of Entities. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ConversationPiiItemResult(string id, RedactedTranscriptContent redactedContent, IList<NamedEntity> entities, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ConversationPiiItemResult(string id, RedactedTranscriptContent redactedContent, IList<Entity> entities, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             RedactedContent = redactedContent;
@@ -48,6 +48,6 @@ namespace Azure.AI.Language.Conversations.Models
         public RedactedTranscriptContent RedactedContent { get; }
 
         /// <summary> Array of Entities. </summary>
-        public IList<NamedEntity> Entities { get; }
+        public IList<Entity> Entities { get; }
     }
 }

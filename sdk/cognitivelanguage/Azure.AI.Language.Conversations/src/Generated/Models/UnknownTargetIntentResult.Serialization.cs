@@ -108,7 +108,7 @@ namespace Azure.AI.Language.Conversations.Models
             }
             TargetProjectKind targetProjectKind = default;
             string apiVersion = default;
-            double confidence = default;
+            double confidenceScore = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -124,7 +124,7 @@ namespace Azure.AI.Language.Conversations.Models
                 }
                 if (prop.NameEquals("confidenceScore"u8))
                 {
-                    confidence = prop.Value.GetDouble();
+                    confidenceScore = prop.Value.GetDouble();
                     continue;
                 }
                 if (options.Format != "W")
@@ -132,7 +132,7 @@ namespace Azure.AI.Language.Conversations.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UnknownTargetIntentResult(targetProjectKind, apiVersion, confidence, additionalBinaryDataProperties);
+            return new UnknownTargetIntentResult(targetProjectKind, apiVersion, confidenceScore, additionalBinaryDataProperties);
         }
     }
 }

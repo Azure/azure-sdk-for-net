@@ -15,11 +15,11 @@ using Azure.ResourceManager.BillingBenefits;
 namespace Azure.ResourceManager.BillingBenefits.Models
 {
     /// <summary> Properties for primary conditional credit. </summary>
-    public partial class PrimaryConditionalCreditProperties : BillingBenefitsConditionalCreditProperties, IJsonModel<PrimaryConditionalCreditProperties>
+    public partial class PrimaryConditionalCreditProperties : ConditionalCreditProperties, IJsonModel<PrimaryConditionalCreditProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingBenefitsConditionalCreditProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ConditionalCreditProperties PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<PrimaryConditionalCreditProperties>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -104,7 +104,7 @@ namespace Azure.ResourceManager.BillingBenefits.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BillingBenefitsConditionalCreditProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ConditionalCreditProperties JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<PrimaryConditionalCreditProperties>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")

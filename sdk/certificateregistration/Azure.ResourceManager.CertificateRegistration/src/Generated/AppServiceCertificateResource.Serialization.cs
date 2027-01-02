@@ -13,28 +13,28 @@ using Azure.ResourceManager;
 namespace Azure.ResourceManager.CertificateRegistration
 {
     /// <summary></summary>
-    public partial class AppServiceCertificateResource : ArmResource, IJsonModel<AppServiceCertificateData>
+    public partial class AppServiceCertificateResource : ArmResource, IJsonModel<AppServiceCertificateResourceData>
     {
-        private static IJsonModel<AppServiceCertificateData> s_dataDeserializationInstance;
+        private static IJsonModel<AppServiceCertificateResourceData> s_dataDeserializationInstance;
 
-        private static IJsonModel<AppServiceCertificateData> DataDeserializationInstance => s_dataDeserializationInstance ??= new AppServiceCertificateData();
+        private static IJsonModel<AppServiceCertificateResourceData> DataDeserializationInstance => s_dataDeserializationInstance ??= new AppServiceCertificateResourceData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<AppServiceCertificateData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<AppServiceCertificateData>)Data).Write(writer, options);
+        void IJsonModel<AppServiceCertificateResourceData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<AppServiceCertificateResourceData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AppServiceCertificateData IJsonModel<AppServiceCertificateData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        AppServiceCertificateResourceData IJsonModel<AppServiceCertificateResourceData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<AppServiceCertificateData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<AppServiceCertificateData>(Data, options, AzureResourceManagerCertificateRegistrationContext.Default);
+        BinaryData IPersistableModel<AppServiceCertificateResourceData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<AppServiceCertificateResourceData>(Data, options, AzureResourceManagerCertificateRegistrationContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        AppServiceCertificateData IPersistableModel<AppServiceCertificateData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<AppServiceCertificateData>(data, options, AzureResourceManagerCertificateRegistrationContext.Default);
+        AppServiceCertificateResourceData IPersistableModel<AppServiceCertificateResourceData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<AppServiceCertificateResourceData>(data, options, AzureResourceManagerCertificateRegistrationContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<AppServiceCertificateData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<AppServiceCertificateResourceData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

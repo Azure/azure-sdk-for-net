@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DiscountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, BillingBenefitsDiscountProperties properties, string managedBy, string kind, string eTag, BillingBenefitsManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal DiscountData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DiscountProperties properties, string managedBy, string kind, string eTag, Models.ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             ManagedBy = managedBy;
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.BillingBenefits
         }
 
         /// <summary> Discount properties. </summary>
-        public BillingBenefitsDiscountProperties Properties { get; set; }
+        public DiscountProperties Properties { get; set; }
 
         /// <summary> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </summary>
         public string ManagedBy { get; set; }
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.BillingBenefits
         public string ETag { get; }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
-        public BillingBenefitsManagedServiceIdentity Identity { get; set; }
+        public Models.ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The resource model definition representing SKU. </summary>
         public BillingBenefitsSku Sku { get; set; }

@@ -25,12 +25,12 @@ namespace Azure.AI.Language.Conversations.Models
 
         /// <summary> Initializes a new instance of <see cref="KnowledgeBaseAnswerContext"/>. </summary>
         /// <param name="previousQnaId"> Previous turn top answer result QnA ID. </param>
-        /// <param name="previousQuestion"> Previous user query. </param>
+        /// <param name="previousUserQuery"> Previous user query. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KnowledgeBaseAnswerContext(int previousQnaId, string previousQuestion, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KnowledgeBaseAnswerContext(int previousQnaId, string previousUserQuery, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             PreviousQnaId = previousQnaId;
-            PreviousQuestion = previousQuestion;
+            PreviousUserQuery = previousUserQuery;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -38,6 +38,6 @@ namespace Azure.AI.Language.Conversations.Models
         public int PreviousQnaId { get; }
 
         /// <summary> Previous user query. </summary>
-        public string PreviousQuestion { get; set; }
+        public string PreviousUserQuery { get; set; }
     }
 }

@@ -22,7 +22,7 @@ namespace Azure.AI.Language.Text
         /// <param name="projectName"> This field indicates the project name for the model. </param>
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="documents"> Response by document. </param>
-        internal CustomLabelClassificationResult(IEnumerable<DocumentError> errors, string projectName, string deploymentName, IEnumerable<ClassificationActionResult> documents)
+        internal CustomLabelClassificationResult(IEnumerable<DocumentError> errors, string projectName, string deploymentName, IEnumerable<ClassificationDocumentResultWithDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ProjectName = projectName;
@@ -37,7 +37,7 @@ namespace Azure.AI.Language.Text
         /// <param name="deploymentName"> This field indicates the deployment name for the model. </param>
         /// <param name="documents"> Response by document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal CustomLabelClassificationResult(IList<DocumentError> errors, RequestStatistics statistics, string projectName, string deploymentName, IList<ClassificationActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal CustomLabelClassificationResult(IList<DocumentError> errors, RequestStatistics statistics, string projectName, string deploymentName, IList<ClassificationDocumentResultWithDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -60,6 +60,6 @@ namespace Azure.AI.Language.Text
         public string DeploymentName { get; }
 
         /// <summary> Response by document. </summary>
-        public IList<ClassificationActionResult> Documents { get; }
+        public IList<ClassificationDocumentResultWithDetectedLanguage> Documents { get; }
     }
 }

@@ -21,7 +21,7 @@ namespace Azure.AI.Language.Text
         /// <param name="errors"> Errors by document id. </param>
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
-        internal KeyPhraseResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<KeyPhrasesActionResult> documents)
+        internal KeyPhraseResult(IEnumerable<DocumentError> errors, string modelVersion, IEnumerable<KeyPhrasesDocumentResultWithDetectedLanguage> documents)
         {
             Errors = errors.ToList();
             ModelVersion = modelVersion;
@@ -34,7 +34,7 @@ namespace Azure.AI.Language.Text
         /// <param name="modelVersion"> This field indicates which model is used for scoring. </param>
         /// <param name="documents"> Response by document. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal KeyPhraseResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<KeyPhrasesActionResult> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal KeyPhraseResult(IList<DocumentError> errors, RequestStatistics statistics, string modelVersion, IList<KeyPhrasesDocumentResultWithDetectedLanguage> documents, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Errors = errors;
             Statistics = statistics;
@@ -53,6 +53,6 @@ namespace Azure.AI.Language.Text
         public string ModelVersion { get; }
 
         /// <summary> Response by document. </summary>
-        public IList<KeyPhrasesActionResult> Documents { get; }
+        public IList<KeyPhrasesDocumentResultWithDetectedLanguage> Documents { get; }
     }
 }

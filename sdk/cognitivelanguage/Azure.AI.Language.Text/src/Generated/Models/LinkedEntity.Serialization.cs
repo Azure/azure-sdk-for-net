@@ -82,7 +82,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(Name);
             writer.WritePropertyName("matches"u8);
             writer.WriteStartArray();
-            foreach (EntityLinkingMatch item in Matches)
+            foreach (Match item in Matches)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -146,7 +146,7 @@ namespace Azure.AI.Language.Text
                 return null;
             }
             string name = default;
-            IList<EntityLinkingMatch> matches = default;
+            IList<Match> matches = default;
             string language = default;
             string id = default;
             string url = default;
@@ -162,10 +162,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("matches"u8))
                 {
-                    List<EntityLinkingMatch> array = new List<EntityLinkingMatch>();
+                    List<Match> array = new List<Match>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityLinkingMatch.DeserializeEntityLinkingMatch(item, options));
+                        array.Add(Match.DeserializeMatch(item, options));
                     }
                     matches = array;
                     continue;
@@ -202,7 +202,7 @@ namespace Azure.AI.Language.Text
             }
             return new LinkedEntity(
                 name,
-                matches ?? new ChangeTrackingList<EntityLinkingMatch>(),
+                matches ?? new ChangeTrackingList<Match>(),
                 language,
                 id,
                 url,

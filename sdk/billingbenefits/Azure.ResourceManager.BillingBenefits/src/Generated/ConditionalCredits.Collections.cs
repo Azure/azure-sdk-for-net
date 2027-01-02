@@ -315,19 +315,19 @@ namespace Azure.ResourceManager.BillingBenefits
             }
         }
 
-        internal partial class GetConditionalCreditByScopeCollectionResultOfT : Pageable<ConditionalCreditData>
+        internal partial class ScopeListCollectionResultOfT : Pageable<ConditionalCreditData>
         {
             private readonly ConditionalCredits _client;
             private readonly string _scope;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetConditionalCreditByScopeCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ScopeListCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConditionalCredits client used to send requests. </param>
             /// <param name="scope"> The scope at which the benefits are listed. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConditionalCreditByScopeCollectionResultOfT(ConditionalCredits client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ScopeListCollectionResultOfT(ConditionalCredits client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _scope = scope;
@@ -335,10 +335,10 @@ namespace Azure.ResourceManager.BillingBenefits
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetConditionalCreditByScopeCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ScopeListCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetConditionalCreditByScopeCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of ScopeListCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<ConditionalCreditData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -364,7 +364,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConditionalCreditByScopeRequest(nextLink, _scope, _context) : _client.CreateGetConditionalCreditByScopeRequest(_scope, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextScopeListRequest(nextLink, _scope, _context) : _client.CreateScopeListRequest(_scope, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -379,19 +379,19 @@ namespace Azure.ResourceManager.BillingBenefits
             }
         }
 
-        internal partial class GetConditionalCreditByScopeAsyncCollectionResultOfT : AsyncPageable<ConditionalCreditData>
+        internal partial class ScopeListAsyncCollectionResultOfT : AsyncPageable<ConditionalCreditData>
         {
             private readonly ConditionalCredits _client;
             private readonly string _scope;
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetConditionalCreditByScopeAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of ScopeListAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ConditionalCredits client used to send requests. </param>
             /// <param name="scope"> The scope at which the benefits are listed. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetConditionalCreditByScopeAsyncCollectionResultOfT(ConditionalCredits client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public ScopeListAsyncCollectionResultOfT(ConditionalCredits client, string scope, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _scope = scope;
@@ -399,10 +399,10 @@ namespace Azure.ResourceManager.BillingBenefits
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetConditionalCreditByScopeAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of ScopeListAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetConditionalCreditByScopeAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of ScopeListAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<ConditionalCreditData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -437,7 +437,7 @@ namespace Azure.ResourceManager.BillingBenefits
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetConditionalCreditByScopeRequest(nextLink, _scope, _context) : _client.CreateGetConditionalCreditByScopeRequest(_scope, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextScopeListRequest(nextLink, _scope, _context) : _client.CreateScopeListRequest(_scope, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

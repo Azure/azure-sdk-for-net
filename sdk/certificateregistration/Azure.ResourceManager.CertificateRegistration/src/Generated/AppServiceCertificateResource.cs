@@ -18,15 +18,15 @@ using Azure.ResourceManager.CertificateRegistration.Models;
 namespace Azure.ResourceManager.CertificateRegistration
 {
     /// <summary>
-    /// A class representing a AppServiceCertificate along with the instance operations that can be performed on it.
+    /// A class representing a AppServiceCertificateResource along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AppServiceCertificateResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="AppServiceCertificateOrderResource"/> using the GetAppServiceCertificates method.
+    /// Otherwise you can get one from its parent resource <see cref="AppServiceCertificateOrderResource"/> using the GetAppServiceCertificateResources method.
     /// </summary>
     public partial class AppServiceCertificateResource : ArmResource
     {
         private readonly ClientDiagnostics _appServiceCertificateResourcesClientDiagnostics;
         private readonly AppServiceCertificateResources _appServiceCertificateResourcesRestClient;
-        private readonly AppServiceCertificateData _data;
+        private readonly AppServiceCertificateResourceData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.CertificateRegistration/certificateOrders/certificates";
 
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <summary> Initializes a new instance of <see cref="AppServiceCertificateResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal AppServiceCertificateResource(ArmClient client, AppServiceCertificateData data) : this(client, data.Id)
+        internal AppServiceCertificateResource(ArmClient client, AppServiceCertificateResourceData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -49,9 +49,9 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <param name="id"> The identifier of the resource that is the target of operations. </param>
         internal AppServiceCertificateResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
-            TryGetApiVersion(ResourceType, out string appServiceCertificateApiVersion);
+            TryGetApiVersion(ResourceType, out string appServiceCertificateResourceApiVersion);
             _appServiceCertificateResourcesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.CertificateRegistration", ResourceType.Namespace, Diagnostics);
-            _appServiceCertificateResourcesRestClient = new AppServiceCertificateResources(_appServiceCertificateResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, appServiceCertificateApiVersion ?? "2024-11-01");
+            _appServiceCertificateResourcesRestClient = new AppServiceCertificateResources(_appServiceCertificateResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, appServiceCertificateResourceApiVersion ?? "2024-11-01");
             ValidateResourceId(id);
         }
 
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual AppServiceCertificateData Data
+        public virtual AppServiceCertificateResourceData Data
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                 };
                 HttpMessage message = _appServiceCertificateResourcesRestClient.CreateGetCertificateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AppServiceCertificateData> response = Response.FromValue(AppServiceCertificateData.FromResponse(result), result);
+                Response<AppServiceCertificateResourceData> response = Response.FromValue(AppServiceCertificateResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.CertificateRegistration
                 };
                 HttpMessage message = _appServiceCertificateResourcesRestClient.CreateGetCertificateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AppServiceCertificateData> response = Response.FromValue(AppServiceCertificateData.FromResponse(result), result);
+                Response<AppServiceCertificateResourceData> response = Response.FromValue(AppServiceCertificateResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <param name="patch"> Key vault certificate resource Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<Response<AppServiceCertificateResource>> UpdateAsync(AppServiceCertificatePatch patch, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<AppServiceCertificateResource>> UpdateAsync(AppServiceCertificateResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -224,9 +224,9 @@ namespace Azure.ResourceManager.CertificateRegistration
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _appServiceCertificateResourcesRestClient.CreateUpdateCertificateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, AppServiceCertificatePatch.ToRequestContent(patch), context);
+                HttpMessage message = _appServiceCertificateResourcesRestClient.CreateUpdateCertificateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, AppServiceCertificateResourcePatch.ToRequestContent(patch), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<AppServiceCertificateData> response = Response.FromValue(AppServiceCertificateData.FromResponse(result), result);
+                Response<AppServiceCertificateResourceData> response = Response.FromValue(AppServiceCertificateResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -264,7 +264,7 @@ namespace Azure.ResourceManager.CertificateRegistration
         /// <param name="patch"> Key vault certificate resource Id. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual Response<AppServiceCertificateResource> Update(AppServiceCertificatePatch patch, CancellationToken cancellationToken = default)
+        public virtual Response<AppServiceCertificateResource> Update(AppServiceCertificateResourcePatch patch, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(patch, nameof(patch));
 
@@ -276,9 +276,9 @@ namespace Azure.ResourceManager.CertificateRegistration
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _appServiceCertificateResourcesRestClient.CreateUpdateCertificateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, AppServiceCertificatePatch.ToRequestContent(patch), context);
+                HttpMessage message = _appServiceCertificateResourcesRestClient.CreateUpdateCertificateRequest(Id.SubscriptionId, Id.ResourceGroupName, Id.Parent.Name, Id.Name, AppServiceCertificateResourcePatch.ToRequestContent(patch), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<AppServiceCertificateData> response = Response.FromValue(AppServiceCertificateData.FromResponse(result), result);
+                Response<AppServiceCertificateResourceData> response = Response.FromValue(AppServiceCertificateResourceData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

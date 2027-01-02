@@ -24,7 +24,7 @@ namespace Azure.AI.Language.Text
         /// <param name="length"> The length of the target. </param>
         /// <param name="text"> The target text detected. </param>
         /// <param name="relations"> The array of either assessment or target objects which is related to the target. </param>
-        internal SentenceTarget(TokenSentiment sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, IEnumerable<TargetRelation> relations)
+        internal SentenceTarget(TokenSentimentValue sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, IEnumerable<TargetRelation> relations)
         {
             Sentiment = sentiment;
             ConfidenceScores = confidenceScores;
@@ -42,7 +42,7 @@ namespace Azure.AI.Language.Text
         /// <param name="text"> The target text detected. </param>
         /// <param name="relations"> The array of either assessment or target objects which is related to the target. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SentenceTarget(TokenSentiment sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, IList<TargetRelation> relations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SentenceTarget(TokenSentimentValue sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, IList<TargetRelation> relations, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Sentiment = sentiment;
             ConfidenceScores = confidenceScores;
@@ -54,7 +54,7 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> The sentiment of the sentence. </summary>
-        public TokenSentiment Sentiment { get; }
+        public TokenSentimentValue Sentiment { get; }
 
         /// <summary> Represents the confidence scores across all sentiment classes: positive and negative. </summary>
         public TargetConfidenceScoreLabel ConfidenceScores { get; }

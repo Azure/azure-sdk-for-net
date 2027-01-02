@@ -19,20 +19,20 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Initializes a new instance of <see cref="AnswersFromTextOptions"/>. </summary>
         /// <param name="question"> User question to query against the given text records. </param>
-        /// <param name="textDocuments"> Text records to be searched for given question. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="question"/> or <paramref name="textDocuments"/> is null. </exception>
-        public AnswersFromTextOptions(string question, IEnumerable<TextDocument> textDocuments)
+        /// <param name="records"> Text records to be searched for given question. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="question"/> or <paramref name="records"/> is null. </exception>
+        public AnswersFromTextOptions(string question, IEnumerable<TextDocument> records)
         {
             Argument.AssertNotNull(question, nameof(question));
-            Argument.AssertNotNull(textDocuments, nameof(textDocuments));
+            Argument.AssertNotNull(records, nameof(records));
 
             Question = question;
-            TextDocuments = textDocuments.ToList();
+            Records = records.ToList();
         }
 
         /// <summary> Initializes a new instance of <see cref="AnswersFromTextOptions"/>. </summary>
         /// <param name="question"> User question to query against the given text records. </param>
-        /// <param name="textDocuments"> Text records to be searched for given question. </param>
+        /// <param name="records"> Text records to be searched for given question. </param>
         /// <param name="language">
         /// Language of the text records. This is BCP-47 representation of a language. For
         /// example, use "en" for English; "es" for Spanish etc. If not set, use "en" for
@@ -44,10 +44,10 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         /// see https://aka.ms/text-analytics-offsets.
         /// </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AnswersFromTextOptions(string question, IList<TextDocument> textDocuments, string language, StringIndexType? stringIndexType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AnswersFromTextOptions(string question, IList<TextDocument> records, string language, StringIndexType? stringIndexType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Question = question;
-            TextDocuments = textDocuments;
+            Records = records;
             Language = language;
             StringIndexType = stringIndexType;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -57,7 +57,7 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         public string Question { get; }
 
         /// <summary> Text records to be searched for given question. </summary>
-        public IList<TextDocument> TextDocuments { get; }
+        public IList<TextDocument> Records { get; }
 
         /// <summary>
         /// Language of the text records. This is BCP-47 representation of a language. For

@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Text
         /// <param name="language"> Language used in the data source. </param>
         /// <param name="url"> URL for the entity's page from the data source. </param>
         /// <param name="dataSource"> Data source used to extract entity linking, such as Wiki/Bing etc. </param>
-        internal LinkedEntity(string name, IEnumerable<EntityLinkingMatch> matches, string language, string url, string dataSource)
+        internal LinkedEntity(string name, IEnumerable<Match> matches, string language, string url, string dataSource)
         {
             Name = name;
             Matches = matches.ToList();
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Text
         /// <param name="dataSource"> Data source used to extract entity linking, such as Wiki/Bing etc. </param>
         /// <param name="bingId"> Bing Entity Search API unique identifier of the recognized entity. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LinkedEntity(string name, IList<EntityLinkingMatch> matches, string language, string id, string url, string dataSource, string bingId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LinkedEntity(string name, IList<Match> matches, string language, string id, string url, string dataSource, string bingId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             Matches = matches;
@@ -57,7 +57,7 @@ namespace Azure.AI.Language.Text
         public string Name { get; }
 
         /// <summary> List of instances this entity appears in the text. </summary>
-        public IList<EntityLinkingMatch> Matches { get; }
+        public IList<Match> Matches { get; }
 
         /// <summary> Language used in the data source. </summary>
         public string Language { get; }

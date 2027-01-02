@@ -23,7 +23,7 @@ namespace Azure.AI.Language.Text
         /// <param name="length"> The length of the target. </param>
         /// <param name="text"> The target text detected. </param>
         /// <param name="isNegated"> The indicator representing if the assessment is negated. </param>
-        internal SentenceAssessment(TokenSentiment sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, bool isNegated)
+        internal SentenceAssessment(TokenSentimentValue sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, bool isNegated)
         {
             Sentiment = sentiment;
             ConfidenceScores = confidenceScores;
@@ -41,7 +41,7 @@ namespace Azure.AI.Language.Text
         /// <param name="text"> The target text detected. </param>
         /// <param name="isNegated"> The indicator representing if the assessment is negated. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SentenceAssessment(TokenSentiment sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, bool isNegated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SentenceAssessment(TokenSentimentValue sentiment, TargetConfidenceScoreLabel confidenceScores, int offset, int length, string text, bool isNegated, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Sentiment = sentiment;
             ConfidenceScores = confidenceScores;
@@ -53,7 +53,7 @@ namespace Azure.AI.Language.Text
         }
 
         /// <summary> The sentiment of the sentence. </summary>
-        public TokenSentiment Sentiment { get; }
+        public TokenSentimentValue Sentiment { get; }
 
         /// <summary> Represents the confidence scores across all sentiment classes: positive and negative. </summary>
         public TargetConfidenceScoreLabel ConfidenceScores { get; }

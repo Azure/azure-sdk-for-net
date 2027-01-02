@@ -40,7 +40,7 @@ namespace Azure.ResourceManager.BillingBenefits
         /// <param name="sku"> The resource model definition representing SKU. </param>
         /// <param name="plan"> Plan for the resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal FreeServicesData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, FreeServicesProperties properties, string managedBy, string kind, string eTag, ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
+        internal FreeServicesData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, FreeServicesProperties properties, string managedBy, string kind, string eTag, ResourceManager.Models.ManagedServiceIdentity identity, BillingBenefitsSku sku, BillingBenefitsPlan plan, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)
         {
             Properties = properties;
             ManagedBy = managedBy;
@@ -65,7 +65,7 @@ namespace Azure.ResourceManager.BillingBenefits
         public string ETag { get; }
 
         /// <summary> Managed service identity (system assigned and/or user assigned identities). </summary>
-        public ManagedServiceIdentity Identity { get; set; }
+        public ResourceManager.Models.ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The resource model definition representing SKU. </summary>
         public BillingBenefitsSku Sku { get; set; }

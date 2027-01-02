@@ -94,7 +94,7 @@ namespace Azure.AI.Language.Text
             writer.WriteStringValue(ModelVersion);
             writer.WritePropertyName("documents"u8);
             writer.WriteStartArray();
-            foreach (EntityLinkingActionResult item in Documents)
+            foreach (EntityLinkingResultWithDetectedLanguage item in Documents)
             {
                 writer.WriteObjectValue(item, options);
             }
@@ -144,7 +144,7 @@ namespace Azure.AI.Language.Text
             IList<DocumentError> errors = default;
             RequestStatistics statistics = default;
             string modelVersion = default;
-            IList<EntityLinkingActionResult> documents = default;
+            IList<EntityLinkingResultWithDetectedLanguage> documents = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -174,10 +174,10 @@ namespace Azure.AI.Language.Text
                 }
                 if (prop.NameEquals("documents"u8))
                 {
-                    List<EntityLinkingActionResult> array = new List<EntityLinkingActionResult>();
+                    List<EntityLinkingResultWithDetectedLanguage> array = new List<EntityLinkingResultWithDetectedLanguage>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(EntityLinkingActionResult.DeserializeEntityLinkingActionResult(item, options));
+                        array.Add(EntityLinkingResultWithDetectedLanguage.DeserializeEntityLinkingResultWithDetectedLanguage(item, options));
                     }
                     documents = array;
                     continue;
@@ -187,7 +187,7 @@ namespace Azure.AI.Language.Text
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new EntityLinkingResult(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, documents ?? new ChangeTrackingList<EntityLinkingActionResult>(), additionalBinaryDataProperties);
+            return new EntityLinkingResult(errors ?? new ChangeTrackingList<DocumentError>(), statistics, modelVersion, documents ?? new ChangeTrackingList<EntityLinkingResultWithDetectedLanguage>(), additionalBinaryDataProperties);
         }
     }
 }

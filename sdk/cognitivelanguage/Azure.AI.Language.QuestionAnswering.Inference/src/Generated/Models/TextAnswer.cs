@@ -23,18 +23,18 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
 
         /// <summary> Initializes a new instance of <see cref="TextAnswer"/>. </summary>
         /// <param name="answer"> Answer. </param>
-        /// <param name="confidence"> answer confidence score, value ranges from 0 to 1. </param>
+        /// <param name="confidenceScore"> answer confidence score, value ranges from 0 to 1. </param>
         /// <param name="id"> record ID. </param>
-        /// <param name="shortAnswer"> Answer span object with respect to user's question. </param>
+        /// <param name="answerSpan"> Answer span object with respect to user's question. </param>
         /// <param name="offset"> The sentence offset from the start of the document. </param>
         /// <param name="length"> The length of the sentence. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal TextAnswer(string answer, double? confidence, string id, AnswerSpan shortAnswer, int? offset, int? length, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal TextAnswer(string answer, double? confidenceScore, string id, AnswerSpan answerSpan, int? offset, int? length, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Answer = answer;
-            Confidence = confidence;
+            ConfidenceScore = confidenceScore;
             Id = id;
-            ShortAnswer = shortAnswer;
+            AnswerSpan = answerSpan;
             Offset = offset;
             Length = length;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
@@ -44,13 +44,13 @@ namespace Azure.AI.Language.QuestionAnswering.Inference
         public string Answer { get; }
 
         /// <summary> answer confidence score, value ranges from 0 to 1. </summary>
-        public double? Confidence { get; }
+        public double? ConfidenceScore { get; }
 
         /// <summary> record ID. </summary>
         public string Id { get; }
 
         /// <summary> Answer span object with respect to user's question. </summary>
-        public AnswerSpan ShortAnswer { get; }
+        public AnswerSpan AnswerSpan { get; }
 
         /// <summary> The sentence offset from the start of the document. </summary>
         public int? Offset { get; }

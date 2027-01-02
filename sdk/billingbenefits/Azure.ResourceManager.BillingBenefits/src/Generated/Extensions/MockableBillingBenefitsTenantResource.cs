@@ -13,7 +13,6 @@ using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.ResourceManager;
 using Azure.ResourceManager.BillingBenefits;
-using Azure.ResourceManager.BillingBenefits.Models;
 using Azure.ResourceManager.Resources;
 
 namespace Azure.ResourceManager.BillingBenefits.Mocking
@@ -52,11 +51,11 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
 
         private SellerResource SellerResourceRestClient => _sellerResourceRestClient ??= new SellerResource(SellerResourceClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-12-01-preview");
 
-        /// <summary> Gets a collection of BillingBenefitsSavingsPlanOrderAliases in the <see cref="TenantResource"/>. </summary>
-        /// <returns> An object representing collection of BillingBenefitsSavingsPlanOrderAliases and their operations over a BillingBenefitsSavingsPlanOrderAliasResource. </returns>
-        public virtual BillingBenefitsSavingsPlanOrderAliasCollection GetBillingBenefitsSavingsPlanOrderAliases()
+        /// <summary> Gets a collection of SavingsPlanOrderAliasModels in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of SavingsPlanOrderAliasModels and their operations over a SavingsPlanOrderAliasModelResource. </returns>
+        public virtual SavingsPlanOrderAliasModelCollection GetSavingsPlanOrderAliasModels()
         {
-            return GetCachedClient(client => new BillingBenefitsSavingsPlanOrderAliasCollection(client, Id));
+            return GetCachedClient(client => new SavingsPlanOrderAliasModelCollection(client, Id));
         }
 
         /// <summary>
@@ -81,11 +80,11 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="savingsPlanOrderAliasName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="savingsPlanOrderAliasName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<BillingBenefitsSavingsPlanOrderAliasResource>> GetBillingBenefitsSavingsPlanOrderAliasAsync(string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SavingsPlanOrderAliasModelResource>> GetSavingsPlanOrderAliasModelAsync(string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(savingsPlanOrderAliasName, nameof(savingsPlanOrderAliasName));
 
-            return await GetBillingBenefitsSavingsPlanOrderAliases().GetAsync(savingsPlanOrderAliasName, cancellationToken).ConfigureAwait(false);
+            return await GetSavingsPlanOrderAliasModels().GetAsync(savingsPlanOrderAliasName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -110,18 +109,18 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="savingsPlanOrderAliasName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="savingsPlanOrderAliasName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<BillingBenefitsSavingsPlanOrderAliasResource> GetBillingBenefitsSavingsPlanOrderAlias(string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
+        public virtual Response<SavingsPlanOrderAliasModelResource> GetSavingsPlanOrderAliasModel(string savingsPlanOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(savingsPlanOrderAliasName, nameof(savingsPlanOrderAliasName));
 
-            return GetBillingBenefitsSavingsPlanOrderAliases().Get(savingsPlanOrderAliasName, cancellationToken);
+            return GetSavingsPlanOrderAliasModels().Get(savingsPlanOrderAliasName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of BillingBenefitsSavingsPlanOrders in the <see cref="TenantResource"/>. </summary>
-        /// <returns> An object representing collection of BillingBenefitsSavingsPlanOrders and their operations over a BillingBenefitsSavingsPlanOrderResource. </returns>
-        public virtual BillingBenefitsSavingsPlanOrderCollection GetBillingBenefitsSavingsPlanOrders()
+        /// <summary> Gets a collection of SavingsPlanOrderModels in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of SavingsPlanOrderModels and their operations over a SavingsPlanOrderModelResource. </returns>
+        public virtual SavingsPlanOrderModelCollection GetSavingsPlanOrderModels()
         {
-            return GetCachedClient(client => new BillingBenefitsSavingsPlanOrderCollection(client, Id));
+            return GetCachedClient(client => new SavingsPlanOrderModelCollection(client, Id));
         }
 
         /// <summary>
@@ -147,11 +146,11 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="savingsPlanOrderId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="savingsPlanOrderId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<BillingBenefitsSavingsPlanOrderResource>> GetBillingBenefitsSavingsPlanOrderAsync(string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SavingsPlanOrderModelResource>> GetSavingsPlanOrderModelAsync(string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(savingsPlanOrderId, nameof(savingsPlanOrderId));
 
-            return await GetBillingBenefitsSavingsPlanOrders().GetAsync(savingsPlanOrderId, expand, cancellationToken).ConfigureAwait(false);
+            return await GetSavingsPlanOrderModels().GetAsync(savingsPlanOrderId, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -177,47 +176,18 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="savingsPlanOrderId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="savingsPlanOrderId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<BillingBenefitsSavingsPlanOrderResource> GetBillingBenefitsSavingsPlanOrder(string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
+        public virtual Response<SavingsPlanOrderModelResource> GetSavingsPlanOrderModel(string savingsPlanOrderId, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(savingsPlanOrderId, nameof(savingsPlanOrderId));
 
-            return GetBillingBenefitsSavingsPlanOrders().Get(savingsPlanOrderId, expand, cancellationToken);
+            return GetSavingsPlanOrderModels().Get(savingsPlanOrderId, expand, cancellationToken);
         }
 
-        /// <summary> Gets a collection of BillingBenefitsReservationOrderAliases in the <see cref="TenantResource"/>. </summary>
-        /// <returns> An object representing collection of BillingBenefitsReservationOrderAliases and their operations over a BillingBenefitsReservationOrderAliasResource. </returns>
-        public virtual BillingBenefitsReservationOrderAliasCollection GetBillingBenefitsReservationOrderAliases()
+        /// <summary> Gets a collection of ReservationOrderAliasResponses in the <see cref="TenantResource"/>. </summary>
+        /// <returns> An object representing collection of ReservationOrderAliasResponses and their operations over a ReservationOrderAliasResponseResource. </returns>
+        public virtual ReservationOrderAliasResponseCollection GetReservationOrderAliasResponses()
         {
-            return GetCachedClient(client => new BillingBenefitsReservationOrderAliasCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Get a reservation order alias.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.BillingBenefits/reservationOrderAliases/{reservationOrderAliasName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> ReservationOrderAliasResponses_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="reservationOrderAliasName"> Name of the reservation order alias. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="reservationOrderAliasName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="reservationOrderAliasName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<BillingBenefitsReservationOrderAliasResource>> GetBillingBenefitsReservationOrderAliasAsync(string reservationOrderAliasName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(reservationOrderAliasName, nameof(reservationOrderAliasName));
-
-            return await GetBillingBenefitsReservationOrderAliases().GetAsync(reservationOrderAliasName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new ReservationOrderAliasResponseCollection(client, Id));
         }
 
         /// <summary>
@@ -242,11 +212,40 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="reservationOrderAliasName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="reservationOrderAliasName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<BillingBenefitsReservationOrderAliasResource> GetBillingBenefitsReservationOrderAlias(string reservationOrderAliasName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ReservationOrderAliasResponseResource>> GetReservationOrderAliasResponseAsync(string reservationOrderAliasName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(reservationOrderAliasName, nameof(reservationOrderAliasName));
 
-            return GetBillingBenefitsReservationOrderAliases().Get(reservationOrderAliasName, cancellationToken);
+            return await GetReservationOrderAliasResponses().GetAsync(reservationOrderAliasName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Get a reservation order alias.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /providers/Microsoft.BillingBenefits/reservationOrderAliases/{reservationOrderAliasName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ReservationOrderAliasResponses_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-12-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="reservationOrderAliasName"> Name of the reservation order alias. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="reservationOrderAliasName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="reservationOrderAliasName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<ReservationOrderAliasResponseResource> GetReservationOrderAliasResponse(string reservationOrderAliasName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(reservationOrderAliasName, nameof(reservationOrderAliasName));
+
+            return GetReservationOrderAliasResponses().Get(reservationOrderAliasName, cancellationToken);
         }
 
         /// <summary>
@@ -273,14 +272,14 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="selectedState"> The selected provisioning state. </param>
         /// <param name="take"> To number of savings plans to return. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="BillingBenefitsSavingsPlanResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BillingBenefitsSavingsPlanResource> GetBillingBenefitsSavingsPlansAsync(string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SavingsPlanModelResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<SavingsPlanModelResource> GetAllAsync(string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new SavingsPlanOperationGroup.GetBillingBenefitsSavingsPlansAsyncCollectionResultOfT(
+            return new AsyncPageableWrapper<SavingsPlanModelData, SavingsPlanModelResource>(new SavingsPlanOperationGroup.GetAllAsyncCollectionResultOfT(
                 SavingsPlanOperationGroupRestClient,
                 filter,
                 @orderby,
@@ -289,7 +288,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
                 selectedState,
                 take,
                 context,
-                "MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlans"), data => new BillingBenefitsSavingsPlanResource(Client, data));
+                "MockableBillingBenefitsTenantResource.GetAll"), data => new SavingsPlanModelResource(Client, data));
         }
 
         /// <summary>
@@ -316,14 +315,14 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
         /// <param name="selectedState"> The selected provisioning state. </param>
         /// <param name="take"> To number of savings plans to return. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="BillingBenefitsSavingsPlanResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BillingBenefitsSavingsPlanResource> GetBillingBenefitsSavingsPlans(string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="SavingsPlanModelResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<SavingsPlanModelResource> GetAll(string filter = default, string @orderby = default, string refreshSummary = default, float? skiptoken = default, string selectedState = default, float? take = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<BillingBenefitsSavingsPlanData, BillingBenefitsSavingsPlanResource>(new SavingsPlanOperationGroup.GetBillingBenefitsSavingsPlansCollectionResultOfT(
+            return new PageableWrapper<SavingsPlanModelData, SavingsPlanModelResource>(new SavingsPlanOperationGroup.GetAllCollectionResultOfT(
                 SavingsPlanOperationGroupRestClient,
                 filter,
                 @orderby,
@@ -332,167 +331,7 @@ namespace Azure.ResourceManager.BillingBenefits.Mocking
                 selectedState,
                 take,
                 context,
-                "MockableBillingBenefitsTenantResource.GetBillingBenefitsSavingsPlans"), data => new BillingBenefitsSavingsPlanResource(Client, data));
-        }
-
-        /// <summary>
-        /// Validate savings plan purchase.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.BillingBenefits/validate. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BenefitOperationGroup_Validate. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<BenefitValidateResult>> ValidateBillingBenefitsSavingsPlanPurchaseAsync(BenefitValidateContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = BenefitClientDiagnostics.CreateScope("MockableBillingBenefitsTenantResource.ValidateBillingBenefitsSavingsPlanPurchase");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = BenefitRestClient.CreateValidateBillingBenefitsSavingsPlanPurchaseRequest(BenefitValidateContent.ToRequestContent(content), context);
-                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<BenefitValidateResult> response = Response.FromValue(BenefitValidateResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// Validate savings plan purchase.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.BillingBenefits/validate. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> BenefitOperationGroup_Validate. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<BenefitValidateResult> ValidateBillingBenefitsSavingsPlanPurchase(BenefitValidateContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            using DiagnosticScope scope = BenefitClientDiagnostics.CreateScope("MockableBillingBenefitsTenantResource.ValidateBillingBenefitsSavingsPlanPurchase");
-            scope.Start();
-            try
-            {
-                RequestContext context = new RequestContext
-                {
-                    CancellationToken = cancellationToken
-                };
-                HttpMessage message = BenefitRestClient.CreateValidateBillingBenefitsSavingsPlanPurchaseRequest(BenefitValidateContent.ToRequestContent(content), context);
-                Response result = Pipeline.ProcessMessage(message, context);
-                Response<BenefitValidateResult> response = Response.FromValue(BenefitValidateResult.FromResponse(result), result);
-                if (response.Value == null)
-                {
-                    throw new RequestFailedException(response.GetRawResponse());
-                }
-                return response;
-            }
-            catch (Exception e)
-            {
-                scope.Failed(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// List maccs by billing account
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.BillingBenefits/listSellerResources. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> SellerResourceOperationGroup_List. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        /// <returns> A collection of <see cref="MaccResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<MaccResource> GetMaccsAsync(SellerResourceListContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new AsyncPageableWrapper<MaccData, MaccResource>(new SellerResource.GetMaccsAsyncCollectionResultOfT(SellerResourceRestClient, SellerResourceListContent.ToRequestContent(content), context, "MockableBillingBenefitsTenantResource.GetMaccs"), data => new MaccResource(Client, data));
-        }
-
-        /// <summary>
-        /// List maccs by billing account
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /providers/Microsoft.BillingBenefits/listSellerResources. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> SellerResourceOperationGroup_List. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2025-12-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="content"> The request body. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        /// <returns> A collection of <see cref="MaccResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<MaccResource> GetMaccs(SellerResourceListContent content, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(content, nameof(content));
-
-            RequestContext context = new RequestContext
-            {
-                CancellationToken = cancellationToken
-            };
-            return new PageableWrapper<MaccData, MaccResource>(new SellerResource.GetMaccsCollectionResultOfT(SellerResourceRestClient, SellerResourceListContent.ToRequestContent(content), context, "MockableBillingBenefitsTenantResource.GetMaccs"), data => new MaccResource(Client, data));
+                "MockableBillingBenefitsTenantResource.GetAll"), data => new SavingsPlanModelResource(Client, data));
         }
     }
 }
