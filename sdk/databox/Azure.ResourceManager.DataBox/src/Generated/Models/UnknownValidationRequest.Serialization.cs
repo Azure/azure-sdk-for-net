@@ -13,7 +13,7 @@ using Azure.ResourceManager.DataBox;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
-    internal partial class UnknownValidationRequest : DataBoxValidationContent, IJsonModel<DataBoxValidationContent>
+    internal partial class UnknownValidationRequest : DataBoxValidationContent, IJsonModel<ValidationContent>
     {
         /// <summary> Initializes a new instance of <see cref="UnknownValidationRequest"/> for deserialization. </summary>
         internal UnknownValidationRequest()
@@ -22,50 +22,50 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxValidationContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected virtual UnknownValidationRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataBoxValidationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ValidationContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))
                     {
-                        return DeserializeDataBoxValidationContent(document.RootElement, options);
+                        return DataBoxValidationContent.DeserializeDataBoxValidationContent(document.RootElement, options);
                     }
                 default:
-                    throw new FormatException($"The model {nameof(DataBoxValidationContent)} does not support reading '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ValidationContent)} does not support reading '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
+        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataBoxValidationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ValidationContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
             {
                 case "J":
                     return ModelReaderWriter.Write(this, options, AzureResourceManagerDataBoxContext.Default);
                 default:
-                    throw new FormatException($"The model {nameof(DataBoxValidationContent)} does not support writing '{options.Format}' format.");
+                    throw new FormatException($"The model {nameof(ValidationContent)} does not support writing '{options.Format}' format.");
             }
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DataBoxValidationContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
+        BinaryData IPersistableModel<ValidationContent>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);
 
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DataBoxValidationContent IPersistableModel<DataBoxValidationContent>.Create(BinaryData data, ModelReaderWriterOptions options)
+        ValidationContent IPersistableModel<ValidationContent>.Create(BinaryData data, ModelReaderWriterOptions options)
         {
-            return PersistableModelCreateCore(data, options);
+            return (ValidationContent)PersistableModelCreateCore(data, options);
         }
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DataBoxValidationContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
+        string IPersistableModel<ValidationContent>.GetFormatFromOptions(ModelReaderWriterOptions options) => "J";
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DataBoxValidationContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        void IJsonModel<ValidationContent>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
             writer.WriteStartObject();
             JsonModelWriteCore(writer, options);
@@ -74,34 +74,48 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="writer"> The JSON writer. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
+        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataBoxValidationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ValidationContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DataBoxValidationContent)} does not support writing '{format}' format.");
+                throw new FormatException($"The model {nameof(ValidationContent)} does not support writing '{format}' format.");
             }
-            base.JsonModelWriteCore(writer, options);
+            if (options.Format != "W" && _additionalBinaryDataProperties != null)
+            {
+                foreach (var item in _additionalBinaryDataProperties)
+                {
+                    writer.WritePropertyName(item.Key);
+#if NET6_0_OR_GREATER
+                    writer.WriteRawValue(item.Value);
+#else
+                    using (JsonDocument document = JsonDocument.Parse(item.Value))
+                    {
+                        JsonSerializer.Serialize(writer, document.RootElement);
+                    }
+#endif
+                }
+            }
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DataBoxValidationContent IJsonModel<DataBoxValidationContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        ValidationContent IJsonModel<ValidationContent>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            return JsonModelCreateCore(ref reader, options);
+            return (ValidationContent)JsonModelCreateCore(ref reader, options);
         }
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxValidationContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected virtual UnknownValidationRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
-            string format = options.Format == "W" ? ((IPersistableModel<DataBoxValidationContent>)this).GetFormatFromOptions(options) : options.Format;
+            string format = options.Format == "W" ? ((IPersistableModel<ValidationContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
             {
-                throw new FormatException($"The model {nameof(DataBoxValidationContent)} does not support reading '{format}' format.");
+                throw new FormatException($"The model {nameof(ValidationContent)} does not support reading '{format}' format.");
             }
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
-            return DeserializeDataBoxValidationContent(document.RootElement, options);
+            return DataBoxValidationContent.DeserializeDataBoxValidationContent(document.RootElement, options);
         }
 
         /// <param name="element"> The JSON element to deserialize. </param>
@@ -112,32 +126,15 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            string validationCategory = "unknown";
-            IList<DataBoxValidationInputContent> individualRequestDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
-                if (prop.NameEquals("validationCategory"u8))
-                {
-                    validationCategory = prop.Value.GetString();
-                    continue;
-                }
-                if (prop.NameEquals("individualRequestDetails"u8))
-                {
-                    List<DataBoxValidationInputContent> array = new List<DataBoxValidationInputContent>();
-                    foreach (var item in prop.Value.EnumerateArray())
-                    {
-                        array.Add(DataBoxValidationInputContent.DeserializeDataBoxValidationInputContent(item, options));
-                    }
-                    individualRequestDetails = array;
-                    continue;
-                }
                 if (options.Format != "W")
                 {
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new UnknownValidationRequest(validationCategory, individualRequestDetails ?? new ChangeTrackingList<DataBoxValidationInputContent>(), additionalBinaryDataProperties);
+            return new UnknownValidationRequest(additionalBinaryDataProperties);
         }
     }
 }

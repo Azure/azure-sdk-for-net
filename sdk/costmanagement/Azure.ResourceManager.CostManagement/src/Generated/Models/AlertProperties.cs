@@ -28,13 +28,13 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="details"> Alert details. </param>
         /// <param name="costEntityId"> related budget. </param>
         /// <param name="status"> alert status. </param>
-        /// <param name="createdOn"> dateTime in which alert was created. </param>
-        /// <param name="closeOn"> dateTime in which alert was closed. </param>
-        /// <param name="modifiedOn"> dateTime in which alert was last modified. </param>
+        /// <param name="creationTime"> dateTime in which alert was created. </param>
+        /// <param name="closeTime"> dateTime in which alert was closed. </param>
+        /// <param name="modificationTime"> dateTime in which alert was last modified. </param>
         /// <param name="statusModificationUserName"> User who last modified the alert. </param>
-        /// <param name="statusModifiedOn"> dateTime in which the alert status was last modified. </param>
+        /// <param name="statusModificationTime"> dateTime in which the alert status was last modified. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AlertProperties(AlertPropertiesDefinition definition, string description, CostManagementAlertSource? source, AlertPropertiesDetails details, string costEntityId, CostManagementAlertStatus? status, DateTimeOffset? createdOn, DateTimeOffset? closeOn, DateTimeOffset? modifiedOn, string statusModificationUserName, DateTimeOffset? statusModifiedOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AlertProperties(AlertPropertiesDefinition definition, string description, AlertSource? source, AlertPropertiesDetails details, string costEntityId, AlertStatus? status, string creationTime, string closeTime, string modificationTime, string statusModificationUserName, string statusModificationTime, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Definition = definition;
             Description = description;
@@ -42,11 +42,11 @@ namespace Azure.ResourceManager.CostManagement.Models
             Details = details;
             CostEntityId = costEntityId;
             Status = status;
-            CreatedOn = createdOn;
-            CloseOn = closeOn;
-            ModifiedOn = modifiedOn;
+            CreationTime = creationTime;
+            CloseTime = closeTime;
+            ModificationTime = modificationTime;
             StatusModificationUserName = statusModificationUserName;
-            StatusModifiedOn = statusModifiedOn;
+            StatusModificationTime = statusModificationTime;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -57,7 +57,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string Description { get; set; }
 
         /// <summary> Source of alert. </summary>
-        public CostManagementAlertSource? Source { get; set; }
+        public AlertSource? Source { get; set; }
 
         /// <summary> Alert details. </summary>
         public AlertPropertiesDetails Details { get; set; }
@@ -66,21 +66,21 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string CostEntityId { get; set; }
 
         /// <summary> alert status. </summary>
-        public CostManagementAlertStatus? Status { get; set; }
+        public AlertStatus? Status { get; set; }
 
         /// <summary> dateTime in which alert was created. </summary>
-        public DateTimeOffset? CreatedOn { get; set; }
+        public string CreationTime { get; set; }
 
         /// <summary> dateTime in which alert was closed. </summary>
-        public DateTimeOffset? CloseOn { get; set; }
+        public string CloseTime { get; set; }
 
         /// <summary> dateTime in which alert was last modified. </summary>
-        public DateTimeOffset? ModifiedOn { get; set; }
+        public string ModificationTime { get; set; }
 
         /// <summary> User who last modified the alert. </summary>
         public string StatusModificationUserName { get; set; }
 
         /// <summary> dateTime in which the alert status was last modified. </summary>
-        public DateTimeOffset? StatusModifiedOn { get; set; }
+        public string StatusModificationTime { get; set; }
     }
 }

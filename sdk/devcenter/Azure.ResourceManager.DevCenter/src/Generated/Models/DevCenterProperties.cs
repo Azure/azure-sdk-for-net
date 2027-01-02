@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of the devcenter. </summary>
-    internal partial class DevCenterProperties : DevCenterUpdateProperties
+    public partial class DevCenterProperties : DevCenterUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="DevCenterProperties"/>. </summary>
         public DevCenterProperties()
@@ -27,16 +27,16 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="devCenterUri"> The URI of the Dev Center. </param>
-        internal DevCenterProperties(Encryption encryption, string displayName, DevCenterProjectCatalogSettings projectCatalogSettings, DevCenterNetworkSettings networkSettings, DevBoxProvisioningSettings devBoxProvisioningSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState, Uri devCenterUri) : base(encryption, displayName, projectCatalogSettings, networkSettings, devBoxProvisioningSettings, additionalBinaryDataProperties)
+        internal DevCenterProperties(Encryption encryption, string displayName, DevCenterProjectCatalogSettings projectCatalogSettings, DevCenterNetworkSettings networkSettings, DevBoxProvisioningSettings devBoxProvisioningSettings, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState, string devCenterUri) : base(encryption, displayName, projectCatalogSettings, networkSettings, devBoxProvisioningSettings, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DevCenterUri = devCenterUri;
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The URI of the Dev Center. </summary>
-        public Uri DevCenterUri { get; }
+        public string DevCenterUri { get; }
     }
 }

@@ -26,20 +26,20 @@ namespace Azure.ResourceManager.DependencyMap.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DependencyMapResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="MapsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DependencyMapResource"/> object. </returns>
-        public virtual DependencyMapResource GetDependencyMapResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="MapsResource"/> object. </returns>
+        public virtual MapsResource GetMapsResource(ResourceIdentifier id)
         {
-            return new DependencyMapResource(Client, id);
+            return new MapsResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DependencyMapDiscoverySourceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="DiscoverySourceResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DependencyMapDiscoverySourceResource"/> object. </returns>
-        public virtual DependencyMapDiscoverySourceResource GetDependencyMapDiscoverySourceResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="DiscoverySourceResource"/> object. </returns>
+        public virtual DiscoverySourceResource GetDiscoverySourceResource(ResourceIdentifier id)
         {
-            return new DependencyMapDiscoverySourceResource(Client, id);
+            return new DiscoverySourceResource(Client, id);
         }
     }
 }

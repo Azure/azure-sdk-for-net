@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
@@ -129,7 +128,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 writer.WritePropertyName("kpis"u8);
                 writer.WriteStartArray();
-                foreach (ViewKpiProperties item in Kpis)
+                foreach (KpiProperties item in Kpis)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +138,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 writer.WritePropertyName("pivots"u8);
                 writer.WriteStartArray();
-                foreach (ViewPivotProperties item in Pivots)
+                foreach (PivotProperties item in Pivots)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -188,17 +187,17 @@ namespace Azure.ResourceManager.CostManagement.Models
                 return null;
             }
             string displayName = default;
-            ResourceIdentifier scope = default;
+            string scope = default;
             DateTimeOffset? createdOn = default;
             DateTimeOffset? modifiedOn = default;
             string dateRange = default;
             string currency = default;
             ReportConfigDefinition query = default;
-            ViewChartType? chart = default;
+            ChartType? chart = default;
             AccumulatedType? accumulated = default;
-            ViewMetricType? metric = default;
-            IList<ViewKpiProperties> kpis = default;
-            IList<ViewPivotProperties> pivots = default;
+            MetricType? metric = default;
+            IList<KpiProperties> kpis = default;
+            IList<PivotProperties> pivots = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -209,11 +208,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("scope"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    scope = new ResourceIdentifier(prop.Value.GetString());
+                    scope = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("createdOn"u8))
@@ -259,7 +254,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    chart = new ViewChartType(prop.Value.GetString());
+                    chart = new ChartType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("accumulated"u8))
@@ -277,7 +272,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    metric = new ViewMetricType(prop.Value.GetString());
+                    metric = new MetricType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("kpis"u8))
@@ -286,10 +281,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    List<ViewKpiProperties> array = new List<ViewKpiProperties>();
+                    List<KpiProperties> array = new List<KpiProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ViewKpiProperties.DeserializeViewKpiProperties(item, options));
+                        array.Add(KpiProperties.DeserializeKpiProperties(item, options));
                     }
                     kpis = array;
                     continue;
@@ -300,10 +295,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    List<ViewPivotProperties> array = new List<ViewPivotProperties>();
+                    List<PivotProperties> array = new List<PivotProperties>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(ViewPivotProperties.DeserializeViewPivotProperties(item, options));
+                        array.Add(PivotProperties.DeserializePivotProperties(item, options));
                     }
                     pivots = array;
                     continue;
@@ -324,8 +319,8 @@ namespace Azure.ResourceManager.CostManagement.Models
                 chart,
                 accumulated,
                 metric,
-                kpis ?? new ChangeTrackingList<ViewKpiProperties>(),
-                pivots ?? new ChangeTrackingList<ViewPivotProperties>(),
+                kpis ?? new ChangeTrackingList<KpiProperties>(),
+                pivots ?? new ChangeTrackingList<PivotProperties>(),
                 additionalBinaryDataProperties);
         }
     }

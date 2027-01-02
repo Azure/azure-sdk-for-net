@@ -95,10 +95,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WritePropertyName("transportAvailabilityRequest"u8);
                 writer.WriteObjectValue(TransportAvailabilityRequest, options);
             }
-            if (Optional.IsDefined(DataCenterAddressRequest))
+            if (Optional.IsDefined(DatacenterAddressRequest))
             {
                 writer.WritePropertyName("datacenterAddressRequest"u8);
-                writer.WriteObjectValue(DataCenterAddressRequest, options);
+                writer.WriteObjectValue(DatacenterAddressRequest, options);
             }
             if (Optional.IsDefined(DeviceCapabilityRequest))
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DataBox.Models
             }
             ScheduleAvailabilityContent scheduleAvailabilityRequest = default;
             TransportAvailabilityContent transportAvailabilityRequest = default;
-            DataCenterAddressContent dataCenterAddressRequest = default;
+            DatacenterAddressContent datacenterAddressRequest = default;
             DeviceCapabilityContent deviceCapabilityRequest = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAddressRequest = DataCenterAddressContent.DeserializeDataCenterAddressContent(prop.Value, options);
+                    datacenterAddressRequest = DatacenterAddressContent.DeserializeDatacenterAddressContent(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deviceCapabilityRequest"u8))
@@ -195,7 +195,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RegionConfigurationContent(scheduleAvailabilityRequest, transportAvailabilityRequest, dataCenterAddressRequest, deviceCapabilityRequest, additionalBinaryDataProperties);
+            return new RegionConfigurationContent(scheduleAvailabilityRequest, transportAvailabilityRequest, datacenterAddressRequest, deviceCapabilityRequest, additionalBinaryDataProperties);
         }
     }
 }

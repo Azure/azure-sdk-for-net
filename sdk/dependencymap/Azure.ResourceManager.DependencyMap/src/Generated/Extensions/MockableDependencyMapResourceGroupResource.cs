@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.DependencyMap.Mocking
         {
         }
 
-        /// <summary> Gets a collection of DependencyMaps in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DependencyMaps and their operations over a DependencyMapResource. </returns>
-        public virtual DependencyMapCollection GetDependencyMaps()
+        /// <summary> Gets a collection of MapsResources in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of MapsResources and their operations over a MapsResource. </returns>
+        public virtual MapsResourceCollection GetMapsResources()
         {
-            return GetCachedClient(client => new DependencyMapCollection(client, Id));
+            return GetCachedClient(client => new MapsResourceCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.DependencyMap.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="mapName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="mapName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DependencyMapResource>> GetDependencyMapAsync(string mapName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<MapsResource>> GetMapsResourceAsync(string mapName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(mapName, nameof(mapName));
 
-            return await GetDependencyMaps().GetAsync(mapName, cancellationToken).ConfigureAwait(false);
+            return await GetMapsResources().GetAsync(mapName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.DependencyMap.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="mapName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="mapName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DependencyMapResource> GetDependencyMap(string mapName, CancellationToken cancellationToken = default)
+        public virtual Response<MapsResource> GetMapsResource(string mapName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(mapName, nameof(mapName));
 
-            return GetDependencyMaps().Get(mapName, cancellationToken);
+            return GetMapsResources().Get(mapName, cancellationToken);
         }
     }
 }

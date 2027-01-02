@@ -8,7 +8,7 @@
 using System.Threading;
 using Azure;
 
-namespace Azure.Developer.DevCenter
+namespace Azure.Developer._DevCenter
 {
     internal static partial class CancellationTokenExtensions
     {

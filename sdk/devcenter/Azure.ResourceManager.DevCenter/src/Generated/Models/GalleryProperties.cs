@@ -7,13 +7,12 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a gallery. </summary>
-    internal partial class GalleryProperties
+    public partial class GalleryProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="GalleryProperties"/>. </summary>
         /// <param name="galleryResourceId"> The resource ID of the backing Azure Compute Gallery. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="galleryResourceId"/> is null. </exception>
-        public GalleryProperties(ResourceIdentifier galleryResourceId)
+        public GalleryProperties(string galleryResourceId)
         {
             Argument.AssertNotNull(galleryResourceId, nameof(galleryResourceId));
 
@@ -32,7 +31,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="galleryResourceId"> The resource ID of the backing Azure Compute Gallery. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GalleryProperties(DevCenterProvisioningState? provisioningState, ResourceIdentifier galleryResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GalleryProperties(ProvisioningState? provisioningState, string galleryResourceId, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             GalleryResourceId = galleryResourceId;
@@ -40,9 +39,9 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The resource ID of the backing Azure Compute Gallery. </summary>
-        public ResourceIdentifier GalleryResourceId { get; set; }
+        public string GalleryResourceId { get; set; }
     }
 }

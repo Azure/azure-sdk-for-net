@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of the devcenter encryption set. These properties can be updated after the resource has been created. </summary>
-    internal partial class DevCenterEncryptionSetUpdateProperties : IJsonModel<DevCenterEncryptionSetUpdateProperties>
+    public partial class DevCenterEncryptionSetUpdateProperties : IJsonModel<DevCenterEncryptionSetUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -131,9 +131,9 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterDevboxDisksEncryptionEnableStatus? devboxDisksEncryptionEnableStatus = default;
+            DevboxDisksEncryptionEnableStatus? devboxDisksEncryptionEnableStatus = default;
             Uri keyEncryptionKeyUri = default;
-            DevCenterKeyEncryptionKeyIdentity keyEncryptionKeyIdentity = default;
+            KeyEncryptionKeyIdentity1 keyEncryptionKeyIdentity = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -143,7 +143,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    devboxDisksEncryptionEnableStatus = new DevCenterDevboxDisksEncryptionEnableStatus(prop.Value.GetString());
+                    devboxDisksEncryptionEnableStatus = new DevboxDisksEncryptionEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("keyEncryptionKeyUrl"u8))
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    keyEncryptionKeyIdentity = DevCenterKeyEncryptionKeyIdentity.DeserializeDevCenterKeyEncryptionKeyIdentity(prop.Value, options);
+                    keyEncryptionKeyIdentity = KeyEncryptionKeyIdentity1.DeserializeKeyEncryptionKeyIdentity1(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

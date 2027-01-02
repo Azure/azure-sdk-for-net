@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Initializes a new instance of <see cref="ValidationResponseProperties"/>. </summary>
         internal ValidationResponseProperties()
         {
-            IndividualResponseDetails = new ChangeTrackingList<DataBoxValidationInputResult>();
+            IndividualResponseDetails = new ChangeTrackingList<ValidationInputResult>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ValidationResponseProperties"/>. </summary>
         /// <param name="status"> Overall validation status. </param>
         /// <param name="individualResponseDetails"> List of response details contain validationType and its response as key and value respectively. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ValidationResponseProperties(OverallValidationStatus? status, IReadOnlyList<DataBoxValidationInputResult> individualResponseDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ValidationResponseProperties(OverallValidationStatus? status, IReadOnlyList<ValidationInputResult> individualResponseDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Status = status;
             IndividualResponseDetails = individualResponseDetails;
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.DataBox.Models
         public OverallValidationStatus? Status { get; }
 
         /// <summary> List of response details contain validationType and its response as key and value respectively. </summary>
-        public IReadOnlyList<DataBoxValidationInputResult> IndividualResponseDetails { get; } = new ChangeTrackingList<DataBoxValidationInputResult>();
+        public IReadOnlyList<ValidationInputResult> IndividualResponseDetails { get; } = new ChangeTrackingList<ValidationInputResult>();
     }
 }

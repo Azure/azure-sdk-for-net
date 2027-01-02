@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class DataBoxCustomerDiskCopyLogDetails : CopyLogDetails
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxCustomerDiskCopyLogDetails"/>. </summary>
-        internal DataBoxCustomerDiskCopyLogDetails() : base(DataBoxOrderType.DataBoxCustomerDisk)
+        internal DataBoxCustomerDiskCopyLogDetails() : base(ClassDiscriminator.DataBoxCustomerDisk)
         {
         }
 
@@ -24,7 +24,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="serialNumber"> Disk Serial Number. </param>
         /// <param name="errorLogLink"> Link for copy error logs. </param>
         /// <param name="verboseLogLink"> Link for copy verbose logs. </param>
-        internal DataBoxCustomerDiskCopyLogDetails(DataBoxOrderType copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serialNumber, string errorLogLink, string verboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
+        internal DataBoxCustomerDiskCopyLogDetails(ClassDiscriminator copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string serialNumber, string errorLogLink, string verboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
         {
             SerialNumber = serialNumber;
             ErrorLogLink = errorLogLink;

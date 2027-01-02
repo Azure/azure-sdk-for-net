@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a project. These properties can be updated after the resource has been created. </summary>
-    internal partial class ProjectUpdateProperties : IJsonModel<ProjectUpdateProperties>
+    public partial class ProjectUpdateProperties : IJsonModel<ProjectUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -129,7 +128,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("assignedGroups"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterAssignedGroup item in AssignedGroups)
+                foreach (AssignedGroup item in AssignedGroups)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -177,27 +176,23 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            ResourceIdentifier devCenterId = default;
+            string devCenterId = default;
             string description = default;
             int? maxDevBoxesPerUser = default;
             string displayName = default;
             ProjectCatalogSettings catalogSettings = default;
-            DevCenterProjectCustomizationSettings customizationSettings = default;
-            DevCenterDevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings = default;
+            ProjectCustomizationSettings customizationSettings = default;
+            DevBoxScheduleDeleteSettings devBoxScheduleDeleteSettings = default;
             AzureAiServicesSettings azureAiServicesSettings = default;
-            DevCenterServerlessGpuSessionsSettings serverlessGpuSessionsSettings = default;
+            ServerlessGpuSessionsSettings serverlessGpuSessionsSettings = default;
             WorkspaceStorageSettings workspaceStorageSettings = default;
-            IList<DevCenterAssignedGroup> assignedGroups = default;
+            IList<AssignedGroup> assignedGroups = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("devCenterId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    devCenterId = new ResourceIdentifier(prop.Value.GetString());
+                    devCenterId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("description"u8))
@@ -234,7 +229,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    customizationSettings = DevCenterProjectCustomizationSettings.DeserializeDevCenterProjectCustomizationSettings(prop.Value, options);
+                    customizationSettings = ProjectCustomizationSettings.DeserializeProjectCustomizationSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("devBoxScheduleDeleteSettings"u8))
@@ -243,7 +238,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    devBoxScheduleDeleteSettings = DevCenterDevBoxScheduleDeleteSettings.DeserializeDevCenterDevBoxScheduleDeleteSettings(prop.Value, options);
+                    devBoxScheduleDeleteSettings = DevBoxScheduleDeleteSettings.DeserializeDevBoxScheduleDeleteSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("azureAiServicesSettings"u8))
@@ -261,7 +256,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    serverlessGpuSessionsSettings = DevCenterServerlessGpuSessionsSettings.DeserializeDevCenterServerlessGpuSessionsSettings(prop.Value, options);
+                    serverlessGpuSessionsSettings = ServerlessGpuSessionsSettings.DeserializeServerlessGpuSessionsSettings(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("workspaceStorageSettings"u8))
@@ -279,10 +274,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterAssignedGroup> array = new List<DevCenterAssignedGroup>();
+                    List<AssignedGroup> array = new List<AssignedGroup>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterAssignedGroup.DeserializeDevCenterAssignedGroup(item, options));
+                        array.Add(AssignedGroup.DeserializeAssignedGroup(item, options));
                     }
                     assignedGroups = array;
                     continue;
@@ -303,7 +298,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 azureAiServicesSettings,
                 serverlessGpuSessionsSettings,
                 workspaceStorageSettings,
-                assignedGroups ?? new ChangeTrackingList<DevCenterAssignedGroup>(),
+                assignedGroups ?? new ChangeTrackingList<AssignedGroup>(),
                 additionalBinaryDataProperties);
         }
     }

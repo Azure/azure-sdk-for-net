@@ -22,23 +22,23 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="LastMitigationActionOnJob"/>. </summary>
-        /// <param name="actionPerformedOn"> Action performed date time. </param>
+        /// <param name="actionDateTimeInUtc"> Action performed date time. </param>
         /// <param name="isPerformedByCustomer">
         /// Action performed by customer,
         /// possibility is that mitigation might happen by customer or service or by ops
         /// </param>
         /// <param name="customerResolution"> Resolution code provided by customer. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal LastMitigationActionOnJob(DateTimeOffset? actionPerformedOn, bool? isPerformedByCustomer, CustomerResolutionCode? customerResolution, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal LastMitigationActionOnJob(DateTimeOffset? actionDateTimeInUtc, bool? isPerformedByCustomer, CustomerResolutionCode? customerResolution, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ActionPerformedOn = actionPerformedOn;
+            ActionDateTimeInUtc = actionDateTimeInUtc;
             IsPerformedByCustomer = isPerformedByCustomer;
             CustomerResolution = customerResolution;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Action performed date time. </summary>
-        public DateTimeOffset? ActionPerformedOn { get; }
+        public DateTimeOffset? ActionDateTimeInUtc { get; }
 
         /// <summary>
         /// Action performed by customer,

@@ -10,13 +10,18 @@ using System.Collections.Generic;
 using Azure;
 using Azure.Core;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> A Dev Box. </summary>
     public partial class DevBox
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
+        /// <summary> Initializes a new instance of <see cref="DevBox"/>. </summary>
+        public DevBox()
+        {
+        }
 
         /// <summary> Initializes a new instance of <see cref="DevBox"/>. </summary>
         /// <param name="name"> Display name for the Dev Box. </param>
@@ -39,14 +44,14 @@ namespace Azure.Developer.DevCenter.Models
         /// Virtual Network it is attached to.
         /// </param>
         /// <param name="osType"> The operating system type of this Dev Box. </param>
-        /// <param name="userId"> The AAD object id of the user this Dev Box is assigned to. </param>
+        /// <param name="user"> The AAD object id of the user this Dev Box is assigned to. </param>
         /// <param name="hardwareProfile"> Information about the Dev Box's hardware resources. </param>
         /// <param name="storageProfile"> Storage settings for this Dev Box. </param>
         /// <param name="imageReference"> Information about the image used for this Dev Box. </param>
-        /// <param name="createdTime"> Creation time of this Dev Box, in RFC3339 format. </param>
-        /// <param name="localAdministratorStatus"> Indicates whether the owner of the Dev Box is a local administrator. </param>
+        /// <param name="createdOn"> Creation time of this Dev Box, in RFC3339 format. </param>
+        /// <param name="localAdministrator"> Indicates whether the owner of the Dev Box is a local administrator. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevBox(string name, string projectName, string poolName, HibernateSupport? hibernateSupport, DevBoxProvisioningState? provisioningState, string actionState, PowerState? powerState, Guid? uniqueId, ResponseError error, AzureLocation? location, DevBoxOSType? osType, Guid? userId, DevBoxHardwareProfile hardwareProfile, DevBoxStorageProfile storageProfile, DevBoxImageReference imageReference, DateTimeOffset? createdTime, LocalAdministratorStatus? localAdministratorStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DevBox(string name, string projectName, string poolName, HibernateSupport? hibernateSupport, DevBoxProvisioningState? provisioningState, string actionState, PowerState? powerState, Guid? uniqueId, ResponseError error, AzureLocation? location, OSType? osType, Guid? user, HardwareProfile hardwareProfile, StorageProfile storageProfile, ImageReference imageReference, DateTimeOffset? createdOn, LocalAdminStatus? localAdministrator, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             ProjectName = projectName;
@@ -59,12 +64,12 @@ namespace Azure.Developer.DevCenter.Models
             Error = error;
             Location = location;
             OSType = osType;
-            UserId = userId;
+            User = user;
             HardwareProfile = hardwareProfile;
             StorageProfile = storageProfile;
             ImageReference = imageReference;
-            CreatedTime = createdTime;
-            LocalAdministratorStatus = localAdministratorStatus;
+            CreatedOn = createdOn;
+            LocalAdministrator = localAdministrator;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -108,21 +113,24 @@ namespace Azure.Developer.DevCenter.Models
         public AzureLocation? Location { get; }
 
         /// <summary> The operating system type of this Dev Box. </summary>
-        public DevBoxOSType? OSType { get; }
+        public OSType? OSType { get; }
 
         /// <summary> The AAD object id of the user this Dev Box is assigned to. </summary>
-        public Guid? UserId { get; }
+        public Guid? User { get; }
 
         /// <summary> Information about the Dev Box's hardware resources. </summary>
-        public DevBoxHardwareProfile HardwareProfile { get; }
+        public HardwareProfile HardwareProfile { get; }
 
         /// <summary> Storage settings for this Dev Box. </summary>
-        public DevBoxStorageProfile StorageProfile { get; }
+        public StorageProfile StorageProfile { get; }
 
         /// <summary> Information about the image used for this Dev Box. </summary>
-        public DevBoxImageReference ImageReference { get; }
+        public ImageReference ImageReference { get; }
 
         /// <summary> Creation time of this Dev Box, in RFC3339 format. </summary>
-        public DateTimeOffset? CreatedTime { get; }
+        public DateTimeOffset? CreatedOn { get; }
+
+        /// <summary> Indicates whether the owner of the Dev Box is a local administrator. </summary>
+        public LocalAdminStatus? LocalAdministrator { get; }
     }
 }

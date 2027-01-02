@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.DataBox.Models
         internal SkuProperties()
         {
             DataLocationToServiceLocationMap = new ChangeTrackingList<DataLocationToServiceLocationMap>();
-            Costs = new ChangeTrackingList<DataBoxSkuCost>();
+            Costs = new ChangeTrackingList<SkuCost>();
             ApiVersions = new ChangeTrackingList<string>();
             CountriesWithinCommerceBoundary = new ChangeTrackingList<string>();
         }
@@ -36,7 +36,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="requiredFeature"> Required feature to access the sku. </param>
         /// <param name="countriesWithinCommerceBoundary"> List of all the Countries in the SKU specific commerce boundary. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SkuProperties(IReadOnlyList<DataLocationToServiceLocationMap> dataLocationToServiceLocationMap, DataBoxSkuCapacity capacity, IReadOnlyList<DataBoxSkuCost> costs, IReadOnlyList<string> apiVersions, SkuDisabledReason? disabledReason, string disabledReasonMessage, string requiredFeature, IReadOnlyList<string> countriesWithinCommerceBoundary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SkuProperties(IReadOnlyList<DataLocationToServiceLocationMap> dataLocationToServiceLocationMap, SkuCapacity capacity, IReadOnlyList<SkuCost> costs, IReadOnlyList<string> apiVersions, SkuDisabledReason? disabledReason, string disabledReasonMessage, string requiredFeature, IReadOnlyList<string> countriesWithinCommerceBoundary, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DataLocationToServiceLocationMap = dataLocationToServiceLocationMap;
             Capacity = capacity;
@@ -53,10 +53,10 @@ namespace Azure.ResourceManager.DataBox.Models
         public IReadOnlyList<DataLocationToServiceLocationMap> DataLocationToServiceLocationMap { get; } = new ChangeTrackingList<DataLocationToServiceLocationMap>();
 
         /// <summary> Capacity of the Sku. </summary>
-        public DataBoxSkuCapacity Capacity { get; }
+        public SkuCapacity Capacity { get; }
 
         /// <summary> Cost of the Sku. </summary>
-        public IReadOnlyList<DataBoxSkuCost> Costs { get; } = new ChangeTrackingList<DataBoxSkuCost>();
+        public IReadOnlyList<SkuCost> Costs { get; } = new ChangeTrackingList<SkuCost>();
 
         /// <summary> Api versions that support this Sku. </summary>
         public IReadOnlyList<string> ApiVersions { get; } = new ChangeTrackingList<string>();

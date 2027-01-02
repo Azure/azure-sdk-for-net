@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of the devcenter. </summary>
-    internal partial class DevCenterProperties : DevCenterUpdateProperties, IJsonModel<DevCenterProperties>
+    public partial class DevCenterProperties : DevCenterUpdateProperties, IJsonModel<DevCenterProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             if (options.Format != "W" && Optional.IsDefined(DevCenterUri))
             {
                 writer.WritePropertyName("devCenterUri"u8);
-                writer.WriteStringValue(DevCenterUri.AbsoluteUri);
+                writer.WriteStringValue(DevCenterUri);
             }
         }
 
@@ -118,8 +118,8 @@ namespace Azure.ResourceManager.DevCenter.Models
             DevCenterNetworkSettings networkSettings = default;
             DevBoxProvisioningSettings devBoxProvisioningSettings = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
-            Uri devCenterUri = default;
+            ProvisioningState? provisioningState = default;
+            string devCenterUri = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("encryption"u8))
@@ -169,16 +169,12 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("devCenterUri"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    devCenterUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    devCenterUri = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

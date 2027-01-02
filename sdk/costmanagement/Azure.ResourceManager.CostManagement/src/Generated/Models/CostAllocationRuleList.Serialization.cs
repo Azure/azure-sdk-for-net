@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CostAllocationRuleData item in Value)
+                foreach (CostAllocationRuleDefinitionData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            IList<CostAllocationRuleData> value = default;
+            IList<CostAllocationRuleDefinitionData> value = default;
             string nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -150,10 +150,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    List<CostAllocationRuleData> array = new List<CostAllocationRuleData>();
+                    List<CostAllocationRuleDefinitionData> array = new List<CostAllocationRuleDefinitionData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CostAllocationRuleData.DeserializeCostAllocationRuleData(item, options));
+                        array.Add(CostAllocationRuleDefinitionData.DeserializeCostAllocationRuleDefinitionData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CostAllocationRuleList(value ?? new ChangeTrackingList<CostAllocationRuleData>(), nextLink, additionalBinaryDataProperties);
+            return new CostAllocationRuleList(value ?? new ChangeTrackingList<CostAllocationRuleDefinitionData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

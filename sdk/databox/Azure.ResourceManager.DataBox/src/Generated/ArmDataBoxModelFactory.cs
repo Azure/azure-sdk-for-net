@@ -20,6 +20,35 @@ namespace Azure.ResourceManager.DataBox.Models
     public static partial class ArmDataBoxModelFactory
     {
 
+        /// <summary> Operation entity. </summary>
+        /// <param name="name"> Name of the operation. Format: {resourceProviderNamespace}/{resourceType}/{read|write|delete|action}. </param>
+        /// <param name="display"> Operation display values. </param>
+        /// <param name="properties"> Operation properties. </param>
+        /// <param name="origin"> Origin of the operation. Can be : user|system|user,system. </param>
+        /// <param name="isDataAction"> Indicates whether the operation is a data action. </param>
+        /// <returns> A new <see cref="Models.Operation"/> instance for mocking. </returns>
+        public static Operation Operation(string name = default, OperationDisplay display = default, OperationProperties properties = default, string origin = default, bool? isDataAction = default)
+        {
+            return new Operation(
+                name,
+                display,
+                properties,
+                origin,
+                isDataAction,
+                default);
+        }
+
+        /// <summary> Operation display. </summary>
+        /// <param name="provider"> Provider name. </param>
+        /// <param name="resource"> Resource name. </param>
+        /// <param name="operation"> Localized name of the operation for display purpose. </param>
+        /// <param name="description"> Localized description of the operation for display purpose. </param>
+        /// <returns> A new <see cref="Models.OperationDisplay"/> instance for mocking. </returns>
+        public static OperationDisplay OperationDisplay(string provider = default, string resource = default, string operation = default, string description = default)
+        {
+            return new OperationDisplay(provider, resource, operation, description, default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -35,22 +64,22 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="isPrepareToShipEnabled"> Is Prepare To Ship Enabled on this job. </param>
         /// <param name="status"> Name of the stage which is in progress. </param>
         /// <param name="delayedStage"> Name of the stage where delay might be present. </param>
-        /// <param name="startOn"> Time at which the job was started in UTC ISO 8601 format. </param>
+        /// <param name="startsOn"> Time at which the job was started in UTC ISO 8601 format. </param>
         /// <param name="error"> Top level error for the job. </param>
         /// <param name="details"> Details of a job run. This field will only be sent for expand details filter. </param>
         /// <param name="cancellationReason"> Reason for cancellation. </param>
         /// <param name="deliveryType"> Delivery type of Job. </param>
         /// <param name="isCancellableWithoutFee"> Flag to indicate cancellation of scheduled job. </param>
-        /// <param name="areAllDevicesLost"> Flag to indicate if all devices associated with the job are lost. </param>
+        /// <param name="allDevicesLost"> Flag to indicate if all devices associated with the job are lost. </param>
         /// <param name="deliveryInfoScheduledOn"> Scheduled date time. </param>
         /// <param name="sku"> The sku type. </param>
         /// <param name="identity"> Msi identity of the resource. </param>
-        /// <returns> A new <see cref="DataBox.DataBoxJobData"/> instance for mocking. </returns>
-        public static DataBoxJobData DataBoxJobData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DataBoxJobTransferType transferType = default, bool? isCancellable = default, bool? isDeletable = default, bool? isShippingAddressEditable = default, ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate = default, ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate = default, bool? isPrepareToShipEnabled = default, DataBoxStageName? status = default, DataBoxStageName? delayedStage = default, DateTimeOffset? startOn = default, ResponseError error = default, DataBoxBasicJobDetails details = default, string cancellationReason = default, JobDeliveryType? deliveryType = default, bool? isCancellableWithoutFee = default, bool? areAllDevicesLost = default, DateTimeOffset? deliveryInfoScheduledOn = default, DataBoxSku sku = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="DataBox.JobResourceData"/> instance for mocking. </returns>
+        public static JobResourceData JobResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, TransferType transferType = default, bool? isCancellable = default, bool? isDeletable = default, bool? isShippingAddressEditable = default, ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate = default, ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate = default, bool? isPrepareToShipEnabled = default, StageName? status = default, StageName? delayedStage = default, DateTimeOffset? startsOn = default, CloudError error = default, JobDetails details = default, string cancellationReason = default, JobDeliveryType? deliveryType = default, bool? isCancellableWithoutFee = default, bool? allDevicesLost = default, DateTimeOffset? deliveryInfoScheduledOn = default, DataBoxSku sku = default, ResourceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DataBoxJobData(
+            return new JobResourceData(
                 id,
                 name,
                 resourceType,
@@ -67,18 +96,50 @@ namespace Azure.ResourceManager.DataBox.Models
                     isPrepareToShipEnabled,
                     status,
                     delayedStage,
-                    startOn,
+                    startsOn,
                     error,
                     details,
                     cancellationReason,
                     deliveryType,
                     deliveryInfoScheduledOn is null ? default : new JobDeliveryInfo(deliveryInfoScheduledOn, default),
                     isCancellableWithoutFee,
-                    areAllDevicesLost,
+                    allDevicesLost,
                     default),
                 sku,
                 identity,
                 default);
+        }
+
+        /// <summary> Provides additional information about an http error response. </summary>
+        /// <param name="additionalInfo"> Gets or sets additional error info. </param>
+        /// <param name="code"> Error code. </param>
+        /// <param name="details"> Gets or sets details for the error. </param>
+        /// <param name="message"> The error message parsed from the body of the http error response. </param>
+        /// <param name="target"> Gets or sets the target of the error. </param>
+        /// <returns> A new <see cref="Models.CloudError"/> instance for mocking. </returns>
+        public static CloudError CloudError(IEnumerable<AdditionalErrorInfo> additionalInfo = default, string code = default, IEnumerable<CloudError> details = default, string message = default, string target = default)
+        {
+            additionalInfo ??= new ChangeTrackingList<AdditionalErrorInfo>();
+            details ??= new ChangeTrackingList<CloudError>();
+
+            return new CloudError(
+                (additionalInfo ?? new ChangeTrackingList<AdditionalErrorInfo>()).ToList(),
+                code,
+                (details ?? new ChangeTrackingList<CloudError>()).ToList(),
+                message,
+                target,
+                default);
+        }
+
+        /// <summary> This class represents additional info which Resource Providers pass when an error occurs. </summary>
+        /// <param name="info"> Additional information of the type of error. </param>
+        /// <param name="type"> Type of error (e.g. CustomerIntervention, PolicyViolation, SecurityViolation). </param>
+        /// <returns> A new <see cref="Models.AdditionalErrorInfo"/> instance for mocking. </returns>
+        public static AdditionalErrorInfo AdditionalErrorInfo(IDictionary<string, BinaryData> info = default, string @type = default)
+        {
+            info ??= new ChangeTrackingDictionary<string, BinaryData>();
+
+            return new AdditionalErrorInfo(info ?? new ChangeTrackingDictionary<string, BinaryData>(), @type, default);
         }
 
         /// <summary>
@@ -100,61 +161,40 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
         /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
         /// <param name="keyEncryptionKey"> Details about which key encryption type is being used. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="expectedDataSizeInTeraBytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
         /// <param name="actions"> Available actions on the job. </param>
         /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
-        /// <param name="dataCenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
+        /// <param name="datacenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
         /// <param name="dataCenterCode"> DataCenter code. </param>
-        /// <returns> A new <see cref="Models.DataBoxBasicJobDetails"/> instance for mocking. </returns>
-        public static DataBoxBasicJobDetails DataBoxBasicJobDetails(IEnumerable<DataBoxJobStage> jobStages = default, DataBoxContactDetails contactDetails = default, DataBoxShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, string jobDetailsType = default, DataBoxOrderPreferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, DataBoxKeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTerabytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DataCenterAddressResult dataCenterAddress = default, DataCenterCode? dataCenterCode = default)
+        /// <returns> A new <see cref="Models.JobDetails"/> instance for mocking. </returns>
+        public static JobDetails JobDetails(IEnumerable<JobStages> jobStages = default, ContactDetails contactDetails = default, ShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, string jobDetailsType = default, Preferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, KeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTeraBytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DatacenterAddressResult datacenterAddress = default, DataCenterCode? dataCenterCode = default)
         {
-            jobStages ??= new ChangeTrackingList<DataBoxJobStage>();
+            jobStages ??= new ChangeTrackingList<JobStages>();
             dataImportDetails ??= new ChangeTrackingList<DataImportDetails>();
             dataExportDetails ??= new ChangeTrackingList<DataExportDetails>();
             copyLogDetails ??= new ChangeTrackingList<CopyLogDetails>();
             actions ??= new ChangeTrackingList<CustomerResolutionCode>();
 
-            return new UnknownJobDetails(
-                (jobStages ?? new ChangeTrackingList<DataBoxJobStage>()).ToList(),
-                contactDetails,
-                shippingAddress,
-                deliveryPackage,
-                returnPackage,
-                (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
-                (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
-                jobDetailsType is null ? default : jobDetailsType.ToDataBoxOrderType(),
-                preferences,
-                reverseShippingDetails,
-                (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
-                reverseShipmentLabelSasKey,
-                chainOfCustodySasKey,
-                deviceErasureDetails,
-                keyEncryptionKey,
-                expectedDataSizeInTerabytes,
-                (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
-                lastMitigationActionOnJob,
-                dataCenterAddress,
-                dataCenterCode,
-                default);
+            return new UnknownJobDetails(default);
         }
 
         /// <summary> Job stages. </summary>
         /// <param name="stageName"> Name of the job stage. </param>
         /// <param name="displayName"> Display name of the job stage. </param>
         /// <param name="stageStatus"> Status of the job stage. </param>
-        /// <param name="stageTime"> Time for the job stage in UTC ISO 8601 format. </param>
+        /// <param name="stageOn"> Time for the job stage in UTC ISO 8601 format. </param>
         /// <param name="jobStageDetails"> Job Stage Details. </param>
         /// <param name="delayInformation"> Delay information for the job stages. </param>
-        /// <returns> A new <see cref="Models.DataBoxJobStage"/> instance for mocking. </returns>
-        public static DataBoxJobStage DataBoxJobStage(DataBoxStageName? stageName = default, string displayName = default, DataBoxStageStatus? stageStatus = default, DateTimeOffset? stageTime = default, BinaryData jobStageDetails = default, IEnumerable<JobDelayDetails> delayInformation = default)
+        /// <returns> A new <see cref="Models.JobStages"/> instance for mocking. </returns>
+        public static JobStages JobStages(StageName? stageName = default, string displayName = default, StageStatus? stageStatus = default, DateTimeOffset? stageOn = default, BinaryData jobStageDetails = default, IEnumerable<JobDelayDetails> delayInformation = default)
         {
             delayInformation ??= new ChangeTrackingList<JobDelayDetails>();
 
-            return new DataBoxJobStage(
+            return new JobStages(
                 stageName,
                 displayName,
                 stageStatus,
-                stageTime,
+                stageOn,
                 jobStageDetails,
                 (delayInformation ?? new ChangeTrackingList<JobDelayDetails>()).ToList(),
                 default);
@@ -185,13 +225,13 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="mobile"> Mobile number of the contact person. </param>
         /// <param name="emailList"> List of Email-ids to be notified about job progress. </param>
         /// <param name="notificationPreference"> Notification preference for a job stage. </param>
-        /// <returns> A new <see cref="Models.DataBoxContactDetails"/> instance for mocking. </returns>
-        public static DataBoxContactDetails DataBoxContactDetails(string contactName = default, string phone = default, string phoneExtension = default, string mobile = default, IEnumerable<string> emailList = default, IEnumerable<NotificationPreference> notificationPreference = default)
+        /// <returns> A new <see cref="Models.ContactDetails"/> instance for mocking. </returns>
+        public static ContactDetails ContactDetails(string contactName = default, string phone = default, string phoneExtension = default, string mobile = default, IEnumerable<string> emailList = default, IEnumerable<NotificationPreference> notificationPreference = default)
         {
             emailList ??= new ChangeTrackingList<string>();
             notificationPreference ??= new ChangeTrackingList<NotificationPreference>();
 
-            return new DataBoxContactDetails(
+            return new ContactDetails(
                 contactName,
                 phone,
                 phoneExtension,
@@ -223,10 +263,10 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="addressType"> Type of address. </param>
         /// <param name="skipAddressValidation"> Flag to indicate if customer has chosen to skip default address validation. </param>
         /// <param name="taxIdentificationNumber"> Tax Identification Number. </param>
-        /// <returns> A new <see cref="Models.DataBoxShippingAddress"/> instance for mocking. </returns>
-        public static DataBoxShippingAddress DataBoxShippingAddress(string streetAddress1 = default, string streetAddress2 = default, string streetAddress3 = default, string city = default, string stateOrProvince = default, string country = default, string postalCode = default, string zipExtendedCode = default, string companyName = default, DataBoxShippingAddressType? addressType = default, bool? skipAddressValidation = default, string taxIdentificationNumber = default)
+        /// <returns> A new <see cref="Models.ShippingAddress"/> instance for mocking. </returns>
+        public static ShippingAddress ShippingAddress(string streetAddress1 = default, string streetAddress2 = default, string streetAddress3 = default, string city = default, string stateOrProvince = default, string country = default, string postalCode = default, string zipExtendedCode = default, string companyName = default, AddressType? addressType = default, bool? skipAddressValidation = default, string taxIdentificationNumber = default)
         {
-            return new DataBoxShippingAddress(
+            return new ShippingAddress(
                 streetAddress1,
                 streetAddress2,
                 streetAddress3,
@@ -263,7 +303,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary>
         /// Account details of the data to be transferred
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DataBoxStorageAccountDetails"/> and <see cref="Models.ManagedDiskDetails"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.ManagedDiskDetails"/> and <see cref="Models.StorageAccountDetails"/>.
         /// </summary>
         /// <param name="dataAccountType"> Account Type of the data to be transferred. </param>
         /// <param name="sharePassword"> Password for all the shares to be created on the device. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+. </param>
@@ -286,10 +326,10 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Details for the storage account. </summary>
         /// <param name="sharePassword"> Password for all the shares to be created on the device. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+. </param>
         /// <param name="storageAccountId"> Storage Account Resource Id. </param>
-        /// <returns> A new <see cref="Models.DataBoxStorageAccountDetails"/> instance for mocking. </returns>
-        public static DataBoxStorageAccountDetails DataBoxStorageAccountDetails(string sharePassword = default, ResourceIdentifier storageAccountId = default)
+        /// <returns> A new <see cref="Models.StorageAccountDetails"/> instance for mocking. </returns>
+        public static StorageAccountDetails StorageAccountDetails(string sharePassword = default, string storageAccountId = default)
         {
-            return new DataBoxStorageAccountDetails(DataAccountType.StorageAccount, sharePassword, default, storageAccountId);
+            return new StorageAccountDetails(DataAccountType.StorageAccount, sharePassword, default, storageAccountId);
         }
 
         /// <summary> Details of the data to be used for exporting data from azure. </summary>
@@ -377,13 +417,13 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="reverseTransportPreferences"> Optional Preferences related to the reverse shipment logistics of the sku. </param>
         /// <param name="encryptionPreferences"> Preferences related to the Encryption. </param>
         /// <param name="storageAccountAccessTierPreferences"> Preferences related to the Access Tier of storage accounts. </param>
-        /// <returns> A new <see cref="Models.DataBoxOrderPreferences"/> instance for mocking. </returns>
-        public static DataBoxOrderPreferences DataBoxOrderPreferences(IEnumerable<string> preferredDataCenterRegion = default, TransportPreferences transportPreferences = default, TransportPreferences reverseTransportPreferences = default, DataBoxEncryptionPreferences encryptionPreferences = default, IEnumerable<string> storageAccountAccessTierPreferences = default)
+        /// <returns> A new <see cref="Models.Preferences"/> instance for mocking. </returns>
+        public static Preferences Preferences(IEnumerable<string> preferredDataCenterRegion = default, TransportPreferences transportPreferences = default, TransportPreferences reverseTransportPreferences = default, EncryptionPreferences encryptionPreferences = default, IEnumerable<string> storageAccountAccessTierPreferences = default)
         {
             preferredDataCenterRegion ??= new ChangeTrackingList<string>();
             storageAccountAccessTierPreferences ??= new ChangeTrackingList<string>();
 
-            return new DataBoxOrderPreferences(
+            return new Preferences(
                 (preferredDataCenterRegion ?? new ChangeTrackingList<string>()).ToList(),
                 transportPreferences,
                 reverseTransportPreferences,
@@ -404,10 +444,10 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Preferences related to the Encryption. </summary>
         /// <param name="doubleEncryption"> Defines secondary layer of software-based encryption enablement. </param>
         /// <param name="hardwareEncryption"> Defines Hardware level encryption (Only for disk). </param>
-        /// <returns> A new <see cref="Models.DataBoxEncryptionPreferences"/> instance for mocking. </returns>
-        public static DataBoxEncryptionPreferences DataBoxEncryptionPreferences(DataBoxDoubleEncryption? doubleEncryption = default, HardwareEncryption? hardwareEncryption = default)
+        /// <returns> A new <see cref="Models.EncryptionPreferences"/> instance for mocking. </returns>
+        public static EncryptionPreferences EncryptionPreferences(DoubleEncryption? doubleEncryption = default, HardwareEncryption? hardwareEncryption = default)
         {
-            return new DataBoxEncryptionPreferences(doubleEncryption, hardwareEncryption, default);
+            return new EncryptionPreferences(doubleEncryption, hardwareEncryption, default);
         }
 
         /// <summary> Reverse Shipping Address and contact details for a job. </summary>
@@ -442,7 +482,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.CopyLogDetails"/> instance for mocking. </returns>
         public static CopyLogDetails CopyLogDetails(string copyLogDetailsType = default)
         {
-            return new UnknownCopyLogDetails(copyLogDetailsType is null ? default : copyLogDetailsType.ToDataBoxOrderType(), default);
+            return new UnknownCopyLogDetails(copyLogDetailsType is null ? default : copyLogDetailsType.ToClassDiscriminator(), default);
         }
 
         /// <summary> Copy log details for a storage account of a DataBox job. </summary>
@@ -452,7 +492,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.DataBoxAccountCopyLogDetails"/> instance for mocking. </returns>
         public static DataBoxAccountCopyLogDetails DataBoxAccountCopyLogDetails(string accountName = default, string copyLogLink = default, string copyVerboseLogLink = default)
         {
-            return new DataBoxAccountCopyLogDetails(DataBoxOrderType.DataBox, default, accountName, copyLogLink, copyVerboseLogLink);
+            return new DataBoxAccountCopyLogDetails(ClassDiscriminator.DataBox, default, accountName, copyLogLink, copyVerboseLogLink);
         }
 
         /// <summary> Copy Log Details for customer disk. </summary>
@@ -462,7 +502,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.DataBoxCustomerDiskCopyLogDetails"/> instance for mocking. </returns>
         public static DataBoxCustomerDiskCopyLogDetails DataBoxCustomerDiskCopyLogDetails(string serialNumber = default, string errorLogLink = default, string verboseLogLink = default)
         {
-            return new DataBoxCustomerDiskCopyLogDetails(DataBoxOrderType.DataBoxCustomerDisk, default, serialNumber, errorLogLink, verboseLogLink);
+            return new DataBoxCustomerDiskCopyLogDetails(ClassDiscriminator.DataBoxCustomerDisk, default, serialNumber, errorLogLink, verboseLogLink);
         }
 
         /// <summary> Copy Log Details for a disk. </summary>
@@ -472,7 +512,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.DataBoxDiskCopyLogDetails"/> instance for mocking. </returns>
         public static DataBoxDiskCopyLogDetails DataBoxDiskCopyLogDetails(string diskSerialNumber = default, string errorLogLink = default, string verboseLogLink = default)
         {
-            return new DataBoxDiskCopyLogDetails(DataBoxOrderType.DataBoxDisk, default, diskSerialNumber, errorLogLink, verboseLogLink);
+            return new DataBoxDiskCopyLogDetails(ClassDiscriminator.DataBoxDisk, default, diskSerialNumber, errorLogLink, verboseLogLink);
         }
 
         /// <summary> Copy log details for a storage account for Databox heavy. </summary>
@@ -485,7 +525,7 @@ namespace Azure.ResourceManager.DataBox.Models
             copyLogLink ??= new ChangeTrackingList<string>();
             copyVerboseLogLink ??= new ChangeTrackingList<string>();
 
-            return new DataBoxHeavyAccountCopyLogDetails(DataBoxOrderType.DataBoxHeavy, default, accountName, (copyLogLink ?? new ChangeTrackingList<string>()).ToList(), (copyVerboseLogLink ?? new ChangeTrackingList<string>()).ToList());
+            return new DataBoxHeavyAccountCopyLogDetails(ClassDiscriminator.DataBoxHeavy, default, accountName, (copyLogLink ?? new ChangeTrackingList<string>()).ToList(), (copyVerboseLogLink ?? new ChangeTrackingList<string>()).ToList());
         }
 
         /// <summary> Device erasure details with erasure completion status, secure erasure sas key and erasureordestructionlog sas key. </summary>
@@ -500,24 +540,23 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Encryption key containing details about key to encrypt different keys. </summary>
         /// <param name="kekType"> Type of encryption key used for key encryption. </param>
-        /// <param name="managedIdentity"> Managed identity properties used for key encryption. </param>
+        /// <param name="identityProperties"> Managed identity properties used for key encryption. </param>
         /// <param name="kekUri"> Key encryption key. It is required in case of Customer managed KekType. </param>
-        /// <param name="kekVaultResourceId"> Kek vault resource id. It is required in case of Customer managed KekType. </param>
-        /// <returns> A new <see cref="Models.DataBoxKeyEncryptionKey"/> instance for mocking. </returns>
-        public static DataBoxKeyEncryptionKey DataBoxKeyEncryptionKey(DataBoxKeyEncryptionKeyType kekType = default, DataBoxManagedIdentity managedIdentity = default, Uri kekUri = default, ResourceIdentifier kekVaultResourceId = default)
+        /// <param name="kekVaultResourceID"> Kek vault resource id. It is required in case of Customer managed KekType. </param>
+        /// <returns> A new <see cref="Models.KeyEncryptionKey"/> instance for mocking. </returns>
+        public static KeyEncryptionKey KeyEncryptionKey(KekType kekType = default, IdentityProperties identityProperties = default, string kekUri = default, string kekVaultResourceID = default)
         {
-            return new DataBoxKeyEncryptionKey(kekType, managedIdentity, kekUri, kekVaultResourceId, default);
+            return new KeyEncryptionKey(kekType, identityProperties, kekUri, kekVaultResourceID, default);
         }
 
-        /// <param name="identityType"> Managed service identity type. </param>
+        /// <param name="type"> Managed service identity type. </param>
         /// <param name="userAssignedResourceId"> Arm resource id for user assigned identity to be used to fetch MSI token. </param>
-        /// <returns> A new <see cref="Models.DataBoxManagedIdentity"/> instance for mocking. </returns>
-        public static DataBoxManagedIdentity DataBoxManagedIdentity(string identityType = default, ResourceIdentifier userAssignedResourceId = default)
+        /// <returns> A new <see cref="Models.IdentityProperties"/> instance for mocking. </returns>
+        public static IdentityProperties IdentityProperties(string @type = default, string userAssignedResourceId = default)
         {
-            return new DataBoxManagedIdentity(identityType, userAssignedResourceId is null ? default : new DataBoxUserAssignedIdentity(userAssignedResourceId, default), default);
+            return new IdentityProperties(@type, userAssignedResourceId is null ? default : new UserAssignedProperties(userAssignedResourceId, default), default);
         }
 
-        /// <summary> Last Mitigation Action Performed On Job. </summary>
         /// <param name="actionPerformedOn"> Action performed date time. </param>
         /// <param name="isPerformedByCustomer">
         /// Action performed by customer,
@@ -527,34 +566,34 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.LastMitigationActionOnJob"/> instance for mocking. </returns>
         public static LastMitigationActionOnJob LastMitigationActionOnJob(DateTimeOffset? actionPerformedOn = default, bool? isPerformedByCustomer = default, CustomerResolutionCode? customerResolution = default)
         {
-            return new LastMitigationActionOnJob(actionPerformedOn, isPerformedByCustomer, customerResolution, default);
+            return new LastMitigationActionOnJob(default, isPerformedByCustomer, customerResolution, default);
         }
 
         /// <summary>
         /// Datacenter address for given storage location.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DataCenterAddressInstructionResult"/> and <see cref="Models.DataCenterAddressLocationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.DatacenterAddressInstructionResult"/> and <see cref="Models.DatacenterAddressLocationResult"/>.
         /// </summary>
         /// <param name="datacenterAddressType"> Data center address type. </param>
         /// <param name="supportedCarriersForReturnShipment"> List of supported carriers for return shipment. </param>
         /// <param name="dataCenterAzureLocation"> Azure Location where the Data Center serves primarily. </param>
-        /// <returns> A new <see cref="Models.DataCenterAddressResult"/> instance for mocking. </returns>
-        public static DataCenterAddressResult DataCenterAddressResult(string datacenterAddressType = default, IEnumerable<string> supportedCarriersForReturnShipment = default, AzureLocation? dataCenterAzureLocation = default)
+        /// <returns> A new <see cref="Models.DatacenterAddressResult"/> instance for mocking. </returns>
+        public static DatacenterAddressResult DatacenterAddressResult(string datacenterAddressType = default, IEnumerable<string> supportedCarriersForReturnShipment = default, string dataCenterAzureLocation = default)
         {
             supportedCarriersForReturnShipment ??= new ChangeTrackingList<string>();
 
-            return new UnknownDataCenterAddressResponse(datacenterAddressType is null ? default : datacenterAddressType.ToDatacenterAddressType(), (supportedCarriersForReturnShipment ?? new ChangeTrackingList<string>()).ToList(), dataCenterAzureLocation, default);
+            return new UnknownDatacenterAddressResult(datacenterAddressType is null ? default : datacenterAddressType.ToDatacenterAddressType(), (supportedCarriersForReturnShipment ?? new ChangeTrackingList<string>()).ToList(), dataCenterAzureLocation, default);
         }
 
         /// <summary> Datacenter instruction for given storage location. </summary>
         /// <param name="supportedCarriersForReturnShipment"> List of supported carriers for return shipment. </param>
         /// <param name="dataCenterAzureLocation"> Azure Location where the Data Center serves primarily. </param>
         /// <param name="communicationInstruction"> Data center communication instruction. </param>
-        /// <returns> A new <see cref="Models.DataCenterAddressInstructionResult"/> instance for mocking. </returns>
-        public static DataCenterAddressInstructionResult DataCenterAddressInstructionResult(IEnumerable<string> supportedCarriersForReturnShipment = default, AzureLocation? dataCenterAzureLocation = default, string communicationInstruction = default)
+        /// <returns> A new <see cref="Models.DatacenterAddressInstructionResult"/> instance for mocking. </returns>
+        public static DatacenterAddressInstructionResult DatacenterAddressInstructionResult(IEnumerable<string> supportedCarriersForReturnShipment = default, string dataCenterAzureLocation = default, string communicationInstruction = default)
         {
             supportedCarriersForReturnShipment ??= new ChangeTrackingList<string>();
 
-            return new DataCenterAddressInstructionResult(DatacenterAddressType.DatacenterAddressInstruction, (supportedCarriersForReturnShipment ?? new ChangeTrackingList<string>()).ToList(), dataCenterAzureLocation, default, communicationInstruction);
+            return new DatacenterAddressInstructionResult(DatacenterAddressType.DatacenterAddressInstruction, (supportedCarriersForReturnShipment ?? new ChangeTrackingList<string>()).ToList(), dataCenterAzureLocation, default, communicationInstruction);
         }
 
         /// <summary> Datacenter address for given storage location. </summary>
@@ -573,12 +612,12 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="phoneExtension"> Phone extension. </param>
         /// <param name="addressType"> Address type. </param>
         /// <param name="additionalShippingInformation"> Special instruction for shipping. </param>
-        /// <returns> A new <see cref="Models.DataCenterAddressLocationResult"/> instance for mocking. </returns>
-        public static DataCenterAddressLocationResult DataCenterAddressLocationResult(IEnumerable<string> supportedCarriersForReturnShipment = default, AzureLocation? dataCenterAzureLocation = default, string contactPersonName = default, string company = default, string street1 = default, string street2 = default, string street3 = default, string city = default, string state = default, string zip = default, string country = default, string phone = default, string phoneExtension = default, string addressType = default, string additionalShippingInformation = default)
+        /// <returns> A new <see cref="Models.DatacenterAddressLocationResult"/> instance for mocking. </returns>
+        public static DatacenterAddressLocationResult DatacenterAddressLocationResult(IEnumerable<string> supportedCarriersForReturnShipment = default, string dataCenterAzureLocation = default, string contactPersonName = default, string company = default, string street1 = default, string street2 = default, string street3 = default, string city = default, string state = default, string zip = default, string country = default, string phone = default, string phoneExtension = default, string addressType = default, string additionalShippingInformation = default)
         {
             supportedCarriersForReturnShipment ??= new ChangeTrackingList<string>();
 
-            return new DataCenterAddressLocationResult(
+            return new DatacenterAddressLocationResult(
                 DatacenterAddressType.DatacenterAddressLocation,
                 (supportedCarriersForReturnShipment ?? new ChangeTrackingList<string>()).ToList(),
                 dataCenterAzureLocation,
@@ -613,38 +652,38 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
         /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
         /// <param name="keyEncryptionKey"> Details about which key encryption type is being used. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="expectedDataSizeInTeraBytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
         /// <param name="actions"> Available actions on the job. </param>
         /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
-        /// <param name="dataCenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
+        /// <param name="datacenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
         /// <param name="dataCenterCode"> DataCenter code. </param>
-        /// <param name="importDiskDetails"> Contains the map of disk serial number to the disk details for import jobs. </param>
-        /// <param name="exportDiskDetails"> Contains the map of disk serial number to the disk details for export jobs. </param>
+        /// <param name="importDiskDetailsCollection"> Contains the map of disk serial number to the disk details for import jobs. </param>
+        /// <param name="exportDiskDetailsCollection"> Contains the map of disk serial number to the disk details for export jobs. </param>
         /// <param name="copyProgress"> Copy progress per disk. </param>
-        /// <param name="deliverToDataCenterPackageDetails"> Delivery package shipping details. </param>
+        /// <param name="deliverToDcPackageDetails"> Delivery package shipping details. </param>
         /// <param name="returnToCustomerPackageDetails"> Return package shipping details. </param>
         /// <param name="enableManifestBackup"> Flag to indicate if disk manifest should be backed-up in the Storage Account. </param>
         /// <returns> A new <see cref="Models.DataBoxCustomerDiskJobDetails"/> instance for mocking. </returns>
-        public static DataBoxCustomerDiskJobDetails DataBoxCustomerDiskJobDetails(IEnumerable<DataBoxJobStage> jobStages = default, DataBoxContactDetails contactDetails = default, DataBoxShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, DataBoxOrderPreferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, DataBoxKeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTerabytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DataCenterAddressResult dataCenterAddress = default, DataCenterCode? dataCenterCode = default, IDictionary<string, ImportDiskDetails> importDiskDetails = default, IReadOnlyDictionary<string, ExportDiskDetails> exportDiskDetails = default, IEnumerable<DataBoxCustomerDiskCopyProgress> copyProgress = default, PackageCarrierInfo deliverToDataCenterPackageDetails = default, PackageCarrierDetails returnToCustomerPackageDetails = default, bool? enableManifestBackup = default)
+        public static DataBoxCustomerDiskJobDetails DataBoxCustomerDiskJobDetails(IEnumerable<JobStages> jobStages = default, ContactDetails contactDetails = default, ShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, Preferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, KeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTeraBytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DatacenterAddressResult datacenterAddress = default, DataCenterCode? dataCenterCode = default, IDictionary<string, ImportDiskDetails> importDiskDetailsCollection = default, IReadOnlyDictionary<string, ExportDiskDetails> exportDiskDetailsCollection = default, IEnumerable<DataBoxCustomerDiskCopyProgress> copyProgress = default, PackageCarrierInfo deliverToDcPackageDetails = default, PackageCarrierDetails returnToCustomerPackageDetails = default, bool? enableManifestBackup = default)
         {
-            jobStages ??= new ChangeTrackingList<DataBoxJobStage>();
+            jobStages ??= new ChangeTrackingList<JobStages>();
             dataImportDetails ??= new ChangeTrackingList<DataImportDetails>();
             dataExportDetails ??= new ChangeTrackingList<DataExportDetails>();
             copyLogDetails ??= new ChangeTrackingList<CopyLogDetails>();
             actions ??= new ChangeTrackingList<CustomerResolutionCode>();
-            importDiskDetails ??= new ChangeTrackingDictionary<string, ImportDiskDetails>();
-            exportDiskDetails ??= new ChangeTrackingDictionary<string, ExportDiskDetails>();
+            importDiskDetailsCollection ??= new ChangeTrackingDictionary<string, ImportDiskDetails>();
+            exportDiskDetailsCollection ??= new ChangeTrackingDictionary<string, ExportDiskDetails>();
             copyProgress ??= new ChangeTrackingList<DataBoxCustomerDiskCopyProgress>();
 
             return new DataBoxCustomerDiskJobDetails(
-                (jobStages ?? new ChangeTrackingList<DataBoxJobStage>()).ToList(),
+                (jobStages ?? new ChangeTrackingList<JobStages>()).ToList(),
                 contactDetails,
                 shippingAddress,
                 deliveryPackage,
                 returnPackage,
                 (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
                 (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
-                DataBoxOrderType.DataBoxCustomerDisk,
+                ClassDiscriminator.DataBoxCustomerDisk,
                 preferences,
                 reverseShippingDetails,
                 (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
@@ -652,16 +691,16 @@ namespace Azure.ResourceManager.DataBox.Models
                 chainOfCustodySasKey,
                 deviceErasureDetails,
                 keyEncryptionKey,
-                expectedDataSizeInTerabytes,
+                expectedDataSizeInTeraBytes,
                 (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
                 lastMitigationActionOnJob,
-                dataCenterAddress,
+                datacenterAddress,
                 dataCenterCode,
                 default,
-                importDiskDetails ?? new ChangeTrackingDictionary<string, ImportDiskDetails>(),
-                exportDiskDetails ?? new ChangeTrackingDictionary<string, ExportDiskDetails>(),
+                importDiskDetailsCollection ?? new ChangeTrackingDictionary<string, ImportDiskDetails>(),
+                exportDiskDetailsCollection ?? new ChangeTrackingDictionary<string, ExportDiskDetails>(),
                 (copyProgress ?? new ChangeTrackingList<DataBoxCustomerDiskCopyProgress>()).ToList(),
-                deliverToDataCenterPackageDetails,
+                deliverToDcPackageDetails,
                 returnToCustomerPackageDetails,
                 enableManifestBackup);
         }
@@ -711,7 +750,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="serialNumber"> Disk Serial Number. </param>
         /// <param name="copyStatus"> The Status of the copy. </param>
         /// <returns> A new <see cref="Models.DataBoxCustomerDiskCopyProgress"/> instance for mocking. </returns>
-        public static DataBoxCustomerDiskCopyProgress DataBoxCustomerDiskCopyProgress(string storageAccountName = default, DataBoxJobTransferType? transferType = default, DataAccountType? dataAccountType = default, ResourceIdentifier accountId = default, long? bytesProcessed = default, long? totalBytesToProcess = default, long? filesProcessed = default, long? totalFilesToProcess = default, long? invalidFilesProcessed = default, long? invalidFileBytesUploaded = default, long? renamedContainerCount = default, long? filesErroredOut = default, long? directoriesErroredOut = default, long? invalidDirectoriesProcessed = default, bool? isEnumerationInProgress = default, ResponseError error = default, IEnumerable<CustomerResolutionCode> actions = default, string serialNumber = default, DataBoxCopyStatus? copyStatus = default)
+        public static DataBoxCustomerDiskCopyProgress DataBoxCustomerDiskCopyProgress(string storageAccountName = default, TransferType? transferType = default, DataAccountType? dataAccountType = default, string accountId = default, long? bytesProcessed = default, long? totalBytesToProcess = default, long? filesProcessed = default, long? totalFilesToProcess = default, long? invalidFilesProcessed = default, long? invalidFileBytesUploaded = default, long? renamedContainerCount = default, long? filesErroredOut = default, long? directoriesErroredOut = default, long? invalidDirectoriesProcessed = default, bool? isEnumerationInProgress = default, CloudError error = default, IEnumerable<CustomerResolutionCode> actions = default, string serialNumber = default, DataBoxCopyStatus? copyStatus = default)
         {
             actions ??= new ChangeTrackingList<CustomerResolutionCode>();
 
@@ -759,12 +798,12 @@ namespace Azure.ResourceManager.DataBox.Models
         /// </param>
         /// <param name="error"> Error, if any, in the stage. </param>
         /// <param name="actions"> Available actions on the job. </param>
-        /// <returns> A new <see cref="Models.DataBoxCopyProgress"/> instance for mocking. </returns>
-        public static DataBoxCopyProgress DataBoxCopyProgress(string storageAccountName = default, DataBoxJobTransferType? transferType = default, DataAccountType? dataAccountType = default, ResourceIdentifier accountId = default, long? bytesProcessed = default, long? totalBytesToProcess = default, long? filesProcessed = default, long? totalFilesToProcess = default, long? invalidFilesProcessed = default, long? invalidFileBytesUploaded = default, long? renamedContainerCount = default, long? filesErroredOut = default, long? directoriesErroredOut = default, long? invalidDirectoriesProcessed = default, bool? isEnumerationInProgress = default, ResponseError error = default, IEnumerable<CustomerResolutionCode> actions = default)
+        /// <returns> A new <see cref="Models.CopyProgress"/> instance for mocking. </returns>
+        public static CopyProgress CopyProgress(string storageAccountName = default, TransferType? transferType = default, DataAccountType? dataAccountType = default, string accountId = default, long? bytesProcessed = default, long? totalBytesToProcess = default, long? filesProcessed = default, long? totalFilesToProcess = default, long? invalidFilesProcessed = default, long? invalidFileBytesUploaded = default, long? renamedContainerCount = default, long? filesErroredOut = default, long? directoriesErroredOut = default, long? invalidDirectoriesProcessed = default, bool? isEnumerationInProgress = default, CloudError error = default, IEnumerable<CustomerResolutionCode> actions = default)
         {
             actions ??= new ChangeTrackingList<CustomerResolutionCode>();
 
-            return new DataBoxCopyProgress(
+            return new CopyProgress(
                 storageAccountName,
                 transferType,
                 dataAccountType,
@@ -819,10 +858,10 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
         /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
         /// <param name="keyEncryptionKey"> Details about which key encryption type is being used. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="expectedDataSizeInTeraBytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
         /// <param name="actions"> Available actions on the job. </param>
         /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
-        /// <param name="dataCenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
+        /// <param name="datacenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
         /// <param name="dataCenterCode"> DataCenter code. </param>
         /// <param name="preferredDisks"> User preference on what size disks are needed for the job. The map is from the disk size in TB to the count. Eg. {2,5} means 5 disks of 2 TB size. Key is string but will be checked against an int. </param>
         /// <param name="copyProgress"> Copy progress per disk. </param>
@@ -831,9 +870,9 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="disksAndSizeDetails"> Contains the map of disk serial number to the disk size being used for the job. Is returned only after the disks are shipped to the customer. </param>
         /// <param name="passkey"> User entered passkey for DataBox Disk job. </param>
         /// <returns> A new <see cref="Models.DataBoxDiskJobDetails"/> instance for mocking. </returns>
-        public static DataBoxDiskJobDetails DataBoxDiskJobDetails(IEnumerable<DataBoxJobStage> jobStages = default, DataBoxContactDetails contactDetails = default, DataBoxShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, DataBoxOrderPreferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, DataBoxKeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTerabytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DataCenterAddressResult dataCenterAddress = default, DataCenterCode? dataCenterCode = default, IDictionary<string, int> preferredDisks = default, IEnumerable<DataBoxDiskCopyProgress> copyProgress = default, IEnumerable<DataBoxDiskGranularCopyProgress> granularCopyProgress = default, IEnumerable<DataBoxDiskGranularCopyLogDetails> granularCopyLogDetails = default, IReadOnlyDictionary<string, int> disksAndSizeDetails = default, string passkey = default)
+        public static DataBoxDiskJobDetails DataBoxDiskJobDetails(IEnumerable<JobStages> jobStages = default, ContactDetails contactDetails = default, ShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, Preferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, KeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTeraBytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DatacenterAddressResult datacenterAddress = default, DataCenterCode? dataCenterCode = default, IDictionary<string, int> preferredDisks = default, IEnumerable<DataBoxDiskCopyProgress> copyProgress = default, IEnumerable<DataBoxDiskGranularCopyProgress> granularCopyProgress = default, IEnumerable<DataBoxDiskGranularCopyLogDetails> granularCopyLogDetails = default, IReadOnlyDictionary<string, int> disksAndSizeDetails = default, string passkey = default)
         {
-            jobStages ??= new ChangeTrackingList<DataBoxJobStage>();
+            jobStages ??= new ChangeTrackingList<JobStages>();
             dataImportDetails ??= new ChangeTrackingList<DataImportDetails>();
             dataExportDetails ??= new ChangeTrackingList<DataExportDetails>();
             copyLogDetails ??= new ChangeTrackingList<CopyLogDetails>();
@@ -845,14 +884,14 @@ namespace Azure.ResourceManager.DataBox.Models
             disksAndSizeDetails ??= new ChangeTrackingDictionary<string, int>();
 
             return new DataBoxDiskJobDetails(
-                (jobStages ?? new ChangeTrackingList<DataBoxJobStage>()).ToList(),
+                (jobStages ?? new ChangeTrackingList<JobStages>()).ToList(),
                 contactDetails,
                 shippingAddress,
                 deliveryPackage,
                 returnPackage,
                 (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
                 (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
-                DataBoxOrderType.DataBoxDisk,
+                ClassDiscriminator.DataBoxDisk,
                 preferences,
                 reverseShippingDetails,
                 (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
@@ -860,10 +899,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 chainOfCustodySasKey,
                 deviceErasureDetails,
                 keyEncryptionKey,
-                expectedDataSizeInTerabytes,
+                expectedDataSizeInTeraBytes,
                 (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
                 lastMitigationActionOnJob,
-                dataCenterAddress,
+                datacenterAddress,
                 dataCenterCode,
                 default,
                 preferredDisks ?? new ChangeTrackingDictionary<string, int>(),
@@ -1003,7 +1042,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public static DataBoxDiskGranularCopyLogDetails DataBoxDiskGranularCopyLogDetails(string serialNumber = default, ResourceIdentifier accountId = default, string errorLogLink = default, string verboseLogLink = default)
         {
             return new DataBoxDiskGranularCopyLogDetails(
-                DataBoxOrderType.DataBoxCustomerDisk,
+                ClassDiscriminator.DataBoxCustomerDisk,
                 default,
                 serialNumber,
                 accountId,
@@ -1019,7 +1058,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.GranularCopyLogDetails"/> instance for mocking. </returns>
         public static GranularCopyLogDetails GranularCopyLogDetails(string copyLogDetailsType = default)
         {
-            return new UnknownGranularCopyLogDetails(copyLogDetailsType is null ? default : copyLogDetailsType.ToDataBoxOrderType(), default);
+            return new UnknownGranularCopyLogDetails(copyLogDetailsType is null ? default : copyLogDetailsType.ToClassDiscriminator(), default);
         }
 
         /// <summary> Databox Heavy Device Job Details. </summary>
@@ -1037,17 +1076,17 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
         /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
         /// <param name="keyEncryptionKey"> Details about which key encryption type is being used. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="expectedDataSizeInTeraBytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
         /// <param name="actions"> Available actions on the job. </param>
         /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
-        /// <param name="dataCenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
+        /// <param name="datacenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
         /// <param name="dataCenterCode"> DataCenter code. </param>
         /// <param name="copyProgress"> Copy progress per account. </param>
         /// <param name="devicePassword"> Set Device password for unlocking Databox Heavy. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+. </param>
         /// <returns> A new <see cref="Models.DataBoxHeavyJobDetails"/> instance for mocking. </returns>
-        public static DataBoxHeavyJobDetails DataBoxHeavyJobDetails(IEnumerable<DataBoxJobStage> jobStages = default, DataBoxContactDetails contactDetails = default, DataBoxShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, DataBoxOrderPreferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, DataBoxKeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTerabytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DataCenterAddressResult dataCenterAddress = default, DataCenterCode? dataCenterCode = default, IEnumerable<DataBoxCopyProgress> copyProgress = default, string devicePassword = default)
+        public static DataBoxHeavyJobDetails DataBoxHeavyJobDetails(IEnumerable<JobStages> jobStages = default, ContactDetails contactDetails = default, ShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, Preferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, KeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTeraBytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DatacenterAddressResult datacenterAddress = default, DataCenterCode? dataCenterCode = default, IEnumerable<DataBoxCopyProgress> copyProgress = default, string devicePassword = default)
         {
-            jobStages ??= new ChangeTrackingList<DataBoxJobStage>();
+            jobStages ??= new ChangeTrackingList<JobStages>();
             dataImportDetails ??= new ChangeTrackingList<DataImportDetails>();
             dataExportDetails ??= new ChangeTrackingList<DataExportDetails>();
             copyLogDetails ??= new ChangeTrackingList<CopyLogDetails>();
@@ -1055,14 +1094,14 @@ namespace Azure.ResourceManager.DataBox.Models
             copyProgress ??= new ChangeTrackingList<DataBoxCopyProgress>();
 
             return new DataBoxHeavyJobDetails(
-                (jobStages ?? new ChangeTrackingList<DataBoxJobStage>()).ToList(),
+                (jobStages ?? new ChangeTrackingList<JobStages>()).ToList(),
                 contactDetails,
                 shippingAddress,
                 deliveryPackage,
                 returnPackage,
                 (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
                 (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
-                DataBoxOrderType.DataBoxHeavy,
+                ClassDiscriminator.DataBoxHeavy,
                 preferences,
                 reverseShippingDetails,
                 (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
@@ -1070,10 +1109,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 chainOfCustodySasKey,
                 deviceErasureDetails,
                 keyEncryptionKey,
-                expectedDataSizeInTerabytes,
+                expectedDataSizeInTeraBytes,
                 (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
                 lastMitigationActionOnJob,
-                dataCenterAddress,
+                datacenterAddress,
                 dataCenterCode,
                 default,
                 (copyProgress ?? new ChangeTrackingList<DataBoxCopyProgress>()).ToList(),
@@ -1095,17 +1134,17 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
         /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
         /// <param name="keyEncryptionKey"> Details about which key encryption type is being used. </param>
-        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="expectedDataSizeInTeraBytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
         /// <param name="actions"> Available actions on the job. </param>
         /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
-        /// <param name="dataCenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
+        /// <param name="datacenterAddress"> Datacenter address to ship to, for the given sku and storage location. </param>
         /// <param name="dataCenterCode"> DataCenter code. </param>
         /// <param name="copyProgress"> Copy progress per storage account. </param>
         /// <param name="devicePassword"> Set Device password for unlocking Databox. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+. </param>
         /// <returns> A new <see cref="Models.DataBoxJobDetails"/> instance for mocking. </returns>
-        public static DataBoxJobDetails DataBoxJobDetails(IEnumerable<DataBoxJobStage> jobStages = default, DataBoxContactDetails contactDetails = default, DataBoxShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, DataBoxOrderPreferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, DataBoxKeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTerabytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DataCenterAddressResult dataCenterAddress = default, DataCenterCode? dataCenterCode = default, IEnumerable<DataBoxCopyProgress> copyProgress = default, string devicePassword = default)
+        public static DataBoxJobDetails DataBoxJobDetails(IEnumerable<JobStages> jobStages = default, ContactDetails contactDetails = default, ShippingAddress shippingAddress = default, PackageShippingDetails deliveryPackage = default, PackageShippingDetails returnPackage = default, IEnumerable<DataImportDetails> dataImportDetails = default, IEnumerable<DataExportDetails> dataExportDetails = default, Preferences preferences = default, ReverseShippingDetails reverseShippingDetails = default, IEnumerable<CopyLogDetails> copyLogDetails = default, string reverseShipmentLabelSasKey = default, string chainOfCustodySasKey = default, DeviceErasureDetails deviceErasureDetails = default, KeyEncryptionKey keyEncryptionKey = default, int? expectedDataSizeInTeraBytes = default, IEnumerable<CustomerResolutionCode> actions = default, LastMitigationActionOnJob lastMitigationActionOnJob = default, DatacenterAddressResult datacenterAddress = default, DataCenterCode? dataCenterCode = default, IEnumerable<DataBoxCopyProgress> copyProgress = default, string devicePassword = default)
         {
-            jobStages ??= new ChangeTrackingList<DataBoxJobStage>();
+            jobStages ??= new ChangeTrackingList<JobStages>();
             dataImportDetails ??= new ChangeTrackingList<DataImportDetails>();
             dataExportDetails ??= new ChangeTrackingList<DataExportDetails>();
             copyLogDetails ??= new ChangeTrackingList<CopyLogDetails>();
@@ -1113,14 +1152,14 @@ namespace Azure.ResourceManager.DataBox.Models
             copyProgress ??= new ChangeTrackingList<DataBoxCopyProgress>();
 
             return new DataBoxJobDetails(
-                (jobStages ?? new ChangeTrackingList<DataBoxJobStage>()).ToList(),
+                (jobStages ?? new ChangeTrackingList<JobStages>()).ToList(),
                 contactDetails,
                 shippingAddress,
                 deliveryPackage,
                 returnPackage,
                 (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
                 (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
-                DataBoxOrderType.DataBox,
+                ClassDiscriminator.DataBox,
                 preferences,
                 reverseShippingDetails,
                 (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
@@ -1128,10 +1167,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 chainOfCustodySasKey,
                 deviceErasureDetails,
                 keyEncryptionKey,
-                expectedDataSizeInTerabytes,
+                expectedDataSizeInTeraBytes,
                 (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
                 lastMitigationActionOnJob,
-                dataCenterAddress,
+                datacenterAddress,
                 dataCenterCode,
                 default,
                 (copyProgress ?? new ChangeTrackingList<DataBoxCopyProgress>()).ToList(),
@@ -1149,15 +1188,28 @@ namespace Azure.ResourceManager.DataBox.Models
             return new DataBoxSku(name, displayName, family, model, default);
         }
 
+        /// <summary> Msi identity details of the resource. </summary>
+        /// <param name="type"> Identity type. </param>
+        /// <param name="principalId"> Service Principal Id backing the Msi. </param>
+        /// <param name="tenantId"> Home Tenant Id. </param>
+        /// <param name="userAssignedIdentities"> User Assigned Identities. </param>
+        /// <returns> A new <see cref="Models.ResourceIdentity"/> instance for mocking. </returns>
+        public static ResourceIdentity ResourceIdentity(string @type = default, string principalId = default, string tenantId = default, IDictionary<string, UserAssignedIdentity> userAssignedIdentities = default)
+        {
+            userAssignedIdentities ??= new ChangeTrackingDictionary<string, UserAssignedIdentity>();
+
+            return new ResourceIdentity(@type, principalId, tenantId, userAssignedIdentities ?? new ChangeTrackingDictionary<string, UserAssignedIdentity>(), default);
+        }
+
         /// <param name="details"> Details of a job to be updated. </param>
         /// <param name="tags"> The list of key value pairs that describe the resource. These tags can be used in viewing and grouping this resource (across resource groups). </param>
         /// <param name="identity"> Msi identity of the resource. </param>
-        /// <returns> A new <see cref="Models.DataBoxJobPatch"/> instance for mocking. </returns>
-        public static DataBoxJobPatch DataBoxJobPatch(UpdateJobDetails details = default, IDictionary<string, string> tags = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="Models.JobResourcePatch"/> instance for mocking. </returns>
+        public static JobResourcePatch JobResourcePatch(UpdateJobDetails details = default, IDictionary<string, string> tags = default, ResourceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DataBoxJobPatch(details is null ? default : new UpdateJobProperties(details, default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
+            return new JobResourcePatch(details is null ? default : new UpdateJobProperties(details, default), tags ?? new ChangeTrackingDictionary<string, string>(), identity, default);
         }
 
         /// <summary> Job details for update. </summary>
@@ -1192,19 +1244,19 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Shipment pick up response. </summary>
         /// <param name="confirmationNumber"> Confirmation number for the pick up request. </param>
-        /// <param name="readyBy"> Time by which shipment should be ready for pick up, this is in local time of pick up area. </param>
-        /// <returns> A new <see cref="Models.DataBoxShipmentPickUpResult"/> instance for mocking. </returns>
-        public static DataBoxShipmentPickUpResult DataBoxShipmentPickUpResult(string confirmationNumber = default, DateTimeOffset? readyBy = default)
+        /// <param name="readyByOn"> Time by which shipment should be ready for pick up, this is in local time of pick up area. </param>
+        /// <returns> A new <see cref="Models.ShipmentPickUpResult"/> instance for mocking. </returns>
+        public static ShipmentPickUpResult ShipmentPickUpResult(string confirmationNumber = default, DateTimeOffset? readyByOn = default)
         {
-            return new DataBoxShipmentPickUpResult(confirmationNumber, readyBy, default);
+            return new ShipmentPickUpResult(confirmationNumber, readyByOn, default);
         }
 
         /// <summary> Reason for cancellation. </summary>
         /// <param name="reason"> Reason for cancellation. </param>
-        /// <returns> A new <see cref="Models.DataBoxJobCancellationReason"/> instance for mocking. </returns>
-        public static DataBoxJobCancellationReason DataBoxJobCancellationReason(string reason = default)
+        /// <returns> A new <see cref="Models.CancellationReason"/> instance for mocking. </returns>
+        public static CancellationReason CancellationReason(string reason = default)
         {
-            return new DataBoxJobCancellationReason(reason, default);
+            return new CancellationReason(reason, default);
         }
 
         /// <summary> Unencrypted credentials for accessing device. </summary>
@@ -1218,85 +1270,76 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary>
         /// The base class for the secrets
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CustomerDiskJobSecrets"/>, <see cref="Models.DataBoxDiskJobSecrets"/>, <see cref="Models.DataBoxHeavyJobSecrets"/>, and <see cref="Models.DataBoxJobSecrets"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CustomerDiskJobSecrets"/>, <see cref="Models.DataBoxDiskJobSecrets"/>, <see cref="Models.DataBoxHeavyJobSecrets"/>, and <see cref="Models.DataboxJobSecrets"/>.
         /// </summary>
         /// <param name="jobSecretsType"> Used to indicate what type of job secrets object. </param>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <returns> A new <see cref="Models.JobSecrets"/> instance for mocking. </returns>
-        public static JobSecrets JobSecrets(string jobSecretsType = default, DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default, ResponseError error = default)
+        public static JobSecrets JobSecrets(string jobSecretsType, DcAccessSecurityCode dcAccessSecurityCode, ResponseError error)
         {
-            return new UnknownJobSecrets(jobSecretsType is null ? default : jobSecretsType.ToDataBoxOrderType(), dataCenterAccessSecurityCode, error, default);
+            return new UnknownJobSecrets(jobSecretsType is null ? default : jobSecretsType.ToClassDiscriminator(), dcAccessSecurityCode, error, default);
         }
 
         /// <summary> Dc access security code. </summary>
-        /// <param name="reverseDataCenterAccessCode"> Reverse Dc access security code. </param>
-        /// <param name="forwardDataCenterAccessCode"> Forward Dc access security code. </param>
-        /// <returns> A new <see cref="Models.DataCenterAccessSecurityCode"/> instance for mocking. </returns>
-        public static DataCenterAccessSecurityCode DataCenterAccessSecurityCode(string reverseDataCenterAccessCode = default, string forwardDataCenterAccessCode = default)
+        /// <param name="reverseDCAccessCode"> Reverse Dc access security code. </param>
+        /// <param name="forwardDCAccessCode"> Forward Dc access security code. </param>
+        /// <returns> A new <see cref="Models.DcAccessSecurityCode"/> instance for mocking. </returns>
+        public static DcAccessSecurityCode DcAccessSecurityCode(string reverseDCAccessCode = default, string forwardDCAccessCode = default)
         {
-            return new DataCenterAccessSecurityCode(reverseDataCenterAccessCode, forwardDataCenterAccessCode, default);
+            return new DcAccessSecurityCode(reverseDCAccessCode, forwardDCAccessCode, default);
         }
 
         /// <summary> The secrets related to customer disk job. </summary>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="diskSecrets"> Contains the list of secrets object for that device. </param>
         /// <param name="carrierAccountNumber"> Carrier Account Number of the customer. </param>
         /// <returns> A new <see cref="Models.CustomerDiskJobSecrets"/> instance for mocking. </returns>
-        public static CustomerDiskJobSecrets CustomerDiskJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxDiskSecret> diskSecrets = default, string carrierAccountNumber = default)
+        public static CustomerDiskJobSecrets CustomerDiskJobSecrets(DcAccessSecurityCode dcAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxDiskSecret> diskSecrets = default, string carrierAccountNumber = default)
         {
             diskSecrets ??= new ChangeTrackingList<DataBoxDiskSecret>();
 
             return new CustomerDiskJobSecrets(
-                DataBoxOrderType.DataBoxCustomerDisk,
-                dataCenterAccessSecurityCode,
+                ClassDiscriminator.DataBoxCustomerDisk,
+                dcAccessSecurityCode,
                 error,
                 default,
                 (diskSecrets ?? new ChangeTrackingList<DataBoxDiskSecret>()).ToList(),
                 carrierAccountNumber);
         }
 
-        /// <summary> Contains all the secrets of a Disk. </summary>
-        /// <param name="diskSerialNumber"> Serial number of the assigned disk. </param>
-        /// <param name="bitLockerKey"> Bit Locker key of the disk which can be used to unlock the disk to copy data. </param>
-        /// <returns> A new <see cref="Models.DataBoxDiskSecret"/> instance for mocking. </returns>
-        public static DataBoxDiskSecret DataBoxDiskSecret(string diskSerialNumber = default, string bitLockerKey = default)
-        {
-            return new DataBoxDiskSecret(diskSerialNumber, bitLockerKey, default);
-        }
-
         /// <summary> The secrets related to disk job. </summary>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="diskSecrets"> Contains the list of secrets object for that device. </param>
-        /// <param name="passkey"> PassKey for the disk Job. </param>
+        /// <param name="passKey"> PassKey for the disk Job. </param>
         /// <param name="isPasskeyUserDefined"> Whether passkey was provided by user. </param>
         /// <returns> A new <see cref="Models.DataBoxDiskJobSecrets"/> instance for mocking. </returns>
-        public static DataBoxDiskJobSecrets DataBoxDiskJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxDiskSecret> diskSecrets = default, string passkey = default, bool? isPasskeyUserDefined = default)
+        public static DataBoxDiskJobSecrets DataBoxDiskJobSecrets(DcAccessSecurityCode dcAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxDiskSecret> diskSecrets = default, string passKey = default, bool? isPasskeyUserDefined = default)
         {
             diskSecrets ??= new ChangeTrackingList<DataBoxDiskSecret>();
 
             return new DataBoxDiskJobSecrets(
-                DataBoxOrderType.DataBoxDisk,
-                dataCenterAccessSecurityCode,
+                ClassDiscriminator.DataBoxDisk,
+                dcAccessSecurityCode,
                 error,
                 default,
                 (diskSecrets ?? new ChangeTrackingList<DataBoxDiskSecret>()).ToList(),
-                passkey,
+                passKey,
                 isPasskeyUserDefined);
         }
 
         /// <summary> The secrets related to a databox heavy job. </summary>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="cabinetPodSecrets"> Contains the list of secret objects for a databox heavy job. </param>
         /// <returns> A new <see cref="Models.DataBoxHeavyJobSecrets"/> instance for mocking. </returns>
-        public static DataBoxHeavyJobSecrets DataBoxHeavyJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxHeavySecret> cabinetPodSecrets = default)
+        public static DataBoxHeavyJobSecrets DataBoxHeavyJobSecrets(DcAccessSecurityCode dcAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxHeavySecret> cabinetPodSecrets = default)
         {
             cabinetPodSecrets ??= new ChangeTrackingList<DataBoxHeavySecret>();
 
-            return new DataBoxHeavyJobSecrets(DataBoxOrderType.DataBoxHeavy, dataCenterAccessSecurityCode, error, default, (cabinetPodSecrets ?? new ChangeTrackingList<DataBoxHeavySecret>()).ToList());
+            return new DataBoxHeavyJobSecrets(ClassDiscriminator.DataBoxHeavy, dcAccessSecurityCode, error, default, (cabinetPodSecrets ?? new ChangeTrackingList<DataBoxHeavySecret>()).ToList());
         }
 
         /// <summary> The secrets related to a databox heavy. </summary>
@@ -1329,19 +1372,6 @@ namespace Azure.ResourceManager.DataBox.Models
             return new ApplianceNetworkConfiguration(name, macAddress, default);
         }
 
-        /// <summary> Credential details of the account. </summary>
-        /// <param name="accountName"> Name of the account. </param>
-        /// <param name="dataAccountType"> Type of the account. </param>
-        /// <param name="accountConnectionString"> Connection string of the account endpoint to use the account as a storage endpoint on the device. </param>
-        /// <param name="shareCredentialDetails"> Per share level unencrypted access credentials. </param>
-        /// <returns> A new <see cref="Models.DataBoxAccountCredentialDetails"/> instance for mocking. </returns>
-        public static DataBoxAccountCredentialDetails DataBoxAccountCredentialDetails(string accountName = default, DataAccountType? dataAccountType = default, string accountConnectionString = default, IEnumerable<ShareCredentialDetails> shareCredentialDetails = default)
-        {
-            shareCredentialDetails ??= new ChangeTrackingList<ShareCredentialDetails>();
-
-            return new DataBoxAccountCredentialDetails(accountName, dataAccountType, accountConnectionString, (shareCredentialDetails ?? new ChangeTrackingList<ShareCredentialDetails>()).ToList(), default);
-        }
-
         /// <summary> Credential details of the shares in account. </summary>
         /// <param name="shareName"> Name of the share. </param>
         /// <param name="shareType"> Type of the share. </param>
@@ -1363,15 +1393,15 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> The secrets related to a databox job. </summary>
-        /// <param name="dataCenterAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
+        /// <param name="dcAccessSecurityCode"> Dc Access Security Code for Customer Managed Shipping. </param>
         /// <param name="error"> Error while fetching the secrets. </param>
         /// <param name="podSecrets"> Contains the list of secret objects for a job. </param>
-        /// <returns> A new <see cref="Models.DataBoxJobSecrets"/> instance for mocking. </returns>
-        public static DataBoxJobSecrets DataBoxJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default, ResponseError error = default, IEnumerable<DataBoxSecret> podSecrets = default)
+        /// <returns> A new <see cref="Models.DataboxJobSecrets"/> instance for mocking. </returns>
+        public static DataboxJobSecrets DataboxJobSecrets(DcAccessSecurityCode dcAccessSecurityCode, ResponseError error, IEnumerable<DataBoxSecret> podSecrets)
         {
             podSecrets ??= new ChangeTrackingList<DataBoxSecret>();
 
-            return new DataBoxJobSecrets(DataBoxOrderType.DataBox, dataCenterAccessSecurityCode, error, default, (podSecrets ?? new ChangeTrackingList<DataBoxSecret>()).ToList());
+            return new DataboxJobSecrets(ClassDiscriminator.DataBox, dcAccessSecurityCode, error, default, (podSecrets ?? new ChangeTrackingList<DataBoxSecret>()).ToList());
         }
 
         /// <summary> The secrets related to a DataBox. </summary>
@@ -1395,23 +1425,22 @@ namespace Azure.ResourceManager.DataBox.Models
                 default);
         }
 
-        /// <summary> The request body to provide the delivery package details of job. </summary>
         /// <param name="deliverToDataCenterPackageDetails"> Delivery package details. </param>
         /// <returns> A new <see cref="Models.MarkDevicesShippedContent"/> instance for mocking. </returns>
         public static MarkDevicesShippedContent MarkDevicesShippedContent(PackageCarrierInfo deliverToDataCenterPackageDetails = default)
         {
-            return new MarkDevicesShippedContent(deliverToDataCenterPackageDetails, default);
+            return new MarkDevicesShippedContent(default, default);
         }
 
         /// <summary> Request body to get the configuration for the region. </summary>
         /// <param name="scheduleAvailabilityRequest"> Request body to get the availability for scheduling orders. </param>
         /// <param name="transportAvailabilityRequest"> Request body to get the transport availability for given sku. </param>
-        /// <param name="dataCenterAddressRequest"> Request body to get the datacenter address for given sku. </param>
+        /// <param name="datacenterAddressRequest"> Request body to get the datacenter address for given sku. </param>
         /// <param name="deviceCapabilityRequest"> Request body to get the device capabilities for a given sku. </param>
         /// <returns> A new <see cref="Models.RegionConfigurationContent"/> instance for mocking. </returns>
-        public static RegionConfigurationContent RegionConfigurationContent(ScheduleAvailabilityContent scheduleAvailabilityRequest = default, TransportAvailabilityContent transportAvailabilityRequest = default, DataCenterAddressContent dataCenterAddressRequest = default, DeviceCapabilityContent deviceCapabilityRequest = default)
+        public static RegionConfigurationContent RegionConfigurationContent(ScheduleAvailabilityContent scheduleAvailabilityRequest = default, TransportAvailabilityContent transportAvailabilityRequest = default, DatacenterAddressContent datacenterAddressRequest = default, DeviceCapabilityContent deviceCapabilityRequest = default)
         {
-            return new RegionConfigurationContent(scheduleAvailabilityRequest, transportAvailabilityRequest, dataCenterAddressRequest, deviceCapabilityRequest, default);
+            return new RegionConfigurationContent(scheduleAvailabilityRequest, transportAvailabilityRequest, datacenterAddressRequest, deviceCapabilityRequest, default);
         }
 
         /// <summary>
@@ -1438,7 +1467,6 @@ namespace Azure.ResourceManager.DataBox.Models
             return new DataBoxScheduleAvailabilityContent(storageLocation, DataBoxSkuName.DataBox, country, model, default);
         }
 
-        /// <summary> Request body to get the availability for scheduling disk orders. </summary>
         /// <param name="storageLocation"> Location for data transfer. For locations check: https://management.azure.com/subscriptions/SUBSCRIPTIONID/locations?api-version=2018-01-01. </param>
         /// <param name="country"> Country in which storage location should be supported. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
@@ -1478,10 +1506,10 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="storageLocation"> Storage location. For locations check: https://management.azure.com/subscriptions/SUBSCRIPTIONID/locations?api-version=2018-01-01. </param>
         /// <param name="skuName"> Sku Name for which the data center address requested. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
-        /// <returns> A new <see cref="Models.DataCenterAddressContent"/> instance for mocking. </returns>
-        public static DataCenterAddressContent DataCenterAddressContent(AzureLocation storageLocation = default, DataBoxSkuName skuName = default, DeviceModelName? model = default)
+        /// <returns> A new <see cref="Models.DatacenterAddressContent"/> instance for mocking. </returns>
+        public static DatacenterAddressContent DatacenterAddressContent(string storageLocation = default, DataBoxSkuName skuName = default, ModelName? model = default)
         {
-            return new DataCenterAddressContent(storageLocation, skuName, model, default);
+            return new DatacenterAddressContent(storageLocation, skuName, model, default);
         }
 
         /// <summary> Request body to get the device capabilities for given sku. </summary>
@@ -1495,12 +1523,12 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="scheduleAvailabilityResponseAvailableDates"> List of dates available to schedule. </param>
         /// <param name="transportAvailabilityDetails"> List of transport availability details for given region. </param>
-        /// <param name="dataCenterAddressResponse"> Datacenter address for given sku in a region. </param>
+        /// <param name="datacenterAddressResponse"> Datacenter address for given sku in a region. </param>
         /// <param name="deviceCapabilityDetails"> List of device capabilities available for a given region and a given sku. </param>
         /// <returns> A new <see cref="Models.RegionConfigurationResult"/> instance for mocking. </returns>
-        public static RegionConfigurationResult RegionConfigurationResult(IEnumerable<DateTimeOffset> scheduleAvailabilityResponseAvailableDates = default, IEnumerable<TransportAvailabilityDetails> transportAvailabilityDetails = default, DataCenterAddressResult dataCenterAddressResponse = default, IEnumerable<DeviceCapabilityDetails> deviceCapabilityDetails = default)
+        public static RegionConfigurationResult RegionConfigurationResult(IEnumerable<DateTimeOffset> scheduleAvailabilityResponseAvailableDates = default, IEnumerable<TransportAvailabilityDetails> transportAvailabilityDetails = default, DatacenterAddressResult datacenterAddressResponse = default, IEnumerable<DeviceCapabilityDetails> deviceCapabilityDetails = default)
         {
-            return new RegionConfigurationResult(scheduleAvailabilityResponseAvailableDates is null ? default : new ScheduleAvailabilityResult((scheduleAvailabilityResponseAvailableDates ?? new ChangeTrackingList<DateTimeOffset>()).ToList(), default), transportAvailabilityDetails is null ? default : new TransportAvailabilityResult((transportAvailabilityDetails ?? new ChangeTrackingList<TransportAvailabilityDetails>()).ToList(), default), dataCenterAddressResponse, deviceCapabilityDetails is null ? default : new DeviceCapabilityResult((deviceCapabilityDetails ?? new ChangeTrackingList<DeviceCapabilityDetails>()).ToList(), default), default);
+            return new RegionConfigurationResult(scheduleAvailabilityResponseAvailableDates is null ? default : new ScheduleAvailabilityResult((scheduleAvailabilityResponseAvailableDates ?? new ChangeTrackingList<DateTimeOffset>()).ToList(), default), transportAvailabilityDetails is null ? default : new TransportAvailabilityResult((transportAvailabilityDetails ?? new ChangeTrackingList<TransportAvailabilityDetails>()).ToList(), default), datacenterAddressResponse, deviceCapabilityDetails is null ? default : new DeviceCapabilityResult((deviceCapabilityDetails ?? new ChangeTrackingList<DeviceCapabilityDetails>()).ToList(), default), default);
         }
 
         /// <summary> Transport options availability details for given region. </summary>
@@ -1524,11 +1552,11 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="deviceType"> Device type to be used for the job. </param>
         /// <param name="transportPreferences"> Preferences related to the shipment logistics of the sku. </param>
         /// <param name="model"> The customer friendly name of the combination of version and capacity of the device. This field is necessary only at the time of ordering the newer generation device i.e. AzureDataBox120 and AzureDataBox525 as of Feb/2025. </param>
-        /// <returns> A new <see cref="Models.DataBoxValidateAddressContent"/> instance for mocking. </returns>
-        public static DataBoxValidateAddressContent DataBoxValidateAddressContent(DataBoxShippingAddress shippingAddress = default, DataBoxSkuName deviceType = default, TransportPreferences transportPreferences = default, DeviceModelName? model = default)
+        /// <returns> A new <see cref="Models.ValidateAddress"/> instance for mocking. </returns>
+        public static ValidateAddress ValidateAddress(ShippingAddress shippingAddress = default, DataBoxSkuName deviceType = default, TransportPreferences transportPreferences = default, ModelName? model = default)
         {
-            return new DataBoxValidateAddressContent(
-                DataBoxValidationInputDiscriminator.ValidateAddress,
+            return new ValidateAddress(
+                ValidationInputDiscriminator.ValidateAddress,
                 default,
                 shippingAddress,
                 deviceType,
@@ -1538,13 +1566,13 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary>
         /// Minimum fields that must be present in any type of validation request.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CreateOrderLimitForSubscriptionValidationContent"/>, <see cref="Models.DataBoxValidateAddressContent"/>, <see cref="Models.DataTransferDetailsValidationContent"/>, <see cref="Models.PreferencesValidationContent"/>, <see cref="Models.SkuAvailabilityValidationContent"/>, and <see cref="Models.SubscriptionIsAllowedToCreateJobValidationContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CreateOrderLimitForSubscriptionValidationContent"/>, <see cref="Models.DataTransferDetailsValidationContent"/>, <see cref="Models.PreferencesValidationContent"/>, <see cref="Models.SkuAvailabilityValidationContent"/>, <see cref="Models.SubscriptionIsAllowedToCreateJobValidationContent"/>, and <see cref="Models.ValidateAddress"/>.
         /// </summary>
         /// <param name="validationType"> Identifies the type of validation request. </param>
-        /// <returns> A new <see cref="Models.DataBoxValidationInputContent"/> instance for mocking. </returns>
-        public static DataBoxValidationInputContent DataBoxValidationInputContent(string validationType = default)
+        /// <returns> A new <see cref="Models.ValidationInputContent"/> instance for mocking. </returns>
+        public static ValidationInputContent ValidationInputContent(string validationType = default)
         {
-            return new UnknownValidationInputRequest(validationType is null ? default : validationType.ToDataBoxValidationInputDiscriminator(), default);
+            return new UnknownValidationInputRequest(default);
         }
 
         /// <summary> Request to validate create order limit for current subscription. </summary>
@@ -1553,7 +1581,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.CreateOrderLimitForSubscriptionValidationContent"/> instance for mocking. </returns>
         public static CreateOrderLimitForSubscriptionValidationContent CreateOrderLimitForSubscriptionValidationContent(DataBoxSkuName deviceType = default, DeviceModelName? model = default)
         {
-            return new CreateOrderLimitForSubscriptionValidationContent(DataBoxValidationInputDiscriminator.ValidateCreateOrderLimit, default, deviceType, model);
+            return new CreateOrderLimitForSubscriptionValidationContent(ValidationInputDiscriminator.ValidateCreateOrderLimit, default, deviceType, model);
         }
 
         /// <summary> Request to validate export and import data details. </summary>
@@ -1569,7 +1597,7 @@ namespace Azure.ResourceManager.DataBox.Models
             dataImportDetails ??= new ChangeTrackingList<DataImportDetails>();
 
             return new DataTransferDetailsValidationContent(
-                DataBoxValidationInputDiscriminator.ValidateDataTransferDetails,
+                ValidationInputDiscriminator.ValidateDataTransferDetails,
                 default,
                 (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
                 (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
@@ -1585,7 +1613,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.PreferencesValidationContent"/> instance for mocking. </returns>
         public static PreferencesValidationContent PreferencesValidationContent(DataBoxOrderPreferences preference = default, DataBoxSkuName deviceType = default, DeviceModelName? model = default)
         {
-            return new PreferencesValidationContent(DataBoxValidationInputDiscriminator.ValidatePreferences, default, preference, deviceType, model);
+            return new PreferencesValidationContent(ValidationInputDiscriminator.ValidatePreferences, default, preference, deviceType, model);
         }
 
         /// <summary> Request to validate sku availability. </summary>
@@ -1598,7 +1626,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public static SkuAvailabilityValidationContent SkuAvailabilityValidationContent(DataBoxSkuName deviceType = default, DataBoxJobTransferType transferType = default, string country = default, AzureLocation location = default, DeviceModelName? model = default)
         {
             return new SkuAvailabilityValidationContent(
-                DataBoxValidationInputDiscriminator.ValidateSkuAvailability,
+                ValidationInputDiscriminator.ValidateSkuAvailability,
                 default,
                 deviceType,
                 transferType,
@@ -1611,7 +1639,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <returns> A new <see cref="Models.SubscriptionIsAllowedToCreateJobValidationContent"/> instance for mocking. </returns>
         public static SubscriptionIsAllowedToCreateJobValidationContent SubscriptionIsAllowedToCreateJobValidationContent()
         {
-            return new SubscriptionIsAllowedToCreateJobValidationContent(DataBoxValidationInputDiscriminator.ValidateSubscriptionIsAllowedToCreateJob, default);
+            return new SubscriptionIsAllowedToCreateJobValidationContent(ValidationInputDiscriminator.ValidateSubscriptionIsAllowedToCreateJob, default);
         }
 
         /// <summary> Output of the address validation api. </summary>
@@ -1626,100 +1654,100 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="error"> Error code and message of validation response. </param>
         /// <param name="validationStatus"> The address validation status. </param>
         /// <param name="alternateAddresses"> List of alternate addresses. </param>
-        /// <returns> A new <see cref="Models.AddressValidationResult"/> instance for mocking. </returns>
-        public static AddressValidationResult AddressValidationResult(ResponseError error = default, AddressValidationStatus? validationStatus = default, IEnumerable<DataBoxShippingAddress> alternateAddresses = default)
+        /// <returns> A new <see cref="Models.AddressValidationProperties"/> instance for mocking. </returns>
+        public static AddressValidationProperties AddressValidationProperties(CloudError error = default, AddressValidationStatus? validationStatus = default, IEnumerable<ShippingAddress> alternateAddresses = default)
         {
-            alternateAddresses ??= new ChangeTrackingList<DataBoxShippingAddress>();
+            alternateAddresses ??= new ChangeTrackingList<ShippingAddress>();
 
-            return new AddressValidationResult(DataBoxValidationInputDiscriminator.ValidateAddress, error, default, validationStatus, (alternateAddresses ?? new ChangeTrackingList<DataBoxShippingAddress>()).ToList());
+            return new AddressValidationProperties(ValidationInputDiscriminator.ValidateAddress, error, default, validationStatus, (alternateAddresses ?? new ChangeTrackingList<ShippingAddress>()).ToList());
         }
 
         /// <summary>
         /// Minimum properties that should be present in each individual validation response.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AddressValidationResult"/>, <see cref="Models.CreateOrderLimitForSubscriptionValidationResult"/>, <see cref="Models.DataTransferDetailsValidationResult"/>, <see cref="Models.PreferencesValidationResult"/>, <see cref="Models.SkuAvailabilityValidationResult"/>, and <see cref="Models.SubscriptionIsAllowedToCreateJobValidationResult"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.AddressValidationProperties"/>, <see cref="Models.CreateOrderLimitForSubscriptionValidationResponseProperties"/>, <see cref="Models.DataTransferDetailsValidationResponseProperties"/>, <see cref="Models.PreferencesValidationResponseProperties"/>, <see cref="Models.SkuAvailabilityValidationResponseProperties"/>, and <see cref="Models.SubscriptionIsAllowedToCreateJobValidationResponseProperties"/>.
         /// </summary>
         /// <param name="validationType"> Identifies the type of validation response. </param>
         /// <param name="error"> Error code and message of validation response. </param>
-        /// <returns> A new <see cref="Models.DataBoxValidationInputResult"/> instance for mocking. </returns>
-        public static DataBoxValidationInputResult DataBoxValidationInputResult(string validationType = default, ResponseError error = default)
+        /// <returns> A new <see cref="Models.ValidationInputResult"/> instance for mocking. </returns>
+        public static ValidationInputResult ValidationInputResult(string validationType = default, CloudError error = default)
         {
-            return new UnknownValidationInputResponse(validationType is null ? default : validationType.ToDataBoxValidationInputDiscriminator(), error, default);
+            return new UnknownValidationInputResponse(default);
         }
 
         /// <summary> Properties of create order limit for subscription validation response. </summary>
         /// <param name="error"> Error code and message of validation response. </param>
         /// <param name="status"> Create order limit validation status. </param>
-        /// <returns> A new <see cref="Models.CreateOrderLimitForSubscriptionValidationResult"/> instance for mocking. </returns>
-        public static CreateOrderLimitForSubscriptionValidationResult CreateOrderLimitForSubscriptionValidationResult(ResponseError error = default, DataBoxValidationStatus? status = default)
+        /// <returns> A new <see cref="Models.CreateOrderLimitForSubscriptionValidationResponseProperties"/> instance for mocking. </returns>
+        public static CreateOrderLimitForSubscriptionValidationResponseProperties CreateOrderLimitForSubscriptionValidationResponseProperties(CloudError error = default, ValidationStatus? status = default)
         {
-            return new CreateOrderLimitForSubscriptionValidationResult(DataBoxValidationInputDiscriminator.ValidateCreateOrderLimit, error, default, status);
+            return new CreateOrderLimitForSubscriptionValidationResponseProperties(ValidationInputDiscriminator.ValidateCreateOrderLimit, error, default, status);
         }
 
         /// <summary> Properties of data transfer details validation response. </summary>
         /// <param name="error"> Error code and message of validation response. </param>
         /// <param name="status"> Data transfer details validation status. </param>
-        /// <returns> A new <see cref="Models.DataTransferDetailsValidationResult"/> instance for mocking. </returns>
-        public static DataTransferDetailsValidationResult DataTransferDetailsValidationResult(ResponseError error = default, DataBoxValidationStatus? status = default)
+        /// <returns> A new <see cref="Models.DataTransferDetailsValidationResponseProperties"/> instance for mocking. </returns>
+        public static DataTransferDetailsValidationResponseProperties DataTransferDetailsValidationResponseProperties(CloudError error = default, ValidationStatus? status = default)
         {
-            return new DataTransferDetailsValidationResult(DataBoxValidationInputDiscriminator.ValidateDataTransferDetails, error, default, status);
+            return new DataTransferDetailsValidationResponseProperties(ValidationInputDiscriminator.ValidateDataTransferDetails, error, default, status);
         }
 
         /// <summary> Properties of data center and transport preference validation response. </summary>
         /// <param name="error"> Error code and message of validation response. </param>
         /// <param name="status"> Validation status of requested data center and transport. </param>
-        /// <returns> A new <see cref="Models.PreferencesValidationResult"/> instance for mocking. </returns>
-        public static PreferencesValidationResult PreferencesValidationResult(ResponseError error = default, DataBoxValidationStatus? status = default)
+        /// <returns> A new <see cref="Models.PreferencesValidationResponseProperties"/> instance for mocking. </returns>
+        public static PreferencesValidationResponseProperties PreferencesValidationResponseProperties(CloudError error = default, ValidationStatus? status = default)
         {
-            return new PreferencesValidationResult(DataBoxValidationInputDiscriminator.ValidatePreferences, error, default, status);
+            return new PreferencesValidationResponseProperties(ValidationInputDiscriminator.ValidatePreferences, error, default, status);
         }
 
         /// <summary> Properties of sku availability validation response. </summary>
         /// <param name="error"> Error code and message of validation response. </param>
         /// <param name="status"> Sku availability validation status. </param>
-        /// <returns> A new <see cref="Models.SkuAvailabilityValidationResult"/> instance for mocking. </returns>
-        public static SkuAvailabilityValidationResult SkuAvailabilityValidationResult(ResponseError error = default, DataBoxValidationStatus? status = default)
+        /// <returns> A new <see cref="Models.SkuAvailabilityValidationResponseProperties"/> instance for mocking. </returns>
+        public static SkuAvailabilityValidationResponseProperties SkuAvailabilityValidationResponseProperties(CloudError error = default, ValidationStatus? status = default)
         {
-            return new SkuAvailabilityValidationResult(DataBoxValidationInputDiscriminator.ValidateSkuAvailability, error, default, status);
+            return new SkuAvailabilityValidationResponseProperties(ValidationInputDiscriminator.ValidateSkuAvailability, error, default, status);
         }
 
         /// <summary> Properties of subscription permission to create job validation response. </summary>
         /// <param name="error"> Error code and message of validation response. </param>
         /// <param name="status"> Validation status of subscription permission to create job. </param>
-        /// <returns> A new <see cref="Models.SubscriptionIsAllowedToCreateJobValidationResult"/> instance for mocking. </returns>
-        public static SubscriptionIsAllowedToCreateJobValidationResult SubscriptionIsAllowedToCreateJobValidationResult(ResponseError error = default, DataBoxValidationStatus? status = default)
+        /// <returns> A new <see cref="Models.SubscriptionIsAllowedToCreateJobValidationResponseProperties"/> instance for mocking. </returns>
+        public static SubscriptionIsAllowedToCreateJobValidationResponseProperties SubscriptionIsAllowedToCreateJobValidationResponseProperties(CloudError error = default, ValidationStatus? status = default)
         {
-            return new SubscriptionIsAllowedToCreateJobValidationResult(DataBoxValidationInputDiscriminator.ValidateSubscriptionIsAllowedToCreateJob, error, default, status);
+            return new SubscriptionIsAllowedToCreateJobValidationResponseProperties(ValidationInputDiscriminator.ValidateSubscriptionIsAllowedToCreateJob, error, default, status);
         }
 
         /// <summary>
         /// Minimum request requirement of any validation category.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CreateJobValidationContent"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CreateJobValidations"/>.
         /// </summary>
         /// <param name="individualRequestDetails"> List of request details contain validationType and its request as key and value respectively. </param>
-        /// <returns> A new <see cref="Models.DataBoxValidationContent"/> instance for mocking. </returns>
-        public static DataBoxValidationContent DataBoxValidationContent(IEnumerable<DataBoxValidationInputContent> individualRequestDetails = default)
+        /// <returns> A new <see cref="Models.ValidationContent"/> instance for mocking. </returns>
+        public static ValidationContent ValidationContent(IEnumerable<ValidationInputContent> individualRequestDetails = default)
         {
-            individualRequestDetails ??= new ChangeTrackingList<DataBoxValidationInputContent>();
+            individualRequestDetails ??= new ChangeTrackingList<ValidationInputContent>();
 
-            return new UnknownValidationRequest("JobCreationValidation", (individualRequestDetails ?? new ChangeTrackingList<DataBoxValidationInputContent>()).ToList(), default);
+            return new UnknownValidationRequest(default);
         }
 
         /// <summary> It does all pre-job creation validations. </summary>
         /// <param name="individualRequestDetails"> List of request details contain validationType and its request as key and value respectively. </param>
-        /// <returns> A new <see cref="Models.CreateJobValidationContent"/> instance for mocking. </returns>
-        public static CreateJobValidationContent CreateJobValidationContent(IEnumerable<DataBoxValidationInputContent> individualRequestDetails = default)
+        /// <returns> A new <see cref="Models.CreateJobValidations"/> instance for mocking. </returns>
+        public static CreateJobValidations CreateJobValidations(IEnumerable<ValidationInputContent> individualRequestDetails = default)
         {
-            individualRequestDetails ??= new ChangeTrackingList<DataBoxValidationInputContent>();
+            individualRequestDetails ??= new ChangeTrackingList<ValidationInputContent>();
 
-            return new CreateJobValidationContent("JobCreationValidation", (individualRequestDetails ?? new ChangeTrackingList<DataBoxValidationInputContent>()).ToList(), default);
+            return new CreateJobValidations("JobCreationValidation", (individualRequestDetails ?? new ChangeTrackingList<ValidationInputContent>()).ToList(), default);
         }
 
         /// <param name="status"> Overall validation status. </param>
         /// <param name="individualResponseDetails"> List of response details contain validationType and its response as key and value respectively. </param>
-        /// <returns> A new <see cref="Models.DataBoxValidationResult"/> instance for mocking. </returns>
-        public static DataBoxValidationResult DataBoxValidationResult(OverallValidationStatus? status = default, IEnumerable<DataBoxValidationInputResult> individualResponseDetails = default)
+        /// <returns> A new <see cref="Models.ValidationResult"/> instance for mocking. </returns>
+        public static ValidationResult ValidationResult(OverallValidationStatus? status = default, IEnumerable<ValidationInputResult> individualResponseDetails = default)
         {
-            return new DataBoxValidationResult(status is null && individualResponseDetails is null ? default : new ValidationResponseProperties(status, (individualResponseDetails ?? new ChangeTrackingList<DataBoxValidationInputResult>()).ToList(), default), default);
+            return new ValidationResult(status is null && individualResponseDetails is null ? default : new ValidationResponseProperties(status, (individualResponseDetails ?? new ChangeTrackingList<ValidationInputResult>()).ToList(), default), default);
         }
 
         /// <summary> The filters for showing the available skus. </summary>
@@ -1727,16 +1755,16 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="country"> ISO country code. Country for hardware shipment. For codes check: https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements. </param>
         /// <param name="location"> Location for data transfer. For locations check: https://management.azure.com/subscriptions/SUBSCRIPTIONID/locations?api-version=2018-01-01. </param>
         /// <param name="skuNames"> Sku Names to filter for available skus. </param>
-        /// <returns> A new <see cref="Models.AvailableSkusContent"/> instance for mocking. </returns>
-        public static AvailableSkusContent AvailableSkusContent(DataBoxJobTransferType transferType = default, string country = default, AzureLocation location = default, IEnumerable<DataBoxSkuName> skuNames = default)
+        /// <returns> A new <see cref="Models.AvailableSkuContent"/> instance for mocking. </returns>
+        public static AvailableSkuContent AvailableSkuContent(TransferType transferType = default, string country = default, string location = default, IEnumerable<DataBoxSkuName> skuNames = default)
         {
             skuNames ??= new ChangeTrackingList<DataBoxSkuName>();
 
-            return new AvailableSkusContent(transferType, country, location, (skuNames ?? new ChangeTrackingList<DataBoxSkuName>()).ToList(), default);
+            return new AvailableSkuContent(transferType, country, location, (skuNames ?? new ChangeTrackingList<DataBoxSkuName>()).ToList(), default);
         }
 
         /// <param name="sku"> The Sku. </param>
-        /// <param name="isEnabled"> The sku is enabled or not. </param>
+        /// <param name="enabled"> The sku is enabled or not. </param>
         /// <param name="dataLocationToServiceLocationMap"> The map of data location to service location. </param>
         /// <param name="capacity"> Capacity of the Sku. </param>
         /// <param name="costs"> Cost of the Sku. </param>
@@ -1746,12 +1774,12 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="requiredFeature"> Required feature to access the sku. </param>
         /// <param name="countriesWithinCommerceBoundary"> List of all the Countries in the SKU specific commerce boundary. </param>
         /// <returns> A new <see cref="Models.DataBoxSkuInformation"/> instance for mocking. </returns>
-        public static DataBoxSkuInformation DataBoxSkuInformation(DataBoxSku sku = default, bool? isEnabled = default, IEnumerable<DataLocationToServiceLocationMap> dataLocationToServiceLocationMap = default, DataBoxSkuCapacity capacity = default, IEnumerable<DataBoxSkuCost> costs = default, IEnumerable<string> apiVersions = default, SkuDisabledReason? disabledReason = default, string disabledReasonMessage = default, string requiredFeature = default, IEnumerable<string> countriesWithinCommerceBoundary = default)
+        public static DataBoxSkuInformation DataBoxSkuInformation(DataBoxSku sku = default, bool? enabled = default, IEnumerable<DataLocationToServiceLocationMap> dataLocationToServiceLocationMap = default, SkuCapacity capacity = default, IEnumerable<SkuCost> costs = default, IEnumerable<string> apiVersions = default, SkuDisabledReason? disabledReason = default, string disabledReasonMessage = default, string requiredFeature = default, IEnumerable<string> countriesWithinCommerceBoundary = default)
         {
-            return new DataBoxSkuInformation(sku, isEnabled, dataLocationToServiceLocationMap is null && capacity is null && costs is null && apiVersions is null && disabledReason is null && disabledReasonMessage is null && requiredFeature is null && countriesWithinCommerceBoundary is null ? default : new SkuProperties(
+            return new DataBoxSkuInformation(sku, enabled, dataLocationToServiceLocationMap is null && capacity is null && costs is null && apiVersions is null && disabledReason is null && disabledReasonMessage is null && requiredFeature is null && countriesWithinCommerceBoundary is null ? default : new SkuProperties(
                 (dataLocationToServiceLocationMap ?? new ChangeTrackingList<DataLocationToServiceLocationMap>()).ToList(),
                 capacity,
-                (costs ?? new ChangeTrackingList<DataBoxSkuCost>()).ToList(),
+                (costs ?? new ChangeTrackingList<SkuCost>()).ToList(),
                 (apiVersions ?? new ChangeTrackingList<string>()).ToList(),
                 disabledReason,
                 disabledReasonMessage,
@@ -1773,20 +1801,20 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="usable"> Usable capacity in TB. </param>
         /// <param name="maximum"> Maximum capacity in TB. </param>
         /// <param name="individualSkuUsable"> Maximum capacity per device in TB. </param>
-        /// <returns> A new <see cref="Models.DataBoxSkuCapacity"/> instance for mocking. </returns>
-        public static DataBoxSkuCapacity DataBoxSkuCapacity(string usable = default, string maximum = default, string individualSkuUsable = default)
+        /// <returns> A new <see cref="Models.SkuCapacity"/> instance for mocking. </returns>
+        public static SkuCapacity SkuCapacity(string usable = default, string maximum = default, string individualSkuUsable = default)
         {
-            return new DataBoxSkuCapacity(usable, maximum, individualSkuUsable, default);
+            return new SkuCapacity(usable, maximum, individualSkuUsable, default);
         }
 
         /// <summary> Describes metadata for retrieving price info. </summary>
         /// <param name="meterId"> Meter id of the Sku. </param>
         /// <param name="meterType"> The type of the meter. </param>
         /// <param name="multiplier"> Multiplier specifies the region specific value to be multiplied with 1$ guid. Eg: Our new regions will be using 1$ shipping guid with appropriate multiplier specific to region. </param>
-        /// <returns> A new <see cref="Models.DataBoxSkuCost"/> instance for mocking. </returns>
-        public static DataBoxSkuCost DataBoxSkuCost(Guid? meterId = default, string meterType = default, double? multiplier = default)
+        /// <returns> A new <see cref="Models.SkuCost"/> instance for mocking. </returns>
+        public static SkuCost SkuCost(string meterId = default, string meterType = default, double? multiplier = default)
         {
-            return new DataBoxSkuCost(meterId, meterType, multiplier, default);
+            return new SkuCost(meterId, meterType, multiplier, default);
         }
 
         /// <summary> Request to validate create order limit for current subscription. </summary>
@@ -1795,7 +1823,7 @@ namespace Azure.ResourceManager.DataBox.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static CreateOrderLimitForSubscriptionValidationContent CreateOrderLimitForSubscriptionValidationContent(DataBoxSkuName deviceType)
         {
-            return new CreateOrderLimitForSubscriptionValidationContent(DataBoxValidationInputDiscriminator.ValidateCreateOrderLimit, default, deviceType, default);
+            return new CreateOrderLimitForSubscriptionValidationContent(ValidationInputDiscriminator.ValidateCreateOrderLimit, default, deviceType, default);
         }
 
         /// <summary> Request body to get the availability for scheduling data box orders orders. </summary>
@@ -1818,7 +1846,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public static DataTransferDetailsValidationContent DataTransferDetailsValidationContent(IEnumerable<DataExportDetails> dataExportDetails, IEnumerable<DataImportDetails> dataImportDetails, DataBoxSkuName deviceType, DataBoxJobTransferType transferType)
         {
             return new DataTransferDetailsValidationContent(
-                DataBoxValidationInputDiscriminator.ValidateDataTransferDetails,
+                ValidationInputDiscriminator.ValidateDataTransferDetails,
                 default,
                 (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
                 (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
@@ -1861,24 +1889,7 @@ namespace Azure.ResourceManager.DataBox.Models
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static PreferencesValidationContent PreferencesValidationContent(DataBoxOrderPreferences preference, DataBoxSkuName deviceType)
         {
-            return new PreferencesValidationContent(DataBoxValidationInputDiscriminator.ValidatePreferences, default, preference, deviceType, default);
-        }
-
-        /// <summary> The requirements to validate customer address where the device needs to be shipped. </summary>
-        /// <param name="shippingAddress"> Shipping address of the customer. </param>
-        /// <param name="deviceType"> Device type to be used for the job. </param>
-        /// <param name="transportPreferences"> Preferences related to the shipment logistics of the sku. </param>
-        /// <returns> A new <see cref="Models.DataBoxValidateAddressContent"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DataBoxValidateAddressContent DataBoxValidateAddressContent(DataBoxShippingAddress shippingAddress, DataBoxSkuName deviceType, TransportPreferences transportPreferences)
-        {
-            return new DataBoxValidateAddressContent(
-                DataBoxValidationInputDiscriminator.ValidateAddress,
-                default,
-                shippingAddress,
-                deviceType,
-                transportPreferences,
-                default);
+            return new PreferencesValidationContent(ValidationInputDiscriminator.ValidatePreferences, default, preference, deviceType, default);
         }
 
         /// <summary> Request to validate sku availability. </summary>
@@ -1891,7 +1902,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public static SkuAvailabilityValidationContent SkuAvailabilityValidationContent(DataBoxSkuName deviceType, DataBoxJobTransferType transferType, string country, AzureLocation location)
         {
             return new SkuAvailabilityValidationContent(
-                DataBoxValidationInputDiscriminator.ValidateSkuAvailability,
+                ValidationInputDiscriminator.ValidateSkuAvailability,
                 default,
                 deviceType,
                 transferType,
@@ -1900,124 +1911,380 @@ namespace Azure.ResourceManager.DataBox.Models
                 default);
         }
 
-        /// <summary> Job Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="transferType"> Type of the data transfer. </param>
-        /// <param name="isCancellable"> Describes whether the job is cancellable or not. </param>
-        /// <param name="isDeletable"> Describes whether the job is deletable or not. </param>
-        /// <param name="isShippingAddressEditable"> Describes whether the shipping address is editable or not. </param>
-        /// <param name="reverseShippingDetailsUpdate"> The Editable status for Reverse Shipping Address and Contact Info. </param>
-        /// <param name="reverseTransportPreferenceUpdate"> The Editable status for Reverse Transport preferences. </param>
-        /// <param name="isPrepareToShipEnabled"> Is Prepare To Ship Enabled on this job. </param>
-        /// <param name="status"> Name of the stage which is in progress. </param>
-        /// <param name="startOn"></param>
-        /// <param name="error"> Top level error for the job. </param>
-        /// <param name="details"> Details of a job run. This field will only be sent for expand details filter. </param>
-        /// <param name="cancellationReason"> Reason for cancellation. </param>
-        /// <param name="deliveryType"> Delivery type of Job. </param>
-        /// <param name="deliveryInfoScheduledOn"> Scheduled date time. </param>
-        /// <param name="isCancellableWithoutFee"> Flag to indicate cancellation of scheduled job. </param>
-        /// <param name="sku"> The sku type. </param>
-        /// <param name="identity"> Msi identity of the resource. </param>
-        /// <returns> A new <see cref="DataBox.DataBoxJobData"/> instance for mocking. </returns>
+        /// <summary> Customer disk job details. </summary>
+        /// <param name="jobStages"></param>
+        /// <param name="contactDetails"></param>
+        /// <param name="shippingAddress"></param>
+        /// <param name="deliveryPackage"> Delivery package shipping details. </param>
+        /// <param name="returnPackage"> Return package shipping details. </param>
+        /// <param name="dataImportDetails"> Details of the data to be imported into azure. </param>
+        /// <param name="dataExportDetails"> Details of the data to be exported from azure. </param>
+        /// <param name="preferences"></param>
+        /// <param name="reverseShippingDetails"> Optional Reverse Shipping details for order. </param>
+        /// <param name="copyLogDetails"> List of copy log details. </param>
+        /// <param name="reverseShipmentLabelSasKey"> Shared access key to download the return shipment label. </param>
+        /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
+        /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
+        /// <param name="keyEncryptionKey"></param>
+        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="actions"> Available actions on the job. </param>
+        /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
+        /// <param name="dataCenterAddress"></param>
+        /// <param name="dataCenterCode"> DataCenter code. </param>
+        /// <param name="importDiskDetails"></param>
+        /// <param name="exportDiskDetails"></param>
+        /// <param name="copyProgress"> Copy progress per disk. </param>
+        /// <param name="deliverToDataCenterPackageDetails"></param>
+        /// <param name="returnToCustomerPackageDetails"> Return package shipping details. </param>
+        /// <param name="enableManifestBackup"> Flag to indicate if disk manifest should be backed-up in the Storage Account. </param>
+        /// <returns> A new <see cref="Models.DataBoxCustomerDiskJobDetails"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DataBoxJobData DataBoxJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DataBoxJobTransferType transferType, bool? isCancellable, bool? isDeletable, bool? isShippingAddressEditable, ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate, ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate, bool? isPrepareToShipEnabled, DataBoxStageName? status, DateTimeOffset? startOn, ResponseError error, DataBoxBasicJobDetails details, string cancellationReason, JobDeliveryType? deliveryType, DateTimeOffset? deliveryInfoScheduledOn, bool? isCancellableWithoutFee, DataBoxSku sku, ManagedServiceIdentity identity)
+        public static DataBoxCustomerDiskJobDetails DataBoxCustomerDiskJobDetails(IEnumerable<DataBoxJobStage> jobStages, DataBoxContactDetails contactDetails, DataBoxShippingAddress shippingAddress, PackageShippingDetails deliveryPackage, PackageShippingDetails returnPackage, IEnumerable<DataImportDetails> dataImportDetails, IEnumerable<DataExportDetails> dataExportDetails, DataBoxOrderPreferences preferences, ReverseShippingDetails reverseShippingDetails, IEnumerable<CopyLogDetails> copyLogDetails, string reverseShipmentLabelSasKey, string chainOfCustodySasKey, DeviceErasureDetails deviceErasureDetails, DataBoxKeyEncryptionKey keyEncryptionKey, int? expectedDataSizeInTerabytes, IEnumerable<CustomerResolutionCode> actions, LastMitigationActionOnJob lastMitigationActionOnJob, Models.DataCenterAddressResult dataCenterAddress, DataCenterCode? dataCenterCode, IDictionary<string, ImportDiskDetails> importDiskDetails, IReadOnlyDictionary<string, ExportDiskDetails> exportDiskDetails, IEnumerable<DataBoxCustomerDiskCopyProgress> copyProgress, PackageCarrierInfo deliverToDataCenterPackageDetails, PackageCarrierDetails returnToCustomerPackageDetails, bool? enableManifestBackup)
         {
-            return new DataBoxJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                new JobProperties(
-                    transferType,
-                    isCancellable,
-                    isDeletable,
-                    isShippingAddressEditable,
-                    reverseShippingDetailsUpdate,
-                    reverseTransportPreferenceUpdate,
-                    isPrepareToShipEnabled,
-                    status,
-                    default,
-                    default,
-                    error,
-                    details,
-                    cancellationReason,
-                    deliveryType,
-                    deliveryInfoScheduledOn is null ? default : new JobDeliveryInfo(deliveryInfoScheduledOn, default),
-                    isCancellableWithoutFee,
-                    default,
-                    default),
-                sku,
-                identity,
-                default);
+            return new DataBoxCustomerDiskJobDetails(
+                default,
+                default,
+                default,
+                deliveryPackage,
+                returnPackage,
+                (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
+                (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
+                ClassDiscriminator.DataBoxCustomerDisk,
+                default,
+                reverseShippingDetails,
+                (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
+                reverseShipmentLabelSasKey,
+                chainOfCustodySasKey,
+                deviceErasureDetails,
+                default,
+                expectedDataSizeInTerabytes,
+                (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
+                lastMitigationActionOnJob,
+                default,
+                dataCenterCode,
+                default,
+                default,
+                default,
+                (copyProgress ?? new ChangeTrackingList<DataBoxCustomerDiskCopyProgress>()).ToList(),
+                default,
+                returnToCustomerPackageDetails,
+                enableManifestBackup);
         }
 
-        /// <summary> Job Resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="transferType"> Type of the data transfer. </param>
-        /// <param name="isCancellable"> Describes whether the job is cancellable or not. </param>
-        /// <param name="isDeletable"> Describes whether the job is deletable or not. </param>
-        /// <param name="isShippingAddressEditable"> Describes whether the shipping address is editable or not. </param>
-        /// <param name="reverseShippingDetailsUpdate"> The Editable status for Reverse Shipping Address and Contact Info. </param>
-        /// <param name="reverseTransportPreferenceUpdate"> The Editable status for Reverse Transport preferences. </param>
-        /// <param name="isPrepareToShipEnabled"> Is Prepare To Ship Enabled on this job. </param>
-        /// <param name="status"> Name of the stage which is in progress. </param>
-        /// <param name="delayedStage"> Name of the stage where delay might be present. </param>
-        /// <param name="startOn"></param>
-        /// <param name="error"> Top level error for the job. </param>
-        /// <param name="details"> Details of a job run. This field will only be sent for expand details filter. </param>
-        /// <param name="cancellationReason"> Reason for cancellation. </param>
-        /// <param name="deliveryType"> Delivery type of Job. </param>
-        /// <param name="deliveryInfoScheduledOn"> Scheduled date time. </param>
-        /// <param name="isCancellableWithoutFee"> Flag to indicate cancellation of scheduled job. </param>
-        /// <param name="areAllDevicesLost"> Flag to indicate if all devices associated with the job are lost. </param>
-        /// <param name="sku"> The sku type. </param>
-        /// <param name="identity"> Msi identity of the resource. </param>
-        /// <returns> A new <see cref="DataBox.DataBoxJobData"/> instance for mocking. </returns>
+        /// <summary> DataBox CustomerDisk Copy Progress. </summary>
+        /// <param name="storageAccountName"> Name of the storage account. This will be empty for data account types other than storage account. </param>
+        /// <param name="transferType"></param>
+        /// <param name="dataAccountType"> Data Account Type. </param>
+        /// <param name="accountId"></param>
+        /// <param name="bytesProcessed"> To indicate bytes transferred. </param>
+        /// <param name="totalBytesToProcess"> Total amount of data to be processed by the job. </param>
+        /// <param name="filesProcessed"> Number of files processed. </param>
+        /// <param name="totalFilesToProcess"> Total files to process. </param>
+        /// <param name="invalidFilesProcessed"> Number of files not adhering to azure naming conventions which were processed by automatic renaming. </param>
+        /// <param name="invalidFileBytesUploaded"> Total amount of data not adhering to azure naming conventions which were processed by automatic renaming. </param>
+        /// <param name="renamedContainerCount"> Number of folders not adhering to azure naming conventions which were processed by automatic renaming. </param>
+        /// <param name="filesErroredOut"> Number of files which could not be copied. </param>
+        /// <param name="directoriesErroredOut"> To indicate directories errored out in the job. </param>
+        /// <param name="invalidDirectoriesProcessed"> To indicate directories renamed. </param>
+        /// <param name="isEnumerationInProgress">
+        /// To indicate if enumeration of data is in progress.
+        /// Until this is true, the TotalBytesToProcess may not be valid.
+        /// </param>
+        /// <param name="error"></param>
+        /// <param name="actions"> Available actions on the job. </param>
+        /// <param name="serialNumber"> Disk Serial Number. </param>
+        /// <param name="copyStatus"> The Status of the copy. </param>
+        /// <returns> A new <see cref="Models.DataBoxCustomerDiskCopyProgress"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DataBoxJobData DataBoxJobData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, DataBoxJobTransferType transferType, bool? isCancellable, bool? isDeletable, bool? isShippingAddressEditable, ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate, ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate, bool? isPrepareToShipEnabled, DataBoxStageName? status, DataBoxStageName? delayedStage, DateTimeOffset? startOn, ResponseError error, DataBoxBasicJobDetails details, string cancellationReason, JobDeliveryType? deliveryType, DateTimeOffset? deliveryInfoScheduledOn, bool? isCancellableWithoutFee, bool? areAllDevicesLost, DataBoxSku sku, ManagedServiceIdentity identity)
+        public static DataBoxCustomerDiskCopyProgress DataBoxCustomerDiskCopyProgress(string storageAccountName, DataBoxJobTransferType? transferType, DataAccountType? dataAccountType, ResourceIdentifier accountId, long? bytesProcessed, long? totalBytesToProcess, long? filesProcessed, long? totalFilesToProcess, long? invalidFilesProcessed, long? invalidFileBytesUploaded, long? renamedContainerCount, long? filesErroredOut, long? directoriesErroredOut, long? invalidDirectoriesProcessed, bool? isEnumerationInProgress, ResponseError error, IEnumerable<CustomerResolutionCode> actions, string serialNumber, DataBoxCopyStatus? copyStatus)
         {
-            return new DataBoxJobData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                location,
-                new JobProperties(
-                    transferType,
-                    isCancellable,
-                    isDeletable,
-                    isShippingAddressEditable,
-                    reverseShippingDetailsUpdate,
-                    reverseTransportPreferenceUpdate,
-                    isPrepareToShipEnabled,
-                    status,
-                    delayedStage,
-                    default,
-                    error,
-                    details,
-                    cancellationReason,
-                    deliveryType,
-                    deliveryInfoScheduledOn is null ? default : new JobDeliveryInfo(deliveryInfoScheduledOn, default),
-                    isCancellableWithoutFee,
-                    areAllDevicesLost,
-                    default),
-                sku,
-                identity,
-                default);
+            return new DataBoxCustomerDiskCopyProgress(
+                storageAccountName,
+                default,
+                dataAccountType,
+                default,
+                bytesProcessed,
+                totalBytesToProcess,
+                filesProcessed,
+                totalFilesToProcess,
+                invalidFilesProcessed,
+                invalidFileBytesUploaded,
+                renamedContainerCount,
+                filesErroredOut,
+                directoriesErroredOut,
+                invalidDirectoriesProcessed,
+                isEnumerationInProgress,
+                default,
+                (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
+                default,
+                serialNumber,
+                copyStatus);
+        }
+
+        /// <summary> DataBox Disk Job Details. </summary>
+        /// <param name="jobStages"></param>
+        /// <param name="contactDetails"></param>
+        /// <param name="shippingAddress"></param>
+        /// <param name="deliveryPackage"> Delivery package shipping details. </param>
+        /// <param name="returnPackage"> Return package shipping details. </param>
+        /// <param name="dataImportDetails"> Details of the data to be imported into azure. </param>
+        /// <param name="dataExportDetails"> Details of the data to be exported from azure. </param>
+        /// <param name="preferences"></param>
+        /// <param name="reverseShippingDetails"> Optional Reverse Shipping details for order. </param>
+        /// <param name="copyLogDetails"> List of copy log details. </param>
+        /// <param name="reverseShipmentLabelSasKey"> Shared access key to download the return shipment label. </param>
+        /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
+        /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
+        /// <param name="keyEncryptionKey"></param>
+        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="actions"> Available actions on the job. </param>
+        /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
+        /// <param name="dataCenterAddress"></param>
+        /// <param name="dataCenterCode"> DataCenter code. </param>
+        /// <param name="preferredDisks"> User preference on what size disks are needed for the job. The map is from the disk size in TB to the count. Eg. {2,5} means 5 disks of 2 TB size. Key is string but will be checked against an int. </param>
+        /// <param name="copyProgress"> Copy progress per disk. </param>
+        /// <param name="granularCopyProgress"> Copy progress per disk. </param>
+        /// <param name="granularCopyLogDetails"> Copy progress per disk. </param>
+        /// <param name="disksAndSizeDetails"> Contains the map of disk serial number to the disk size being used for the job. Is returned only after the disks are shipped to the customer. </param>
+        /// <param name="passkey"> User entered passkey for DataBox Disk job. </param>
+        /// <returns> A new <see cref="Models.DataBoxDiskJobDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxDiskJobDetails DataBoxDiskJobDetails(IEnumerable<DataBoxJobStage> jobStages, DataBoxContactDetails contactDetails, DataBoxShippingAddress shippingAddress, PackageShippingDetails deliveryPackage, PackageShippingDetails returnPackage, IEnumerable<DataImportDetails> dataImportDetails, IEnumerable<DataExportDetails> dataExportDetails, DataBoxOrderPreferences preferences, ReverseShippingDetails reverseShippingDetails, IEnumerable<CopyLogDetails> copyLogDetails, string reverseShipmentLabelSasKey, string chainOfCustodySasKey, DeviceErasureDetails deviceErasureDetails, DataBoxKeyEncryptionKey keyEncryptionKey, int? expectedDataSizeInTerabytes, IEnumerable<CustomerResolutionCode> actions, LastMitigationActionOnJob lastMitigationActionOnJob, Models.DataCenterAddressResult dataCenterAddress, DataCenterCode? dataCenterCode, IDictionary<string, int> preferredDisks, IEnumerable<DataBoxDiskCopyProgress> copyProgress, IEnumerable<DataBoxDiskGranularCopyProgress> granularCopyProgress, IEnumerable<DataBoxDiskGranularCopyLogDetails> granularCopyLogDetails, IReadOnlyDictionary<string, int> disksAndSizeDetails, string passkey)
+        {
+            return new DataBoxDiskJobDetails(
+                default,
+                default,
+                default,
+                deliveryPackage,
+                returnPackage,
+                (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
+                (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
+                ClassDiscriminator.DataBoxDisk,
+                default,
+                reverseShippingDetails,
+                (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
+                reverseShipmentLabelSasKey,
+                chainOfCustodySasKey,
+                deviceErasureDetails,
+                default,
+                expectedDataSizeInTerabytes,
+                (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
+                lastMitigationActionOnJob,
+                default,
+                dataCenterCode,
+                default,
+                preferredDisks ?? new ChangeTrackingDictionary<string, int>(),
+                (copyProgress ?? new ChangeTrackingList<DataBoxDiskCopyProgress>()).ToList(),
+                (granularCopyProgress ?? new ChangeTrackingList<DataBoxDiskGranularCopyProgress>()).ToList(),
+                (granularCopyLogDetails ?? new ChangeTrackingList<DataBoxDiskGranularCopyLogDetails>()).ToList(),
+                disksAndSizeDetails ?? new ChangeTrackingDictionary<string, int>(),
+                passkey);
+        }
+
+        /// <summary> Databox Heavy Device Job Details. </summary>
+        /// <param name="jobStages"></param>
+        /// <param name="contactDetails"></param>
+        /// <param name="shippingAddress"></param>
+        /// <param name="deliveryPackage"> Delivery package shipping details. </param>
+        /// <param name="returnPackage"> Return package shipping details. </param>
+        /// <param name="dataImportDetails"> Details of the data to be imported into azure. </param>
+        /// <param name="dataExportDetails"> Details of the data to be exported from azure. </param>
+        /// <param name="preferences"></param>
+        /// <param name="reverseShippingDetails"> Optional Reverse Shipping details for order. </param>
+        /// <param name="copyLogDetails"> List of copy log details. </param>
+        /// <param name="reverseShipmentLabelSasKey"> Shared access key to download the return shipment label. </param>
+        /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
+        /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
+        /// <param name="keyEncryptionKey"></param>
+        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="actions"> Available actions on the job. </param>
+        /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
+        /// <param name="dataCenterAddress"></param>
+        /// <param name="dataCenterCode"> DataCenter code. </param>
+        /// <param name="copyProgress"> Copy progress per account. </param>
+        /// <param name="devicePassword"> Set Device password for unlocking Databox Heavy. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+. </param>
+        /// <returns> A new <see cref="Models.DataBoxHeavyJobDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxHeavyJobDetails DataBoxHeavyJobDetails(IEnumerable<DataBoxJobStage> jobStages, DataBoxContactDetails contactDetails, DataBoxShippingAddress shippingAddress, PackageShippingDetails deliveryPackage, PackageShippingDetails returnPackage, IEnumerable<DataImportDetails> dataImportDetails, IEnumerable<DataExportDetails> dataExportDetails, DataBoxOrderPreferences preferences, ReverseShippingDetails reverseShippingDetails, IEnumerable<CopyLogDetails> copyLogDetails, string reverseShipmentLabelSasKey, string chainOfCustodySasKey, DeviceErasureDetails deviceErasureDetails, DataBoxKeyEncryptionKey keyEncryptionKey, int? expectedDataSizeInTerabytes, IEnumerable<CustomerResolutionCode> actions, LastMitigationActionOnJob lastMitigationActionOnJob, Models.DataCenterAddressResult dataCenterAddress, DataCenterCode? dataCenterCode, IEnumerable<DataBoxCopyProgress> copyProgress, string devicePassword)
+        {
+            return new DataBoxHeavyJobDetails(
+                default,
+                default,
+                default,
+                deliveryPackage,
+                returnPackage,
+                (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
+                (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
+                ClassDiscriminator.DataBoxHeavy,
+                default,
+                reverseShippingDetails,
+                (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
+                reverseShipmentLabelSasKey,
+                chainOfCustodySasKey,
+                deviceErasureDetails,
+                default,
+                expectedDataSizeInTerabytes,
+                (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
+                lastMitigationActionOnJob,
+                default,
+                dataCenterCode,
+                default,
+                (copyProgress ?? new ChangeTrackingList<DataBoxCopyProgress>()).ToList(),
+                devicePassword);
+        }
+
+        /// <summary> Databox Job Details. </summary>
+        /// <param name="jobStages"></param>
+        /// <param name="contactDetails"></param>
+        /// <param name="shippingAddress"></param>
+        /// <param name="deliveryPackage"> Delivery package shipping details. </param>
+        /// <param name="returnPackage"> Return package shipping details. </param>
+        /// <param name="dataImportDetails"> Details of the data to be imported into azure. </param>
+        /// <param name="dataExportDetails"> Details of the data to be exported from azure. </param>
+        /// <param name="preferences"></param>
+        /// <param name="reverseShippingDetails"> Optional Reverse Shipping details for order. </param>
+        /// <param name="copyLogDetails"> List of copy log details. </param>
+        /// <param name="reverseShipmentLabelSasKey"> Shared access key to download the return shipment label. </param>
+        /// <param name="chainOfCustodySasKey"> Shared access key to download the chain of custody logs. </param>
+        /// <param name="deviceErasureDetails"> Holds device data erasure details. </param>
+        /// <param name="keyEncryptionKey"></param>
+        /// <param name="expectedDataSizeInTerabytes"> The expected size of the data, which needs to be transferred in this job, in terabytes. </param>
+        /// <param name="actions"> Available actions on the job. </param>
+        /// <param name="lastMitigationActionOnJob"> Last mitigation action performed on the job. </param>
+        /// <param name="dataCenterAddress"></param>
+        /// <param name="dataCenterCode"> DataCenter code. </param>
+        /// <param name="copyProgress"> Copy progress per storage account. </param>
+        /// <param name="devicePassword"> Set Device password for unlocking Databox. Should not be passed for TransferType:ExportFromAzure jobs. If this is not passed, the service will generate password itself. This will not be returned in Get Call. Password Requirements :  Password must be minimum of 12 and maximum of 64 characters. Password must have at least one uppercase alphabet, one number and one special character. Password cannot have the following characters : IilLoO0 Password can have only alphabets, numbers and these characters : @#\-$%^!+=;:_()]+. </param>
+        /// <returns> A new <see cref="Models.DataBoxJobDetails"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxJobDetails DataBoxJobDetails(IEnumerable<DataBoxJobStage> jobStages, DataBoxContactDetails contactDetails, DataBoxShippingAddress shippingAddress, PackageShippingDetails deliveryPackage, PackageShippingDetails returnPackage, IEnumerable<DataImportDetails> dataImportDetails, IEnumerable<DataExportDetails> dataExportDetails, DataBoxOrderPreferences preferences, ReverseShippingDetails reverseShippingDetails, IEnumerable<CopyLogDetails> copyLogDetails, string reverseShipmentLabelSasKey, string chainOfCustodySasKey, DeviceErasureDetails deviceErasureDetails, DataBoxKeyEncryptionKey keyEncryptionKey, int? expectedDataSizeInTerabytes, IEnumerable<CustomerResolutionCode> actions, LastMitigationActionOnJob lastMitigationActionOnJob, Models.DataCenterAddressResult dataCenterAddress, DataCenterCode? dataCenterCode, IEnumerable<DataBoxCopyProgress> copyProgress, string devicePassword)
+        {
+            return new DataBoxJobDetails(
+                default,
+                default,
+                default,
+                deliveryPackage,
+                returnPackage,
+                (dataImportDetails ?? new ChangeTrackingList<DataImportDetails>()).ToList(),
+                (dataExportDetails ?? new ChangeTrackingList<DataExportDetails>()).ToList(),
+                ClassDiscriminator.DataBox,
+                default,
+                reverseShippingDetails,
+                (copyLogDetails ?? new ChangeTrackingList<CopyLogDetails>()).ToList(),
+                reverseShipmentLabelSasKey,
+                chainOfCustodySasKey,
+                deviceErasureDetails,
+                default,
+                expectedDataSizeInTerabytes,
+                (actions ?? new ChangeTrackingList<CustomerResolutionCode>()).ToList(),
+                lastMitigationActionOnJob,
+                default,
+                dataCenterCode,
+                default,
+                (copyProgress ?? new ChangeTrackingList<DataBoxCopyProgress>()).ToList(),
+                devicePassword);
+        }
+
+        /// <summary>
+        /// The base class for the secrets
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.CustomerDiskJobSecrets"/>, <see cref="Models.DataBoxDiskJobSecrets"/>, <see cref="Models.DataBoxHeavyJobSecrets"/>, and <see cref="Models.DataboxJobSecrets"/>.
+        /// </summary>
+        /// <param name="jobSecretsType"></param>
+        /// <param name="dataCenterAccessSecurityCode"></param>
+        /// <param name="error"> Error while fetching the secrets. </param>
+        /// <returns> A new <see cref="Models.JobSecrets"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static JobSecrets JobSecrets(string jobSecretsType, DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error)
+        {
+            return new Models.JobSecrets(jobSecretsType is null ? default : jobSecretsType.ToClassDiscriminator(), default, error, default);
+        }
+
+        /// <summary> The secrets related to customer disk job. </summary>
+        /// <param name="dataCenterAccessSecurityCode"></param>
+        /// <param name="error"> Error while fetching the secrets. </param>
+        /// <param name="diskSecrets"> Contains the list of secrets object for that device. </param>
+        /// <param name="carrierAccountNumber"> Carrier Account Number of the customer. </param>
+        /// <returns> A new <see cref="Models.CustomerDiskJobSecrets"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CustomerDiskJobSecrets CustomerDiskJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IEnumerable<DataBoxDiskSecret> diskSecrets, string carrierAccountNumber)
+        {
+            return new CustomerDiskJobSecrets(
+                ClassDiscriminator.DataBoxCustomerDisk,
+                default,
+                error,
+                default,
+                (diskSecrets ?? new ChangeTrackingList<DataBoxDiskSecret>()).ToList(),
+                carrierAccountNumber);
+        }
+
+        /// <summary> The secrets related to disk job. </summary>
+        /// <param name="dataCenterAccessSecurityCode"></param>
+        /// <param name="error"> Error while fetching the secrets. </param>
+        /// <param name="diskSecrets"> Contains the list of secrets object for that device. </param>
+        /// <param name="passkey"> PassKey for the disk Job. </param>
+        /// <param name="isPasskeyUserDefined"> Whether passkey was provided by user. </param>
+        /// <returns> A new <see cref="Models.DataBoxDiskJobSecrets"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxDiskJobSecrets DataBoxDiskJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IEnumerable<DataBoxDiskSecret> diskSecrets, string passkey, bool? isPasskeyUserDefined)
+        {
+            return new DataBoxDiskJobSecrets(
+                ClassDiscriminator.DataBoxDisk,
+                default,
+                error,
+                default,
+                (diskSecrets ?? new ChangeTrackingList<DataBoxDiskSecret>()).ToList(),
+                passkey,
+                isPasskeyUserDefined);
+        }
+
+        /// <summary> The secrets related to a databox heavy job. </summary>
+        /// <param name="dataCenterAccessSecurityCode"></param>
+        /// <param name="error"> Error while fetching the secrets. </param>
+        /// <param name="cabinetPodSecrets"> Contains the list of secret objects for a databox heavy job. </param>
+        /// <returns> A new <see cref="Models.DataBoxHeavyJobSecrets"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxHeavyJobSecrets DataBoxHeavyJobSecrets(DataCenterAccessSecurityCode dataCenterAccessSecurityCode, ResponseError error, IEnumerable<DataBoxHeavySecret> cabinetPodSecrets)
+        {
+            return new DataBoxHeavyJobSecrets(ClassDiscriminator.DataBoxHeavy, default, error, default, (cabinetPodSecrets ?? new ChangeTrackingList<DataBoxHeavySecret>()).ToList());
+        }
+
+        /// <summary> Configuration response specific to a region. </summary>
+        /// <param name="scheduleAvailabilityResponseAvailableDates"> List of dates available to schedule. </param>
+        /// <param name="transportAvailabilityDetails"> List of transport availability details for given region. </param>
+        /// <param name="dataCenterAddressResponse"></param>
+        /// <param name="deviceCapabilityDetails"> List of device capabilities available for a given region and a given sku. </param>
+        /// <returns> A new <see cref="Models.RegionConfigurationResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static RegionConfigurationResult RegionConfigurationResult(IEnumerable<DateTimeOffset> scheduleAvailabilityResponseAvailableDates, IEnumerable<TransportAvailabilityDetails> transportAvailabilityDetails, Models.DataCenterAddressResult dataCenterAddressResponse, IEnumerable<DeviceCapabilityDetails> deviceCapabilityDetails)
+        {
+            return new RegionConfigurationResult(scheduleAvailabilityResponseAvailableDates is null ? default : new ScheduleAvailabilityResult((scheduleAvailabilityResponseAvailableDates ?? new ChangeTrackingList<DateTimeOffset>()).ToList(), default), transportAvailabilityDetails is null ? default : new TransportAvailabilityResult((transportAvailabilityDetails ?? new ChangeTrackingList<TransportAvailabilityDetails>()).ToList(), default), default, deviceCapabilityDetails is null ? default : new DeviceCapabilityResult((deviceCapabilityDetails ?? new ChangeTrackingList<DeviceCapabilityDetails>()).ToList(), default), default);
+        }
+
+        /// <summary> Information of the sku. </summary>
+        /// <param name="sku"> The Sku. </param>
+        /// <param name="isEnabled"></param>
+        /// <param name="dataLocationToServiceLocationMap"> The map of data location to service location. </param>
+        /// <param name="capacity"></param>
+        /// <param name="costs"></param>
+        /// <param name="apiVersions"> Api versions that support this Sku. </param>
+        /// <param name="disabledReason"> Reason why the Sku is disabled. </param>
+        /// <param name="disabledReasonMessage"> Message for why the Sku is disabled. </param>
+        /// <param name="requiredFeature"> Required feature to access the sku. </param>
+        /// <param name="countriesWithinCommerceBoundary"> List of all the Countries in the SKU specific commerce boundary. </param>
+        /// <returns> A new <see cref="Models.DataBoxSkuInformation"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static DataBoxSkuInformation DataBoxSkuInformation(DataBoxSku sku, bool? isEnabled, IEnumerable<DataLocationToServiceLocationMap> dataLocationToServiceLocationMap, DataBoxSkuCapacity capacity, IEnumerable<DataBoxSkuCost> costs, IEnumerable<string> apiVersions, SkuDisabledReason? disabledReason, string disabledReasonMessage, string requiredFeature, IEnumerable<string> countriesWithinCommerceBoundary)
+        {
+            return new DataBoxSkuInformation(sku, default, dataLocationToServiceLocationMap is null && apiVersions is null && disabledReason is null && disabledReasonMessage is null && requiredFeature is null && countriesWithinCommerceBoundary is null ? default : new SkuProperties(
+                (dataLocationToServiceLocationMap ?? new ChangeTrackingList<DataLocationToServiceLocationMap>()).ToList(),
+                default,
+                default,
+                (apiVersions ?? new ChangeTrackingList<string>()).ToList(),
+                disabledReason,
+                disabledReasonMessage,
+                requiredFeature,
+                (countriesWithinCommerceBoundary ?? new ChangeTrackingList<string>()).ToList(),
+                default), default);
         }
 
         /// <summary> Device erasure details with erasure completion status, secure erasure sas key and erasureordestructionlog sas key. </summary>
@@ -2030,45 +2297,15 @@ namespace Azure.ResourceManager.DataBox.Models
             return new DeviceErasureDetails(deviceErasureStatus, erasureOrDestructionCertificateSasKey, default, default);
         }
 
-        /// <summary> Job stages. </summary>
-        /// <param name="stageName"> Name of the job stage. </param>
-        /// <param name="displayName"> Display name of the job stage. </param>
-        /// <param name="stageStatus"> Status of the job stage. </param>
-        /// <param name="stageTime"> Time for the job stage in UTC ISO 8601 format. </param>
-        /// <param name="jobStageDetails"> Job Stage Details. </param>
-        /// <returns> A new <see cref="Models.DataBoxJobStage"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DataBoxJobStage DataBoxJobStage(DataBoxStageName? stageName, string displayName, DataBoxStageStatus? stageStatus, DateTimeOffset? stageTime, BinaryData jobStageDetails)
-        {
-            return new DataBoxJobStage(
-                stageName,
-                displayName,
-                stageStatus,
-                stageTime,
-                jobStageDetails,
-                default,
-                default);
-        }
-
-        /// <summary> Capacity of the sku. </summary>
-        /// <param name="usable"> Usable capacity in TB. </param>
-        /// <param name="maximum"> Maximum capacity in TB. </param>
-        /// <returns> A new <see cref="Models.DataBoxSkuCapacity"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DataBoxSkuCapacity DataBoxSkuCapacity(string usable, string maximum)
-        {
-            return new DataBoxSkuCapacity(usable, maximum, default, default);
-        }
-
         /// <summary> Configuration response specific to a region. </summary>
         /// <param name="scheduleAvailabilityResponseAvailableDates"> List of dates available to schedule. </param>
         /// <param name="transportAvailabilityDetails"> List of transport availability details for given region. </param>
-        /// <param name="dataCenterAddressResponse"> Datacenter address for given sku in a region. </param>
+        /// <param name="dataCenterAddressResponse"></param>
         /// <returns> A new <see cref="Models.RegionConfigurationResult"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static RegionConfigurationResult RegionConfigurationResult(IEnumerable<DateTimeOffset> scheduleAvailabilityResponseAvailableDates, IEnumerable<TransportAvailabilityDetails> transportAvailabilityDetails, DataCenterAddressResult dataCenterAddressResponse)
+        public static RegionConfigurationResult RegionConfigurationResult(IEnumerable<DateTimeOffset> scheduleAvailabilityResponseAvailableDates, IEnumerable<TransportAvailabilityDetails> transportAvailabilityDetails, Models.DataCenterAddressResult dataCenterAddressResponse)
         {
-            return new RegionConfigurationResult(scheduleAvailabilityResponseAvailableDates is null ? default : new ScheduleAvailabilityResult((scheduleAvailabilityResponseAvailableDates ?? new ChangeTrackingList<DateTimeOffset>()).ToList(), default), transportAvailabilityDetails is null ? default : new TransportAvailabilityResult((transportAvailabilityDetails ?? new ChangeTrackingList<TransportAvailabilityDetails>()).ToList(), default), dataCenterAddressResponse, default, default);
+            return new RegionConfigurationResult(scheduleAvailabilityResponseAvailableDates is null ? default : new ScheduleAvailabilityResult((scheduleAvailabilityResponseAvailableDates ?? new ChangeTrackingList<DateTimeOffset>()).ToList(), default), transportAvailabilityDetails is null ? default : new TransportAvailabilityResult((transportAvailabilityDetails ?? new ChangeTrackingList<TransportAvailabilityDetails>()).ToList(), default), default, default, default);
         }
     }
 }

@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> An environment definition. </summary>
     public partial class EnvironmentDefinition : IJsonModel<EnvironmentDefinition>
@@ -46,7 +46,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(EnvironmentDefinition)} does not support writing '{options.Format}' format.");
             }
@@ -167,7 +167,7 @@ namespace Azure.Developer.DevCenter.Models
             string name = default;
             string catalogName = default;
             string description = default;
-            IReadOnlyList<EnvironmentDefinitionParameter> parameters = default;
+            IList<EnvironmentDefinitionParameter> parameters = default;
             string parametersSchema = default;
             string templatePath = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();

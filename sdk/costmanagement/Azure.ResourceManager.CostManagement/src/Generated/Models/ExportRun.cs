@@ -7,75 +7,47 @@
 
 using System;
 using System.Collections.Generic;
-using Azure;
-using Azure.Core;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> An export run. </summary>
-    public partial class ExportRun : ResourceData
+    public partial class ExportRun : CostManagementProxyResource
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+        /// <summary> Initializes a new instance of <see cref="ExportRun"/>. </summary>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        /// <param name="properties"> The properties of the export run. </param>
+        internal ExportRun(string id, string name, string @type, string eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties, ExportRunProperties properties) : base(id, name, @type, eTag, additionalBinaryDataProperties)
+        {
+            Properties = properties;
+        }
 
         /// <summary> Initializes a new instance of <see cref="ExportRun"/>. </summary>
         public ExportRun()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="ExportRun"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> The properties of the export run. </param>
-        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ExportRun(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExportRunProperties properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
-        {
-            Properties = properties;
-            ETag = eTag;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
-        }
-
         /// <summary> The properties of the export run. </summary>
-        internal ExportRunProperties Properties { get; set; }
-
-        /// <summary> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </summary>
-        public ETag? ETag { get; set; }
+        internal ExportRunProperties Properties { get; }
 
         /// <summary> The type of the export run. </summary>
-        public ExportRunExecutionType? ExecutionType
+        public ExecutionType? ExecutionType
         {
             get
             {
                 return Properties is null ? default : Properties.ExecutionType;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.ExecutionType = value;
-            }
         }
 
         /// <summary> The last known status of the export run. </summary>
-        public ExportRunExecutionStatus? Status
+        public ExecutionStatus? Status
         {
             get
             {
                 return Properties is null ? default : Properties.Status;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.Status = value;
             }
         }
 
@@ -86,14 +58,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return Properties is null ? default : Properties.SubmittedBy;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.SubmittedBy = value;
-            }
         }
 
         /// <summary> The time when export was queued to be run. </summary>
@@ -102,14 +66,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             get
             {
                 return Properties is null ? default : Properties.SubmittedOn;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.SubmittedOn = value;
             }
         }
 
@@ -120,14 +76,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return Properties is null ? default : Properties.ProcessingStartsOn;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.ProcessingStartsOn = value;
-            }
         }
 
         /// <summary> The time when the export run finished. </summary>
@@ -136,14 +84,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             get
             {
                 return Properties is null ? default : Properties.ProcessingEndsOn;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.ProcessingEndsOn = value;
             }
         }
 
@@ -154,14 +94,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return Properties is null ? default : Properties.StartsOn;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.StartsOn = value;
-            }
         }
 
         /// <summary> The end datetime for the export. </summary>
@@ -170,14 +102,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             get
             {
                 return Properties is null ? default : Properties.EndsOn;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.EndsOn = value;
             }
         }
 
@@ -188,14 +112,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return Properties is null ? default : Properties.FileName;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.FileName = value;
-            }
         }
 
         /// <summary> The manifest file location(URI location) for the exported files. </summary>
@@ -204,14 +120,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             get
             {
                 return Properties is null ? default : Properties.ManifestFile;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.ManifestFile = value;
             }
         }
 
@@ -222,30 +130,14 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return Properties is null ? default : Properties.RunSettings;
             }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.RunSettings = value;
-            }
         }
 
         /// <summary> The details of any error. </summary>
-        public ExportRunErrorDetails Error
+        public ErrorDetails Error
         {
             get
             {
                 return Properties is null ? default : Properties.Error;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new ExportRunProperties();
-                }
-                Properties.Error = value;
             }
         }
     }

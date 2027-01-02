@@ -8,20 +8,17 @@
 using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
-using System.Text;
 using System.Text.Json;
-using Azure;
-using Azure.Core;
 using Azure.ResourceManager.DataBox;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> DataBox CustomerDisk Copy Progress. </summary>
-    public partial class DataBoxCustomerDiskCopyProgress : DataBoxCopyProgress, IJsonModel<DataBoxCustomerDiskCopyProgress>
+    public partial class DataBoxCustomerDiskCopyProgress : CopyProgress, IJsonModel<DataBoxCustomerDiskCopyProgress>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxCopyProgress PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override CopyProgress PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DataBoxCustomerDiskCopyProgress>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -96,7 +93,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxCopyProgress JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override CopyProgress JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<DataBoxCustomerDiskCopyProgress>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -116,9 +113,9 @@ namespace Azure.ResourceManager.DataBox.Models
                 return null;
             }
             string storageAccountName = default;
-            DataBoxJobTransferType? transferType = default;
+            TransferType? transferType = default;
             DataAccountType? dataAccountType = default;
-            ResourceIdentifier accountId = default;
+            string accountId = default;
             long? bytesProcessed = default;
             long? totalBytesToProcess = default;
             long? filesProcessed = default;
@@ -130,7 +127,7 @@ namespace Azure.ResourceManager.DataBox.Models
             long? directoriesErroredOut = default;
             long? invalidDirectoriesProcessed = default;
             bool? isEnumerationInProgress = default;
-            ResponseError error = default;
+            CloudError error = default;
             IReadOnlyList<CustomerResolutionCode> actions = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             string serialNumber = default;
@@ -148,7 +145,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    transferType = prop.Value.GetString().ToDataBoxJobTransferType();
+                    transferType = prop.Value.GetString().ToTransferType();
                     continue;
                 }
                 if (prop.NameEquals("dataAccountType"u8))
@@ -162,11 +159,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
                 if (prop.NameEquals("accountId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    accountId = new ResourceIdentifier(prop.Value.GetString());
+                    accountId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("bytesProcessed"u8))
@@ -274,7 +267,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), ModelSerializationExtensions.WireOptions, AzureResourceManagerDataBoxContext.Default);
+                    error = CloudError.DeserializeCloudError(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("actions"u8))

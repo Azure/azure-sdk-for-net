@@ -15,7 +15,7 @@ namespace Azure.ResourceManager.DataBox.Models
     public partial class DataBoxHeavyAccountCopyLogDetails : CopyLogDetails
     {
         /// <summary> Initializes a new instance of <see cref="DataBoxHeavyAccountCopyLogDetails"/>. </summary>
-        internal DataBoxHeavyAccountCopyLogDetails() : base(DataBoxOrderType.DataBoxHeavy)
+        internal DataBoxHeavyAccountCopyLogDetails() : base(ClassDiscriminator.DataBoxHeavy)
         {
             CopyLogLink = new ChangeTrackingList<string>();
             CopyVerboseLogLink = new ChangeTrackingList<string>();
@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="accountName"> Account name. </param>
         /// <param name="copyLogLink"> Link for copy logs. </param>
         /// <param name="copyVerboseLogLink"> Link for copy verbose logs. This will be set only when the LogCollectionLevel is set to verbose. </param>
-        internal DataBoxHeavyAccountCopyLogDetails(DataBoxOrderType copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string accountName, IReadOnlyList<string> copyLogLink, IReadOnlyList<string> copyVerboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
+        internal DataBoxHeavyAccountCopyLogDetails(ClassDiscriminator copyLogDetailsType, IDictionary<string, BinaryData> additionalBinaryDataProperties, string accountName, IReadOnlyList<string> copyLogLink, IReadOnlyList<string> copyVerboseLogLink) : base(copyLogDetailsType, additionalBinaryDataProperties)
         {
             AccountName = accountName;
             CopyLogLink = copyLogLink;

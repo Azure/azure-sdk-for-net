@@ -19,13 +19,13 @@ namespace Azure.ResourceManager.DevCenter
     /// <summary>
     /// A class representing a DevCenterImage along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="DevCenterImageResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DevCenterGalleryResource"/> using the GetDevCenterImages method.
+    /// Otherwise you can get one from its parent resource <see cref="GalleryResource"/> using the GetDevCenterImages method.
     /// </summary>
     public partial class DevCenterImageResource : ArmResource
     {
         private readonly ClientDiagnostics _imagesClientDiagnostics;
         private readonly Images _imagesRestClient;
-        private readonly DevCenterImageData _data;
+        private readonly ImageData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DevCenter/devcenters/galleries/images";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <summary> Initializes a new instance of <see cref="DevCenterImageResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal DevCenterImageResource(ArmClient client, DevCenterImageData data) : this(client, data.Id)
+        internal DevCenterImageResource(ArmClient client, ImageData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.DevCenter
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual DevCenterImageData Data
+        public virtual ImageData Data
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _imagesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

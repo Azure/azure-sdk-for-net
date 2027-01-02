@@ -96,11 +96,11 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return GetDevCenters().Get(devCenterName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DevCenterProjects in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DevCenterProjects and their operations over a DevCenterProjectResource. </returns>
-        public virtual DevCenterProjectCollection GetDevCenterProjects()
+        /// <summary> Gets a collection of Projects in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of Projects and their operations over a ProjectResource. </returns>
+        public virtual ProjectCollection GetProjects()
         {
-            return GetCachedClient(client => new DevCenterProjectCollection(client, Id));
+            return GetCachedClient(client => new ProjectCollection(client, Id));
         }
 
         /// <summary>
@@ -125,11 +125,11 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DevCenterProjectResource>> GetDevCenterProjectAsync(string projectName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ProjectResource>> GetProjectAsync(string projectName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return await GetDevCenterProjects().GetAsync(projectName, cancellationToken).ConfigureAwait(false);
+            return await GetProjects().GetAsync(projectName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -154,47 +154,18 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="projectName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevCenterProjectResource> GetDevCenterProject(string projectName, CancellationToken cancellationToken = default)
+        public virtual Response<ProjectResource> GetProject(string projectName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));
 
-            return GetDevCenterProjects().Get(projectName, cancellationToken);
+            return GetProjects().Get(projectName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DevCenterNetworkConnections in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DevCenterNetworkConnections and their operations over a DevCenterNetworkConnectionResource. </returns>
-        public virtual DevCenterNetworkConnectionCollection GetDevCenterNetworkConnections()
+        /// <summary> Gets a collection of NetworkConnections in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of NetworkConnections and their operations over a NetworkConnectionResource. </returns>
+        public virtual NetworkConnectionCollection GetNetworkConnections()
         {
-            return GetCachedClient(client => new DevCenterNetworkConnectionCollection(client, Id));
-        }
-
-        /// <summary>
-        /// Gets a network connection resource.
-        /// <list type="bullet">
-        /// <item>
-        /// <term> Request Path. </term>
-        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/networkConnections/{networkConnectionName}. </description>
-        /// </item>
-        /// <item>
-        /// <term> Operation Id. </term>
-        /// <description> NetworkConnections_Get. </description>
-        /// </item>
-        /// <item>
-        /// <term> Default Api Version. </term>
-        /// <description> 2026-01-01-preview. </description>
-        /// </item>
-        /// </list>
-        /// </summary>
-        /// <param name="networkConnectionName"> Name of the Network Connection that can be applied to a Pool. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="networkConnectionName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="networkConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DevCenterNetworkConnectionResource>> GetDevCenterNetworkConnectionAsync(string networkConnectionName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(networkConnectionName, nameof(networkConnectionName));
-
-            return await GetDevCenterNetworkConnections().GetAsync(networkConnectionName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new NetworkConnectionCollection(client, Id));
         }
 
         /// <summary>
@@ -219,11 +190,40 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="networkConnectionName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="networkConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevCenterNetworkConnectionResource> GetDevCenterNetworkConnection(string networkConnectionName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<NetworkConnectionResource>> GetNetworkConnectionAsync(string networkConnectionName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(networkConnectionName, nameof(networkConnectionName));
 
-            return GetDevCenterNetworkConnections().Get(networkConnectionName, cancellationToken);
+            return await GetNetworkConnections().GetAsync(networkConnectionName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets a network connection resource.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/networkConnections/{networkConnectionName}. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> NetworkConnections_Get. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-01-01-preview. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="networkConnectionName"> Name of the Network Connection that can be applied to a Pool. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="networkConnectionName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="networkConnectionName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<NetworkConnectionResource> GetNetworkConnection(string networkConnectionName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(networkConnectionName, nameof(networkConnectionName));
+
+            return GetNetworkConnections().Get(networkConnectionName, cancellationToken);
         }
     }
 }

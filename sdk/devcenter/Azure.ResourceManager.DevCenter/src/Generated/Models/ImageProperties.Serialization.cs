@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an image. </summary>
-    internal partial class ImageProperties : IJsonModel<ImageProperties>
+    public partial class ImageProperties : IJsonModel<ImageProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -161,9 +161,9 @@ namespace Azure.ResourceManager.DevCenter.Models
             string offer = default;
             string sku = default;
             RecommendedMachineConfiguration recommendedMachineConfiguration = default;
-            DevCenterProvisioningState? provisioningState = default;
-            DevCenterHibernateSupport? hibernateSupport = default;
-            DevCenterArchitectureType? architecture = default;
+            ProvisioningState? provisioningState = default;
+            HibernateSupport? hibernateSupport = default;
+            ArchitectureType? architecture = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("hibernateSupport"u8))
@@ -211,7 +211,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    hibernateSupport = new DevCenterHibernateSupport(prop.Value.GetString());
+                    hibernateSupport = new HibernateSupport(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("architecture"u8))
@@ -220,7 +220,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    architecture = new DevCenterArchitectureType(prop.Value.GetString());
+                    architecture = new ArchitectureType(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

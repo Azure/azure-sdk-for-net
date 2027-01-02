@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="GalleryListResult"/>. </summary>
         internal GalleryListResult()
         {
-            Value = new ChangeTrackingList<DevCenterGalleryData>();
+            Value = new ChangeTrackingList<GalleryData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="GalleryListResult"/>. </summary>
         /// <param name="value"> The Gallery items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GalleryListResult(IReadOnlyList<DevCenterGalleryData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GalleryListResult(IReadOnlyList<GalleryData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The Gallery items on this page. </summary>
-        public IReadOnlyList<DevCenterGalleryData> Value { get; }
+        public IReadOnlyList<GalleryData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

@@ -20,13 +20,13 @@ namespace Azure.ResourceManager.DevCenter
 {
     /// <summary>
     /// A class representing a collection of <see cref="ProjectAttachedNetworkConnectionResource"/> and their operations.
-    /// Each <see cref="ProjectAttachedNetworkConnectionResource"/> in the collection will belong to the same instance of <see cref="DevCenterProjectResource"/>.
-    /// To get a <see cref="ProjectAttachedNetworkConnectionCollection"/> instance call the GetProjectAttachedNetworkConnections method from an instance of <see cref="DevCenterProjectResource"/>.
+    /// Each <see cref="ProjectAttachedNetworkConnectionResource"/> in the collection will belong to the same instance of <see cref="ProjectResource"/>.
+    /// To get a <see cref="ProjectAttachedNetworkConnectionCollection"/> instance call the GetProjectAttachedNetworkConnections method from an instance of <see cref="ProjectResource"/>.
     /// </summary>
     public partial class ProjectAttachedNetworkConnectionCollection : ArmCollection, IEnumerable<ProjectAttachedNetworkConnectionResource>, IAsyncEnumerable<ProjectAttachedNetworkConnectionResource>
     {
-        private readonly ClientDiagnostics _attachedNetworkConnectionsClientDiagnostics;
-        private readonly AttachedNetworkConnections _attachedNetworkConnectionsRestClient;
+        private readonly ClientDiagnostics _attachedNetworksClientDiagnostics;
+        private readonly AttachedNetworks _attachedNetworksRestClient;
 
         /// <summary> Initializes a new instance of ProjectAttachedNetworkConnectionCollection for mocking. </summary>
         protected ProjectAttachedNetworkConnectionCollection()
@@ -39,8 +39,8 @@ namespace Azure.ResourceManager.DevCenter
         internal ProjectAttachedNetworkConnectionCollection(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ProjectAttachedNetworkConnectionResource.ResourceType, out string projectAttachedNetworkConnectionApiVersion);
-            _attachedNetworkConnectionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ProjectAttachedNetworkConnectionResource.ResourceType.Namespace, Diagnostics);
-            _attachedNetworkConnectionsRestClient = new AttachedNetworkConnections(_attachedNetworkConnectionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectAttachedNetworkConnectionApiVersion ?? "2026-01-01-preview");
+            _attachedNetworksClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ProjectAttachedNetworkConnectionResource.ResourceType.Namespace, Diagnostics);
+            _attachedNetworksRestClient = new AttachedNetworks(_attachedNetworksClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectAttachedNetworkConnectionApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DevCenter
         [Conditional("DEBUG")]
         internal static void ValidateResourceId(ResourceIdentifier id)
         {
-            if (id.ResourceType != DevCenterProjectResource.ResourceType)
+            if (id.ResourceType != ProjectResource.ResourceType)
             {
-                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, DevCenterProjectResource.ResourceType), nameof(id));
+                throw new ArgumentException(string.Format("Invalid resource type {0} expected {1}", id.ResourceType, ProjectResource.ResourceType), nameof(id));
             }
         }
 
@@ -79,7 +79,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(attachedNetworkConnectionName, nameof(attachedNetworkConnectionName));
 
-            using DiagnosticScope scope = _attachedNetworkConnectionsClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Get");
+            using DiagnosticScope scope = _attachedNetworksClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Get");
             scope.Start();
             try
             {
@@ -87,7 +87,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attachedNetworkConnectionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
+                HttpMessage message = _attachedNetworksRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<AttachedNetworkConnectionData> response = Response.FromValue(AttachedNetworkConnectionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(attachedNetworkConnectionName, nameof(attachedNetworkConnectionName));
 
-            using DiagnosticScope scope = _attachedNetworkConnectionsClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Get");
+            using DiagnosticScope scope = _attachedNetworksClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Get");
             scope.Start();
             try
             {
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attachedNetworkConnectionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
+                HttpMessage message = _attachedNetworksRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<AttachedNetworkConnectionData> response = Response.FromValue(AttachedNetworkConnectionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -178,8 +178,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<AttachedNetworkConnectionData, ProjectAttachedNetworkConnectionResource>(new AttachedNetworkConnections.ListByProjectAsyncCollectionResultOfT(
-                _attachedNetworkConnectionsRestClient,
+            return new AsyncPageableWrapper<AttachedNetworkConnectionData, ProjectAttachedNetworkConnectionResource>(new AttachedNetworks.ListByProjectAsyncCollectionResultOfT(
+                _attachedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
@@ -214,8 +214,8 @@ namespace Azure.ResourceManager.DevCenter
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<AttachedNetworkConnectionData, ProjectAttachedNetworkConnectionResource>(new AttachedNetworkConnections.ListByProjectCollectionResultOfT(
-                _attachedNetworkConnectionsRestClient,
+            return new PageableWrapper<AttachedNetworkConnectionData, ProjectAttachedNetworkConnectionResource>(new AttachedNetworks.ListByProjectCollectionResultOfT(
+                _attachedNetworksRestClient,
                 Guid.Parse(Id.SubscriptionId),
                 Id.ResourceGroupName,
                 Id.Name,
@@ -249,7 +249,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(attachedNetworkConnectionName, nameof(attachedNetworkConnectionName));
 
-            using DiagnosticScope scope = _attachedNetworkConnectionsClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Exists");
+            using DiagnosticScope scope = _attachedNetworksClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Exists");
             scope.Start();
             try
             {
@@ -257,7 +257,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attachedNetworkConnectionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
+                HttpMessage message = _attachedNetworksRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<AttachedNetworkConnectionData> response = default;
@@ -306,7 +306,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(attachedNetworkConnectionName, nameof(attachedNetworkConnectionName));
 
-            using DiagnosticScope scope = _attachedNetworkConnectionsClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Exists");
+            using DiagnosticScope scope = _attachedNetworksClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.Exists");
             scope.Start();
             try
             {
@@ -314,7 +314,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attachedNetworkConnectionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
+                HttpMessage message = _attachedNetworksRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<AttachedNetworkConnectionData> response = default;
@@ -363,7 +363,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(attachedNetworkConnectionName, nameof(attachedNetworkConnectionName));
 
-            using DiagnosticScope scope = _attachedNetworkConnectionsClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.GetIfExists");
+            using DiagnosticScope scope = _attachedNetworksClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -371,7 +371,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attachedNetworkConnectionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
+                HttpMessage message = _attachedNetworksRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
                 await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);
                 Response result = message.Response;
                 Response<AttachedNetworkConnectionData> response = default;
@@ -424,7 +424,7 @@ namespace Azure.ResourceManager.DevCenter
         {
             Argument.AssertNotNullOrEmpty(attachedNetworkConnectionName, nameof(attachedNetworkConnectionName));
 
-            using DiagnosticScope scope = _attachedNetworkConnectionsClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.GetIfExists");
+            using DiagnosticScope scope = _attachedNetworksClientDiagnostics.CreateScope("ProjectAttachedNetworkConnectionCollection.GetIfExists");
             scope.Start();
             try
             {
@@ -432,7 +432,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _attachedNetworkConnectionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
+                HttpMessage message = _attachedNetworksRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, attachedNetworkConnectionName, context);
                 Pipeline.Send(message, context.CancellationToken);
                 Response result = message.Response;
                 Response<AttachedNetworkConnectionData> response = default;

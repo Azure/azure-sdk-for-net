@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a project environment type. </summary>
-    internal partial class ProjectEnvironmentTypeProperties : ProjectEnvironmentTypeUpdateProperties, IJsonModel<ProjectEnvironmentTypeProperties>
+    public partial class ProjectEnvironmentTypeProperties : ProjectEnvironmentTypeUpdateProperties, IJsonModel<ProjectEnvironmentTypeProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -113,23 +112,19 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            ResourceIdentifier deploymentTargetId = default;
+            string deploymentTargetId = default;
             string displayName = default;
             EnvironmentTypeEnableStatus? status = default;
             ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment creatorRoleAssignment = default;
-            IDictionary<string, DevCenterUserRoleAssignments> userRoleAssignments = default;
+            IDictionary<string, UserRoleAssignment> userRoleAssignments = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             int? environmentCount = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("deploymentTargetId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    deploymentTargetId = new ResourceIdentifier(prop.Value.GetString());
+                    deploymentTargetId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))
@@ -161,10 +156,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    Dictionary<string, DevCenterUserRoleAssignments> dictionary = new Dictionary<string, DevCenterUserRoleAssignments>();
+                    Dictionary<string, UserRoleAssignment> dictionary = new Dictionary<string, UserRoleAssignment>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DevCenterUserRoleAssignments.DeserializeDevCenterUserRoleAssignments(prop0.Value, options));
+                        dictionary.Add(prop0.Name, UserRoleAssignment.DeserializeUserRoleAssignment(prop0.Value, options));
                     }
                     userRoleAssignments = dictionary;
                     continue;
@@ -175,7 +170,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("environmentCount"u8))
@@ -197,7 +192,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 displayName,
                 status,
                 creatorRoleAssignment,
-                userRoleAssignments ?? new ChangeTrackingDictionary<string, DevCenterUserRoleAssignments>(),
+                userRoleAssignments ?? new ChangeTrackingDictionary<string, UserRoleAssignment>(),
                 additionalBinaryDataProperties,
                 provisioningState,
                 environmentCount);

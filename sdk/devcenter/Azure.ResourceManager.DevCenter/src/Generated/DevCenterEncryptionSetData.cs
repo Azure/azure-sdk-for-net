@@ -43,69 +43,9 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Properties of a devcenter encryption set. </summary>
-        internal DevCenterEncryptionSetProperties Properties { get; set; }
+        public DevCenterEncryptionSetProperties Properties { get; set; }
 
         /// <summary> Managed identity properties. </summary>
         public ManagedServiceIdentity Identity { get; set; }
-
-        /// <summary> Devbox disk encryption enable or disable status. Indicates if Devbox disks encryption using DevCenter CMK is enabled or not. </summary>
-        public DevCenterDevboxDisksEncryptionEnableStatus? DevboxDisksEncryptionEnableStatus
-        {
-            get
-            {
-                return Properties is null ? default : Properties.DevboxDisksEncryptionEnableStatus;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new DevCenterEncryptionSetProperties();
-                }
-                Properties.DevboxDisksEncryptionEnableStatus = value;
-            }
-        }
-
-        /// <summary> Key encryption key Url, versioned or non-versioned. Ex: https://contosovault.vault.azure.net/keys/contosokek/562a4bb76b524a1493a6afe8e536ee78 or https://contosovault.vault.azure.net/keys/contosokek. </summary>
-        public Uri KeyEncryptionKeyUri
-        {
-            get
-            {
-                return Properties is null ? default : Properties.KeyEncryptionKeyUri;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new DevCenterEncryptionSetProperties();
-                }
-                Properties.KeyEncryptionKeyUri = value;
-            }
-        }
-
-        /// <summary> The managed identity configuration used for key vault access. </summary>
-        public DevCenterKeyEncryptionKeyIdentity KeyEncryptionKeyIdentity
-        {
-            get
-            {
-                return Properties is null ? default : Properties.KeyEncryptionKeyIdentity;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new DevCenterEncryptionSetProperties();
-                }
-                Properties.KeyEncryptionKeyIdentity = value;
-            }
-        }
-
-        /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-        }
     }
 }

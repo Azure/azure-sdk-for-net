@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of network connection. These properties can be updated after the resource has been created. </summary>
-    internal partial class NetworkConnectionUpdateProperties : IJsonModel<NetworkConnectionUpdateProperties>
+    public partial class NetworkConnectionUpdateProperties : IJsonModel<NetworkConnectionUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -142,7 +141,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            ResourceIdentifier subnetId = default;
+            string subnetId = default;
             string domainName = default;
             string organizationUnit = default;
             string domainUsername = default;
@@ -152,11 +151,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 if (prop.NameEquals("subnetId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    subnetId = new ResourceIdentifier(prop.Value.GetString());
+                    subnetId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("domainName"u8))

@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Initializes a new instance of <see cref="RegionConfigurationContent"/>. </summary>
         /// <param name="scheduleAvailabilityRequest"> Request body to get the availability for scheduling orders. </param>
         /// <param name="transportAvailabilityRequest"> Request body to get the transport availability for given sku. </param>
-        /// <param name="dataCenterAddressRequest"> Request body to get the datacenter address for given sku. </param>
+        /// <param name="datacenterAddressRequest"> Request body to get the datacenter address for given sku. </param>
         /// <param name="deviceCapabilityRequest"> Request body to get the device capabilities for a given sku. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RegionConfigurationContent(ScheduleAvailabilityContent scheduleAvailabilityRequest, TransportAvailabilityContent transportAvailabilityRequest, DataCenterAddressContent dataCenterAddressRequest, DeviceCapabilityContent deviceCapabilityRequest, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RegionConfigurationContent(ScheduleAvailabilityContent scheduleAvailabilityRequest, TransportAvailabilityContent transportAvailabilityRequest, DatacenterAddressContent datacenterAddressRequest, DeviceCapabilityContent deviceCapabilityRequest, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ScheduleAvailabilityRequest = scheduleAvailabilityRequest;
             TransportAvailabilityRequest = transportAvailabilityRequest;
-            DataCenterAddressRequest = dataCenterAddressRequest;
+            DatacenterAddressRequest = datacenterAddressRequest;
             DeviceCapabilityRequest = deviceCapabilityRequest;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public TransportAvailabilityContent TransportAvailabilityRequest { get; set; }
 
         /// <summary> Request body to get the datacenter address for given sku. </summary>
-        public DataCenterAddressContent DataCenterAddressRequest { get; set; }
+        public DatacenterAddressContent DatacenterAddressRequest { get; set; }
 
         /// <summary> Request body to get the device capabilities for a given sku. </summary>
         public DeviceCapabilityContent DeviceCapabilityRequest { get; set; }

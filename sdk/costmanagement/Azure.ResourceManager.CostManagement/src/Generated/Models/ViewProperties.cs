@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
@@ -21,8 +20,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> Initializes a new instance of <see cref="ViewProperties"/>. </summary>
         public ViewProperties()
         {
-            Kpis = new ChangeTrackingList<ViewKpiProperties>();
-            Pivots = new ChangeTrackingList<ViewPivotProperties>();
+            Kpis = new ChangeTrackingList<KpiProperties>();
+            Pivots = new ChangeTrackingList<PivotProperties>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ViewProperties"/>. </summary>
@@ -39,7 +38,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="kpis"> List of KPIs to show in Cost Analysis UI. </param>
         /// <param name="pivots"> Configuration of 3 sub-views in the Cost Analysis UI. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ViewProperties(string displayName, ResourceIdentifier scope, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, string dateRange, string currency, ReportConfigDefinition query, ViewChartType? chart, AccumulatedType? accumulated, ViewMetricType? metric, IList<ViewKpiProperties> kpis, IList<ViewPivotProperties> pivots, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ViewProperties(string displayName, string scope, DateTimeOffset? createdOn, DateTimeOffset? modifiedOn, string dateRange, string currency, ReportConfigDefinition query, ChartType? chart, AccumulatedType? accumulated, MetricType? metric, IList<KpiProperties> kpis, IList<PivotProperties> pivots, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DisplayName = displayName;
             Scope = scope;
@@ -60,7 +59,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string DisplayName { get; set; }
 
         /// <summary> Cost Management scope to save the view on. This includes 'subscriptions/{subscriptionId}' for subscription scope, 'subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resourceGroup scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for Billing Account scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/departments/{departmentId}' for Department scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/enrollmentAccounts/{enrollmentAccountId}' for EnrollmentAccount scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for BillingProfile scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/invoiceSections/{invoiceSectionId}' for InvoiceSection scope, 'providers/Microsoft.Management/managementGroups/{managementGroupId}' for Management Group scope, '/providers/Microsoft.CostManagement/externalBillingAccounts/{externalBillingAccountName}' for ExternalBillingAccount scope, and '/providers/Microsoft.CostManagement/externalSubscriptions/{externalSubscriptionName}' for ExternalSubscription scope. </summary>
-        public ResourceIdentifier Scope { get; set; }
+        public string Scope { get; set; }
 
         /// <summary> Date the user created this view. </summary>
         public DateTimeOffset? CreatedOn { get; }
@@ -78,34 +77,37 @@ namespace Azure.ResourceManager.CostManagement.Models
         internal ReportConfigDefinition Query { get; set; }
 
         /// <summary> Chart type of the main view in Cost Analysis. Required. </summary>
-        public ViewChartType? Chart { get; set; }
+        public ChartType? Chart { get; set; }
 
         /// <summary> Show costs accumulated over time. </summary>
         public AccumulatedType? Accumulated { get; set; }
 
         /// <summary> Metric to use when displaying costs. </summary>
-        public ViewMetricType? Metric { get; set; }
+        public MetricType? Metric { get; set; }
 
         /// <summary> List of KPIs to show in Cost Analysis UI. </summary>
-        public IList<ViewKpiProperties> Kpis { get; } = new ChangeTrackingList<ViewKpiProperties>();
+        public IList<KpiProperties> Kpis { get; } = new ChangeTrackingList<KpiProperties>();
 
         /// <summary> Configuration of 3 sub-views in the Cost Analysis UI. </summary>
-        public IList<ViewPivotProperties> Pivots { get; } = new ChangeTrackingList<ViewPivotProperties>();
+        public IList<PivotProperties> Pivots { get; } = new ChangeTrackingList<PivotProperties>();
 
         /// <summary> The type of the report. Usage represents actual usage, forecast represents forecasted data and UsageAndForecast represents both usage and forecasted data. Actual usage and forecasted data can be differentiated based on dates. </summary>
-        public ViewReportType? TypePropertiesQueryType
+        public ReportType? Type
         {
             get
             {
-                return Query is null ? default : Query.TypePropertiesQueryType;
+                return Query is null ? (ReportType?)default : Query.Type;
             }
             set
             {
-                if (Query is null)
+                if (value.HasValue)
                 {
-                    Query = new ReportConfigDefinition();
+                    if (Query is null)
+                    {
+                        Query = new ReportConfigDefinition();
+                    }
+                    Query.Type = value.Value;
                 }
-                Query.TypePropertiesQueryType = value;
             }
         }
 
@@ -114,15 +116,18 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             get
             {
-                return Query is null ? default : Query.Timeframe;
+                return Query is null ? (ReportTimeframeType?)default : Query.Timeframe;
             }
             set
             {
-                if (Query is null)
+                if (value.HasValue)
                 {
-                    Query = new ReportConfigDefinition();
+                    if (Query is null)
+                    {
+                        Query = new ReportConfigDefinition();
+                    }
+                    Query.Timeframe = value.Value;
                 }
-                Query.Timeframe = value;
             }
         }
 

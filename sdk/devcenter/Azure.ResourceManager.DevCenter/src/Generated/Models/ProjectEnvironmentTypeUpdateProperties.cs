@@ -7,13 +7,12 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a project environment type. These properties can be updated after the resource has been created. </summary>
-    internal partial class ProjectEnvironmentTypeUpdateProperties
+    public partial class ProjectEnvironmentTypeUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -21,7 +20,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeUpdateProperties"/>. </summary>
         public ProjectEnvironmentTypeUpdateProperties()
         {
-            UserRoleAssignments = new ChangeTrackingDictionary<string, DevCenterUserRoleAssignments>();
+            UserRoleAssignments = new ChangeTrackingDictionary<string, UserRoleAssignment>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeUpdateProperties"/>. </summary>
@@ -31,7 +30,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="creatorRoleAssignment"> The role definition assigned to the environment creator on backing resources. </param>
         /// <param name="userRoleAssignments"> Role Assignments created on environment backing resources. This is a mapping from a user object ID to an object of role definition IDs. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectEnvironmentTypeUpdateProperties(ResourceIdentifier deploymentTargetId, string displayName, EnvironmentTypeEnableStatus? status, ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment creatorRoleAssignment, IDictionary<string, DevCenterUserRoleAssignments> userRoleAssignments, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectEnvironmentTypeUpdateProperties(string deploymentTargetId, string displayName, EnvironmentTypeEnableStatus? status, ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment creatorRoleAssignment, IDictionary<string, UserRoleAssignment> userRoleAssignments, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DeploymentTargetId = deploymentTargetId;
             DisplayName = displayName;
@@ -42,7 +41,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Id of a subscription that the environment type will be mapped to. The environment's resources will be deployed into this subscription. </summary>
-        public ResourceIdentifier DeploymentTargetId { get; set; }
+        public string DeploymentTargetId { get; set; }
 
         /// <summary> The display name of the project environment type. </summary>
         public string DisplayName { get; set; }
@@ -54,10 +53,10 @@ namespace Azure.ResourceManager.DevCenter.Models
         internal ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment CreatorRoleAssignment { get; set; }
 
         /// <summary> Role Assignments created on environment backing resources. This is a mapping from a user object ID to an object of role definition IDs. </summary>
-        public IDictionary<string, DevCenterUserRoleAssignments> UserRoleAssignments { get; } = new ChangeTrackingDictionary<string, DevCenterUserRoleAssignments>();
+        public IDictionary<string, UserRoleAssignment> UserRoleAssignments { get; } = new ChangeTrackingDictionary<string, UserRoleAssignment>();
 
         /// <summary> A map of roles to assign to the environment creator. </summary>
-        public IDictionary<string, DevCenterEnvironmentRole> Roles
+        public IDictionary<string, EnvironmentRole> CreatorRoleAssignmentRoles
         {
             get
             {

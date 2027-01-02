@@ -23,13 +23,13 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Initializes a new instance of <see cref="DataBoxSkuInformation"/>. </summary>
         /// <param name="sku"> The Sku. </param>
-        /// <param name="isEnabled"> The sku is enabled or not. </param>
+        /// <param name="enabled"> The sku is enabled or not. </param>
         /// <param name="properties"> Properties of the sku. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DataBoxSkuInformation(DataBoxSku sku, bool? isEnabled, SkuProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DataBoxSkuInformation(DataBoxSku sku, bool? enabled, SkuProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Sku = sku;
-            IsEnabled = isEnabled;
+            Enabled = enabled;
             Properties = properties;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public DataBoxSku Sku { get; }
 
         /// <summary> The sku is enabled or not. </summary>
-        public bool? IsEnabled { get; }
+        public bool? Enabled { get; }
 
         /// <summary> Properties of the sku. </summary>
         internal SkuProperties Properties { get; }
@@ -53,7 +53,7 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Capacity of the Sku. </summary>
-        public DataBoxSkuCapacity Capacity
+        public SkuCapacity Capacity
         {
             get
             {
@@ -62,7 +62,7 @@ namespace Azure.ResourceManager.DataBox.Models
         }
 
         /// <summary> Cost of the Sku. </summary>
-        public IReadOnlyList<DataBoxSkuCost> Costs
+        public IReadOnlyList<SkuCost> Costs
         {
             get
             {

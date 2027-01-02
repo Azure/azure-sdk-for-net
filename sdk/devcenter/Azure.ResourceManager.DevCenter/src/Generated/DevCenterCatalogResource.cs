@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.DevCenter
     {
         private readonly ClientDiagnostics _catalogsClientDiagnostics;
         private readonly Catalogs _catalogsRestClient;
-        private readonly DevCenterCatalogData _data;
+        private readonly CatalogData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DevCenter/devcenters/catalogs";
 
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <summary> Initializes a new instance of <see cref="DevCenterCatalogResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal DevCenterCatalogResource(ArmClient client, DevCenterCatalogData data) : this(client, data.Id)
+        internal DevCenterCatalogResource(ArmClient client, CatalogData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.DevCenter
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual DevCenterCatalogData Data
+        public virtual CatalogData Data
         {
             get
             {
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterCatalogData> response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                Response<CatalogData> response = Response.FromValue(CatalogData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -174,7 +174,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _catalogsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterCatalogData> response = Response.FromValue(DevCenterCatalogData.FromResponse(result), result);
+                Response<CatalogData> response = Response.FromValue(CatalogData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -210,12 +210,12 @@ namespace Azure.ResourceManager.DevCenter
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="patch"> Updatable catalog properties. </param>
+        /// <param name="body"> Updatable catalog properties. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual async Task<ArmOperation<DevCenterCatalogResource>> UpdateAsync(WaitUntil waitUntil, DevCenterCatalogPatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual async Task<ArmOperation<DevCenterCatalogResource>> UpdateAsync(WaitUntil waitUntil, CatalogUpdate body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(body, nameof(body));
 
             using DiagnosticScope scope = _catalogsClientDiagnostics.CreateScope("DevCenterCatalogResource.Update");
             scope.Start();
@@ -225,7 +225,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _catalogsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DevCenterCatalogPatch.ToRequestContent(patch), context);
+                HttpMessage message = _catalogsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, CatalogUpdate.ToRequestContent(body), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 DevCenterArmOperation<DevCenterCatalogResource> operation = new DevCenterArmOperation<DevCenterCatalogResource>(
                     new DevCenterCatalogResourceOperationSource(Client),
@@ -269,12 +269,12 @@ namespace Azure.ResourceManager.DevCenter
         /// </list>
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
-        /// <param name="patch"> Updatable catalog properties. </param>
+        /// <param name="body"> Updatable catalog properties. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="patch"/> is null. </exception>
-        public virtual ArmOperation<DevCenterCatalogResource> Update(WaitUntil waitUntil, DevCenterCatalogPatch patch, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="body"/> is null. </exception>
+        public virtual ArmOperation<DevCenterCatalogResource> Update(WaitUntil waitUntil, CatalogUpdate body, CancellationToken cancellationToken = default)
         {
-            Argument.AssertNotNull(patch, nameof(patch));
+            Argument.AssertNotNull(body, nameof(body));
 
             using DiagnosticScope scope = _catalogsClientDiagnostics.CreateScope("DevCenterCatalogResource.Update");
             scope.Start();
@@ -284,7 +284,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _catalogsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, DevCenterCatalogPatch.ToRequestContent(patch), context);
+                HttpMessage message = _catalogsRestClient.CreateUpdateRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, CatalogUpdate.ToRequestContent(body), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 DevCenterArmOperation<DevCenterCatalogResource> operation = new DevCenterArmOperation<DevCenterCatalogResource>(
                     new DevCenterCatalogResourceOperationSource(Client),
@@ -524,7 +524,7 @@ namespace Azure.ResourceManager.DevCenter
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<DevCenterSyncErrorDetails>> GetSyncErrorDetailsAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SyncErrorDetails>> GetSyncErrorDetailsAsync(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _catalogsClientDiagnostics.CreateScope("DevCenterCatalogResource.GetSyncErrorDetails");
             scope.Start();
@@ -536,7 +536,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _catalogsRestClient.CreateGetSyncErrorDetailsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterSyncErrorDetails> response = Response.FromValue(DevCenterSyncErrorDetails.FromResponse(result), result);
+                Response<SyncErrorDetails> response = Response.FromValue(SyncErrorDetails.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -572,7 +572,7 @@ namespace Azure.ResourceManager.DevCenter
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<DevCenterSyncErrorDetails> GetSyncErrorDetails(CancellationToken cancellationToken = default)
+        public virtual Response<SyncErrorDetails> GetSyncErrorDetails(CancellationToken cancellationToken = default)
         {
             using DiagnosticScope scope = _catalogsClientDiagnostics.CreateScope("DevCenterCatalogResource.GetSyncErrorDetails");
             scope.Start();
@@ -584,7 +584,7 @@ namespace Azure.ResourceManager.DevCenter
                 };
                 HttpMessage message = _catalogsRestClient.CreateGetSyncErrorDetailsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterSyncErrorDetails> response = Response.FromValue(DevCenterSyncErrorDetails.FromResponse(result), result);
+                Response<SyncErrorDetails> response = Response.FromValue(SyncErrorDetails.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -729,11 +729,11 @@ namespace Azure.ResourceManager.DevCenter
             return GetDevCenterCatalogEnvironmentDefinitions().Get(environmentDefinitionName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DevCenterCatalogTasks in the <see cref="DevCenterCatalogResource"/>. </summary>
-        /// <returns> An object representing collection of DevCenterCatalogTasks and their operations over a DevCenterCatalogTaskResource. </returns>
-        public virtual DevCenterCatalogTaskCollection GetDevCenterCatalogTasks()
+        /// <summary> Gets a collection of CustomizationTasks in the <see cref="DevCenterCatalogResource"/>. </summary>
+        /// <returns> An object representing collection of CustomizationTasks and their operations over a CustomizationTaskResource. </returns>
+        public virtual CustomizationTaskCollection GetCustomizationTasks()
         {
-            return GetCachedClient(client => new DevCenterCatalogTaskCollection(client, Id));
+            return GetCachedClient(client => new CustomizationTaskCollection(client, Id));
         }
 
         /// <summary> Gets a Task from the catalog. </summary>
@@ -742,11 +742,11 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="taskName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="taskName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DevCenterCatalogTaskResource>> GetDevCenterCatalogTaskAsync(string taskName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CustomizationTaskResource>> GetCustomizationTaskAsync(string taskName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            return await GetDevCenterCatalogTasks().GetAsync(taskName, cancellationToken).ConfigureAwait(false);
+            return await GetCustomizationTasks().GetAsync(taskName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a Task from the catalog. </summary>
@@ -755,11 +755,11 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="taskName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="taskName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevCenterCatalogTaskResource> GetDevCenterCatalogTask(string taskName, CancellationToken cancellationToken = default)
+        public virtual Response<CustomizationTaskResource> GetCustomizationTask(string taskName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(taskName, nameof(taskName));
 
-            return GetDevCenterCatalogTasks().Get(taskName, cancellationToken);
+            return GetCustomizationTasks().Get(taskName, cancellationToken);
         }
 
         /// <summary> Gets a collection of DevCenterCatalogImageDefinitions in the <see cref="DevCenterCatalogResource"/>. </summary>

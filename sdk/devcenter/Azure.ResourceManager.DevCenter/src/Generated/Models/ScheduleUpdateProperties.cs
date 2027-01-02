@@ -7,13 +7,12 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Updatable properties of a Schedule. </summary>
-    internal partial class ScheduleUpdateProperties
+    public partial class ScheduleUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -27,17 +26,17 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ScheduleUpdateProperties"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="scheduledType"> Supported type this scheduled task represents. </param>
+        /// <param name="type"> Supported type this scheduled task represents. </param>
         /// <param name="frequency"> The frequency of this scheduled task. </param>
         /// <param name="time"> The target time to trigger the action. The format is HH:MM. </param>
         /// <param name="timeZone"> The IANA timezone id at which the schedule should execute. </param>
         /// <param name="state"> Indicates whether or not this scheduled task is enabled. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ScheduleUpdateProperties(IDictionary<string, string> tags, AzureLocation? location, DevCenterScheduledType? scheduledType, DevCenterScheduledFrequency? frequency, string time, string timeZone, DevCenterScheduleEnableStatus? state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ScheduleUpdateProperties(IDictionary<string, string> tags, string location, ScheduledType? @type, ScheduledFrequency? frequency, string time, string timeZone, ScheduleEnableStatus? state, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Location = location;
-            ScheduledType = scheduledType;
+            Type = @type;
             Frequency = frequency;
             Time = time;
             TimeZone = timeZone;
@@ -49,13 +48,13 @@ namespace Azure.ResourceManager.DevCenter.Models
         public IDictionary<string, string> Tags { get; } = new ChangeTrackingDictionary<string, string>();
 
         /// <summary> The geo-location where the resource lives. </summary>
-        public AzureLocation? Location { get; set; }
+        public string Location { get; set; }
 
         /// <summary> Supported type this scheduled task represents. </summary>
-        public DevCenterScheduledType? ScheduledType { get; set; }
+        public ScheduledType? Type { get; set; }
 
         /// <summary> The frequency of this scheduled task. </summary>
-        public DevCenterScheduledFrequency? Frequency { get; set; }
+        public ScheduledFrequency? Frequency { get; set; }
 
         /// <summary> The target time to trigger the action. The format is HH:MM. </summary>
         public string Time { get; set; }
@@ -64,6 +63,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public string TimeZone { get; set; }
 
         /// <summary> Indicates whether or not this scheduled task is enabled. </summary>
-        public DevCenterScheduleEnableStatus? State { get; set; }
+        public ScheduleEnableStatus? State { get; set; }
     }
 }

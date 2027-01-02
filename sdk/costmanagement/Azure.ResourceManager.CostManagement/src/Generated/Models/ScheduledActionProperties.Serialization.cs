@@ -9,7 +9,6 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
@@ -101,15 +100,8 @@ namespace Azure.ResourceManager.CostManagement.Models
                 writer.WritePropertyName("scope"u8);
                 writer.WriteStringValue(Scope);
             }
-            if (Optional.IsDefined(Status))
-            {
-                writer.WritePropertyName("status"u8);
-                writer.WriteStringValue(Status.Value.ToString());
-            }
-            else
-            {
-                writer.WriteNull("status"u8);
-            }
+            writer.WritePropertyName("status"u8);
+            writer.WriteStringValue(Status.ToString());
             writer.WritePropertyName("viewId"u8);
             writer.WriteStringValue(ViewId);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
@@ -159,9 +151,9 @@ namespace Azure.ResourceManager.CostManagement.Models
             NotificationProperties notification = default;
             string notificationEmail = default;
             ScheduleProperties schedule = default;
-            ResourceIdentifier scope = default;
-            ScheduledActionStatus? status = default;
-            ResourceIdentifier viewId = default;
+            string scope = default;
+            ScheduledActionStatus status = default;
+            string viewId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -196,26 +188,17 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("scope"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    scope = new ResourceIdentifier(prop.Value.GetString());
+                    scope = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        status = null;
-                        continue;
-                    }
                     status = new ScheduledActionStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("viewId"u8))
                 {
-                    viewId = new ResourceIdentifier(prop.Value.GetString());
+                    viewId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

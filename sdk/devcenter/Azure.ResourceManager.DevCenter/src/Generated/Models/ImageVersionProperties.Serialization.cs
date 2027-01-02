@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an image version. </summary>
-    internal partial class ImageVersionProperties : IJsonModel<ImageVersionProperties>
+    public partial class ImageVersionProperties : IJsonModel<ImageVersionProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -74,25 +74,25 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 throw new FormatException($"The model {nameof(ImageVersionProperties)} does not support writing '{format}' format.");
             }
-            if (options.Format != "W" && Optional.IsDefined(NamePropertiesName))
+            if (options.Format != "W" && Optional.IsDefined(Name))
             {
                 writer.WritePropertyName("name"u8);
-                writer.WriteStringValue(NamePropertiesName);
+                writer.WriteStringValue(Name);
             }
             if (options.Format != "W" && Optional.IsDefined(PublishedOn))
             {
                 writer.WritePropertyName("publishedDate"u8);
                 writer.WriteStringValue(PublishedOn.Value, "O");
             }
-            if (options.Format != "W" && Optional.IsDefined(IsExcludedFromLatest))
+            if (options.Format != "W" && Optional.IsDefined(ExcludeFromLatest))
             {
                 writer.WritePropertyName("excludeFromLatest"u8);
-                writer.WriteBooleanValue(IsExcludedFromLatest.Value);
+                writer.WriteBooleanValue(ExcludeFromLatest.Value);
             }
-            if (options.Format != "W" && Optional.IsDefined(OSDiskImageSizeInGB))
+            if (options.Format != "W" && Optional.IsDefined(OSDiskImageSizeInGb))
             {
                 writer.WritePropertyName("osDiskImageSizeInGb"u8);
-                writer.WriteNumberValue(OSDiskImageSizeInGB.Value);
+                writer.WriteNumberValue(OSDiskImageSizeInGb.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(ProvisioningState))
             {
@@ -141,17 +141,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            string namePropertiesName = default;
+            string name = default;
             DateTimeOffset? publishedOn = default;
-            bool? isExcludedFromLatest = default;
-            int? osDiskImageSizeInGB = default;
-            DevCenterProvisioningState? provisioningState = default;
+            bool? excludeFromLatest = default;
+            int? osDiskImageSizeInGb = default;
+            ProvisioningState? provisioningState = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    namePropertiesName = prop.Value.GetString();
+                    name = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("publishedDate"u8))
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    isExcludedFromLatest = prop.Value.GetBoolean();
+                    excludeFromLatest = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("osDiskImageSizeInGb"u8))
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    osDiskImageSizeInGB = prop.Value.GetInt32();
+                    osDiskImageSizeInGb = prop.Value.GetInt32();
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -187,7 +187,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -196,10 +196,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                 }
             }
             return new ImageVersionProperties(
-                namePropertiesName,
+                name,
                 publishedOn,
-                isExcludedFromLatest,
-                osDiskImageSizeInGB,
+                excludeFromLatest,
+                osDiskImageSizeInGb,
                 provisioningState,
                 additionalBinaryDataProperties);
         }

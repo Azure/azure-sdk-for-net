@@ -85,7 +85,7 @@ namespace Azure.ResourceManager.DataBox.Models
             if (options.Format != "W" && Optional.IsDefined(Properties))
             {
                 writer.WritePropertyName("properties"u8);
-                writer.WriteObjectValue(Properties, options);
+                writer.WriteObjectValue<AddressValidationResult>(Properties, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {

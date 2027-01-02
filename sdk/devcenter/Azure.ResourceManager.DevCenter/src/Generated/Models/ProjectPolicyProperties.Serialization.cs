@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an project policy. </summary>
-    internal partial class ProjectPolicyProperties : ProjectPolicyUpdateProperties, IJsonModel<ProjectPolicyProperties>
+    public partial class ProjectPolicyProperties : ProjectPolicyUpdateProperties, IJsonModel<ProjectPolicyProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -107,11 +107,11 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IList<DevCenterResourcePolicy> resourcePolicies = default;
+            IList<ResourcePolicy> resourcePolicies = default;
             IList<string> scopes = default;
-            DevCenterConfigurationPolicies configurationPolicies = default;
+            ConfigurationPolicies configurationPolicies = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("resourcePolicies"u8))
@@ -120,10 +120,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterResourcePolicy> array = new List<DevCenterResourcePolicy>();
+                    List<ResourcePolicy> array = new List<ResourcePolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterResourcePolicy.DeserializeDevCenterResourcePolicy(item, options));
+                        array.Add(ResourcePolicy.DeserializeResourcePolicy(item, options));
                     }
                     resourcePolicies = array;
                     continue;
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    configurationPolicies = DevCenterConfigurationPolicies.DeserializeDevCenterConfigurationPolicies(prop.Value, options);
+                    configurationPolicies = ConfigurationPolicies.DeserializeConfigurationPolicies(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("provisioningState"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProjectPolicyProperties(resourcePolicies ?? new ChangeTrackingList<DevCenterResourcePolicy>(), scopes ?? new ChangeTrackingList<string>(), configurationPolicies, additionalBinaryDataProperties, provisioningState);
+            return new ProjectPolicyProperties(resourcePolicies ?? new ChangeTrackingList<ResourcePolicy>(), scopes ?? new ChangeTrackingList<string>(), configurationPolicies, additionalBinaryDataProperties, provisioningState);
         }
     }
 }

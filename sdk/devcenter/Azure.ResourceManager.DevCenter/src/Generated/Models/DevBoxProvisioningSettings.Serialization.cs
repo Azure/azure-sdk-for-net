@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterInstallAzureMonitorAgentEnableStatus? installAzureMonitorAgentEnableStatus = default;
+            InstallAzureMonitorAgentEnableStatus? installAzureMonitorAgentEnableStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    installAzureMonitorAgentEnableStatus = new DevCenterInstallAzureMonitorAgentEnableStatus(prop.Value.GetString());
+                    installAzureMonitorAgentEnableStatus = new InstallAzureMonitorAgentEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

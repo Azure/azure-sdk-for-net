@@ -10,9 +10,9 @@ using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
 using Azure;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Provides remote connection information for a Dev Box. </summary>
     public partial class RemoteConnection : IJsonModel<RemoteConnection>
@@ -41,7 +41,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(RemoteConnection)} does not support writing '{options.Format}' format.");
             }
@@ -82,15 +82,15 @@ namespace Azure.Developer.DevCenter.Models
             {
                 throw new FormatException($"The model {nameof(RemoteConnection)} does not support writing '{format}' format.");
             }
-            if (Optional.IsDefined(WebUri))
+            if (Optional.IsDefined(WebUrl))
             {
                 writer.WritePropertyName("webUrl"u8);
-                writer.WriteStringValue(WebUri.AbsoluteUri);
+                writer.WriteStringValue(WebUrl.AbsoluteUri);
             }
-            if (Optional.IsDefined(RdpConnectionUri))
+            if (Optional.IsDefined(RdpConnectionUrl))
             {
                 writer.WritePropertyName("rdpConnectionUrl"u8);
-                writer.WriteStringValue(RdpConnectionUri.AbsoluteUri);
+                writer.WriteStringValue(RdpConnectionUrl.AbsoluteUri);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -134,8 +134,8 @@ namespace Azure.Developer.DevCenter.Models
             {
                 return null;
             }
-            Uri webUri = default;
-            Uri rdpConnectionUri = default;
+            Uri webUrl = default;
+            Uri rdpConnectionUrl = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -145,7 +145,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    webUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    webUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (prop.NameEquals("rdpConnectionUrl"u8))
@@ -154,7 +154,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    rdpConnectionUri = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
+                    rdpConnectionUrl = string.IsNullOrEmpty(prop.Value.GetString()) ? null : new Uri(prop.Value.GetString(), UriKind.RelativeOrAbsolute);
                     continue;
                 }
                 if (options.Format != "W")
@@ -162,7 +162,7 @@ namespace Azure.Developer.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RemoteConnection(webUri, rdpConnectionUri, additionalBinaryDataProperties);
+            return new RemoteConnection(webUrl, rdpConnectionUrl, additionalBinaryDataProperties);
         }
     }
 }

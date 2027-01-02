@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterGalleryData item in Value)
+                foreach (GalleryData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterGalleryData> value = default;
+            IReadOnlyList<GalleryData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterGalleryData> array = new List<DevCenterGalleryData>();
+                    List<GalleryData> array = new List<GalleryData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterGalleryData.DeserializeDevCenterGalleryData(item, options));
+                        array.Add(GalleryData.DeserializeGalleryData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new GalleryListResult(value ?? new ChangeTrackingList<DevCenterGalleryData>(), nextLink, additionalBinaryDataProperties);
+            return new GalleryListResult(value ?? new ChangeTrackingList<GalleryData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

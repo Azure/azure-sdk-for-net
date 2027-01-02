@@ -33,82 +33,6 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> along with the instance operations that can be performed on it but with no data.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetGenerateDetailedCostReportOperationStatusesResource(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> object. </returns>
-        public static GenerateDetailedCostReportOperationStatusesResource GetGenerateDetailedCostReportOperationStatusesResource(this ArmClient client, ResourceIdentifier id)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationStatusesResource(id);
-        }
-
-        /// <summary>
-        /// Gets a collection of <see cref="GenerateDetailedCostReportOperationStatusesCollection"/> objects within the specified scope.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAllGenerateDetailedCostReportOperationStatuses(ResourceIdentifier)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="GenerateDetailedCostReportOperationStatusesResource"/> objects. </returns>
-        public static GenerateDetailedCostReportOperationStatusesCollection GetAllGenerateDetailedCostReportOperationStatuses(this ArmClient client, ResourceIdentifier scope)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableCostManagementArmClient(client).GetAllGenerateDetailedCostReportOperationStatuses(scope);
-        }
-
-        /// <summary>
-        /// Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetGenerateDetailedCostReportOperationStatuses(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="operationId"> The target operation Id. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static Response<GenerateDetailedCostReportOperationStatusesResource> GetGenerateDetailedCostReportOperationStatuses(this ArmClient client, ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationStatuses(scope, operationId, cancellationToken);
-        }
-
-        /// <summary>
-        /// Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header.
-        /// <item>
-        /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetGenerateDetailedCostReportOperationStatusesAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
-        /// </item>
-        /// </summary>
-        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="operationId"> The target operation Id. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        [ForwardsClientCalls]
-        public static async Task<Response<GenerateDetailedCostReportOperationStatusesResource>> GetGenerateDetailedCostReportOperationStatusesAsync(this ArmClient client, ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNull(client, nameof(client));
-
-            return await GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationStatusesAsync(scope, operationId, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
         /// Gets an object representing a <see cref="BudgetResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
@@ -185,46 +109,46 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="CostManagementExportResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="ExportResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementExportResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetExportResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="CostManagementExportResource"/> object. </returns>
-        public static CostManagementExportResource GetCostManagementExportResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ExportResource"/> object. </returns>
+        public static ExportResource GetExportResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementExportResource(id);
+            return GetMockableCostManagementArmClient(client).GetExportResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="CostManagementExportCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="ExportCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementExports(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetExports(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="CostManagementExportResource"/> objects. </returns>
-        public static CostManagementExportCollection GetCostManagementExports(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ExportResource"/> objects. </returns>
+        public static ExportCollection GetExports(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementExports(scope);
+            return GetMockableCostManagementArmClient(client).GetExports(scope);
         }
 
         /// <summary>
         /// The operation to get the export for the defined scope by export name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementExport(ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetExport(ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -234,18 +158,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<CostManagementExportResource> GetCostManagementExport(this ArmClient client, ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
+        public static Response<ExportResource> GetExport(this ArmClient client, ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementExport(scope, exportName, expand, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetExport(scope, exportName, expand, cancellationToken);
         }
 
         /// <summary>
         /// The operation to get the export for the defined scope by export name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementExportAsync(ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetExportAsync(ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -255,11 +179,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<CostManagementExportResource>> GetCostManagementExportAsync(this ArmClient client, ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
+        public static async Task<Response<ExportResource>> GetExportAsync(this ArmClient client, ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GetCostManagementExportAsync(scope, exportName, expand, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GetExportAsync(scope, exportName, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -338,6 +262,82 @@ namespace Azure.ResourceManager.CostManagement
             Argument.AssertNotNull(client, nameof(client));
 
             return await GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationResultAsync(scope, waitUntil, operationId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> along with the instance operations that can be performed on it but with no data.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetGenerateDetailedCostReportOperationStatusesResource(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> object. </returns>
+        public static GenerateDetailedCostReportOperationStatusesResource GetGenerateDetailedCostReportOperationStatusesResource(this ArmClient client, ResourceIdentifier id)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationStatusesResource(id);
+        }
+
+        /// <summary>
+        /// Gets a collection of <see cref="GenerateDetailedCostReportOperationStatusesCollection"/> objects within the specified scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAllGenerateDetailedCostReportOperationStatuses(ResourceIdentifier)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        /// <returns> Returns a collection of <see cref="GenerateDetailedCostReportOperationStatusesResource"/> objects. </returns>
+        public static GenerateDetailedCostReportOperationStatusesCollection GetAllGenerateDetailedCostReportOperationStatuses(this ArmClient client, ResourceIdentifier scope)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableCostManagementArmClient(client).GetAllGenerateDetailedCostReportOperationStatuses(scope);
+        }
+
+        /// <summary>
+        /// Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetGenerateDetailedCostReportOperationStatuses(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="operationId"> The target operation Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static Response<GenerateDetailedCostReportOperationStatusesResource> GetGenerateDetailedCostReportOperationStatuses(this ArmClient client, ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationStatuses(scope, operationId, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetGenerateDetailedCostReportOperationStatusesAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="operationId"> The target operation Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        [ForwardsClientCalls]
+        public static async Task<Response<GenerateDetailedCostReportOperationStatusesResource>> GetGenerateDetailedCostReportOperationStatusesAsync(this ArmClient client, ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return await GetMockableCostManagementArmClient(client).GetGenerateDetailedCostReportOperationStatusesAsync(scope, operationId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -435,46 +435,46 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="CostManagementAlertResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AlertResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementAlertResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAlertResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="CostManagementAlertResource"/> object. </returns>
-        public static CostManagementAlertResource GetCostManagementAlertResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AlertResource"/> object. </returns>
+        public static AlertResource GetAlertResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementAlertResource(id);
+            return GetMockableCostManagementArmClient(client).GetAlertResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="CostManagementAlertCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="AlertCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementAlerts(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAlerts(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="CostManagementAlertResource"/> objects. </returns>
-        public static CostManagementAlertCollection GetCostManagementAlerts(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="AlertResource"/> objects. </returns>
+        public static AlertCollection GetAlerts(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementAlerts(scope);
+            return GetMockableCostManagementArmClient(client).GetAlerts(scope);
         }
 
         /// <summary>
         /// Gets the alert for the scope by alert ID.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementAlert(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAlert(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -483,18 +483,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<CostManagementAlertResource> GetCostManagementAlert(this ArmClient client, ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
+        public static Response<AlertResource> GetAlert(this ArmClient client, ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementAlert(scope, alertId, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetAlert(scope, alertId, cancellationToken);
         }
 
         /// <summary>
         /// Gets the alert for the scope by alert ID.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementAlertAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAlertAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -503,11 +503,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<CostManagementAlertResource>> GetCostManagementAlertAsync(this ArmClient client, ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
+        public static async Task<Response<AlertResource>> GetAlertAsync(this ArmClient client, ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GetCostManagementAlertAsync(scope, alertId, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GetAlertAsync(scope, alertId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -605,46 +605,46 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="CostManagementSettingResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SettingResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementSettingResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetSettingResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="CostManagementSettingResource"/> object. </returns>
-        public static CostManagementSettingResource GetCostManagementSettingResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SettingResource"/> object. </returns>
+        public static SettingResource GetSettingResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementSettingResource(id);
+            return GetMockableCostManagementArmClient(client).GetSettingResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="CostManagementSettingCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="SettingCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementSettings(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetSettings(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="CostManagementSettingResource"/> objects. </returns>
-        public static CostManagementSettingCollection GetCostManagementSettings(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="SettingResource"/> objects. </returns>
+        public static SettingCollection GetSettings(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementSettings(scope);
+            return GetMockableCostManagementArmClient(client).GetSettings(scope);
         }
 
         /// <summary>
         /// Get the setting from the given scope by name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementSetting(ResourceIdentifier, CostManagementSettingType, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetSetting(ResourceIdentifier, SettingType, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -653,18 +653,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<CostManagementSettingResource> GetCostManagementSetting(this ArmClient client, ResourceIdentifier scope, CostManagementSettingType @type, CancellationToken cancellationToken = default)
+        public static Response<SettingResource> GetSetting(this ArmClient client, ResourceIdentifier scope, SettingType @type, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostManagementSetting(scope, @type, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetSetting(scope, @type, cancellationToken);
         }
 
         /// <summary>
         /// Get the setting from the given scope by name.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostManagementSettingAsync(ResourceIdentifier, CostManagementSettingType, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetSettingAsync(ResourceIdentifier, SettingType, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -673,54 +673,54 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<CostManagementSettingResource>> GetCostManagementSettingAsync(this ArmClient client, ResourceIdentifier scope, CostManagementSettingType @type, CancellationToken cancellationToken = default)
+        public static async Task<Response<SettingResource>> GetSettingAsync(this ArmClient client, ResourceIdentifier scope, SettingType @type, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GetCostManagementSettingAsync(scope, @type, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GetSettingAsync(scope, @type, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="CostAllocationRuleResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="CostAllocationRuleDefinitionResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRuleResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRuleDefinitionResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="CostAllocationRuleResource"/> object. </returns>
-        public static CostAllocationRuleResource GetCostAllocationRuleResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CostAllocationRuleDefinitionResource"/> object. </returns>
+        public static CostAllocationRuleDefinitionResource GetCostAllocationRuleDefinitionResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostAllocationRuleResource(id);
+            return GetMockableCostManagementArmClient(client).GetCostAllocationRuleDefinitionResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of <see cref="CostAllocationRuleCollection"/> objects within the specified scope.
+        /// Gets a collection of <see cref="CostAllocationRuleDefinitionCollection"/> objects within the specified scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRules(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRuleDefinitions(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="scope"> The scope of the resource collection to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a collection of <see cref="CostAllocationRuleResource"/> objects. </returns>
-        public static CostAllocationRuleCollection GetCostAllocationRules(this ArmClient client, ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="CostAllocationRuleDefinitionResource"/> objects. </returns>
+        public static CostAllocationRuleDefinitionCollection GetCostAllocationRuleDefinitions(this ArmClient client, ResourceIdentifier scope)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostAllocationRules(scope);
+            return GetMockableCostManagementArmClient(client).GetCostAllocationRuleDefinitions(scope);
         }
 
         /// <summary>
         /// Get a cost allocation rule by rule name and billing account or enterprise enrollment.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRule(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRuleDefinition(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -729,18 +729,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<CostAllocationRuleResource> GetCostAllocationRule(this ArmClient client, ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
+        public static Response<CostAllocationRuleDefinitionResource> GetCostAllocationRuleDefinition(this ArmClient client, ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetCostAllocationRule(scope, ruleName, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetCostAllocationRuleDefinition(scope, ruleName, cancellationToken);
         }
 
         /// <summary>
         /// Get a cost allocation rule by rule name and billing account or enterprise enrollment.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRuleAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetCostAllocationRuleDefinitionAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -749,18 +749,92 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<CostAllocationRuleResource>> GetCostAllocationRuleAsync(this ArmClient client, ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
+        public static async Task<Response<CostAllocationRuleDefinitionResource>> GetCostAllocationRuleDefinitionAsync(this ArmClient client, ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GetCostAllocationRuleAsync(scope, ruleName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GetCostAllocationRuleDefinitionAsync(scope, ruleName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// The operation to list all exports at the given scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAllAsync(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="expand"> May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last run of each export. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        public static async Task<Response<ExportListResult>> GetAllAsync(this ArmClient client, ResourceIdentifier scope, string expand = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return await GetMockableCostManagementArmClient(client).GetAllAsync(scope, expand, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// The operation to list all exports at the given scope.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAll(ResourceIdentifier, string, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="expand"> May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last run of each export. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        public static Response<ExportListResult> GetAll(this ArmClient client, ResourceIdentifier scope, string expand = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableCostManagementArmClient(client).GetAll(scope, expand, cancellationToken);
+        }
+
+        /// <summary>
+        /// Lists the alerts for scope defined.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAllAsync(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        public static async Task<Response<AlertsResult>> GetAllAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return await GetMockableCostManagementArmClient(client).GetAllAsync(scope, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Lists the alerts for scope defined.
+        /// <item>
+        /// <term> Mocking. </term>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAll(ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// </item>
+        /// </summary>
+        /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
+        public static Response<AlertsResult> GetAll(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(client, nameof(client));
+
+            return GetMockableCostManagementArmClient(client).GetAll(scope, cancellationToken);
         }
 
         /// <summary>
         /// Checks availability and correctness of the name for a scheduled action within the given scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CheckCostManagementNameAvailabilityByScopeScheduledActionAsync(ResourceIdentifier, CostManagementNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CheckNameAvailabilityByScopeAsync(ResourceIdentifier, CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -768,18 +842,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Scheduled action to be created or updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<Response<CostManagementNameAvailabilityResult>> CheckCostManagementNameAvailabilityByScopeScheduledActionAsync(this ArmClient client, ResourceIdentifier scope, CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityByScopeAsync(this ArmClient client, ResourceIdentifier scope, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).CheckCostManagementNameAvailabilityByScopeScheduledActionAsync(scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).CheckNameAvailabilityByScopeAsync(scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Checks availability and correctness of the name for a scheduled action within the given scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CheckCostManagementNameAvailabilityByScopeScheduledAction(ResourceIdentifier, CostManagementNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CheckNameAvailabilityByScope(ResourceIdentifier, CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -787,11 +861,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Scheduled action to be created or updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static Response<CostManagementNameAvailabilityResult> CheckCostManagementNameAvailabilityByScopeScheduledAction(this ArmClient client, ResourceIdentifier scope, CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static Response<CheckNameAvailabilityResult> CheckNameAvailabilityByScope(this ArmClient client, ResourceIdentifier scope, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).CheckCostManagementNameAvailabilityByScopeScheduledAction(scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).CheckNameAvailabilityByScope(scope, content, cancellationToken);
         }
 
         /// <summary>
@@ -838,40 +912,40 @@ namespace Azure.ResourceManager.CostManagement
         /// This API is the replacement for all previously release Usage Details APIs. Request to generate a cost details report for the provided date range, billing period (Only enterprise customers) or Invoice Id asynchronously at a certain scope. The initial call to request a report will return a 202 with a 'Location' and 'Retry-After' header. The 'Location' header will provide the endpoint to poll to get the result of the report generation. The 'Retry-After' provides the duration to wait before polling for the generated report. A call to poll the report operation will provide a 202 response with a 'Location' header if the operation is still in progress. Once the report generation operation completes, the polling endpoint will provide a 200 response along with details on the report blob(s) that are available for download. The details on the file(s) available for download will be available in the polling response body. To Understand cost details (formerly known as usage details) fields found in files ,see https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperationAsync(WaitUntil, ResourceIdentifier, GenerateCostDetailsReportContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperationAsync(WaitUntil, ResourceIdentifier, GenerateCostDetailsReportRequestDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create cost details operation. </param>
+        /// <param name="generateCostDetailsReportRequestDefinition"> Parameters supplied to the Create cost details operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<CostDetailsOperationResults>> CreateOperationAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<CostDetailsOperationResults>> CreateOperationAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportRequestDefinition generateCostDetailsReportRequestDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).CreateOperationAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).CreateOperationAsync(waitUntil, scope, generateCostDetailsReportRequestDefinition, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// This API is the replacement for all previously release Usage Details APIs. Request to generate a cost details report for the provided date range, billing period (Only enterprise customers) or Invoice Id asynchronously at a certain scope. The initial call to request a report will return a 202 with a 'Location' and 'Retry-After' header. The 'Location' header will provide the endpoint to poll to get the result of the report generation. The 'Retry-After' provides the duration to wait before polling for the generated report. A call to poll the report operation will provide a 202 response with a 'Location' header if the operation is still in progress. Once the report generation operation completes, the polling endpoint will provide a 200 response along with details on the report blob(s) that are available for download. The details on the file(s) available for download will be available in the polling response body. To Understand cost details (formerly known as usage details) fields found in files ,see https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/understand-usage-details-fields
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperation(WaitUntil, ResourceIdentifier, GenerateCostDetailsReportContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperation(WaitUntil, ResourceIdentifier, GenerateCostDetailsReportRequestDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create cost details operation. </param>
+        /// <param name="generateCostDetailsReportRequestDefinition"> Parameters supplied to the Create cost details operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<CostDetailsOperationResults> CreateOperation(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<CostDetailsOperationResults> CreateOperation(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportRequestDefinition generateCostDetailsReportRequestDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).CreateOperation(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).CreateOperation(waitUntil, scope, generateCostDetailsReportRequestDefinition, cancellationToken);
         }
 
         /// <summary>
@@ -916,7 +990,7 @@ namespace Azure.ResourceManager.CostManagement
         /// List of recommendations for purchasing savings plan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitRecommendationsAsync(ResourceIdentifier, string, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAllAsync(ResourceIdentifier, string, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -927,18 +1001,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitRecommendationModel"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BenefitRecommendationModel> GetBenefitRecommendationsAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
+        public static AsyncPageable<BenefitRecommendationModel> GetAllAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitRecommendationsAsync(scope, filter, @orderby, expand, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetAllAsync(scope, filter, @orderby, expand, cancellationToken);
         }
 
         /// <summary>
         /// List of recommendations for purchasing savings plan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitRecommendations(ResourceIdentifier, string, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAll(ResourceIdentifier, string, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -949,18 +1023,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitRecommendationModel"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BenefitRecommendationModel> GetBenefitRecommendations(this ArmClient client, ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
+        public static Pageable<BenefitRecommendationModel> GetAll(this ArmClient client, ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitRecommendations(scope, filter, @orderby, expand, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetAll(scope, filter, @orderby, expand, cancellationToken);
         }
 
         /// <summary>
         /// Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily' and 'Monthly'.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingAccountIdAsync(ResourceIdentifier, GrainContent?, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetByBillingAccountIdAsync(ResourceIdentifier, GrainParameter?, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -970,18 +1044,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingAccountIdAsync(this ArmClient client, ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public static AsyncPageable<BenefitUtilizationSummary> GetByBillingAccountIdAsync(this ArmClient client, ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesByBillingAccountIdAsync(scope, grainParameter, filter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetByBillingAccountIdAsync(scope, grainParameter, filter, cancellationToken);
         }
 
         /// <summary>
         /// Lists savings plan utilization summaries for the enterprise agreement scope. Supported at grain values: 'Daily' and 'Monthly'.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingAccountId(ResourceIdentifier, GrainContent?, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetByBillingAccountId(ResourceIdentifier, GrainParameter?, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -991,18 +1065,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingAccountId(this ArmClient client, ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public static Pageable<BenefitUtilizationSummary> GetByBillingAccountId(this ArmClient client, ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesByBillingAccountId(scope, grainParameter, filter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetByBillingAccountId(scope, grainParameter, filter, cancellationToken);
         }
 
         /// <summary>
         /// Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily' and 'Monthly'.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingProfileIdAsync(ResourceIdentifier, GrainContent?, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetByBillingProfileIdAsync(ResourceIdentifier, GrainParameter?, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1012,18 +1086,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingProfileIdAsync(this ArmClient client, ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public static AsyncPageable<BenefitUtilizationSummary> GetByBillingProfileIdAsync(this ArmClient client, ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesByBillingProfileIdAsync(scope, grainParameter, filter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetByBillingProfileIdAsync(scope, grainParameter, filter, cancellationToken);
         }
 
         /// <summary>
         /// Lists savings plan utilization summaries for billing profile. Supported at grain values: 'Daily' and 'Monthly'.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingProfileId(ResourceIdentifier, GrainContent?, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetByBillingProfileId(ResourceIdentifier, GrainParameter?, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1033,18 +1107,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingProfileId(this ArmClient client, ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public static Pageable<BenefitUtilizationSummary> GetByBillingProfileId(this ArmClient client, ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesByBillingProfileId(scope, grainParameter, filter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetByBillingProfileId(scope, grainParameter, filter, cancellationToken);
         }
 
         /// <summary>
         /// Lists the savings plan utilization summaries for daily or monthly grain.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanOrderAsync(ResourceIdentifier, string, GrainContent?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBySavingsPlanOrderAsync(ResourceIdentifier, string, GrainParameter?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1054,18 +1128,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanOrderAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public static AsyncPageable<BenefitUtilizationSummary> GetBySavingsPlanOrderAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesBySavingsPlanOrderAsync(scope, filter, grainParameter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetBySavingsPlanOrderAsync(scope, filter, grainParameter, cancellationToken);
         }
 
         /// <summary>
         /// Lists the savings plan utilization summaries for daily or monthly grain.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanOrder(ResourceIdentifier, string, GrainContent?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBySavingsPlanOrder(ResourceIdentifier, string, GrainParameter?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1075,18 +1149,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanOrder(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public static Pageable<BenefitUtilizationSummary> GetBySavingsPlanOrder(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesBySavingsPlanOrder(scope, filter, grainParameter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetBySavingsPlanOrder(scope, filter, grainParameter, cancellationToken);
         }
 
         /// <summary>
         /// Lists the savings plan utilization summaries for daily or monthly grain.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanIdAsync(ResourceIdentifier, string, GrainContent?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBySavingsPlanIdAsync(ResourceIdentifier, string, GrainParameter?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1096,18 +1170,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanIdAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public static AsyncPageable<BenefitUtilizationSummary> GetBySavingsPlanIdAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesBySavingsPlanIdAsync(scope, filter, grainParameter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetBySavingsPlanIdAsync(scope, filter, grainParameter, cancellationToken);
         }
 
         /// <summary>
         /// Lists the savings plan utilization summaries for daily or monthly grain.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanId(ResourceIdentifier, string, GrainContent?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetBySavingsPlanId(ResourceIdentifier, string, GrainParameter?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1117,18 +1191,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanId(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public static Pageable<BenefitUtilizationSummary> GetBySavingsPlanId(this ArmClient client, ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetBenefitUtilizationSummariesBySavingsPlanId(scope, filter, grainParameter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetBySavingsPlanId(scope, filter, grainParameter, cancellationToken);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided billing account. This API supports only enrollment accounts.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingAccountScopeAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByBillingAccountAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1137,18 +1211,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportBillingAccountScopeAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByBillingAccountAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportBillingAccountScopeAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GenerateByBillingAccountAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided billing account. This API supports only enrollment accounts.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingAccountScope(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByBillingAccount(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1157,18 +1231,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportBillingAccountScope(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByBillingAccount(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportBillingAccountScope(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GenerateByBillingAccount(waitUntil, scope, content, cancellationToken);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided billing account and billing profile.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingProfileScopeAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByBillingProfileAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1177,18 +1251,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportBillingProfileScopeAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByBillingProfileAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportBillingProfileScopeAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GenerateByBillingProfileAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided billing account and billing profile.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingProfileScope(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByBillingProfile(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1197,18 +1271,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportBillingProfileScope(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByBillingProfile(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportBillingProfileScope(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GenerateByBillingProfile(waitUntil, scope, content, cancellationToken);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided reservation order.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationOrderScopeAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByReservationOrderIdAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1217,18 +1291,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportReservationOrderScopeAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByReservationOrderIdAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportReservationOrderScopeAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GenerateByReservationOrderIdAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided reservation order.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationOrderScope(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByReservationOrderId(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1237,18 +1311,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportReservationOrderScope(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByReservationOrderId(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportReservationOrderScope(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GenerateByReservationOrderId(waitUntil, scope, content, cancellationToken);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided reservation.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationScopeAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByReservationIdAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1257,18 +1331,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportReservationScopeAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByReservationIdAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportReservationScopeAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GenerateByReservationIdAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided reservation.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationScope(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateByReservationId(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1277,18 +1351,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportReservationScope(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByReservationId(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportReservationScope(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GenerateByReservationId(waitUntil, scope, content, cancellationToken);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided savings plan order.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBySavingsPlanOrderIdAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1297,18 +1371,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBySavingsPlanOrderIdAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GenerateBySavingsPlanOrderIdAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided savings plan order.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScope(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBySavingsPlanOrderId(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1317,18 +1391,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScope(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBySavingsPlanOrderId(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScope(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GenerateBySavingsPlanOrderId(waitUntil, scope, content, cancellationToken);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided savings plan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBySavingsPlanIdAsync(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1337,18 +1411,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBySavingsPlanIdAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).GenerateBySavingsPlanIdAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Triggers generation of a benefit utilization summaries report for the provided savings plan.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GenerateBySavingsPlanId(WaitUntil, ResourceIdentifier, BenefitUtilizationSummariesContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1357,58 +1431,58 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBySavingsPlanId(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GenerateBySavingsPlanId(waitUntil, scope, content, cancellationToken);
         }
 
         /// <summary>
         /// Generates the detailed cost report for provided date range, billing period(only enterprise customers) or Invoice ID asynchronously at a certain scope. Call returns a 202 with header Azure-Consumption-AsyncOperation providing a link to the operation created. A call on the operation will provide the status and if the operation is completed the blob file where generated detailed cost report is being stored.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperationAsync(WaitUntil, ResourceIdentifier, GenerateDetailedCostReportContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperationAsync(WaitUntil, ResourceIdentifier, GenerateDetailedCostReportDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create detailed cost report operation. </param>
+        /// <param name="generateDetailedCostReportDefinition"> Parameters supplied to the Create detailed cost report operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<GenerateDetailedCostReportOperationResultResource>> CreateOperationAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportContent content, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<GenerateDetailedCostReportOperationResultResource>> CreateOperationAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportDefinition generateDetailedCostReportDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).CreateOperationAsync(waitUntil, scope, content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).CreateOperationAsync(waitUntil, scope, generateDetailedCostReportDefinition, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Generates the detailed cost report for provided date range, billing period(only enterprise customers) or Invoice ID asynchronously at a certain scope. Call returns a 202 with header Azure-Consumption-AsyncOperation providing a link to the operation created. A call on the operation will provide the status and if the operation is completed the blob file where generated detailed cost report is being stored.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperation(WaitUntil, ResourceIdentifier, GenerateDetailedCostReportContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.CreateOperation(WaitUntil, ResourceIdentifier, GenerateDetailedCostReportDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create detailed cost report operation. </param>
+        /// <param name="generateDetailedCostReportDefinition"> Parameters supplied to the Create detailed cost report operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<GenerateDetailedCostReportOperationResultResource> CreateOperation(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportContent content, CancellationToken cancellationToken = default)
+        public static ArmOperation<GenerateDetailedCostReportOperationResultResource> CreateOperation(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportDefinition generateDetailedCostReportDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).CreateOperation(waitUntil, scope, content, cancellationToken);
+            return GetMockableCostManagementArmClient(client).CreateOperation(waitUntil, scope, generateDetailedCostReportDefinition, cancellationToken);
         }
 
         /// <summary>
         /// Lists the forecast charges for scope defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.UsageForecastAsync(ResourceIdentifier, ForecastDefinition, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.UsageAsync(ResourceIdentifier, ForecastDefinition, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1417,18 +1491,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="filter"> May be used to filter forecasts by properties/usageDate (Utc time), properties/chargeType or properties/grain. The filter supports 'eq', 'lt', 'gt', 'le', 'ge', and 'and'. It does not currently support 'ne', 'or', or 'not'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<Response<ForecastResult>> UsageForecastAsync(this ArmClient client, ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public static async Task<Response<ForecastResult>> UsageAsync(this ArmClient client, ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).UsageForecastAsync(scope, forecastDefinition, filter, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).UsageAsync(scope, forecastDefinition, filter, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Lists the forecast charges for scope defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.UsageForecast(ResourceIdentifier, ForecastDefinition, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.Usage(ResourceIdentifier, ForecastDefinition, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1437,18 +1511,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="filter"> May be used to filter forecasts by properties/usageDate (Utc time), properties/chargeType or properties/grain. The filter supports 'eq', 'lt', 'gt', 'le', 'ge', and 'and'. It does not currently support 'ne', 'or', or 'not'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static Response<ForecastResult> UsageForecast(this ArmClient client, ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public static Response<ForecastResult> Usage(this ArmClient client, ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).UsageForecast(scope, forecastDefinition, filter, cancellationToken);
+            return GetMockableCostManagementArmClient(client).Usage(scope, forecastDefinition, filter, cancellationToken);
         }
 
         /// <summary>
         /// Lists the dimensions by the defined scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetDimensionsAsync(ResourceIdentifier, string, string, string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAllAsync(ResourceIdentifier, string, string, string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1459,19 +1533,19 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<CostManagementDimension> GetDimensionsAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<Dimension> GetAllAsync(this ArmClient client, ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetDimensionsAsync(scope, filter, expand, skiptoken, top, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetAllAsync(scope, filter, expand, skiptoken, top, cancellationToken);
         }
 
         /// <summary>
         /// Lists the dimensions by the defined scope.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetDimensions(ResourceIdentifier, string, string, string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.GetAll(ResourceIdentifier, string, string, string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1482,19 +1556,19 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<CostManagementDimension> GetDimensions(this ArmClient client, ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<Dimension> GetAll(this ArmClient client, ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).GetDimensions(scope, filter, expand, skiptoken, top, cancellationToken);
+            return GetMockableCostManagementArmClient(client).GetAll(scope, filter, expand, skiptoken, top, cancellationToken);
         }
 
         /// <summary>
         /// Query the usage data for scope defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.UsageQueryAsync(ResourceIdentifier, QueryDefinition, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.UsageAsync(ResourceIdentifier, QueryDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1502,18 +1576,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="queryDefinition"> Parameters supplied to the CreateOrUpdate Query Config operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<Response<QueryResult>> UsageQueryAsync(this ArmClient client, ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public static async Task<Response<QueryResult>> UsageAsync(this ArmClient client, ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).UsageQueryAsync(scope, queryDefinition, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).UsageAsync(scope, queryDefinition, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Query the usage data for scope defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.UsageQuery(ResourceIdentifier, QueryDefinition, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.Usage(ResourceIdentifier, QueryDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1521,18 +1595,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="queryDefinition"> Parameters supplied to the CreateOrUpdate Query Config operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static Response<QueryResult> UsageQuery(this ArmClient client, ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public static Response<QueryResult> Usage(this ArmClient client, ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).UsageQuery(scope, queryDefinition, cancellationToken);
+            return GetMockableCostManagementArmClient(client).Usage(scope, queryDefinition, cancellationToken);
         }
 
         /// <summary>
         /// Generates the reservations details report for provided date range asynchronously based on enrollment id. The Reservation usage details can be viewed only by certain enterprise roles. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles#usage-and-costs-access-by-role
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingAccountIdGenerateReservationDetailsReportAsync(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingAccountIdAsync(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1542,18 +1616,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="endDate"> End Date. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<OperationStatus>> ByBillingAccountIdGenerateReservationDetailsReportAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<OperationStatus>> ByBillingAccountIdAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).ByBillingAccountIdGenerateReservationDetailsReportAsync(waitUntil, scope, startDate, endDate, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).ByBillingAccountIdAsync(waitUntil, scope, startDate, endDate, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Generates the reservations details report for provided date range asynchronously based on enrollment id. The Reservation usage details can be viewed only by certain enterprise roles. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles#usage-and-costs-access-by-role
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingAccountIdGenerateReservationDetailsReport(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingAccountId(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1563,18 +1637,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="endDate"> End Date. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<OperationStatus> ByBillingAccountIdGenerateReservationDetailsReport(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public static ArmOperation<OperationStatus> ByBillingAccountId(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).ByBillingAccountIdGenerateReservationDetailsReport(waitUntil, scope, startDate, endDate, cancellationToken);
+            return GetMockableCostManagementArmClient(client).ByBillingAccountId(waitUntil, scope, startDate, endDate, cancellationToken);
         }
 
         /// <summary>
         /// Generates the reservations details report for provided date range asynchronously by billing profile. The Reservation usage details can be viewed by only certain enterprise roles by default. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/reservations/reservation-utilization#view-utilization-in-the-azure-portal-with-azure-rbac-access
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingProfileIdGenerateReservationDetailsReportAsync(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingProfileIdAsync(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1584,18 +1658,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="endDate"> End Date. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<OperationStatus>> ByBillingProfileIdGenerateReservationDetailsReportAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<OperationStatus>> ByBillingProfileIdAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).ByBillingProfileIdGenerateReservationDetailsReportAsync(waitUntil, scope, startDate, endDate, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).ByBillingProfileIdAsync(waitUntil, scope, startDate, endDate, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Generates the reservations details report for provided date range asynchronously by billing profile. The Reservation usage details can be viewed by only certain enterprise roles by default. For more details on the roles see, https://docs.microsoft.com/en-us/azure/cost-management-billing/reservations/reservation-utilization#view-utilization-in-the-azure-portal-with-azure-rbac-access
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingProfileIdGenerateReservationDetailsReport(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.ByBillingProfileId(WaitUntil, ResourceIdentifier, string, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1605,18 +1679,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="endDate"> End Date. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<OperationStatus> ByBillingProfileIdGenerateReservationDetailsReport(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public static ArmOperation<OperationStatus> ByBillingProfileId(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).ByBillingProfileIdGenerateReservationDetailsReport(waitUntil, scope, startDate, endDate, cancellationToken);
+            return GetMockableCostManagementArmClient(client).ByBillingProfileId(waitUntil, scope, startDate, endDate, cancellationToken);
         }
 
         /// <summary>
         /// Gets a URL to download the pricesheet for an invoice. The operation is supported for billing accounts with agreement type Microsoft Partner Agreement or Microsoft Customer Agreement.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadPriceSheetAsync(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadByInvoiceAsync(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1624,18 +1698,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<DownloadURL>> DownloadPriceSheetAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<DownloadURL>> DownloadByInvoiceAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).DownloadPriceSheetAsync(waitUntil, scope, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).DownloadByInvoiceAsync(waitUntil, scope, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Gets a URL to download the pricesheet for an invoice. The operation is supported for billing accounts with agreement type Microsoft Partner Agreement or Microsoft Customer Agreement.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadPriceSheet(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadByInvoice(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1643,11 +1717,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<DownloadURL> DownloadPriceSheet(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static ArmOperation<DownloadURL> DownloadByInvoice(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).DownloadPriceSheet(waitUntil, scope, cancellationToken);
+            return GetMockableCostManagementArmClient(client).DownloadByInvoice(waitUntil, scope, cancellationToken);
         }
 
         /// <summary>
@@ -1656,7 +1730,7 @@ namespace Azure.ResourceManager.CostManagement
         /// Due to Azure product growth, the Azure price sheet download experience in this preview version will be updated from a single csv/json file to a Zip file containing multiple csv/json files, each with max size of 75MB.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadByBillingProfilePriceSheetAsync(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadByBillingProfileAsync(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1664,11 +1738,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static async Task<ArmOperation<PriceSheetDownloadProperties>> DownloadByBillingProfilePriceSheetAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static async Task<ArmOperation<PricesheetDownloadProperties>> DownloadByBillingProfileAsync(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return await GetMockableCostManagementArmClient(client).DownloadByBillingProfilePriceSheetAsync(waitUntil, scope, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementArmClient(client).DownloadByBillingProfileAsync(waitUntil, scope, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -1677,7 +1751,7 @@ namespace Azure.ResourceManager.CostManagement
         /// Due to Azure product growth, the Azure price sheet download experience in this preview version will be updated from a single csv/json file to a Zip file containing multiple csv/json files, each with max size of 75MB.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadByBillingProfilePriceSheet(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementArmClient.DownloadByBillingProfile(WaitUntil, ResourceIdentifier, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
@@ -1685,11 +1759,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        public static ArmOperation<PriceSheetDownloadProperties> DownloadByBillingProfilePriceSheet(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public static ArmOperation<PricesheetDownloadProperties> DownloadByBillingProfile(this ArmClient client, WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableCostManagementArmClient(client).DownloadByBillingProfilePriceSheet(waitUntil, scope, cancellationToken);
+            return GetMockableCostManagementArmClient(client).DownloadByBillingProfile(waitUntil, scope, cancellationToken);
         }
 
         /// <summary>
@@ -1858,7 +1932,7 @@ namespace Azure.ResourceManager.CostManagement
         /// Lists the Alerts for external cloud provider type defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.GetCostManagementAlertsAsync(ExternalCloudProviderType, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.GetExternalAsync(ExternalCloudProviderType, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1866,19 +1940,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="externalCloudProviderId"> This can be '{externalSubscriptionId}' for linked account or '{externalBillingAccountId}' for consolidated account used with dimension/query operations. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementAlertResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<CostManagementAlertResource> GetCostManagementAlertsAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
+        public static async Task<Response<AlertsResult>> GetExternalAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).GetCostManagementAlertsAsync(externalCloudProviderType, externalCloudProviderId, cancellationToken);
+            return await GetMockableCostManagementTenantResource(tenantResource).GetExternalAsync(externalCloudProviderType, externalCloudProviderId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Lists the Alerts for external cloud provider type defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.GetCostManagementAlerts(ExternalCloudProviderType, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.GetExternal(ExternalCloudProviderType, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1886,55 +1959,54 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="externalCloudProviderId"> This can be '{externalSubscriptionId}' for linked account or '{externalBillingAccountId}' for consolidated account used with dimension/query operations. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementAlertResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<CostManagementAlertResource> GetCostManagementAlerts(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
+        public static Response<AlertsResult> GetExternal(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).GetCostManagementAlerts(externalCloudProviderType, externalCloudProviderId, cancellationToken);
+            return GetMockableCostManagementTenantResource(tenantResource).GetExternal(externalCloudProviderType, externalCloudProviderId, cancellationToken);
         }
 
         /// <summary>
         /// Checks availability and correctness of the name for a scheduled action.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.CheckCostManagementNameAvailabilityByScheduledActionAsync(CostManagementNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.CheckNameAvailabilityAsync(CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<CostManagementNameAvailabilityResult>> CheckCostManagementNameAvailabilityByScheduledActionAsync(this TenantResource tenantResource, CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityAsync(this TenantResource tenantResource, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableCostManagementTenantResource(tenantResource).CheckCostManagementNameAvailabilityByScheduledActionAsync(content, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementTenantResource(tenantResource).CheckNameAvailabilityAsync(content, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Checks availability and correctness of the name for a scheduled action.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.CheckCostManagementNameAvailabilityByScheduledAction(CostManagementNameAvailabilityContent, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.CheckNameAvailability(CheckNameAvailabilityContent, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<CostManagementNameAvailabilityResult> CheckCostManagementNameAvailabilityByScheduledAction(this TenantResource tenantResource, CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public static Response<CheckNameAvailabilityResult> CheckNameAvailability(this TenantResource tenantResource, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).CheckCostManagementNameAvailabilityByScheduledAction(content, cancellationToken);
+            return GetMockableCostManagementTenantResource(tenantResource).CheckNameAvailability(content, cancellationToken);
         }
 
         /// <summary>
         /// Lists the forecast charges for external cloud provider type defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ExternalCloudProviderUsageForecastAsync(ExternalCloudProviderType, string, ForecastDefinition, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ExternalCloudProviderUsageAsync(ExternalCloudProviderType, string, ForecastDefinition, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1944,18 +2016,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="filter"> May be used to filter forecasts by properties/usageDate (Utc time), properties/chargeType or properties/grain. The filter supports 'eq', 'lt', 'gt', 'le', 'ge', and 'and'. It does not currently support 'ne', 'or', or 'not'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<ForecastResult>> ExternalCloudProviderUsageForecastAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public static async Task<Response<ForecastResult>> ExternalCloudProviderUsageAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableCostManagementTenantResource(tenantResource).ExternalCloudProviderUsageForecastAsync(externalCloudProviderType, externalCloudProviderId, forecastDefinition, filter, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementTenantResource(tenantResource).ExternalCloudProviderUsageAsync(externalCloudProviderType, externalCloudProviderId, forecastDefinition, filter, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Lists the forecast charges for external cloud provider type defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ExternalCloudProviderUsageForecast(ExternalCloudProviderType, string, ForecastDefinition, string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ExternalCloudProviderUsage(ExternalCloudProviderType, string, ForecastDefinition, string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1965,18 +2037,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="filter"> May be used to filter forecasts by properties/usageDate (Utc time), properties/chargeType or properties/grain. The filter supports 'eq', 'lt', 'gt', 'le', 'ge', and 'and'. It does not currently support 'ne', 'or', or 'not'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<ForecastResult> ExternalCloudProviderUsageForecast(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public static Response<ForecastResult> ExternalCloudProviderUsage(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).ExternalCloudProviderUsageForecast(externalCloudProviderType, externalCloudProviderId, forecastDefinition, filter, cancellationToken);
+            return GetMockableCostManagementTenantResource(tenantResource).ExternalCloudProviderUsage(externalCloudProviderType, externalCloudProviderId, forecastDefinition, filter, cancellationToken);
         }
 
         /// <summary>
         /// Lists the dimensions by the external cloud provider type.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ByExternalCloudProviderTypeDimensionsAsync(ExternalCloudProviderType, string, string, string, string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ByExternalCloudProviderTypeAsync(ExternalCloudProviderType, string, string, string, string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -1988,19 +2060,19 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<CostManagementDimension> ByExternalCloudProviderTypeDimensionsAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<Dimension> ByExternalCloudProviderTypeAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).ByExternalCloudProviderTypeDimensionsAsync(externalCloudProviderType, externalCloudProviderId, filter, expand, skiptoken, top, cancellationToken);
+            return GetMockableCostManagementTenantResource(tenantResource).ByExternalCloudProviderTypeAsync(externalCloudProviderType, externalCloudProviderId, filter, expand, skiptoken, top, cancellationToken);
         }
 
         /// <summary>
         /// Lists the dimensions by the external cloud provider type.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ByExternalCloudProviderTypeDimensions(ExternalCloudProviderType, string, string, string, string, int?, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.ByExternalCloudProviderType(ExternalCloudProviderType, string, string, string, string, int?, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -2012,19 +2084,19 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<CostManagementDimension> ByExternalCloudProviderTypeDimensions(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<Dimension> ByExternalCloudProviderType(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).ByExternalCloudProviderTypeDimensions(externalCloudProviderType, externalCloudProviderId, filter, expand, skiptoken, top, cancellationToken);
+            return GetMockableCostManagementTenantResource(tenantResource).ByExternalCloudProviderType(externalCloudProviderType, externalCloudProviderId, filter, expand, skiptoken, top, cancellationToken);
         }
 
         /// <summary>
         /// Query the usage data for external cloud provider type defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.UsageByExternalCloudProviderTypeQueryAsync(ExternalCloudProviderType, string, QueryDefinition, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.UsageByExternalCloudProviderTypeAsync(ExternalCloudProviderType, string, QueryDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -2033,18 +2105,18 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="queryDefinition"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static async Task<Response<QueryResult>> UsageByExternalCloudProviderTypeQueryAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public static async Task<Response<QueryResult>> UsageByExternalCloudProviderTypeAsync(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return await GetMockableCostManagementTenantResource(tenantResource).UsageByExternalCloudProviderTypeQueryAsync(externalCloudProviderType, externalCloudProviderId, queryDefinition, cancellationToken).ConfigureAwait(false);
+            return await GetMockableCostManagementTenantResource(tenantResource).UsageByExternalCloudProviderTypeAsync(externalCloudProviderType, externalCloudProviderId, queryDefinition, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Query the usage data for external cloud provider type defined.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.UsageByExternalCloudProviderTypeQuery(ExternalCloudProviderType, string, QueryDefinition, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableCostManagementTenantResource.UsageByExternalCloudProviderType(ExternalCloudProviderType, string, QueryDefinition, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="tenantResource"> The <see cref="TenantResource"/> the method will execute against. </param>
@@ -2053,11 +2125,11 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="queryDefinition"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="tenantResource"/> is null. </exception>
-        public static Response<QueryResult> UsageByExternalCloudProviderTypeQuery(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public static Response<QueryResult> UsageByExternalCloudProviderType(this TenantResource tenantResource, ExternalCloudProviderType externalCloudProviderType, string externalCloudProviderId, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(tenantResource, nameof(tenantResource));
 
-            return GetMockableCostManagementTenantResource(tenantResource).UsageByExternalCloudProviderTypeQuery(externalCloudProviderType, externalCloudProviderId, queryDefinition, cancellationToken);
+            return GetMockableCostManagementTenantResource(tenantResource).UsageByExternalCloudProviderType(externalCloudProviderType, externalCloudProviderId, queryDefinition, cancellationToken);
         }
     }
 }

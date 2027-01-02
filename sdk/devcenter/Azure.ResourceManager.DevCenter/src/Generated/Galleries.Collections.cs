@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
 {
     internal partial class Galleries
     {
-        internal partial class GetByDevCenterCollectionResultOfT : Pageable<DevCenterGalleryData>
+        internal partial class GetByDevCenterCollectionResultOfT : Pageable<GalleryData>
         {
             private readonly Galleries _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDevCenterCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterGalleryData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<GalleryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     GalleryListResult result = GalleryListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterGalleryData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GalleryData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetByDevCenterAsyncCollectionResultOfT : AsyncPageable<DevCenterGalleryData>
+        internal partial class GetByDevCenterAsyncCollectionResultOfT : AsyncPageable<GalleryData>
         {
             private readonly Galleries _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDevCenterAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterGalleryData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<GalleryData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterGalleryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<GalleryData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     GalleryListResult result = GalleryListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterGalleryData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<GalleryData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

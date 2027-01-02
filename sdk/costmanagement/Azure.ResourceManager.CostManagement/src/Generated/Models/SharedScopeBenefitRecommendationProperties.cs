@@ -14,11 +14,6 @@ namespace Azure.ResourceManager.CostManagement.Models
     public partial class SharedScopeBenefitRecommendationProperties : BenefitRecommendationProperties
     {
         /// <summary> Initializes a new instance of <see cref="SharedScopeBenefitRecommendationProperties"/>. </summary>
-        public SharedScopeBenefitRecommendationProperties() : base(BenefitRecommendationScope.Shared)
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="SharedScopeBenefitRecommendationProperties"/>. </summary>
         /// <param name="firstConsumptionOn"> The first usage date used for looking back for computing the recommendations. </param>
         /// <param name="lastConsumptionOn"> The last usage date used for looking back for computing the recommendations. </param>
         /// <param name="lookBackPeriod"> The number of days of usage evaluated for computing the recommendations. </param>
@@ -33,7 +28,12 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="allRecommendationDetails"> The list of all benefit recommendations with the recommendation details. </param>
         /// <param name="scope"> Benefit scope. For example, Single or Shared. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SharedScopeBenefitRecommendationProperties(DateTimeOffset? firstConsumptionOn, DateTimeOffset? lastConsumptionOn, LookBackPeriod? lookBackPeriod, int? totalHours, RecommendationUsageDetails usage, string armSkuName, BenefitRecommendationPeriodTerm? term, BenefitRecommendationUsageGrain? commitmentGranularity, string currencyCode, decimal? costWithoutBenefit, AllSavingsBenefitDetails recommendationDetails, AllSavingsList allRecommendationDetails, BenefitRecommendationScope scope, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(firstConsumptionOn, lastConsumptionOn, lookBackPeriod, totalHours, usage, armSkuName, term, commitmentGranularity, currencyCode, costWithoutBenefit, recommendationDetails, allRecommendationDetails, scope, additionalBinaryDataProperties)
+        internal SharedScopeBenefitRecommendationProperties(DateTimeOffset? firstConsumptionOn, DateTimeOffset? lastConsumptionOn, LookBackPeriod? lookBackPeriod, int? totalHours, RecommendationUsageDetails usage, string armSkuName, BenefitRecommendationPeriodTerm? term, BenefitRecommendationUsageGrain? commitmentGranularity, string currencyCode, decimal? costWithoutBenefit, AllSavingsBenefitDetails recommendationDetails, AllSavingsList allRecommendationDetails, Scope scope, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(firstConsumptionOn, lastConsumptionOn, lookBackPeriod, totalHours, usage, armSkuName, term, commitmentGranularity, currencyCode, costWithoutBenefit, recommendationDetails, allRecommendationDetails, scope, additionalBinaryDataProperties)
+        {
+        }
+
+        /// <summary> Initializes a new instance of <see cref="SharedScopeBenefitRecommendationProperties"/>. </summary>
+        public SharedScopeBenefitRecommendationProperties()
         {
         }
     }

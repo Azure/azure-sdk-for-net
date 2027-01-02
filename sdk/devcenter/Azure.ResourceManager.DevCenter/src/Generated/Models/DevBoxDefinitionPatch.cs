@@ -7,33 +7,46 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
+using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Partial update of a Dev Box definition resource. </summary>
-    public partial class DevBoxDefinitionPatch : DevCenterTrackedResourceUpdate
+    public partial class DevBoxDefinitionPatch
     {
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
         /// <summary> Initializes a new instance of <see cref="DevBoxDefinitionPatch"/>. </summary>
         public DevBoxDefinitionPatch()
         {
+            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DevBoxDefinitionPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Properties of a Dev Box definition to be updated. </param>
-        internal DevBoxDefinitionPatch(IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevBoxDefinitionUpdateProperties properties) : base(tags, location, additionalBinaryDataProperties)
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal DevBoxDefinitionPatch(IDictionary<string, string> tags, string location, DevBoxDefinitionUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Tags = tags;
+            Location = location;
             Properties = properties;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Resource tags. </summary>
+        public IDictionary<string, string> Tags { get; }
+
+        /// <summary> The geo-location where the resource lives. </summary>
+        public string Location { get; set; }
 
         /// <summary> Properties of a Dev Box definition to be updated. </summary>
         internal DevBoxDefinitionUpdateProperties Properties { get; set; }
 
         /// <summary> Image reference information. </summary>
-        public DevCenterImageReference ImageReference
+        public ImageReference ImageReference
         {
             get
             {
@@ -84,7 +97,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Indicates whether Dev Boxes created with this definition are capable of hibernation. Not all images are capable of supporting hibernation. To find out more see https://aka.ms/devbox/hibernate. </summary>
-        public DevCenterHibernateSupport? HibernateSupport
+        public HibernateSupport? HibernateSupport
         {
             get
             {

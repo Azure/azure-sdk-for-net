@@ -23,12 +23,12 @@ namespace Azure.ResourceManager.CostManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="ForecastColumn"/>. </summary>
         /// <param name="name"> The name of column. </param>
-        /// <param name="forecastColumnType"> The type of column. </param>
+        /// <param name="type"> The type of column. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ForecastColumn(string name, string forecastColumnType, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ForecastColumn(string name, string @type, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
-            ForecastColumnType = forecastColumnType;
+            Type = @type;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -36,6 +36,6 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string Name { get; }
 
         /// <summary> The type of column. </summary>
-        public string ForecastColumnType { get; }
+        public string Type { get; }
     }
 }

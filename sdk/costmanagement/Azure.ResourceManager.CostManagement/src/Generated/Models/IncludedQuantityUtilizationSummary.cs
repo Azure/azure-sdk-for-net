@@ -16,11 +16,6 @@ namespace Azure.ResourceManager.CostManagement.Models
     public partial class IncludedQuantityUtilizationSummary : BenefitUtilizationSummary
     {
         /// <summary> Initializes a new instance of <see cref="IncludedQuantityUtilizationSummary"/>. </summary>
-        public IncludedQuantityUtilizationSummary() : base(BillingAccountBenefitKind.IncludedQuantity)
-        {
-        }
-
-        /// <summary> Initializes a new instance of <see cref="IncludedQuantityUtilizationSummary"/>. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -28,13 +23,18 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="kind"> Supported values: 'SavingsPlan'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="properties"> Included Quantity utilization summary properties. </param>
-        internal IncludedQuantityUtilizationSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountBenefitKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, IncludedQuantityUtilizationSummaryProperties properties) : base(id, name, resourceType, systemData, kind, additionalBinaryDataProperties)
+        internal IncludedQuantityUtilizationSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BenefitKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties, IncludedQuantityUtilizationSummaryProperties properties) : base(id, name, resourceType, systemData, kind, additionalBinaryDataProperties)
         {
             Properties = properties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="IncludedQuantityUtilizationSummary"/>. </summary>
+        public IncludedQuantityUtilizationSummary()
+        {
+        }
+
         /// <summary> Included Quantity utilization summary properties. </summary>
-        internal IncludedQuantityUtilizationSummaryProperties Properties { get; set; }
+        internal IncludedQuantityUtilizationSummaryProperties Properties { get; }
 
         /// <summary> ARM SKU name. For example, 'Compute_Savings_Plan' for savings plan. </summary>
         public string ArmSkuName
@@ -64,19 +64,11 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The benefit type. Supported values: 'SavingsPlan'. </summary>
-        public BillingAccountBenefitKind? BenefitType
+        public BenefitKind? BenefitType
         {
             get
             {
                 return Properties is null ? default : Properties.BenefitType;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new IncludedQuantityUtilizationSummaryProperties();
-                }
-                Properties.BenefitType = value;
             }
         }
 

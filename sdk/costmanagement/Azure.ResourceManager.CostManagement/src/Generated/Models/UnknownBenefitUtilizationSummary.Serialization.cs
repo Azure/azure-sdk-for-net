@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            BillingAccountBenefitKind kind = default;
+            BenefitKind kind = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("kind"u8))
                 {
-                    kind = new BillingAccountBenefitKind(prop.Value.GetString());
+                    kind = new BenefitKind(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

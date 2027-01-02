@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Provides remote connection information for a Dev Box. </summary>
     public partial class RemoteConnection
@@ -22,20 +22,20 @@ namespace Azure.Developer.DevCenter.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="RemoteConnection"/>. </summary>
-        /// <param name="webUri"> URL to open a browser based RDP session. </param>
-        /// <param name="rdpConnectionUri"> Link to open a Remote Desktop session. </param>
+        /// <param name="webUrl"> URL to open a browser based RDP session. </param>
+        /// <param name="rdpConnectionUrl"> Link to open a Remote Desktop session. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RemoteConnection(Uri webUri, Uri rdpConnectionUri, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RemoteConnection(Uri webUrl, Uri rdpConnectionUrl, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            WebUri = webUri;
-            RdpConnectionUri = rdpConnectionUri;
+            WebUrl = webUrl;
+            RdpConnectionUrl = rdpConnectionUrl;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> URL to open a browser based RDP session. </summary>
-        public Uri WebUri { get; }
+        public Uri WebUrl { get; }
 
         /// <summary> Link to open a Remote Desktop session. </summary>
-        public Uri RdpConnectionUri { get; }
+        public Uri RdpConnectionUrl { get; }
     }
 }

@@ -26,20 +26,20 @@ namespace Azure.ResourceManager.CostManagement.Models
         {
             Argument.AssertNotNull(dataset, nameof(dataset));
 
-            ExportType = exportType;
+            Type = exportType;
             Timeframe = timeframe;
             Dataset = dataset;
         }
 
         /// <summary> Initializes a new instance of <see cref="QueryDefinition"/>. </summary>
-        /// <param name="exportType"> The type of the query. </param>
+        /// <param name="type"> The type of the query. </param>
         /// <param name="timeframe"> The time frame for pulling data for the query. If custom, then a specific time period must be provided. </param>
         /// <param name="timePeriod"> Has time period for pulling data for the query. </param>
         /// <param name="dataset"> Has definition for data in this query. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryDefinition(ExportType exportType, TimeframeType timeframe, QueryTimePeriod timePeriod, QueryDataset dataset, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal QueryDefinition(ExportType @type, TimeframeType timeframe, QueryTimePeriod timePeriod, QueryDataset dataset, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ExportType = exportType;
+            Type = @type;
             Timeframe = timeframe;
             TimePeriod = timePeriod;
             Dataset = dataset;
@@ -47,7 +47,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The type of the query. </summary>
-        public ExportType ExportType { get; }
+        public ExportType Type { get; }
 
         /// <summary> The time frame for pulling data for the query. If custom, then a specific time period must be provided. </summary>
         public TimeframeType Timeframe { get; }

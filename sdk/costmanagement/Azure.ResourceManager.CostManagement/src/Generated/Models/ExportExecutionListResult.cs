@@ -12,7 +12,7 @@ using Azure.ResourceManager.CostManagement;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Result of listing the run history of an export. </summary>
-    internal partial class ExportExecutionListResult
+    public partial class ExportExecutionListResult
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;

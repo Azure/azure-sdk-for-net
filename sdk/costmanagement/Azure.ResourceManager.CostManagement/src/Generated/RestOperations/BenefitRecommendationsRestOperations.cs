@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetBenefitRecommendationsRequest(string billingScope, string filter, string @orderby, string expand, RequestContext context)
+        internal HttpMessage CreateGetAllRequest(string billingScope, string filter, string @orderby, string expand, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -76,7 +76,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextGetBenefitRecommendationsRequest(Uri nextPage, string billingScope, string filter, string @orderby, string expand, RequestContext context)
+        internal HttpMessage CreateNextGetAllRequest(Uri nextPage, string billingScope, string filter, string @orderby, string expand, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

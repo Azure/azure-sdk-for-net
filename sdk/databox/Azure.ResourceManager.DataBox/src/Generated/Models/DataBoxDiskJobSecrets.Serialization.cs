@@ -83,14 +83,14 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WriteStartArray();
                 foreach (DataBoxDiskSecret item in DiskSecrets)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DataBoxDiskSecret>(item, options);
                 }
                 writer.WriteEndArray();
             }
-            if (options.Format != "W" && Optional.IsDefined(Passkey))
+            if (options.Format != "W" && Optional.IsDefined(PassKey))
             {
                 writer.WritePropertyName("passKey"u8);
-                writer.WriteStringValue(Passkey);
+                writer.WriteStringValue(PassKey);
             }
             if (options.Format != "W" && Optional.IsDefined(IsPasskeyUserDefined))
             {
@@ -124,18 +124,18 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxOrderType jobSecretsType = default;
-            DataCenterAccessSecurityCode dataCenterAccessSecurityCode = default;
+            ClassDiscriminator jobSecretsType = default;
+            DcAccessSecurityCode dcAccessSecurityCode = default;
             ResponseError error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             IReadOnlyList<DataBoxDiskSecret> diskSecrets = default;
-            string passkey = default;
+            string passKey = default;
             bool? isPasskeyUserDefined = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("jobSecretsType"u8))
                 {
-                    jobSecretsType = prop.Value.GetString().ToDataBoxOrderType();
+                    jobSecretsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (prop.NameEquals("dcAccessSecurityCode"u8))
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAccessSecurityCode = DataCenterAccessSecurityCode.DeserializeDataCenterAccessSecurityCode(prop.Value, options);
+                    dcAccessSecurityCode = DcAccessSecurityCode.DeserializeDcAccessSecurityCode(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("error"u8))
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 }
                 if (prop.NameEquals("passKey"u8))
                 {
-                    passkey = prop.Value.GetString();
+                    passKey = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("isPasskeyUserDefined"u8))
@@ -191,11 +191,11 @@ namespace Azure.ResourceManager.DataBox.Models
             }
             return new DataBoxDiskJobSecrets(
                 jobSecretsType,
-                dataCenterAccessSecurityCode,
+                dcAccessSecurityCode,
                 error,
                 additionalBinaryDataProperties,
                 diskSecrets ?? new ChangeTrackingList<DataBoxDiskSecret>(),
-                passkey,
+                passKey,
                 isPasskeyUserDefined);
         }
     }

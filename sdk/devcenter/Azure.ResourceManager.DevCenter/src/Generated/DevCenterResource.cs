@@ -410,6 +410,86 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
+        /// <summary>
+        /// Lists images for a devcenter.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/images. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> DevCenters_ListByDevCenter. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-01-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="DevCenterResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="ImageData"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ImageData> GetByDevCenterAsync(int? top = default, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new Images.GetByDevCenterAsyncCollectionResultOfT(
+                _imagesRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Name,
+                top,
+                context,
+                "DevCenterResource.GetByDevCenter");
+        }
+
+        /// <summary>
+        /// Lists images for a devcenter.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevCenter/devcenters/{devCenterName}/images. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> DevCenters_ListByDevCenter. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2026-01-01-preview. </description>
+        /// </item>
+        /// <item>
+        /// <term> Resource. </term>
+        /// <description> <see cref="DevCenterResource"/>. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <returns> A collection of <see cref="ImageData"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ImageData> GetByDevCenter(int? top = default, CancellationToken cancellationToken = default)
+        {
+            RequestContext context = new RequestContext
+            {
+                CancellationToken = cancellationToken
+            };
+            return new Images.GetByDevCenterCollectionResultOfT(
+                _imagesRestClient,
+                Guid.Parse(Id.SubscriptionId),
+                Id.ResourceGroupName,
+                Id.Name,
+                top,
+                context,
+                "DevCenterResource.GetByDevCenter");
+        }
+
         /// <summary> Add a tag to the current resource. </summary>
         /// <param name="key"> The key for the tag. </param>
         /// <param name="value"> The value for the tag. </param>
@@ -682,11 +762,11 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        /// <summary> Gets a collection of DevCenterProjectPolicies in the <see cref="DevCenterResource"/>. </summary>
-        /// <returns> An object representing collection of DevCenterProjectPolicies and their operations over a DevCenterProjectPolicyResource. </returns>
-        public virtual DevCenterProjectPolicyCollection GetDevCenterProjectPolicies()
+        /// <summary> Gets a collection of ProjectPolicies in the <see cref="DevCenterResource"/>. </summary>
+        /// <returns> An object representing collection of ProjectPolicies and their operations over a ProjectPolicyResource. </returns>
+        public virtual ProjectPolicyCollection GetProjectPolicies()
         {
-            return GetCachedClient(client => new DevCenterProjectPolicyCollection(client, Id));
+            return GetCachedClient(client => new ProjectPolicyCollection(client, Id));
         }
 
         /// <summary> Gets a specific project policy. </summary>
@@ -695,11 +775,11 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="projectPolicyName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectPolicyName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DevCenterProjectPolicyResource>> GetDevCenterProjectPolicyAsync(string projectPolicyName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ProjectPolicyResource>> GetProjectPolicyAsync(string projectPolicyName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectPolicyName, nameof(projectPolicyName));
 
-            return await GetDevCenterProjectPolicies().GetAsync(projectPolicyName, cancellationToken).ConfigureAwait(false);
+            return await GetProjectPolicies().GetAsync(projectPolicyName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a specific project policy. </summary>
@@ -708,11 +788,11 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="projectPolicyName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="projectPolicyName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevCenterProjectPolicyResource> GetDevCenterProjectPolicy(string projectPolicyName, CancellationToken cancellationToken = default)
+        public virtual Response<ProjectPolicyResource> GetProjectPolicy(string projectPolicyName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(projectPolicyName, nameof(projectPolicyName));
 
-            return GetDevCenterProjectPolicies().Get(projectPolicyName, cancellationToken);
+            return GetProjectPolicies().Get(projectPolicyName, cancellationToken);
         }
 
         /// <summary> Gets a collection of AttachedNetworkConnections in the <see cref="DevCenterResource"/>. </summary>
@@ -781,11 +861,11 @@ namespace Azure.ResourceManager.DevCenter
             return GetDevCenterCatalogs().Get(catalogName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DevCenterGalleries in the <see cref="DevCenterResource"/>. </summary>
-        /// <returns> An object representing collection of DevCenterGalleries and their operations over a DevCenterGalleryResource. </returns>
-        public virtual DevCenterGalleryCollection GetDevCenterGalleries()
+        /// <summary> Gets a collection of Galleries in the <see cref="DevCenterResource"/>. </summary>
+        /// <returns> An object representing collection of Galleries and their operations over a GalleryResource. </returns>
+        public virtual GalleryCollection GetGalleries()
         {
-            return GetCachedClient(client => new DevCenterGalleryCollection(client, Id));
+            return GetCachedClient(client => new GalleryCollection(client, Id));
         }
 
         /// <summary> Gets a gallery. </summary>
@@ -794,11 +874,11 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="galleryName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="galleryName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DevCenterGalleryResource>> GetDevCenterGalleryAsync(string galleryName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<GalleryResource>> GetGalleryAsync(string galleryName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(galleryName, nameof(galleryName));
 
-            return await GetDevCenterGalleries().GetAsync(galleryName, cancellationToken).ConfigureAwait(false);
+            return await GetGalleries().GetAsync(galleryName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets a gallery. </summary>
@@ -807,31 +887,18 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="galleryName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="galleryName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevCenterGalleryResource> GetDevCenterGallery(string galleryName, CancellationToken cancellationToken = default)
+        public virtual Response<GalleryResource> GetGallery(string galleryName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(galleryName, nameof(galleryName));
 
-            return GetDevCenterGalleries().Get(galleryName, cancellationToken);
+            return GetGalleries().Get(galleryName, cancellationToken);
         }
 
-        /// <summary> Gets a collection of DevCenterEnvironmentTypes in the <see cref="DevCenterResource"/>. </summary>
-        /// <returns> An object representing collection of DevCenterEnvironmentTypes and their operations over a DevCenterEnvironmentTypeResource. </returns>
-        public virtual DevCenterEnvironmentTypeCollection GetDevCenterEnvironmentTypes()
+        /// <summary> Gets a collection of EnvironmentTypes in the <see cref="DevCenterResource"/>. </summary>
+        /// <returns> An object representing collection of EnvironmentTypes and their operations over a EnvironmentTypeResource. </returns>
+        public virtual EnvironmentTypeCollection GetEnvironmentTypes()
         {
-            return GetCachedClient(client => new DevCenterEnvironmentTypeCollection(client, Id));
-        }
-
-        /// <summary> Gets an environment type. </summary>
-        /// <param name="environmentTypeName"> The name of the environment type. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="environmentTypeName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="environmentTypeName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<DevCenterEnvironmentTypeResource>> GetDevCenterEnvironmentTypeAsync(string environmentTypeName, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(environmentTypeName, nameof(environmentTypeName));
-
-            return await GetDevCenterEnvironmentTypes().GetAsync(environmentTypeName, cancellationToken).ConfigureAwait(false);
+            return GetCachedClient(client => new EnvironmentTypeCollection(client, Id));
         }
 
         /// <summary> Gets an environment type. </summary>
@@ -840,11 +907,24 @@ namespace Azure.ResourceManager.DevCenter
         /// <exception cref="ArgumentNullException"> <paramref name="environmentTypeName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="environmentTypeName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DevCenterEnvironmentTypeResource> GetDevCenterEnvironmentType(string environmentTypeName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<EnvironmentTypeResource>> GetEnvironmentTypeAsync(string environmentTypeName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(environmentTypeName, nameof(environmentTypeName));
 
-            return GetDevCenterEnvironmentTypes().Get(environmentTypeName, cancellationToken);
+            return await GetEnvironmentTypes().GetAsync(environmentTypeName, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an environment type. </summary>
+        /// <param name="environmentTypeName"> The name of the environment type. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="environmentTypeName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="environmentTypeName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<EnvironmentTypeResource> GetEnvironmentType(string environmentTypeName, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(environmentTypeName, nameof(environmentTypeName));
+
+            return GetEnvironmentTypes().Get(environmentTypeName, cancellationToken);
         }
 
         /// <summary> Gets a collection of DevBoxDefinitions in the <see cref="DevCenterResource"/>. </summary>

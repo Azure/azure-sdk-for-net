@@ -21,7 +21,7 @@ namespace Azure.ResourceManager.CostManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="BenefitRecommendationProperties"/>. </summary>
         /// <param name="scope"> Benefit scope. For example, Single or Shared. </param>
-        private protected BenefitRecommendationProperties(BenefitRecommendationScope scope)
+        private protected BenefitRecommendationProperties(Scope scope)
         {
             Scope = scope;
         }
@@ -41,7 +41,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="allRecommendationDetails"> The list of all benefit recommendations with the recommendation details. </param>
         /// <param name="scope"> Benefit scope. For example, Single or Shared. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BenefitRecommendationProperties(DateTimeOffset? firstConsumptionOn, DateTimeOffset? lastConsumptionOn, LookBackPeriod? lookBackPeriod, int? totalHours, RecommendationUsageDetails usage, string armSkuName, BenefitRecommendationPeriodTerm? term, BenefitRecommendationUsageGrain? commitmentGranularity, string currencyCode, decimal? costWithoutBenefit, AllSavingsBenefitDetails recommendationDetails, AllSavingsList allRecommendationDetails, BenefitRecommendationScope scope, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BenefitRecommendationProperties(DateTimeOffset? firstConsumptionOn, DateTimeOffset? lastConsumptionOn, LookBackPeriod? lookBackPeriod, int? totalHours, RecommendationUsageDetails usage, string armSkuName, BenefitRecommendationPeriodTerm? term, BenefitRecommendationUsageGrain? commitmentGranularity, string currencyCode, decimal? costWithoutBenefit, AllSavingsBenefitDetails recommendationDetails, AllSavingsList allRecommendationDetails, Scope scope, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FirstConsumptionOn = firstConsumptionOn;
             LastConsumptionOn = lastConsumptionOn;
@@ -71,22 +71,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         public DateTimeOffset? LastConsumptionOn { get; }
 
         /// <summary> The number of days of usage evaluated for computing the recommendations. </summary>
-        public LookBackPeriod? LookBackPeriod { get; set; }
+        public LookBackPeriod? LookBackPeriod { get; }
 
         /// <summary> The total hours for which the cost is covered. Its equal to number of records in a property 'properties/usage/charges'. </summary>
         public int? TotalHours { get; }
 
         /// <summary> On-demand charges between firstConsumptionDate and lastConsumptionDate that were used for computing benefit recommendations. </summary>
-        public RecommendationUsageDetails Usage { get; set; }
+        public RecommendationUsageDetails Usage { get; }
 
         /// <summary> ARM SKU name. 'Compute_Savings_Plan' for SavingsPlan. </summary>
         public string ArmSkuName { get; }
 
         /// <summary> Term period of the benefit. For example, P1Y or P3Y. </summary>
-        public BenefitRecommendationPeriodTerm? Term { get; set; }
+        public BenefitRecommendationPeriodTerm? Term { get; }
 
         /// <summary> Grain of the proposed commitment amount. Supported values: 'Hourly'. </summary>
-        public BenefitRecommendationUsageGrain? CommitmentGranularity { get; set; }
+        public BenefitRecommendationUsageGrain? CommitmentGranularity { get; }
 
         /// <summary> An ISO 4217 currency code identifier for the costs and savings amounts. </summary>
         public string CurrencyCode { get; }
@@ -95,12 +95,12 @@ namespace Azure.ResourceManager.CostManagement.Models
         public decimal? CostWithoutBenefit { get; }
 
         /// <summary> The details of the proposed recommendation. </summary>
-        public AllSavingsBenefitDetails RecommendationDetails { get; set; }
+        public AllSavingsBenefitDetails RecommendationDetails { get; }
 
         /// <summary> The list of all benefit recommendations with the recommendation details. </summary>
         public AllSavingsList AllRecommendationDetails { get; }
 
         /// <summary> Benefit scope. For example, Single or Shared. </summary>
-        internal BenefitRecommendationScope Scope { get; set; }
+        internal Scope Scope { get; set; }
     }
 }

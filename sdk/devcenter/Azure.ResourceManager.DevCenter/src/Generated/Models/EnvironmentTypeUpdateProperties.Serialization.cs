@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an environment type. These properties can be updated after the resource has been created. </summary>
-    internal partial class EnvironmentTypeUpdateProperties : IJsonModel<EnvironmentTypeUpdateProperties>
+    public partial class EnvironmentTypeUpdateProperties : IJsonModel<EnvironmentTypeUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>

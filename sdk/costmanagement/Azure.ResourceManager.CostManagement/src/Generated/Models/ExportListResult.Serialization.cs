@@ -15,7 +15,7 @@ using Azure.ResourceManager.CostManagement;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Result of listing exports. It contains a list of available exports in the scope provided. </summary>
-    internal partial class ExportListResult : IJsonModel<ExportListResult>
+    public partial class ExportListResult : IJsonModel<ExportListResult>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (CostManagementExportData item in Value)
+                foreach (ExportData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -134,7 +134,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            IReadOnlyList<CostManagementExportData> value = default;
+            IReadOnlyList<ExportData> value = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -144,10 +144,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    List<CostManagementExportData> array = new List<CostManagementExportData>();
+                    List<ExportData> array = new List<ExportData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(CostManagementExportData.DeserializeCostManagementExportData(item, options));
+                        array.Add(ExportData.DeserializeExportData(item, options));
                     }
                     value = array;
                     continue;
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExportListResult(value ?? new ChangeTrackingList<CostManagementExportData>(), additionalBinaryDataProperties);
+            return new ExportListResult(value ?? new ChangeTrackingList<ExportData>(), additionalBinaryDataProperties);
         }
     }
 }

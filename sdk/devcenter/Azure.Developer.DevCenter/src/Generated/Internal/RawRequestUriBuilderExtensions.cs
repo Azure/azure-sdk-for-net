@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Azure.Core;
 
-namespace Azure.Developer.DevCenter
+namespace Azure.Developer._DevCenter
 {
     internal static partial class RawRequestUriBuilderExtensions
     {

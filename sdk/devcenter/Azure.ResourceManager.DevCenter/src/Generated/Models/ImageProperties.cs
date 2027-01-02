@@ -11,13 +11,13 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an image. </summary>
-    internal partial class ImageProperties
+    public partial class ImageProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="ImageProperties"/>. </summary>
-        public ImageProperties()
+        internal ImageProperties()
         {
         }
 
@@ -31,7 +31,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="hibernateSupport"> Indicates whether this image has hibernate enabled. Not all images are capable of supporting hibernation. To find out more see https://aka.ms/devbox/hibernate. </param>
         /// <param name="architecture"> The architecture type of the image. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageProperties(string description, string publisher, string offer, string sku, RecommendedMachineConfiguration recommendedMachineConfiguration, DevCenterProvisioningState? provisioningState, DevCenterHibernateSupport? hibernateSupport, DevCenterArchitectureType? architecture, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageProperties(string description, string publisher, string offer, string sku, RecommendedMachineConfiguration recommendedMachineConfiguration, ProvisioningState? provisioningState, HibernateSupport? hibernateSupport, ArchitectureType? architecture, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             Publisher = publisher;
@@ -60,12 +60,12 @@ namespace Azure.ResourceManager.DevCenter.Models
         public RecommendedMachineConfiguration RecommendedMachineConfiguration { get; }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Indicates whether this image has hibernate enabled. Not all images are capable of supporting hibernation. To find out more see https://aka.ms/devbox/hibernate. </summary>
-        public DevCenterHibernateSupport? HibernateSupport { get; }
+        public HibernateSupport? HibernateSupport { get; }
 
         /// <summary> The architecture type of the image. </summary>
-        public DevCenterArchitectureType? Architecture { get; }
+        public ArchitectureType? Architecture { get; }
     }
 }

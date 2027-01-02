@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Properties of an Environment Definition parameter. </summary>
     public partial class EnvironmentDefinitionParameter
@@ -19,15 +19,15 @@ namespace Azure.Developer.DevCenter.Models
 
         /// <summary> Initializes a new instance of <see cref="EnvironmentDefinitionParameter"/>. </summary>
         /// <param name="id"> Unique ID of the parameter. </param>
-        /// <param name="parameterType">
+        /// <param name="type">
         /// A string of one of the basic JSON types (number, integer, array, object,
         /// boolean, string).
         /// </param>
         /// <param name="required"> Whether or not this parameter is required. </param>
-        internal EnvironmentDefinitionParameter(string id, EnvironmentDefinitionParameterType parameterType, bool @required)
+        internal EnvironmentDefinitionParameter(string id, ParameterType @type, bool @required)
         {
             Id = id;
-            ParameterType = parameterType;
+            Type = @type;
             Required = @required;
             Allowed = new ChangeTrackingList<string>();
         }
@@ -36,8 +36,8 @@ namespace Azure.Developer.DevCenter.Models
         /// <param name="id"> Unique ID of the parameter. </param>
         /// <param name="name"> Display name of the parameter. </param>
         /// <param name="description"> Description of the parameter. </param>
-        /// <param name="defaultValue"> Default value of the parameter. </param>
-        /// <param name="parameterType">
+        /// <param name="default"> Default value of the parameter. </param>
+        /// <param name="type">
         /// A string of one of the basic JSON types (number, integer, array, object,
         /// boolean, string).
         /// </param>
@@ -48,13 +48,13 @@ namespace Azure.Developer.DevCenter.Models
         /// <param name="required"> Whether or not this parameter is required. </param>
         /// <param name="allowed"> An array of allowed values. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EnvironmentDefinitionParameter(string id, string name, string description, string defaultValue, EnvironmentDefinitionParameterType parameterType, bool? readOnly, bool @required, IReadOnlyList<string> allowed, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EnvironmentDefinitionParameter(string id, string name, string description, string @default, ParameterType @type, bool? readOnly, bool @required, IList<string> allowed, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Id = id;
             Name = name;
             Description = description;
-            DefaultValue = defaultValue;
-            ParameterType = parameterType;
+            Default = @default;
+            Type = @type;
             ReadOnly = readOnly;
             Required = @required;
             Allowed = allowed;
@@ -71,13 +71,13 @@ namespace Azure.Developer.DevCenter.Models
         public string Description { get; }
 
         /// <summary> Default value of the parameter. </summary>
-        public string DefaultValue { get; }
+        public string Default { get; }
 
         /// <summary>
         /// A string of one of the basic JSON types (number, integer, array, object,
         /// boolean, string).
         /// </summary>
-        public EnvironmentDefinitionParameterType ParameterType { get; }
+        public ParameterType Type { get; }
 
         /// <summary>
         /// Whether or not this parameter is read-only.  If true, default should have a
@@ -89,6 +89,6 @@ namespace Azure.Developer.DevCenter.Models
         public bool Required { get; }
 
         /// <summary> An array of allowed values. </summary>
-        public IReadOnlyList<string> Allowed { get; }
+        public IList<string> Allowed { get; }
     }
 }

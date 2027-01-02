@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Network properties. </summary>
-    internal partial class NetworkProperties : NetworkConnectionUpdateProperties, IJsonModel<NetworkProperties>
+    public partial class NetworkProperties : NetworkConnectionUpdateProperties, IJsonModel<NetworkProperties>
     {
         /// <summary> Initializes a new instance of <see cref="NetworkProperties"/> for deserialization. </summary>
         internal NetworkProperties()
@@ -125,25 +124,21 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            ResourceIdentifier subnetId = default;
+            string subnetId = default;
             string domainName = default;
             string organizationUnit = default;
             string domainUsername = default;
             string domainPassword = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterProvisioningState? provisioningState = default;
-            DevCenterHealthCheckStatus? healthCheckStatus = default;
+            ProvisioningState? provisioningState = default;
+            HealthCheckStatus? healthCheckStatus = default;
             string networkingResourceGroupName = default;
             DomainJoinType domainJoinType = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("subnetId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    subnetId = new ResourceIdentifier(prop.Value.GetString());
+                    subnetId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("domainName"u8))
@@ -172,7 +167,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("healthCheckStatus"u8))
@@ -181,7 +176,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    healthCheckStatus = new DevCenterHealthCheckStatus(prop.Value.GetString());
+                    healthCheckStatus = new HealthCheckStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkingResourceGroupName"u8))

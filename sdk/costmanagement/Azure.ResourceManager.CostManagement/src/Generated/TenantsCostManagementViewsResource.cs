@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.CostManagement
     {
         private readonly ClientDiagnostics _viewsClientDiagnostics;
         private readonly Views _viewsRestClient;
-        private readonly CostManagementViewData _data;
+        private readonly ViewData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.CostManagement/views";
 
@@ -38,7 +38,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> Initializes a new instance of <see cref="TenantsCostManagementViewsResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal TenantsCostManagementViewsResource(ArmClient client, CostManagementViewData data) : this(client, data.Id)
+        internal TenantsCostManagementViewsResource(ArmClient client, ViewData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -59,7 +59,7 @@ namespace Azure.ResourceManager.CostManagement
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual CostManagementViewData Data
+        public virtual ViewData Data
         {
             get
             {
@@ -123,7 +123,7 @@ namespace Azure.ResourceManager.CostManagement
                 };
                 HttpMessage message = _viewsRestClient.CreateGetRequest(Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -171,7 +171,7 @@ namespace Azure.ResourceManager.CostManagement
                 };
                 HttpMessage message = _viewsRestClient.CreateGetRequest(Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -312,7 +312,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="data"> Parameters supplied to the CreateOrUpdate View operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual async Task<ArmOperation<TenantsCostManagementViewsResource>> UpdateAsync(WaitUntil waitUntil, CostManagementViewData data, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<TenantsCostManagementViewsResource>> UpdateAsync(WaitUntil waitUntil, ViewData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -324,9 +324,9 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewsRestClient.CreateCreateOrUpdateRequest(Id.Name, CostManagementViewData.ToRequestContent(data), context);
+                HttpMessage message = _viewsRestClient.CreateCreateOrUpdateRequest(Id.Name, ViewData.ToRequestContent(data), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 CostManagementArmOperation<TenantsCostManagementViewsResource> operation = new CostManagementArmOperation<TenantsCostManagementViewsResource>(Response.FromValue(new TenantsCostManagementViewsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);
@@ -368,7 +368,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="data"> Parameters supplied to the CreateOrUpdate View operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="data"/> is null. </exception>
-        public virtual ArmOperation<TenantsCostManagementViewsResource> Update(WaitUntil waitUntil, CostManagementViewData data, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<TenantsCostManagementViewsResource> Update(WaitUntil waitUntil, ViewData data, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(data, nameof(data));
 
@@ -380,9 +380,9 @@ namespace Azure.ResourceManager.CostManagement
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _viewsRestClient.CreateCreateOrUpdateRequest(Id.Name, CostManagementViewData.ToRequestContent(data), context);
+                HttpMessage message = _viewsRestClient.CreateCreateOrUpdateRequest(Id.Name, ViewData.ToRequestContent(data), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CostManagementViewData> response = Response.FromValue(CostManagementViewData.FromResponse(result), result);
+                Response<ViewData> response = Response.FromValue(ViewData.FromResponse(result), result);
                 RequestUriBuilder uri = message.Request.Uri;
                 RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Put, uri.ToUri(), uri.ToString(), "None", null, OperationFinalStateVia.OriginalUri.ToString());
                 CostManagementArmOperation<TenantsCostManagementViewsResource> operation = new CostManagementArmOperation<TenantsCostManagementViewsResource>(Response.FromValue(new TenantsCostManagementViewsResource(Client, response.Value), response.GetRawResponse()), rehydrationToken);

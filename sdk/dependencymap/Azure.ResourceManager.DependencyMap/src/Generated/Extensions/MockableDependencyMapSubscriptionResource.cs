@@ -55,14 +55,14 @@ namespace Azure.ResourceManager.DependencyMap.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DependencyMapResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DependencyMapResource> GetDependencyMapsAsync(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="MapsResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<MapsResource> GetMapsResourcesAsync(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DependencyMapData, DependencyMapResource>(new Maps.GetBySubscriptionAsyncCollectionResultOfT(MapsRestClient, Id.SubscriptionId, context, "MockableDependencyMapSubscriptionResource.GetDependencyMaps"), data => new DependencyMapResource(Client, data));
+            return new AsyncPageableWrapper<MapsResourceData, MapsResource>(new Maps.GetBySubscriptionAsyncCollectionResultOfT(MapsRestClient, Id.SubscriptionId, context, "MockableDependencyMapSubscriptionResource.GetMapsResources"), data => new MapsResource(Client, data));
         }
 
         /// <summary>
@@ -83,14 +83,14 @@ namespace Azure.ResourceManager.DependencyMap.Mocking
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DependencyMapResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DependencyMapResource> GetDependencyMaps(CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="MapsResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<MapsResource> GetMapsResources(CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DependencyMapData, DependencyMapResource>(new Maps.GetBySubscriptionCollectionResultOfT(MapsRestClient, Id.SubscriptionId, context, "MockableDependencyMapSubscriptionResource.GetDependencyMaps"), data => new DependencyMapResource(Client, data));
+            return new PageableWrapper<MapsResourceData, MapsResource>(new Maps.GetBySubscriptionCollectionResultOfT(MapsRestClient, Id.SubscriptionId, context, "MockableDependencyMapSubscriptionResource.GetMapsResources"), data => new MapsResource(Client, data));
         }
     }
 }

@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using Azure.Core;
 
-namespace Azure.Developer.DevCenter
+namespace Azure.Developer._DevCenter
 {
     internal static partial class BinaryContentHelper
     {

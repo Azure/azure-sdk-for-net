@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> The type of action which will take place on a Dev Box. </summary>
     public readonly partial struct DevBoxActionType : IEquatable<DevBoxActionType>

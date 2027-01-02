@@ -79,10 +79,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WritePropertyName("sku"u8);
                 writer.WriteObjectValue(Sku, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(IsEnabled))
+            if (options.Format != "W" && Optional.IsDefined(Enabled))
             {
                 writer.WritePropertyName("enabled"u8);
-                writer.WriteBooleanValue(IsEnabled.Value);
+                writer.WriteBooleanValue(Enabled.Value);
             }
             if (options.Format != "W" && Optional.IsDefined(Properties))
             {
@@ -132,7 +132,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 return null;
             }
             DataBoxSku sku = default;
-            bool? isEnabled = default;
+            bool? enabled = default;
             SkuProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -152,7 +152,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    isEnabled = prop.Value.GetBoolean();
+                    enabled = prop.Value.GetBoolean();
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))
@@ -169,7 +169,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DataBoxSkuInformation(sku, isEnabled, properties, additionalBinaryDataProperties);
+            return new DataBoxSkuInformation(sku, enabled, properties, additionalBinaryDataProperties);
         }
     }
 }

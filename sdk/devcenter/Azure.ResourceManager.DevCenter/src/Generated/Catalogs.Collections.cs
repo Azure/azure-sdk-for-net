@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
 {
     internal partial class Catalogs
     {
-        internal partial class GetByDevCenterCollectionResultOfT : Pageable<DevCenterCatalogData>
+        internal partial class GetByDevCenterCollectionResultOfT : Pageable<CatalogData>
         {
             private readonly Catalogs _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDevCenterCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<CatalogData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -62,9 +62,9 @@ namespace Azure.ResourceManager.DevCenter
                     {
                         yield break;
                     }
-                    DevCenterCatalogListResult result = DevCenterCatalogListResult.FromResponse(response);
+                    CatalogListResult result = CatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterCatalogData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CatalogData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetByDevCenterAsyncCollectionResultOfT : AsyncPageable<DevCenterCatalogData>
+        internal partial class GetByDevCenterAsyncCollectionResultOfT : AsyncPageable<CatalogData>
         {
             private readonly Catalogs _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDevCenterAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterCatalogData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<CatalogData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterCatalogData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<CatalogData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -143,9 +143,9 @@ namespace Azure.ResourceManager.DevCenter
                     {
                         yield break;
                     }
-                    DevCenterCatalogListResult result = DevCenterCatalogListResult.FromResponse(response);
+                    CatalogListResult result = CatalogListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterCatalogData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<CatalogData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

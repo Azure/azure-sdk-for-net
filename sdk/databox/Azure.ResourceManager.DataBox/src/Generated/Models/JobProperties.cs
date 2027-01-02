@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
@@ -19,7 +18,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Initializes a new instance of <see cref="JobProperties"/>. </summary>
         /// <param name="transferType"> Type of the data transfer. </param>
-        public JobProperties(DataBoxJobTransferType transferType)
+        public JobProperties(TransferType transferType)
         {
             TransferType = transferType;
         }
@@ -41,9 +40,9 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <param name="deliveryType"> Delivery type of Job. </param>
         /// <param name="deliveryInfo"> Delivery Info of Job. </param>
         /// <param name="isCancellableWithoutFee"> Flag to indicate cancellation of scheduled job. </param>
-        /// <param name="areAllDevicesLost"> Flag to indicate if all devices associated with the job are lost. </param>
+        /// <param name="allDevicesLost"> Flag to indicate if all devices associated with the job are lost. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal JobProperties(DataBoxJobTransferType transferType, bool? isCancellable, bool? isDeletable, bool? isShippingAddressEditable, ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate, ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate, bool? isPrepareToShipEnabled, DataBoxStageName? status, DataBoxStageName? delayedStage, DateTimeOffset? startsOn, ResponseError error, DataBoxBasicJobDetails details, string cancellationReason, JobDeliveryType? deliveryType, JobDeliveryInfo deliveryInfo, bool? isCancellableWithoutFee, bool? areAllDevicesLost, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal JobProperties(TransferType transferType, bool? isCancellable, bool? isDeletable, bool? isShippingAddressEditable, ReverseShippingDetailsEditStatus? reverseShippingDetailsUpdate, ReverseTransportPreferenceEditStatus? reverseTransportPreferenceUpdate, bool? isPrepareToShipEnabled, StageName? status, StageName? delayedStage, DateTimeOffset? startsOn, CloudError error, JobDetails details, string cancellationReason, JobDeliveryType? deliveryType, JobDeliveryInfo deliveryInfo, bool? isCancellableWithoutFee, bool? allDevicesLost, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             TransferType = transferType;
             IsCancellable = isCancellable;
@@ -61,12 +60,12 @@ namespace Azure.ResourceManager.DataBox.Models
             DeliveryType = deliveryType;
             DeliveryInfo = deliveryInfo;
             IsCancellableWithoutFee = isCancellableWithoutFee;
-            AreAllDevicesLost = areAllDevicesLost;
+            AllDevicesLost = allDevicesLost;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Type of the data transfer. </summary>
-        public DataBoxJobTransferType TransferType { get; set; }
+        public TransferType TransferType { get; set; }
 
         /// <summary> Describes whether the job is cancellable or not. </summary>
         public bool? IsCancellable { get; }
@@ -87,19 +86,19 @@ namespace Azure.ResourceManager.DataBox.Models
         public bool? IsPrepareToShipEnabled { get; }
 
         /// <summary> Name of the stage which is in progress. </summary>
-        public DataBoxStageName? Status { get; }
+        public StageName? Status { get; }
 
         /// <summary> Name of the stage where delay might be present. </summary>
-        public DataBoxStageName? DelayedStage { get; }
+        public StageName? DelayedStage { get; }
 
         /// <summary> Time at which the job was started in UTC ISO 8601 format. </summary>
         public DateTimeOffset? StartsOn { get; }
 
         /// <summary> Top level error for the job. </summary>
-        public ResponseError Error { get; }
+        public CloudError Error { get; }
 
         /// <summary> Details of a job run. This field will only be sent for expand details filter. </summary>
-        public DataBoxBasicJobDetails Details { get; set; }
+        public JobDetails Details { get; set; }
 
         /// <summary> Reason for cancellation. </summary>
         public string CancellationReason { get; }
@@ -114,7 +113,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public bool? IsCancellableWithoutFee { get; }
 
         /// <summary> Flag to indicate if all devices associated with the job are lost. </summary>
-        public bool? AreAllDevicesLost { get; }
+        public bool? AllDevicesLost { get; }
 
         /// <summary> Scheduled date time. </summary>
         public DateTimeOffset? DeliveryInfoScheduledOn

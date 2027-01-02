@@ -19,50 +19,14 @@ namespace Azure.ResourceManager.CostManagement.Models
     /// <summary> A factory class for creating instances of the models for mocking. </summary>
     public static partial class ArmCostManagementModelFactory
     {
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="expiryOn"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
-        /// <param name="validTill"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
-        /// <param name="downloadUri"> The URL to download the generated report. </param>
-        /// <param name="statusValue"> The status of the long running operation. </param>
-        /// <param name="startTime"> The startTime of the operation. </param>
-        /// <param name="endTime"> The endTime of the operation. </param>
-        /// <param name="error"> The details of the error. </param>
-        /// <returns> A new <see cref="CostManagement.GenerateDetailedCostReportOperationStatusesData"/> instance for mocking. </returns>
-        public static GenerateDetailedCostReportOperationStatusesData GenerateDetailedCostReportOperationStatusesData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? expiryOn = default, DateTimeOffset? validTill = default, Uri downloadUri = default, ReportOperationStatusType? statusValue = default, string startTime = default, string endTime = default, ExportRunErrorDetails error = default)
-        {
-            return new GenerateDetailedCostReportOperationStatusesData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                expiryOn is null && validTill is null && downloadUri is null ? default : new DownloadURL(expiryOn, validTill, downloadUri, default),
-                statusValue is null ? default : new ReportOperationStatus(statusValue, default),
-                startTime,
-                endTime,
-                error,
-                default);
-        }
-
-        /// <summary> The URL to download the generated report. </summary>
-        /// <param name="expiryOn"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
-        /// <param name="validTill"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
-        /// <param name="downloadUri"> The URL to download the generated report. </param>
-        /// <returns> A new <see cref="Models.DownloadURL"/> instance for mocking. </returns>
-        public static DownloadURL DownloadURL(DateTimeOffset? expiryOn = default, DateTimeOffset? validTill = default, Uri downloadUri = default)
-        {
-            return new DownloadURL(expiryOn, validTill, downloadUri, default);
-        }
 
         /// <summary> The details of the error. </summary>
         /// <param name="code"> Error code. </param>
         /// <param name="message"> Error message indicating why the operation failed. </param>
-        /// <returns> A new <see cref="Models.ExportRunErrorDetails"/> instance for mocking. </returns>
-        public static ExportRunErrorDetails ExportRunErrorDetails(string code = default, string message = default)
+        /// <returns> A new <see cref="Models.ErrorDetails"/> instance for mocking. </returns>
+        public static ErrorDetails ErrorDetails(string code = default, string message = default)
         {
-            return new ExportRunErrorDetails(code, message, default);
+            return new ErrorDetails(code, message, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -110,9 +74,9 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// The forecasted cost which is being tracked for a budget.
         /// Supported for CategoryType(s): Cost.
         /// </param>
-        /// <param name="etag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
         /// <returns> A new <see cref="CostManagement.BudgetData"/> instance for mocking. </returns>
-        public static BudgetData BudgetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CategoryType? category = default, float? amount = default, TimeGrainType? timeGrain = default, BudgetTimePeriod timePeriod = default, BudgetFilter filter = default, CurrentSpend currentSpend = default, IDictionary<string, BudgetNotification> notifications = default, ForecastSpend forecastSpend = default, ETag? etag = default)
+        public static BudgetData BudgetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CategoryType? category = default, float? amount = default, TimeGrainType? timeGrain = default, BudgetTimePeriod timePeriod = default, BudgetFilter filter = default, CurrentSpend currentSpend = default, IDictionary<string, Notification> notifications = default, ForecastSpend forecastSpend = default, ETag? eTag = default)
         {
             return new BudgetData(
                 id,
@@ -126,10 +90,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     timePeriod,
                     filter,
                     currentSpend,
-                    notifications ?? new ChangeTrackingDictionary<string, BudgetNotification>(),
+                    notifications ?? new ChangeTrackingDictionary<string, Notification>(),
                     forecastSpend,
                     default),
-                etag,
+                eTag,
                 default);
         }
 
@@ -270,14 +234,14 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// Language in which the recipient will receive the notification,
         /// Supported for CategoryType(s): Cost, ReservationUtilization.
         /// </param>
-        /// <returns> A new <see cref="Models.BudgetNotification"/> instance for mocking. </returns>
-        public static BudgetNotification BudgetNotification(bool enabled = default, BudgetNotificationOperatorType @operator = default, float threshold = default, Frequency? frequency = default, IEnumerable<string> contactEmails = default, IEnumerable<string> contactRoles = default, IEnumerable<string> contactGroups = default, ThresholdType? thresholdType = default, CultureCode? locale = default)
+        /// <returns> A new <see cref="Models.Notification"/> instance for mocking. </returns>
+        public static Notification Notification(bool enabled = default, BudgetNotificationOperatorType @operator = default, float threshold = default, Frequency? frequency = default, IEnumerable<string> contactEmails = default, IEnumerable<string> contactRoles = default, IEnumerable<string> contactGroups = default, ThresholdType? thresholdType = default, CultureCode? locale = default)
         {
             contactEmails ??= new ChangeTrackingList<string>();
             contactRoles ??= new ChangeTrackingList<string>();
             contactGroups ??= new ChangeTrackingList<string>();
 
-            return new BudgetNotification(
+            return new Notification(
                 enabled,
                 @operator,
                 threshold,
@@ -319,11 +283,11 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="schedule"> Has schedule information for the export. </param>
         /// <param name="identity"> The managed identity associated with Export. </param>
         /// <param name="location"> The location of the Export's managed identity. Only required when utilizing managed identity. </param>
-        /// <param name="etag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
-        /// <returns> A new <see cref="CostManagement.CostManagementExportData"/> instance for mocking. </returns>
-        public static CostManagementExportData CostManagementExportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExportFormatType? format = default, ExportDefinition definition = default, bool? partitionData = default, DataOverwriteBehaviorType? dataOverwriteBehavior = default, CompressionModeType? compressionMode = default, string exportDescription = default, DateTimeOffset? nextRunTimeEstimate = default, ExportSuspensionContext systemSuspensionContext = default, ExportDeliveryDestination deliveryInfoDestination = default, IEnumerable<ExportRun> runHistoryValue = default, ExportSchedule schedule = default, ManagedServiceIdentity identity = default, string location = default, ETag? etag = default)
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <returns> A new <see cref="CostManagement.ExportData"/> instance for mocking. </returns>
+        public static ExportData ExportData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExportFormatType? format = default, ExportDefinition definition = default, bool? partitionData = default, DataOverwriteBehaviorType? dataOverwriteBehavior = default, CompressionModeType? compressionMode = default, string exportDescription = default, DateTimeOffset? nextRunTimeEstimate = default, ExportSuspensionContext systemSuspensionContext = default, ExportDeliveryDestination deliveryInfoDestination = default, IEnumerable<ExportRun> runHistoryValue = default, ExportSchedule schedule = default, SystemAssignedServiceIdentity identity = default, string location = default, ETag? eTag = default)
         {
-            return new CostManagementExportData(
+            return new ExportData(
                 id,
                 name,
                 resourceType,
@@ -343,7 +307,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     schedule),
                 identity,
                 location,
-                etag,
+                eTag,
                 default);
         }
 
@@ -451,14 +415,14 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The definition of an export. </summary>
-        /// <param name="exportType"> The type of the export. Note that 'Usage' is equivalent to 'ActualCost' and is applicable to exports that do not yet provide data for charges or amortization for service reservations. </param>
+        /// <param name="type"> The type of the export. Note that 'Usage' is equivalent to 'ActualCost' and is applicable to exports that do not yet provide data for charges or amortization for service reservations. </param>
         /// <param name="timeframe"> The time frame for pulling data for the export. If custom, then a specific time period must be provided. </param>
         /// <param name="timePeriod"> Has time period for pulling data for the export. </param>
         /// <param name="dataSet"> The definition for data in the export. </param>
         /// <returns> A new <see cref="Models.ExportDefinition"/> instance for mocking. </returns>
-        public static ExportDefinition ExportDefinition(ExportType exportType = default, TimeframeType timeframe = default, ExportTimePeriod timePeriod = default, ExportDataset dataSet = default)
+        public static ExportDefinition ExportDefinition(ExportType @type = default, TimeframeType timeframe = default, ExportTimePeriod timePeriod = default, ExportDataset dataSet = default)
         {
-            return new ExportDefinition(exportType, timeframe, timePeriod, dataSet, default);
+            return new ExportDefinition(@type, timeframe, timePeriod, dataSet, default);
         }
 
         /// <summary> The date range for data in the export. This should only be specified with timeFrame set to 'Custom'. The maximum date range is 1 calendar month. </summary>
@@ -470,14 +434,26 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new ExportTimePeriod(@from, to, default);
         }
 
+        /// <summary> The definition for data in the export. </summary>
         /// <param name="granularity"> The granularity of rows in the export. Currently 'Daily' is supported for most cases. </param>
+        /// <param name="configuration"> The export dataset configuration. </param>
+        /// <returns> A new <see cref="Models.ExportDataset"/> instance for mocking. </returns>
+        public static ExportDataset ExportDataset(GranularityType? granularity = default, ExportDatasetConfiguration configuration = default)
+        {
+            return new ExportDataset(granularity, configuration, default);
+        }
+
+        /// <summary> This is on path to deprecation and will not be supported going forward. </summary>
         /// <param name="columns"> Array of column names to be included in the export. If not provided then the export will include all available columns. The available columns can vary by customer channel (see examples). </param>
         /// <param name="dataVersion"> The data version for the selected for the export. If not provided then the export will default to latest data version. </param>
         /// <param name="filters"> Filters associated with the data sets. </param>
-        /// <returns> A new <see cref="Models.ExportDataset"/> instance for mocking. </returns>
-        public static ExportDataset ExportDataset(GranularityType? granularity = default, IEnumerable<string> columns = default, string dataVersion = default, IEnumerable<FilterItems> filters = default)
+        /// <returns> A new <see cref="Models.ExportDatasetConfiguration"/> instance for mocking. </returns>
+        public static ExportDatasetConfiguration ExportDatasetConfiguration(IEnumerable<string> columns = default, string dataVersion = default, IEnumerable<FilterItems> filters = default)
         {
-            return new ExportDataset(granularity, columns is null && dataVersion is null && filters is null ? default : new ExportDatasetConfiguration((columns ?? new ChangeTrackingList<string>()).ToList(), dataVersion, (filters ?? new ChangeTrackingList<FilterItems>()).ToList(), default), default);
+            columns ??= new ChangeTrackingList<string>();
+            filters ??= new ChangeTrackingList<FilterItems>();
+
+            return new ExportDatasetConfiguration((columns ?? new ChangeTrackingList<string>()).ToList(), dataVersion, (filters ?? new ChangeTrackingList<FilterItems>()).ToList(), default);
         }
 
         /// <summary> Will contain the filter name and value to operate on. This is currently only supported for Export Definition type of ReservationRecommendations. </summary>
@@ -489,10 +465,20 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new FilterItems(name, value, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> Result of listing the run history of an export. </summary>
+        /// <param name="value"> A list of export runs. </param>
+        /// <returns> A new <see cref="Models.ExportExecutionListResult"/> instance for mocking. </returns>
+        public static ExportExecutionListResult ExportExecutionListResult(IEnumerable<ExportRun> value = default)
+        {
+            value ??= new ChangeTrackingList<ExportRun>();
+
+            return new ExportExecutionListResult((value ?? new ChangeTrackingList<ExportRun>()).ToList(), default);
+        }
+
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
         /// <param name="executionType"> The type of the export run. </param>
         /// <param name="status"> The last known status of the export run. </param>
         /// <param name="submittedBy"> The identifier for the entity that triggered the export. For on-demand runs it is the user email. For scheduled runs it is 'System'. </param>
@@ -505,15 +491,15 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="manifestFile"> The manifest file location(URI location) for the exported files. </param>
         /// <param name="runSettings"> The export settings that were in effect for this run. </param>
         /// <param name="error"> The details of any error. </param>
-        /// <param name="etag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
         /// <returns> A new <see cref="Models.ExportRun"/> instance for mocking. </returns>
-        public static ExportRun ExportRun(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, ExportRunExecutionType? executionType = default, ExportRunExecutionStatus? status = default, string submittedBy = default, DateTimeOffset? submittedOn = default, DateTimeOffset? processingStartOn = default, DateTimeOffset? processingEndOn = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string fileName = default, string manifestFile = default, CommonExportProperties runSettings = default, ExportRunErrorDetails error = default, ETag? etag = default)
+        public static ExportRun ExportRun(string id = default, string name = default, string @type = default, string eTag = default, ExecutionType? executionType = default, ExecutionStatus? status = default, string submittedBy = default, DateTimeOffset? submittedOn = default, DateTimeOffset? processingStartOn = default, DateTimeOffset? processingEndOn = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string fileName = default, string manifestFile = default, CommonExportProperties runSettings = default, ErrorDetails error = default)
         {
             return new ExportRun(
                 id,
                 name,
-                resourceType,
-                systemData,
+                @type,
+                eTag,
+                default,
                 executionType is null && status is null && submittedBy is null && submittedOn is null && processingStartOn is null && processingEndOn is null && startOn is null && endOn is null && fileName is null && manifestFile is null && runSettings is null && error is null ? default : new ExportRunProperties(
                     executionType,
                     status,
@@ -527,9 +513,18 @@ namespace Azure.ResourceManager.CostManagement.Models
                     manifestFile,
                     runSettings,
                     error,
-                    default),
-                etag,
-                default);
+                    default));
+        }
+
+        /// <summary> The Resource model definition. </summary>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <returns> A new <see cref="Models.CostManagementProxyResource"/> instance for mocking. </returns>
+        public static CostManagementProxyResource CostManagementProxyResource(string id = default, string name = default, string @type = default, string eTag = default)
+        {
+            return new CostManagementProxyResource(id, name, @type, eTag, default);
         }
 
         /// <summary> The properties of the export run. This is not populated currently. </summary>
@@ -540,6 +535,26 @@ namespace Azure.ResourceManager.CostManagement.Models
         public static ExportSuspensionContext ExportSuspensionContext(string suspensionCode = default, string suspensionReason = default, DateTimeOffset? suspensionOn = default)
         {
             return new ExportSuspensionContext(suspensionCode, suspensionReason, suspensionOn, default);
+        }
+
+        /// <summary> Managed service identity (either system assigned, or none). </summary>
+        /// <param name="principalId"> The service principal ID of the system assigned identity. This property will only be provided for a system assigned identity. </param>
+        /// <param name="tenantId"> The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity. </param>
+        /// <param name="type"> The type of managed identity assigned to this resource. </param>
+        /// <returns> A new <see cref="Models.SystemAssignedServiceIdentity"/> instance for mocking. </returns>
+        public static SystemAssignedServiceIdentity SystemAssignedServiceIdentity(Guid? principalId = default, Guid? tenantId = default, SystemAssignedServiceIdentityType @type = default)
+        {
+            return new SystemAssignedServiceIdentity(principalId, tenantId, @type, default);
+        }
+
+        /// <summary> Result of listing exports. It contains a list of available exports in the scope provided. </summary>
+        /// <param name="value"> The list of exports. </param>
+        /// <returns> A new <see cref="Models.ExportListResult"/> instance for mocking. </returns>
+        public static ExportListResult ExportListResult(IEnumerable<ExportData> value = default)
+        {
+            value ??= new ChangeTrackingList<ExportData>();
+
+            return new ExportListResult((value ?? new ChangeTrackingList<ExportData>()).ToList(), default);
         }
 
         /// <summary> The export run request. </summary>
@@ -569,6 +584,43 @@ namespace Azure.ResourceManager.CostManagement.Models
                 default);
         }
 
+        /// <summary> The URL to download the generated report. </summary>
+        /// <param name="expiryOn"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
+        /// <param name="validTill"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
+        /// <param name="downloadUri"> The URL to download the generated report. </param>
+        /// <returns> A new <see cref="Models.DownloadURL"/> instance for mocking. </returns>
+        public static DownloadURL DownloadURL(DateTimeOffset? expiryOn = default, DateTimeOffset? validTill = default, Uri downloadUri = default)
+        {
+            return new DownloadURL(expiryOn, validTill, downloadUri, default);
+        }
+
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="expiryOn"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
+        /// <param name="validTill"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
+        /// <param name="downloadUri"> The URL to download the generated report. </param>
+        /// <param name="statusValue"> The status of the long running operation. </param>
+        /// <param name="startTime"> The startTime of the operation. </param>
+        /// <param name="endTime"> The endTime of the operation. </param>
+        /// <param name="error"> The details of the error. </param>
+        /// <returns> A new <see cref="CostManagement.GenerateDetailedCostReportOperationStatusesData"/> instance for mocking. </returns>
+        public static GenerateDetailedCostReportOperationStatusesData GenerateDetailedCostReportOperationStatusesData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DateTimeOffset? expiryOn = default, DateTimeOffset? validTill = default, Uri downloadUri = default, ReportOperationStatusType? statusValue = default, string startTime = default, string endTime = default, ExportRunErrorDetails error = default)
+        {
+            return new GenerateDetailedCostReportOperationStatusesData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                expiryOn is null && validTill is null && downloadUri is null ? default : new DownloadURL(expiryOn, validTill, downloadUri, default),
+                default,
+                startTime,
+                endTime,
+                error,
+                default);
+        }
+
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
@@ -584,30 +636,30 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="metric"> Metric to use when displaying costs. </param>
         /// <param name="kpis"> List of KPIs to show in Cost Analysis UI. </param>
         /// <param name="pivots"> Configuration of 3 sub-views in the Cost Analysis UI. </param>
-        /// <param name="typePropertiesQueryType"> The type of the report. Usage represents actual usage, forecast represents forecasted data and UsageAndForecast represents both usage and forecasted data. Actual usage and forecasted data can be differentiated based on dates. </param>
+        /// <param name="type"> The type of the report. Usage represents actual usage, forecast represents forecasted data and UsageAndForecast represents both usage and forecasted data. Actual usage and forecasted data can be differentiated based on dates. </param>
         /// <param name="timeframe"> The time frame for pulling data for the report. If custom, then a specific time period must be provided. </param>
         /// <param name="timePeriod"> Has time period for pulling data for the report. </param>
         /// <param name="dataSet"> Has definition for data in this report config. </param>
         /// <param name="includeMonetaryCommitment"> If true, report includes monetary commitment. </param>
-        /// <param name="etag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
-        /// <returns> A new <see cref="CostManagement.CostManagementViewData"/> instance for mocking. </returns>
-        public static CostManagementViewData CostManagementViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, ResourceIdentifier scope = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string dateRange = default, string currency = default, ViewChartType? chart = default, AccumulatedType? accumulated = default, ViewMetricType? metric = default, IEnumerable<ViewKpiProperties> kpis = default, IEnumerable<ViewPivotProperties> pivots = default, ViewReportType? typePropertiesQueryType = default, ReportTimeframeType? timeframe = default, ReportConfigTimePeriod timePeriod = default, ReportConfigDataset dataSet = default, bool? includeMonetaryCommitment = default, ETag? etag = default)
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <returns> A new <see cref="CostManagement.ViewData"/> instance for mocking. </returns>
+        public static ViewData ViewData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, string scope = default, DateTimeOffset? createdOn = default, DateTimeOffset? modifiedOn = default, string dateRange = default, string currency = default, ChartType? chart = default, AccumulatedType? accumulated = default, MetricType? metric = default, IEnumerable<KpiProperties> kpis = default, IEnumerable<PivotProperties> pivots = default, ReportType? @type = default, ReportTimeframeType? timeframe = default, ReportConfigTimePeriod timePeriod = default, ReportConfigDataset dataSet = default, bool? includeMonetaryCommitment = default, ETag? eTag = default)
         {
-            return new CostManagementViewData(
+            return new ViewData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                displayName is null && scope is null && createdOn is null && modifiedOn is null && dateRange is null && currency is null && typePropertiesQueryType is null && timeframe is null && timePeriod is null && dataSet is null && includeMonetaryCommitment is null && chart is null && accumulated is null && metric is null && kpis is null && pivots is null ? default : new ViewProperties(
+                displayName is null && scope is null && createdOn is null && modifiedOn is null && dateRange is null && currency is null && @type is null && timeframe is null && timePeriod is null && dataSet is null && includeMonetaryCommitment is null && chart is null && accumulated is null && metric is null && kpis is null && pivots is null ? default : new ViewProperties(
                     displayName,
                     scope,
                     createdOn,
                     modifiedOn,
                     dateRange,
                     currency,
-                    typePropertiesQueryType is null && timeframe is null && timePeriod is null && dataSet is null && includeMonetaryCommitment is null ? default : new ReportConfigDefinition(
-                        typePropertiesQueryType,
-                        timeframe,
+                    @type is null && timeframe is null && timePeriod is null && dataSet is null && includeMonetaryCommitment is null ? default : new ReportConfigDefinition(
+                        @type.GetValueOrDefault(),
+                        timeframe.GetValueOrDefault(),
                         timePeriod,
                         dataSet,
                         includeMonetaryCommitment,
@@ -615,10 +667,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     chart,
                     accumulated,
                     metric,
-                    (kpis ?? new ChangeTrackingList<ViewKpiProperties>()).ToList(),
-                    (pivots ?? new ChangeTrackingList<ViewPivotProperties>()).ToList(),
+                    (kpis ?? new ChangeTrackingList<KpiProperties>()).ToList(),
+                    (pivots ?? new ChangeTrackingList<PivotProperties>()).ToList(),
                     default),
-                etag,
+                eTag,
                 default);
         }
 
@@ -664,12 +716,12 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> The group by expression to be used in the report. </summary>
-        /// <param name="queryColumnType"> Has type of the column to group. </param>
+        /// <param name="type"> Has type of the column to group. </param>
         /// <param name="name"> The name of the column to group. This version supports subscription lowest possible grain. </param>
         /// <returns> A new <see cref="Models.ReportConfigGrouping"/> instance for mocking. </returns>
-        public static ReportConfigGrouping ReportConfigGrouping(QueryColumnType queryColumnType = default, string name = default)
+        public static ReportConfigGrouping ReportConfigGrouping(QueryColumnType @type = default, string name = default)
         {
-            return new ReportConfigGrouping(queryColumnType, name, default);
+            return new ReportConfigGrouping(@type, name, default);
         }
 
         /// <summary> The order by expression to be used in the report. </summary>
@@ -708,22 +760,22 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> Each KPI must contain a 'type' and 'enabled' key. </summary>
-        /// <param name="kpiType"> KPI type (Forecast, Budget). </param>
+        /// <param name="type"> KPI type (Forecast, Budget). </param>
         /// <param name="id"> ID of resource related to metric (budget). </param>
-        /// <param name="isEnabled"> show the KPI in the UI?. </param>
-        /// <returns> A new <see cref="Models.ViewKpiProperties"/> instance for mocking. </returns>
-        public static ViewKpiProperties ViewKpiProperties(ViewKpiType? kpiType = default, ResourceIdentifier id = default, bool? isEnabled = default)
+        /// <param name="enabled"> show the KPI in the UI?. </param>
+        /// <returns> A new <see cref="Models.KpiProperties"/> instance for mocking. </returns>
+        public static KpiProperties KpiProperties(KpiTypeType? @type = default, string id = default, bool? enabled = default)
         {
-            return new ViewKpiProperties(kpiType, id, isEnabled, default);
+            return new KpiProperties(@type, id, enabled, default);
         }
 
         /// <summary> Each pivot must contain a 'type' and 'name'. </summary>
-        /// <param name="pivotType"> Data type to show in view. </param>
+        /// <param name="type"> Data type to show in view. </param>
         /// <param name="name"> Data field to show in view. </param>
-        /// <returns> A new <see cref="Models.ViewPivotProperties"/> instance for mocking. </returns>
-        public static ViewPivotProperties ViewPivotProperties(ViewPivotType? pivotType = default, string name = default)
+        /// <returns> A new <see cref="Models.PivotProperties"/> instance for mocking. </returns>
+        public static PivotProperties PivotProperties(PivotTypeType? @type = default, string name = default)
         {
-            return new ViewPivotProperties(pivotType, name, default);
+            return new PivotProperties(@type, name, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -736,45 +788,45 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="details"> Alert details. </param>
         /// <param name="costEntityId"> related budget. </param>
         /// <param name="status"> alert status. </param>
-        /// <param name="createdOn"> dateTime in which alert was created. </param>
-        /// <param name="closeOn"> dateTime in which alert was closed. </param>
-        /// <param name="modifiedOn"> dateTime in which alert was last modified. </param>
+        /// <param name="creationTime"> dateTime in which alert was created. </param>
+        /// <param name="closeTime"> dateTime in which alert was closed. </param>
+        /// <param name="modificationTime"> dateTime in which alert was last modified. </param>
         /// <param name="statusModificationUserName"> User who last modified the alert. </param>
-        /// <param name="statusModifiedOn"> dateTime in which the alert status was last modified. </param>
-        /// <param name="etag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
-        /// <returns> A new <see cref="CostManagement.CostManagementAlertData"/> instance for mocking. </returns>
-        public static CostManagementAlertData CostManagementAlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AlertPropertiesDefinition definition = default, string description = default, CostManagementAlertSource? source = default, AlertPropertiesDetails details = default, string costEntityId = default, CostManagementAlertStatus? status = default, DateTimeOffset? createdOn = default, DateTimeOffset? closeOn = default, DateTimeOffset? modifiedOn = default, string statusModificationUserName = default, DateTimeOffset? statusModifiedOn = default, ETag? etag = default)
+        /// <param name="statusModificationTime"> dateTime in which the alert status was last modified. </param>
+        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <returns> A new <see cref="CostManagement.AlertData"/> instance for mocking. </returns>
+        public static AlertData AlertData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AlertPropertiesDefinition definition = default, string description = default, AlertSource? source = default, AlertPropertiesDetails details = default, string costEntityId = default, AlertStatus? status = default, string creationTime = default, string closeTime = default, string modificationTime = default, string statusModificationUserName = default, string statusModificationTime = default, ETag? eTag = default)
         {
-            return new CostManagementAlertData(
+            return new AlertData(
                 id,
                 name,
                 resourceType,
                 systemData,
-                definition is null && description is null && source is null && details is null && costEntityId is null && status is null && createdOn is null && closeOn is null && modifiedOn is null && statusModificationUserName is null && statusModifiedOn is null ? default : new AlertProperties(
+                definition is null && description is null && source is null && details is null && costEntityId is null && status is null && creationTime is null && closeTime is null && modificationTime is null && statusModificationUserName is null && statusModificationTime is null ? default : new AlertProperties(
                     definition,
                     description,
                     source,
                     details,
                     costEntityId,
                     status,
-                    createdOn,
-                    closeOn,
-                    modifiedOn,
+                    creationTime,
+                    closeTime,
+                    modificationTime,
                     statusModificationUserName,
-                    statusModifiedOn,
+                    statusModificationTime,
                     default),
-                etag,
+                eTag,
                 default);
         }
 
         /// <summary> defines the type of alert. </summary>
-        /// <param name="alertType"> type of alert. </param>
+        /// <param name="type"> type of alert. </param>
         /// <param name="category"> Alert category. </param>
         /// <param name="criteria"> Criteria that triggered alert. </param>
         /// <returns> A new <see cref="Models.AlertPropertiesDefinition"/> instance for mocking. </returns>
-        public static AlertPropertiesDefinition AlertPropertiesDefinition(CostManagementAlertType? alertType = default, CostManagementAlertCategory? category = default, AlertCriterion? criteria = default)
+        public static AlertPropertiesDefinition AlertPropertiesDefinition(AlertType? @type = default, CostManagementAlertCategory? category = default, AlertCriterion? criteria = default)
         {
-            return new AlertPropertiesDefinition(alertType, category, criteria, default);
+            return new AlertPropertiesDefinition(@type, category, criteria, default);
         }
 
         /// <summary> Alert details. </summary>
@@ -842,27 +894,38 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="details"> Alert details. </param>
         /// <param name="costEntityId"> related budget. </param>
         /// <param name="status"> alert status. </param>
-        /// <param name="createdOn"> dateTime in which alert was created. </param>
-        /// <param name="closeOn"> dateTime in which alert was closed. </param>
-        /// <param name="modifiedOn"> dateTime in which alert was last modified. </param>
+        /// <param name="creationTime"> dateTime in which alert was created. </param>
+        /// <param name="closeTime"> dateTime in which alert was closed. </param>
+        /// <param name="modificationTime"> dateTime in which alert was last modified. </param>
         /// <param name="statusModificationUserName"> User who last modified the alert. </param>
-        /// <param name="statusModifiedOn"> dateTime in which the alert status was last modified. </param>
-        /// <returns> A new <see cref="Models.CostManagementAlertPatch"/> instance for mocking. </returns>
-        public static CostManagementAlertPatch CostManagementAlertPatch(AlertPropertiesDefinition definition = default, string description = default, CostManagementAlertSource? source = default, AlertPropertiesDetails details = default, string costEntityId = default, CostManagementAlertStatus? status = default, DateTimeOffset? createdOn = default, DateTimeOffset? closeOn = default, DateTimeOffset? modifiedOn = default, string statusModificationUserName = default, DateTimeOffset? statusModifiedOn = default)
+        /// <param name="statusModificationTime"> dateTime in which the alert status was last modified. </param>
+        /// <returns> A new <see cref="Models.AlertPatch"/> instance for mocking. </returns>
+        public static AlertPatch AlertPatch(AlertPropertiesDefinition definition = default, string description = default, AlertSource? source = default, AlertPropertiesDetails details = default, string costEntityId = default, AlertStatus? status = default, string creationTime = default, string closeTime = default, string modificationTime = default, string statusModificationUserName = default, string statusModificationTime = default)
         {
-            return new CostManagementAlertPatch(definition is null && description is null && source is null && details is null && costEntityId is null && status is null && createdOn is null && closeOn is null && modifiedOn is null && statusModificationUserName is null && statusModifiedOn is null ? default : new AlertProperties(
+            return new AlertPatch(definition is null && description is null && source is null && details is null && costEntityId is null && status is null && creationTime is null && closeTime is null && modificationTime is null && statusModificationUserName is null && statusModificationTime is null ? default : new AlertProperties(
                 definition,
                 description,
                 source,
                 details,
                 costEntityId,
                 status,
-                createdOn,
-                closeOn,
-                modifiedOn,
+                creationTime,
+                closeTime,
+                modificationTime,
                 statusModificationUserName,
-                statusModifiedOn,
+                statusModificationTime,
                 default), default);
+        }
+
+        /// <summary> Result of alerts. </summary>
+        /// <param name="value"> List of alerts. </param>
+        /// <param name="nextLink"> URL to get the next set of alerts results if there are any. </param>
+        /// <returns> A new <see cref="Models.AlertsResult"/> instance for mocking. </returns>
+        public static AlertsResult AlertsResult(IEnumerable<AlertData> value = default, string nextLink = default)
+        {
+            value ??= new ChangeTrackingList<AlertData>();
+
+            return new AlertsResult((value ?? new ChangeTrackingList<AlertData>()).ToList(), nextLink, default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -877,10 +940,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="status"> Status of the scheduled action. </param>
         /// <param name="viewId"> Cost analysis viewId used for scheduled action. For example, '/providers/Microsoft.CostManagement/views/swaggerExample'. </param>
         /// <param name="fileFormats"> Destination of the view data. Currently only CSV format is supported. </param>
-        /// <param name="etag"> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </param>
+        /// <param name="eTag"> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </param>
         /// <param name="kind"> Kind of the scheduled action. </param>
         /// <returns> A new <see cref="CostManagement.ScheduledActionData"/> instance for mocking. </returns>
-        public static ScheduledActionData ScheduledActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, NotificationProperties notification = default, string notificationEmail = default, ScheduleProperties schedule = default, ResourceIdentifier scope = default, ScheduledActionStatus? status = default, ResourceIdentifier viewId = default, IEnumerable<ScheduledActionFileFormat> fileFormats = default, ETag? etag = default, ScheduledActionKind? kind = default)
+        public static ScheduledActionData ScheduledActionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string displayName = default, NotificationProperties notification = default, string notificationEmail = default, ScheduleProperties schedule = default, string scope = default, ScheduledActionStatus? status = default, string viewId = default, IEnumerable<FileFormat> fileFormats = default, ETag? eTag = default, ScheduledActionKind? kind = default)
         {
             return new ScheduledActionData(
                 id,
@@ -889,15 +952,15 @@ namespace Azure.ResourceManager.CostManagement.Models
                 systemData,
                 displayName is null && fileFormats is null && notification is null && notificationEmail is null && schedule is null && scope is null && status is null && viewId is null ? default : new ScheduledActionProperties(
                     displayName,
-                    fileFormats is null ? default : new FileDestination((fileFormats ?? new ChangeTrackingList<ScheduledActionFileFormat>()).ToList(), default),
+                    fileFormats is null ? default : new FileDestination((fileFormats ?? new ChangeTrackingList<FileFormat>()).ToList(), default),
                     notification,
                     notificationEmail,
                     schedule,
                     scope,
-                    status,
+                    status.GetValueOrDefault(),
                     viewId,
                     default),
-                etag,
+                eTag,
                 kind,
                 default);
         }
@@ -958,21 +1021,21 @@ namespace Azure.ResourceManager.CostManagement.Models
 
         /// <summary> The check availability request body. </summary>
         /// <param name="name"> The name of the resource for which availability needs to be checked. </param>
-        /// <param name="resourceType"> The resource type. </param>
-        /// <returns> A new <see cref="Models.CostManagementNameAvailabilityContent"/> instance for mocking. </returns>
-        public static CostManagementNameAvailabilityContent CostManagementNameAvailabilityContent(string name = default, string resourceType = default)
+        /// <param name="type"> The resource type. </param>
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityContent"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityContent CheckNameAvailabilityContent(string name = default, string @type = default)
         {
-            return new CostManagementNameAvailabilityContent(name, resourceType, default);
+            return new CheckNameAvailabilityContent(name, @type, default);
         }
 
         /// <summary> The check availability result. </summary>
         /// <param name="nameAvailable"> Indicates if the resource name is available. </param>
         /// <param name="reason"> The reason why the given name is not available. </param>
         /// <param name="message"> Detailed reason why the given name is not available. </param>
-        /// <returns> A new <see cref="Models.CostManagementNameAvailabilityResult"/> instance for mocking. </returns>
-        public static CostManagementNameAvailabilityResult CostManagementNameAvailabilityResult(bool? nameAvailable = default, CostManagementUnavailabilityReason? reason = default, string message = default)
+        /// <returns> A new <see cref="Models.CheckNameAvailabilityResult"/> instance for mocking. </returns>
+        public static CheckNameAvailabilityResult CheckNameAvailabilityResult(bool? nameAvailable = default, CheckNameAvailabilityReason? reason = default, string message = default)
         {
-            return new CostManagementNameAvailabilityResult(nameAvailable, reason, message, default);
+            return new CheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
 
         /// <summary>
@@ -984,10 +1047,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>
-        /// <returns> A new <see cref="CostManagement.CostManagementSettingData"/> instance for mocking. </returns>
-        public static CostManagementSettingData CostManagementSettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
+        /// <returns> A new <see cref="CostManagement.SettingData"/> instance for mocking. </returns>
+        public static SettingData SettingData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string kind = default)
         {
-            return new UnknownCostManagementSetting(
+            return new UnknownSetting(
                 id,
                 name,
                 resourceType,
@@ -1029,7 +1092,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="validTill"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
         /// <param name="error"> The details of the error. </param>
         /// <returns> A new <see cref="Models.CostDetailsOperationResults"/> instance for mocking. </returns>
-        public static CostDetailsOperationResults CostDetailsOperationResults(string id = default, string name = default, string @type = default, CostDetailsStatusType? status = default, string manifestVersion = default, CostDetailsDataFormat? dataFormat = default, long? byteCount = default, int? blobCount = default, bool? compressData = default, IEnumerable<ExportBlobInfo> blobs = default, string requestScope = default, GenerateCostDetailsReportContent requestBody = default, DateTimeOffset? validTill = default, ExportRunErrorDetails error = default)
+        public static CostDetailsOperationResults CostDetailsOperationResults(string id = default, string name = default, string @type = default, CostDetailsStatusType? status = default, string manifestVersion = default, CostDetailsDataFormat? dataFormat = default, long? byteCount = default, int? blobCount = default, bool? compressData = default, IEnumerable<BlobInfo> blobs = default, string requestScope = default, GenerateCostDetailsReportRequestDefinition requestBody = default, DateTimeOffset? validTill = default, ExportRunErrorDetails error = default)
         {
             return new CostDetailsOperationResults(
                 id,
@@ -1043,7 +1106,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     blobCount,
                     compressData,
                     requestScope is null && requestBody is null ? default : new RequestContext(requestScope, requestBody, default),
-                    (blobs ?? new ChangeTrackingList<ExportBlobInfo>()).ToList(),
+                    (blobs ?? new ChangeTrackingList<BlobInfo>()).ToList(),
                     default),
                 validTill,
                 error,
@@ -1055,10 +1118,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="timePeriod"> The specific date range of cost details requested for the report. This parameter cannot be used alongside either the invoiceId or billingPeriod parameters. If a timePeriod, invoiceId or billingPeriod parameter is not provided in the request body the API will return the current month's cost. API only allows data to be pulled for 1 month or less and no older than 13 months. If no timePeriod or billingPeriod or invoiceId is provided the API defaults to the open month time period. </param>
         /// <param name="billingPeriod"> This parameter can be used only by Enterprise Agreement customers. Use the YearMonth(e.g. 202008) format. This parameter cannot be used alongside either the invoiceId or timePeriod parameters. If a timePeriod, invoiceId or billingPeriod parameter is not provided in the request body the API will return the current month's cost. </param>
         /// <param name="invoiceId"> This parameter can only be used by Microsoft Customer Agreement customers. Additionally, it can only be used at the Billing Profile or Customer scope. This parameter cannot be used alongside either the billingPeriod or timePeriod parameters. If a timePeriod, invoiceId or billingPeriod parameter is not provided in the request body the API will return the current month's cost. </param>
-        /// <returns> A new <see cref="Models.GenerateCostDetailsReportContent"/> instance for mocking. </returns>
-        public static GenerateCostDetailsReportContent GenerateCostDetailsReportContent(CostDetailsMetricType? metric = default, CostDetailsTimePeriod timePeriod = default, string billingPeriod = default, string invoiceId = default)
+        /// <returns> A new <see cref="Models.GenerateCostDetailsReportRequestDefinition"/> instance for mocking. </returns>
+        public static GenerateCostDetailsReportRequestDefinition GenerateCostDetailsReportRequestDefinition(CostDetailsMetricType? metric = default, CostDetailsTimePeriod timePeriod = default, string billingPeriod = default, string invoiceId = default)
         {
-            return new GenerateCostDetailsReportContent(metric, timePeriod, billingPeriod, invoiceId, default);
+            return new GenerateCostDetailsReportRequestDefinition(metric, timePeriod, billingPeriod, invoiceId, default);
         }
 
         /// <summary> The start and end date for pulling data for the cost detailed report. API only allows data to be pulled for 1 month or less and no older than 13 months. </summary>
@@ -1073,10 +1136,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <summary> The blob information generated by this operation. </summary>
         /// <param name="blobLink"> Link to the blob to download file. </param>
         /// <param name="byteCount"> Bytes in the blob. </param>
-        /// <returns> A new <see cref="Models.ExportBlobInfo"/> instance for mocking. </returns>
-        public static ExportBlobInfo ExportBlobInfo(string blobLink = default, long? byteCount = default)
+        /// <returns> A new <see cref="Models.BlobInfo"/> instance for mocking. </returns>
+        public static BlobInfo BlobInfo(string blobLink = default, long? byteCount = default)
         {
-            return new ExportBlobInfo(blobLink, byteCount, default);
+            return new BlobInfo(blobLink, byteCount, default);
         }
 
         /// <summary> The cost allocation rule model definition. </summary>
@@ -1085,10 +1148,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> Cost allocation rule properties. </param>
-        /// <returns> A new <see cref="CostManagement.CostAllocationRuleData"/> instance for mocking. </returns>
-        public static CostAllocationRuleData CostAllocationRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CostAllocationRuleProperties properties = default)
+        /// <returns> A new <see cref="CostManagement.CostAllocationRuleDefinitionData"/> instance for mocking. </returns>
+        public static CostAllocationRuleDefinitionData CostAllocationRuleDefinitionData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, CostAllocationRuleProperties properties = default)
         {
-            return new CostAllocationRuleData(
+            return new CostAllocationRuleDefinitionData(
                 id,
                 name,
                 resourceType,
@@ -1127,40 +1190,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new CostAllocationRuleDetails((sourceResources ?? new ChangeTrackingList<SourceCostAllocationEntity>()).ToList(), (targetResources ?? new ChangeTrackingList<TargetCostAllocationEntity>()).ToList(), default);
         }
 
-        /// <summary> Source resources for cost allocation. </summary>
-        /// <param name="resourceType"> Type of resources contained in this cost allocation rule. </param>
-        /// <param name="name"> If resource type is dimension, this must be either ResourceGroupName or SubscriptionId. If resource type is tag, this must be a valid Azure tag. </param>
-        /// <param name="values"> Source Resources for cost allocation. This list cannot contain more than 25 values. </param>
-        /// <returns> A new <see cref="Models.SourceCostAllocationEntity"/> instance for mocking. </returns>
-        public static SourceCostAllocationEntity SourceCostAllocationEntity(CostAllocationResourceType resourceType = default, string name = default, IEnumerable<string> values = default)
-        {
-            values ??= new ChangeTrackingList<string>();
-
-            return new SourceCostAllocationEntity(resourceType, name, default, (values ?? new ChangeTrackingList<string>()).ToList());
-        }
-
-        /// <summary> Common values for resources for cost allocation. </summary>
-        /// <param name="resourceType"> Type of resources contained in this cost allocation rule. </param>
-        /// <param name="name"> If resource type is dimension, this must be either ResourceGroupName or SubscriptionId. If resource type is tag, this must be a valid Azure tag. </param>
-        /// <returns> A new <see cref="Models.CostAllocationEntity"/> instance for mocking. </returns>
-        public static CostAllocationEntity CostAllocationEntity(CostAllocationResourceType resourceType = default, string name = default)
-        {
-            return new CostAllocationEntity(resourceType, name, default);
-        }
-
-        /// <summary> Target resources for cost allocation. </summary>
-        /// <param name="resourceType"> Type of resources contained in this cost allocation rule. </param>
-        /// <param name="name"> If resource type is dimension, this must be either ResourceGroupName or SubscriptionId. If resource type is tag, this must be a valid Azure tag. </param>
-        /// <param name="values"> Target resources for cost allocation. This list cannot contain more than 25 values. </param>
-        /// <param name="policyType"> Method of cost allocation for the rule. </param>
-        /// <returns> A new <see cref="Models.TargetCostAllocationEntity"/> instance for mocking. </returns>
-        public static TargetCostAllocationEntity TargetCostAllocationEntity(CostAllocationResourceType resourceType = default, string name = default, IEnumerable<CostAllocationProportion> values = default, CostAllocationPolicyType policyType = default)
-        {
-            values ??= new ChangeTrackingList<CostAllocationProportion>();
-
-            return new TargetCostAllocationEntity(resourceType, name, default, (values ?? new ChangeTrackingList<CostAllocationProportion>()).ToList(), policyType);
-        }
-
         /// <summary> Target resources and allocation. </summary>
         /// <param name="name"> Target resource for cost allocation. </param>
         /// <param name="percentage"> Percentage of source cost to allocate to this resource. This value can be specified to two decimal places and the total percentage of all resources in this rule must sum to 100.00. </param>
@@ -1184,7 +1213,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="reason"> The reason this name is not available. </param>
         /// <param name="message"> Error message if the name is not available. </param>
         /// <returns> A new <see cref="Models.CostAllocationRuleCheckNameAvailabilityResult"/> instance for mocking. </returns>
-        public static CostAllocationRuleCheckNameAvailabilityResult CostAllocationRuleCheckNameAvailabilityResult(bool? nameAvailable = default, CostAllocationRuleCheckNameAvailabilityReason? reason = default, string message = default)
+        public static CostAllocationRuleCheckNameAvailabilityResult CostAllocationRuleCheckNameAvailabilityResult(bool? nameAvailable = default, Reason? reason = default, string message = default)
         {
             return new CostAllocationRuleCheckNameAvailabilityResult(nameAvailable, reason, message, default);
         }
@@ -1197,7 +1226,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="kind"> Reservation or SavingsPlan. </param>
         /// <param name="properties"> The properties of the benefit recommendations. </param>
         /// <returns> A new <see cref="Models.BenefitRecommendationModel"/> instance for mocking. </returns>
-        public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountBenefitKind? kind = default, BenefitRecommendationProperties properties = default)
+        public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BenefitKind? kind = default, BenefitRecommendationProperties properties = default)
         {
             return new BenefitRecommendationModel(
                 id,
@@ -1242,7 +1271,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 costWithoutBenefit,
                 recommendationDetails,
                 allRecommendationDetails,
-                scope is null ? default : new BenefitRecommendationScope(scope),
+                scope is null ? default : new Scope(scope),
                 default);
         }
 
@@ -1325,7 +1354,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 costWithoutBenefit,
                 recommendationDetails,
                 allRecommendationDetails,
-                BenefitRecommendationScope.Single,
+                Scope.Single,
                 default,
                 subscriptionId,
                 resourceGroup);
@@ -1360,7 +1389,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 costWithoutBenefit,
                 recommendationDetails,
                 allRecommendationDetails,
-                BenefitRecommendationScope.Shared,
+                Scope.Shared,
                 default);
         }
 
@@ -1370,10 +1399,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Reservation or SavingsPlan. </param>
-        /// <returns> A new <see cref="Models.BenefitDetails"/> instance for mocking. </returns>
-        public static BenefitDetails BenefitDetails(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BillingAccountBenefitKind? kind = default)
+        /// <returns> A new <see cref="Models.BenefitResource"/> instance for mocking. </returns>
+        public static BenefitResource BenefitResource(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, BenefitKind? kind = default)
         {
-            return new BenefitDetails(
+            return new BenefitResource(
                 id,
                 name,
                 resourceType,
@@ -1399,7 +1428,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 name,
                 resourceType,
                 systemData,
-                kind is null ? default : new BillingAccountBenefitKind(kind),
+                kind is null ? default : new BenefitKind(kind),
                 default);
         }
 
@@ -1414,14 +1443,14 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="usageOn"> Date corresponding to the utilization summary record. If the grain of data is monthly, value for this field will be first day of the month. </param>
         /// <param name="utilizationPercentage"> This is the utilized percentage for the benefit ID. </param>
         /// <returns> A new <see cref="Models.IncludedQuantityUtilizationSummary"/> instance for mocking. </returns>
-        public static IncludedQuantityUtilizationSummary IncludedQuantityUtilizationSummary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string armSkuName = default, string benefitId = default, string benefitOrderId = default, BillingAccountBenefitKind? benefitType = default, DateTimeOffset? usageOn = default, decimal? utilizationPercentage = default)
+        public static IncludedQuantityUtilizationSummary IncludedQuantityUtilizationSummary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string armSkuName = default, string benefitId = default, string benefitOrderId = default, BenefitKind? benefitType = default, DateTimeOffset? usageOn = default, decimal? utilizationPercentage = default)
         {
             return new IncludedQuantityUtilizationSummary(
                 id,
                 name,
                 resourceType,
                 systemData,
-                BillingAccountBenefitKind.IncludedQuantity,
+                BenefitKind.IncludedQuantity,
                 default,
                 armSkuName is null && benefitId is null && benefitOrderId is null && benefitType is null && usageOn is null && utilizationPercentage is null ? default : new IncludedQuantityUtilizationSummaryProperties(
                     armSkuName,
@@ -1446,14 +1475,14 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="minUtilizationPercentage"> This is the minimum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the minUtilizationPercentage value will be equal to the smallest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the lowest utilization percentage was 10% at hour 4, then the value for the minUtilizationPercentage in the response will be 10%. </param>
         /// <param name="maxUtilizationPercentage"> This is the maximum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the maxUtilizationPercentage value will be equal to the largest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the largest utilization percentage was 90% at hour 5, then the value for the maxUtilizationPercentage in the response will be 90%. </param>
         /// <returns> A new <see cref="Models.SavingsPlanUtilizationSummary"/> instance for mocking. </returns>
-        public static SavingsPlanUtilizationSummary SavingsPlanUtilizationSummary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string armSkuName = default, string benefitId = default, string benefitOrderId = default, BillingAccountBenefitKind? benefitType = default, DateTimeOffset? usageOn = default, decimal? avgUtilizationPercentage = default, decimal? minUtilizationPercentage = default, decimal? maxUtilizationPercentage = default)
+        public static SavingsPlanUtilizationSummary SavingsPlanUtilizationSummary(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string armSkuName = default, string benefitId = default, string benefitOrderId = default, BenefitKind? benefitType = default, DateTimeOffset? usageOn = default, decimal? avgUtilizationPercentage = default, decimal? minUtilizationPercentage = default, decimal? maxUtilizationPercentage = default)
         {
             return new SavingsPlanUtilizationSummary(
                 id,
                 name,
                 resourceType,
                 systemData,
-                BillingAccountBenefitKind.SavingsPlan,
+                BenefitKind.SavingsPlan,
                 default,
                 armSkuName is null && benefitId is null && benefitOrderId is null && benefitType is null && usageOn is null && avgUtilizationPercentage is null && minUtilizationPercentage is null && maxUtilizationPercentage is null ? default : new SavingsPlanUtilizationSummaryProperties(
                     armSkuName,
@@ -1517,10 +1546,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="billingPeriod"> Billing period in YearMonth(e.g. 202008) format. Only for legacy enterprise customers can use this. Can only have one of either timePeriod or invoiceId or billingPeriod parameters. If none provided current month cost is provided. </param>
         /// <param name="invoiceId"> Invoice ID for Pay-as-you-go and Microsoft Customer Agreement scopes. Can only have one of either timePeriod or invoiceId or billingPeriod parameters. If none provided current month cost is provided. </param>
         /// <param name="customerId"> Customer ID for Microsoft Customer Agreement scopes (Invoice Id is also required for this). </param>
-        /// <returns> A new <see cref="Models.GenerateDetailedCostReportContent"/> instance for mocking. </returns>
-        public static GenerateDetailedCostReportContent GenerateDetailedCostReportContent(GenerateDetailedCostReportMetricType? metric = default, GenerateDetailedCostReportTimePeriod timePeriod = default, string billingPeriod = default, string invoiceId = default, string customerId = default)
+        /// <returns> A new <see cref="Models.GenerateDetailedCostReportDefinition"/> instance for mocking. </returns>
+        public static GenerateDetailedCostReportDefinition GenerateDetailedCostReportDefinition(GenerateDetailedCostReportMetricType? metric = default, GenerateDetailedCostReportTimePeriod timePeriod = default, string billingPeriod = default, string invoiceId = default, string customerId = default)
         {
-            return new GenerateDetailedCostReportContent(
+            return new GenerateDetailedCostReportDefinition(
                 metric,
                 timePeriod,
                 billingPeriod,
@@ -1538,7 +1567,6 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new GenerateDetailedCostReportTimePeriod(start, end, default);
         }
 
-        /// <summary> The definition of a forecast. </summary>
         /// <param name="forecastType"> The type of the forecast. </param>
         /// <param name="timeframe"> The time frame for pulling data for the forecast. If custom, then a specific time period must be provided. </param>
         /// <param name="timePeriod"> Has time period for pulling data for the forecast. </param>
@@ -1549,7 +1577,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         public static ForecastDefinition ForecastDefinition(ForecastType forecastType = default, ForecastTimeframe timeframe = default, ForecastTimePeriod timePeriod = default, ForecastDataset dataset = default, bool? includeActualCost = default, bool? includeFreshPartialCost = default)
         {
             return new ForecastDefinition(
-                forecastType,
+                default,
                 timeframe,
                 timePeriod,
                 dataset,
@@ -1614,90 +1642,108 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new ForecastComparisonExpression(name, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="location"> Location of the resource. </param>
+        /// <param name="sku"> SKU of the resource. </param>
+        /// <param name="eTag"> ETag of the resource. </param>
+        /// <param name="tags"> Resource tags. </param>
         /// <param name="nextLink"> The link (url) to the next page of results. </param>
         /// <param name="columns"> Array of columns. </param>
         /// <param name="rows"> Array of rows. </param>
-        /// <param name="location"> Location of the resource. </param>
-        /// <param name="sku"> SKU of the resource. </param>
-        /// <param name="etag"> ETag of the resource. </param>
-        /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.ForecastResult"/> instance for mocking. </returns>
-        public static ForecastResult ForecastResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string nextLink = default, IEnumerable<ForecastColumn> columns = default, IEnumerable<IList<BinaryData>> rows = default, AzureLocation? location = default, string sku = default, ETag? etag = default, IReadOnlyDictionary<string, string> tags = default)
+        public static ForecastResult ForecastResult(string id = default, string name = default, string @type = default, string location = default, string sku = default, string eTag = default, IReadOnlyDictionary<string, string> tags = default, string nextLink = default, IEnumerable<ForecastColumn> columns = default, IEnumerable<IList<BinaryData>> rows = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new ForecastResult(
                 id,
                 name,
-                resourceType,
-                systemData,
-                nextLink is null && columns is null && rows is null ? default : new ForecastProperties(nextLink, (columns ?? new ChangeTrackingList<ForecastColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<BinaryData>>()).ToList(), default),
+                @type,
                 location,
                 sku,
-                etag,
+                eTag,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+                default,
+                nextLink is null && columns is null && rows is null ? default : new ForecastProperties(nextLink, (columns ?? new ChangeTrackingList<ForecastColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<BinaryData>>()).ToList(), default));
         }
 
-        /// <summary> Forecast column properties. </summary>
         /// <param name="name"> The name of column. </param>
         /// <param name="forecastColumnType"> The type of column. </param>
         /// <returns> A new <see cref="Models.ForecastColumn"/> instance for mocking. </returns>
         public static ForecastColumn ForecastColumn(string name = default, string forecastColumnType = default)
         {
-            return new ForecastColumn(name, forecastColumnType, default);
+            return new ForecastColumn(name, default, default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <summary> The Resource model definition. </summary>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="location"> Location of the resource. </param>
+        /// <param name="sku"> SKU of the resource. </param>
+        /// <param name="eTag"> ETag of the resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.CostManagementResource"/> instance for mocking. </returns>
+        public static CostManagementResource CostManagementResource(string id = default, string name = default, string @type = default, string location = default, string sku = default, string eTag = default, IReadOnlyDictionary<string, string> tags = default)
+        {
+            tags ??= new ChangeTrackingDictionary<string, string>();
+
+            return new CostManagementResource(
+                id,
+                name,
+                @type,
+                location,
+                sku,
+                eTag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default);
+        }
+
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="location"> Location of the resource. </param>
+        /// <param name="sku"> SKU of the resource. </param>
+        /// <param name="eTag"> ETag of the resource. </param>
+        /// <param name="tags"> Resource tags. </param>
         /// <param name="description"> Dimension description. </param>
-        /// <param name="isFilterEnabled"> Filter enabled. </param>
-        /// <param name="isGroupingEnabled"> Grouping enabled. </param>
+        /// <param name="filterEnabled"> Filter enabled. </param>
+        /// <param name="groupingEnabled"> Grouping enabled. </param>
         /// <param name="data"> Dimension data. </param>
         /// <param name="total"> Total number of data for the dimension. </param>
         /// <param name="category"> Dimension category. </param>
         /// <param name="usageStart"> Usage start. </param>
         /// <param name="usageEnd"> Usage end. </param>
         /// <param name="nextLink"> The link (url) to the next page of results. </param>
-        /// <param name="location"> Location of the resource. </param>
-        /// <param name="sku"> SKU of the resource. </param>
-        /// <param name="etag"> ETag of the resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.CostManagementDimension"/> instance for mocking. </returns>
-        public static CostManagementDimension CostManagementDimension(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string description = default, bool? isFilterEnabled = default, bool? isGroupingEnabled = default, IEnumerable<string> data = default, int? total = default, string category = default, DateTimeOffset? usageStart = default, DateTimeOffset? usageEnd = default, string nextLink = default, AzureLocation? location = default, string sku = default, ETag? etag = default, IReadOnlyDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.Dimension"/> instance for mocking. </returns>
+        public static Dimension Dimension(string id = default, string name = default, string @type = default, string location = default, string sku = default, string eTag = default, IReadOnlyDictionary<string, string> tags = default, string description = default, bool? filterEnabled = default, bool? groupingEnabled = default, IEnumerable<string> data = default, int? total = default, string category = default, DateTimeOffset? usageStart = default, DateTimeOffset? usageEnd = default, string nextLink = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new CostManagementDimension(
+            return new Dimension(
                 id,
                 name,
-                resourceType,
-                systemData,
-                description is null && isFilterEnabled is null && isGroupingEnabled is null && data is null && total is null && category is null && usageStart is null && usageEnd is null && nextLink is null ? default : new DimensionProperties(
+                @type,
+                location,
+                sku,
+                eTag,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default,
+                description is null && filterEnabled is null && groupingEnabled is null && data is null && total is null && category is null && usageStart is null && usageEnd is null && nextLink is null ? default : new DimensionProperties(
                     description,
-                    isFilterEnabled,
-                    isGroupingEnabled,
+                    filterEnabled,
+                    groupingEnabled,
                     (data ?? new ChangeTrackingList<string>()).ToList(),
                     total,
                     category,
                     usageStart,
                     usageEnd,
                     nextLink,
-                    default),
-                location,
-                sku,
-                etag,
-                tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+                    default));
         }
 
-        /// <summary> The definition of a query. </summary>
         /// <param name="exportType"> The type of the query. </param>
         /// <param name="timeframe"> The time frame for pulling data for the query. If custom, then a specific time period must be provided. </param>
         /// <param name="timePeriod"> Has time period for pulling data for the query. </param>
@@ -1705,7 +1751,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <returns> A new <see cref="Models.QueryDefinition"/> instance for mocking. </returns>
         public static QueryDefinition QueryDefinition(ExportType exportType = default, TimeframeType timeframe = default, QueryTimePeriod timePeriod = default, QueryDataset dataset = default)
         {
-            return new QueryDefinition(exportType, timeframe, timePeriod, dataset, default);
+            return new QueryDefinition(default, timeframe, timePeriod, dataset, default);
         }
 
         /// <summary> The start and end date for pulling data for the query. </summary>
@@ -1746,13 +1792,12 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new QueryAggregation(name, function, default);
         }
 
-        /// <summary> The group by expression to be used in the query. </summary>
         /// <param name="columnType"> Has type of the column to group. </param>
         /// <param name="name"> The name of the column to group. </param>
         /// <returns> A new <see cref="Models.QueryGrouping"/> instance for mocking. </returns>
         public static QueryGrouping QueryGrouping(QueryColumnType columnType = default, string name = default)
         {
-            return new QueryGrouping(columnType, name, default);
+            return new QueryGrouping(default, name, default);
         }
 
         /// <summary> The filter expression to be used in the export. </summary>
@@ -1781,42 +1826,39 @@ namespace Azure.ResourceManager.CostManagement.Models
             return new QueryComparisonExpression(name, @operator, (values ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
+        /// <param name="location"> Location of the resource. </param>
+        /// <param name="sku"> SKU of the resource. </param>
+        /// <param name="eTag"> ETag of the resource. </param>
+        /// <param name="tags"> Resource tags. </param>
         /// <param name="nextLink"> The link (url) to the next page of results. </param>
         /// <param name="columns"> Array of columns. </param>
         /// <param name="rows"> Array of rows. </param>
-        /// <param name="location"> Location of the resource. </param>
-        /// <param name="sku"> SKU of the resource. </param>
-        /// <param name="etag"> ETag of the resource. </param>
-        /// <param name="tags"> Resource tags. </param>
         /// <returns> A new <see cref="Models.QueryResult"/> instance for mocking. </returns>
-        public static QueryResult QueryResult(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string nextLink = default, IEnumerable<QueryColumn> columns = default, IEnumerable<IList<BinaryData>> rows = default, AzureLocation? location = default, string sku = default, ETag? etag = default, IReadOnlyDictionary<string, string> tags = default)
+        public static QueryResult QueryResult(string id = default, string name = default, string @type = default, string location = default, string sku = default, string eTag = default, IReadOnlyDictionary<string, string> tags = default, string nextLink = default, IEnumerable<QueryColumn> columns = default, IEnumerable<IList<BinaryData>> rows = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
             return new QueryResult(
                 id,
                 name,
-                resourceType,
-                systemData,
-                nextLink is null && columns is null && rows is null ? default : new QueryProperties(nextLink, (columns ?? new ChangeTrackingList<QueryColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<BinaryData>>()).ToList(), default),
+                @type,
                 location,
                 sku,
-                etag,
+                eTag,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
-                default);
+                default,
+                nextLink is null && columns is null && rows is null ? default : new QueryProperties(nextLink, (columns ?? new ChangeTrackingList<QueryColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<BinaryData>>()).ToList(), default));
         }
 
-        /// <summary> QueryColumn properties. </summary>
         /// <param name="name"> The name of column. </param>
         /// <param name="queryColumnType"> The type of column. </param>
         /// <returns> A new <see cref="Models.QueryColumn"/> instance for mocking. </returns>
         public static QueryColumn QueryColumn(string name = default, string queryColumnType = default)
         {
-            return new QueryColumn(name, queryColumnType, default);
+            return new QueryColumn(name, default, default);
         }
 
         /// <param name="status"> The status of the long running operation. </param>
@@ -1832,10 +1874,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="expiryOn"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
         /// <param name="downloadUri"> The URL to download the generated report. </param>
         /// <param name="downloadFileProperties"> The properties in downloaded file. </param>
-        /// <returns> A new <see cref="Models.PriceSheetDownloadProperties"/> instance for mocking. </returns>
-        public static PriceSheetDownloadProperties PriceSheetDownloadProperties(DateTimeOffset? expiryOn = default, string downloadUri = default, McaPriceSheetProperties downloadFileProperties = default)
+        /// <returns> A new <see cref="Models.PricesheetDownloadProperties"/> instance for mocking. </returns>
+        public static PricesheetDownloadProperties PricesheetDownloadProperties(DateTimeOffset? expiryOn = default, string downloadUri = default, MCAPriceSheetProperties downloadFileProperties = default)
         {
-            return new PriceSheetDownloadProperties(expiryOn, downloadUri, downloadFileProperties, default);
+            return new PricesheetDownloadProperties(expiryOn, downloadUri, downloadFileProperties, default);
         }
 
         /// <summary> The properties of the price sheet. </summary>
@@ -1859,8 +1901,8 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="meterSubCategory"> Name of the meter subclassification category. </param>
         /// <param name="meterRegion"> Name of the Azure region where the meter for the service is available. </param>
         /// <param name="tierMinimumUnits"> Defines the lower bound of the tier range for which prices are defined. For example, if the range is 0 to 100, tierMinimumUnits would be 0. </param>
-        /// <param name="effectiveStartOn"> Effective start date of the Price Sheet billing period. </param>
-        /// <param name="effectiveEndOn"> Effective end date of the Price Sheet billing period. </param>
+        /// <param name="effectiveStartsOn"> Effective start date of the Price Sheet billing period. </param>
+        /// <param name="effectiveEndsOn"> Effective end date of the Price Sheet billing period. </param>
         /// <param name="unitPrice">
         /// The per-unit price at the time of billing for a given product or service, inclusive of any negotiated discounts on top of the market price.
         /// For PriceType ReservedInstance, unit price reflects the total cost of the 1 or 3-year commitment including discounts.
@@ -1881,10 +1923,10 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="billingCurrency"> Currency in which charges are posted. </param>
         /// <param name="term"> Term length for Azure Savings Plan or Reservation term – one year or three years (P1Y or P3Y). </param>
         /// <param name="priceType"> Price type for a product. For example, an Azure resource with a pay-as-you-go rate with priceType as Consumption. Other price types include ReservedInstance and Savings Plan. </param>
-        /// <returns> A new <see cref="Models.McaPriceSheetProperties"/> instance for mocking. </returns>
-        public static McaPriceSheetProperties McaPriceSheetProperties(string billingAccountID = default, string billingAccountName = default, string billingProfileId = default, string billingProfileName = default, string productOrderName = default, float? serviceFamily = default, string product = default, string productId = default, string skuId = default, string unitOfMeasure = default, string meterId = default, string meterName = default, string meterType = default, string meterCategory = default, string meterSubCategory = default, string meterRegion = default, string tierMinimumUnits = default, DateTimeOffset? effectiveStartOn = default, DateTimeOffset? effectiveEndOn = default, string unitPrice = default, string basePrice = default, string marketPrice = default, string currency = default, string billingCurrency = default, string term = default, string priceType = default)
+        /// <returns> A new <see cref="Models.MCAPriceSheetProperties"/> instance for mocking. </returns>
+        public static MCAPriceSheetProperties MCAPriceSheetProperties(string billingAccountID = default, string billingAccountName = default, string billingProfileId = default, string billingProfileName = default, string productOrderName = default, float? serviceFamily = default, string product = default, string productId = default, string skuId = default, string unitOfMeasure = default, string meterId = default, string meterName = default, string meterType = default, string meterCategory = default, string meterSubCategory = default, string meterRegion = default, string tierMinimumUnits = default, DateTimeOffset? effectiveStartsOn = default, DateTimeOffset? effectiveEndsOn = default, string unitPrice = default, string basePrice = default, string marketPrice = default, string currency = default, string billingCurrency = default, string term = default, string priceType = default)
         {
-            return new McaPriceSheetProperties(
+            return new MCAPriceSheetProperties(
                 billingAccountID,
                 billingAccountName,
                 billingProfileId,
@@ -1902,8 +1944,8 @@ namespace Azure.ResourceManager.CostManagement.Models
                 meterSubCategory,
                 meterRegion,
                 tierMinimumUnits,
-                effectiveStartOn,
-                effectiveEndOn,
+                effectiveStartsOn,
+                effectiveEndsOn,
                 unitPrice,
                 basePrice,
                 marketPrice,
@@ -1914,13 +1956,324 @@ namespace Azure.ResourceManager.CostManagement.Models
                 default);
         }
 
+        /// <summary> A budget resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="category">
+        /// The category of the budget.
+        /// <list type="bullet"><item><description>'Cost' defines a Budget.</description></item><item><description>'ReservationUtilization' defines a Reservation Utilization Alert Rule.</description></item></list>
+        /// </param>
+        /// <param name="amount">
+        /// The total amount of cost to track with the budget.
+        /// Supported for CategoryType(s): Cost.
+        /// Required for CategoryType(s): Cost.
+        /// </param>
+        /// <param name="timeGrain">
+        /// The time covered by a budget. Tracking of the amount will be reset based on the time grain.
+        /// Supported for CategoryType(s): Cost, ReservationUtilization.
+        /// Supported timeGrainTypes for <b>CategoryType: Cost</b>
+        /// <list type="bullet"><item><description>Monthly</description></item><item><description>Quarterly</description></item><item><description>Annually</description></item><item><description>BillingMonth*</description></item><item><description>BillingQuarter*</description></item><item><description>BillingAnnual*</description></item></list>
+        /// *only supported for Web Direct customers.
+        /// Supported timeGrainTypes for <b>CategoryType: ReservationUtilization</b>
+        /// <list type="bullet"><item><description>Last7Days</description></item><item><description>Last30Days</description></item></list>
+        /// Required for CategoryType(s): Cost, ReservationUtilization.
+        /// </param>
+        /// <param name="timePeriod">
+        /// The time period that defines the active period of the budget. The budget will evaluate data on or after the startDate and will expire on the endDate.
+        /// Supported for CategoryType(s): Cost, ReservationUtilization.
+        /// Required for CategoryType(s): Cost, ReservationUtilization.
+        /// </param>
+        /// <param name="filter">
+        /// May be used to filter budgets by user-specified dimensions and/or tags.
+        /// Supported for CategoryType(s): Cost, ReservationUtilization.
+        /// </param>
+        /// <param name="currentSpend">
+        /// The current amount of cost which is being tracked for a budget.
+        /// Supported for CategoryType(s): Cost.
+        /// </param>
+        /// <param name="notifications"></param>
+        /// <param name="forecastSpend">
+        /// The forecasted cost which is being tracked for a budget.
+        /// Supported for CategoryType(s): Cost.
+        /// </param>
+        /// <param name="etag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <returns> A new <see cref="CostManagement.BudgetData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static BudgetData BudgetData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, CategoryType? category, float? amount, TimeGrainType? timeGrain, BudgetTimePeriod timePeriod, BudgetFilter filter, CurrentSpend currentSpend, IDictionary<string, BudgetNotification> notifications, ForecastSpend forecastSpend, ETag? etag)
+        {
+            return new BudgetData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                category is null && amount is null && timeGrain is null && timePeriod is null && filter is null && currentSpend is null && forecastSpend is null ? default : new BudgetProperties(
+                    category.GetValueOrDefault(),
+                    amount,
+                    timeGrain.GetValueOrDefault(),
+                    timePeriod,
+                    filter,
+                    currentSpend,
+                    default,
+                    forecastSpend,
+                    default),
+                etag,
+                default);
+        }
+
+        /// <summary> An export run. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="executionType"></param>
+        /// <param name="status"></param>
+        /// <param name="submittedBy"> The identifier for the entity that triggered the export. For on-demand runs it is the user email. For scheduled runs it is 'System'. </param>
+        /// <param name="submittedOn"> The time when export was queued to be run. </param>
+        /// <param name="processingStartOn"></param>
+        /// <param name="processingEndOn"></param>
+        /// <param name="startOn"></param>
+        /// <param name="endOn"></param>
+        /// <param name="fileName"> The name of the exported file. </param>
+        /// <param name="manifestFile"> The manifest file location(URI location) for the exported files. </param>
+        /// <param name="runSettings"> The export settings that were in effect for this run. </param>
+        /// <param name="error"></param>
+        /// <param name="etag"></param>
+        /// <returns> A new <see cref="Models.ExportRun"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ExportRun ExportRun(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExportRunExecutionType? executionType, ExportRunExecutionStatus? status, string submittedBy, DateTimeOffset? submittedOn, DateTimeOffset? processingStartOn, DateTimeOffset? processingEndOn, DateTimeOffset? startOn, DateTimeOffset? endOn, string fileName, string manifestFile, CommonExportProperties runSettings, ExportRunErrorDetails error, ETag? etag)
+        {
+            return new ExportRun(
+                default,
+                name,
+                default,
+                default,
+                default,
+                submittedBy is null && submittedOn is null && fileName is null && manifestFile is null && runSettings is null ? default : new ExportRunProperties(
+                    default,
+                    default,
+                    submittedBy,
+                    submittedOn,
+                    default,
+                    default,
+                    default,
+                    default,
+                    fileName,
+                    manifestFile,
+                    runSettings,
+                    default,
+                    default));
+        }
+
+        /// <summary> Scheduled action definition. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="displayName"> Scheduled action name. </param>
+        /// <param name="notification"> Notification properties based on scheduled action kind. </param>
+        /// <param name="notificationEmail"> Email address of the point of contact that should get the unsubscribe requests and notification emails. </param>
+        /// <param name="schedule"> Schedule of the scheduled action. </param>
+        /// <param name="scope"></param>
+        /// <param name="status"> Status of the scheduled action. </param>
+        /// <param name="viewId"></param>
+        /// <param name="fileFormats"></param>
+        /// <param name="etag"> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </param>
+        /// <param name="kind"> Kind of the scheduled action. </param>
+        /// <returns> A new <see cref="CostManagement.ScheduledActionData"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ScheduledActionData ScheduledActionData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string displayName, NotificationProperties notification, string notificationEmail, ScheduleProperties schedule, ResourceIdentifier scope, ScheduledActionStatus? status, ResourceIdentifier viewId, IEnumerable<ScheduledActionFileFormat> fileFormats, ETag? etag, ScheduledActionKind? kind)
+        {
+            return new ScheduledActionData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                displayName is null && notification is null && notificationEmail is null && schedule is null && status is null ? default : new ScheduledActionProperties(
+                    displayName,
+                    default,
+                    notification,
+                    notificationEmail,
+                    schedule,
+                    default,
+                    status.GetValueOrDefault(),
+                    default,
+                    default),
+                etag,
+                kind,
+                default);
+        }
+
+        /// <summary> The result of the long running operation for cost details Api. </summary>
+        /// <param name="id"> The id of the long running operation. </param>
+        /// <param name="name"> The name of the long running operation. </param>
+        /// <param name="type"> The type of the long running operation. </param>
+        /// <param name="status"> The status of the cost details operation. </param>
+        /// <param name="manifestVersion"> The Manifest version. </param>
+        /// <param name="dataFormat"> The data format of the report. </param>
+        /// <param name="byteCount"> The total number of bytes in all blobs. </param>
+        /// <param name="blobCount"> The total number of blobs. </param>
+        /// <param name="compressData"> Is the data in compressed format. </param>
+        /// <param name="blobs"></param>
+        /// <param name="requestScope"> The request scope of the request. </param>
+        /// <param name="requestBody"></param>
+        /// <param name="validTill"> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </param>
+        /// <param name="error"> The details of the error. </param>
+        /// <returns> A new <see cref="Models.CostDetailsOperationResults"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static CostDetailsOperationResults CostDetailsOperationResults(string id, string name, string @type, CostDetailsStatusType? status, string manifestVersion, CostDetailsDataFormat? dataFormat, long? byteCount, int? blobCount, bool? compressData, IEnumerable<ExportBlobInfo> blobs, string requestScope, GenerateCostDetailsReportContent requestBody, DateTimeOffset? validTill, ExportRunErrorDetails error)
+        {
+            return new CostDetailsOperationResults(
+                id,
+                name,
+                @type,
+                status,
+                manifestVersion is null && dataFormat is null && byteCount is null && blobCount is null && compressData is null && requestScope is null ? default : new ReportManifest(
+                    manifestVersion,
+                    dataFormat,
+                    byteCount,
+                    blobCount,
+                    compressData,
+                    requestScope is null ? default : new RequestContext(requestScope, default, default),
+                    default,
+                    default),
+                validTill,
+                error,
+                default);
+        }
+
+        /// <summary> Included Quantity utilization summary resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="armSkuName"> ARM SKU name. For example, 'Compute_Savings_Plan' for savings plan. </param>
+        /// <param name="benefitId"> The benefit ID is the identifier of the benefit. </param>
+        /// <param name="benefitOrderId"> The benefit order ID is the identifier for a benefit purchase. </param>
+        /// <param name="benefitType"></param>
+        /// <param name="usageOn"> Date corresponding to the utilization summary record. If the grain of data is monthly, value for this field will be first day of the month. </param>
+        /// <param name="utilizationPercentage"> This is the utilized percentage for the benefit ID. </param>
+        /// <returns> A new <see cref="Models.IncludedQuantityUtilizationSummary"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static IncludedQuantityUtilizationSummary IncludedQuantityUtilizationSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string armSkuName, string benefitId, string benefitOrderId, BillingAccountBenefitKind? benefitType, DateTimeOffset? usageOn, decimal? utilizationPercentage)
+        {
+            return new IncludedQuantityUtilizationSummary(
+                id,
+                name,
+                resourceType,
+                systemData,
+                BenefitKind.IncludedQuantity,
+                default,
+                armSkuName is null && benefitId is null && benefitOrderId is null && usageOn is null && utilizationPercentage is null ? default : new IncludedQuantityUtilizationSummaryProperties(
+                    armSkuName,
+                    benefitId,
+                    benefitOrderId,
+                    default,
+                    usageOn,
+                    default,
+                    utilizationPercentage));
+        }
+
+        /// <summary> Savings plan utilization summary resource. </summary>
+        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
+        /// <param name="name"> The name of the resource. </param>
+        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
+        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
+        /// <param name="armSkuName"> ARM SKU name. For example, 'Compute_Savings_Plan' for savings plan. </param>
+        /// <param name="benefitId"> The benefit ID is the identifier of the benefit. </param>
+        /// <param name="benefitOrderId"> The benefit order ID is the identifier for a benefit purchase. </param>
+        /// <param name="benefitType"></param>
+        /// <param name="usageOn"> Date corresponding to the utilization summary record. If the grain of data is monthly, value for this field will be first day of the month. </param>
+        /// <param name="avgUtilizationPercentage"> This is the average hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the avgUtilizationPercentage value will be equal to the average of the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. </param>
+        /// <param name="minUtilizationPercentage"> This is the minimum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the minUtilizationPercentage value will be equal to the smallest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the lowest utilization percentage was 10% at hour 4, then the value for the minUtilizationPercentage in the response will be 10%. </param>
+        /// <param name="maxUtilizationPercentage"> This is the maximum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the maxUtilizationPercentage value will be equal to the largest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the largest utilization percentage was 90% at hour 5, then the value for the maxUtilizationPercentage in the response will be 90%. </param>
+        /// <returns> A new <see cref="Models.SavingsPlanUtilizationSummary"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static SavingsPlanUtilizationSummary SavingsPlanUtilizationSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string armSkuName, string benefitId, string benefitOrderId, BillingAccountBenefitKind? benefitType, DateTimeOffset? usageOn, decimal? avgUtilizationPercentage, decimal? minUtilizationPercentage, decimal? maxUtilizationPercentage)
+        {
+            return new SavingsPlanUtilizationSummary(
+                id,
+                name,
+                resourceType,
+                systemData,
+                BenefitKind.SavingsPlan,
+                default,
+                armSkuName is null && benefitId is null && benefitOrderId is null && usageOn is null && avgUtilizationPercentage is null && minUtilizationPercentage is null && maxUtilizationPercentage is null ? default : new SavingsPlanUtilizationSummaryProperties(
+                    armSkuName,
+                    benefitId,
+                    benefitOrderId,
+                    default,
+                    usageOn,
+                    default,
+                    avgUtilizationPercentage,
+                    minUtilizationPercentage,
+                    maxUtilizationPercentage));
+        }
+
+        /// <summary> Result of forecast. It contains all columns listed under groupings and aggregation. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="nextLink"> The link (url) to the next page of results. </param>
+        /// <param name="columns"> Array of columns. </param>
+        /// <param name="rows"> Array of rows. </param>
+        /// <param name="location"></param>
+        /// <param name="sku"> SKU of the resource. </param>
+        /// <param name="etag"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.ForecastResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ForecastResult ForecastResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string nextLink, IEnumerable<ForecastColumn> columns, IEnumerable<IList<BinaryData>> rows, AzureLocation? location, string sku, ETag? etag, IReadOnlyDictionary<string, string> tags)
+        {
+            return new ForecastResult(
+                default,
+                name,
+                default,
+                default,
+                sku,
+                default,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default,
+                nextLink is null && columns is null && rows is null ? default : new ForecastProperties(nextLink, (columns ?? new ChangeTrackingList<ForecastColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<BinaryData>>()).ToList(), default));
+        }
+
+        /// <summary> Result of query. It contains all columns listed under groupings and aggregation. </summary>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="nextLink"> The link (url) to the next page of results. </param>
+        /// <param name="columns"> Array of columns. </param>
+        /// <param name="rows"> Array of rows. </param>
+        /// <param name="location"></param>
+        /// <param name="sku"> SKU of the resource. </param>
+        /// <param name="etag"></param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.QueryResult"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static QueryResult QueryResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, string nextLink, IEnumerable<QueryColumn> columns, IEnumerable<IList<BinaryData>> rows, AzureLocation? location, string sku, ETag? etag, IReadOnlyDictionary<string, string> tags)
+        {
+            return new QueryResult(
+                default,
+                name,
+                default,
+                default,
+                sku,
+                default,
+                tags ?? new ChangeTrackingDictionary<string, string>(),
+                default,
+                nextLink is null && columns is null && rows is null ? default : new QueryProperties(nextLink, (columns ?? new ChangeTrackingList<QueryColumn>()).ToList(), (rows ?? new ChangeTrackingList<IList<BinaryData>>()).ToList(), default));
+        }
+
         /// <summary> benefit plan recommendation details. </summary>
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
         /// <param name="name"> The name of the resource. </param>
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The properties of the benefit recommendations. </param>
-        /// <param name="kind"> Reservation or SavingsPlan. </param>
+        /// <param name="kind"></param>
         /// <returns> A new <see cref="Models.BenefitRecommendationModel"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static BenefitRecommendationModel BenefitRecommendationModel(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BenefitRecommendationProperties properties, BillingAccountBenefitKind? kind)
@@ -1930,50 +2283,9 @@ namespace Azure.ResourceManager.CostManagement.Models
                 name,
                 resourceType,
                 systemData,
-                kind,
+                default,
                 default,
                 properties);
-        }
-
-        /// <summary> An export resource. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="format"> The format of the export being delivered. </param>
-        /// <param name="deliveryInfoDestination"> Has destination for the export being delivered. </param>
-        /// <param name="definition"> Has the definition for the export. </param>
-        /// <param name="runHistoryValue"> A list of export runs. </param>
-        /// <param name="partitionData"> If set to true, exported data will be partitioned by size and placed in a blob directory together with a manifest file. </param>
-        /// <param name="nextRunTimeEstimate"> If the export has an active schedule, provides an estimate of the next run time. </param>
-        /// <param name="schedule"> Has schedule information for the export. </param>
-        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
-        /// <returns> A new <see cref="CostManagement.CostManagementExportData"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static CostManagementExportData CostManagementExportData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExportFormatType? format, ExportDeliveryDestination deliveryInfoDestination, ExportDefinition definition, IEnumerable<ExportRun> runHistoryValue, bool? partitionData, DateTimeOffset? nextRunTimeEstimate, ExportSchedule schedule, ETag? eTag)
-        {
-            return new CostManagementExportData(
-                id,
-                name,
-                resourceType,
-                systemData,
-                format is null && deliveryInfoDestination is null && definition is null && runHistoryValue is null && partitionData is null && nextRunTimeEstimate is null && schedule is null ? default : new ExportProperties(
-                    format,
-                    new ExportDeliveryInfo(deliveryInfoDestination, default),
-                    definition,
-                    runHistoryValue is null ? default : new ExportExecutionListResult((runHistoryValue ?? new ChangeTrackingList<ExportRun>()).ToList(), default),
-                    partitionData,
-                    default,
-                    default,
-                    default,
-                    nextRunTimeEstimate,
-                    default,
-                    default,
-                    schedule),
-                default,
-                default,
-                eTag,
-                default);
         }
 
         /// <summary> The common properties of the export. </summary>
@@ -2002,32 +2314,33 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> An export run. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="executionType"> The type of the export run. </param>
-        /// <param name="status"> The last known status of the export run. </param>
+        /// <param name="id"></param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="resourceType"></param>
+        /// <param name="systemData"></param>
+        /// <param name="executionType"></param>
+        /// <param name="status"></param>
         /// <param name="submittedBy"> The identifier for the entity that triggered the export. For on-demand runs it is the user email. For scheduled runs it is 'System'. </param>
         /// <param name="submittedOn"> The time when export was queued to be run. </param>
         /// <param name="processingStartOn"></param>
         /// <param name="processingEndOn"></param>
         /// <param name="fileName"> The name of the exported file. </param>
         /// <param name="runSettings"> The export settings that were in effect for this run. </param>
-        /// <param name="error"> The details of any error. </param>
-        /// <param name="eTag"> eTag of the resource. To handle concurrent update scenario, this field will be used to determine whether the user is updating the latest version or not. </param>
+        /// <param name="error"></param>
+        /// <param name="eTag"></param>
         /// <returns> A new <see cref="Models.ExportRun"/> instance for mocking. </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static ExportRun ExportRun(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, ExportRunExecutionType? executionType, ExportRunExecutionStatus? status, string submittedBy, DateTimeOffset? submittedOn, DateTimeOffset? processingStartOn, DateTimeOffset? processingEndOn, string fileName, CommonExportProperties runSettings, ExportRunErrorDetails error, ETag? eTag)
         {
             return new ExportRun(
-                id,
+                default,
                 name,
-                resourceType,
-                systemData,
-                executionType is null && status is null && submittedBy is null && submittedOn is null && fileName is null && runSettings is null && error is null ? default : new ExportRunProperties(
-                    executionType,
-                    status,
+                default,
+                default,
+                default,
+                submittedBy is null && submittedOn is null && fileName is null && runSettings is null ? default : new ExportRunProperties(
+                    default,
+                    default,
                     submittedBy,
                     submittedOn,
                     default,
@@ -2037,10 +2350,8 @@ namespace Azure.ResourceManager.CostManagement.Models
                     fileName,
                     default,
                     runSettings,
-                    error,
-                    default),
-                eTag,
-                default);
+                    default,
+                    default));
         }
 
         /// <summary> Scheduled action definition. </summary>
@@ -2049,13 +2360,13 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="displayName"> Scheduled action name. </param>
-        /// <param name="fileFormats"> Destination of the view data. Currently only CSV format is supported. </param>
+        /// <param name="fileFormats"></param>
         /// <param name="notification"> Notification properties based on scheduled action kind. </param>
         /// <param name="notificationEmail"> Email address of the point of contact that should get the unsubscribe requests and notification emails. </param>
         /// <param name="schedule"> Schedule of the scheduled action. </param>
-        /// <param name="scope"> For private scheduled action(Create or Update), scope will be empty.&lt;br /&gt; For shared scheduled action(Create or Update By Scope), Cost Management scope can be 'subscriptions/{subscriptionId}' for subscription scope, 'subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}' for resourceGroup scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}' for Billing Account scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/departments/{departmentId}' for Department scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/enrollmentAccounts/{enrollmentAccountId}' for EnrollmentAccount scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}' for BillingProfile scope, 'providers/Microsoft.Billing/billingAccounts/{billingAccountId}/invoiceSections/{invoiceSectionId}' for InvoiceSection scope, '/providers/Microsoft.CostManagement/externalBillingAccounts/{externalBillingAccountName}' for ExternalBillingAccount scope, and '/providers/Microsoft.CostManagement/externalSubscriptions/{externalSubscriptionName}' for ExternalSubscription scope. </param>
+        /// <param name="scope"></param>
         /// <param name="status"> Status of the scheduled action. </param>
-        /// <param name="viewId"> Cost analysis viewId used for scheduled action. For example, '/providers/Microsoft.CostManagement/views/swaggerExample'. </param>
+        /// <param name="viewId"></param>
         /// <param name="eTag"> Resource Etag. For update calls, eTag is optional and can be specified to achieve optimistic concurrency. Fetch the resource's eTag by doing a 'GET' call first and then including the latest eTag as part of the request body or 'If-Match' header while performing the update. For create calls, eTag is not required. </param>
         /// <param name="kind"> Kind of the scheduled action. </param>
         /// <returns> A new <see cref="CostManagement.ScheduledActionData"/> instance for mocking. </returns>
@@ -2067,15 +2378,15 @@ namespace Azure.ResourceManager.CostManagement.Models
                 name,
                 resourceType,
                 systemData,
-                displayName is null && fileFormats is null && notification is null && notificationEmail is null && schedule is null && scope is null && status is null && viewId is null ? default : new ScheduledActionProperties(
+                displayName is null && notification is null && notificationEmail is null && schedule is null && status is null ? default : new ScheduledActionProperties(
                     displayName,
-                    fileFormats is null ? default : new FileDestination((fileFormats ?? new ChangeTrackingList<ScheduledActionFileFormat>()).ToList(), default),
+                    default,
                     notification,
                     notificationEmail,
                     schedule,
-                    scope,
-                    status,
-                    viewId,
+                    default,
+                    status.GetValueOrDefault(),
+                    default,
                     default),
                 eTag,
                 kind,

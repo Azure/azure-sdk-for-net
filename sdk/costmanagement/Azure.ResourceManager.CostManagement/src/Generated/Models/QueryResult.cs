@@ -7,60 +7,34 @@
 
 using System;
 using System.Collections.Generic;
-using Azure;
-using Azure.Core;
-using Azure.ResourceManager.CostManagement;
-using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> Result of query. It contains all columns listed under groupings and aggregation. </summary>
-    public partial class QueryResult : ResourceData
+    public partial class QueryResult : CostManagementResource
     {
-        /// <summary> Keeps track of any properties unknown to the library. </summary>
-        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
         /// <summary> Initializes a new instance of <see cref="QueryResult"/>. </summary>
         internal QueryResult()
         {
-            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="QueryResult"/>. </summary>
-        /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
-        /// <param name="name"> The name of the resource. </param>
-        /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
-        /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
-        /// <param name="properties"> Query properties. </param>
+        /// <param name="id"> Resource Id. </param>
+        /// <param name="name"> Resource name. </param>
+        /// <param name="type"> Resource type. </param>
         /// <param name="location"> Location of the resource. </param>
         /// <param name="sku"> SKU of the resource. </param>
         /// <param name="eTag"> ETag of the resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal QueryResult(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, QueryProperties properties, AzureLocation? location, string sku, ETag? eTag, IReadOnlyDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        /// <param name="properties"> Query properties. </param>
+        internal QueryResult(string id, string name, string @type, string location, string sku, string eTag, IReadOnlyDictionary<string, string> tags, IDictionary<string, BinaryData> additionalBinaryDataProperties, QueryProperties properties) : base(id, name, @type, location, sku, eTag, tags, additionalBinaryDataProperties)
         {
             Properties = properties;
-            Location = location;
-            Sku = sku;
-            ETag = eTag;
-            Tags = tags;
-            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Query properties. </summary>
         internal QueryProperties Properties { get; }
-
-        /// <summary> Location of the resource. </summary>
-        public AzureLocation? Location { get; }
-
-        /// <summary> SKU of the resource. </summary>
-        public string Sku { get; }
-
-        /// <summary> ETag of the resource. </summary>
-        public ETag? ETag { get; }
-
-        /// <summary> Resource tags. </summary>
-        public IReadOnlyDictionary<string, string> Tags { get; }
 
         /// <summary> The link (url) to the next page of results. </summary>
         public string NextLink

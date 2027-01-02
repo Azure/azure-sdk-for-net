@@ -22,20 +22,20 @@ namespace Azure.ResourceManager.CostManagement.Models
         }
 
         /// <summary> Initializes a new instance of <see cref="AlertPropertiesDefinition"/>. </summary>
-        /// <param name="alertType"> type of alert. </param>
+        /// <param name="type"> type of alert. </param>
         /// <param name="category"> Alert category. </param>
         /// <param name="criteria"> Criteria that triggered alert. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AlertPropertiesDefinition(CostManagementAlertType? alertType, CostManagementAlertCategory? category, AlertCriterion? criteria, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AlertPropertiesDefinition(AlertType? @type, CostManagementAlertCategory? category, AlertCriterion? criteria, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            AlertType = alertType;
+            Type = @type;
             Category = category;
             Criteria = criteria;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> type of alert. </summary>
-        public CostManagementAlertType? AlertType { get; set; }
+        public AlertType? Type { get; set; }
 
         /// <summary> Alert category. </summary>
         public CostManagementAlertCategory? Category { get; set; }

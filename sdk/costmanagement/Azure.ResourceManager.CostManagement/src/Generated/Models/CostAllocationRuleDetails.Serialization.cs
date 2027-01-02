@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 writer.WriteStartArray();
                 foreach (SourceCostAllocationEntity item in SourceResources)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<SourceCostAllocationEntity>(item, options);
                 }
                 writer.WriteEndArray();
             }
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 writer.WriteStartArray();
                 foreach (TargetCostAllocationEntity item in TargetResources)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<TargetCostAllocationEntity>(item, options);
                 }
                 writer.WriteEndArray();
             }

@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
 {
     internal partial class ProjectPolicies
     {
-        internal partial class GetByDevCenterCollectionResultOfT : Pageable<DevCenterProjectPolicyData>
+        internal partial class GetByDevCenterCollectionResultOfT : Pageable<ProjectPolicyData>
         {
             private readonly ProjectPolicies _client;
             private readonly Guid _subscriptionId;
@@ -52,7 +52,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDevCenterCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterProjectPolicyData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ProjectPolicyData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -64,7 +64,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     ProjectPolicyListResult result = ProjectPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterProjectPolicyData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ProjectPolicyData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -92,7 +92,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetByDevCenterAsyncCollectionResultOfT : AsyncPageable<DevCenterProjectPolicyData>
+        internal partial class GetByDevCenterAsyncCollectionResultOfT : AsyncPageable<ProjectPolicyData>
         {
             private readonly ProjectPolicies _client;
             private readonly Guid _subscriptionId;
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByDevCenterAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterProjectPolicyData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ProjectPolicyData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -133,7 +133,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterProjectPolicyData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ProjectPolicyData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -145,7 +145,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     ProjectPolicyListResult result = ProjectPolicyListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterProjectPolicyData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ProjectPolicyData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

@@ -12,7 +12,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an Image Definition. </summary>
-    internal partial class ImageDefinitionProperties
+    public partial class ImageDefinitionProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -20,8 +20,8 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ImageDefinitionProperties"/>. </summary>
         internal ImageDefinitionProperties()
         {
-            Tasks = new ChangeTrackingList<DevCenterCustomizationTaskInstance>();
-            UserTasks = new ChangeTrackingList<DevCenterCustomizationTaskInstance>();
+            Tasks = new ChangeTrackingList<CustomizationTaskInstance>();
+            UserTasks = new ChangeTrackingList<CustomizationTaskInstance>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ImageDefinitionProperties"/>. </summary>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="userTasks"> Tasks to run when a user first logs into a Dev Box. </param>
         /// <param name="extends"> Another Image Definition that this one extends. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageDefinitionProperties(DevCenterImageReference imageReference, string fileUri, DevCenterLatestImageBuild latestBuild, ImageValidationStatus? imageValidationStatus, ImageValidationErrorDetails imageValidationErrorDetails, DevCenterCatalogResourceValidationStatus? validationStatus, DevCenterImageReference activeImageReference, DevCenterAutoImageBuildStatus? autoImageBuild, IList<DevCenterCustomizationTaskInstance> tasks, IList<DevCenterCustomizationTaskInstance> userTasks, DevCenterImageDefinitionReference extends, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageDefinitionProperties(ImageReference imageReference, string fileUri, LatestImageBuild latestBuild, ImageValidationStatus? imageValidationStatus, ImageValidationErrorDetails imageValidationErrorDetails, CatalogResourceValidationStatus? validationStatus, ImageReference activeImageReference, AutoImageBuildStatus? autoImageBuild, IList<CustomizationTaskInstance> tasks, IList<CustomizationTaskInstance> userTasks, ImageDefinitionReference extends, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ImageReference = imageReference;
             FileUri = fileUri;
@@ -54,13 +54,13 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Image reference information. </summary>
-        public DevCenterImageReference ImageReference { get; }
+        public ImageReference ImageReference { get; }
 
         /// <summary> The URL to the repository file containing the image definition. </summary>
         public string FileUri { get; }
 
         /// <summary> Details about the latest build. </summary>
-        public DevCenterLatestImageBuild LatestBuild { get; }
+        public LatestImageBuild LatestBuild { get; }
 
         /// <summary> Validation status of the configured image. </summary>
         public ImageValidationStatus? ImageValidationStatus { get; }
@@ -69,21 +69,21 @@ namespace Azure.ResourceManager.DevCenter.Models
         public ImageValidationErrorDetails ImageValidationErrorDetails { get; }
 
         /// <summary> Validation status for the Image Definition. </summary>
-        public DevCenterCatalogResourceValidationStatus? ValidationStatus { get; }
+        public CatalogResourceValidationStatus? ValidationStatus { get; }
 
         /// <summary> Image reference information for the currently active image (only populated during updates). </summary>
-        public DevCenterImageReference ActiveImageReference { get; }
+        public ImageReference ActiveImageReference { get; }
 
         /// <summary> Indicates if automatic image builds will be triggered for image definition updates. </summary>
-        public DevCenterAutoImageBuildStatus? AutoImageBuild { get; }
+        public AutoImageBuildStatus? AutoImageBuild { get; }
 
         /// <summary> Tasks to run at Dev Box provisioning time. </summary>
-        public IList<DevCenterCustomizationTaskInstance> Tasks { get; } = new ChangeTrackingList<DevCenterCustomizationTaskInstance>();
+        public IList<CustomizationTaskInstance> Tasks { get; }
 
         /// <summary> Tasks to run when a user first logs into a Dev Box. </summary>
-        public IList<DevCenterCustomizationTaskInstance> UserTasks { get; } = new ChangeTrackingList<DevCenterCustomizationTaskInstance>();
+        public IList<CustomizationTaskInstance> UserTasks { get; }
 
         /// <summary> Another Image Definition that this one extends. </summary>
-        public DevCenterImageDefinitionReference Extends { get; }
+        public ImageDefinitionReference Extends { get; }
     }
 }

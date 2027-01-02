@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
 {
     internal partial class Skus
     {
-        internal partial class GetByProjectCollectionResultOfT : Pageable<DevCenterSkuDetails>
+        internal partial class GetByProjectCollectionResultOfT : Pageable<DevCenterSku>
         {
             private readonly Skus _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByProjectCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterSkuDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<DevCenterSku>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -61,7 +61,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     SkuListResult result = SkuListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterSkuDetails>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DevCenterSku>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetByProjectAsyncCollectionResultOfT : AsyncPageable<DevCenterSkuDetails>
+        internal partial class GetByProjectAsyncCollectionResultOfT : AsyncPageable<DevCenterSku>
         {
             private readonly Skus _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByProjectAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterSkuDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<DevCenterSku>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterSkuDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevCenterSku>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     SkuListResult result = SkuListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterSkuDetails>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DevCenterSku>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -176,7 +176,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetDevCenterSkusBySubscriptionCollectionResultOfT : Pageable<DevCenterSkuDetails>
+        internal partial class GetBySubscriptionCollectionResultOfT : Pageable<DevCenterSku>
         {
             private readonly Skus _client;
             private readonly Guid _subscriptionId;
@@ -184,13 +184,13 @@ namespace Azure.ResourceManager.DevCenter
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDevCenterSkusBySubscriptionCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySubscriptionCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Skus client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevCenterSkusBySubscriptionCollectionResultOfT(Skus client, Guid subscriptionId, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionCollectionResultOfT(Skus client, Guid subscriptionId, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -199,11 +199,11 @@ namespace Azure.ResourceManager.DevCenter
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDevCenterSkusBySubscriptionCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDevCenterSkusBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterSkuDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetBySubscriptionCollectionResultOfT as an enumerable collection. </returns>
+            public override IEnumerable<Page<DevCenterSku>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     SkuListResult result = SkuListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterSkuDetails>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DevCenterSku>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -228,7 +228,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevCenterSkusBySubscriptionRequest(nextLink, _subscriptionId, _top, _context) : _client.CreateGetDevCenterSkusBySubscriptionRequest(_subscriptionId, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _top, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -243,7 +243,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT : AsyncPageable<DevCenterSkuDetails>
+        internal partial class GetBySubscriptionAsyncCollectionResultOfT : AsyncPageable<DevCenterSku>
         {
             private readonly Skus _client;
             private readonly Guid _subscriptionId;
@@ -251,13 +251,13 @@ namespace Azure.ResourceManager.DevCenter
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetBySubscriptionAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The Skus client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT(Skus client, Guid subscriptionId, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetBySubscriptionAsyncCollectionResultOfT(Skus client, Guid subscriptionId, int? top, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -266,11 +266,11 @@ namespace Azure.ResourceManager.DevCenter
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterSkuDetails>> AsPages(string continuationToken, int? pageSizeHint)
+            /// <returns> The pages of GetBySubscriptionAsyncCollectionResultOfT as an enumerable collection. </returns>
+            public override IAsyncEnumerable<Page<DevCenterSku>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -278,7 +278,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterSkuDetails>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DevCenterSku>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -290,7 +290,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     SkuListResult result = SkuListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterSkuDetails>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DevCenterSku>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -304,7 +304,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetDevCenterSkusBySubscriptionRequest(nextLink, _subscriptionId, _top, _context) : _client.CreateGetDevCenterSkusBySubscriptionRequest(_subscriptionId, _top, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetBySubscriptionRequest(nextLink, _subscriptionId, _top, _context) : _client.CreateGetBySubscriptionRequest(_subscriptionId, _top, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

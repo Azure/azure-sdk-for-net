@@ -20,6 +20,10 @@ namespace Azure.ResourceManager.CostManagement.Mocking
     /// <summary> A class to add extension methods to <see cref="ArmClient"/>. </summary>
     public partial class MockableCostManagementArmClient : ArmResource
     {
+        private ClientDiagnostics _exportsClientDiagnostics;
+        private Exports _exportsRestClient;
+        private ClientDiagnostics _alertsClientDiagnostics;
+        private Alerts _alertsRestClient;
         private ClientDiagnostics _scheduledActionsClientDiagnostics;
         private ScheduledActions _scheduledActionsRestClient;
         private ClientDiagnostics _generateCostDetailsReportClientDiagnostics;
@@ -56,6 +60,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         internal MockableCostManagementArmClient(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
         }
+
+        private ClientDiagnostics ExportsClientDiagnostics => _exportsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.CostManagement.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Exports ExportsRestClient => _exportsRestClient ??= new Exports(ExportsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-03-01");
+
+        private ClientDiagnostics AlertsClientDiagnostics => _alertsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.CostManagement.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
+
+        private Alerts AlertsRestClient => _alertsRestClient ??= new Alerts(AlertsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-03-01");
 
         private ClientDiagnostics ScheduledActionsClientDiagnostics => _scheduledActionsClientDiagnostics ??= new ClientDiagnostics("Azure.ResourceManager.CostManagement.Mocking", ProviderConstants.DefaultProviderNamespace, Diagnostics);
 
@@ -105,50 +117,6 @@ namespace Azure.ResourceManager.CostManagement.Mocking
 
         private PriceSheet PriceSheetRestClient => _priceSheetRestClient ??= new PriceSheet(PriceSheetClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, "2025-03-01");
 
-        /// <summary> Gets an object representing a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> object. </returns>
-        public virtual GenerateDetailedCostReportOperationStatusesResource GetGenerateDetailedCostReportOperationStatusesResource(ResourceIdentifier id)
-        {
-            return new GenerateDetailedCostReportOperationStatusesResource(Client, id);
-        }
-
-        /// <summary> Gets a collection of <see cref="GenerateDetailedCostReportOperationStatusesCollection"/> objects within the specified scope. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="GenerateDetailedCostReportOperationStatusesResource"/> objects. </returns>
-        public virtual GenerateDetailedCostReportOperationStatusesCollection GetAllGenerateDetailedCostReportOperationStatuses(ResourceIdentifier scope)
-        {
-            return new GenerateDetailedCostReportOperationStatusesCollection(Client, scope);
-        }
-
-        /// <summary> Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="operationId"> The target operation Id. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<GenerateDetailedCostReportOperationStatusesResource> GetGenerateDetailedCostReportOperationStatuses(ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            return GetAllGenerateDetailedCostReportOperationStatuses(scope).Get(operationId, cancellationToken);
-        }
-
-        /// <summary> Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="operationId"> The target operation Id. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual async Task<Response<GenerateDetailedCostReportOperationStatusesResource>> GetGenerateDetailedCostReportOperationStatusesAsync(ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
-
-            return await GetAllGenerateDetailedCostReportOperationStatuses(scope).GetAsync(operationId, cancellationToken).ConfigureAwait(false);
-        }
-
         /// <summary> Gets an object representing a <see cref="BudgetResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="BudgetResource"/> object. </returns>
@@ -193,35 +161,20 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             return await GetBudgets(scope).GetAsync(budgetName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="CostManagementExportResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ExportResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CostManagementExportResource"/> object. </returns>
-        public virtual CostManagementExportResource GetCostManagementExportResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ExportResource"/> object. </returns>
+        public virtual ExportResource GetExportResource(ResourceIdentifier id)
         {
-            return new CostManagementExportResource(Client, id);
+            return new ExportResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="CostManagementExportCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="ExportCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="CostManagementExportResource"/> objects. </returns>
-        public virtual CostManagementExportCollection GetCostManagementExports(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="ExportResource"/> objects. </returns>
+        public virtual ExportCollection GetExports(ResourceIdentifier scope)
         {
-            return new CostManagementExportCollection(Client, scope);
-        }
-
-        /// <summary> The operation to get the export for the defined scope by export name. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="exportName"> Export Name. </param>
-        /// <param name="expand"> May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last 10 runs of the export. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="exportName"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="exportName"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<CostManagementExportResource> GetCostManagementExport(ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(exportName, nameof(exportName));
-
-            return GetCostManagementExports(scope).Get(exportName, expand, cancellationToken);
+            return new ExportCollection(Client, scope);
         }
 
         /// <summary> The operation to get the export for the defined scope by export name. </summary>
@@ -232,11 +185,26 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="exportName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="exportName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CostManagementExportResource>> GetCostManagementExportAsync(ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
+        public virtual Response<ExportResource> GetExport(ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(exportName, nameof(exportName));
 
-            return await GetCostManagementExports(scope).GetAsync(exportName, expand, cancellationToken).ConfigureAwait(false);
+            return GetExports(scope).Get(exportName, expand, cancellationToken);
+        }
+
+        /// <summary> The operation to get the export for the defined scope by export name. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="exportName"> Export Name. </param>
+        /// <param name="expand"> May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last 10 runs of the export. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="exportName"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="exportName"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<ExportResource>> GetExportAsync(ResourceIdentifier scope, string exportName, string expand = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(exportName, nameof(exportName));
+
+            return await GetExports(scope).GetAsync(exportName, expand, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="GenerateDetailedCostReportOperationResultResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -283,6 +251,50 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
             return await GetGenerateDetailedCostReportOperationResults(scope).GetAsync(waitUntil, operationId, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary> Gets an object representing a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="GenerateDetailedCostReportOperationStatusesResource"/> object. </returns>
+        public virtual GenerateDetailedCostReportOperationStatusesResource GetGenerateDetailedCostReportOperationStatusesResource(ResourceIdentifier id)
+        {
+            return new GenerateDetailedCostReportOperationStatusesResource(Client, id);
+        }
+
+        /// <summary> Gets a collection of <see cref="GenerateDetailedCostReportOperationStatusesCollection"/> objects within the specified scope. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <returns> Returns a collection of <see cref="GenerateDetailedCostReportOperationStatusesResource"/> objects. </returns>
+        public virtual GenerateDetailedCostReportOperationStatusesCollection GetAllGenerateDetailedCostReportOperationStatuses(ResourceIdentifier scope)
+        {
+            return new GenerateDetailedCostReportOperationStatusesCollection(Client, scope);
+        }
+
+        /// <summary> Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="operationId"> The target operation Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual Response<GenerateDetailedCostReportOperationStatusesResource> GetGenerateDetailedCostReportOperationStatuses(ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            return GetAllGenerateDetailedCostReportOperationStatuses(scope).Get(operationId, cancellationToken);
+        }
+
+        /// <summary> Get the status of the specified operation. This link is provided in the GenerateDetailedCostReport creation request response header. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="operationId"> The target operation Id. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<GenerateDetailedCostReportOperationStatusesResource>> GetGenerateDetailedCostReportOperationStatusesAsync(ResourceIdentifier scope, string operationId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
+
+            return await GetAllGenerateDetailedCostReportOperationStatuses(scope).GetAsync(operationId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="TenantsCostManagementViewsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -337,34 +349,20 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             return await GetAllCostManagementViews(scope).GetAsync(viewName, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="CostManagementAlertResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="AlertResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CostManagementAlertResource"/> object. </returns>
-        public virtual CostManagementAlertResource GetCostManagementAlertResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AlertResource"/> object. </returns>
+        public virtual AlertResource GetAlertResource(ResourceIdentifier id)
         {
-            return new CostManagementAlertResource(Client, id);
+            return new AlertResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="CostManagementAlertCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="AlertCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="CostManagementAlertResource"/> objects. </returns>
-        public virtual CostManagementAlertCollection GetCostManagementAlerts(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="AlertResource"/> objects. </returns>
+        public virtual AlertCollection GetAlerts(ResourceIdentifier scope)
         {
-            return new CostManagementAlertCollection(Client, scope);
-        }
-
-        /// <summary> Gets the alert for the scope by alert ID. </summary>
-        /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <param name="alertId"> Alert ID. </param>
-        /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="alertId"/> is null. </exception>
-        /// <exception cref="ArgumentException"> <paramref name="alertId"/> is an empty string, and was expected to be non-empty. </exception>
-        [ForwardsClientCalls]
-        public virtual Response<CostManagementAlertResource> GetCostManagementAlert(ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
-        {
-            Argument.AssertNotNullOrEmpty(alertId, nameof(alertId));
-
-            return GetCostManagementAlerts(scope).Get(alertId, cancellationToken);
+            return new AlertCollection(Client, scope);
         }
 
         /// <summary> Gets the alert for the scope by alert ID. </summary>
@@ -374,11 +372,25 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="alertId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="alertId"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CostManagementAlertResource>> GetCostManagementAlertAsync(ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
+        public virtual Response<AlertResource> GetAlert(ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(alertId, nameof(alertId));
 
-            return await GetCostManagementAlerts(scope).GetAsync(alertId, cancellationToken).ConfigureAwait(false);
+            return GetAlerts(scope).Get(alertId, cancellationToken);
+        }
+
+        /// <summary> Gets the alert for the scope by alert ID. </summary>
+        /// <param name="scope"> The scope of the resource collection to get. </param>
+        /// <param name="alertId"> Alert ID. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="alertId"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="alertId"/> is an empty string, and was expected to be non-empty. </exception>
+        [ForwardsClientCalls]
+        public virtual async Task<Response<AlertResource>> GetAlertAsync(ResourceIdentifier scope, string alertId, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNullOrEmpty(alertId, nameof(alertId));
+
+            return await GetAlerts(scope).GetAsync(alertId, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary> Gets an object representing a <see cref="TenantScheduledActionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -433,20 +445,20 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             return await GetScheduledActions(scope).GetAsync(name, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="CostManagementSettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="SettingResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CostManagementSettingResource"/> object. </returns>
-        public virtual CostManagementSettingResource GetCostManagementSettingResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SettingResource"/> object. </returns>
+        public virtual SettingResource GetSettingResource(ResourceIdentifier id)
         {
-            return new CostManagementSettingResource(Client, id);
+            return new SettingResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="CostManagementSettingCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="SettingCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="CostManagementSettingResource"/> objects. </returns>
-        public virtual CostManagementSettingCollection GetCostManagementSettings(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="SettingResource"/> objects. </returns>
+        public virtual SettingCollection GetSettings(ResourceIdentifier scope)
         {
-            return new CostManagementSettingCollection(Client, scope);
+            return new SettingCollection(Client, scope);
         }
 
         /// <summary> Get the setting from the given scope by name. </summary>
@@ -454,9 +466,9 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="type"> Setting type. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual Response<CostManagementSettingResource> GetCostManagementSetting(ResourceIdentifier scope, CostManagementSettingType @type, CancellationToken cancellationToken = default)
+        public virtual Response<SettingResource> GetSetting(ResourceIdentifier scope, SettingType @type, CancellationToken cancellationToken = default)
         {
-            return GetCostManagementSettings(scope).Get(@type, cancellationToken);
+            return GetSettings(scope).Get(@type, cancellationToken);
         }
 
         /// <summary> Get the setting from the given scope by name. </summary>
@@ -464,25 +476,25 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="type"> Setting type. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CostManagementSettingResource>> GetCostManagementSettingAsync(ResourceIdentifier scope, CostManagementSettingType @type, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<SettingResource>> GetSettingAsync(ResourceIdentifier scope, SettingType @type, CancellationToken cancellationToken = default)
         {
-            return await GetCostManagementSettings(scope).GetAsync(@type, cancellationToken).ConfigureAwait(false);
+            return await GetSettings(scope).GetAsync(@type, cancellationToken).ConfigureAwait(false);
         }
 
-        /// <summary> Gets an object representing a <see cref="CostAllocationRuleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CostAllocationRuleDefinitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="CostAllocationRuleResource"/> object. </returns>
-        public virtual CostAllocationRuleResource GetCostAllocationRuleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CostAllocationRuleDefinitionResource"/> object. </returns>
+        public virtual CostAllocationRuleDefinitionResource GetCostAllocationRuleDefinitionResource(ResourceIdentifier id)
         {
-            return new CostAllocationRuleResource(Client, id);
+            return new CostAllocationRuleDefinitionResource(Client, id);
         }
 
-        /// <summary> Gets a collection of <see cref="CostAllocationRuleCollection"/> objects within the specified scope. </summary>
+        /// <summary> Gets a collection of <see cref="CostAllocationRuleDefinitionCollection"/> objects within the specified scope. </summary>
         /// <param name="scope"> The scope of the resource collection to get. </param>
-        /// <returns> Returns a collection of <see cref="CostAllocationRuleResource"/> objects. </returns>
-        public virtual CostAllocationRuleCollection GetCostAllocationRules(ResourceIdentifier scope)
+        /// <returns> Returns a collection of <see cref="CostAllocationRuleDefinitionResource"/> objects. </returns>
+        public virtual CostAllocationRuleDefinitionCollection GetCostAllocationRuleDefinitions(ResourceIdentifier scope)
         {
-            return new CostAllocationRuleCollection(Client, scope);
+            return new CostAllocationRuleDefinitionCollection(Client, scope);
         }
 
         /// <summary> Get a cost allocation rule by rule name and billing account or enterprise enrollment. </summary>
@@ -492,11 +504,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="ruleName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<CostAllocationRuleResource> GetCostAllocationRule(ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
+        public virtual Response<CostAllocationRuleDefinitionResource> GetCostAllocationRuleDefinition(ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleName, nameof(ruleName));
 
-            return GetCostAllocationRules(scope).Get(ruleName, cancellationToken);
+            return GetCostAllocationRuleDefinitions(scope).Get(ruleName, cancellationToken);
         }
 
         /// <summary> Get a cost allocation rule by rule name and billing account or enterprise enrollment. </summary>
@@ -506,23 +518,23 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="ruleName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="ruleName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<CostAllocationRuleResource>> GetCostAllocationRuleAsync(ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CostAllocationRuleDefinitionResource>> GetCostAllocationRuleDefinitionAsync(ResourceIdentifier scope, string ruleName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(ruleName, nameof(ruleName));
 
-            return await GetCostAllocationRules(scope).GetAsync(ruleName, cancellationToken).ConfigureAwait(false);
+            return await GetCostAllocationRuleDefinitions(scope).GetAsync(ruleName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// Checks availability and correctness of the name for a scheduled action within the given scope.
+        /// The operation to list all exports at the given scope.
         /// <list type="bullet">
         /// <item>
         /// <term> Request Path. </term>
-        /// <description> /{scope}/providers/Microsoft.CostManagement/checkNameAvailability. </description>
+        /// <description> /{scope}/providers/Microsoft.CostManagement/exports. </description>
         /// </item>
         /// <item>
         /// <term> Operation Id. </term>
-        /// <description> ScheduledActionsOperationGroup_CheckNameAvailabilityByScope. </description>
+        /// <description> Exports_List. </description>
         /// </item>
         /// <item>
         /// <term> Default Api Version. </term>
@@ -531,15 +543,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// </list>
         /// </summary>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Scheduled action to be created or updated. </param>
+        /// <param name="expand"> May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last run of each export. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<CostManagementNameAvailabilityResult>> CheckCostManagementNameAvailabilityByScopeScheduledActionAsync(ResourceIdentifier scope, CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        public virtual async Task<Response<ExportListResult>> GetAllAsync(ResourceIdentifier scope, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
-            Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementArmClient.CheckCostManagementNameAvailabilityByScopeScheduledAction");
+            using DiagnosticScope scope0 = ExportsClientDiagnostics.CreateScope("MockableCostManagementArmClient.GetAll");
             scope0.Start();
             try
             {
@@ -547,9 +558,154 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateCheckCostManagementNameAvailabilityByScopeScheduledActionRequest(scope.ToString(), CostManagementNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ExportsRestClient.CreateGetAllRequest(scope.ToString(), expand, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<CostManagementNameAvailabilityResult> response = Response.FromValue(CostManagementNameAvailabilityResult.FromResponse(result), result);
+                Response<ExportListResult> response = Response.FromValue(ExportListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope0.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The operation to list all exports at the given scope.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.CostManagement/exports. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Exports_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="expand"> May be used to expand the properties within an export. Currently only 'runHistory' is supported and will return information for the last run of each export. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        public virtual Response<ExportListResult> GetAll(ResourceIdentifier scope, string expand = default, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            using DiagnosticScope scope0 = ExportsClientDiagnostics.CreateScope("MockableCostManagementArmClient.GetAll");
+            scope0.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = ExportsRestClient.CreateGetAllRequest(scope.ToString(), expand, context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<ExportListResult> response = Response.FromValue(ExportListResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope0.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Lists the alerts for scope defined.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.CostManagement/alerts. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Alerts_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        public virtual async Task<Response<AlertsResult>> GetAllAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            using DiagnosticScope scope0 = AlertsClientDiagnostics.CreateScope("MockableCostManagementArmClient.GetAll");
+            scope0.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AlertsRestClient.CreateGetAllRequest(scope.ToString(), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<AlertsResult> response = Response.FromValue(AlertsResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope0.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Lists the alerts for scope defined.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.CostManagement/alerts. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> Alerts_List. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
+        public virtual Response<AlertsResult> GetAll(ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+
+            using DiagnosticScope scope0 = AlertsClientDiagnostics.CreateScope("MockableCostManagementArmClient.GetAll");
+            scope0.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = AlertsRestClient.CreateGetAllRequest(scope.ToString(), context);
+                Response result = Pipeline.ProcessMessage(message, context);
+                Response<AlertsResult> response = Response.FromValue(AlertsResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -584,12 +740,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Scheduled action to be created or updated. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual Response<CostManagementNameAvailabilityResult> CheckCostManagementNameAvailabilityByScopeScheduledAction(ResourceIdentifier scope, CostManagementNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> CheckNameAvailabilityByScopeAsync(ResourceIdentifier scope, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementArmClient.CheckCostManagementNameAvailabilityByScopeScheduledAction");
+            using DiagnosticScope scope0 = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementArmClient.CheckNameAvailabilityByScope");
             scope0.Start();
             try
             {
@@ -597,9 +753,59 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ScheduledActionsRestClient.CreateCheckCostManagementNameAvailabilityByScopeScheduledActionRequest(scope.ToString(), CostManagementNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = ScheduledActionsRestClient.CreateCheckNameAvailabilityByScopeRequest(scope.ToString(), CheckNameAvailabilityContent.ToRequestContent(content), context);
+                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
+                if (response.Value == null)
+                {
+                    throw new RequestFailedException(response.GetRawResponse());
+                }
+                return response;
+            }
+            catch (Exception e)
+            {
+                scope0.Failed(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Checks availability and correctness of the name for a scheduled action within the given scope.
+        /// <list type="bullet">
+        /// <item>
+        /// <term> Request Path. </term>
+        /// <description> /{scope}/providers/Microsoft.CostManagement/checkNameAvailability. </description>
+        /// </item>
+        /// <item>
+        /// <term> Operation Id. </term>
+        /// <description> ScheduledActionsOperationGroup_CheckNameAvailabilityByScope. </description>
+        /// </item>
+        /// <item>
+        /// <term> Default Api Version. </term>
+        /// <description> 2025-03-01. </description>
+        /// </item>
+        /// </list>
+        /// </summary>
+        /// <param name="scope"> The scope that the resource will apply against. </param>
+        /// <param name="content"> Scheduled action to be created or updated. </param>
+        /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
+        public virtual Response<CheckNameAvailabilityResult> CheckNameAvailabilityByScope(ResourceIdentifier scope, CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        {
+            Argument.AssertNotNull(scope, nameof(scope));
+            Argument.AssertNotNull(content, nameof(content));
+
+            using DiagnosticScope scope0 = ScheduledActionsClientDiagnostics.CreateScope("MockableCostManagementArmClient.CheckNameAvailabilityByScope");
+            scope0.Start();
+            try
+            {
+                RequestContext context = new RequestContext
+                {
+                    CancellationToken = cancellationToken
+                };
+                HttpMessage message = ScheduledActionsRestClient.CreateCheckNameAvailabilityByScopeRequest(scope.ToString(), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<CostManagementNameAvailabilityResult> response = Response.FromValue(CostManagementNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -748,13 +954,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create cost details operation. </param>
+        /// <param name="generateCostDetailsReportRequestDefinition"> Parameters supplied to the Create cost details operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<CostDetailsOperationResults>> CreateOperationAsync(WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="generateCostDetailsReportRequestDefinition"/> is null. </exception>
+        public virtual async Task<ArmOperation<CostDetailsOperationResults>> CreateOperationAsync(WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportRequestDefinition generateCostDetailsReportRequestDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(generateCostDetailsReportRequestDefinition, nameof(generateCostDetailsReportRequestDefinition));
 
             using DiagnosticScope scope0 = GenerateCostDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.CreateOperation");
             scope0.Start();
@@ -764,7 +970,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateCostDetailsReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateCostDetailsReportContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateCostDetailsReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateCostDetailsReportRequestDefinition.ToRequestContent(generateCostDetailsReportRequestDefinition), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<CostDetailsOperationResults> operation = new CostManagementArmOperation<CostDetailsOperationResults>(
                     new CostDetailsOperationResultsOperationSource(),
@@ -805,13 +1011,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create cost details operation. </param>
+        /// <param name="generateCostDetailsReportRequestDefinition"> Parameters supplied to the Create cost details operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<CostDetailsOperationResults> CreateOperation(WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="generateCostDetailsReportRequestDefinition"/> is null. </exception>
+        public virtual ArmOperation<CostDetailsOperationResults> CreateOperation(WaitUntil waitUntil, ResourceIdentifier scope, GenerateCostDetailsReportRequestDefinition generateCostDetailsReportRequestDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(generateCostDetailsReportRequestDefinition, nameof(generateCostDetailsReportRequestDefinition));
 
             using DiagnosticScope scope0 = GenerateCostDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.CreateOperation");
             scope0.Start();
@@ -821,7 +1027,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateCostDetailsReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateCostDetailsReportContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateCostDetailsReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateCostDetailsReportRequestDefinition.ToRequestContent(generateCostDetailsReportRequestDefinition), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<CostDetailsOperationResults> operation = new CostManagementArmOperation<CostDetailsOperationResults>(
                     new CostDetailsOperationResultsOperationSource(),
@@ -967,7 +1173,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitRecommendationModel"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BenefitRecommendationModel> GetBenefitRecommendationsAsync(ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<BenefitRecommendationModel> GetAllAsync(ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -975,14 +1181,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitRecommendations.GetBenefitRecommendationsAsyncCollectionResultOfT(
+            return new BenefitRecommendations.GetAllAsyncCollectionResultOfT(
                 BenefitRecommendationsRestClient,
                 scope.ToString(),
                 filter,
                 @orderby,
                 expand,
                 context,
-                "MockableCostManagementArmClient.GetBenefitRecommendations");
+                "MockableCostManagementArmClient.GetAll");
         }
 
         /// <summary>
@@ -1009,7 +1215,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitRecommendationModel"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BenefitRecommendationModel> GetBenefitRecommendations(ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<BenefitRecommendationModel> GetAll(ResourceIdentifier scope, string filter = default, string @orderby = default, string expand = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1017,14 +1223,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitRecommendations.GetBenefitRecommendationsCollectionResultOfT(
+            return new BenefitRecommendations.GetAllCollectionResultOfT(
                 BenefitRecommendationsRestClient,
                 scope.ToString(),
                 filter,
                 @orderby,
                 expand,
                 context,
-                "MockableCostManagementArmClient.GetBenefitRecommendations");
+                "MockableCostManagementArmClient.GetAll");
         }
 
         /// <summary>
@@ -1050,7 +1256,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingAccountIdAsync(ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<BenefitUtilizationSummary> GetByBillingAccountIdAsync(ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1058,13 +1264,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingAccountIdAsyncCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetByBillingAccountIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 grainParameter?.ToString(),
                 filter,
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingAccountId");
+                "MockableCostManagementArmClient.GetByBillingAccountId");
         }
 
         /// <summary>
@@ -1090,7 +1296,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingAccountId(ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<BenefitUtilizationSummary> GetByBillingAccountId(ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1098,13 +1304,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingAccountIdCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetByBillingAccountIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 grainParameter?.ToString(),
                 filter,
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingAccountId");
+                "MockableCostManagementArmClient.GetByBillingAccountId");
         }
 
         /// <summary>
@@ -1130,7 +1336,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingProfileIdAsync(ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<BenefitUtilizationSummary> GetByBillingProfileIdAsync(ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1138,14 +1344,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingProfileIdAsyncCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetByBillingProfileIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
                 grainParameter?.ToString(),
                 filter,
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingProfileId");
+                "MockableCostManagementArmClient.GetByBillingProfileId");
         }
 
         /// <summary>
@@ -1171,7 +1377,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesByBillingProfileId(ResourceIdentifier scope, GrainContent? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<BenefitUtilizationSummary> GetByBillingProfileId(ResourceIdentifier scope, GrainParameter? grainParameter = default, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1179,14 +1385,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesByBillingProfileIdCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetByBillingProfileIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
                 grainParameter?.ToString(),
                 filter,
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesByBillingProfileId");
+                "MockableCostManagementArmClient.GetByBillingProfileId");
         }
 
         /// <summary>
@@ -1212,7 +1418,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanOrderAsync(ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<BenefitUtilizationSummary> GetBySavingsPlanOrderAsync(ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1220,13 +1426,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanOrderAsyncCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBySavingsPlanOrderAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 filter,
                 grainParameter?.ToString(),
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanOrder");
+                "MockableCostManagementArmClient.GetBySavingsPlanOrder");
         }
 
         /// <summary>
@@ -1252,7 +1458,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanOrder(ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<BenefitUtilizationSummary> GetBySavingsPlanOrder(ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1260,13 +1466,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanOrderCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBySavingsPlanOrderCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Name,
                 filter,
                 grainParameter?.ToString(),
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanOrder");
+                "MockableCostManagementArmClient.GetBySavingsPlanOrder");
         }
 
         /// <summary>
@@ -1292,7 +1498,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanIdAsync(ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<BenefitUtilizationSummary> GetBySavingsPlanIdAsync(ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1300,14 +1506,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanIdAsyncCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBySavingsPlanIdAsyncCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
                 filter,
                 grainParameter?.ToString(),
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanId");
+                "MockableCostManagementArmClient.GetBySavingsPlanId");
         }
 
         /// <summary>
@@ -1333,7 +1539,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
         /// <returns> A collection of <see cref="BenefitUtilizationSummary"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<BenefitUtilizationSummary> GetBenefitUtilizationSummariesBySavingsPlanId(ResourceIdentifier scope, string filter = default, GrainContent? grainParameter = default, CancellationToken cancellationToken = default)
+        public virtual Pageable<BenefitUtilizationSummary> GetBySavingsPlanId(ResourceIdentifier scope, string filter = default, GrainParameter? grainParameter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -1341,14 +1547,14 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new BenefitUtilizationSummaries.GetBenefitUtilizationSummariesBySavingsPlanIdCollectionResultOfT(
+            return new BenefitUtilizationSummaries.GetBySavingsPlanIdCollectionResultOfT(
                 BenefitUtilizationSummariesRestClient,
                 scope.Parent.Name,
                 scope.Name,
                 filter,
                 grainParameter?.ToString(),
                 context,
-                "MockableCostManagementArmClient.GetBenefitUtilizationSummariesBySavingsPlanId");
+                "MockableCostManagementArmClient.GetBySavingsPlanId");
         }
 
         /// <summary>
@@ -1373,12 +1579,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportBillingAccountScopeAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByBillingAccountAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingAccountScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByBillingAccount");
             scope0.Start();
             try
             {
@@ -1386,7 +1592,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportBillingAccountScopeRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByBillingAccountRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1430,12 +1636,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportBillingAccountScope(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByBillingAccount(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingAccountScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByBillingAccount");
             scope0.Start();
             try
             {
@@ -1443,7 +1649,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportBillingAccountScopeRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByBillingAccountRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1487,12 +1693,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportBillingProfileScopeAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByBillingProfileAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingProfileScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByBillingProfile");
             scope0.Start();
             try
             {
@@ -1500,7 +1706,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportBillingProfileScopeRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByBillingProfileRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1544,12 +1750,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportBillingProfileScope(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByBillingProfile(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportBillingProfileScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByBillingProfile");
             scope0.Start();
             try
             {
@@ -1557,7 +1763,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportBillingProfileScopeRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByBillingProfileRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1601,12 +1807,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportReservationOrderScopeAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByReservationOrderIdAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationOrderScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByReservationOrderId");
             scope0.Start();
             try
             {
@@ -1614,7 +1820,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportReservationOrderScopeRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByReservationOrderIdRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1658,12 +1864,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportReservationOrderScope(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByReservationOrderId(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationOrderScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByReservationOrderId");
             scope0.Start();
             try
             {
@@ -1671,7 +1877,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportReservationOrderScopeRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByReservationOrderIdRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1715,12 +1921,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportReservationScopeAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateByReservationIdAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByReservationId");
             scope0.Start();
             try
             {
@@ -1728,7 +1934,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportReservationScopeRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByReservationIdRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1772,12 +1978,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportReservationScope(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateByReservationId(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportReservationScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateByReservationId");
             scope0.Start();
             try
             {
@@ -1785,7 +1991,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportReservationScopeRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateByReservationIdRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1829,12 +2035,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBySavingsPlanOrderIdAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBySavingsPlanOrderId");
             scope0.Start();
             try
             {
@@ -1842,7 +2048,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBySavingsPlanOrderIdRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1886,12 +2092,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScope(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBySavingsPlanOrderId(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportSavingsPlanOrderScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBySavingsPlanOrderId");
             scope0.Start();
             try
             {
@@ -1899,7 +2105,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBySavingsPlanOrderIdRequest(scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -1943,12 +2149,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<BenefitUtilizationSummariesOperationStatus>> GenerateBySavingsPlanIdAsync(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBySavingsPlanId");
             scope0.Start();
             try
             {
@@ -1956,7 +2162,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBySavingsPlanIdRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -2000,12 +2206,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="content"> Async Benefit Utilization Summary report to be created. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<BenefitUtilizationSummariesOperationStatus> GenerateBySavingsPlanId(WaitUntil waitUntil, ResourceIdentifier scope, BenefitUtilizationSummariesContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScope");
+            using DiagnosticScope scope0 = GenerateBenefitUtilizationSummariesReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.GenerateBySavingsPlanId");
             scope0.Start();
             try
             {
@@ -2013,7 +2219,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateBenefitUtilizationSummariesReportRestClient.CreateGenerateBySavingsPlanIdRequest(scope.Parent.Name, scope.Name, BenefitUtilizationSummariesContent.ToRequestContent(content), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus> operation = new CostManagementArmOperation<BenefitUtilizationSummariesOperationStatus>(
                     new BenefitUtilizationSummariesOperationStatusOperationSource(),
@@ -2054,13 +2260,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create detailed cost report operation. </param>
+        /// <param name="generateDetailedCostReportDefinition"> Parameters supplied to the Create detailed cost report operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual async Task<ArmOperation<GenerateDetailedCostReportOperationResultResource>> CreateOperationAsync(WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="generateDetailedCostReportDefinition"/> is null. </exception>
+        public virtual async Task<ArmOperation<GenerateDetailedCostReportOperationResultResource>> CreateOperationAsync(WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportDefinition generateDetailedCostReportDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(generateDetailedCostReportDefinition, nameof(generateDetailedCostReportDefinition));
 
             using DiagnosticScope scope0 = GenerateDetailedCostReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.CreateOperation");
             scope0.Start();
@@ -2070,7 +2276,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateDetailedCostReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateDetailedCostReportContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateDetailedCostReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateDetailedCostReportDefinition.ToRequestContent(generateDetailedCostReportDefinition), context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<GenerateDetailedCostReportOperationResultResource> operation = new CostManagementArmOperation<GenerateDetailedCostReportOperationResultResource>(
                     new GenerateDetailedCostReportOperationResultResourceOperationSource(Client),
@@ -2111,13 +2317,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// </summary>
         /// <param name="waitUntil"> <see cref="WaitUntil.Completed"/> if the method should wait to return until the long-running operation has completed on the service; <see cref="WaitUntil.Started"/> if it should return after starting the operation. For more information on long-running operations, please see <see href="https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md"> Azure.Core Long-Running Operation samples</see>. </param>
         /// <param name="scope"> The scope that the resource will apply against. </param>
-        /// <param name="content"> Parameters supplied to the Create detailed cost report operation. </param>
+        /// <param name="generateDetailedCostReportDefinition"> Parameters supplied to the Create detailed cost report operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="content"/> is null. </exception>
-        public virtual ArmOperation<GenerateDetailedCostReportOperationResultResource> CreateOperation(WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportContent content, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="generateDetailedCostReportDefinition"/> is null. </exception>
+        public virtual ArmOperation<GenerateDetailedCostReportOperationResultResource> CreateOperation(WaitUntil waitUntil, ResourceIdentifier scope, GenerateDetailedCostReportDefinition generateDetailedCostReportDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
-            Argument.AssertNotNull(content, nameof(content));
+            Argument.AssertNotNull(generateDetailedCostReportDefinition, nameof(generateDetailedCostReportDefinition));
 
             using DiagnosticScope scope0 = GenerateDetailedCostReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.CreateOperation");
             scope0.Start();
@@ -2127,7 +2333,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateDetailedCostReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateDetailedCostReportContent.ToRequestContent(content), context);
+                HttpMessage message = GenerateDetailedCostReportRestClient.CreateCreateOperationRequest(scope.ToString(), GenerateDetailedCostReportDefinition.ToRequestContent(generateDetailedCostReportDefinition), context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<GenerateDetailedCostReportOperationResultResource> operation = new CostManagementArmOperation<GenerateDetailedCostReportOperationResultResource>(
                     new GenerateDetailedCostReportOperationResultResourceOperationSource(Client),
@@ -2171,12 +2377,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="filter"> May be used to filter forecasts by properties/usageDate (Utc time), properties/chargeType or properties/grain. The filter supports 'eq', 'lt', 'gt', 'le', 'ge', and 'and'. It does not currently support 'ne', 'or', or 'not'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="forecastDefinition"/> is null. </exception>
-        public virtual async Task<Response<ForecastResult>> UsageForecastAsync(ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<ForecastResult>> UsageAsync(ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(forecastDefinition, nameof(forecastDefinition));
 
-            using DiagnosticScope scope0 = ForecastClientDiagnostics.CreateScope("MockableCostManagementArmClient.UsageForecast");
+            using DiagnosticScope scope0 = ForecastClientDiagnostics.CreateScope("MockableCostManagementArmClient.Usage");
             scope0.Start();
             try
             {
@@ -2184,7 +2390,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ForecastRestClient.CreateUsageForecastRequest(scope.ToString(), ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
+                HttpMessage message = ForecastRestClient.CreateUsageRequest(scope.ToString(), ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ForecastResult> response = Response.FromValue(ForecastResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -2222,12 +2428,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="filter"> May be used to filter forecasts by properties/usageDate (Utc time), properties/chargeType or properties/grain. The filter supports 'eq', 'lt', 'gt', 'le', 'ge', and 'and'. It does not currently support 'ne', 'or', or 'not'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="forecastDefinition"/> is null. </exception>
-        public virtual Response<ForecastResult> UsageForecast(ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
+        public virtual Response<ForecastResult> Usage(ResourceIdentifier scope, ForecastDefinition forecastDefinition, string filter = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(forecastDefinition, nameof(forecastDefinition));
 
-            using DiagnosticScope scope0 = ForecastClientDiagnostics.CreateScope("MockableCostManagementArmClient.UsageForecast");
+            using DiagnosticScope scope0 = ForecastClientDiagnostics.CreateScope("MockableCostManagementArmClient.Usage");
             scope0.Start();
             try
             {
@@ -2235,7 +2441,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = ForecastRestClient.CreateUsageForecastRequest(scope.ToString(), ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
+                HttpMessage message = ForecastRestClient.CreateUsageRequest(scope.ToString(), ForecastDefinition.ToRequestContent(forecastDefinition), filter, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ForecastResult> response = Response.FromValue(ForecastResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -2275,8 +2481,8 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<CostManagementDimension> GetDimensionsAsync(ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<Dimension> GetAllAsync(ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -2284,7 +2490,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new Dimensions.GetDimensionsAsyncCollectionResultOfT(
+            return new Dimensions.GetAllAsyncCollectionResultOfT(
                 DimensionsRestClient,
                 scope.ToString(),
                 filter,
@@ -2292,7 +2498,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 skiptoken,
                 top,
                 context,
-                "MockableCostManagementArmClient.GetDimensions");
+                "MockableCostManagementArmClient.GetAll");
         }
 
         /// <summary>
@@ -2319,8 +2525,8 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="top"> May be used to limit the number of results to the most recent N dimension data. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        /// <returns> A collection of <see cref="CostManagementDimension"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<CostManagementDimension> GetDimensions(ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="Dimension"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<Dimension> GetAll(ResourceIdentifier scope, string filter = default, string expand = default, string skiptoken = default, int? top = default, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
@@ -2328,7 +2534,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
             {
                 CancellationToken = cancellationToken
             };
-            return new Dimensions.GetDimensionsCollectionResultOfT(
+            return new Dimensions.GetAllCollectionResultOfT(
                 DimensionsRestClient,
                 scope.ToString(),
                 filter,
@@ -2336,7 +2542,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 skiptoken,
                 top,
                 context,
-                "MockableCostManagementArmClient.GetDimensions");
+                "MockableCostManagementArmClient.GetAll");
         }
 
         /// <summary>
@@ -2360,12 +2566,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="queryDefinition"> Parameters supplied to the CreateOrUpdate Query Config operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="queryDefinition"/> is null. </exception>
-        public virtual async Task<Response<QueryResult>> UsageQueryAsync(ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<QueryResult>> UsageAsync(ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(queryDefinition, nameof(queryDefinition));
 
-            using DiagnosticScope scope0 = QueryClientDiagnostics.CreateScope("MockableCostManagementArmClient.UsageQuery");
+            using DiagnosticScope scope0 = QueryClientDiagnostics.CreateScope("MockableCostManagementArmClient.Usage");
             scope0.Start();
             try
             {
@@ -2373,7 +2579,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = QueryRestClient.CreateUsageQueryRequest(scope.ToString(), QueryDefinition.ToRequestContent(queryDefinition), context);
+                HttpMessage message = QueryRestClient.CreateUsageRequest(scope.ToString(), QueryDefinition.ToRequestContent(queryDefinition), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<QueryResult> response = Response.FromValue(QueryResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -2410,12 +2616,12 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="queryDefinition"> Parameters supplied to the CreateOrUpdate Query Config operation. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> or <paramref name="queryDefinition"/> is null. </exception>
-        public virtual Response<QueryResult> UsageQuery(ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
+        public virtual Response<QueryResult> Usage(ResourceIdentifier scope, QueryDefinition queryDefinition, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNull(queryDefinition, nameof(queryDefinition));
 
-            using DiagnosticScope scope0 = QueryClientDiagnostics.CreateScope("MockableCostManagementArmClient.UsageQuery");
+            using DiagnosticScope scope0 = QueryClientDiagnostics.CreateScope("MockableCostManagementArmClient.Usage");
             scope0.Start();
             try
             {
@@ -2423,7 +2629,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = QueryRestClient.CreateUsageQueryRequest(scope.ToString(), QueryDefinition.ToRequestContent(queryDefinition), context);
+                HttpMessage message = QueryRestClient.CreateUsageRequest(scope.ToString(), QueryDefinition.ToRequestContent(queryDefinition), context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<QueryResult> response = Response.FromValue(QueryResult.FromResponse(result), result);
                 if (response.Value == null)
@@ -2463,13 +2669,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/>, <paramref name="startDate"/> or <paramref name="endDate"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="startDate"/> or <paramref name="endDate"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<OperationStatus>> ByBillingAccountIdGenerateReservationDetailsReportAsync(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<OperationStatus>> ByBillingAccountIdAsync(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNullOrEmpty(startDate, nameof(startDate));
             Argument.AssertNotNullOrEmpty(endDate, nameof(endDate));
 
-            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingAccountIdGenerateReservationDetailsReport");
+            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingAccountId");
             scope0.Start();
             try
             {
@@ -2477,7 +2683,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingAccountIdGenerateReservationDetailsReportRequest(scope.Name, startDate, endDate, context);
+                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingAccountIdRequest(scope.Name, startDate, endDate, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<OperationStatus> operation = new CostManagementArmOperation<OperationStatus>(
                     new OperationStatusOperationSource(),
@@ -2523,13 +2729,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/>, <paramref name="startDate"/> or <paramref name="endDate"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="startDate"/> or <paramref name="endDate"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<OperationStatus> ByBillingAccountIdGenerateReservationDetailsReport(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<OperationStatus> ByBillingAccountId(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNullOrEmpty(startDate, nameof(startDate));
             Argument.AssertNotNullOrEmpty(endDate, nameof(endDate));
 
-            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingAccountIdGenerateReservationDetailsReport");
+            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingAccountId");
             scope0.Start();
             try
             {
@@ -2537,7 +2743,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingAccountIdGenerateReservationDetailsReportRequest(scope.Name, startDate, endDate, context);
+                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingAccountIdRequest(scope.Name, startDate, endDate, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<OperationStatus> operation = new CostManagementArmOperation<OperationStatus>(
                     new OperationStatusOperationSource(),
@@ -2583,13 +2789,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/>, <paramref name="startDate"/> or <paramref name="endDate"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="startDate"/> or <paramref name="endDate"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<ArmOperation<OperationStatus>> ByBillingProfileIdGenerateReservationDetailsReportAsync(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<OperationStatus>> ByBillingProfileIdAsync(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNullOrEmpty(startDate, nameof(startDate));
             Argument.AssertNotNullOrEmpty(endDate, nameof(endDate));
 
-            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingProfileIdGenerateReservationDetailsReport");
+            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingProfileId");
             scope0.Start();
             try
             {
@@ -2597,7 +2803,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingProfileIdGenerateReservationDetailsReportRequest(scope.Parent.Name, scope.Name, startDate, endDate, context);
+                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingProfileIdRequest(scope.Parent.Name, scope.Name, startDate, endDate, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<OperationStatus> operation = new CostManagementArmOperation<OperationStatus>(
                     new OperationStatusOperationSource(),
@@ -2643,13 +2849,13 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/>, <paramref name="startDate"/> or <paramref name="endDate"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="startDate"/> or <paramref name="endDate"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual ArmOperation<OperationStatus> ByBillingProfileIdGenerateReservationDetailsReport(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<OperationStatus> ByBillingProfileId(WaitUntil waitUntil, ResourceIdentifier scope, string startDate, string endDate, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
             Argument.AssertNotNullOrEmpty(startDate, nameof(startDate));
             Argument.AssertNotNullOrEmpty(endDate, nameof(endDate));
 
-            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingProfileIdGenerateReservationDetailsReport");
+            using DiagnosticScope scope0 = GenerateReservationDetailsReportClientDiagnostics.CreateScope("MockableCostManagementArmClient.ByBillingProfileId");
             scope0.Start();
             try
             {
@@ -2657,7 +2863,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingProfileIdGenerateReservationDetailsReportRequest(scope.Parent.Name, scope.Name, startDate, endDate, context);
+                HttpMessage message = GenerateReservationDetailsReportRestClient.CreateByBillingProfileIdRequest(scope.Parent.Name, scope.Name, startDate, endDate, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<OperationStatus> operation = new CostManagementArmOperation<OperationStatus>(
                     new OperationStatusOperationSource(),
@@ -2700,11 +2906,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual async Task<ArmOperation<DownloadURL>> DownloadPriceSheetAsync(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<DownloadURL>> DownloadByInvoiceAsync(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
-            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadPriceSheet");
+            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadByInvoice");
             scope0.Start();
             try
             {
@@ -2712,7 +2918,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceSheetRestClient.CreateDownloadPriceSheetRequest(scope.Parent.Parent.Name, scope.Parent.Name, scope.Name, context);
+                HttpMessage message = PriceSheetRestClient.CreateDownloadByInvoiceRequest(scope.Parent.Parent.Name, scope.Parent.Name, scope.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 CostManagementArmOperation<DownloadURL> operation = new CostManagementArmOperation<DownloadURL>(
                     new DownloadURLOperationSource(),
@@ -2755,11 +2961,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual ArmOperation<DownloadURL> DownloadPriceSheet(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<DownloadURL> DownloadByInvoice(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
-            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadPriceSheet");
+            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadByInvoice");
             scope0.Start();
             try
             {
@@ -2767,7 +2973,7 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceSheetRestClient.CreateDownloadPriceSheetRequest(scope.Parent.Parent.Name, scope.Parent.Name, scope.Name, context);
+                HttpMessage message = PriceSheetRestClient.CreateDownloadByInvoiceRequest(scope.Parent.Parent.Name, scope.Parent.Name, scope.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
                 CostManagementArmOperation<DownloadURL> operation = new CostManagementArmOperation<DownloadURL>(
                     new DownloadURLOperationSource(),
@@ -2812,11 +3018,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual async Task<ArmOperation<PriceSheetDownloadProperties>> DownloadByBillingProfilePriceSheetAsync(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual async Task<ArmOperation<PricesheetDownloadProperties>> DownloadByBillingProfileAsync(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
-            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadByBillingProfilePriceSheet");
+            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadByBillingProfile");
             scope0.Start();
             try
             {
@@ -2824,10 +3030,10 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceSheetRestClient.CreateDownloadByBillingProfilePriceSheetRequest(scope.Parent.Name, scope.Name, context);
+                HttpMessage message = PriceSheetRestClient.CreateDownloadByBillingProfileRequest(scope.Parent.Name, scope.Name, context);
                 Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                CostManagementArmOperation<PriceSheetDownloadProperties> operation = new CostManagementArmOperation<PriceSheetDownloadProperties>(
-                    new PriceSheetDownloadPropertiesOperationSource(),
+                CostManagementArmOperation<PricesheetDownloadProperties> operation = new CostManagementArmOperation<PricesheetDownloadProperties>(
+                    new PricesheetDownloadPropertiesOperationSource(),
                     PriceSheetClientDiagnostics,
                     Pipeline,
                     message.Request,
@@ -2869,11 +3075,11 @@ namespace Azure.ResourceManager.CostManagement.Mocking
         /// <param name="scope"> The scope that the resource will apply against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="scope"/> is null. </exception>
-        public virtual ArmOperation<PriceSheetDownloadProperties> DownloadByBillingProfilePriceSheet(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
+        public virtual ArmOperation<PricesheetDownloadProperties> DownloadByBillingProfile(WaitUntil waitUntil, ResourceIdentifier scope, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(scope, nameof(scope));
 
-            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadByBillingProfilePriceSheet");
+            using DiagnosticScope scope0 = PriceSheetClientDiagnostics.CreateScope("MockableCostManagementArmClient.DownloadByBillingProfile");
             scope0.Start();
             try
             {
@@ -2881,10 +3087,10 @@ namespace Azure.ResourceManager.CostManagement.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = PriceSheetRestClient.CreateDownloadByBillingProfilePriceSheetRequest(scope.Parent.Name, scope.Name, context);
+                HttpMessage message = PriceSheetRestClient.CreateDownloadByBillingProfileRequest(scope.Parent.Name, scope.Name, context);
                 Response response = Pipeline.ProcessMessage(message, context);
-                CostManagementArmOperation<PriceSheetDownloadProperties> operation = new CostManagementArmOperation<PriceSheetDownloadProperties>(
-                    new PriceSheetDownloadPropertiesOperationSource(),
+                CostManagementArmOperation<PricesheetDownloadProperties> operation = new CostManagementArmOperation<PricesheetDownloadProperties>(
+                    new PricesheetDownloadPropertiesOperationSource(),
                     PriceSheetClientDiagnostics,
                     Pipeline,
                     message.Request,

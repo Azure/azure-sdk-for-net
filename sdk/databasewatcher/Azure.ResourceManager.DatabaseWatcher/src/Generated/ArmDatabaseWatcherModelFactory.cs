@@ -27,12 +27,12 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherData"/> instance for mocking. </returns>
-        public static DatabaseWatcherData DatabaseWatcherData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DatabaseWatcherProperties properties = default, ManagedServiceIdentity identity = default)
+        /// <returns> A new <see cref="DatabaseWatcher.WatcherData"/> instance for mocking. </returns>
+        public static WatcherData WatcherData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, WatcherProperties properties = default, ManagedServiceIdentity identity = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DatabaseWatcherData(
+            return new WatcherData(
                 id,
                 name,
                 resourceType,
@@ -49,10 +49,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="status"> The monitoring collection status of the watcher. </param>
         /// <param name="provisioningState"> The provisioning state of the resource watcher. </param>
         /// <param name="defaultAlertRuleIdentityResourceId"> The resource ID of a user-assigned managed identity that will be assigned to a new alert rule. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherProperties"/> instance for mocking. </returns>
-        public static DatabaseWatcherProperties DatabaseWatcherProperties(DatabaseWatcherDatastore datastore = default, DatabaseWatcherStatus? status = default, DatabaseWatcherProvisioningState? provisioningState = default, ResourceIdentifier defaultAlertRuleIdentityResourceId = default)
+        /// <returns> A new <see cref="Models.WatcherProperties"/> instance for mocking. </returns>
+        public static WatcherProperties WatcherProperties(Datastore datastore = default, WatcherStatus? status = default, DatabaseWatcherProvisioningState? provisioningState = default, ResourceIdentifier defaultAlertRuleIdentityResourceId = default)
         {
-            return new DatabaseWatcherProperties(datastore, status, provisioningState, defaultAlertRuleIdentityResourceId, default);
+            return new WatcherProperties(datastore, status, provisioningState, defaultAlertRuleIdentityResourceId, default);
         }
 
         /// <summary> The properties of a data store. </summary>
@@ -63,10 +63,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="kustoDatabaseName"> The name of a Kusto database. </param>
         /// <param name="kustoManagementUri"> The Kusto management URL. </param>
         /// <param name="kustoOfferingType"> The type of a Kusto offering. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherDatastore"/> instance for mocking. </returns>
-        public static DatabaseWatcherDatastore DatabaseWatcherDatastore(ResourceIdentifier adxClusterResourceId = default, string kustoClusterDisplayName = default, Uri kustoClusterUri = default, Uri kustoDataIngestionUri = default, string kustoDatabaseName = default, Uri kustoManagementUri = default, KustoOfferingType kustoOfferingType = default)
+        /// <returns> A new <see cref="Models.Datastore"/> instance for mocking. </returns>
+        public static Datastore Datastore(ResourceIdentifier adxClusterResourceId = default, string kustoClusterDisplayName = default, string kustoClusterUri = default, string kustoDataIngestionUri = default, string kustoDatabaseName = default, string kustoManagementUri = default, KustoOfferingType kustoOfferingType = default)
         {
-            return new DatabaseWatcherDatastore(
+            return new Datastore(
                 adxClusterResourceId,
                 kustoClusterDisplayName,
                 kustoClusterUri,
@@ -81,19 +81,19 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherPatch"/> instance for mocking. </returns>
-        public static DatabaseWatcherPatch DatabaseWatcherPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, DatabaseWatcherUpdateProperties properties = default)
+        /// <returns> A new <see cref="Models.WatcherPatch"/> instance for mocking. </returns>
+        public static WatcherPatch WatcherPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, DatabaseWatcherUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DatabaseWatcherPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
+            return new WatcherPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), properties, default);
         }
 
         /// <summary> The updatable properties of the Watcher. </summary>
         /// <param name="datastore"> The data store for collected monitoring data. </param>
         /// <param name="defaultAlertRuleIdentityResourceId"> The resource ID of a user-assigned managed identity that will be assigned to a new alert rule. </param>
         /// <returns> A new <see cref="Models.DatabaseWatcherUpdateProperties"/> instance for mocking. </returns>
-        public static DatabaseWatcherUpdateProperties DatabaseWatcherUpdateProperties(DatabaseWatcherDatastore datastore = default, ResourceIdentifier defaultAlertRuleIdentityResourceId = default)
+        public static DatabaseWatcherUpdateProperties DatabaseWatcherUpdateProperties(Datastore datastore = default, ResourceIdentifier defaultAlertRuleIdentityResourceId = default)
         {
             return new DatabaseWatcherUpdateProperties(datastore, defaultAlertRuleIdentityResourceId, default);
         }
@@ -104,10 +104,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherAlertRuleData"/> instance for mocking. </returns>
-        public static DatabaseWatcherAlertRuleData DatabaseWatcherAlertRuleData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherAlertRuleProperties properties = default)
+        /// <returns> A new <see cref="DatabaseWatcher.AlertRuleResourceData"/> instance for mocking. </returns>
+        public static AlertRuleResourceData AlertRuleResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, AlertRuleResourceProperties properties = default)
         {
-            return new DatabaseWatcherAlertRuleData(
+            return new AlertRuleResourceData(
                 id,
                 name,
                 resourceType,
@@ -123,10 +123,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="provisioningState"> The provisioning state of the alert rule resource. </param>
         /// <param name="alertRuleTemplateId"> The template ID associated with alert rule resource. </param>
         /// <param name="alertRuleTemplateVersion"> The alert rule template version. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherAlertRuleProperties"/> instance for mocking. </returns>
-        public static DatabaseWatcherAlertRuleProperties DatabaseWatcherAlertRuleProperties(ResourceIdentifier alertRuleResourceId = default, AlertRuleCreationProperty createdWithProperties = default, DateTimeOffset createdOn = default, DatabaseWatcherResourceProvisioningState? provisioningState = default, string alertRuleTemplateId = default, string alertRuleTemplateVersion = default)
+        /// <returns> A new <see cref="Models.AlertRuleResourceProperties"/> instance for mocking. </returns>
+        public static AlertRuleResourceProperties AlertRuleResourceProperties(ResourceIdentifier alertRuleResourceId = default, AlertRuleCreationProperties createdWithProperties = default, DateTimeOffset createdOn = default, ResourceProvisioningState? provisioningState = default, string alertRuleTemplateId = default, string alertRuleTemplateVersion = default)
         {
-            return new DatabaseWatcherAlertRuleProperties(
+            return new AlertRuleResourceProperties(
                 alertRuleResourceId,
                 createdWithProperties,
                 createdOn,
@@ -142,10 +142,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherHealthValidationData"/> instance for mocking. </returns>
-        public static DatabaseWatcherHealthValidationData DatabaseWatcherHealthValidationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherHealthValidationProperties properties = default)
+        /// <returns> A new <see cref="DatabaseWatcher.HealthValidationData"/> instance for mocking. </returns>
+        public static HealthValidationData HealthValidationData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, HealthValidationProperties properties = default)
         {
-            return new DatabaseWatcherHealthValidationData(
+            return new HealthValidationData(
                 id,
                 name,
                 resourceType,
@@ -160,16 +160,16 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="status"> The current health validation status. </param>
         /// <param name="issues"> The list of issues found by health validation. </param>
         /// <param name="provisioningState"> The provisioning state of the health validation resource. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherHealthValidationProperties"/> instance for mocking. </returns>
-        public static DatabaseWatcherHealthValidationProperties DatabaseWatcherHealthValidationProperties(DateTimeOffset startsOn = default, DateTimeOffset endsOn = default, DatabaseWatcherHealthValidationStatus status = default, IEnumerable<DatabaseWatcherHealthValidationIssue> issues = default, DatabaseWatcherResourceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.HealthValidationProperties"/> instance for mocking. </returns>
+        public static HealthValidationProperties HealthValidationProperties(DateTimeOffset startsOn = default, DateTimeOffset endsOn = default, ValidationStatus status = default, IEnumerable<ValidationIssue> issues = default, ResourceProvisioningState? provisioningState = default)
         {
-            issues ??= new ChangeTrackingList<DatabaseWatcherHealthValidationIssue>();
+            issues ??= new ChangeTrackingList<ValidationIssue>();
 
-            return new DatabaseWatcherHealthValidationProperties(
+            return new HealthValidationProperties(
                 startsOn,
                 endsOn,
                 status,
-                (issues ?? new ChangeTrackingList<DatabaseWatcherHealthValidationIssue>()).ToList(),
+                (issues ?? new ChangeTrackingList<ValidationIssue>()).ToList(),
                 provisioningState,
                 default);
         }
@@ -182,10 +182,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="recommendationUri"> The URL related to resolving the issue. </param>
         /// <param name="relatedResourceId"> The resource ID of the Azure resource related to the issue. </param>
         /// <param name="relatedResourceType"> The type of the Azure resource related to the issue. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherHealthValidationIssue"/> instance for mocking. </returns>
-        public static DatabaseWatcherHealthValidationIssue DatabaseWatcherHealthValidationIssue(string errorCode = default, string errorMessage = default, string additionalDetails = default, string recommendationMessage = default, Uri recommendationUri = default, ResourceIdentifier relatedResourceId = default, ResourceType? relatedResourceType = default)
+        /// <returns> A new <see cref="Models.ValidationIssue"/> instance for mocking. </returns>
+        public static ValidationIssue ValidationIssue(string errorCode = default, string errorMessage = default, string additionalDetails = default, string recommendationMessage = default, Uri recommendationUri = default, ResourceIdentifier relatedResourceId = default, string relatedResourceType = default)
         {
-            return new DatabaseWatcherHealthValidationIssue(
+            return new ValidationIssue(
                 errorCode,
                 errorMessage,
                 additionalDetails,
@@ -202,10 +202,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherTargetData"/> instance for mocking. </returns>
-        public static DatabaseWatcherTargetData DatabaseWatcherTargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherTargetProperties properties = default)
+        /// <returns> A new <see cref="DatabaseWatcher.TargetData"/> instance for mocking. </returns>
+        public static TargetData TargetData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, TargetProperties properties = default)
         {
-            return new DatabaseWatcherTargetData(
+            return new TargetData(
                 id,
                 name,
                 resourceType,
@@ -216,17 +216,17 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
 
         /// <summary>
         /// The generic properties of a target.
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SqlDBElasticPoolTargetProperties"/>, <see cref="Models.SqlDBSingleDatabaseTargetProperties"/>, and <see cref="Models.SqlMITargetProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.SqlDBElasticPoolTargetProperties"/>, <see cref="Models.SqlDBSingleDatabaseTargetProperties"/>, and <see cref="Models.SqlMiTargetProperties"/>.
         /// </summary>
-        /// <param name="targetType"> Discriminator property for DatabaseWatcherTargetProperties. </param>
+        /// <param name="targetType"> Discriminator property for TargetProperties. </param>
         /// <param name="targetAuthenticationType"> The type of authentication to use when connecting to a target. </param>
         /// <param name="targetVault"> To use SQL authentication when connecting to targets, specify the vault where the login name and password secrets are stored. </param>
         /// <param name="connectionServerName"> The FQDN host name of the server to use in the connection string when connecting to a target. For example, for an Azure SQL logical server in the Azure commercial cloud, the value might be 'sql-logical-server-22092780.database.windows.net'; for an Azure SQL managed instance in the Azure commercial cloud, the value might be 'sql-mi-39441134.767d5869f605.database.windows.net'. Port number and instance name must be specified separately. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherTargetProperties"/> instance for mocking. </returns>
-        public static DatabaseWatcherTargetProperties DatabaseWatcherTargetProperties(string targetType = default, TargetAuthenticationType targetAuthenticationType = default, TargetAuthenticationVaultSecret targetVault = default, string connectionServerName = default, DatabaseWatcherResourceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.TargetProperties"/> instance for mocking. </returns>
+        public static TargetProperties TargetProperties(string targetType = default, TargetAuthenticationType targetAuthenticationType = default, VaultSecret targetVault = default, string connectionServerName = default, ResourceProvisioningState? provisioningState = default)
         {
-            return new UnknownDatabaseWatcherTargetProperties(
+            return new UnknownTargetProperties(
                 targetType,
                 targetAuthenticationType,
                 targetVault,
@@ -239,10 +239,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="akvResourceId"> The Azure resource ID of the Key Vault instance storing database authentication secrets. </param>
         /// <param name="akvTargetUser"> The path to the Key Vault secret storing the login name (aka user name, aka account name) for authentication to a target. </param>
         /// <param name="akvTargetPassword"> The path to the Key Vault secret storing the password for authentication to a target. </param>
-        /// <returns> A new <see cref="Models.TargetAuthenticationVaultSecret"/> instance for mocking. </returns>
-        public static TargetAuthenticationVaultSecret TargetAuthenticationVaultSecret(ResourceIdentifier akvResourceId = default, string akvTargetUser = default, string akvTargetPassword = default)
+        /// <returns> A new <see cref="Models.VaultSecret"/> instance for mocking. </returns>
+        public static VaultSecret VaultSecret(ResourceIdentifier akvResourceId = default, string akvTargetUser = default, string akvTargetPassword = default)
         {
-            return new TargetAuthenticationVaultSecret(akvResourceId, akvTargetUser, akvTargetPassword, default);
+            return new VaultSecret(akvResourceId, akvTargetUser, akvTargetPassword, default);
         }
 
         /// <summary> The properties specific to a database in Azure SQL Database. </summary>
@@ -253,7 +253,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="sqlDBResourceId"> The Azure resource ID of an Azure SQL DB database target. </param>
         /// <param name="readIntent"> Set to true to monitor a high availability replica of specified target, if any. </param>
         /// <returns> A new <see cref="Models.SqlDBSingleDatabaseTargetProperties"/> instance for mocking. </returns>
-        public static SqlDBSingleDatabaseTargetProperties SqlDBSingleDatabaseTargetProperties(TargetAuthenticationType targetAuthenticationType = default, TargetAuthenticationVaultSecret targetVault = default, string connectionServerName = default, DatabaseWatcherResourceProvisioningState? provisioningState = default, ResourceIdentifier sqlDBResourceId = default, bool? readIntent = default)
+        public static SqlDBSingleDatabaseTargetProperties SqlDBSingleDatabaseTargetProperties(TargetAuthenticationType targetAuthenticationType = default, VaultSecret targetVault = default, string connectionServerName = default, ResourceProvisioningState? provisioningState = default, ResourceIdentifier sqlDBResourceId = default, bool? readIntent = default)
         {
             return new SqlDBSingleDatabaseTargetProperties(
                 "SqlDb",
@@ -275,7 +275,7 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="anchorDatabaseResourceId"> The Azure resource ID of the anchor database used to connect to an elastic pool. </param>
         /// <param name="readIntent"> Set to true to monitor a high availability replica of specified target, if any. </param>
         /// <returns> A new <see cref="Models.SqlDBElasticPoolTargetProperties"/> instance for mocking. </returns>
-        public static SqlDBElasticPoolTargetProperties SqlDBElasticPoolTargetProperties(TargetAuthenticationType targetAuthenticationType = default, TargetAuthenticationVaultSecret targetVault = default, string connectionServerName = default, DatabaseWatcherResourceProvisioningState? provisioningState = default, ResourceIdentifier sqlEpResourceId = default, ResourceIdentifier anchorDatabaseResourceId = default, bool? readIntent = default)
+        public static SqlDBElasticPoolTargetProperties SqlDBElasticPoolTargetProperties(TargetAuthenticationType targetAuthenticationType = default, VaultSecret targetVault = default, string connectionServerName = default, ResourceProvisioningState? provisioningState = default, ResourceIdentifier sqlEpResourceId = default, ResourceIdentifier anchorDatabaseResourceId = default, bool? readIntent = default)
         {
             return new SqlDBElasticPoolTargetProperties(
                 "SqlEp",
@@ -297,10 +297,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="sqlMiResourceId"> The Azure resource ID of an Azure SQL Managed Instance target. </param>
         /// <param name="connectionTcpPort"> The TCP port number to optionally use in the connection string when connecting to an Azure SQL Managed Instance target. </param>
         /// <param name="readIntent"> Set to true to monitor a high availability replica of specified target, if any. </param>
-        /// <returns> A new <see cref="Models.SqlMITargetProperties"/> instance for mocking. </returns>
-        public static SqlMITargetProperties SqlMITargetProperties(TargetAuthenticationType targetAuthenticationType = default, TargetAuthenticationVaultSecret targetVault = default, string connectionServerName = default, DatabaseWatcherResourceProvisioningState? provisioningState = default, ResourceIdentifier sqlMiResourceId = default, int? connectionTcpPort = default, bool? readIntent = default)
+        /// <returns> A new <see cref="Models.SqlMiTargetProperties"/> instance for mocking. </returns>
+        public static SqlMiTargetProperties SqlMiTargetProperties(TargetAuthenticationType targetAuthenticationType = default, VaultSecret targetVault = default, string connectionServerName = default, ResourceProvisioningState? provisioningState = default, ResourceIdentifier sqlMiResourceId = default, int? connectionTcpPort = default, bool? readIntent = default)
         {
-            return new SqlMITargetProperties(
+            return new SqlMiTargetProperties(
                 "SqlMi",
                 targetAuthenticationType,
                 targetVault,
@@ -318,10 +318,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="resourceType"> The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts". </param>
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DatabaseWatcher.DatabaseWatcherSharedPrivateLinkResourceData"/> instance for mocking. </returns>
-        public static DatabaseWatcherSharedPrivateLinkResourceData DatabaseWatcherSharedPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, DatabaseWatcherSharedPrivateLinkResourceProperties properties = default)
+        /// <returns> A new <see cref="DatabaseWatcher.SharedPrivateLinkResourceData"/> instance for mocking. </returns>
+        public static SharedPrivateLinkResourceData SharedPrivateLinkResourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, SharedPrivateLinkResourceProperties properties = default)
         {
-            return new DatabaseWatcherSharedPrivateLinkResourceData(
+            return new SharedPrivateLinkResourceData(
                 id,
                 name,
                 resourceType,
@@ -337,10 +337,10 @@ namespace Azure.ResourceManager.DatabaseWatcher.Models
         /// <param name="dnsZone"> The DNS zone segment to be included in the DNS name of the shared private link. Value is required for Azure Data Explorer clusters and SQL managed instances, and must be omitted for SQL logical servers and key vaults. The value is the second segment of the host FQDN name of the resource that the shared private link resource is for. For example: if the host name is 'adx-cluster-21187695.eastus.kusto.windows.net', then the value is 'eastus'; if the host name is 'sql-mi-23961134.767d5869f605.database.windows.net', then the value is '767d5869f605'. </param>
         /// <param name="status"> Status of the shared private link resource. Can be Pending, Approved, Rejected or Disconnected. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
-        /// <returns> A new <see cref="Models.DatabaseWatcherSharedPrivateLinkResourceProperties"/> instance for mocking. </returns>
-        public static DatabaseWatcherSharedPrivateLinkResourceProperties DatabaseWatcherSharedPrivateLinkResourceProperties(ResourceIdentifier privateLinkResourceId = default, string groupId = default, string requestMessage = default, string dnsZone = default, DatabaseWatcherSharedPrivateLinkResourceStatus? status = default, DatabaseWatcherResourceProvisioningState? provisioningState = default)
+        /// <returns> A new <see cref="Models.SharedPrivateLinkResourceProperties"/> instance for mocking. </returns>
+        public static SharedPrivateLinkResourceProperties SharedPrivateLinkResourceProperties(ResourceIdentifier privateLinkResourceId = default, string groupId = default, string requestMessage = default, string dnsZone = default, SharedPrivateLinkResourceStatus? status = default, ResourceProvisioningState? provisioningState = default)
         {
-            return new DatabaseWatcherSharedPrivateLinkResourceProperties(
+            return new SharedPrivateLinkResourceProperties(
                 privateLinkResourceId,
                 groupId,
                 requestMessage,

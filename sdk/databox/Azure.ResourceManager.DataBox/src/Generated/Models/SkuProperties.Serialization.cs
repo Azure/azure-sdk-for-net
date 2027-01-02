@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 writer.WritePropertyName("costs"u8);
                 writer.WriteStartArray();
-                foreach (DataBoxSkuCost item in Costs)
+                foreach (SkuCost item in Costs)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -187,8 +187,8 @@ namespace Azure.ResourceManager.DataBox.Models
                 return null;
             }
             IReadOnlyList<DataLocationToServiceLocationMap> dataLocationToServiceLocationMap = default;
-            DataBoxSkuCapacity capacity = default;
-            IReadOnlyList<DataBoxSkuCost> costs = default;
+            SkuCapacity capacity = default;
+            IReadOnlyList<SkuCost> costs = default;
             IReadOnlyList<string> apiVersions = default;
             SkuDisabledReason? disabledReason = default;
             string disabledReasonMessage = default;
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    capacity = DataBoxSkuCapacity.DeserializeDataBoxSkuCapacity(prop.Value, options);
+                    capacity = SkuCapacity.DeserializeSkuCapacity(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("costs"u8))
@@ -226,10 +226,10 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    List<DataBoxSkuCost> array = new List<DataBoxSkuCost>();
+                    List<SkuCost> array = new List<SkuCost>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DataBoxSkuCost.DeserializeDataBoxSkuCost(item, options));
+                        array.Add(SkuCost.DeserializeSkuCost(item, options));
                     }
                     costs = array;
                     continue;
@@ -303,7 +303,7 @@ namespace Azure.ResourceManager.DataBox.Models
             return new SkuProperties(
                 dataLocationToServiceLocationMap ?? new ChangeTrackingList<DataLocationToServiceLocationMap>(),
                 capacity,
-                costs ?? new ChangeTrackingList<DataBoxSkuCost>(),
+                costs ?? new ChangeTrackingList<SkuCost>(),
                 apiVersions ?? new ChangeTrackingList<string>(),
                 disabledReason,
                 disabledReasonMessage,

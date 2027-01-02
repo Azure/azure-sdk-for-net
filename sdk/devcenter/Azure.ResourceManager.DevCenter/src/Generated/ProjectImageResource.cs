@@ -19,13 +19,13 @@ namespace Azure.ResourceManager.DevCenter
     /// <summary>
     /// A class representing a ProjectImage along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="ProjectImageResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DevCenterProjectResource"/> using the GetProjectImages method.
+    /// Otherwise you can get one from its parent resource <see cref="ProjectResource"/> using the GetProjectImages method.
     /// </summary>
     public partial class ProjectImageResource : ArmResource
     {
-        private readonly ClientDiagnostics _imageOperationGroupClientDiagnostics;
-        private readonly ImageOperationGroup _imageOperationGroupRestClient;
-        private readonly DevCenterImageData _data;
+        private readonly ClientDiagnostics _imagesClientDiagnostics;
+        private readonly Images _imagesRestClient;
+        private readonly ImageData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DevCenter/projects/images";
 
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <summary> Initializes a new instance of <see cref="ProjectImageResource"/> class. </summary>
         /// <param name="client"> The client parameters to use in these operations. </param>
         /// <param name="data"> The resource that is the target of operations. </param>
-        internal ProjectImageResource(ArmClient client, DevCenterImageData data) : this(client, data.Id)
+        internal ProjectImageResource(ArmClient client, ImageData data) : this(client, data.Id)
         {
             HasData = true;
             _data = data;
@@ -49,8 +49,8 @@ namespace Azure.ResourceManager.DevCenter
         internal ProjectImageResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string projectImageApiVersion);
-            _imageOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
-            _imageOperationGroupRestClient = new ImageOperationGroup(_imageOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectImageApiVersion ?? "2026-01-01-preview");
+            _imagesClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
+            _imagesRestClient = new Images(_imagesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectImageApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.DevCenter
         public virtual bool HasData { get; }
 
         /// <summary> Gets the data representing this Feature. </summary>
-        public virtual DevCenterImageData Data
+        public virtual ImageData Data
         {
             get
             {
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<ProjectImageResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageResource.Get");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageResource.Get");
             scope.Start();
             try
             {
@@ -123,9 +123,9 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -163,7 +163,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ProjectImageResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _imageOperationGroupClientDiagnostics.CreateScope("ProjectImageResource.Get");
+            using DiagnosticScope scope = _imagesClientDiagnostics.CreateScope("ProjectImageResource.Get");
             scope.Start();
             try
             {
@@ -171,9 +171,9 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _imagesRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterImageData> response = Response.FromValue(DevCenterImageData.FromResponse(result), result);
+                Response<ImageData> response = Response.FromValue(ImageData.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of the devcenter encryption set. </summary>
-    internal partial class DevCenterEncryptionSetProperties : DevCenterEncryptionSetUpdateProperties
+    public partial class DevCenterEncryptionSetProperties : DevCenterEncryptionSetUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="DevCenterEncryptionSetProperties"/>. </summary>
         public DevCenterEncryptionSetProperties()
@@ -24,12 +24,12 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="keyEncryptionKeyIdentity"> The managed identity configuration used for key vault access. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
-        internal DevCenterEncryptionSetProperties(DevCenterDevboxDisksEncryptionEnableStatus? devboxDisksEncryptionEnableStatus, Uri keyEncryptionKeyUri, DevCenterKeyEncryptionKeyIdentity keyEncryptionKeyIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState) : base(devboxDisksEncryptionEnableStatus, keyEncryptionKeyUri, keyEncryptionKeyIdentity, additionalBinaryDataProperties)
+        internal DevCenterEncryptionSetProperties(DevboxDisksEncryptionEnableStatus? devboxDisksEncryptionEnableStatus, Uri keyEncryptionKeyUri, KeyEncryptionKeyIdentity1 keyEncryptionKeyIdentity, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState) : base(devboxDisksEncryptionEnableStatus, keyEncryptionKeyUri, keyEncryptionKeyIdentity, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
     }
 }

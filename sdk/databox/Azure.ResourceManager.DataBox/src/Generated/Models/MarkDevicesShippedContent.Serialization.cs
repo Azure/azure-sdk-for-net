@@ -91,7 +91,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 throw new FormatException($"The model {nameof(MarkDevicesShippedContent)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("deliverToDcPackageDetails"u8);
-            writer.WriteObjectValue(DeliverToDataCenterPackageDetails, options);
+            writer.WriteObjectValue(DeliverToDcPackageDetails, options);
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
                 foreach (var item in _additionalBinaryDataProperties)
@@ -134,13 +134,13 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            PackageCarrierInfo deliverToDataCenterPackageDetails = default;
+            PackageCarrierInfo deliverToDcPackageDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("deliverToDcPackageDetails"u8))
                 {
-                    deliverToDataCenterPackageDetails = PackageCarrierInfo.DeserializePackageCarrierInfo(prop.Value, options);
+                    deliverToDcPackageDetails = PackageCarrierInfo.DeserializePackageCarrierInfo(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -148,7 +148,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new MarkDevicesShippedContent(deliverToDataCenterPackageDetails, additionalBinaryDataProperties);
+            return new MarkDevicesShippedContent(deliverToDcPackageDetails, additionalBinaryDataProperties);
         }
     }
 }

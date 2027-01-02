@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Updatable properties of a Schedule. </summary>
-    internal partial class ScheduleUpdateProperties : IJsonModel<ScheduleUpdateProperties>
+    public partial class ScheduleUpdateProperties : IJsonModel<ScheduleUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -94,12 +93,12 @@ namespace Azure.ResourceManager.DevCenter.Models
             if (Optional.IsDefined(Location))
             {
                 writer.WritePropertyName("location"u8);
-                writer.WriteStringValue(Location.Value);
+                writer.WriteStringValue(Location);
             }
-            if (Optional.IsDefined(ScheduledType))
+            if (Optional.IsDefined(Type))
             {
                 writer.WritePropertyName("type"u8);
-                writer.WriteStringValue(ScheduledType.Value.ToString());
+                writer.WriteStringValue(Type.Value.ToString());
             }
             if (Optional.IsDefined(Frequency))
             {
@@ -164,12 +163,12 @@ namespace Azure.ResourceManager.DevCenter.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            AzureLocation? location = default;
-            DevCenterScheduledType? scheduledType = default;
-            DevCenterScheduledFrequency? frequency = default;
+            string location = default;
+            ScheduledType? @type = default;
+            ScheduledFrequency? frequency = default;
             string time = default;
             string timeZone = default;
-            DevCenterScheduleEnableStatus? state = default;
+            ScheduleEnableStatus? state = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -196,11 +195,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 }
                 if (prop.NameEquals("location"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    location = new AzureLocation(prop.Value.GetString());
+                    location = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("type"u8))
@@ -209,7 +204,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    scheduledType = new DevCenterScheduledType(prop.Value.GetString());
+                    @type = new ScheduledType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("frequency"u8))
@@ -218,7 +213,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    frequency = new DevCenterScheduledFrequency(prop.Value.GetString());
+                    frequency = new ScheduledFrequency(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("time"u8))
@@ -237,7 +232,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    state = new DevCenterScheduleEnableStatus(prop.Value.GetString());
+                    state = new ScheduleEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -248,7 +243,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             return new ScheduleUpdateProperties(
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                scheduledType,
+                @type,
                 frequency,
                 time,
                 timeZone,

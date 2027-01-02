@@ -31,11 +31,11 @@ namespace Azure.ResourceManager.DatabaseWatcher.Mocking
         {
         }
 
-        /// <summary> Gets a collection of DatabaseWatchers in the <see cref="ResourceGroupResource"/>. </summary>
-        /// <returns> An object representing collection of DatabaseWatchers and their operations over a DatabaseWatcherResource. </returns>
-        public virtual DatabaseWatcherCollection GetDatabaseWatchers()
+        /// <summary> Gets a collection of Watchers in the <see cref="ResourceGroupResource"/>. </summary>
+        /// <returns> An object representing collection of Watchers and their operations over a WatcherResource. </returns>
+        public virtual WatcherCollection GetWatchers()
         {
-            return GetCachedClient(client => new DatabaseWatcherCollection(client, Id));
+            return GetCachedClient(client => new WatcherCollection(client, Id));
         }
 
         /// <summary>
@@ -60,11 +60,11 @@ namespace Azure.ResourceManager.DatabaseWatcher.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="watcherName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="watcherName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual async Task<Response<DatabaseWatcherResource>> GetDatabaseWatcherAsync(string watcherName, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<WatcherResource>> GetWatcherAsync(string watcherName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(watcherName, nameof(watcherName));
 
-            return await GetDatabaseWatchers().GetAsync(watcherName, cancellationToken).ConfigureAwait(false);
+            return await GetWatchers().GetAsync(watcherName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -89,11 +89,11 @@ namespace Azure.ResourceManager.DatabaseWatcher.Mocking
         /// <exception cref="ArgumentNullException"> <paramref name="watcherName"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="watcherName"/> is an empty string, and was expected to be non-empty. </exception>
         [ForwardsClientCalls]
-        public virtual Response<DatabaseWatcherResource> GetDatabaseWatcher(string watcherName, CancellationToken cancellationToken = default)
+        public virtual Response<WatcherResource> GetWatcher(string watcherName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(watcherName, nameof(watcherName));
 
-            return GetDatabaseWatchers().Get(watcherName, cancellationToken);
+            return GetWatchers().Get(watcherName, cancellationToken);
         }
     }
 }

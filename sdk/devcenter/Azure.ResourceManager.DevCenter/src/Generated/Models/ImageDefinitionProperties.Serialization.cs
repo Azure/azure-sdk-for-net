@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an Image Definition. </summary>
-    internal partial class ImageDefinitionProperties : IJsonModel<ImageDefinitionProperties>
+    public partial class ImageDefinitionProperties : IJsonModel<ImageDefinitionProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -118,7 +118,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("tasks"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterCustomizationTaskInstance item in Tasks)
+                foreach (CustomizationTaskInstance item in Tasks)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -128,7 +128,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("userTasks"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterCustomizationTaskInstance item in UserTasks)
+                foreach (CustomizationTaskInstance item in UserTasks)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -181,17 +181,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterImageReference imageReference = default;
+            ImageReference imageReference = default;
             string fileUri = default;
-            DevCenterLatestImageBuild latestBuild = default;
+            LatestImageBuild latestBuild = default;
             ImageValidationStatus? imageValidationStatus = default;
             ImageValidationErrorDetails imageValidationErrorDetails = default;
-            DevCenterCatalogResourceValidationStatus? validationStatus = default;
-            DevCenterImageReference activeImageReference = default;
-            DevCenterAutoImageBuildStatus? autoImageBuild = default;
-            IList<DevCenterCustomizationTaskInstance> tasks = default;
-            IList<DevCenterCustomizationTaskInstance> userTasks = default;
-            DevCenterImageDefinitionReference extends = default;
+            CatalogResourceValidationStatus? validationStatus = default;
+            ImageReference activeImageReference = default;
+            AutoImageBuildStatus? autoImageBuild = default;
+            IList<CustomizationTaskInstance> tasks = default;
+            IList<CustomizationTaskInstance> userTasks = default;
+            ImageDefinitionReference extends = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevCenterImageReference.DeserializeDevCenterImageReference(prop.Value, options);
+                    imageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("fileUrl"u8))
@@ -215,7 +215,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    latestBuild = DevCenterLatestImageBuild.DeserializeDevCenterLatestImageBuild(prop.Value, options);
+                    latestBuild = LatestImageBuild.DeserializeLatestImageBuild(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("imageValidationStatus"u8))
@@ -242,7 +242,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    validationStatus = new DevCenterCatalogResourceValidationStatus(prop.Value.GetString());
+                    validationStatus = new CatalogResourceValidationStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("activeImageReference"u8))
@@ -251,7 +251,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    activeImageReference = DevCenterImageReference.DeserializeDevCenterImageReference(prop.Value, options);
+                    activeImageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("autoImageBuild"u8))
@@ -260,7 +260,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    autoImageBuild = new DevCenterAutoImageBuildStatus(prop.Value.GetString());
+                    autoImageBuild = new AutoImageBuildStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("tasks"u8))
@@ -269,10 +269,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterCustomizationTaskInstance> array = new List<DevCenterCustomizationTaskInstance>();
+                    List<CustomizationTaskInstance> array = new List<CustomizationTaskInstance>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterCustomizationTaskInstance.DeserializeDevCenterCustomizationTaskInstance(item, options));
+                        array.Add(CustomizationTaskInstance.DeserializeCustomizationTaskInstance(item, options));
                     }
                     tasks = array;
                     continue;
@@ -283,10 +283,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterCustomizationTaskInstance> array = new List<DevCenterCustomizationTaskInstance>();
+                    List<CustomizationTaskInstance> array = new List<CustomizationTaskInstance>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterCustomizationTaskInstance.DeserializeDevCenterCustomizationTaskInstance(item, options));
+                        array.Add(CustomizationTaskInstance.DeserializeCustomizationTaskInstance(item, options));
                     }
                     userTasks = array;
                     continue;
@@ -297,7 +297,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    extends = DevCenterImageDefinitionReference.DeserializeDevCenterImageDefinitionReference(prop.Value, options);
+                    extends = ImageDefinitionReference.DeserializeImageDefinitionReference(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -314,8 +314,8 @@ namespace Azure.ResourceManager.DevCenter.Models
                 validationStatus,
                 activeImageReference,
                 autoImageBuild,
-                tasks ?? new ChangeTrackingList<DevCenterCustomizationTaskInstance>(),
-                userTasks ?? new ChangeTrackingList<DevCenterCustomizationTaskInstance>(),
+                tasks ?? new ChangeTrackingList<CustomizationTaskInstance>(),
+                userTasks ?? new ChangeTrackingList<CustomizationTaskInstance>(),
                 extends,
                 additionalBinaryDataProperties);
         }

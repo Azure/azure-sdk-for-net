@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a gallery. </summary>
-    internal partial class GalleryProperties : IJsonModel<GalleryProperties>
+    public partial class GalleryProperties : IJsonModel<GalleryProperties>
     {
         /// <summary> Initializes a new instance of <see cref="GalleryProperties"/> for deserialization. </summary>
         internal GalleryProperties()
@@ -129,8 +128,8 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterProvisioningState? provisioningState = default;
-            ResourceIdentifier galleryResourceId = default;
+            ProvisioningState? provisioningState = default;
+            string galleryResourceId = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -140,12 +139,12 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("galleryResourceId"u8))
                 {
-                    galleryResourceId = new ResourceIdentifier(prop.Value.GetString());
+                    galleryResourceId = prop.Value.GetString();
                     continue;
                 }
                 if (options.Format != "W")

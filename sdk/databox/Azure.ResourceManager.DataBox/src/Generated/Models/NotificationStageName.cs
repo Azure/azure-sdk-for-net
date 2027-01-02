@@ -24,13 +24,14 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Notification at device picked up from user stage. </summary>
         private const string PickedUpValue = "PickedUp";
         /// <summary> Notification at device received at Azure datacenter stage. </summary>
-        private const string AtAzureDataCenterValue = "AtAzureDC";
+        private const string AtAzureDCValue = "AtAzureDC";
         /// <summary> Notification at data copy started stage. </summary>
         private const string DataCopyValue = "DataCopy";
         /// <summary> Notification at job created stage. </summary>
         private const string CreatedValue = "Created";
         /// <summary> Notification at shipped devices to customer stage. </summary>
         private const string ShippedToCustomerValue = "ShippedToCustomer";
+        private const string AtAzureDataCenterValue = "AtAzureDC";
 
         /// <summary> Initializes a new instance of <see cref="NotificationStageName"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -55,7 +56,7 @@ namespace Azure.ResourceManager.DataBox.Models
         public static NotificationStageName PickedUp { get; } = new NotificationStageName(PickedUpValue);
 
         /// <summary> Notification at device received at Azure datacenter stage. </summary>
-        public static NotificationStageName AtAzureDataCenter { get; } = new NotificationStageName(AtAzureDataCenterValue);
+        public static NotificationStageName AtAzureDC { get; } = new NotificationStageName(AtAzureDCValue);
 
         /// <summary> Notification at data copy started stage. </summary>
         public static NotificationStageName DataCopy { get; } = new NotificationStageName(DataCopyValue);
@@ -65,6 +66,9 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <summary> Notification at shipped devices to customer stage. </summary>
         public static NotificationStageName ShippedToCustomer { get; } = new NotificationStageName(ShippedToCustomerValue);
+
+        /// <summary> Gets the AtAzureDataCenter. </summary>
+        public static NotificationStageName AtAzureDataCenter { get; } = new NotificationStageName(AtAzureDataCenterValue);
 
         /// <summary> Determines if two <see cref="NotificationStageName"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

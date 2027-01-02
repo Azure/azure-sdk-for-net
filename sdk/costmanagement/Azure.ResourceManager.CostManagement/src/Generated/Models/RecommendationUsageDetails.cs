@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.ResourceManager.CostManagement;
 
 namespace Azure.ResourceManager.CostManagement.Models
 {
@@ -16,12 +15,6 @@ namespace Azure.ResourceManager.CostManagement.Models
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
-
-        /// <summary> Initializes a new instance of <see cref="RecommendationUsageDetails"/>. </summary>
-        public RecommendationUsageDetails()
-        {
-            Charges = new ChangeTrackingList<decimal>();
-        }
 
         /// <summary> Initializes a new instance of <see cref="RecommendationUsageDetails"/>. </summary>
         /// <param name="usageGrain"> The grain of the usage. Supported values: 'Hourly'. </param>
@@ -34,8 +27,13 @@ namespace Azure.ResourceManager.CostManagement.Models
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
+        /// <summary> Initializes a new instance of <see cref="RecommendationUsageDetails"/>. </summary>
+        public RecommendationUsageDetails()
+        {
+        }
+
         /// <summary> The grain of the usage. Supported values: 'Hourly'. </summary>
-        public BenefitRecommendationUsageGrain? UsageGrain { get; set; }
+        public BenefitRecommendationUsageGrain? UsageGrain { get; }
 
         /// <summary> On-demand charges for each hour between firstConsumptionDate and lastConsumptionDate that were used for computing benefit recommendations. </summary>
         public IReadOnlyList<decimal> Charges { get; }

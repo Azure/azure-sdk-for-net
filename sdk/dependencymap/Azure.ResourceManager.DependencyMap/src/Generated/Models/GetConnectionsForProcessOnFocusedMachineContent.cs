@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DependencyMap;
 
 namespace Azure.ResourceManager.DependencyMap.Models
@@ -22,7 +21,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="focusedMachineId"> Machine arm id. </param>
         /// <param name="processIdOnFocusedMachine"> Process id. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="focusedMachineId"/> or <paramref name="processIdOnFocusedMachine"/> is null. </exception>
-        public GetConnectionsForProcessOnFocusedMachineContent(ResourceIdentifier focusedMachineId, string processIdOnFocusedMachine)
+        public GetConnectionsForProcessOnFocusedMachineContent(string focusedMachineId, string processIdOnFocusedMachine)
         {
             Argument.AssertNotNull(focusedMachineId, nameof(focusedMachineId));
             Argument.AssertNotNull(processIdOnFocusedMachine, nameof(processIdOnFocusedMachine));
@@ -36,7 +35,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="processIdOnFocusedMachine"> Process id. </param>
         /// <param name="filters"> Filters for GetProcessNetworkConnections. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GetConnectionsForProcessOnFocusedMachineContent(ResourceIdentifier focusedMachineId, string processIdOnFocusedMachine, DependencyMapVisualizationFilter filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal GetConnectionsForProcessOnFocusedMachineContent(string focusedMachineId, string processIdOnFocusedMachine, DependencyMapVisualizationFilter filters, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             FocusedMachineId = focusedMachineId;
             ProcessIdOnFocusedMachine = processIdOnFocusedMachine;
@@ -45,7 +44,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         }
 
         /// <summary> Machine arm id. </summary>
-        public ResourceIdentifier FocusedMachineId { get; }
+        public string FocusedMachineId { get; }
 
         /// <summary> Process id. </summary>
         public string ProcessIdOnFocusedMachine { get; }

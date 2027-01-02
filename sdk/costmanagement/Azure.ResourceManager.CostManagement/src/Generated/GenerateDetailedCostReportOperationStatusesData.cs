@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <param name="endTime"> The endTime of the operation. </param>
         /// <param name="error"> The details of the error. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal GenerateDetailedCostReportOperationStatusesData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DownloadURL properties, ReportOperationStatus status, string startTime, string endTime, ExportRunErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal GenerateDetailedCostReportOperationStatusesData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, DownloadURL properties, Status status, string startTime, string endTime, Models.ExportRunErrorDetails error, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Properties = properties;
             Status = status;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.CostManagement
         internal DownloadURL Properties { get; }
 
         /// <summary> The status of the long running operation. </summary>
-        internal ReportOperationStatus Status { get; }
+        internal Status Status { get; }
 
         /// <summary> The startTime of the operation. </summary>
         public string StartTime { get; }
@@ -58,7 +58,7 @@ namespace Azure.ResourceManager.CostManagement
         public string EndTime { get; }
 
         /// <summary> The details of the error. </summary>
-        public ExportRunErrorDetails Error { get; }
+        public Models.ExportRunErrorDetails Error { get; }
 
         /// <summary> The time at which report URL becomes invalid/expires in UTC e.g. 2020-12-08T05:55:59.4394737Z. </summary>
         public DateTimeOffset? ExpiryOn
@@ -88,11 +88,11 @@ namespace Azure.ResourceManager.CostManagement
         }
 
         /// <summary> The status of the long running operation. </summary>
-        public ReportOperationStatusType? StatusValue
+        public ReportOperationStatusType? StatusProperty
         {
             get
             {
-                return Status is null ? default : Status.StatusValue;
+                return Status is null ? default : Status.StatusProperty;
             }
         }
     }

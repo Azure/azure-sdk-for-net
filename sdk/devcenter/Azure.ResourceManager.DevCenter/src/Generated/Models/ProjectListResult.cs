@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ProjectListResult"/>. </summary>
         internal ProjectListResult()
         {
-            Value = new ChangeTrackingList<DevCenterProjectData>();
+            Value = new ChangeTrackingList<ProjectData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProjectListResult"/>. </summary>
         /// <param name="value"> The Project items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectListResult(IReadOnlyList<DevCenterProjectData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectListResult(IReadOnlyList<ProjectData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The Project items on this page. </summary>
-        public IReadOnlyList<DevCenterProjectData> Value { get; }
+        public IReadOnlyList<ProjectData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

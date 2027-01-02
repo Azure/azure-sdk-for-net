@@ -16,8 +16,10 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         private readonly string _value;
         /// <summary> Stop on disconnect is enabled. </summary>
-        private const string IsEnabledValue = "Enabled";
+        private const string EnabledValue = "Enabled";
         /// <summary> Stop on disconnect is disabled. </summary>
+        private const string DisabledValue = "Disabled";
+        private const string IsEnabledValue = "Enabled";
         private const string IsDisabledValue = "Disabled";
 
         /// <summary> Initializes a new instance of <see cref="StopOnDisconnectEnableStatus"/>. </summary>
@@ -31,9 +33,15 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Stop on disconnect is enabled. </summary>
-        public static StopOnDisconnectEnableStatus IsEnabled { get; } = new StopOnDisconnectEnableStatus(IsEnabledValue);
+        public static StopOnDisconnectEnableStatus Enabled { get; } = new StopOnDisconnectEnableStatus(EnabledValue);
 
         /// <summary> Stop on disconnect is disabled. </summary>
+        public static StopOnDisconnectEnableStatus Disabled { get; } = new StopOnDisconnectEnableStatus(DisabledValue);
+
+        /// <summary> Gets the IsEnabled. </summary>
+        public static StopOnDisconnectEnableStatus IsEnabled { get; } = new StopOnDisconnectEnableStatus(IsEnabledValue);
+
+        /// <summary> Gets the IsDisabled. </summary>
         public static StopOnDisconnectEnableStatus IsDisabled { get; } = new StopOnDisconnectEnableStatus(IsDisabledValue);
 
         /// <summary> Determines if two <see cref="StopOnDisconnectEnableStatus"/> values are the same. </summary>

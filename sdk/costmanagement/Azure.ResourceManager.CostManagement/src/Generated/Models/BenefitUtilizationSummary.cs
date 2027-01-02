@@ -23,7 +23,7 @@ namespace Azure.ResourceManager.CostManagement.Models
 
         /// <summary> Initializes a new instance of <see cref="BenefitUtilizationSummary"/>. </summary>
         /// <param name="kind"> Supported values: 'SavingsPlan'. </param>
-        public BenefitUtilizationSummary(BillingAccountBenefitKind kind)
+        internal BenefitUtilizationSummary(BenefitKind kind)
         {
             Kind = kind;
         }
@@ -35,18 +35,18 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="kind"> Supported values: 'SavingsPlan'. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BenefitUtilizationSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BillingAccountBenefitKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
+        internal BenefitUtilizationSummary(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, BenefitKind kind, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)
         {
             Kind = kind;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> Initializes a new instance of <see cref="BenefitUtilizationSummary"/>. </summary>
-        public BenefitUtilizationSummary() : this(default)
+        public BenefitUtilizationSummary()
         {
         }
 
         /// <summary> Supported values: 'SavingsPlan'. </summary>
-        internal BillingAccountBenefitKind Kind { get; set; }
+        internal BenefitKind Kind { get; set; }
     }
 }

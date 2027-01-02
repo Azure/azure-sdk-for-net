@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterScheduleData item in Value)
+                foreach (ScheduleData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterScheduleData> value = default;
+            IReadOnlyList<ScheduleData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterScheduleData> array = new List<DevCenterScheduleData>();
+                    List<ScheduleData> array = new List<ScheduleData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterScheduleData.DeserializeDevCenterScheduleData(item, options));
+                        array.Add(ScheduleData.DeserializeScheduleData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ScheduleListResult(value ?? new ChangeTrackingList<DevCenterScheduleData>(), nextLink, additionalBinaryDataProperties);
+            return new ScheduleListResult(value ?? new ChangeTrackingList<ScheduleData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

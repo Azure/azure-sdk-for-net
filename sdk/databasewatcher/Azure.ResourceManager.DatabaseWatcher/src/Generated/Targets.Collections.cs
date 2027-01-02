@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
 {
     internal partial class Targets
     {
-        internal partial class GetByWatcherCollectionResultOfT : Pageable<DatabaseWatcherTargetData>
+        internal partial class GetByWatcherCollectionResultOfT : Pageable<TargetData>
         {
             private readonly Targets _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByWatcherCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DatabaseWatcherTargetData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<TargetData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherTargetListResult result = DatabaseWatcherTargetListResult.FromResponse(response);
+                    TargetListResult result = TargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherTargetData>.FromValues((IReadOnlyList<DatabaseWatcherTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<TargetData>.FromValues((IReadOnlyList<TargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             }
         }
 
-        internal partial class GetByWatcherAsyncCollectionResultOfT : AsyncPageable<DatabaseWatcherTargetData>
+        internal partial class GetByWatcherAsyncCollectionResultOfT : AsyncPageable<TargetData>
         {
             private readonly Targets _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByWatcherAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DatabaseWatcherTargetData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<TargetData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DatabaseWatcherTargetData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<TargetData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherTargetListResult result = DatabaseWatcherTargetListResult.FromResponse(response);
+                    TargetListResult result = TargetListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherTargetData>.FromValues((IReadOnlyList<DatabaseWatcherTargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<TargetData>.FromValues((IReadOnlyList<TargetData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

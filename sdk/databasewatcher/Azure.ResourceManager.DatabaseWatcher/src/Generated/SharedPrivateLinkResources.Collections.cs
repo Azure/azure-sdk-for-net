@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
 {
     internal partial class SharedPrivateLinkResources
     {
-        internal partial class GetByWatcherCollectionResultOfT : Pageable<DatabaseWatcherSharedPrivateLinkResourceData>
+        internal partial class GetByWatcherCollectionResultOfT : Pageable<SharedPrivateLinkResourceData>
         {
             private readonly SharedPrivateLinkResources _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByWatcherCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DatabaseWatcherSharedPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SharedPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherSharedPrivateLinkResourceListResult result = DatabaseWatcherSharedPrivateLinkResourceListResult.FromResponse(response);
+                    SharedPrivateLinkResourceListResult result = SharedPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherSharedPrivateLinkResourceData>.FromValues((IReadOnlyList<DatabaseWatcherSharedPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SharedPrivateLinkResourceData>.FromValues((IReadOnlyList<SharedPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             }
         }
 
-        internal partial class GetByWatcherAsyncCollectionResultOfT : AsyncPageable<DatabaseWatcherSharedPrivateLinkResourceData>
+        internal partial class GetByWatcherAsyncCollectionResultOfT : AsyncPageable<SharedPrivateLinkResourceData>
         {
             private readonly SharedPrivateLinkResources _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByWatcherAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DatabaseWatcherSharedPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SharedPrivateLinkResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DatabaseWatcherSharedPrivateLinkResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SharedPrivateLinkResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherSharedPrivateLinkResourceListResult result = DatabaseWatcherSharedPrivateLinkResourceListResult.FromResponse(response);
+                    SharedPrivateLinkResourceListResult result = SharedPrivateLinkResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherSharedPrivateLinkResourceData>.FromValues((IReadOnlyList<DatabaseWatcherSharedPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<SharedPrivateLinkResourceData>.FromValues((IReadOnlyList<SharedPrivateLinkResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

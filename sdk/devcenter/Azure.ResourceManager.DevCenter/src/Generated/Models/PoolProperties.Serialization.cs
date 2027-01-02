@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Pool. </summary>
-    internal partial class PoolProperties : PoolUpdateProperties, IJsonModel<PoolProperties>
+    public partial class PoolProperties : PoolUpdateProperties, IJsonModel<PoolProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -84,7 +84,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("healthStatusDetails"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterHealthStatusDetail item in HealthStatusDetails)
+                foreach (HealthStatusDetail item in HealthStatusDetails)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -127,25 +127,25 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterPoolDevBoxDefinitionType? devBoxDefinitionType = default;
+            PoolDevBoxDefinitionType? devBoxDefinitionType = default;
             string devBoxDefinitionName = default;
-            DevCenterPoolDevBoxDefinitionDetail devBoxDefinition = default;
+            PoolDevBoxDefinition devBoxDefinition = default;
             string networkConnectionName = default;
-            DevCenterLicenseType? licenseType = default;
+            LicenseType? licenseType = default;
             LocalAdminStatus? localAdministrator = default;
             StopOnDisconnectConfiguration stopOnDisconnect = default;
-            DevCenterStopOnNoConnectConfiguration stopOnNoConnect = default;
-            DevCenterSingleSignOnStatus? singleSignOnStatus = default;
+            StopOnNoConnectConfiguration stopOnNoConnect = default;
+            SingleSignOnStatus? singleSignOnStatus = default;
             string displayName = default;
-            DevCenterVirtualNetworkType? virtualNetworkType = default;
+            VirtualNetworkType? virtualNetworkType = default;
             IList<string> managedVirtualNetworkRegions = default;
-            DevCenterActiveHoursConfiguration activeHoursConfiguration = default;
-            DevCenterDevBoxTunnelEnableStatus? devBoxTunnelEnableStatus = default;
+            ActiveHoursConfiguration activeHoursConfiguration = default;
+            DevBoxTunnelEnableStatus? devBoxTunnelEnableStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
-            DevCenterHealthStatus? healthStatus = default;
-            IReadOnlyList<DevCenterHealthStatusDetail> healthStatusDetails = default;
+            HealthStatus? healthStatus = default;
+            IReadOnlyList<HealthStatusDetail> healthStatusDetails = default;
             int? devBoxCount = default;
-            DevCenterProvisioningState? provisioningState = default;
+            ProvisioningState? provisioningState = default;
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("devBoxDefinitionType"u8))
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    devBoxDefinitionType = new DevCenterPoolDevBoxDefinitionType(prop.Value.GetString());
+                    devBoxDefinitionType = new PoolDevBoxDefinitionType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("devBoxDefinitionName"u8))
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    devBoxDefinition = DevCenterPoolDevBoxDefinitionDetail.DeserializeDevCenterPoolDevBoxDefinitionDetail(prop.Value, options);
+                    devBoxDefinition = PoolDevBoxDefinition.DeserializePoolDevBoxDefinition(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("networkConnectionName"u8))
@@ -182,7 +182,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    licenseType = new DevCenterLicenseType(prop.Value.GetString());
+                    licenseType = new LicenseType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("localAdministrator"u8))
@@ -209,7 +209,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    stopOnNoConnect = DevCenterStopOnNoConnectConfiguration.DeserializeDevCenterStopOnNoConnectConfiguration(prop.Value, options);
+                    stopOnNoConnect = StopOnNoConnectConfiguration.DeserializeStopOnNoConnectConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("singleSignOnStatus"u8))
@@ -218,7 +218,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    singleSignOnStatus = new DevCenterSingleSignOnStatus(prop.Value.GetString());
+                    singleSignOnStatus = new SingleSignOnStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("displayName"u8))
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    virtualNetworkType = new DevCenterVirtualNetworkType(prop.Value.GetString());
+                    virtualNetworkType = new VirtualNetworkType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("managedVirtualNetworkRegions"u8))
@@ -262,7 +262,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    activeHoursConfiguration = DevCenterActiveHoursConfiguration.DeserializeDevCenterActiveHoursConfiguration(prop.Value, options);
+                    activeHoursConfiguration = ActiveHoursConfiguration.DeserializeActiveHoursConfiguration(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("devBoxTunnelEnableStatus"u8))
@@ -271,7 +271,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    devBoxTunnelEnableStatus = new DevCenterDevBoxTunnelEnableStatus(prop.Value.GetString());
+                    devBoxTunnelEnableStatus = new DevBoxTunnelEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("healthStatus"u8))
@@ -280,7 +280,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    healthStatus = new DevCenterHealthStatus(prop.Value.GetString());
+                    healthStatus = new HealthStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("healthStatusDetails"u8))
@@ -289,10 +289,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterHealthStatusDetail> array = new List<DevCenterHealthStatusDetail>();
+                    List<HealthStatusDetail> array = new List<HealthStatusDetail>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterHealthStatusDetail.DeserializeDevCenterHealthStatusDetail(item, options));
+                        array.Add(HealthStatusDetail.DeserializeHealthStatusDetail(item, options));
                     }
                     healthStatusDetails = array;
                     continue;
@@ -312,7 +312,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")
@@ -337,7 +337,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 devBoxTunnelEnableStatus,
                 additionalBinaryDataProperties,
                 healthStatus,
-                healthStatusDetails ?? new ChangeTrackingList<DevCenterHealthStatusDetail>(),
+                healthStatusDetails ?? new ChangeTrackingList<HealthStatusDetail>(),
                 devBoxCount,
                 provisioningState);
         }

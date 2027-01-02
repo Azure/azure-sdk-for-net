@@ -112,13 +112,13 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxOrderType copyLogDetailsType = default;
+            ClassDiscriminator copyLogDetailsType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("copyLogDetailsType"u8))
                 {
-                    copyLogDetailsType = prop.Value.GetString().ToDataBoxOrderType();
+                    copyLogDetailsType = prop.Value.GetString().ToClassDiscriminator();
                     continue;
                 }
                 if (options.Format != "W")

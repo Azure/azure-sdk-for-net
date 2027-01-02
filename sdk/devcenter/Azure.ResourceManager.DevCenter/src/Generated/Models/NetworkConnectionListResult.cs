@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="NetworkConnectionListResult"/>. </summary>
         internal NetworkConnectionListResult()
         {
-            Value = new ChangeTrackingList<DevCenterNetworkConnectionData>();
+            Value = new ChangeTrackingList<NetworkConnectionData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="NetworkConnectionListResult"/>. </summary>
         /// <param name="value"> The NetworkConnection items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal NetworkConnectionListResult(IReadOnlyList<DevCenterNetworkConnectionData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal NetworkConnectionListResult(IReadOnlyList<NetworkConnectionData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The NetworkConnection items on this page. </summary>
-        public IReadOnlyList<DevCenterNetworkConnectionData> Value { get; }
+        public IReadOnlyList<NetworkConnectionData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an Image Definition Build. </summary>
-    internal partial class ImageDefinitionBuildProperties
+    public partial class ImageDefinitionBuildProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="endsOn"> End time of the task group. </param>
         /// <param name="errorDetails"> Details for image creation error. Populated when the image creation is not successful. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ImageDefinitionBuildProperties(DevCenterImageReference imageReference, DevCenterImageDefinitionBuildStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, DevCenterImageCreationErrorDetails errorDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ImageDefinitionBuildProperties(ImageReference imageReference, ImageDefinitionBuildStatus? status, DateTimeOffset? startsOn, DateTimeOffset? endsOn, ImageCreationErrorDetails errorDetails, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ImageReference = imageReference;
             Status = status;
@@ -39,10 +39,10 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The specific image version used by the build. </summary>
-        public DevCenterImageReference ImageReference { get; }
+        public ImageReference ImageReference { get; }
 
         /// <summary> The status of the build. </summary>
-        public DevCenterImageDefinitionBuildStatus? Status { get; }
+        public ImageDefinitionBuildStatus? Status { get; }
 
         /// <summary> Start time of the task group. </summary>
         public DateTimeOffset? StartsOn { get; }
@@ -51,6 +51,6 @@ namespace Azure.ResourceManager.DevCenter.Models
         public DateTimeOffset? EndsOn { get; }
 
         /// <summary> Details for image creation error. Populated when the image creation is not successful. </summary>
-        public DevCenterImageCreationErrorDetails ErrorDetails { get; }
+        public ImageCreationErrorDetails ErrorDetails { get; }
     }
 }

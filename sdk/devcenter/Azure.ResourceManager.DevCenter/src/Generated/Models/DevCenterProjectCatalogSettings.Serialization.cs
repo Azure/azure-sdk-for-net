@@ -121,7 +121,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterCatalogItemSyncEnableStatus? catalogItemSyncEnableStatus = default;
+            CatalogItemSyncEnableStatus? catalogItemSyncEnableStatus = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    catalogItemSyncEnableStatus = new DevCenterCatalogItemSyncEnableStatus(prop.Value.GetString());
+                    catalogItemSyncEnableStatus = new CatalogItemSyncEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

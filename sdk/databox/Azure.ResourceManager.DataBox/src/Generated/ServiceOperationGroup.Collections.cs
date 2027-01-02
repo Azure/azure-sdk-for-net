@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DataBox
 {
     internal partial class ServiceOperationGroup
     {
-        internal partial class GetAvailableSkusCollectionResultOfT : Pageable<DataBoxSkuInformation>
+        internal partial class GetAvailableSkusByResourceGroupCollectionResultOfT : Pageable<DataBoxSkuInformation>
         {
             private readonly ServiceOperationGroup _client;
             private readonly string _subscriptionId;
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DataBox
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAvailableSkusCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAvailableSkusByResourceGroupCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ServiceOperationGroup client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -37,7 +37,7 @@ namespace Azure.ResourceManager.DataBox
             /// <param name="content"> The content to send as the body of the request. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAvailableSkusCollectionResultOfT(ServiceOperationGroup client, string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAvailableSkusByResourceGroupCollectionResultOfT(ServiceOperationGroup client, string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -48,10 +48,10 @@ namespace Azure.ResourceManager.DataBox
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAvailableSkusCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAvailableSkusByResourceGroupCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAvailableSkusCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAvailableSkusByResourceGroupCollectionResultOfT as an enumerable collection. </returns>
             public override IEnumerable<Page<DataBoxSkuInformation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DataBox
             /// <param name="nextLink"> The next link to use for the next page of results. </param>
             private Response GetNextResponse(int? pageSizeHint, Uri nextLink)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAvailableSkusRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _content, _context) : _client.CreateGetAvailableSkusRequest(_subscriptionId, _resourceGroupName, _location, _content, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAvailableSkusByResourceGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _content, _context) : _client.CreateGetAvailableSkusByResourceGroupRequest(_subscriptionId, _resourceGroupName, _location, _content, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try
@@ -93,7 +93,7 @@ namespace Azure.ResourceManager.DataBox
             }
         }
 
-        internal partial class GetAvailableSkusAsyncCollectionResultOfT : AsyncPageable<DataBoxSkuInformation>
+        internal partial class GetAvailableSkusByResourceGroupAsyncCollectionResultOfT : AsyncPageable<DataBoxSkuInformation>
         {
             private readonly ServiceOperationGroup _client;
             private readonly string _subscriptionId;
@@ -103,7 +103,7 @@ namespace Azure.ResourceManager.DataBox
             private readonly RequestContext _context;
             private readonly string _diagnosticScope;
 
-            /// <summary> Initializes a new instance of GetAvailableSkusAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
+            /// <summary> Initializes a new instance of GetAvailableSkusByResourceGroupAsyncCollectionResultOfT, which is used to iterate over the pages of a collection. </summary>
             /// <param name="client"> The ServiceOperationGroup client used to send requests. </param>
             /// <param name="subscriptionId"> The ID of the target subscription. The value must be an UUID. </param>
             /// <param name="resourceGroupName"> The name of the resource group. The name is case insensitive. </param>
@@ -111,7 +111,7 @@ namespace Azure.ResourceManager.DataBox
             /// <param name="content"> The content to send as the body of the request. </param>
             /// <param name="context"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>
             /// <param name="diagnosticScope"> The diagnostic scope name. </param>
-            public GetAvailableSkusAsyncCollectionResultOfT(ServiceOperationGroup client, string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
+            public GetAvailableSkusByResourceGroupAsyncCollectionResultOfT(ServiceOperationGroup client, string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)
             {
                 _client = client;
                 _subscriptionId = subscriptionId;
@@ -122,10 +122,10 @@ namespace Azure.ResourceManager.DataBox
                 _diagnosticScope = diagnosticScope;
             }
 
-            /// <summary> Gets the pages of GetAvailableSkusAsyncCollectionResultOfT as an enumerable collection. </summary>
+            /// <summary> Gets the pages of GetAvailableSkusByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </summary>
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
-            /// <returns> The pages of GetAvailableSkusAsyncCollectionResultOfT as an enumerable collection. </returns>
+            /// <returns> The pages of GetAvailableSkusByResourceGroupAsyncCollectionResultOfT as an enumerable collection. </returns>
             public override IAsyncEnumerable<Page<DataBoxSkuInformation>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
@@ -161,7 +161,7 @@ namespace Azure.ResourceManager.DataBox
             /// <param name="cancellationToken"> The cancellation token to use. </param>
             private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, Uri nextLink, CancellationToken cancellationToken)
             {
-                HttpMessage message = nextLink != null ? _client.CreateNextGetAvailableSkusRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _content, _context) : _client.CreateGetAvailableSkusRequest(_subscriptionId, _resourceGroupName, _location, _content, _context);
+                HttpMessage message = nextLink != null ? _client.CreateNextGetAvailableSkusByResourceGroupRequest(nextLink, _subscriptionId, _resourceGroupName, _location, _content, _context) : _client.CreateGetAvailableSkusByResourceGroupRequest(_subscriptionId, _resourceGroupName, _location, _content, _context);
                 using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);
                 scope.Start();
                 try

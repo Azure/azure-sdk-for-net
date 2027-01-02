@@ -32,7 +32,7 @@ namespace Azure.ResourceManager.DevCenter
         DevCenterCatalogResource IOperationSource<DevCenterCatalogResource>.CreateResult(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = JsonDocument.Parse(response.ContentStream);
-            DevCenterCatalogData data = DevCenterCatalogData.DeserializeDevCenterCatalogData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            CatalogData data = CatalogData.DeserializeCatalogData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new DevCenterCatalogResource(_client, data);
         }
 
@@ -42,7 +42,7 @@ namespace Azure.ResourceManager.DevCenter
         async ValueTask<DevCenterCatalogResource> IOperationSource<DevCenterCatalogResource>.CreateResultAsync(Response response, CancellationToken cancellationToken)
         {
             using JsonDocument document = await JsonDocument.ParseAsync(response.ContentStream, default, cancellationToken).ConfigureAwait(false);
-            DevCenterCatalogData data = DevCenterCatalogData.DeserializeDevCenterCatalogData(document.RootElement, ModelSerializationExtensions.WireOptions);
+            CatalogData data = CatalogData.DeserializeCatalogData(document.RootElement, ModelSerializationExtensions.WireOptions);
             return new DevCenterCatalogResource(_client, data);
         }
     }

@@ -12,28 +12,28 @@ using System.Text.Json;
 namespace Azure.ResourceManager.DevCenter
 {
     /// <summary></summary>
-    public partial class ProjectCatalogResource : IJsonModel<DevCenterCatalogData>
+    public partial class ProjectCatalogResource : IJsonModel<CatalogData>
     {
-        private static IJsonModel<DevCenterCatalogData> s_dataDeserializationInstance;
+        private static IJsonModel<CatalogData> s_dataDeserializationInstance;
 
-        private static IJsonModel<DevCenterCatalogData> DataDeserializationInstance => s_dataDeserializationInstance ??= new DevCenterCatalogData();
+        private static IJsonModel<CatalogData> DataDeserializationInstance => s_dataDeserializationInstance ??= new CatalogData();
 
         /// <param name="writer"> The writer to serialize the model to. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        void IJsonModel<DevCenterCatalogData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<DevCenterCatalogData>)Data).Write(writer, options);
+        void IJsonModel<CatalogData>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options) => ((IJsonModel<CatalogData>)Data).Write(writer, options);
 
         /// <param name="reader"> The reader for deserializing the model. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DevCenterCatalogData IJsonModel<DevCenterCatalogData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
+        CatalogData IJsonModel<CatalogData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => DataDeserializationInstance.Create(ref reader, options);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        BinaryData IPersistableModel<DevCenterCatalogData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<DevCenterCatalogData>(Data, options, AzureResourceManagerDevCenterContext.Default);
+        BinaryData IPersistableModel<CatalogData>.Write(ModelReaderWriterOptions options) => ModelReaderWriter.Write<CatalogData>(Data, options, AzureResourceManagerDevCenterContext.Default);
 
         /// <param name="data"> The binary data to be processed. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        DevCenterCatalogData IPersistableModel<DevCenterCatalogData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<DevCenterCatalogData>(data, options, AzureResourceManagerDevCenterContext.Default);
+        CatalogData IPersistableModel<CatalogData>.Create(BinaryData data, ModelReaderWriterOptions options) => ModelReaderWriter.Read<CatalogData>(data, options, AzureResourceManagerDevCenterContext.Default);
 
         /// <param name="options"> The client options for reading and writing models. </param>
-        string IPersistableModel<DevCenterCatalogData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
+        string IPersistableModel<CatalogData>.GetFormatFromOptions(ModelReaderWriterOptions options) => DataDeserializationInstance.GetFormatFromOptions(options);
     }
 }

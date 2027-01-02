@@ -11,9 +11,9 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 using Azure;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> The action delay result. </summary>
     public partial class DevBoxActionDelayResult : IJsonModel<DevBoxActionDelayResult>
@@ -47,7 +47,7 @@ namespace Azure.Developer.DevCenter.Models
             switch (format)
             {
                 case "J":
-                    return ModelReaderWriter.Write(this, options, AzureDeveloperDevCenterContext.Default);
+                    return ModelReaderWriter.Write(this, options, AzureDeveloper_DevCenterContext.Default);
                 default:
                     throw new FormatException($"The model {nameof(DevBoxActionDelayResult)} does not support writing '{options.Format}' format.");
             }
@@ -82,9 +82,9 @@ namespace Azure.Developer.DevCenter.Models
                 throw new FormatException($"The model {nameof(DevBoxActionDelayResult)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("name"u8);
-            writer.WriteStringValue(ActionName);
+            writer.WriteStringValue(Name);
             writer.WritePropertyName("result"u8);
-            writer.WriteStringValue(DelayStatus.ToString());
+            writer.WriteStringValue(Result.ToString());
             if (Optional.IsDefined(Action))
             {
                 writer.WritePropertyName("action"u8);
@@ -137,8 +137,8 @@ namespace Azure.Developer.DevCenter.Models
             {
                 return null;
             }
-            string actionName = default;
-            DevBoxActionDelayStatus delayStatus = default;
+            string name = default;
+            DevBoxActionDelayResultStatus result = default;
             DevBoxAction action = default;
             ResponseError error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
@@ -146,12 +146,12 @@ namespace Azure.Developer.DevCenter.Models
             {
                 if (prop.NameEquals("name"u8))
                 {
-                    actionName = prop.Value.GetString();
+                    name = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("result"u8))
                 {
-                    delayStatus = new DevBoxActionDelayStatus(prop.Value.GetString());
+                    result = new DevBoxActionDelayResultStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("action"u8))
@@ -169,7 +169,7 @@ namespace Azure.Developer.DevCenter.Models
                     {
                         continue;
                     }
-                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options, AzureDeveloperDevCenterContext.Default);
+                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options, AzureDeveloper_DevCenterContext.Default);
                     continue;
                 }
                 if (options.Format != "W")
@@ -177,7 +177,7 @@ namespace Azure.Developer.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new DevBoxActionDelayResult(actionName, delayStatus, action, error, additionalBinaryDataProperties);
+            return new DevBoxActionDelayResult(name, result, action, error, additionalBinaryDataProperties);
         }
     }
 }

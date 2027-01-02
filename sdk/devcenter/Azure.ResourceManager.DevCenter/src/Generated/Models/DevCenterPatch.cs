@@ -7,30 +7,43 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
+using Azure.ResourceManager.DevCenter;
 using Azure.ResourceManager.Models;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> The devcenter resource for partial updates. Properties not provided in the update request will not be changed. </summary>
-    public partial class DevCenterPatch : DevCenterTrackedResourceUpdate
+    public partial class DevCenterPatch
     {
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
         /// <summary> Initializes a new instance of <see cref="DevCenterPatch"/>. </summary>
         public DevCenterPatch()
         {
+            Tags = new ChangeTrackingDictionary<string, string>();
         }
 
         /// <summary> Initializes a new instance of <see cref="DevCenterPatch"/>. </summary>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
         /// <param name="identity"> Managed identity properties. </param>
         /// <param name="properties"> Properties of a Dev Center to be updated. </param>
-        internal DevCenterPatch(IDictionary<string, string> tags, AzureLocation? location, IDictionary<string, BinaryData> additionalBinaryDataProperties, ManagedServiceIdentity identity, DevCenterUpdateProperties properties) : base(tags, location, additionalBinaryDataProperties)
+        /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
+        internal DevCenterPatch(IDictionary<string, string> tags, string location, ManagedServiceIdentity identity, DevCenterUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            Tags = tags;
+            Location = location;
             Identity = identity;
             Properties = properties;
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
+
+        /// <summary> Resource tags. </summary>
+        public IDictionary<string, string> Tags { get; }
+
+        /// <summary> The geo-location where the resource lives. </summary>
+        public string Location { get; set; }
 
         /// <summary> Managed identity properties. </summary>
         public ManagedServiceIdentity Identity { get; set; }
@@ -56,7 +69,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> All Customer-managed key encryption properties for the resource. </summary>
-        public DevCenterCustomerManagedKeyEncryption CustomerManagedKeyEncryption
+        public CustomerManagedKeyEncryption CustomerManagedKeyEncryption
         {
             get
             {
@@ -73,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Whether project catalogs associated with projects in this dev center can be configured to sync catalog items. </summary>
-        public DevCenterCatalogItemSyncEnableStatus? CatalogItemSyncEnableStatus
+        public CatalogItemSyncEnableStatus? CatalogItemSyncEnableStatus
         {
             get
             {
@@ -90,7 +103,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Indicates whether pools in this Dev Center can use Microsoft Hosted Networks. Defaults to Enabled if not set. </summary>
-        public DevCenterMicrosoftHostedNetworkEnableStatus? MicrosoftHostedNetworkEnableStatus
+        public MicrosoftHostedNetworkEnableStatus? MicrosoftHostedNetworkEnableStatus
         {
             get
             {
@@ -107,7 +120,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Indicates whether to install the Azure Monitor Agent service on Dev Boxes that belong to this dev center. </summary>
-        public DevCenterInstallAzureMonitorAgentEnableStatus? DevBoxProvisioningInstallAzureMonitorAgentEnableStatus
+        public InstallAzureMonitorAgentEnableStatus? DevBoxProvisioningInstallAzureMonitorAgentEnableStatus
         {
             get
             {

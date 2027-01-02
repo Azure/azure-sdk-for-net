@@ -38,117 +38,117 @@ namespace Azure.ResourceManager.DatabaseWatcher
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DatabaseWatcherResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="WatcherResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetDatabaseWatcherResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetWatcherResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DatabaseWatcherResource"/> object. </returns>
-        public static DatabaseWatcherResource GetDatabaseWatcherResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="WatcherResource"/> object. </returns>
+        public static WatcherResource GetWatcherResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDatabaseWatcherArmClient(client).GetDatabaseWatcherResource(id);
+            return GetMockableDatabaseWatcherArmClient(client).GetWatcherResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DatabaseWatcherAlertRuleResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="AlertRuleResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetDatabaseWatcherAlertRuleResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetAlertRuleResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DatabaseWatcherAlertRuleResource"/> object. </returns>
-        public static DatabaseWatcherAlertRuleResource GetDatabaseWatcherAlertRuleResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="AlertRuleResource"/> object. </returns>
+        public static AlertRuleResource GetAlertRuleResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDatabaseWatcherArmClient(client).GetDatabaseWatcherAlertRuleResource(id);
+            return GetMockableDatabaseWatcherArmClient(client).GetAlertRuleResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DatabaseWatcherHealthValidationResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="HealthValidationResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetDatabaseWatcherHealthValidationResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetHealthValidationResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DatabaseWatcherHealthValidationResource"/> object. </returns>
-        public static DatabaseWatcherHealthValidationResource GetDatabaseWatcherHealthValidationResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HealthValidationResource"/> object. </returns>
+        public static HealthValidationResource GetHealthValidationResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDatabaseWatcherArmClient(client).GetDatabaseWatcherHealthValidationResource(id);
+            return GetMockableDatabaseWatcherArmClient(client).GetHealthValidationResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DatabaseWatcherTargetResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="TargetResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetDatabaseWatcherTargetResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetTargetResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DatabaseWatcherTargetResource"/> object. </returns>
-        public static DatabaseWatcherTargetResource GetDatabaseWatcherTargetResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="TargetResource"/> object. </returns>
+        public static TargetResource GetTargetResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDatabaseWatcherArmClient(client).GetDatabaseWatcherTargetResource(id);
+            return GetMockableDatabaseWatcherArmClient(client).GetTargetResource(id);
         }
 
         /// <summary>
-        /// Gets an object representing a <see cref="DatabaseWatcherSharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data.
+        /// Gets an object representing a <see cref="SharedPrivateLinkResource"/> along with the instance operations that can be performed on it but with no data.
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetDatabaseWatcherSharedPrivateLinkResource(ResourceIdentifier)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherArmClient.GetSharedPrivateLinkResource(ResourceIdentifier)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="client"> The <see cref="ArmClient"/> the method will execute against. </param>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="client"/> is null. </exception>
-        /// <returns> Returns a <see cref="DatabaseWatcherSharedPrivateLinkResource"/> object. </returns>
-        public static DatabaseWatcherSharedPrivateLinkResource GetDatabaseWatcherSharedPrivateLinkResource(this ArmClient client, ResourceIdentifier id)
+        /// <returns> Returns a <see cref="SharedPrivateLinkResource"/> object. </returns>
+        public static SharedPrivateLinkResource GetSharedPrivateLinkResource(this ArmClient client, ResourceIdentifier id)
         {
             Argument.AssertNotNull(client, nameof(client));
 
-            return GetMockableDatabaseWatcherArmClient(client).GetDatabaseWatcherSharedPrivateLinkResource(id);
+            return GetMockableDatabaseWatcherArmClient(client).GetSharedPrivateLinkResource(id);
         }
 
         /// <summary>
-        /// Gets a collection of DatabaseWatchers in the <see cref="ResourceGroupResource"/>
+        /// Gets a collection of Watchers in the <see cref="ResourceGroupResource"/>
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherResourceGroupResource.GetDatabaseWatchers()"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherResourceGroupResource.GetWatchers()"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
-        /// <returns> An object representing collection of DatabaseWatchers and their operations over a DatabaseWatcherResource. </returns>
-        public static DatabaseWatcherCollection GetDatabaseWatchers(this ResourceGroupResource resourceGroupResource)
+        /// <returns> An object representing collection of Watchers and their operations over a WatcherResource. </returns>
+        public static WatcherCollection GetWatchers(this ResourceGroupResource resourceGroupResource)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDatabaseWatcherResourceGroupResource(resourceGroupResource).GetDatabaseWatchers();
+            return GetMockableDatabaseWatcherResourceGroupResource(resourceGroupResource).GetWatchers();
         }
 
         /// <summary>
         /// Get a Watcher
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherResourceGroupResource.GetDatabaseWatcherAsync(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherResourceGroupResource.GetWatcherAsync(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -156,18 +156,18 @@ namespace Azure.ResourceManager.DatabaseWatcher
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static async Task<Response<DatabaseWatcherResource>> GetDatabaseWatcherAsync(this ResourceGroupResource resourceGroupResource, string watcherName, CancellationToken cancellationToken = default)
+        public static async Task<Response<WatcherResource>> GetWatcherAsync(this ResourceGroupResource resourceGroupResource, string watcherName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return await GetMockableDatabaseWatcherResourceGroupResource(resourceGroupResource).GetDatabaseWatcherAsync(watcherName, cancellationToken).ConfigureAwait(false);
+            return await GetMockableDatabaseWatcherResourceGroupResource(resourceGroupResource).GetWatcherAsync(watcherName, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
         /// Get a Watcher
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherResourceGroupResource.GetDatabaseWatcher(string, CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherResourceGroupResource.GetWatcher(string, CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="resourceGroupResource"> The <see cref="ResourceGroupResource"/> the method will execute against. </param>
@@ -175,47 +175,47 @@ namespace Azure.ResourceManager.DatabaseWatcher
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="resourceGroupResource"/> is null. </exception>
         [ForwardsClientCalls]
-        public static Response<DatabaseWatcherResource> GetDatabaseWatcher(this ResourceGroupResource resourceGroupResource, string watcherName, CancellationToken cancellationToken = default)
+        public static Response<WatcherResource> GetWatcher(this ResourceGroupResource resourceGroupResource, string watcherName, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));
 
-            return GetMockableDatabaseWatcherResourceGroupResource(resourceGroupResource).GetDatabaseWatcher(watcherName, cancellationToken);
+            return GetMockableDatabaseWatcherResourceGroupResource(resourceGroupResource).GetWatcher(watcherName, cancellationToken);
         }
 
         /// <summary>
         /// List Watcher resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherSubscriptionResource.GetDatabaseWatchersAsync(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherSubscriptionResource.GetWatchersAsync(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="DatabaseWatcherResource"/> that may take multiple service requests to iterate over. </returns>
-        public static AsyncPageable<DatabaseWatcherResource> GetDatabaseWatchersAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="WatcherResource"/> that may take multiple service requests to iterate over. </returns>
+        public static AsyncPageable<WatcherResource> GetWatchersAsync(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableDatabaseWatcherSubscriptionResource(subscriptionResource).GetDatabaseWatchersAsync(cancellationToken);
+            return GetMockableDatabaseWatcherSubscriptionResource(subscriptionResource).GetWatchersAsync(cancellationToken);
         }
 
         /// <summary>
         /// List Watcher resources by subscription ID
         /// <item>
         /// <term> Mocking. </term>
-        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherSubscriptionResource.GetDatabaseWatchers(CancellationToken)"/> instead. </description>
+        /// <description> To mock this method, please mock <see cref="MockableDatabaseWatcherSubscriptionResource.GetWatchers(CancellationToken)"/> instead. </description>
         /// </item>
         /// </summary>
         /// <param name="subscriptionResource"> The <see cref="SubscriptionResource"/> the method will execute against. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="subscriptionResource"/> is null. </exception>
-        /// <returns> A collection of <see cref="DatabaseWatcherResource"/> that may take multiple service requests to iterate over. </returns>
-        public static Pageable<DatabaseWatcherResource> GetDatabaseWatchers(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="WatcherResource"/> that may take multiple service requests to iterate over. </returns>
+        public static Pageable<WatcherResource> GetWatchers(this SubscriptionResource subscriptionResource, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));
 
-            return GetMockableDatabaseWatcherSubscriptionResource(subscriptionResource).GetDatabaseWatchers(cancellationToken);
+            return GetMockableDatabaseWatcherSubscriptionResource(subscriptionResource).GetWatchers(cancellationToken);
         }
     }
 }

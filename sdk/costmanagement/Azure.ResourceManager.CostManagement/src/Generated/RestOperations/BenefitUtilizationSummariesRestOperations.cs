@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetBenefitUtilizationSummariesByBillingAccountIdRequest(string billingAccountId, string grainParameter, string filter, RequestContext context)
+        internal HttpMessage CreateGetByBillingAccountIdRequest(string billingAccountId, string grainParameter, string filter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -72,7 +72,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextGetBenefitUtilizationSummariesByBillingAccountIdRequest(Uri nextPage, string billingAccountId, string grainParameter, string filter, RequestContext context)
+        internal HttpMessage CreateNextGetByBillingAccountIdRequest(Uri nextPage, string billingAccountId, string grainParameter, string filter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -96,7 +96,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGetBenefitUtilizationSummariesByBillingProfileIdRequest(string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context)
+        internal HttpMessage CreateGetByBillingProfileIdRequest(string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -126,7 +126,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextGetBenefitUtilizationSummariesByBillingProfileIdRequest(Uri nextPage, string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context)
+        internal HttpMessage CreateNextGetByBillingProfileIdRequest(Uri nextPage, string billingAccountId, string billingProfileId, string grainParameter, string filter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGetBenefitUtilizationSummariesBySavingsPlanOrderRequest(string savingsPlanOrderId, string filter, string grainParameter, RequestContext context)
+        internal HttpMessage CreateGetBySavingsPlanOrderRequest(string savingsPlanOrderId, string filter, string grainParameter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -178,7 +178,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextGetBenefitUtilizationSummariesBySavingsPlanOrderRequest(Uri nextPage, string savingsPlanOrderId, string filter, string grainParameter, RequestContext context)
+        internal HttpMessage CreateNextGetBySavingsPlanOrderRequest(Uri nextPage, string savingsPlanOrderId, string filter, string grainParameter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -202,7 +202,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGetBenefitUtilizationSummariesBySavingsPlanIdRequest(string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context)
+        internal HttpMessage CreateGetBySavingsPlanIdRequest(string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -232,7 +232,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateNextGetBenefitUtilizationSummariesBySavingsPlanIdRequest(Uri nextPage, string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context)
+        internal HttpMessage CreateNextGetBySavingsPlanIdRequest(Uri nextPage, string savingsPlanOrderId, string savingsPlanId, string filter, string grainParameter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)

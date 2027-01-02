@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> An action which will take place on a Dev Box. </summary>
     public partial class DevBoxAction
@@ -30,15 +30,15 @@ namespace Azure.Developer.DevCenter.Models
         /// <param name="actionType"> The action that will be taken. </param>
         /// <param name="sourceId"> The id of the resource which triggered this action. </param>
         /// <param name="suspendedUntil"> The earliest time that the action could occur (UTC), in RFC3339 format. </param>
-        /// <param name="nextAction"> Details about the next run of this action. </param>
+        /// <param name="next"> Details about the next run of this action. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevBoxAction(string name, DevBoxActionType actionType, string sourceId, DateTimeOffset? suspendedUntil, DevBoxNextAction nextAction, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DevBoxAction(string name, DevBoxActionType actionType, string sourceId, DateTimeOffset? suspendedUntil, DevBoxNextAction next, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Name = name;
             ActionType = actionType;
             SourceId = sourceId;
             SuspendedUntil = suspendedUntil;
-            NextAction = nextAction;
+            Next = next;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
@@ -55,6 +55,6 @@ namespace Azure.Developer.DevCenter.Models
         public DateTimeOffset? SuspendedUntil { get; }
 
         /// <summary> Details about the next run of this action. </summary>
-        public DevBoxNextAction NextAction { get; }
+        public DevBoxNextAction Next { get; }
     }
 }

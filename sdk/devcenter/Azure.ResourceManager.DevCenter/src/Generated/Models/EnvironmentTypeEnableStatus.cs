@@ -16,8 +16,10 @@ namespace Azure.ResourceManager.DevCenter.Models
     {
         private readonly string _value;
         /// <summary> Environment type is enabled. </summary>
-        private const string IsEnabledValue = "Enabled";
+        private const string EnabledValue = "Enabled";
         /// <summary> Environment type is disabled. </summary>
+        private const string DisabledValue = "Disabled";
+        private const string IsEnabledValue = "Enabled";
         private const string IsDisabledValue = "Disabled";
 
         /// <summary> Initializes a new instance of <see cref="EnvironmentTypeEnableStatus"/>. </summary>
@@ -31,9 +33,15 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> Environment type is enabled. </summary>
-        public static EnvironmentTypeEnableStatus IsEnabled { get; } = new EnvironmentTypeEnableStatus(IsEnabledValue);
+        public static EnvironmentTypeEnableStatus Enabled { get; } = new EnvironmentTypeEnableStatus(EnabledValue);
 
         /// <summary> Environment type is disabled. </summary>
+        public static EnvironmentTypeEnableStatus Disabled { get; } = new EnvironmentTypeEnableStatus(DisabledValue);
+
+        /// <summary> Gets the IsEnabled. </summary>
+        public static EnvironmentTypeEnableStatus IsEnabled { get; } = new EnvironmentTypeEnableStatus(IsEnabledValue);
+
+        /// <summary> Gets the IsDisabled. </summary>
         public static EnvironmentTypeEnableStatus IsDisabled { get; } = new EnvironmentTypeEnableStatus(IsDisabledValue);
 
         /// <summary> Determines if two <see cref="EnvironmentTypeEnableStatus"/> values are the same. </summary>

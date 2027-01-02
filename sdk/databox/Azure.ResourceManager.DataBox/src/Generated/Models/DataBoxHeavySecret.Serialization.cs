@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WriteStartArray();
                 foreach (DataBoxAccountCredentialDetails item in AccountCredentialDetails)
                 {
-                    writer.WriteObjectValue(item, options);
+                    writer.WriteObjectValue<DataBoxAccountCredentialDetails>(item, options);
                 }
                 writer.WriteEndArray();
             }

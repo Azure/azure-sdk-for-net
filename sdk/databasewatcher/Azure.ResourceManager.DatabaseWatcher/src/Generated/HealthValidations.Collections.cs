@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
 {
     internal partial class HealthValidations
     {
-        internal partial class GetByParentCollectionResultOfT : Pageable<DatabaseWatcherHealthValidationData>
+        internal partial class GetByParentCollectionResultOfT : Pageable<HealthValidationData>
         {
             private readonly HealthValidations _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DatabaseWatcherHealthValidationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<HealthValidationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherHealthValidationListResult result = DatabaseWatcherHealthValidationListResult.FromResponse(response);
+                    HealthValidationListResult result = HealthValidationListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherHealthValidationData>.FromValues((IReadOnlyList<DatabaseWatcherHealthValidationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<HealthValidationData>.FromValues((IReadOnlyList<HealthValidationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             }
         }
 
-        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<DatabaseWatcherHealthValidationData>
+        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<HealthValidationData>
         {
             private readonly HealthValidations _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DatabaseWatcherHealthValidationData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<HealthValidationData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DatabaseWatcherHealthValidationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<HealthValidationData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherHealthValidationListResult result = DatabaseWatcherHealthValidationListResult.FromResponse(response);
+                    HealthValidationListResult result = HealthValidationListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherHealthValidationData>.FromValues((IReadOnlyList<DatabaseWatcherHealthValidationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<HealthValidationData>.FromValues((IReadOnlyList<HealthValidationData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

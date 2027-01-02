@@ -108,7 +108,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGetCostManagementAlertsRequest(string externalCloudProviderType, string externalCloudProviderId, RequestContext context)
+        internal HttpMessage CreateGetExternalRequest(string externalCloudProviderType, string externalCloudProviderId, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

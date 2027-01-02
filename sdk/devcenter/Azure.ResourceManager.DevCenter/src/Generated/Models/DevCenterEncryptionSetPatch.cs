@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 using Azure.ResourceManager.Models;
 
@@ -31,7 +30,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="properties"> Properties of a Dev Center encryption set to be updated. </param>
         /// <param name="identity"> Managed identity properties. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevCenterEncryptionSetPatch(IDictionary<string, string> tags, AzureLocation? location, DevCenterEncryptionSetUpdateProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DevCenterEncryptionSetPatch(IDictionary<string, string> tags, string location, DevCenterEncryptionSetUpdateProperties properties, ManagedServiceIdentity identity, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Location = location;
@@ -44,7 +43,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The geo-location where the resource lives. </summary>
-        public AzureLocation? Location { get; set; }
+        public string Location { get; set; }
 
         /// <summary> Properties of a Dev Center encryption set to be updated. </summary>
         internal DevCenterEncryptionSetUpdateProperties Properties { get; set; }
@@ -53,7 +52,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> Devbox disk encryption enable or disable status. Indicates if Devbox disks encryption using DevCenter CMK is enabled or not. </summary>
-        public DevCenterDevboxDisksEncryptionEnableStatus? DevboxDisksEncryptionEnableStatus
+        public DevboxDisksEncryptionEnableStatus? DevboxDisksEncryptionEnableStatus
         {
             get
             {
@@ -87,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The managed identity configuration used for key vault access. </summary>
-        public DevCenterKeyEncryptionKeyIdentity KeyEncryptionKeyIdentity
+        public KeyEncryptionKeyIdentity1 KeyEncryptionKeyIdentity
         {
             get
             {

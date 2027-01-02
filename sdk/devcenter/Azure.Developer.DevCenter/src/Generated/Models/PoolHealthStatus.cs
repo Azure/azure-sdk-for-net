@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Pool status indicating whether a pool is available to create Dev Boxes. </summary>
     public readonly partial struct PoolHealthStatus : IEquatable<PoolHealthStatus>

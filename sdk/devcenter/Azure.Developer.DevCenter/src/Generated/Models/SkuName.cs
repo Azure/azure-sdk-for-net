@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Indicates the Dev Box compute. </summary>
     public readonly partial struct SkuName : IEquatable<SkuName>

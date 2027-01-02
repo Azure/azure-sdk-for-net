@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Details about the next run of an action. </summary>
     public partial class DevBoxNextAction
@@ -17,22 +17,22 @@ namespace Azure.Developer.DevCenter.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevBoxNextAction"/>. </summary>
-        /// <param name="scheduledTime"> The time the action will be triggered (UTC), in RFC3339 format. </param>
-        internal DevBoxNextAction(DateTimeOffset scheduledTime)
+        /// <param name="scheduledOn"> The time the action will be triggered (UTC), in RFC3339 format. </param>
+        internal DevBoxNextAction(DateTimeOffset scheduledOn)
         {
-            ScheduledTime = scheduledTime;
+            ScheduledOn = scheduledOn;
         }
 
         /// <summary> Initializes a new instance of <see cref="DevBoxNextAction"/>. </summary>
-        /// <param name="scheduledTime"> The time the action will be triggered (UTC), in RFC3339 format. </param>
+        /// <param name="scheduledOn"> The time the action will be triggered (UTC), in RFC3339 format. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevBoxNextAction(DateTimeOffset scheduledTime, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DevBoxNextAction(DateTimeOffset scheduledOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ScheduledTime = scheduledTime;
+            ScheduledOn = scheduledOn;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The time the action will be triggered (UTC), in RFC3339 format. </summary>
-        public DateTimeOffset ScheduledTime { get; }
+        public DateTimeOffset ScheduledOn { get; }
     }
 }

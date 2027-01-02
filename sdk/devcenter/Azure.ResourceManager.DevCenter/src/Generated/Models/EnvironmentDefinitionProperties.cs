@@ -12,7 +12,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an environment definition. </summary>
-    internal partial class EnvironmentDefinitionProperties
+    public partial class EnvironmentDefinitionProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
@@ -20,7 +20,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="EnvironmentDefinitionProperties"/>. </summary>
         internal EnvironmentDefinitionProperties()
         {
-            Parameters = new ChangeTrackingList<DevCenterEnvironmentDefinitionParameterInfo>();
+            Parameters = new ChangeTrackingList<EnvironmentDefinitionParameter>();
         }
 
         /// <summary> Initializes a new instance of <see cref="EnvironmentDefinitionProperties"/>. </summary>
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="templatePath"> Path to the Environment Definition entrypoint file. </param>
         /// <param name="validationStatus"> Validation status for the environment definition. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal EnvironmentDefinitionProperties(string description, IReadOnlyList<DevCenterEnvironmentDefinitionParameterInfo> parameters, string templatePath, DevCenterCatalogResourceValidationStatus? validationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal EnvironmentDefinitionProperties(string description, IReadOnlyList<EnvironmentDefinitionParameter> parameters, string templatePath, CatalogResourceValidationStatus? validationStatus, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Description = description;
             Parameters = parameters;
@@ -42,12 +42,12 @@ namespace Azure.ResourceManager.DevCenter.Models
         public string Description { get; }
 
         /// <summary> Input parameters passed to an environment. </summary>
-        public IReadOnlyList<DevCenterEnvironmentDefinitionParameterInfo> Parameters { get; } = new ChangeTrackingList<DevCenterEnvironmentDefinitionParameterInfo>();
+        public IReadOnlyList<EnvironmentDefinitionParameter> Parameters { get; }
 
         /// <summary> Path to the Environment Definition entrypoint file. </summary>
         public string TemplatePath { get; }
 
         /// <summary> Validation status for the environment definition. </summary>
-        public DevCenterCatalogResourceValidationStatus? ValidationStatus { get; }
+        public CatalogResourceValidationStatus? ValidationStatus { get; }
     }
 }

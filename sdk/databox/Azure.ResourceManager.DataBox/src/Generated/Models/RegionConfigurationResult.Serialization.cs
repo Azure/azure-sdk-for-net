@@ -92,10 +92,10 @@ namespace Azure.ResourceManager.DataBox.Models
                 writer.WritePropertyName("transportAvailabilityResponse"u8);
                 writer.WriteObjectValue(TransportAvailabilityResponse, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(DataCenterAddressResponse))
+            if (options.Format != "W" && Optional.IsDefined(DatacenterAddressResponse))
             {
                 writer.WritePropertyName("datacenterAddressResponse"u8);
-                writer.WriteObjectValue(DataCenterAddressResponse, options);
+                writer.WriteObjectValue(DatacenterAddressResponse, options);
             }
             if (options.Format != "W" && Optional.IsDefined(DeviceCapabilityResponse))
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DataBox.Models
             }
             ScheduleAvailabilityResult scheduleAvailabilityResponse = default;
             TransportAvailabilityResult transportAvailabilityResponse = default;
-            DataCenterAddressResult dataCenterAddressResponse = default;
+            DatacenterAddressResult datacenterAddressResponse = default;
             DeviceCapabilityResult deviceCapabilityResponse = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     {
                         continue;
                     }
-                    dataCenterAddressResponse = DataCenterAddressResult.DeserializeDataCenterAddressResult(prop.Value, options);
+                    datacenterAddressResponse = DatacenterAddressResult.DeserializeDatacenterAddressResult(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("deviceCapabilityResponse"u8))
@@ -192,7 +192,7 @@ namespace Azure.ResourceManager.DataBox.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RegionConfigurationResult(scheduleAvailabilityResponse, transportAvailabilityResponse, dataCenterAddressResponse, deviceCapabilityResponse, additionalBinaryDataProperties);
+            return new RegionConfigurationResult(scheduleAvailabilityResponse, transportAvailabilityResponse, datacenterAddressResponse, deviceCapabilityResponse, additionalBinaryDataProperties);
         }
     }
 }

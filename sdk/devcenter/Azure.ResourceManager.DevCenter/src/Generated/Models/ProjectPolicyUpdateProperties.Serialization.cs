@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an project policy. These properties can be updated after the resource has been created. </summary>
-    internal partial class ProjectPolicyUpdateProperties : IJsonModel<ProjectPolicyUpdateProperties>
+    public partial class ProjectPolicyUpdateProperties : IJsonModel<ProjectPolicyUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -78,7 +78,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("resourcePolicies"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterResourcePolicy item in ResourcePolicies)
+                foreach (ResourcePolicy item in ResourcePolicies)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -146,9 +146,9 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IList<DevCenterResourcePolicy> resourcePolicies = default;
+            IList<ResourcePolicy> resourcePolicies = default;
             IList<string> scopes = default;
-            DevCenterConfigurationPolicies configurationPolicies = default;
+            ConfigurationPolicies configurationPolicies = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -158,10 +158,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterResourcePolicy> array = new List<DevCenterResourcePolicy>();
+                    List<ResourcePolicy> array = new List<ResourcePolicy>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterResourcePolicy.DeserializeDevCenterResourcePolicy(item, options));
+                        array.Add(ResourcePolicy.DeserializeResourcePolicy(item, options));
                     }
                     resourcePolicies = array;
                     continue;
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    configurationPolicies = DevCenterConfigurationPolicies.DeserializeDevCenterConfigurationPolicies(prop.Value, options);
+                    configurationPolicies = ConfigurationPolicies.DeserializeConfigurationPolicies(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -201,7 +201,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProjectPolicyUpdateProperties(resourcePolicies ?? new ChangeTrackingList<DevCenterResourcePolicy>(), scopes ?? new ChangeTrackingList<string>(), configurationPolicies, additionalBinaryDataProperties);
+            return new ProjectPolicyUpdateProperties(resourcePolicies ?? new ChangeTrackingList<ResourcePolicy>(), scopes ?? new ChangeTrackingList<string>(), configurationPolicies, additionalBinaryDataProperties);
         }
     }
 }

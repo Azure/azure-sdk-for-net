@@ -24,14 +24,14 @@ namespace Azure.ResourceManager.DataBox.Models
         /// <summary> Initializes a new instance of <see cref="RegionConfigurationResult"/>. </summary>
         /// <param name="scheduleAvailabilityResponse"> Schedule availability for given sku in a region. </param>
         /// <param name="transportAvailabilityResponse"> Transport options available for given sku in a region. </param>
-        /// <param name="dataCenterAddressResponse"> Datacenter address for given sku in a region. </param>
+        /// <param name="datacenterAddressResponse"> Datacenter address for given sku in a region. </param>
         /// <param name="deviceCapabilityResponse"> Device capabilities available for a given sku in a region. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal RegionConfigurationResult(ScheduleAvailabilityResult scheduleAvailabilityResponse, TransportAvailabilityResult transportAvailabilityResponse, DataCenterAddressResult dataCenterAddressResponse, DeviceCapabilityResult deviceCapabilityResponse, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal RegionConfigurationResult(ScheduleAvailabilityResult scheduleAvailabilityResponse, TransportAvailabilityResult transportAvailabilityResponse, DatacenterAddressResult datacenterAddressResponse, DeviceCapabilityResult deviceCapabilityResponse, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ScheduleAvailabilityResponse = scheduleAvailabilityResponse;
             TransportAvailabilityResponse = transportAvailabilityResponse;
-            DataCenterAddressResponse = dataCenterAddressResponse;
+            DatacenterAddressResponse = datacenterAddressResponse;
             DeviceCapabilityResponse = deviceCapabilityResponse;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
@@ -43,7 +43,7 @@ namespace Azure.ResourceManager.DataBox.Models
         internal TransportAvailabilityResult TransportAvailabilityResponse { get; }
 
         /// <summary> Datacenter address for given sku in a region. </summary>
-        public DataCenterAddressResult DataCenterAddressResponse { get; }
+        public DatacenterAddressResult DatacenterAddressResponse { get; }
 
         /// <summary> Device capabilities available for a given sku in a region. </summary>
         internal DeviceCapabilityResult DeviceCapabilityResponse { get; }

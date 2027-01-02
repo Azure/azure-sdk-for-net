@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateUsageForecastRequest(string scope, RequestContent content, string filter, RequestContext context)
+        internal HttpMessage CreateUsageRequest(string scope, RequestContent content, string filter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateExternalCloudProviderUsageForecastRequest(string externalCloudProviderType, string externalCloudProviderId, RequestContent content, string filter, RequestContext context)
+        internal HttpMessage CreateExternalCloudProviderUsageRequest(string externalCloudProviderType, string externalCloudProviderId, RequestContent content, string filter, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

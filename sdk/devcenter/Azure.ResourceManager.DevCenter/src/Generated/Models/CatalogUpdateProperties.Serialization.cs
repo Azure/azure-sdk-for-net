@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a catalog. These properties can be updated after the resource has been created. </summary>
-    internal partial class CatalogUpdateProperties : IJsonModel<CatalogUpdateProperties>
+    public partial class CatalogUpdateProperties : IJsonModel<CatalogUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -152,10 +152,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterGitCatalog gitHub = default;
-            DevCenterGitCatalog adoGit = default;
-            DevCenterCatalogSyncType? syncType = default;
-            DevCenterCatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus = default;
+            GitCatalog gitHub = default;
+            GitCatalog adoGit = default;
+            CatalogSyncType? syncType = default;
+            CatalogAutoImageBuildEnableStatus? autoImageBuildEnableStatus = default;
             IDictionary<string, string> tags = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -166,7 +166,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    gitHub = DevCenterGitCatalog.DeserializeDevCenterGitCatalog(prop.Value, options);
+                    gitHub = GitCatalog.DeserializeGitCatalog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("adoGit"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    adoGit = DevCenterGitCatalog.DeserializeDevCenterGitCatalog(prop.Value, options);
+                    adoGit = GitCatalog.DeserializeGitCatalog(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("syncType"u8))
@@ -184,7 +184,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    syncType = new DevCenterCatalogSyncType(prop.Value.GetString());
+                    syncType = new CatalogSyncType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("autoImageBuildEnableStatus"u8))
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    autoImageBuildEnableStatus = new DevCenterCatalogAutoImageBuildEnableStatus(prop.Value.GetString());
+                    autoImageBuildEnableStatus = new CatalogAutoImageBuildEnableStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("tags"u8))

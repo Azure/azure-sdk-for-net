@@ -11,13 +11,13 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an allowed environment type. </summary>
-    internal partial class AllowedEnvironmentTypeProperties
+    public partial class AllowedEnvironmentTypeProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="AllowedEnvironmentTypeProperties"/>. </summary>
-        public AllowedEnvironmentTypeProperties()
+        internal AllowedEnvironmentTypeProperties()
         {
         }
 
@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="provisioningState"> The provisioning state of the resource. </param>
         /// <param name="displayName"> The display name of the allowed environment type. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal AllowedEnvironmentTypeProperties(DevCenterProvisioningState? provisioningState, string displayName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal AllowedEnvironmentTypeProperties(ProvisioningState? provisioningState, string displayName, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             DisplayName = displayName;
@@ -33,7 +33,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> The display name of the allowed environment type. </summary>
         public string DisplayName { get; }

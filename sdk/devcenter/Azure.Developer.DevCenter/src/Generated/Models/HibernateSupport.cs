@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Indicates whether hibernate is supported and enabled, disabled, or unsupported by the operating system. Unknown hibernate support is represented as null. </summary>
     public readonly partial struct HibernateSupport : IEquatable<HibernateSupport>
@@ -20,7 +20,7 @@ namespace Azure.Developer.DevCenter.Models
         /// <summary> Hibernate is not enabled. </summary>
         private const string DisabledValue = "Disabled";
         /// <summary> Hibernate is not supported by the operating system. </summary>
-        private const string OsUnsupportedValue = "OsUnsupported";
+        private const string OSUnsupportedValue = "OsUnsupported";
 
         /// <summary> Initializes a new instance of <see cref="HibernateSupport"/>. </summary>
         /// <param name="value"> The value. </param>
@@ -39,7 +39,7 @@ namespace Azure.Developer.DevCenter.Models
         public static HibernateSupport Disabled { get; } = new HibernateSupport(DisabledValue);
 
         /// <summary> Hibernate is not supported by the operating system. </summary>
-        public static HibernateSupport OsUnsupported { get; } = new HibernateSupport(OsUnsupportedValue);
+        public static HibernateSupport OSUnsupported { get; } = new HibernateSupport(OSUnsupportedValue);
 
         /// <summary> Determines if two <see cref="HibernateSupport"/> values are the same. </summary>
         /// <param name="left"> The left value to compare. </param>

@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Dev Box definition. These properties can be updated after the resource has been created. </summary>
-    internal partial class DevBoxDefinitionUpdateProperties : IJsonModel<DevBoxDefinitionUpdateProperties>
+    public partial class DevBoxDefinitionUpdateProperties : IJsonModel<DevBoxDefinitionUpdateProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -136,10 +136,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterImageReference imageReference = default;
+            ImageReference imageReference = default;
             DevCenterSku sku = default;
             string osStorageType = default;
-            DevCenterHibernateSupport? hibernateSupport = default;
+            HibernateSupport? hibernateSupport = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevCenterImageReference.DeserializeDevCenterImageReference(prop.Value, options);
+                    imageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("sku"u8))
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    hibernateSupport = new DevCenterHibernateSupport(prop.Value.GetString());
+                    hibernateSupport = new HibernateSupport(prop.Value.GetString());
                     continue;
                 }
                 if (options.Format != "W")

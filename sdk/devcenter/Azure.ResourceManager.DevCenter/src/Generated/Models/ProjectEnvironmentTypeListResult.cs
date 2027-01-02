@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeListResult"/>. </summary>
         internal ProjectEnvironmentTypeListResult()
         {
-            Value = new ChangeTrackingList<DevCenterProjectEnvironmentData>();
+            Value = new ChangeTrackingList<ProjectEnvironmentTypeData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="ProjectEnvironmentTypeListResult"/>. </summary>
         /// <param name="value"> The ProjectEnvironmentType items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ProjectEnvironmentTypeListResult(IReadOnlyList<DevCenterProjectEnvironmentData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ProjectEnvironmentTypeListResult(IReadOnlyList<ProjectEnvironmentTypeData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The ProjectEnvironmentType items on this page. </summary>
-        public IReadOnlyList<DevCenterProjectEnvironmentData> Value { get; }
+        public IReadOnlyList<ProjectEnvironmentTypeData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

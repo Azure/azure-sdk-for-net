@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="SkuListResult"/>. </summary>
         internal SkuListResult()
         {
-            Value = new ChangeTrackingList<DevCenterSkuDetails>();
+            Value = new ChangeTrackingList<DevCenterSku>();
         }
 
         /// <summary> Initializes a new instance of <see cref="SkuListResult"/>. </summary>
         /// <param name="value"> The DevCenterSku items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SkuListResult(IReadOnlyList<DevCenterSkuDetails> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal SkuListResult(IReadOnlyList<DevCenterSku> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The DevCenterSku items on this page. </summary>
-        public IReadOnlyList<DevCenterSkuDetails> Value { get; }
+        public IReadOnlyList<DevCenterSku> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

@@ -25,7 +25,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="dateTime"> DateTime filter. </param>
         /// <param name="processNameFilter"> Process name filter. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DependencyMapVisualizationFilter(DependencyMapDateTimeFilter dateTime, DependencyMapProcessNameFilter processNameFilter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DependencyMapVisualizationFilter(DateTimeFilter dateTime, ProcessNameFilter processNameFilter, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             DateTime = dateTime;
             ProcessNameFilter = processNameFilter;
@@ -33,9 +33,9 @@ namespace Azure.ResourceManager.DependencyMap.Models
         }
 
         /// <summary> DateTime filter. </summary>
-        public DependencyMapDateTimeFilter DateTime { get; set; }
+        public DateTimeFilter DateTime { get; set; }
 
         /// <summary> Process name filter. </summary>
-        public DependencyMapProcessNameFilter ProcessNameFilter { get; set; }
+        public ProcessNameFilter ProcessNameFilter { get; set; }
     }
 }

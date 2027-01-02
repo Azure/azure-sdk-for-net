@@ -80,14 +80,14 @@ namespace Azure.ResourceManager.CostManagement.Models
                 throw new FormatException($"The model {nameof(BudgetProperties)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("category"u8);
-            writer.WriteStringValue(BudgetCategory.ToString());
+            writer.WriteStringValue(Category.ToString());
             if (Optional.IsDefined(Amount))
             {
                 writer.WritePropertyName("amount"u8);
                 writer.WriteNumberValue(Amount.Value);
             }
             writer.WritePropertyName("timeGrain"u8);
-            writer.WriteStringValue(BudgetTimeGrain.ToString());
+            writer.WriteStringValue(TimeGrain.ToString());
             writer.WritePropertyName("timePeriod"u8);
             writer.WriteObjectValue(TimePeriod, options);
             if (Optional.IsDefined(Filter))
@@ -158,20 +158,20 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            CategoryType budgetCategory = default;
+            CategoryType category = default;
             float? amount = default;
-            TimeGrainType budgetTimeGrain = default;
+            TimeGrainType timeGrain = default;
             BudgetTimePeriod timePeriod = default;
             BudgetFilter filter = default;
             CurrentSpend currentSpend = default;
-            IDictionary<string, BudgetNotification> notifications = default;
+            IDictionary<string, Notification> notifications = default;
             ForecastSpend forecastSpend = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("category"u8))
                 {
-                    budgetCategory = new CategoryType(prop.Value.GetString());
+                    category = new CategoryType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("amount"u8))
@@ -185,7 +185,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
                 if (prop.NameEquals("timeGrain"u8))
                 {
-                    budgetTimeGrain = new TimeGrainType(prop.Value.GetString());
+                    timeGrain = new TimeGrainType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("timePeriod"u8))
@@ -217,10 +217,10 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    Dictionary<string, BudgetNotification> dictionary = new Dictionary<string, BudgetNotification>();
+                    Dictionary<string, Notification> dictionary = new Dictionary<string, Notification>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, BudgetNotification.DeserializeBudgetNotification(prop0.Value, options));
+                        dictionary.Add(prop0.Name, Notification.DeserializeNotification(prop0.Value, options));
                     }
                     notifications = dictionary;
                     continue;
@@ -240,13 +240,13 @@ namespace Azure.ResourceManager.CostManagement.Models
                 }
             }
             return new BudgetProperties(
-                budgetCategory,
+                category,
                 amount,
-                budgetTimeGrain,
+                timeGrain,
                 timePeriod,
                 filter,
                 currentSpend,
-                notifications ?? new ChangeTrackingDictionary<string, BudgetNotification>(),
+                notifications ?? new ChangeTrackingDictionary<string, Notification>(),
                 forecastSpend,
                 additionalBinaryDataProperties);
         }

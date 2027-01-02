@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Health Check properties. </summary>
-    internal partial class HealthCheckStatusDetailsProperties : IJsonModel<HealthCheckStatusDetailsProperties>
+    public partial class HealthCheckStatusDetailsProperties : IJsonModel<HealthCheckStatusDetailsProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -88,7 +88,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("healthChecks"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterHealthCheck item in HealthChecks)
+                foreach (HealthCheck item in HealthChecks)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -138,7 +138,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             }
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
-            IReadOnlyList<DevCenterHealthCheck> healthChecks = default;
+            IReadOnlyList<HealthCheck> healthChecks = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -166,10 +166,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    List<DevCenterHealthCheck> array = new List<DevCenterHealthCheck>();
+                    List<HealthCheck> array = new List<HealthCheck>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterHealthCheck.DeserializeDevCenterHealthCheck(item, options));
+                        array.Add(HealthCheck.DeserializeHealthCheck(item, options));
                     }
                     healthChecks = array;
                     continue;
@@ -179,7 +179,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new HealthCheckStatusDetailsProperties(startsOn, endsOn, healthChecks ?? new ChangeTrackingList<DevCenterHealthCheck>(), additionalBinaryDataProperties);
+            return new HealthCheckStatusDetailsProperties(startsOn, endsOn, healthChecks ?? new ChangeTrackingList<HealthCheck>(), additionalBinaryDataProperties);
         }
     }
 }

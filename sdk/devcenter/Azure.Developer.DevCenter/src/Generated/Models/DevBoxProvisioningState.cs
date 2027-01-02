@@ -7,9 +7,9 @@
 
 using System;
 using System.ComponentModel;
-using Azure.Developer.DevCenter;
+using Azure.Developer._DevCenter;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> Indicates the provisioning state of the Dev Box. </summary>
     public readonly partial struct DevBoxProvisioningState : IEquatable<DevBoxProvisioningState>

@@ -14,7 +14,7 @@ using Azure.ResourceManager.DevCenter;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an Image Definition Build. </summary>
-    internal partial class ImageDefinitionBuildProperties : IJsonModel<ImageDefinitionBuildProperties>
+    public partial class ImageDefinitionBuildProperties : IJsonModel<ImageDefinitionBuildProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -141,11 +141,11 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterImageReference imageReference = default;
-            DevCenterImageDefinitionBuildStatus? status = default;
+            ImageReference imageReference = default;
+            ImageDefinitionBuildStatus? status = default;
             DateTimeOffset? startsOn = default;
             DateTimeOffset? endsOn = default;
-            DevCenterImageCreationErrorDetails errorDetails = default;
+            ImageCreationErrorDetails errorDetails = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    imageReference = DevCenterImageReference.DeserializeDevCenterImageReference(prop.Value, options);
+                    imageReference = ImageReference.DeserializeImageReference(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("status"u8))
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    status = new DevCenterImageDefinitionBuildStatus(prop.Value.GetString());
+                    status = new ImageDefinitionBuildStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -191,7 +191,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    errorDetails = DevCenterImageCreationErrorDetails.DeserializeDevCenterImageCreationErrorDetails(prop.Value, options);
+                    errorDetails = ImageCreationErrorDetails.DeserializeImageCreationErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

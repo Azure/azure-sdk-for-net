@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DependencyMap
 {
     internal partial class DiscoverySources
     {
-        internal partial class GetByMapsResourceCollectionResultOfT : Pageable<DependencyMapDiscoverySourceData>
+        internal partial class GetByMapsResourceCollectionResultOfT : Pageable<DiscoverySourceResourceData>
         {
             private readonly DiscoverySources _client;
             private readonly string _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DependencyMap
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByMapsResourceCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DependencyMapDiscoverySourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<DiscoverySourceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DependencyMap
                     {
                         yield break;
                     }
-                    DependencyMapDiscoverySourceListResult result = DependencyMapDiscoverySourceListResult.FromResponse(response);
+                    DiscoverySourceResourceListResult result = DiscoverySourceResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DependencyMapDiscoverySourceData>.FromValues((IReadOnlyList<DependencyMapDiscoverySourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DiscoverySourceResourceData>.FromValues((IReadOnlyList<DiscoverySourceResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DependencyMap
             }
         }
 
-        internal partial class GetByMapsResourceAsyncCollectionResultOfT : AsyncPageable<DependencyMapDiscoverySourceData>
+        internal partial class GetByMapsResourceAsyncCollectionResultOfT : AsyncPageable<DiscoverySourceResourceData>
         {
             private readonly DiscoverySources _client;
             private readonly string _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DependencyMap
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByMapsResourceAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DependencyMapDiscoverySourceData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<DiscoverySourceResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DependencyMap
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DependencyMapDiscoverySourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<DiscoverySourceResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DependencyMap
                     {
                         yield break;
                     }
-                    DependencyMapDiscoverySourceListResult result = DependencyMapDiscoverySourceListResult.FromResponse(response);
+                    DiscoverySourceResourceListResult result = DiscoverySourceResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DependencyMapDiscoverySourceData>.FromValues((IReadOnlyList<DependencyMapDiscoverySourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<DiscoverySourceResourceData>.FromValues((IReadOnlyList<DiscoverySourceResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

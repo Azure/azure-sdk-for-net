@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
     /// <summary>
     /// A class representing a AllowedEnvironmentType along with the instance operations that can be performed on it.
     /// If you have a <see cref="ResourceIdentifier"/> you can construct a <see cref="AllowedEnvironmentTypeResource"/> from an instance of <see cref="ArmClient"/> using the GetResource method.
-    /// Otherwise you can get one from its parent resource <see cref="DevCenterProjectResource"/> using the GetAllowedEnvironmentTypes method.
+    /// Otherwise you can get one from its parent resource <see cref="ProjectResource"/> using the GetAllowedEnvironmentTypes method.
     /// </summary>
     public partial class AllowedEnvironmentTypeResource : ArmResource
     {

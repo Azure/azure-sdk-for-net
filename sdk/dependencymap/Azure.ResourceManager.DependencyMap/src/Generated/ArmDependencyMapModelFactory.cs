@@ -25,38 +25,38 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="systemData"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
-        /// <param name="dependencyMapProvisioningState"> Provisioning state of Maps resource. </param>
-        /// <returns> A new <see cref="DependencyMap.DependencyMapData"/> instance for mocking. </returns>
-        public static DependencyMapData DependencyMapData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DependencyMapProvisioningState? dependencyMapProvisioningState = default)
+        /// <param name="mapsResourceProvisioningState"> Provisioning state of Maps resource. </param>
+        /// <returns> A new <see cref="DependencyMap.MapsResourceData"/> instance for mocking. </returns>
+        public static MapsResourceData MapsResourceData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ProvisioningState? mapsResourceProvisioningState = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DependencyMapData(
+            return new MapsResourceData(
                 id,
                 name,
                 resourceType,
                 systemData,
                 tags ?? new ChangeTrackingDictionary<string, string>(),
                 location,
-                dependencyMapProvisioningState is null ? default : new DependencyMapProperties(dependencyMapProvisioningState, default),
+                mapsResourceProvisioningState is null ? default : new MapsResourceProperties(mapsResourceProvisioningState, default),
                 default);
         }
 
         /// <summary> The type used for updating tags in MapsResource resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.DependencyMapPatch"/> instance for mocking. </returns>
-        public static DependencyMapPatch DependencyMapPatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.MapsResourcePatch"/> instance for mocking. </returns>
+        public static MapsResourcePatch MapsResourcePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DependencyMapPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new MapsResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
 
         /// <summary> GetDependencyViewForFocusedMachine request model. </summary>
         /// <param name="focusedMachineId"> Machine arm id. </param>
         /// <param name="filters"> Filters for GetSingleMachineDependencyView. </param>
         /// <returns> A new <see cref="Models.GetDependencyViewForFocusedMachineContent"/> instance for mocking. </returns>
-        public static GetDependencyViewForFocusedMachineContent GetDependencyViewForFocusedMachineContent(ResourceIdentifier focusedMachineId = default, DependencyMapVisualizationFilter filters = default)
+        public static GetDependencyViewForFocusedMachineContent GetDependencyViewForFocusedMachineContent(string focusedMachineId = default, DependencyMapVisualizationFilter filters = default)
         {
             return new GetDependencyViewForFocusedMachineContent(focusedMachineId, filters, default);
         }
@@ -65,29 +65,29 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="dateTime"> DateTime filter. </param>
         /// <param name="processNameFilter"> Process name filter. </param>
         /// <returns> A new <see cref="Models.DependencyMapVisualizationFilter"/> instance for mocking. </returns>
-        public static DependencyMapVisualizationFilter DependencyMapVisualizationFilter(DependencyMapDateTimeFilter dateTime = default, DependencyMapProcessNameFilter processNameFilter = default)
+        public static DependencyMapVisualizationFilter DependencyMapVisualizationFilter(DateTimeFilter dateTime = default, ProcessNameFilter processNameFilter = default)
         {
             return new DependencyMapVisualizationFilter(dateTime, processNameFilter, default);
         }
 
         /// <summary> UTC DateTime filter for dependency map visualization apis. </summary>
-        /// <param name="startsOn"> Start date time for dependency map visualization query. </param>
-        /// <param name="endsOn"> End date time for dependency map visualization query. </param>
-        /// <returns> A new <see cref="Models.DependencyMapDateTimeFilter"/> instance for mocking. </returns>
-        public static DependencyMapDateTimeFilter DependencyMapDateTimeFilter(DateTimeOffset? startsOn = default, DateTimeOffset? endsOn = default)
+        /// <param name="startDateTimeUtc"> Start date time for dependency map visualization query. </param>
+        /// <param name="endDateTimeUtc"> End date time for dependency map visualization query. </param>
+        /// <returns> A new <see cref="Models.DateTimeFilter"/> instance for mocking. </returns>
+        public static DateTimeFilter DateTimeFilter(DateTimeOffset? startDateTimeUtc = default, DateTimeOffset? endDateTimeUtc = default)
         {
-            return new DependencyMapDateTimeFilter(startsOn, endsOn, default);
+            return new DateTimeFilter(startDateTimeUtc, endDateTimeUtc, default);
         }
 
         /// <summary> Process name filter for dependency map visualization apis. </summary>
         /// <param name="operator"> Operator for process name filter. </param>
         /// <param name="processNames"> List of process names on which the operator should be applied. </param>
-        /// <returns> A new <see cref="Models.DependencyMapProcessNameFilter"/> instance for mocking. </returns>
-        public static DependencyMapProcessNameFilter DependencyMapProcessNameFilter(DependencyMapProcessNameFilterOperator @operator = default, IEnumerable<string> processNames = default)
+        /// <returns> A new <see cref="Models.ProcessNameFilter"/> instance for mocking. </returns>
+        public static ProcessNameFilter ProcessNameFilter(ProcessNameFilterOperator @operator = default, IEnumerable<string> processNames = default)
         {
             processNames ??= new ChangeTrackingList<string>();
 
-            return new DependencyMapProcessNameFilter(@operator, (processNames ?? new ChangeTrackingList<string>()).ToList(), default);
+            return new ProcessNameFilter(@operator, (processNames ?? new ChangeTrackingList<string>()).ToList(), default);
         }
 
         /// <summary> GetConnectionsWithConnectedMachineForFocusedMachine request model. </summary>
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="connectedMachineId"> Destination machine arm id. </param>
         /// <param name="filters"> Filters for GetNetworkConnectionsBetweenMachines. </param>
         /// <returns> A new <see cref="Models.GetConnectionsWithConnectedMachineForFocusedMachineContent"/> instance for mocking. </returns>
-        public static GetConnectionsWithConnectedMachineForFocusedMachineContent GetConnectionsWithConnectedMachineForFocusedMachineContent(ResourceIdentifier focusedMachineId = default, ResourceIdentifier connectedMachineId = default, DependencyMapVisualizationFilter filters = default)
+        public static GetConnectionsWithConnectedMachineForFocusedMachineContent GetConnectionsWithConnectedMachineForFocusedMachineContent(string focusedMachineId = default, string connectedMachineId = default, DependencyMapVisualizationFilter filters = default)
         {
             return new GetConnectionsWithConnectedMachineForFocusedMachineContent(focusedMachineId, connectedMachineId, filters, default);
         }
@@ -105,7 +105,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="processIdOnFocusedMachine"> Process id. </param>
         /// <param name="filters"> Filters for GetProcessNetworkConnections. </param>
         /// <returns> A new <see cref="Models.GetConnectionsForProcessOnFocusedMachineContent"/> instance for mocking. </returns>
-        public static GetConnectionsForProcessOnFocusedMachineContent GetConnectionsForProcessOnFocusedMachineContent(ResourceIdentifier focusedMachineId = default, string processIdOnFocusedMachine = default, DependencyMapVisualizationFilter filters = default)
+        public static GetConnectionsForProcessOnFocusedMachineContent GetConnectionsForProcessOnFocusedMachineContent(string focusedMachineId = default, string processIdOnFocusedMachine = default, DependencyMapVisualizationFilter filters = default)
         {
             return new GetConnectionsForProcessOnFocusedMachineContent(focusedMachineId, processIdOnFocusedMachine, filters, default);
         }
@@ -115,7 +115,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="filters"> Filters for ExportDependencies. </param>
         /// <param name="applianceNameList"> List of Appliance Names. </param>
         /// <returns> A new <see cref="Models.ExportDependenciesContent"/> instance for mocking. </returns>
-        public static ExportDependenciesContent ExportDependenciesContent(ResourceIdentifier focusedMachineId = default, DependencyMapVisualizationFilter filters = default, IEnumerable<string> applianceNameList = default)
+        public static ExportDependenciesContent ExportDependenciesContent(string focusedMachineId = default, DependencyMapVisualizationFilter filters = default, IEnumerable<string> applianceNameList = default)
         {
             applianceNameList ??= new ChangeTrackingList<string>();
 
@@ -155,7 +155,7 @@ namespace Azure.ResourceManager.DependencyMap.Models
 
         /// <param name="processNameFilter"> Process name filter. </param>
         /// <returns> A new <see cref="Models.GetDependencyViewForAllMachinesContent"/> instance for mocking. </returns>
-        public static GetDependencyViewForAllMachinesContent GetDependencyViewForAllMachinesContent(DependencyMapProcessNameFilter processNameFilter = default)
+        public static GetDependencyViewForAllMachinesContent GetDependencyViewForAllMachinesContent(ProcessNameFilter processNameFilter = default)
         {
             return new GetDependencyViewForAllMachinesContent(processNameFilter is null ? default : new DependencyProcessFilter(processNameFilter, default), default);
         }
@@ -189,12 +189,12 @@ namespace Azure.ResourceManager.DependencyMap.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="location"> The geo-location where the resource lives. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
-        /// <returns> A new <see cref="DependencyMap.DependencyMapDiscoverySourceData"/> instance for mocking. </returns>
-        public static DependencyMapDiscoverySourceData DependencyMapDiscoverySourceData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DependencyMapDiscoverySourceProperties properties = default)
+        /// <returns> A new <see cref="DependencyMap.DiscoverySourceResourceData"/> instance for mocking. </returns>
+        public static DiscoverySourceResourceData DiscoverySourceResourceData(string id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, DiscoverySourceResourceProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DependencyMapDiscoverySourceData(
+            return new DiscoverySourceResourceData(
                 id,
                 name,
                 resourceType,
@@ -207,34 +207,34 @@ namespace Azure.ResourceManager.DependencyMap.Models
 
         /// <summary>
         /// The properties of Discovery Source resource
-        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.OffAzureDiscoverySourceProperties"/>.
+        /// Please note this is the abstract base class. The derived classes available for instantiation are: <see cref="Models.OffAzureDiscoverySourceResourceProperties"/>.
         /// </summary>
         /// <param name="provisioningState"> Provisioning state of Discovery Source resource. </param>
         /// <param name="sourceType"> Source type of Discovery Source resource. </param>
         /// <param name="sourceId"> Source ArmId of Discovery Source resource. </param>
-        /// <returns> A new <see cref="Models.DependencyMapDiscoverySourceProperties"/> instance for mocking. </returns>
-        public static DependencyMapDiscoverySourceProperties DependencyMapDiscoverySourceProperties(DependencyMapProvisioningState? provisioningState = default, string sourceType = default, ResourceIdentifier sourceId = default)
+        /// <returns> A new <see cref="Models.DiscoverySourceResourceProperties"/> instance for mocking. </returns>
+        public static DiscoverySourceResourceProperties DiscoverySourceResourceProperties(ProvisioningState? provisioningState = default, string sourceType = default, string sourceId = default)
         {
-            return new UnknownDependencyMapDiscoverySourceProperties(provisioningState, sourceType is null ? default : new SourceType(sourceType), sourceId, default);
+            return new UnknownDiscoverySourceResourceProperties(provisioningState, sourceType is null ? default : new SourceType(sourceType), sourceId, default);
         }
 
         /// <summary> OffAzure discovery source resource properties. </summary>
         /// <param name="provisioningState"> Provisioning state of Discovery Source resource. </param>
         /// <param name="sourceId"> Source ArmId of Discovery Source resource. </param>
-        /// <returns> A new <see cref="Models.OffAzureDiscoverySourceProperties"/> instance for mocking. </returns>
-        public static OffAzureDiscoverySourceProperties OffAzureDiscoverySourceProperties(DependencyMapProvisioningState? provisioningState = default, ResourceIdentifier sourceId = default)
+        /// <returns> A new <see cref="Models.OffAzureDiscoverySourceResourceProperties"/> instance for mocking. </returns>
+        public static OffAzureDiscoverySourceResourceProperties OffAzureDiscoverySourceResourceProperties(ProvisioningState? provisioningState = default, string sourceId = default)
         {
-            return new OffAzureDiscoverySourceProperties(provisioningState, SourceType.OffAzure, sourceId, default);
+            return new OffAzureDiscoverySourceResourceProperties(provisioningState, SourceType.OffAzure, sourceId, default);
         }
 
         /// <summary> The type used for updating tags in DiscoverySourceResource resources. </summary>
         /// <param name="tags"> Resource tags. </param>
-        /// <returns> A new <see cref="Models.DependencyMapDiscoverySourcePatch"/> instance for mocking. </returns>
-        public static DependencyMapDiscoverySourcePatch DependencyMapDiscoverySourcePatch(IDictionary<string, string> tags = default)
+        /// <returns> A new <see cref="Models.DiscoverySourceResourcePatch"/> instance for mocking. </returns>
+        public static DiscoverySourceResourcePatch DiscoverySourceResourcePatch(IDictionary<string, string> tags = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new DependencyMapDiscoverySourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
+            return new DiscoverySourceResourcePatch(tags ?? new ChangeTrackingDictionary<string, string>(), default);
         }
     }
 }

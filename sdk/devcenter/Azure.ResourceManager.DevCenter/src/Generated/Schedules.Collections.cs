@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DevCenter
 {
     internal partial class Schedules
     {
-        internal partial class GetByPoolCollectionResultOfT : Pageable<DevCenterScheduleData>
+        internal partial class GetByPoolCollectionResultOfT : Pageable<ScheduleData>
         {
             private readonly Schedules _client;
             private readonly Guid _subscriptionId;
@@ -55,7 +55,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByPoolCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DevCenterScheduleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<ScheduleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -67,7 +67,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     ScheduleListResult result = ScheduleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterScheduleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ScheduleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -95,7 +95,7 @@ namespace Azure.ResourceManager.DevCenter
             }
         }
 
-        internal partial class GetByPoolAsyncCollectionResultOfT : AsyncPageable<DevCenterScheduleData>
+        internal partial class GetByPoolAsyncCollectionResultOfT : AsyncPageable<ScheduleData>
         {
             private readonly Schedules _client;
             private readonly Guid _subscriptionId;
@@ -131,7 +131,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByPoolAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DevCenterScheduleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<ScheduleData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -139,7 +139,7 @@ namespace Azure.ResourceManager.DevCenter
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DevCenterScheduleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<ScheduleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -151,7 +151,7 @@ namespace Azure.ResourceManager.DevCenter
                     }
                     ScheduleListResult result = ScheduleListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DevCenterScheduleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<ScheduleData>.FromValues(result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

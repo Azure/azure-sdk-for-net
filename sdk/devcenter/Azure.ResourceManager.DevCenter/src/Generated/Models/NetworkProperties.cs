@@ -7,12 +7,11 @@
 
 using System;
 using System.Collections.Generic;
-using Azure.Core;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Network properties. </summary>
-    internal partial class NetworkProperties : NetworkConnectionUpdateProperties
+    public partial class NetworkProperties : NetworkConnectionUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="NetworkProperties"/>. </summary>
         /// <param name="domainJoinType"> AAD Join type. </param>
@@ -32,7 +31,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="healthCheckStatus"> Overall health status of the network connection. Health checks are run on creation, update, and periodically to validate the network connection. </param>
         /// <param name="networkingResourceGroupName"> The name for resource group where NICs will be placed. </param>
         /// <param name="domainJoinType"> AAD Join type. </param>
-        internal NetworkProperties(ResourceIdentifier subnetId, string domainName, string organizationUnit, string domainUsername, string domainPassword, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState, DevCenterHealthCheckStatus? healthCheckStatus, string networkingResourceGroupName, DomainJoinType domainJoinType) : base(subnetId, domainName, organizationUnit, domainUsername, domainPassword, additionalBinaryDataProperties)
+        internal NetworkProperties(string subnetId, string domainName, string organizationUnit, string domainUsername, string domainPassword, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState, HealthCheckStatus? healthCheckStatus, string networkingResourceGroupName, DomainJoinType domainJoinType) : base(subnetId, domainName, organizationUnit, domainUsername, domainPassword, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             HealthCheckStatus = healthCheckStatus;
@@ -41,10 +40,10 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Overall health status of the network connection. Health checks are run on creation, update, and periodically to validate the network connection. </summary>
-        public DevCenterHealthCheckStatus? HealthCheckStatus { get; }
+        public HealthCheckStatus? HealthCheckStatus { get; }
 
         /// <summary> The name for resource group where NICs will be placed. </summary>
         public string NetworkingResourceGroupName { get; set; }

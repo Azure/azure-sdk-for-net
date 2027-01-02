@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.CostManagement
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGenerateBenefitUtilizationSummariesReportBillingAccountScopeRequest(string billingAccountId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateByBillingAccountRequest(string billingAccountId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -66,7 +66,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGenerateBenefitUtilizationSummariesReportBillingProfileScopeRequest(string billingAccountId, string billingProfileId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateByBillingProfileRequest(string billingAccountId, string billingProfileId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -90,7 +90,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGenerateBenefitUtilizationSummariesReportReservationOrderScopeRequest(string reservationOrderId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateByReservationOrderIdRequest(string reservationOrderId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -112,7 +112,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGenerateBenefitUtilizationSummariesReportReservationScopeRequest(string reservationOrderId, string reservationId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateByReservationIdRequest(string reservationOrderId, string reservationId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -136,7 +136,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGenerateBenefitUtilizationSummariesReportSavingsPlanOrderScopeRequest(string savingsPlanOrderId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateBySavingsPlanOrderIdRequest(string savingsPlanOrderId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -158,7 +158,7 @@ namespace Azure.ResourceManager.CostManagement
             return message;
         }
 
-        internal HttpMessage CreateGenerateBenefitUtilizationSummariesReportAsyncSavingsPlanScopeRequest(string savingsPlanOrderId, string savingsPlanId, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGenerateBySavingsPlanIdRequest(string savingsPlanOrderId, string savingsPlanId, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

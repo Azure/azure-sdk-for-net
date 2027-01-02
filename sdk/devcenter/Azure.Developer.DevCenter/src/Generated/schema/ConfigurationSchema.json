@@ -4,9 +4,9 @@
     "AzureClients": {
       "type": "object",
       "properties": {
-        "DevCenterClient": {
+        "DevCenterServiceClient": {
           "type": "object",
-          "description": "Configuration for DevCenterClient.",
+          "description": "Configuration for DevCenterServiceClient.",
           "properties": {
             "Endpoint": {
               "type": "string",
@@ -17,41 +17,7 @@
               "$ref": "#/definitions/credential"
             },
             "Options": {
-              "$ref": "#/definitions/devCenterClientOptions"
-            }
-          }
-        },
-        "DevBoxesClient": {
-          "type": "object",
-          "description": "Configuration for DevBoxesClient.",
-          "properties": {
-            "Endpoint": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the Endpoint."
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/devCenterClientOptions"
-            }
-          }
-        },
-        "DeploymentEnvironmentsClient": {
-          "type": "object",
-          "description": "Configuration for DeploymentEnvironmentsClient.",
-          "properties": {
-            "Endpoint": {
-              "type": "string",
-              "format": "uri",
-              "description": "Gets or sets the Endpoint."
-            },
-            "Credential": {
-              "$ref": "#/definitions/credential"
-            },
-            "Options": {
-              "$ref": "#/definitions/devCenterClientOptions"
+              "$ref": "#/definitions/devCenterServiceClientOptions"
             }
           }
         }
@@ -63,7 +29,7 @@
     }
   },
   "definitions": {
-    "devCenterClientOptions": {
+    "devCenterServiceClientOptions": {
       "allOf": [
         {
           "$ref": "#/definitions/azureOptions"

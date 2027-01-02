@@ -17,7 +17,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="BenefitUtilizationSummaryProperties"/>. </summary>
-        public BenefitUtilizationSummaryProperties()
+        internal BenefitUtilizationSummaryProperties()
         {
         }
 
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="benefitType"> The benefit type. Supported values: 'SavingsPlan'. </param>
         /// <param name="usageOn"> Date corresponding to the utilization summary record. If the grain of data is monthly, value for this field will be first day of the month. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal BenefitUtilizationSummaryProperties(string armSkuName, string benefitId, string benefitOrderId, BillingAccountBenefitKind? benefitType, DateTimeOffset? usageOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal BenefitUtilizationSummaryProperties(string armSkuName, string benefitId, string benefitOrderId, BenefitKind? benefitType, DateTimeOffset? usageOn, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             ArmSkuName = armSkuName;
             BenefitId = benefitId;
@@ -48,7 +48,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         public string BenefitOrderId { get; }
 
         /// <summary> The benefit type. Supported values: 'SavingsPlan'. </summary>
-        public BillingAccountBenefitKind? BenefitType { get; set; }
+        public BenefitKind? BenefitType { get; }
 
         /// <summary> Date corresponding to the utilization summary record. If the grain of data is monthly, value for this field will be first day of the month. </summary>
         public DateTimeOffset? UsageOn { get; }

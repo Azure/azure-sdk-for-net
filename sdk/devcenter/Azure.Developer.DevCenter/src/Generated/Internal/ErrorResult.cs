@@ -7,7 +7,7 @@
 
 using Azure;
 
-namespace Azure.Developer.DevCenter
+namespace Azure.Developer._DevCenter
 {
     internal partial class ErrorResult<T> : Response<T>
     {

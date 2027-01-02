@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.CostManagement
 {
     internal partial class Settings
     {
-        internal partial class GetAllCollectionResultOfT : Pageable<CostManagementSettingData>
+        internal partial class GetAllCollectionResultOfT : Pageable<SettingData>
         {
             private readonly Settings _client;
             private readonly string _scope;
@@ -43,11 +43,11 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<CostManagementSettingData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<SettingData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Response response = GetNextResponse(pageSizeHint, null);
                 SettingsListResult result = SettingsListResult.FromResponse(response);
-                yield return Page<CostManagementSettingData>.FromValues(result.Value, null, response);
+                yield return Page<SettingData>.FromValues(result.Value, null, response);
             }
 
             /// <summary> Get next page. </summary>
@@ -70,7 +70,7 @@ namespace Azure.ResourceManager.CostManagement
             }
         }
 
-        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<CostManagementSettingData>
+        internal partial class GetAllAsyncCollectionResultOfT : AsyncPageable<SettingData>
         {
             private readonly Settings _client;
             private readonly string _scope;
@@ -94,7 +94,7 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetAllAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<CostManagementSettingData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<SettingData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -102,11 +102,11 @@ namespace Azure.ResourceManager.CostManagement
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<CostManagementSettingData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<SettingData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Response response = await GetNextResponseAsync(pageSizeHint, null, cancellationToken).ConfigureAwait(false);
                 SettingsListResult result = SettingsListResult.FromResponse(response);
-                yield return Page<CostManagementSettingData>.FromValues(result.Value, null, response);
+                yield return Page<SettingData>.FromValues(result.Value, null, response);
             }
 
             /// <summary> Get next page. </summary>

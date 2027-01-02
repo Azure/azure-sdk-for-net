@@ -44,7 +44,7 @@ namespace Azure.ResourceManager.DataBox
         /// <summary> The ClientDiagnostics is used to provide tracing support for the client library. </summary>
         internal ClientDiagnostics ClientDiagnostics { get; }
 
-        internal HttpMessage CreateGetRegionConfigurationRequest(string subscriptionId, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateRegionConfigurationRequest(string subscriptionId, AzureLocation location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.DataBox
             return message;
         }
 
-        internal HttpMessage CreateGetAvailableSkusRequest(string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateGetAvailableSkusByResourceGroupRequest(string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -142,7 +142,7 @@ namespace Azure.ResourceManager.DataBox
             return message;
         }
 
-        internal HttpMessage CreateNextGetAvailableSkusRequest(Uri nextPage, string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateNextGetAvailableSkusByResourceGroupRequest(Uri nextPage, string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             if (nextPage.IsAbsoluteUri)
@@ -167,7 +167,7 @@ namespace Azure.ResourceManager.DataBox
             return message;
         }
 
-        internal HttpMessage CreateGetRegionConfigurationRequest(string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateRegionConfigurationByResourceGroupRequest(string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);
@@ -193,7 +193,7 @@ namespace Azure.ResourceManager.DataBox
             return message;
         }
 
-        internal HttpMessage CreateValidateInputsRequest(string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
+        internal HttpMessage CreateValidateInputsByResourceGroupRequest(string subscriptionId, string resourceGroupName, AzureLocation location, RequestContent content, RequestContext context)
         {
             RawRequestUriBuilder uri = new RawRequestUriBuilder();
             uri.Reset(_endpoint);

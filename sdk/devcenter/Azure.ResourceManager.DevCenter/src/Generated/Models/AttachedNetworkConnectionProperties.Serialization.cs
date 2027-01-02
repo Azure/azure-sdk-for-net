@@ -9,13 +9,12 @@ using System;
 using System.ClientModel.Primitives;
 using System.Collections.Generic;
 using System.Text.Json;
-using Azure.Core;
 using Azure.ResourceManager.DevCenter;
 
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of an attached NetworkConnection. </summary>
-    internal partial class AttachedNetworkConnectionProperties : IJsonModel<AttachedNetworkConnectionProperties>
+    public partial class AttachedNetworkConnectionProperties : IJsonModel<AttachedNetworkConnectionProperties>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -88,7 +87,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             if (options.Format != "W" && Optional.IsDefined(NetworkConnectionLocation))
             {
                 writer.WritePropertyName("networkConnectionLocation"u8);
-                writer.WriteStringValue(NetworkConnectionLocation.Value);
+                writer.WriteStringValue(NetworkConnectionLocation);
             }
             if (options.Format != "W" && Optional.IsDefined(HealthCheckStatus))
             {
@@ -142,10 +141,10 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            DevCenterProvisioningState? provisioningState = default;
-            ResourceIdentifier networkConnectionId = default;
-            AzureLocation? networkConnectionLocation = default;
-            DevCenterHealthCheckStatus? healthCheckStatus = default;
+            ProvisioningState? provisioningState = default;
+            string networkConnectionId = default;
+            string networkConnectionLocation = default;
+            HealthCheckStatus? healthCheckStatus = default;
             DomainJoinType? domainJoinType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
@@ -156,25 +155,17 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    provisioningState = new DevCenterProvisioningState(prop.Value.GetString());
+                    provisioningState = new ProvisioningState(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("networkConnectionId"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    networkConnectionId = new ResourceIdentifier(prop.Value.GetString());
+                    networkConnectionId = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("networkConnectionLocation"u8))
                 {
-                    if (prop.Value.ValueKind == JsonValueKind.Null)
-                    {
-                        continue;
-                    }
-                    networkConnectionLocation = new AzureLocation(prop.Value.GetString());
+                    networkConnectionLocation = prop.Value.GetString();
                     continue;
                 }
                 if (prop.NameEquals("healthCheckStatus"u8))
@@ -183,7 +174,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    healthCheckStatus = new DevCenterHealthCheckStatus(prop.Value.GetString());
+                    healthCheckStatus = new HealthCheckStatus(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("domainJoinType"u8))

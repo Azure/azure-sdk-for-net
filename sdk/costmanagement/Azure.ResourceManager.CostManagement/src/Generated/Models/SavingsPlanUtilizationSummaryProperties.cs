@@ -14,7 +14,7 @@ namespace Azure.ResourceManager.CostManagement.Models
     internal partial class SavingsPlanUtilizationSummaryProperties : BenefitUtilizationSummaryProperties
     {
         /// <summary> Initializes a new instance of <see cref="SavingsPlanUtilizationSummaryProperties"/>. </summary>
-        public SavingsPlanUtilizationSummaryProperties()
+        internal SavingsPlanUtilizationSummaryProperties()
         {
         }
 
@@ -28,7 +28,7 @@ namespace Azure.ResourceManager.CostManagement.Models
         /// <param name="avgUtilizationPercentage"> This is the average hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the avgUtilizationPercentage value will be equal to the average of the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. </param>
         /// <param name="minUtilizationPercentage"> This is the minimum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the minUtilizationPercentage value will be equal to the smallest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the lowest utilization percentage was 10% at hour 4, then the value for the minUtilizationPercentage in the response will be 10%. </param>
         /// <param name="maxUtilizationPercentage"> This is the maximum hourly utilization for each date range that corresponds to given grain (Daily, Monthly). Suppose the API call is for usageDate &gt; 2025-03-01 and usageDate &lt; 2022-10-31 at a daily granularity. There will be one record per benefit id for each day. For a single day, the maxUtilizationPercentage value will be equal to the largest in the set of values where the set contains 24 utilization percentage entries one for each hour in a specific day. If on the day 2022-10-18, the largest utilization percentage was 90% at hour 5, then the value for the maxUtilizationPercentage in the response will be 90%. </param>
-        internal SavingsPlanUtilizationSummaryProperties(string armSkuName, string benefitId, string benefitOrderId, BillingAccountBenefitKind? benefitType, DateTimeOffset? usageOn, IDictionary<string, BinaryData> additionalBinaryDataProperties, decimal? avgUtilizationPercentage, decimal? minUtilizationPercentage, decimal? maxUtilizationPercentage) : base(armSkuName, benefitId, benefitOrderId, benefitType, usageOn, additionalBinaryDataProperties)
+        internal SavingsPlanUtilizationSummaryProperties(string armSkuName, string benefitId, string benefitOrderId, BenefitKind? benefitType, DateTimeOffset? usageOn, IDictionary<string, BinaryData> additionalBinaryDataProperties, decimal? avgUtilizationPercentage, decimal? minUtilizationPercentage, decimal? maxUtilizationPercentage) : base(armSkuName, benefitId, benefitOrderId, benefitType, usageOn, additionalBinaryDataProperties)
         {
             AvgUtilizationPercentage = avgUtilizationPercentage;
             MinUtilizationPercentage = minUtilizationPercentage;

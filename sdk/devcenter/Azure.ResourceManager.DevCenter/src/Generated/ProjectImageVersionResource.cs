@@ -23,8 +23,8 @@ namespace Azure.ResourceManager.DevCenter
     /// </summary>
     public partial class ProjectImageVersionResource : ArmResource
     {
-        private readonly ClientDiagnostics _imageVersionOperationGroupClientDiagnostics;
-        private readonly ImageVersionOperationGroup _imageVersionOperationGroupRestClient;
+        private readonly ClientDiagnostics _imageVersionsClientDiagnostics;
+        private readonly ImageVersions _imageVersionsRestClient;
         private readonly ImageVersionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DevCenter/projects/images/versions";
@@ -49,8 +49,8 @@ namespace Azure.ResourceManager.DevCenter
         internal ProjectImageVersionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string projectImageVersionApiVersion);
-            _imageVersionOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
-            _imageVersionOperationGroupRestClient = new ImageVersionOperationGroup(_imageVersionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectImageVersionApiVersion ?? "2026-01-01-preview");
+            _imageVersionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
+            _imageVersionsRestClient = new ImageVersions(_imageVersionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, projectImageVersionApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -116,7 +116,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<ProjectImageVersionResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _imageVersionOperationGroupClientDiagnostics.CreateScope("ProjectImageVersionResource.Get");
+            using DiagnosticScope scope = _imageVersionsClientDiagnostics.CreateScope("ProjectImageVersionResource.Get");
             scope.Start();
             try
             {
@@ -124,7 +124,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageVersionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _imageVersionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<ImageVersionData> response = Response.FromValue(ImageVersionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -164,7 +164,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<ProjectImageVersionResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _imageVersionOperationGroupClientDiagnostics.CreateScope("ProjectImageVersionResource.Get");
+            using DiagnosticScope scope = _imageVersionsClientDiagnostics.CreateScope("ProjectImageVersionResource.Get");
             scope.Start();
             try
             {
@@ -172,7 +172,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _imageVersionOperationGroupRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _imageVersionsRestClient.CreateGetByProjectRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<ImageVersionData> response = Response.FromValue(ImageVersionData.FromResponse(result), result);
                 if (response.Value == null)

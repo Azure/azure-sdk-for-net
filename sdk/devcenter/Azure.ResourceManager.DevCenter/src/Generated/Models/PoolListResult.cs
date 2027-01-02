@@ -20,14 +20,14 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <summary> Initializes a new instance of <see cref="PoolListResult"/>. </summary>
         internal PoolListResult()
         {
-            Value = new ChangeTrackingList<DevCenterPoolData>();
+            Value = new ChangeTrackingList<PoolData>();
         }
 
         /// <summary> Initializes a new instance of <see cref="PoolListResult"/>. </summary>
         /// <param name="value"> The Pool items on this page. </param>
         /// <param name="nextLink"> The link to the next page of items. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal PoolListResult(IReadOnlyList<DevCenterPoolData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal PoolListResult(IReadOnlyList<PoolData> value, Uri nextLink, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Value = value;
             NextLink = nextLink;
@@ -35,7 +35,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The Pool items on this page. </summary>
-        public IReadOnlyList<DevCenterPoolData> Value { get; }
+        public IReadOnlyList<PoolData> Value { get; }
 
         /// <summary> The link to the next page of items. </summary>
         public Uri NextLink { get; }

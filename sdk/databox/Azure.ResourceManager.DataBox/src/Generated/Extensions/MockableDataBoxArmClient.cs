@@ -26,12 +26,12 @@ namespace Azure.ResourceManager.DataBox.Mocking
         {
         }
 
-        /// <summary> Gets an object representing a <see cref="DataBoxJobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="JobResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DataBoxJobResource"/> object. </returns>
-        public virtual DataBoxJobResource GetDataBoxJobResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="JobResource"/> object. </returns>
+        public virtual JobResource GetJobResource(ResourceIdentifier id)
         {
-            return new DataBoxJobResource(Client, id);
+            return new JobResource(Client, id);
         }
     }
 }

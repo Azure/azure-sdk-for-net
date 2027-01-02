@@ -159,14 +159,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevCenterProjectResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DevCenterProjectResource> GetDevCenterProjectsAsync(int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ProjectResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<ProjectResource> GetProjectsAsync(int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterProjectData, DevCenterProjectResource>(new Projects.GetBySubscriptionAsyncCollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterProjects"), data => new DevCenterProjectResource(Client, data));
+            return new AsyncPageableWrapper<ProjectData, ProjectResource>(new Projects.GetBySubscriptionAsyncCollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetProjects"), data => new ProjectResource(Client, data));
         }
 
         /// <summary>
@@ -188,14 +188,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevCenterProjectResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DevCenterProjectResource> GetDevCenterProjects(int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="ProjectResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<ProjectResource> GetProjects(int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterProjectData, DevCenterProjectResource>(new Projects.GetBySubscriptionCollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterProjects"), data => new DevCenterProjectResource(Client, data));
+            return new PageableWrapper<ProjectData, ProjectResource>(new Projects.GetBySubscriptionCollectionResultOfT(ProjectsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetProjects"), data => new ProjectResource(Client, data));
         }
 
         /// <summary>
@@ -217,14 +217,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevCenterNetworkConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DevCenterNetworkConnectionResource> GetDevCenterNetworkConnectionsAsync(int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetworkConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<NetworkConnectionResource> GetNetworkConnectionsAsync(int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new AsyncPageableWrapper<DevCenterNetworkConnectionData, DevCenterNetworkConnectionResource>(new NetworkConnections.GetBySubscriptionAsyncCollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterNetworkConnections"), data => new DevCenterNetworkConnectionResource(Client, data));
+            return new AsyncPageableWrapper<NetworkConnectionData, NetworkConnectionResource>(new NetworkConnections.GetBySubscriptionAsyncCollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetNetworkConnections"), data => new NetworkConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -246,14 +246,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevCenterNetworkConnectionResource"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DevCenterNetworkConnectionResource> GetDevCenterNetworkConnections(int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="NetworkConnectionResource"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<NetworkConnectionResource> GetNetworkConnections(int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new PageableWrapper<DevCenterNetworkConnectionData, DevCenterNetworkConnectionResource>(new NetworkConnections.GetBySubscriptionCollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterNetworkConnections"), data => new DevCenterNetworkConnectionResource(Client, data));
+            return new PageableWrapper<NetworkConnectionData, NetworkConnectionResource>(new NetworkConnections.GetBySubscriptionCollectionResultOfT(NetworkConnectionsRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetNetworkConnections"), data => new NetworkConnectionResource(Client, data));
         }
 
         /// <summary>
@@ -275,14 +275,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevCenterSkuDetails"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DevCenterSkuDetails> GetDevCenterSkusBySubscriptionAsync(int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="DevCenterSku"/> that may take multiple service requests to iterate over. </returns>
+        public virtual AsyncPageable<DevCenterSku> GetBySubscriptionAsync(int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new Skus.GetDevCenterSkusBySubscriptionAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterSkusBySubscription");
+            return new Skus.GetBySubscriptionAsyncCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetBySubscription");
         }
 
         /// <summary>
@@ -304,14 +304,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="top"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        /// <returns> A collection of <see cref="DevCenterSkuDetails"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DevCenterSkuDetails> GetDevCenterSkusBySubscription(int? top = default, CancellationToken cancellationToken = default)
+        /// <returns> A collection of <see cref="DevCenterSku"/> that may take multiple service requests to iterate over. </returns>
+        public virtual Pageable<DevCenterSku> GetBySubscription(int? top = default, CancellationToken cancellationToken = default)
         {
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new Skus.GetDevCenterSkusBySubscriptionCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetDevCenterSkusBySubscription");
+            return new Skus.GetBySubscriptionCollectionResultOfT(SkusRestClient, Guid.Parse(Id.SubscriptionId), top, context, "MockableDevCenterSubscriptionResource.GetBySubscription");
         }
 
         /// <summary>
@@ -336,11 +336,11 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual async Task<Response<DevCenterOperationStatus>> GetDevCenterOperationStatusAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<OperationStatus>> GetAsync(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.GetDevCenterOperationStatus");
+            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.Get");
             scope.Start();
             try
             {
@@ -348,9 +348,9 @@ namespace Azure.ResourceManager.DevCenter.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = OperationStatusesRestClient.CreateGetDevCenterOperationStatusRequest(Guid.Parse(Id.SubscriptionId), location, operationId, context);
+                HttpMessage message = OperationStatusesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), location, operationId, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterOperationStatus> response = Response.FromValue(DevCenterOperationStatus.FromResponse(result), result);
+                Response<OperationStatus> response = Response.FromValue(OperationStatus.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -386,11 +386,11 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="operationId"/> is null. </exception>
         /// <exception cref="ArgumentException"> <paramref name="operationId"/> is an empty string, and was expected to be non-empty. </exception>
-        public virtual Response<DevCenterOperationStatus> GetDevCenterOperationStatus(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
+        public virtual Response<OperationStatus> Get(AzureLocation location, string operationId, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNullOrEmpty(operationId, nameof(operationId));
 
-            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.GetDevCenterOperationStatus");
+            using DiagnosticScope scope = OperationStatusesClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.Get");
             scope.Start();
             try
             {
@@ -398,9 +398,9 @@ namespace Azure.ResourceManager.DevCenter.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = OperationStatusesRestClient.CreateGetDevCenterOperationStatusRequest(Guid.Parse(Id.SubscriptionId), location, operationId, context);
+                HttpMessage message = OperationStatusesRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), location, operationId, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterOperationStatus> response = Response.FromValue(DevCenterOperationStatus.FromResponse(result), result);
+                Response<OperationStatus> response = Response.FromValue(OperationStatus.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -433,14 +433,18 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="DevCenterUsage"/> that may take multiple service requests to iterate over. </returns>
-        public virtual AsyncPageable<DevCenterUsage> GetDevCenterUsagesByLocationAsync(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual AsyncPageable<DevCenterUsage> GetByLocationAsync(string location, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
+
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new Usages.GetDevCenterUsagesByLocationAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetDevCenterUsagesByLocation");
+            return new Usages.GetByLocationAsyncCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetByLocation");
         }
 
         /// <summary>
@@ -462,14 +466,18 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// </summary>
         /// <param name="location"> The location name. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
+        /// <exception cref="ArgumentNullException"> <paramref name="location"/> is null. </exception>
+        /// <exception cref="ArgumentException"> <paramref name="location"/> is an empty string, and was expected to be non-empty. </exception>
         /// <returns> A collection of <see cref="DevCenterUsage"/> that may take multiple service requests to iterate over. </returns>
-        public virtual Pageable<DevCenterUsage> GetDevCenterUsagesByLocation(AzureLocation location, CancellationToken cancellationToken = default)
+        public virtual Pageable<DevCenterUsage> GetByLocation(string location, CancellationToken cancellationToken = default)
         {
+            Argument.AssertNotNullOrEmpty(location, nameof(location));
+
             RequestContext context = new RequestContext
             {
                 CancellationToken = cancellationToken
             };
-            return new Usages.GetDevCenterUsagesByLocationCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetDevCenterUsagesByLocation");
+            return new Usages.GetByLocationCollectionResultOfT(UsagesRestClient, Guid.Parse(Id.SubscriptionId), location, context, "MockableDevCenterSubscriptionResource.GetByLocation");
         }
 
         /// <summary>
@@ -492,11 +500,11 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DevCenterNameAvailabilityResult>> CheckDevCenterNameAvailabilityAsync(DevCenterNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> ExecuteAsync(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.CheckDevCenterNameAvailability");
+            using DiagnosticScope scope = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.Execute");
             scope.Start();
             try
             {
@@ -504,9 +512,9 @@ namespace Azure.ResourceManager.DevCenter.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckNameAvailabilityRestClient.CreateCheckDevCenterNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), DevCenterNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CheckNameAvailabilityRestClient.CreateExecuteRequest(Guid.Parse(Id.SubscriptionId), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterNameAvailabilityResult> response = Response.FromValue(DevCenterNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -540,11 +548,11 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DevCenterNameAvailabilityResult> CheckDevCenterNameAvailability(DevCenterNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> Execute(CheckNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
-            using DiagnosticScope scope = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.CheckDevCenterNameAvailability");
+            using DiagnosticScope scope = CheckNameAvailabilityClientDiagnostics.CreateScope("MockableDevCenterSubscriptionResource.Execute");
             scope.Start();
             try
             {
@@ -552,9 +560,9 @@ namespace Azure.ResourceManager.DevCenter.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckNameAvailabilityRestClient.CreateCheckDevCenterNameAvailabilityRequest(Guid.Parse(Id.SubscriptionId), DevCenterNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CheckNameAvailabilityRestClient.CreateExecuteRequest(Guid.Parse(Id.SubscriptionId), CheckNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterNameAvailabilityResult> response = Response.FromValue(DevCenterNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -588,7 +596,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual async Task<Response<DevCenterNameAvailabilityResult>> ExecuteAsync(DevCenterScopedNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CheckNameAvailabilityResult>> ExecuteAsync(CheckScopedNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -600,9 +608,9 @@ namespace Azure.ResourceManager.DevCenter.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckScopedNameAvailabilityRestClient.CreateExecuteRequest(Guid.Parse(Id.SubscriptionId), DevCenterScopedNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CheckScopedNameAvailabilityRestClient.CreateExecuteRequest(Guid.Parse(Id.SubscriptionId), CheckScopedNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterNameAvailabilityResult> response = Response.FromValue(DevCenterNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -636,7 +644,7 @@ namespace Azure.ResourceManager.DevCenter.Mocking
         /// <param name="content"> The request body. </param>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="content"/> is null. </exception>
-        public virtual Response<DevCenterNameAvailabilityResult> Execute(DevCenterScopedNameAvailabilityContent content, CancellationToken cancellationToken = default)
+        public virtual Response<CheckNameAvailabilityResult> Execute(CheckScopedNameAvailabilityContent content, CancellationToken cancellationToken = default)
         {
             Argument.AssertNotNull(content, nameof(content));
 
@@ -648,9 +656,9 @@ namespace Azure.ResourceManager.DevCenter.Mocking
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = CheckScopedNameAvailabilityRestClient.CreateExecuteRequest(Guid.Parse(Id.SubscriptionId), DevCenterScopedNameAvailabilityContent.ToRequestContent(content), context);
+                HttpMessage message = CheckScopedNameAvailabilityRestClient.CreateExecuteRequest(Guid.Parse(Id.SubscriptionId), CheckScopedNameAvailabilityContent.ToRequestContent(content), context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterNameAvailabilityResult> response = Response.FromValue(DevCenterNameAvailabilityResult.FromResponse(result), result);
+                Response<CheckNameAvailabilityResult> response = Response.FromValue(CheckNameAvailabilityResult.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

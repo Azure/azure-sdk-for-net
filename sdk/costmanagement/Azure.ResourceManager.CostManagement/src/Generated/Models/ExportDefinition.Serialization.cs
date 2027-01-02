@@ -80,7 +80,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                 throw new FormatException($"The model {nameof(ExportDefinition)} does not support writing '{format}' format.");
             }
             writer.WritePropertyName("type"u8);
-            writer.WriteStringValue(ExportType.ToString());
+            writer.WriteStringValue(Type.ToString());
             writer.WritePropertyName("timeframe"u8);
             writer.WriteStringValue(Timeframe.ToString());
             if (Optional.IsDefined(TimePeriod))
@@ -135,7 +135,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 return null;
             }
-            ExportType exportType = default;
+            ExportType @type = default;
             TimeframeType timeframe = default;
             ExportTimePeriod timePeriod = default;
             ExportDataset dataSet = default;
@@ -144,7 +144,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             {
                 if (prop.NameEquals("type"u8))
                 {
-                    exportType = new ExportType(prop.Value.GetString());
+                    @type = new ExportType(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("timeframe"u8))
@@ -175,7 +175,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ExportDefinition(exportType, timeframe, timePeriod, dataSet, additionalBinaryDataProperties);
+            return new ExportDefinition(@type, timeframe, timePeriod, dataSet, additionalBinaryDataProperties);
         }
     }
 }

@@ -24,8 +24,8 @@ namespace Azure.ResourceManager.DevCenter
     /// </summary>
     public partial class DevCenterCatalogEnvironmentDefinitionResource : ArmResource
     {
-        private readonly ClientDiagnostics _environmentDefinitionOperationGroupClientDiagnostics;
-        private readonly EnvironmentDefinitionOperationGroup _environmentDefinitionOperationGroupRestClient;
+        private readonly ClientDiagnostics _environmentDefinitionsClientDiagnostics;
+        private readonly EnvironmentDefinitions _environmentDefinitionsRestClient;
         private readonly EnvironmentDefinitionData _data;
         /// <summary> Gets the resource type for the operations. </summary>
         public static readonly ResourceType ResourceType = "Microsoft.DevCenter/devcenters/catalogs/environmentDefinitions";
@@ -50,8 +50,8 @@ namespace Azure.ResourceManager.DevCenter
         internal DevCenterCatalogEnvironmentDefinitionResource(ArmClient client, ResourceIdentifier id) : base(client, id)
         {
             TryGetApiVersion(ResourceType, out string devCenterCatalogEnvironmentDefinitionApiVersion);
-            _environmentDefinitionOperationGroupClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
-            _environmentDefinitionOperationGroupRestClient = new EnvironmentDefinitionOperationGroup(_environmentDefinitionOperationGroupClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, devCenterCatalogEnvironmentDefinitionApiVersion ?? "2026-01-01-preview");
+            _environmentDefinitionsClientDiagnostics = new ClientDiagnostics("Azure.ResourceManager.DevCenter", ResourceType.Namespace, Diagnostics);
+            _environmentDefinitionsRestClient = new EnvironmentDefinitions(_environmentDefinitionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, devCenterCatalogEnvironmentDefinitionApiVersion ?? "2026-01-01-preview");
             ValidateResourceId(id);
         }
 
@@ -117,7 +117,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual async Task<Response<DevCenterCatalogEnvironmentDefinitionResource>> GetAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.Get");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.Get");
             scope.Start();
             try
             {
@@ -125,7 +125,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
                 Response<EnvironmentDefinitionData> response = Response.FromValue(EnvironmentDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.DevCenter
         /// <param name="cancellationToken"> The cancellation token to use. </param>
         public virtual Response<DevCenterCatalogEnvironmentDefinitionResource> Get(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.Get");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.Get");
             scope.Start();
             try
             {
@@ -173,7 +173,7 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
                 Response<EnvironmentDefinitionData> response = Response.FromValue(EnvironmentDefinitionData.FromResponse(result), result);
                 if (response.Value == null)
@@ -211,9 +211,9 @@ namespace Azure.ResourceManager.DevCenter
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual async Task<Response<DevCenterCatalogResourceValidationErrorDetails>> GetErrorDetailsAsync(CancellationToken cancellationToken = default)
+        public virtual async Task<Response<CatalogResourceValidationErrorDetails>> GetErrorDetailsAsync(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.GetErrorDetails");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.GetErrorDetails");
             scope.Start();
             try
             {
@@ -221,9 +221,9 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetErrorDetailsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetErrorDetailsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);
-                Response<DevCenterCatalogResourceValidationErrorDetails> response = Response.FromValue(DevCenterCatalogResourceValidationErrorDetails.FromResponse(result), result);
+                Response<CatalogResourceValidationErrorDetails> response = Response.FromValue(CatalogResourceValidationErrorDetails.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());
@@ -259,9 +259,9 @@ namespace Azure.ResourceManager.DevCenter
         /// </list>
         /// </summary>
         /// <param name="cancellationToken"> The cancellation token to use. </param>
-        public virtual Response<DevCenterCatalogResourceValidationErrorDetails> GetErrorDetails(CancellationToken cancellationToken = default)
+        public virtual Response<CatalogResourceValidationErrorDetails> GetErrorDetails(CancellationToken cancellationToken = default)
         {
-            using DiagnosticScope scope = _environmentDefinitionOperationGroupClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.GetErrorDetails");
+            using DiagnosticScope scope = _environmentDefinitionsClientDiagnostics.CreateScope("DevCenterCatalogEnvironmentDefinitionResource.GetErrorDetails");
             scope.Start();
             try
             {
@@ -269,9 +269,9 @@ namespace Azure.ResourceManager.DevCenter
                 {
                     CancellationToken = cancellationToken
                 };
-                HttpMessage message = _environmentDefinitionOperationGroupRestClient.CreateGetErrorDetailsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
+                HttpMessage message = _environmentDefinitionsRestClient.CreateGetErrorDetailsRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);
                 Response result = Pipeline.ProcessMessage(message, context);
-                Response<DevCenterCatalogResourceValidationErrorDetails> response = Response.FromValue(DevCenterCatalogResourceValidationErrorDetails.FromResponse(result), result);
+                Response<CatalogResourceValidationErrorDetails> response = Response.FromValue(CatalogResourceValidationErrorDetails.FromResponse(result), result);
                 if (response.Value == null)
                 {
                     throw new RequestFailedException(response.GetRawResponse());

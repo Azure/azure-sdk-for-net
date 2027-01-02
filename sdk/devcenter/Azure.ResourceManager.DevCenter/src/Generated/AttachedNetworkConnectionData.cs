@@ -38,59 +38,6 @@ namespace Azure.ResourceManager.DevCenter
         }
 
         /// <summary> Attached NetworkConnection properties. </summary>
-        internal AttachedNetworkConnectionProperties Properties { get; set; }
-
-        /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState
-        {
-            get
-            {
-                return Properties is null ? default : Properties.ProvisioningState;
-            }
-        }
-
-        /// <summary> The resource ID of the NetworkConnection you want to attach. </summary>
-        public ResourceIdentifier NetworkConnectionId
-        {
-            get
-            {
-                return Properties is null ? default : Properties.NetworkConnectionId;
-            }
-            set
-            {
-                if (Properties is null)
-                {
-                    Properties = new AttachedNetworkConnectionProperties();
-                }
-                Properties.NetworkConnectionId = value;
-            }
-        }
-
-        /// <summary> The geo-location where the NetworkConnection resource specified in 'networkConnectionResourceId' property lives. </summary>
-        public AzureLocation? NetworkConnectionLocation
-        {
-            get
-            {
-                return Properties is null ? default : Properties.NetworkConnectionLocation;
-            }
-        }
-
-        /// <summary> Health check status values. </summary>
-        public DevCenterHealthCheckStatus? HealthCheckStatus
-        {
-            get
-            {
-                return Properties is null ? default : Properties.HealthCheckStatus;
-            }
-        }
-
-        /// <summary> AAD Join type of the network. This is populated based on the referenced Network Connection. </summary>
-        public DomainJoinType? DomainJoinType
-        {
-            get
-            {
-                return Properties is null ? default : Properties.DomainJoinType;
-            }
-        }
+        public AttachedNetworkConnectionProperties Properties { get; set; }
     }
 }

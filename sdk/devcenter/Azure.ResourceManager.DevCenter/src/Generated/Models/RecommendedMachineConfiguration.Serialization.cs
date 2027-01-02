@@ -77,12 +77,12 @@ namespace Azure.ResourceManager.DevCenter.Models
             if (options.Format != "W" && Optional.IsDefined(Memory))
             {
                 writer.WritePropertyName("memory"u8);
-                writer.WriteObjectValue(Memory, options);
+                writer.WriteObjectValue<DevCenterResourceRange>(Memory, options);
             }
-            if (options.Format != "W" && Optional.IsDefined(VCpus))
+            if (options.Format != "W" && Optional.IsDefined(VCPUs))
             {
                 writer.WritePropertyName("vCPUs"u8);
-                writer.WriteObjectValue(VCpus, options);
+                writer.WriteObjectValue(VCPUs, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                 return null;
             }
             DevCenterResourceRange memory = default;
-            DevCenterResourceRange vCpus = default;
+            ResourceRange vcpUs = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -146,7 +146,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    vCpus = DevCenterResourceRange.DeserializeDevCenterResourceRange(prop.Value, options);
+                    vcpUs = ResourceRange.DeserializeResourceRange(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
@@ -154,7 +154,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new RecommendedMachineConfiguration(memory, vCpus, additionalBinaryDataProperties);
+            return new RecommendedMachineConfiguration(memory, vcpUs, additionalBinaryDataProperties);
         }
     }
 }

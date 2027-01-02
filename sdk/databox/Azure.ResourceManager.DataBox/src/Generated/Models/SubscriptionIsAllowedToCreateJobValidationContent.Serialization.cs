@@ -14,11 +14,11 @@ using Azure.ResourceManager.DataBox;
 namespace Azure.ResourceManager.DataBox.Models
 {
     /// <summary> Request to validate subscription permission to create jobs. </summary>
-    public partial class SubscriptionIsAllowedToCreateJobValidationContent : DataBoxValidationInputContent, IJsonModel<SubscriptionIsAllowedToCreateJobValidationContent>
+    public partial class SubscriptionIsAllowedToCreateJobValidationContent : ValidationInputContent, IJsonModel<SubscriptionIsAllowedToCreateJobValidationContent>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxValidationInputContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
+        protected override ValidationInputContent PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<SubscriptionIsAllowedToCreateJobValidationContent>)this).GetFormatFromOptions(options) : options.Format;
             switch (format)
@@ -83,7 +83,7 @@ namespace Azure.ResourceManager.DataBox.Models
 
         /// <param name="reader"> The JSON reader. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
-        protected override DataBoxValidationInputContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
+        protected override ValidationInputContent JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)
         {
             string format = options.Format == "W" ? ((IPersistableModel<SubscriptionIsAllowedToCreateJobValidationContent>)this).GetFormatFromOptions(options) : options.Format;
             if (format != "J")
@@ -102,13 +102,13 @@ namespace Azure.ResourceManager.DataBox.Models
             {
                 return null;
             }
-            DataBoxValidationInputDiscriminator validationType = default;
+            ValidationInputDiscriminator validationType = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("validationType"u8))
                 {
-                    validationType = prop.Value.GetString().ToDataBoxValidationInputDiscriminator();
+                    validationType = prop.Value.GetString().ToValidationInputDiscriminator();
                     continue;
                 }
                 if (options.Format != "W")

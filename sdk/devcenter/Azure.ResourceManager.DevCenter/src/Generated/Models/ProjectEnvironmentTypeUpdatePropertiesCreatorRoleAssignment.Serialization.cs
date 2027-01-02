@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IDictionary<string, DevCenterEnvironmentRole> roles = default;
+            IDictionary<string, EnvironmentRole> roles = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -137,10 +137,10 @@ namespace Azure.ResourceManager.DevCenter.Models
                     {
                         continue;
                     }
-                    Dictionary<string, DevCenterEnvironmentRole> dictionary = new Dictionary<string, DevCenterEnvironmentRole>();
+                    Dictionary<string, EnvironmentRole> dictionary = new Dictionary<string, EnvironmentRole>();
                     foreach (var prop0 in prop.Value.EnumerateObject())
                     {
-                        dictionary.Add(prop0.Name, DevCenterEnvironmentRole.DeserializeDevCenterEnvironmentRole(prop0.Value, options));
+                        dictionary.Add(prop0.Name, EnvironmentRole.DeserializeEnvironmentRole(prop0.Value, options));
                     }
                     roles = dictionary;
                     continue;
@@ -150,7 +150,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment(roles ?? new ChangeTrackingDictionary<string, DevCenterEnvironmentRole>(), additionalBinaryDataProperties);
+            return new ProjectEnvironmentTypeUpdatePropertiesCreatorRoleAssignment(roles ?? new ChangeTrackingDictionary<string, EnvironmentRole>(), additionalBinaryDataProperties);
         }
     }
 }

@@ -35,6 +35,14 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return new DevCenterImageResource(Client, id);
         }
 
+        /// <summary> Gets an object representing a <see cref="ProjectImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ProjectImageResource"/> object. </returns>
+        public virtual ProjectImageResource GetProjectImageResource(ResourceIdentifier id)
+        {
+            return new ProjectImageResource(Client, id);
+        }
+
         /// <summary> Gets an object representing a <see cref="DevCenterResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <returns> Returns a <see cref="DevCenterResource"/> object. </returns>
@@ -43,20 +51,20 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return new DevCenterResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterProjectPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ProjectPolicyResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterProjectPolicyResource"/> object. </returns>
-        public virtual DevCenterProjectPolicyResource GetDevCenterProjectPolicyResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ProjectPolicyResource"/> object. </returns>
+        public virtual ProjectPolicyResource GetProjectPolicyResource(ResourceIdentifier id)
         {
-            return new DevCenterProjectPolicyResource(Client, id);
+            return new ProjectPolicyResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterProjectResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ProjectResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterProjectResource"/> object. </returns>
-        public virtual DevCenterProjectResource GetDevCenterProjectResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ProjectResource"/> object. </returns>
+        public virtual ProjectResource GetProjectResource(ResourceIdentifier id)
         {
-            return new DevCenterProjectResource(Client, id);
+            return new ProjectResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="AttachedNetworkConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -99,20 +107,12 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return new DevCenterCatalogEnvironmentDefinitionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterGalleryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="GalleryResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterGalleryResource"/> object. </returns>
-        public virtual DevCenterGalleryResource GetDevCenterGalleryResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="GalleryResource"/> object. </returns>
+        public virtual GalleryResource GetGalleryResource(ResourceIdentifier id)
         {
-            return new DevCenterGalleryResource(Client, id);
-        }
-
-        /// <summary> Gets an object representing a <see cref="ProjectImageResource"/> along with the instance operations that can be performed on it but with no data. </summary>
-        /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="ProjectImageResource"/> object. </returns>
-        public virtual ProjectImageResource GetProjectImageResource(ResourceIdentifier id)
-        {
-            return new ProjectImageResource(Client, id);
+            return new GalleryResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ImageVersionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -131,20 +131,20 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return new ProjectImageVersionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterEnvironmentTypeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="EnvironmentTypeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterEnvironmentTypeResource"/> object. </returns>
-        public virtual DevCenterEnvironmentTypeResource GetDevCenterEnvironmentTypeResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="EnvironmentTypeResource"/> object. </returns>
+        public virtual EnvironmentTypeResource GetEnvironmentTypeResource(ResourceIdentifier id)
         {
-            return new DevCenterEnvironmentTypeResource(Client, id);
+            return new EnvironmentTypeResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterProjectEnvironmentResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ProjectEnvironmentTypeResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterProjectEnvironmentResource"/> object. </returns>
-        public virtual DevCenterProjectEnvironmentResource GetDevCenterProjectEnvironmentResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ProjectEnvironmentTypeResource"/> object. </returns>
+        public virtual ProjectEnvironmentTypeResource GetProjectEnvironmentTypeResource(ResourceIdentifier id)
         {
-            return new DevCenterProjectEnvironmentResource(Client, id);
+            return new ProjectEnvironmentTypeResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DevBoxDefinitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -163,12 +163,12 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return new ProjectDevBoxDefinitionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterCatalogTaskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="CustomizationTaskResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterCatalogTaskResource"/> object. </returns>
-        public virtual DevCenterCatalogTaskResource GetDevCenterCatalogTaskResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="CustomizationTaskResource"/> object. </returns>
+        public virtual CustomizationTaskResource GetCustomizationTaskResource(ResourceIdentifier id)
         {
-            return new DevCenterCatalogTaskResource(Client, id);
+            return new CustomizationTaskResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="ProjectCatalogImageDefinitionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
@@ -187,43 +187,43 @@ namespace Azure.ResourceManager.DevCenter.Mocking
             return new ProjectCatalogImageDefinitionBuildResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterPoolResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="PoolResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterPoolResource"/> object. </returns>
-        public virtual DevCenterPoolResource GetDevCenterPoolResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="PoolResource"/> object. </returns>
+        public virtual PoolResource GetPoolResource(ResourceIdentifier id)
         {
-            return new DevCenterPoolResource(Client, id);
+            return new PoolResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="ScheduleResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterScheduleResource"/> object. </returns>
-        public virtual DevCenterScheduleResource GetDevCenterScheduleResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="ScheduleResource"/> object. </returns>
+        public virtual ScheduleResource GetScheduleResource(ResourceIdentifier id)
         {
-            return new DevCenterScheduleResource(Client, id);
+            return new ScheduleResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="DevCenterNetworkConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="NetworkConnectionResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
-        /// <returns> Returns a <see cref="DevCenterNetworkConnectionResource"/> object. </returns>
-        public virtual DevCenterNetworkConnectionResource GetDevCenterNetworkConnectionResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="NetworkConnectionResource"/> object. </returns>
+        public virtual NetworkConnectionResource GetNetworkConnectionResource(ResourceIdentifier id)
         {
-            return new DevCenterNetworkConnectionResource(Client, id);
+            return new NetworkConnectionResource(Client, id);
         }
 
-        /// <summary> Gets an object representing a <see cref="HealthCheckStatusDetailResource"/> along with the instance operations that can be performed on it but with no data. </summary>
+        /// <summary> Gets an object representing a <see cref="HealthCheckStatusDetailsResource"/> along with the instance operations that can be performed on it but with no data. </summary>
         /// <param name="id"> The resource ID of the resource to get. </param>
         /// <exception cref="ArgumentNullException"> <paramref name="id"/> is null. </exception>
-        /// <returns> Returns a <see cref="HealthCheckStatusDetailResource"/> object. </returns>
-        public virtual HealthCheckStatusDetailResource GetHealthCheckStatusDetailResource(ResourceIdentifier id)
+        /// <returns> Returns a <see cref="HealthCheckStatusDetailsResource"/> object. </returns>
+        public virtual HealthCheckStatusDetailsResource GetHealthCheckStatusDetailsResource(ResourceIdentifier id)
         {
             Argument.AssertNotNull(id, nameof(id));
 
-            if (id.ResourceType == HealthCheckStatusDetailResource.ResourceType && !string.Equals(id.Name, "latest", StringComparison.OrdinalIgnoreCase))
+            if (id.ResourceType == HealthCheckStatusDetailsResource.ResourceType && !string.Equals(id.Name, "latest", StringComparison.OrdinalIgnoreCase))
             {
                 throw new ArgumentException(string.Format("Invalid singleton resource name {0} expected {1}", id.Name, "latest"), nameof(id));
             }
-            return new HealthCheckStatusDetailResource(Client, id);
+            return new HealthCheckStatusDetailsResource(Client, id);
         }
 
         /// <summary> Gets an object representing a <see cref="DevCenterEncryptionSetResource"/> along with the instance operations that can be performed on it but with no data. </summary>

@@ -7,16 +7,20 @@
 
 using System;
 using System.Collections.Generic;
+using ;
 
 namespace Azure.ResourceManager.DataBox.Models
 {
-    internal partial class UnknownValidationInputRequest : DataBoxValidationInputContent
+    internal partial class UnknownValidationInputRequest : global::.DataBoxValidationInputContent
     {
+        /// <summary> Keeps track of any properties unknown to the library. </summary>
+        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
+
         /// <summary> Initializes a new instance of <see cref="UnknownValidationInputRequest"/>. </summary>
-        /// <param name="validationType"> Identifies the type of validation request. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal UnknownValidationInputRequest(DataBoxValidationInputDiscriminator validationType, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(validationType, additionalBinaryDataProperties)
+        internal UnknownValidationInputRequest(IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
+            _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
     }
 }

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> The details of the error. </summary>
-    public partial class ErrorDetailsWithNestedDetails : ExportRunErrorDetails
+    public partial class ErrorDetailsWithNestedDetails : ErrorDetails
     {
         /// <summary> Initializes a new instance of <see cref="ErrorDetailsWithNestedDetails"/>. </summary>
         internal ErrorDetailsWithNestedDetails()

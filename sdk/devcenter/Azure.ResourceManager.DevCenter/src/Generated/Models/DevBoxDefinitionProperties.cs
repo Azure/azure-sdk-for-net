@@ -11,7 +11,7 @@ using System.Collections.Generic;
 namespace Azure.ResourceManager.DevCenter.Models
 {
     /// <summary> Properties of a Dev Box definition. </summary>
-    internal partial class DevBoxDefinitionProperties : DevBoxDefinitionUpdateProperties
+    public partial class DevBoxDefinitionProperties : DevBoxDefinitionUpdateProperties
     {
         /// <summary> Initializes a new instance of <see cref="DevBoxDefinitionProperties"/>. </summary>
         public DevBoxDefinitionProperties()
@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         /// <param name="imageValidationErrorDetails"> Details for image validator error. Populated when the image validation is not successful. </param>
         /// <param name="validationStatus"> Validation status for the Dev Box Definition. </param>
         /// <param name="activeImageReference"> Image reference information for the currently active image (only populated during updates). </param>
-        internal DevBoxDefinitionProperties(DevCenterImageReference imageReference, DevCenterSku sku, string osStorageType, DevCenterHibernateSupport? hibernateSupport, IDictionary<string, BinaryData> additionalBinaryDataProperties, DevCenterProvisioningState? provisioningState, ImageValidationStatus? imageValidationStatus, ImageValidationErrorDetails imageValidationErrorDetails, DevCenterCatalogResourceValidationStatus? validationStatus, DevCenterImageReference activeImageReference) : base(imageReference, sku, osStorageType, hibernateSupport, additionalBinaryDataProperties)
+        internal DevBoxDefinitionProperties(ImageReference imageReference, DevCenterSku sku, string osStorageType, HibernateSupport? hibernateSupport, IDictionary<string, BinaryData> additionalBinaryDataProperties, ProvisioningState? provisioningState, ImageValidationStatus? imageValidationStatus, ImageValidationErrorDetails imageValidationErrorDetails, CatalogResourceValidationStatus? validationStatus, ImageReference activeImageReference) : base(imageReference, sku, osStorageType, hibernateSupport, additionalBinaryDataProperties)
         {
             ProvisioningState = provisioningState;
             ImageValidationStatus = imageValidationStatus;
@@ -39,7 +39,7 @@ namespace Azure.ResourceManager.DevCenter.Models
         }
 
         /// <summary> The provisioning state of the resource. </summary>
-        public DevCenterProvisioningState? ProvisioningState { get; }
+        public ProvisioningState? ProvisioningState { get; }
 
         /// <summary> Validation status of the configured image. </summary>
         public ImageValidationStatus? ImageValidationStatus { get; }
@@ -48,9 +48,9 @@ namespace Azure.ResourceManager.DevCenter.Models
         public ImageValidationErrorDetails ImageValidationErrorDetails { get; }
 
         /// <summary> Validation status for the Dev Box Definition. </summary>
-        public DevCenterCatalogResourceValidationStatus? ValidationStatus { get; }
+        public CatalogResourceValidationStatus? ValidationStatus { get; }
 
         /// <summary> Image reference information for the currently active image (only populated during updates). </summary>
-        public DevCenterImageReference ActiveImageReference { get; }
+        public ImageReference ActiveImageReference { get; }
     }
 }

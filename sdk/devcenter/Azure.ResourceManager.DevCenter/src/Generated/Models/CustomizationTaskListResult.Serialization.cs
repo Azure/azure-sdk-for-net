@@ -86,7 +86,7 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 writer.WritePropertyName("value"u8);
                 writer.WriteStartArray();
-                foreach (DevCenterCatalogTaskData item in Value)
+                foreach (CustomizationTaskData item in Value)
                 {
                     writer.WriteObjectValue(item, options);
                 }
@@ -139,17 +139,17 @@ namespace Azure.ResourceManager.DevCenter.Models
             {
                 return null;
             }
-            IReadOnlyList<DevCenterCatalogTaskData> value = default;
+            IReadOnlyList<CustomizationTaskData> value = default;
             Uri nextLink = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
                 if (prop.NameEquals("value"u8))
                 {
-                    List<DevCenterCatalogTaskData> array = new List<DevCenterCatalogTaskData>();
+                    List<CustomizationTaskData> array = new List<CustomizationTaskData>();
                     foreach (var item in prop.Value.EnumerateArray())
                     {
-                        array.Add(DevCenterCatalogTaskData.DeserializeDevCenterCatalogTaskData(item, options));
+                        array.Add(CustomizationTaskData.DeserializeCustomizationTaskData(item, options));
                     }
                     value = array;
                     continue;
@@ -168,7 +168,7 @@ namespace Azure.ResourceManager.DevCenter.Models
                     additionalBinaryDataProperties.Add(prop.Name, prop.Value.GetUtf8Bytes());
                 }
             }
-            return new CustomizationTaskListResult(value ?? new ChangeTrackingList<DevCenterCatalogTaskData>(), nextLink, additionalBinaryDataProperties);
+            return new CustomizationTaskListResult(value ?? new ChangeTrackingList<CustomizationTaskData>(), nextLink, additionalBinaryDataProperties);
         }
     }
 }

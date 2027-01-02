@@ -17,7 +17,7 @@ using Azure.ResourceManager.Models;
 namespace Azure.ResourceManager.CostManagement.Models
 {
     /// <summary> benefit plan recommendation details. </summary>
-    public partial class BenefitRecommendationModel : BenefitDetails, IJsonModel<BenefitRecommendationModel>
+    public partial class BenefitRecommendationModel : BenefitResource, IJsonModel<BenefitRecommendationModel>
     {
         /// <param name="data"> The data to parse. </param>
         /// <param name="options"> The client options for reading and writing models. </param>
@@ -114,7 +114,7 @@ namespace Azure.ResourceManager.CostManagement.Models
             string name = default;
             ResourceType resourceType = default;
             SystemData systemData = default;
-            BillingAccountBenefitKind? kind = default;
+            BenefitKind? kind = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             BenefitRecommendationProperties properties = default;
             foreach (var prop in element.EnumerateObject())
@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.CostManagement.Models
                     {
                         continue;
                     }
-                    kind = new BillingAccountBenefitKind(prop.Value.GetString());
+                    kind = new BenefitKind(prop.Value.GetString());
                     continue;
                 }
                 if (prop.NameEquals("properties"u8))

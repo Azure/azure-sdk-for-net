@@ -19,7 +19,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
 {
     internal partial class AlertRuleResources
     {
-        internal partial class GetByParentCollectionResultOfT : Pageable<DatabaseWatcherAlertRuleData>
+        internal partial class GetByParentCollectionResultOfT : Pageable<AlertRuleResourceData>
         {
             private readonly AlertRuleResources _client;
             private readonly Guid _subscriptionId;
@@ -49,7 +49,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentCollectionResultOfT as an enumerable collection. </returns>
-            public override IEnumerable<Page<DatabaseWatcherAlertRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IEnumerable<Page<AlertRuleResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -59,9 +59,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherAlertRuleListResult result = DatabaseWatcherAlertRuleListResult.FromResponse(response);
+                    AlertRuleResourceListResult result = AlertRuleResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherAlertRuleData>.FromValues((IReadOnlyList<DatabaseWatcherAlertRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AlertRuleResourceData>.FromValues((IReadOnlyList<AlertRuleResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;
@@ -89,7 +89,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             }
         }
 
-        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<DatabaseWatcherAlertRuleData>
+        internal partial class GetByParentAsyncCollectionResultOfT : AsyncPageable<AlertRuleResourceData>
         {
             private readonly AlertRuleResources _client;
             private readonly Guid _subscriptionId;
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <returns> The pages of GetByParentAsyncCollectionResultOfT as an enumerable collection. </returns>
-            public override IAsyncEnumerable<Page<DatabaseWatcherAlertRuleData>> AsPages(string continuationToken, int? pageSizeHint)
+            public override IAsyncEnumerable<Page<AlertRuleResourceData>> AsPages(string continuationToken, int? pageSizeHint)
             {
                 return AsPagesAsync(continuationToken, pageSizeHint, _context?.CancellationToken ?? default);
             }
@@ -127,7 +127,7 @@ namespace Azure.ResourceManager.DatabaseWatcher
             /// <param name="continuationToken"> A continuation token indicating where to resume paging. </param>
             /// <param name="pageSizeHint"> The number of items per page. </param>
             /// <param name="cancellationToken"> The cancellation token to use. </param>
-            private async IAsyncEnumerable<Page<DatabaseWatcherAlertRuleData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
+            private async IAsyncEnumerable<Page<AlertRuleResourceData>> AsPagesAsync(string continuationToken, int? pageSizeHint, [EnumeratorCancellation] CancellationToken cancellationToken)
             {
                 Uri nextPage = continuationToken != null ? new Uri(continuationToken, UriKind.RelativeOrAbsolute) : null;
                 while (true)
@@ -137,9 +137,9 @@ namespace Azure.ResourceManager.DatabaseWatcher
                     {
                         yield break;
                     }
-                    DatabaseWatcherAlertRuleListResult result = DatabaseWatcherAlertRuleListResult.FromResponse(response);
+                    AlertRuleResourceListResult result = AlertRuleResourceListResult.FromResponse(response);
                     nextPage = result.NextLink;
-                    yield return Page<DatabaseWatcherAlertRuleData>.FromValues((IReadOnlyList<DatabaseWatcherAlertRuleData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
+                    yield return Page<AlertRuleResourceData>.FromValues((IReadOnlyList<AlertRuleResourceData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
                     {
                         yield break;

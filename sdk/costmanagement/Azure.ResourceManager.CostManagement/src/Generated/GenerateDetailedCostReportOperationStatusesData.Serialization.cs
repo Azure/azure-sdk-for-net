@@ -109,7 +109,7 @@ namespace Azure.ResourceManager.CostManagement
             if (Optional.IsDefined(Error))
             {
                 writer.WritePropertyName("error"u8);
-                writer.WriteObjectValue(Error, options);
+                writer.WriteObjectValue<Models.ExportRunErrorDetails>(Error, options);
             }
             if (options.Format != "W" && _additionalBinaryDataProperties != null)
             {
@@ -158,10 +158,10 @@ namespace Azure.ResourceManager.CostManagement
             ResourceType resourceType = default;
             SystemData systemData = default;
             DownloadURL properties = default;
-            ReportOperationStatus status = default;
+            Status status = default;
             string startTime = default;
             string endTime = default;
-            ExportRunErrorDetails error = default;
+            Models.ExportRunErrorDetails error = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -212,7 +212,7 @@ namespace Azure.ResourceManager.CostManagement
                     {
                         continue;
                     }
-                    status = ReportOperationStatus.DeserializeReportOperationStatus(prop.Value, options);
+                    status = Status.DeserializeStatus(prop.Value, options);
                     continue;
                 }
                 if (prop.NameEquals("startTime"u8))
@@ -231,7 +231,7 @@ namespace Azure.ResourceManager.CostManagement
                     {
                         continue;
                     }
-                    error = ExportRunErrorDetails.DeserializeExportRunErrorDetails(prop.Value, options);
+                    error = Models.ExportRunErrorDetails.DeserializeExportRunErrorDetails(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

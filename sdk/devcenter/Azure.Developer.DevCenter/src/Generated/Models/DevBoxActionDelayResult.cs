@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using Azure;
 
-namespace Azure.Developer.DevCenter.Models
+namespace Azure.Developer._DevCenter.Models
 {
     /// <summary> The action delay result. </summary>
     public partial class DevBoxActionDelayResult
@@ -18,34 +18,34 @@ namespace Azure.Developer.DevCenter.Models
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
         /// <summary> Initializes a new instance of <see cref="DevBoxActionDelayResult"/>. </summary>
-        /// <param name="actionName"> The name of the action. </param>
-        /// <param name="delayStatus"> The result of the delay operation on this action. </param>
-        internal DevBoxActionDelayResult(string actionName, DevBoxActionDelayStatus delayStatus)
+        /// <param name="name"> The name of the action. </param>
+        /// <param name="result"> The result of the delay operation on this action. </param>
+        internal DevBoxActionDelayResult(string name, DevBoxActionDelayResultStatus result)
         {
-            ActionName = actionName;
-            DelayStatus = delayStatus;
+            Name = name;
+            Result = result;
         }
 
         /// <summary> Initializes a new instance of <see cref="DevBoxActionDelayResult"/>. </summary>
-        /// <param name="actionName"> The name of the action. </param>
-        /// <param name="delayStatus"> The result of the delay operation on this action. </param>
+        /// <param name="name"> The name of the action. </param>
+        /// <param name="result"> The result of the delay operation on this action. </param>
         /// <param name="action"> The delayed action. </param>
         /// <param name="error"> Information about the error that occurred. Only populated on error. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal DevBoxActionDelayResult(string actionName, DevBoxActionDelayStatus delayStatus, DevBoxAction action, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal DevBoxActionDelayResult(string name, DevBoxActionDelayResultStatus result, DevBoxAction action, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
-            ActionName = actionName;
-            DelayStatus = delayStatus;
+            Name = name;
+            Result = result;
             Action = action;
             Error = error;
             _additionalBinaryDataProperties = additionalBinaryDataProperties;
         }
 
         /// <summary> The name of the action. </summary>
-        public string ActionName { get; }
+        public string Name { get; }
 
         /// <summary> The result of the delay operation on this action. </summary>
-        public DevBoxActionDelayStatus DelayStatus { get; }
+        public DevBoxActionDelayResultStatus Result { get; }
 
         /// <summary> The delayed action. </summary>
         public DevBoxAction Action { get; }
